@@ -15,9 +15,23 @@ QtObject {
     readonly property Arrivals arrivals: Arrivals {}
     readonly property Watch watch: Watch {}
     readonly property Stick stick: Stick {}
+    readonly property Welcome welcome: Welcome {
+        onTryQuestion: host.launcher.tryQuestion()
+    }
+    property Timer firstLogin: Timer {
+        interval: 1200
+        running: true
+        property int attempts: 0
+        onTriggered: {
+            const result = desk.firstLogin()
+            if (result === "show" && !host.welcome.visible) host.welcome.toggle()
+            if (result === "pending" && ++attempts < 180) restart()
+        }
+    }
     readonly property DeskUI.Connections networks: DeskUI.Connections {}
     readonly property var windows: ({look: look, launcher: launcher, capture: capture, connections: networks,
-                                     toolbox: toolbox, cheats: cheats, phone: phone, arrivals: arrivals, watch: watch, stick: stick})
+                                     toolbox: toolbox, cheats: cheats, phone: phone, arrivals: arrivals,
+                                     watch: watch, stick: stick, welcome: welcome})
     property Qml.Connections signalsFromDesk: Qml.Connections {
         target: desk
         function onShowWindow(name) {

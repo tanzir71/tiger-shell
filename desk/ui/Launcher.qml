@@ -23,6 +23,12 @@ Kit.Panel {
     property string status: ""
     property bool busy: false
     readonly property real split: Math.round(width * 430 / 880)
+    function tryQuestion() {
+        query.text = "what is on my network"
+        show()
+        requestActivate()
+        query.forceActiveFocus()
+    }
     onVisibleChanged: {
         if (visible) {
             status = ""

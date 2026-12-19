@@ -11,5 +11,5 @@ fi
 gdbus wait --session --timeout 60 org.kde.plasmashell
 /bin/bash /usr/share/tigershell/plasma/config/defaults.sh "$config"
 /usr/bin/desk setup
+/usr/bin/desk theme monsoon || echo 'Choose an appearance in Welcome.' >&2
 rm -- "$entry"
-/usr/bin/desk theme monsoon

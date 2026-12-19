@@ -73,6 +73,21 @@ class DeskBus(QObject):
     def copy(self, text):
         QGuiApplication.clipboard().setText(text)
 
+    @Slot(result=str)
+    def firstLogin(self):
+        """Wait for the initial layout and theme, then claim the welcome screen once per home."""
+        marker = paths.STATE / "welcome-shown"
+        if marker.exists():
+            return "seen"
+        if (paths.CONFIG.parent / "autostart/io.github.tanzir71.tigershell.desktop").is_file():
+            return "pending"
+        try:
+            marker.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            marker.touch(mode=0o600, exist_ok=False)
+        except OSError:
+            return "seen"
+        return "show"
+
     @Slot(str, "QVariantList", result=int)
     def request(self, method, args):
         """An integer ticket keeps replies separate when several windows update together."""

@@ -14,7 +14,7 @@ Depends: ${misc:Depends},
  tiger-shell-learn (= ${binary:Version}), tiger-shell-phone (= ${binary:Version}),
  tiger-shell-apps (= ${binary:Version}),
  kwin-wayland, kwin-style-aurorae, appmenu-gtk3-module, wl-clipboard,
- brightnessctl, tealdeer, keepassxc, fcitx5, fcitx5-m17n, tesseract-ocr-ben,
+ brightnessctl, tealdeer, keepassxc, fcitx5, fcitx5-m17n, m17n-db, tesseract-ocr-ben,
  python3-pyside6.qtquick, qml6-module-org-kde-layershell,
  kdeconnect (>= 26.08.3-1+tiger1)
 Description: Tiger Shell desktop for Kali Linux

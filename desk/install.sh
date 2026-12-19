@@ -49,7 +49,7 @@ apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-t
     network-manager iw bluez wireplumber pipewire-bin brightnessctl upower qml6-module-qtqml-models \
     kde-spectacle tesseract-ocr tesseract-ocr-eng tesseract-ocr-ben xdg-utils xdg-user-dirs \
     tealdeer man-db iproute2 kdeconnect libglib2.0-bin sound-theme-freedesktop ieee-data avahi-daemon arp-scan \
-    cryptsetup-bin fdisk util-linux e2fsprogs udev
+    cryptsetup-bin fdisk util-linux e2fsprogs udev fcitx5 fcitx5-m17n m17n-db
 
 install -d "$lib" "$share" "$units"
 /usr/bin/python3 -I fetch_tldr.py "$share/tldr"

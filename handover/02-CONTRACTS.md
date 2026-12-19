@@ -76,12 +76,14 @@ desk loadout show | save FILE | check FILE | use FILE
 desk stick | desk stick setup
 desk setup [--undo]            turn the desk on for this user, or go back to stock Kali
 desk app toolbox|watch|ingle|slate|vault|phone
-desk ui toggle launcher|toolbox|cheats|control|capture|phone|connections|look|arrivals|watch|stick|clips
+desk ui toggle launcher|toolbox|cheats|control|capture|phone|connections|look|arrivals|watch|stick|clips|welcome
 desk xray [on|off]
 desk capture area|window|screen|record|text
 ```
 
 Every command takes `--json`. Output for people by default. Exit codes: 0 done, 1 could not, 2 wrong use, 3 needs admin, 4 not available here. Errors say what happened and what to do next.
+
+`welcome-shown` in the user state folder prevents repeat starts of Welcome. `State("welcome")` lists `languages` and `keyboards`. `Act("welcome", "language", {language, keyboard})` accepts `en` or `bn`, and `us`, `probhat` or `khipro`. It selects the layout in Fcitx 5, retains the existing group entries and writes Plasma's translation preference for the next login. The other steps use the existing appearance, storage, phone and launcher interfaces.
 
 `desk setup` saves the existing Plasma panels in `panels.json` in the state folder. `desk setup --undo` restores them. `desk.settings` opens Plasma settings. Dock launchers are `io.github.tanzir71.tigershell.<app>.desktop`. `desk app` opens the installed app, or a short description and a link to its milestone.
 

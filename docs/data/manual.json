@@ -18,14 +18,14 @@
      "title": "Your first ten minutes",
      "summary": "Language, keyboard, passphrase, phone.",
      "item": "M8-05",
-     "written": false
+     "written": true
     },
     {
      "slug": "three-ways-to-start",
      "title": "Three ways to start",
      "summary": "My desk, leave no trace, or touch nothing.",
-      "item": "M8-03",
-      "written": true
+     "item": "M8-03",
+     "written": true
     },
     {
      "slug": "save-your-work",
