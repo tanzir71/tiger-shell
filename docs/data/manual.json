@@ -200,7 +200,7 @@
      "title": "Ingle, one workspace per client",
      "summary": "Accounts that never mix.",
      "item": "M6-02",
-     "written": false
+     "written": true
     },
     {
      "slug": "saydraft",

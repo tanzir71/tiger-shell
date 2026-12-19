@@ -208,6 +208,8 @@ The learn package installs `desk/practice/practice-session` as `/usr/lib/tigersh
 
 `slate` opens the editor. `com.slate.workspace.desktop` accepts local Markdown files (`%F`). The Plasma session adds `/etc/xdg/tigershell-defaults` to `XDG_CONFIG_DIRS`; personal `mimeapps.list` entries win. Slate registers `~/Notes` on first use and creates `Welcome.md` only in a new folder. Its `desk_palette` bridge reads only hex colours from `tigershell/slate.css` under the user configuration directory. System appearance reloads them on focus.
 
+`ingle` opens `com.tanziro.ingle`. Each open page has an in-memory background timer. The selected page, visible page and apps with `keep_awake` are exempt. After 600 seconds Ingle uses its usual sleep action. Selecting a sleeping app wakes it.
+
 ## Loadout: one TOML file
 
 ```toml

@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 39 of 65 built
+## The desk: 40 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -86,14 +86,14 @@ Find a tool, understand it, then use it without help.
 | M5-05 The first learning path | Built | Practise eight web app checks with examples, fill-in-the-blank notes and progress saved on your desk |
 | M5-06 Practice sites on the stick | Built | Start DVWA or Juice Shop from Toolbox with a local address check and automatic shutdown when the desk closes |
 
-### M6 Built-in apps (1 of 5)
+### M6 Built-in apps (2 of 5)
 
 Notes, client workspaces, speech, and your setup in one file.
 
 | Item | State | Note |
 |---|---|---|
 | M6-01 Slate, your notes | Built | Package Slate with a welcome sheet in Notes, Markdown file associations and colours that follow the desk |
-| M6-02 Ingle, one workspace per client | Planned |  |
+| M6-02 Ingle, one workspace per client | Built | Let Ingle put background apps to sleep after ten minutes and choose which ones stay awake for alerts |
 | M6-03 SayDraft runs on Linux | Planned |  |
 | M6-04 Hold a key and talk | Planned |  |
 | M6-05 Loadouts | Planned |  |
@@ -208,7 +208,7 @@ The parts that make it feel done.
 | A5-01 Larger text with two fingers | Built | Two-finger pinch text and row scaling from 85% to 160% on all screens except the trackpad |
 | A5-02 Settings and paired desks | Built | Settings screen with per-desk bidirectional switches, Forget desk, theme, trackpad tuning, language, and licences |
 | A5-03 Bangla and English | Built | Bangla and English strings in parity, localized digits and units, per-app language persistence, and 1.5x line height |
-| A5-04 A file you can install | Planned |  |
+| A5-04 A file you can install | Paused | Release workflow and reproducible 5.81 MB shrunk APK build are ready; add GitHub signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD) and push tag android-v0.1.0 to publish and set available to true |
 
 ### A6 Test and fix (0 of 4)
 

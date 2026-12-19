@@ -1,0 +1,65 @@
+diff --git a/crates/core/src/director/mod.rs b/crates/core/src/director/mod.rs
+--- a/crates/core/src/director/mod.rs
++++ b/crates/core/src/director/mod.rs
+@@ -18,4 +18,6 @@
+ pub(crate) struct Live {
+     /// The engine has a page for this app.
+     pub open: bool,
++    // Tiger Shell: elapsed time in the background belongs to this page only.
++    pub background_since: Option<std::time::Instant>,
+     pub title: String,
+diff --git a/crates/core/src/director/apps.rs b/crates/core/src/director/apps.rs
+--- a/crates/core/src/director/apps.rs
++++ b/crates/core/src/director/apps.rs
+@@ -186,5 +186,6 @@
+         let workspace = self.app(id)?.workspace.clone();
+         self.remember_active();
+         self.app_mut(id)?.asleep = false;
++        self.live(id).background_since = None; // Tiger Shell: reset even on a quick visit.
+         self.lib.active_app = Some(id.to_string());
+         self.lib.open_workspace = Some(workspace);
+diff --git a/crates/core/src/director/pages.rs b/crates/core/src/director/pages.rs
+--- a/crates/core/src/director/pages.rs
++++ b/crates/core/src/director/pages.rs
+@@ -94,4 +94,5 @@
+         let live = self.live(id);
+         live.open = true;
++        live.background_since = None; // Tiger Shell: start a new timer after a reload.
+         live.stopped = false;
+         self.queue.retain(|q| q != id);
+diff --git a/crates/core/src/director/life.rs b/crates/core/src/director/life.rs
+--- a/crates/core/src/director/life.rs
++++ b/crates/core/src/director/life.rs
+@@ -182,4 +182,20 @@
+         let mut checked = std::collections::HashSet::new();
+         for id in open {
++            // Tiger Shell: reuse the page loop and the normal save-before-sleep path.
++            let protected = self.lib.active_app.as_ref() == Some(&id)
++                || self.shown.as_ref().is_some_and(|(shown, _)| shown == &id)
++                || self.app(&id)?.keep_awake;
++            if protected {
++                self.live(&id).background_since = None;
++            } else {
++                let since = self.live(&id).background_since.get_or_insert_with(std::time::Instant::now);
++                if since.elapsed() >= std::time::Duration::from_secs(600) {
++                    *since = std::time::Instant::now();
++                    if let Err(e) = self.sleep(&id) {
++                        self.error = Some(e.to_string());
++                    }
++                    continue;
++                }
++            }
+             // A failing webview must not prevent the other profiles from checkpointing.
+             if let Err(e) = self.refresh_url(&id) {
+diff --git a/src/ui/AppPanel.svelte b/src/ui/AppPanel.svelte
+--- a/src/ui/AppPanel.svelte
++++ b/src/ui/AppPanel.svelte
+@@ -60,4 +60,8 @@
+     <label class="line"><span class="grow">Show unread count</span>
+       <input class="switch" type="checkbox" checked={app.showCount} onchange={(e) => edit({ showCount: e.currentTarget.checked })} /></label>
++    <!-- Tiger Shell: allow an app to keep receiving alerts in the background. -->
++    <label class="line"><span class="grow">Keep awake</span>
++      <input class="switch" type="checkbox" checked={app.keepAwake} onchange={(e) => edit({ keepAwake: e.currentTarget.checked })} /></label>
++    <p class="small soft">Other apps sleep after 10 minutes in the background. Sleeping apps cannot send alerts.</p>
+   </div>
+   <div class="panel-part" style="gap:2px;padding:12px 8px">

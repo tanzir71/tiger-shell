@@ -32,7 +32,7 @@ git -C "$src" -c core.autocrlf=false checkout -q --detach FETCH_HEAD
 export SOURCE_DATE_EPOCH
 SOURCE_DATE_EPOCH=$(git -C "$src" show -s --format=%ct HEAD)
 for patch in "$app"/patches/*.patch; do
-    git -C "$src" apply --recount --whitespace=error "$patch"
+    git -C "$src" apply --whitespace=error "$patch"
 done
 
 pack() {

@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T16:06Z",
+ "updated": "2026-12-19T16:14Z",
  "milestones": [
   {
    "id": "M0",
@@ -576,11 +576,11 @@
      "feature": [
       "ingle"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Let Ingle put background apps to sleep after ten minutes and choose which ones stay awake for alerts",
+     "started": "2026-12-19T16:06Z",
+     "finished": "2026-12-19T16:14Z",
+     "by": "codex"
     },
     {
      "id": "M6-03",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T16:14Z",
+   "id": "M6-02",
+   "state": "done",
+   "text": "Let Ingle put background apps to sleep after ten minutes and choose which ones stay awake for alerts",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T16:06Z",
    "id": "M6-01",
