@@ -182,4 +182,18 @@
     <string name="shortcut_switch_window">উইন্ডো বদলান</string>
     <string name="shortcut_launcher">লঞ্চার</string>
     <string name="shortcut_arrange">উইন্ডো সাজান</string>
+
+    <!-- Plain Bluetooth HID trackpad (A2-04) -->
+    <string name="find_desk_not_answering">ডেস্ক এখনো সাড়া দিচ্ছে না</string>
+    <string name="hid_title">ব্লুটুথ ট্র্যাকপ্যাড</string>
+    <string name="hid_latin_only_note">শুধু ইংরেজি অক্ষর কাজ করে। ডেস্ক জাগলে নিজেই পূর্ণ সংযোগে যাবে।</string>
+    <string name="hid_unsupported_title">এই ফোনটি ব্লুটুথ কিবোর্ড হিসেবে কাজ করতে পারে না।</string>
+    <string name="hid_unsupported_body">আপনার ফোনের নির্মাতা এই অ্যান্ড্রয়েডে ব্লুটুথ HID সুবিধা রাখেননি।</string>
+    <string name="hid_bt_off_title">ব্লুটুথ বন্ধ আছে</string>
+    <string name="hid_bt_off_body">ডেস্ক জাগার আগে কিবোর্ড ও ট্র্যাকপ্যাড হিসেবে চালাতে ব্লুটুথ চালু করুন।</string>
+    <string name="hid_waiting_title">ব্লুটুথ সেটিংস থেকে যুক্ত করুন</string>
+    <string name="hid_waiting_body">ফোনের ব্লুটুথ সেটিংস খুলে সাধারণ কিবোর্ডের মতো আপনার কম্পিউটারের সঙ্গে যুক্ত করুন।</string>
+    <string name="hid_open_bt_settings">ব্লুটুথ সেটিংস</string>
+    <string name="hid_tap_to_connect">কিবোর্ড হিসেবে যুক্ত করতে ট্যাপ করুন</string>
+    <string name="hid_passphrase_hint">পাসফ্রেজ (লুকানো থাকবে, অক্ষর ধরে যাবে)</string>
 </resources>

@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:16Z",
+ "updated": "2026-12-19T15:20Z",
  "milestones": [
   {
    "id": "A1",
@@ -140,11 +140,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Plain Bluetooth HID combo trackpad, keys, and hidden passphrase entry before the desk wakes",
+     "started": "2026-12-19T15:17Z",
+     "finished": "2026-12-19T15:20Z",
+     "by": "gemini"
     }
    ]
   },
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:20Z",
+   "id": "A2-04",
+   "state": "done",
+   "text": "Plain Bluetooth HID combo trackpad, keys, and hidden passphrase entry before the desk wakes",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:16Z",
    "id": "A2-03",

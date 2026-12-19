@@ -13,6 +13,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,6 +21,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.DeskTab
@@ -27,13 +30,17 @@ import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.TrackpadSettings
 import com.tanziro.tigershell.desk.TransportKind
 import com.tanziro.tigershell.desk.TypingHistory
+import com.tanziro.tigershell.link.BluetoothHidController
 import com.tanziro.tigershell.link.BluetoothPermissions
 import com.tanziro.tigershell.link.DeskInputSender
 import com.tanziro.tigershell.link.LocalNetworkPermission
 import com.tanziro.tigershell.link.kde.PairingHandler
 import com.tanziro.tigershell.service.BackgroundHelper
 import com.tanziro.tigershell.service.DeskLinkService
+import com.tanziro.tigershell.ui.kit.TigerButton
+import com.tanziro.tigershell.ui.kit.TigerButtonStyle
 import com.tanziro.tigershell.ui.screens.FindDeskScreen
+import com.tanziro.tigershell.ui.screens.PlainBluetoothScreen
 import com.tanziro.tigershell.ui.screens.TigerShellRoot
 import com.tanziro.tigershell.ui.theme.TigerTheme
 import kotlinx.coroutines.launch
@@ -76,6 +83,7 @@ class MainActivity : AppCompatActivity() {
             val inputSender = remember(deskFinder) {
                 DeskInputSender { deskFinder.activeConnection() }
             }
+            val hidController = remember { BluetoothHidController(this@MainActivity) }
             val deskIsWifiOnly by deskFinder.deskIsWifiOnly.collectAsStateWithLifecycle()
             val scope = rememberCoroutineScope()
 
@@ -115,11 +123,16 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             var showFindDesk by rememberSaveable { mutableStateOf(activeDesk == null) }
+            var showPlainBluetooth by rememberSaveable { mutableStateOf(false) }
             var manuallyOpenedFindDesk by rememberSaveable { mutableStateOf(false) }
 
             LaunchedEffect(activeDesk?.deviceId) {
-                if (activeDesk != null && !manuallyOpenedFindDesk) {
-                    showFindDesk = false
+                if (activeDesk != null) {
+                    // Moves to the full link by itself when the desk appears
+                    showPlainBluetooth = false
+                    if (!manuallyOpenedFindDesk) {
+                        showFindDesk = false
+                    }
                 }
             }
 
@@ -155,7 +168,17 @@ class MainActivity : AppCompatActivity() {
             }
 
             TigerTheme(spec = themeSpec, textScale = textScale) {
-                if (showFindDesk) {
+                if (showPlainBluetooth) {
+                    PlainBluetoothScreen(
+                        controller = hidController,
+                        trackpadSettings = trackpadSettings,
+                        onUpdateTrackpadSettings = { updated ->
+                            scope.launch { themeRepo.setTrackpadSettings(updated) }
+                        },
+                        onRequestBluetoothPermission = requestBluetooth,
+                        onBack = { showPlainBluetooth = false },
+                    )
+                } else if (showFindDesk) {
                     FindDeskScreen(
                         desks = desks,
                         needsLocalNetworkPermission = needsLocalNet,
@@ -188,6 +211,15 @@ class MainActivity : AppCompatActivity() {
                             showFindDesk = false
                         },
                         lookingOverBluetoothToo = hasBluetooth,
+                        extraBottomAction = {
+                            TigerButton(
+                                text = stringResource(R.string.find_desk_not_answering),
+                                onClick = { showPlainBluetooth = true },
+                                style = TigerButtonStyle.Quiet,
+                                leadingIcon = R.drawable.ic_bluetooth,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        },
                     )
                 } else {
                     TigerShellRoot(

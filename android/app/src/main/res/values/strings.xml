@@ -182,4 +182,18 @@
     <string name="shortcut_switch_window">Switch window</string>
     <string name="shortcut_launcher">Launcher</string>
     <string name="shortcut_arrange">Arrange</string>
+
+    <!-- Plain Bluetooth HID trackpad (A2-04) -->
+    <string name="find_desk_not_answering">The desk isn\'t answering yet</string>
+    <string name="hid_title">Bluetooth trackpad</string>
+    <string name="hid_latin_only_note">Latin letters only. Moves to the full link when the desk wakes.</string>
+    <string name="hid_unsupported_title">This phone can\'t act as a Bluetooth keyboard.</string>
+    <string name="hid_unsupported_body">Your phone maker left Bluetooth HID support out of this Android build.</string>
+    <string name="hid_bt_off_title">Bluetooth is off</string>
+    <string name="hid_bt_off_body">Turn on Bluetooth to use this phone as a keyboard and trackpad before the desk is awake.</string>
+    <string name="hid_waiting_title">Pair from Bluetooth settings</string>
+    <string name="hid_waiting_body">Open your phone\'s Bluetooth settings and pair with your computer like any ordinary keyboard.</string>
+    <string name="hid_open_bt_settings">Bluetooth settings</string>
+    <string name="hid_tap_to_connect">Tap to connect as keyboard</string>
+    <string name="hid_passphrase_hint">Passphrase (hidden, sent key by key)</string>
 </resources>
