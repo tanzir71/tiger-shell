@@ -215,8 +215,8 @@
       "xray",
       "shortcut"
      ],
-     "status": "done",
-     "note": "Place a line at an idle terminal prompt and read it before pressing Enter",
+     "status": "tested",
+     "note": "Real interactive Zsh prompt received lines without running them",
      "started": "2026-12-19T14:24Z",
      "finished": "2026-12-19T14:25Z",
      "by": "codex"
@@ -1034,6 +1034,13 @@
  "log": [
   {
    "at": "2026-12-19T18:27Z",
+   "id": "M2-05",
+   "state": "tested",
+   "text": "Real interactive Zsh prompt received lines without running them",
+   "by": "codex"
+  },
+  {
+   "at": "2026-12-19T18:27Z",
    "id": "M2-04",
    "state": "tested",
    "text": "Service and windows ran under systemd user units through setup, undo and theme changes",
@@ -1583,13 +1590,6 @@
    "id": "M1-01",
    "state": "done",
    "text": "See the desk, X-ray, Toolbox, Watch and Shortcut on the home page",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:02Z",
-   "id": "M0-02",
-   "state": "done",
-   "text": "Follow each push on the live roadmap",
    "by": "codex"
   }
  ]
