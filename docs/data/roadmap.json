@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:18Z",
+ "updated": "2026-12-19T14:20Z",
  "milestones": [
   {
    "id": "M0",
@@ -176,11 +176,11 @@
      "feature": [
       "xray"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Desktop controls share one list, with undo, battery status, quiet mode and night light",
+     "started": "2026-12-19T14:19Z",
+     "finished": "2026-12-19T14:20Z",
+     "by": "codex"
     },
     {
      "id": "M2-03",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:20Z",
+   "id": "M2-02",
+   "state": "done",
+   "text": "Desktop controls share one list, with undo, battery status, quiet mode and night light",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:18Z",
    "id": "M2-01",

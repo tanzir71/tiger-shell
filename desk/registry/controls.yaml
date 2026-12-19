@@ -243,3 +243,38 @@
   explain: Turns off and starts again.
   touches: This computer
   admin: false
+# upower(1), --show-info. The display device combines batteries on laptops with two.
+- id: power.battery
+  title: Battery
+  words: [charge, power, remaining]
+  kind: action
+  set: "upower --show-info /org/freedesktop/UPower/devices/DisplayDevice"
+  explain: Shows the charge and the estimated time left.
+  touches: Nothing
+  admin: false
+# busctl(1), get-property and call. Plasma exposes a toggle, so read before changing it.
+- id: notifications.quiet
+  title: Do not disturb
+  words: [quiet, silence, notifications, focus]
+  kind: switch
+  get: "busctl --user get-property org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.Notifications Inhibited"
+  on_value: "b true"
+  set: "busctl --user call org.kde.kglobalaccel /component/plasmashell org.kde.kglobalaccel.Component invokeShortcut s {value}"
+  values: {"on": "toggle do not disturb", "off": "toggle do not disturb"}
+  undo: "busctl --user call org.kde.kglobalaccel /component/plasmashell org.kde.kglobalaccel.Component invokeShortcut s {before}"
+  explain: Keeps ordinary notifications quiet. Urgent ones can still appear.
+  touches: Notifications in this session
+  admin: false
+# kreadconfig6 --help, kwriteconfig6 --help. KWin watches NightColor/Active in kwinrc.
+- id: screen.night
+  title: Night light
+  words: [warm, evening, blue light, colour]
+  kind: switch
+  get: "kreadconfig6 --file kwinrc --group NightColor --key Active --default false"
+  on_value: "true"
+  set: "kwriteconfig6 --notify --file kwinrc --group NightColor --key Active --type bool {value}"
+  values: {"on": "true", "off": "false"}
+  undo: "kwriteconfig6 --notify --file kwinrc --group NightColor --key Active --type bool {before}"
+  explain: Uses the warmer screen colours and schedule you chose in Plasma.
+  touches: This screen
+  admin: false

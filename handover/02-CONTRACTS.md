@@ -40,6 +40,8 @@ Everything a person can switch or run is one entry. The control centre, launcher
 
 An `on_value` that starts with `!` means on when that text is absent. `{before}` is whatever would restore the state `get` reported, in the same form as `{value}`. `range` adds `min`, `max`, `step`, `unit`. `choice` adds `options: [{id, title}]`. `action` has only `set`. Placeholders are always in braces. Values are passed as separate arguments, never pasted into a shell string. A command starting with `desk ` is run inside the service.
 
+`power.battery` reads the combined battery state. `notifications.quiet` is Do not disturb. `screen.night` enables Plasma's night light schedule. Switch values are `on` and `off`. For a control that needs a named device, the `Set` value can be a JSON object with `value` and the required `network`, `vpn` or `card`. A single name is enough for an action. History in `~/.local/share/tigershell/history.json` records `what` (control id), `from`, `to`, `when` (UTC) and optional `context` for the selected device. Commands always come from the registry, including on undo.
+
 ## The `desk` command
 
 ```

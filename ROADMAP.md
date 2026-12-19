@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 12 of 65 built
+## The desk: 13 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -31,14 +31,14 @@ Landing page, this roadmap, downloads, manual and the tool finder.
 | M1-08 Every page on a phone | Built | Phone layouts bring the part of each screen you are reading about into view |
 | M1-09 Finishing touches | Built | Shared links now show a desk preview and broken links lead back to the site |
 
-### M2 The core (1 of 6)
+### M2 The core (2 of 6)
 
 The parts under the desk that everything else uses.
 
 | Item | State | Note |
 |---|---|---|
 | M2-01 Project layout and installer | Built | Added the Kali installer, desktop service units and private settings storage |
-| M2-02 One list of settings and commands | Planned |  |
+| M2-02 One list of settings and commands | Built | Desktop controls share one list, with undo, battery status, quiet mode and night light |
 | M2-03 The desk command | Planned |  |
 | M2-04 The background service | Planned |  |
 | M2-05 Commands land in the terminal, never run | Planned |  |
