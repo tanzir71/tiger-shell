@@ -49,9 +49,7 @@ def _folder(title):
 
 
 def state():
-    current = next((w for w in front.state()["recent"] if w["resourceClass"].casefold()
-                    not in {"", "plasmashell", "org.kde.plasmashell", "io.github.tanzir71.tigershell.ui",
-                            "tiger shell"}), {})
+    current = front.behind_panel()
     name = current.get("resourceClass", "").casefold().removesuffix(".desktop").split(".")[-1]
     if name == "firefox-esr":
         name = "firefox"

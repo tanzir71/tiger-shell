@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "io.github.tanzir71.tigershell.island",
+    "Name": "Nabbit",
+    "Description": "Find and pin text on this workspace.",
+    "Icon": "edit-paste",
+    "Version": "1.0",
+    "License": "GPL-3.0-or-later",
+    "Category": "System"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

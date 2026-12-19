@@ -19,6 +19,14 @@ _PRIVATE = {"x-kde-passwordmanagerhint", "application/x-kde-passwordmanagerhint"
 _LIMIT = 16 * 1024 * 1024
 
 
+async def public_types():
+    """Check the offer before reading data, including hints from non-KDE password managers."""
+    types = (await _clipboard("wl-paste", "--list-types")).splitlines()
+    if any(t.lower() in _PRIVATE or "passwordmanager" in t.lower() for t in types):
+        raise ControlError("The clipboard holds a secret. Clear it before sending text.", 1)
+    return types
+
+
 def _read_pipe(fd, remaining):
     deadline = monotonic() + 5
     try:
@@ -53,9 +61,7 @@ class Typing:
     async def _snapshot(self):
         keyboard = self.keyboard
         revision = keyboard.revision
-        types = (await _clipboard("wl-paste", "--list-types")).splitlines()
-        if any(t.lower() in _PRIVATE or "passwordmanager" in t.lower() for t in types):
-            raise ControlError("The clipboard holds a secret. Clear it before sending text.", 1)
+        types = await public_types()
         saved = {}
         remaining = _LIMIT
         for mime in dict.fromkeys(types):

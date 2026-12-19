@@ -46,7 +46,7 @@ apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-t
     qdbus-qt6 pkexec python3-pil python3-pyside6.qtquick python3-pyside6.qtqml python3-pyside6.qtdbus \
     python3-pyside6.qtsvg python3-pyside6.qtquickcontrols2 qml6-module-org-kde-layershell \
     qml6-module-qtquick-window qml6-module-qtquick-effects qml6-module-qtqml qml6-module-qtqml-workerscript \
-    network-manager iw bluez wireplumber brightnessctl upower
+    network-manager iw bluez wireplumber brightnessctl upower qml6-module-qtqml-models
 
 install -d "$lib" "$share" "$units"
 install -m 0644 /dev/null "$lib/.checkout-install"

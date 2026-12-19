@@ -6,6 +6,24 @@ from ..controls import ControlError
 
 _recent = deque(maxlen=10)
 _activation = asyncio.Event()
+_PANELS = {"", "plasmashell", "org.kde.plasmashell", "tiger shell", "io.github.tanzir71.tigershell.ui"}
+
+
+def behind_panel():
+    return next((w for w in _recent if w["resourceClass"].casefold() not in _PANELS), {})
+
+
+async def return_to(pid):
+    """Wait for the panel to give focus back. Never paste into a different application."""
+    try:
+        async with asyncio.timeout(1):
+            while _recent and _recent[0]["resourceClass"].casefold() in _PANELS:
+                _activation.clear()
+                await _activation.wait()
+    except TimeoutError:
+        raise ControlError("Click the destination window and open the clipboard again.", 1) from None
+    if not pid or state()["pid"] != pid:
+        raise ControlError("The destination changed. Select the window and try again.", 1)
 
 
 async def leave_launcher():

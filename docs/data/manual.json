@@ -186,7 +186,7 @@
      "title": "The clipboard in the bar",
      "summary": "Find, pin and paste what you copied.",
      "item": "M4-05",
-     "written": false
+     "written": true
     },
     {
      "slug": "slate",

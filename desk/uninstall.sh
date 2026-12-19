@@ -43,7 +43,7 @@ rm -rf -- /usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.{stick,islan
 rm -f -- /usr/share/plasma/tigershell/Desk.qml
 rm -rf -- /usr/share/fonts/truetype/tigershell
 rm -f -- /usr/share/applications/io.github.tanzir71.tigershell.{toolbox,watch,ingle,slate,vault,phone}.desktop
-rm -f -- /usr/share/kglobalaccel/io.github.tanzir71.tigershell.launcher.desktop
+rm -f -- /usr/share/kglobalaccel/io.github.tanzir71.tigershell.{launcher,clips}.desktop
 rm -f -- /usr/share/icons/hicolor/scalable/apps/tiger-shell.svg
 rm -rf -- /usr/share/icons/TigerShell{,-Light}
 rm -f -- /usr/share/icons/hicolor/256x256/apps/tiger-{toolbox,watch,ingle,slate,phone}.png

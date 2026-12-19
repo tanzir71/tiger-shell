@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:03Z",
+ "updated": "2026-12-19T15:07Z",
  "milestones": [
   {
    "id": "M0",
@@ -408,11 +408,11 @@
      "summary": "What you copied, sorted by the work you are doing.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Search, pin and paste text from the clipboard on each workspace",
+     "started": "2026-12-19T15:04Z",
+     "finished": "2026-12-19T15:07Z",
+     "by": "codex"
     },
     {
      "id": "M4-06",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:07Z",
+   "id": "M4-05",
+   "state": "done",
+   "text": "Search, pin and paste text from the clipboard on each workspace",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T15:03Z",
    "id": "M4-04",

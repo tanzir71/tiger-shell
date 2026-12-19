@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The clipboard in the bar | Tiger Shell</title>
+  <meta name="description" content="Find text you copied on this workspace, pin it and paste it into the window in front.">
+  <meta property="og:title" content="Clipboard">
+  <meta property="og:description" content="Find text you copied on this workspace, pin it and paste it into the window in front.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/clipboard/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="clipboard">
+        <h1>The clipboard in the bar</h1>
+        <p class="lead">Copy a line of text. The middle of the bar shows the name of your workspace and how many text clips you have there. Press Meta and V to open the list.</p>
+        <h2>Find something you copied</h2>
+        <p>Choose the workspace where you copied the text. Open the clipboard and type a few words. Use the arrows to move through matches. Pinned clips come first, then the newest copies.</p>
+        <p>The list starts with text copied while Tiger Shell is running. Older entries without a known workspace stay in Plasma’s clipboard history.</p>
+        <h2>Paste into a window</h2>
+        <ol>
+          <li>Click where you want the text to go.</li>
+          <li>Press Meta and V. Find the clip and press Enter.</li>
+          <li>If Plasma asks for keyboard access, check the app name before you approve. The desk uses this access to press the paste shortcut.</li>
+        </ol>
+        <p>The previous clipboard contents come back after a second. Choose <strong>Copy</strong> instead if you want the selected text to stay on the clipboard. Terminal accepts a single line and waits for you to press Enter.</p>
+        <h2>Pin or remove a clip</h2>
+        <p>Select a clip and choose Pin to keep it near the top. Unpin returns it to date order. Pins follow Plasma’s history: clearing the history removes the clips and their pins.</p>
+        <p>Choose Remove, or focus the list and press Delete. This removes the entry from Plasma too. While typing in the search box, Delete edits your search.</p>
+        <aside class="note"><strong>Keep passwords private</strong>Plasma leaves out text marked secret by a password manager. A password copied as ordinary text can still enter history. Remove it and use your password manager’s fill button next time.</aside>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>
