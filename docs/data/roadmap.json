@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T23:50Z",
+ "updated": "2026-12-19T23:51Z",
  "milestones": [
   {
    "id": "M0",
@@ -928,8 +928,8 @@
      "feature": [
       "loadouts"
      ],
-     "status": "todo",
-     "note": "",
+     "status": "blocked",
+     "note": "Needs hardware: the built ISO on a USB stick and three computers of different makes, one with Wi-Fi that Kali finds hard. Unblock: run the brief there (start, set up saving, work, Save and eject, start on the next; pull the stick out while working; Secure Boot on and off, then replace the manual's 'may need to be off' in make-the-stick with what was seen). Do issue 36's checks on the same stick: password-free root, ss -ltnup with everything on, swap, read-only probing, LVM and RAID.",
      "started": "",
      "finished": "",
      "by": ""
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T23:51Z",
+   "id": "M9-08",
+   "state": "blocked",
+   "text": "Needs hardware: the built ISO on a USB stick and three computers of different makes, one with Wi-Fi that Kali finds hard. Unblock: run the brief there (start, set up saving, work, Save and eject, start on the next; pull the stick out while working; Secure Boot on and off, then replace the manual's 'may need to be off' in make-the-stick with what was seen). Do issue 36's checks on the same stick: password-free root, ss -ltnup with everything on, swap, read-only probing, LVM and RAID.",
+   "by": ""
+  },
   {
    "at": "2026-12-19T23:50Z",
    "id": "M3-01",
@@ -1583,13 +1590,6 @@
    "id": "M3-07",
    "state": "done",
    "text": "Change the whole desk with one command and choose separately whether to update the login screen",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:44Z",
-   "id": "M3-06",
-   "state": "done",
-   "text": "Weave a wallpaper from this stick and keep it at the size of your screen",
    "by": "codex"
   }
  ]
