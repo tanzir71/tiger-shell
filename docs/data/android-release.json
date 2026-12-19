@@ -3,8 +3,8 @@
  "available": false,
  "version": "",
  "date": "",
- "size": "About 15 MB",
+ "size": "About 6 MB",
  "url": "",
  "sha256": "",
- "notes": ""
+ "notes": "Signed, shrunk release APK is built automatically by .github/workflows/android-release.yml on an android-v* tag."
 }

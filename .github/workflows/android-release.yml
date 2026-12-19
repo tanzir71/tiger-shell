@@ -1,0 +1,144 @@
+name: Android Release APK
+
+on:
+  push:
+    tags:
+      - "android-v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (for example android-v0.1.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Resolve release version
+        id: version
+        shell: bash
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          VERSION="${TAG#android-v}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Decode signing keystore
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "Missing ANDROID_KEYSTORE_BASE64 repository secret." >&2
+            exit 1
+          fi
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+
+      - name: Build signed shrunk APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/release.keystore
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          ./gradlew :app:assembleRelease \
+            -PtigerVersionName="${{ steps.version.outputs.version }}" \
+            -PtigerVersionCode="${{ github.run_number }}"
+
+      - name: Verify APK size and compute SHA-256
+        id: artifact
+        shell: bash
+        run: |
+          APK_SRC="android/app/build/outputs/apk/release/app-release.apk"
+          APK_NAME="tiger-shell-${{ steps.version.outputs.version }}.apk"
+          cp "$APK_SRC" "$RUNNER_TEMP/$APK_NAME"
+
+          SIZE_BYTES=$(stat -c%s "$RUNNER_TEMP/$APK_NAME")
+          MAX_BYTES=15728640
+          echo "Release APK size: $SIZE_BYTES bytes"
+          if [ "$SIZE_BYTES" -gt "$MAX_BYTES" ]; then
+            echo "APK exceeds 15 MB limit ($SIZE_BYTES > $MAX_BYTES)" >&2
+            exit 1
+          fi
+
+          SIZE_MB=$(awk "BEGIN { printf \"%.1f MB\", $SIZE_BYTES / 1048576 }")
+          SHA256=$(sha256sum "$RUNNER_TEMP/$APK_NAME" | awk '{print $1}')
+          printf '%s  %s\n' "$SHA256" "$APK_NAME" > "$RUNNER_TEMP/$APK_NAME.sha256"
+
+          echo "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"
+          echo "apk_path=$RUNNER_TEMP/$APK_NAME" >> "$GITHUB_OUTPUT"
+          echo "sha_path=$RUNNER_TEMP/$APK_NAME.sha256" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+          echo "size_label=$SIZE_MB" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          APK="${{ steps.artifact.outputs.apk_path }}"
+          SHA="${{ steps.artifact.outputs.sha_path }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" "$SHA" --clobber
+          else
+            gh release create "$TAG" "$APK" "$SHA" \
+              --title "Tiger Shell for Android ${{ steps.version.outputs.version }}" \
+              --notes "Signed release APK (${{ steps.artifact.outputs.size_label }}). SHA-256: \`${{ steps.artifact.outputs.sha256 }}\`"
+          fi
+
+      - name: Verify download URL and update docs/data/android-release.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://github.com/${{ github.repository }}/releases/download/${{ steps.version.outputs.tag }}/${{ steps.artifact.outputs.apk_name }}"
+          curl -fsSLI "$URL" >/dev/null
+
+          python3 - <<'PY'
+          import json
+          path = "docs/data/android-release.json"
+          data = {
+              "schema": 1,
+              "available": True,
+              "version": "${{ steps.version.outputs.version }}",
+              "date": "${{ steps.version.outputs.date }}",
+              "size": "${{ steps.artifact.outputs.size_label }}",
+              "url": "https://github.com/${{ github.repository }}/releases/download/${{ steps.version.outputs.tag }}/${{ steps.artifact.outputs.apk_name }}",
+              "sha256": "${{ steps.artifact.outputs.sha256 }}",
+              "notes": "Signed, shrunk Android APK (Android 9 or newer).",
+          }
+          with open(path, "w", encoding="utf-8", newline="\n") as f:
+              json.dump(data, f, ensure_ascii=False, indent=1)
+              f.write("\n")
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          git add docs/data/android-release.json
+          if ! git diff --cached --quiet; then
+            git commit -m "A5-04: Publish Android release ${{ steps.version.outputs.version }}"
+            git push origin HEAD:main
+          fi
+
+      - name: Remove temporary keystore
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/release.keystore"

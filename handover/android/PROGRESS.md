@@ -56,7 +56,7 @@ The parts that make it feel done.
 | A5-01 Larger text with two fingers | Built | Two-finger pinch text and row scaling from 85% to 160% on all screens except the trackpad |
 | A5-02 Settings and paired desks | Built | Settings screen with per-desk bidirectional switches, Forget desk, theme, trackpad tuning, language, and licences |
 | A5-03 Bangla and English | Built | Bangla and English strings in parity, localized digits and units, per-app language persistence, and 1.5x line height |
-| A5-04 A file you can install | Planned |  |
+| A5-04 A file you can install | Paused | Release workflow and reproducible 5.81 MB shrunk APK build are ready; add GitHub signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD) and push tag android-v0.1.0 to publish and set available to true |
 
 ### A6 Test and fix (0 of 4)
 

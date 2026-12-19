@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:53Z",
+ "updated": "2026-12-19T16:02Z",
  "milestones": [
   {
    "id": "A1",
@@ -303,11 +303,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
+     "status": "blocked",
+     "note": "Release workflow and reproducible 5.81 MB shrunk APK build are ready; add GitHub signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD) and push tag android-v0.1.0 to publish and set available to true",
+     "started": "2026-12-19T15:53Z",
      "finished": "",
-     "by": ""
+     "by": "gemini"
     }
    ]
   },
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T16:02Z",
+   "id": "A5-04",
+   "state": "blocked",
+   "text": "Release workflow and reproducible 5.81 MB shrunk APK build are ready; add GitHub signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD) and push tag android-v0.1.0 to publish and set available to true",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:53Z",
    "id": "A5-03",
