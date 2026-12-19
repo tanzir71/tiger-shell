@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 59 of 65 built
+## The desk: 60 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -125,7 +125,7 @@ Everything above, on one USB stick that starts any PC.
 | M8-06 The manual, offline | Built | Open Help from the tiger menu to search and read all 32 manual pages without a connection. |
 | M8-07 Signed downloads | Built | Prepare signed downloads and a torrent, then show the release only after every public file has been verified. No image is out yet. |
 
-### M9 Test and fix (3 of 9)
+### M9 Test and fix (4 of 9)
 
 Nothing was tested on the way here. All of it happens now.
 
@@ -134,7 +134,7 @@ Nothing was tested on the way here. All of it happens now.
 | M9-01 The website, everywhere | Tested | Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali. |
 | M9-02 The desk on real Kali | Built | Tested on Kali with Plasma: install, every key and window, setup undo that brings back your colours and wallpaper, and a clean uninstall |
 | M9-03 Every theme, every screen | Built | Every desk window checked in all four themes at 1280 by 720, 1920 by 1080 and 150% text, and every screen compared with its picture. The launcher now shows its search results, Copy buttons and pasting finished words no longer time out, and the dock, popups, control centre, login and start menu sit closer to the pictures. What is left is listed in issues #24 to #31. |
-| M9-04 Bangla and English into every app | Building now | Typing test written (tests/type-qa.sh, tests/type-clip.py) and passing 24 of 24: Bangla, English and mixed lines into Konsole, Kate, Firefox and VS Code from desk type and from a Nabbit clip, old clipboard back each time. Results and how to run in tests/TYPING.md. Next: Slate and Ingle packages (being built with tools/slate and tools/ingle in tigershell-packages:all), add them to the test, then ship. |
+| M9-04 Bangla and English into every app | Built | Bangla, English and mixed lines now go into Konsole, Kate, Firefox and VS Code whole, from finished speech words and from a Nabbit clip, and the clipboard you had comes back each time. Launcher results also rank closer to the picture: nmap shows for what is on my network. Slate, Ingle, the phone and the microphone get checked on real hardware. |
 | M9-05 Phone and desk together | Planned |  |
 | M9-06 Memory and battery | Planned |  |
 | M9-07 Security review | Planned |  |

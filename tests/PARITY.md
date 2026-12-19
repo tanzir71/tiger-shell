@@ -94,7 +94,8 @@ terminal prompt.
 | Dock: top too tight, sides too wide (owner) | Plasma's task manager makes each task as wide as the dock is high, and Kirigami rounds icon slots down to 48 | Owner's choice: keep Plasma's task manager with smaller tiles. The 48 px dock picture holds a 44 tile; the dock is 58 high with 5 above and below the icon slot, so tiles sit 7 below its top and 14 apart; the running dot is on whole pixels, clear of the edge | `desk/icons/build.py` `DOCK_TILE`, `themes/build.py` `DOCK`, `plasma/layout` |
 | The launcher showed "No matches" for every search, on the real desk as well as in the pictures | A list from the bus reaches QML as a sequence, and `Array.isArray` is false for it; the launcher threw the reply away. Round 6's first guess (stop words) was wrong | `Array.from` on any reply with a length. Checked in a session: 11 results for 1.3's words | `desk/ui/Launcher.qml` |
 | Toolbox rows cut the description at 150% on 1280 x 720 | One line, elided | Up to two lines; the row grows | `desk/ui/Toolbox.qml` |
-| Launcher tools that tie were listed by name ("0trace", "above") | No order inside a kind | Easiest first, tools that only support others last; written into the contract | `desk/tigershell/find.py`, `02-CONTRACTS.md` |
+| Launcher tools that tie were listed by name ("0trace", "above"); nmap fell out of the first four | No order inside a kind | Words in a result's own name or description first, then easiest first, tools that only support others last; written into the contract | `desk/tigershell/find.py`, `02-CONTRACTS.md` |
+| Launcher groups 36 apart where 1.3 has 40 (same 42 row pitch, same text sizes at 100%) | | 4 more above each section label after Best match | `desk/ui/Launcher.qml` |
 
 Checked in the pictures of 20 December: Padma's terminal is white and Neel's navy after a theme change, Dolphin's
 place icons and the bar glyphs follow each theme, the tiger mark has only solid pixels, the login shows one
@@ -150,7 +151,7 @@ issue line when its fix is checked in a picture.
 | 10 | Cheat-sheet handle: fixed in round 6 (grey, 4 above the edge) | check | desk 1.1 #48 |
 | 11 | No app name in the bar while our own windows are in front; 1.3 shows "Desk" | FIX | desk 1.3 #1 |
 | 12 | `desk xray` did not open the X-ray panel inside the session grab | investigate | desk 1.2 |
-| 13 | Launcher: results show since round 6, and tools that tie go easiest first (`find.py`, `02-CONTRACTS.md` "Search results"): 1.3's words give arp-scan, Exploit Database, Netdiscover, netmask, where 1.3 has nmap (level 2) and arp-scan. A closer match needs better job data for "network", not ranking. Search glyph 16 (14), recipe results should use the Toolbox tile, the preview's facts line needs its icons and "Only looks" in state.ok; "Also" grouping | FIX / decision | desk 1.3 |
+| 13 | Launcher: results show since round 6. "what is on my network" keeps one word, "network", which 127 tools hold through their jobs; ties now go to results with the words in their own name or description, then easiest first, so the tools read arp-scan, netmask, Nmap, Wireshark (1.3: nmap, arp-scan). The best match is Wi-Fi until a network is marked as yours, because the Map my network recipe is for marked networks only. Compare the launcher with the 100% shot: at 150% its rows grow with the text, as they should. Search glyph 16 (14), recipe results should use the Toolbox tile, the preview's facts line needs its icons and "Only looks" in state.ok; "Also" grouping | FIX / decision | desk 1.3 |
 | 14 | Window titles in one colour ("desk — Konsole"); Files' column header and places sections | filed #27 | desk 1.1 |
 
 ### Popups

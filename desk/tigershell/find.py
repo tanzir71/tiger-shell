@@ -52,7 +52,8 @@ class Entry:
     path: Path | None = None
     window: str = ""
     mine_only: bool = False
-    # Ties within a kind: easiest first, as in the Toolbox. Tools that only support others go last.
+    # Ties within a kind, after results that hold the words in their own name or description: easiest
+    # first, as in the Toolbox. Tools that only support others go last.
     level: int = 0
 
     def public(self, score):
@@ -177,6 +178,8 @@ class Index:
         self.entries = {}
         self.names = {}
         self.tokens = defaultdict(set)
+        # Words in a result's own name and description, as opposed to the jobs it is listed under.
+        self.own = defaultdict(set)
         self.grams = defaultdict(set)
         self.phrases = defaultdict(set)
         self.fallbacks = {}
@@ -208,6 +211,9 @@ class Index:
         for word in normal(" ".join((item.title, item.id.partition(":")[2], item.text, item.words))).split():
             if word not in STOP:
                 self.tokens[word].add(item.id)
+        for word in normal(" ".join((item.title, item.id.partition(":")[2], item.text))).split():
+            if word not in STOP:
+                self.own[word].add(item.id)
         for gram in _grams(name):
             self.grams[gram].add(item.id)
 
@@ -219,9 +225,11 @@ class Index:
             return []
         terms = set(key.split()) - STOP
         scores = {}
+        own = set()
         if terms:
             matches = set.intersection(*(self.tokens.get(term, set()) for term in terms))
             scores.update(dict.fromkeys(matches, .7))
+            own = set.intersection(*(self.own.get(term, set()) for term in terms))
         for phrase, targets in self.phrases.items():
             if " " + phrase + " " in " " + key + " ":
                 for target in targets:
@@ -240,8 +248,8 @@ class Index:
             scores = {id: score for id, score in scores.items() if not self.entries[id].mine_only}
         if not scores:
             return []
-        order = lambda id: (-scores[id], KINDS.index(self.entries[id].kind), self.entries[id].level,
-                            self.names[id], id)
+        order = lambda id: (-scores[id], KINDS.index(self.entries[id].kind), id not in own,
+                            self.entries[id].level, self.names[id], id)
         ranked = sorted(scores, key=order)
         chosen = [ranked[0]]
         for kind in KINDS:

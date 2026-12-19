@@ -59,7 +59,7 @@ Found and fixed on the way:
 
 | What | Why | Where it gets checked |
 |---|---|---|
-| Slate and Ingle | Being built from their pinned commits (`tools/slate`, `tools/ingle`) for the first time in this test image | This file, once their packages are in the image |
+| Slate and Ingle | Their packages were still building from the pinned commits when M9-04 shipped (`bash tools/slate/build.sh` and `tools/ingle/build.sh` in `tigershell-packages:all`; that image runs as a normal user, so give pnpm a writable home: `corepack enable --install-directory /tmp/bin` and put `/tmp/bin` first on `PATH`). Recheck: install both packages into a copy of `tiger-qa:editors` and add a block to `tests/type-qa.sh` for each. Slate saves a sheet opened as `slate ~/Notes/Typing.md` to that file; Ingle is a browser, so read its page title as the Firefox block does | Next run of this file's test |
 | From speech | SayDraft needs a microphone and its speech model. Its words go through the same `Type` request (`desk/tigershell/areas/speech.py`), which the table covers | On a laptop with a microphone (M9-08) |
 | From the phone | The phone types through KDE Connect's remote input plugin, not through `Type` | With a paired phone (M9-05) |
 | How Bangla looks | The test compares text, not pixels. Qt falls back to Noto Sans Bengali and shapes conjuncts; look at them in each app on real hardware | M9-08 |

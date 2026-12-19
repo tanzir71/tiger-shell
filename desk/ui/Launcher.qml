@@ -156,7 +156,9 @@ Kit.Panel {
                 width: list.width
                 Words {
                     x: 10
-                    height: visible ? Kit.Theme.rowHeight + 4 : 0
+                    // 1.3 leaves 4 more above each group after the first.
+                    topPadding: result.index === 0 ? 0 : 4
+                    height: visible ? Kit.Theme.rowHeight + 4 + topPadding : 0
                     visible: result.index < 2 || root.results[result.index - 1]?.kind !== result.modelData.kind
                     text: result.index === 0 ? "Best match" : result.modelData.kind + "s"
                     font.pixelSize: Kit.Theme.caption

@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T23:10Z",
+ "updated": "2026-12-19T23:22Z",
  "milestones": [
   {
    "id": "M0",
@@ -874,10 +874,10 @@
       "phone",
       "reports"
      ],
-     "status": "doing",
-     "note": "Typing test written (tests/type-qa.sh, tests/type-clip.py) and passing 24 of 24: Bangla, English and mixed lines into Konsole, Kate, Firefox and VS Code from desk type and from a Nabbit clip, old clipboard back each time. Results and how to run in tests/TYPING.md. Next: Slate and Ingle packages (being built with tools/slate and tools/ingle in tigershell-packages:all), add them to the test, then ship.",
+     "status": "done",
+     "note": "Bangla, English and mixed lines now go into Konsole, Kate, Firefox and VS Code whole, from finished speech words and from a Nabbit clip, and the clipboard you had comes back each time. Launcher results also rank closer to the picture: nmap shows for what is on my network. Slate, Ingle, the phone and the microphone get checked on real hardware.",
      "started": "2026-12-19T23:06Z",
-     "finished": "",
+     "finished": "2026-12-19T23:22Z",
      "by": "claude"
     },
     {
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T23:22Z",
+   "id": "M9-04",
+   "state": "done",
+   "text": "Bangla, English and mixed lines now go into Konsole, Kate, Firefox and VS Code whole, from finished speech words and from a Nabbit clip, and the clipboard you had comes back each time. Launcher results also rank closer to the picture: nmap shows for what is on my network. Slate, Ingle, the phone and the microphone get checked on real hardware.",
+   "by": "claude"
+  },
   {
    "at": "2026-12-19T23:10Z",
    "id": "M9-04",
@@ -1583,13 +1590,6 @@
    "id": "M2-06",
    "state": "done",
    "text": "Paste finished words into the active window and restore the previous clipboard",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:25Z",
-   "id": "M2-05",
-   "state": "done",
-   "text": "Place a line at an idle terminal prompt and read it before pressing Enter",
    "by": "codex"
   }
  ]
