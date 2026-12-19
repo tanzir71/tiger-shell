@@ -8,6 +8,7 @@ build/
 *.iso
 *.img
 *.AppImage
+desk/wallpapers/weave
 image/work/
 image/output/
 tools/work/

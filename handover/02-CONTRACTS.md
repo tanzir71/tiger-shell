@@ -27,6 +27,8 @@ The icon theme is `TigerShell` for dark themes and `TigerShell-Light` for Padma.
 
 SDDM and Plymouth both use the theme name `tiger-shell`. The SDDM `theme.conf` group `General` holds `Background` (an absolute wallpaper path), `Surface`, `Raised`, `Text`, `Secondary`, `Accent`, `OnAccent`, `Warning` and `Session=plasma.desktop`. Plymouth uses the supplied 128 px tiger mark as `tiger-shell.png`. Locking the session uses Plasma's own greeter and `kscreenlockerrc`.
 
+`wallpaper.picture(choice, theme, palette)` returns a supplied JPEG or a private PNG in `wallpapers/` in the state folder. `mine` uses the current theme's recipe and primary display size. Build `wallpapers/weave.c` beside `delta.c` with `cc -O3 -ffast-math -fopenmp ... -lpng -lm` and install it as `/usr/lib/tigershell/weave`.
+
 ## The list of controls: `desk/registry/controls.yaml`
 
 Everything a person can switch or run is one entry. The control centre, launcher, X-ray, phone commands and `desk` all read it. Nothing on screen may run a system command that is not in here.

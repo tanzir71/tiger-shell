@@ -42,10 +42,12 @@ apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-t
     zsh konsole wl-clipboard xdg-desktop-portal-kde libkf6config-bin systemsettings kdialog \
     appmenu-gtk3-module qml6-module-org-kde-plasma-workspace keepassxc fonts-noto-core kwin-style-aurorae \
     sddm kwin-wayland qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-templates \
-    plymouth plymouth-label plymouth-themes
+    plymouth plymouth-label plymouth-themes gcc libc6-dev libpng-dev kscreen
 
 install -d "$lib" "$share" "$units"
 install -m 0644 /dev/null "$lib/.checkout-install"
+cc -O3 -ffast-math -fopenmp wallpapers/weave.c -o "$lib/weave.new" -lpng -lm
+mv -f "$lib/weave.new" "$lib/weave"
 copy_tree() {
     local source=$1 destination=$2 file
     [[ -d $source ]] || return 0

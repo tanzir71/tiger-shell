@@ -1,0 +1,42 @@
+{
+  "monsoon": {
+    "seed": 5, "rot": -0.5, "fx": 0.5, "fy": 1.15, "warp": 1.9, "scale": 0.62, "bump": 0.62,
+    "colours": ["0A1119", "18283A", "44627C", "A3BDD0", "DDEBF6"],
+    "spec": 0.50, "gloss": 3.0, "fireflies": 0, "vignette": 0.30, "rim": 0.10
+  },
+  "padma": {
+    "seed": 8, "rot": 0.35, "fx": 0.5, "fy": 1.2, "warp": 2.0, "scale": 0.62, "bump": 0.60,
+    "colours": ["9FBBC8", "C6D8DE", "E3ECEC", "F6F8F7", "FFFFFF"],
+    "spec": 0.30, "gloss": 2.6, "fireflies": 0, "vignette": 0.03, "rim": 0.30
+  },
+  "jonaki": {
+    "seed": 88, "rot": -0.35, "fx": 0.42, "fy": 1.1, "warp": 1.8, "scale": 0.52, "bump": 0.62,
+    "colours": ["040807", "0A1815", "143229", "2B5A49", "A9E0C4"],
+    "spec": 0.22, "gloss": 3.0, "fireflies": 30, "vignette": 0.40, "rim": 0.10
+  },
+  "neel": {
+    "seed": 27, "rot": 0.55, "fx": 0.45, "fy": 1.1, "warp": 2.0, "scale": 0.60, "bump": 0.66,
+    "colours": ["080C33", "16237F", "3655E3", "9BB2FF", "E9EEFF"],
+    "spec": 0.42, "gloss": 3.0, "fireflies": 0, "vignette": 0.22, "rim": 0.14
+  },
+  "kash": {
+    "seed": 40, "rot": 0.2, "fx": 0.5, "fy": 1.2, "warp": 2.0, "scale": 0.60, "bump": 0.60,
+    "colours": ["5C6A74", "96A3AA", "C9D0D1", "EDEFEC", "FFFFFF"],
+    "spec": 0.30, "gloss": 2.8, "fireflies": 0, "vignette": 0.08, "rim": 0.2
+  },
+  "shimul": {
+    "seed": 19, "rot": -0.6, "fx": 0.5, "fy": 1.1, "warp": 2.0, "scale": 0.60, "bump": 0.66,
+    "colours": ["1C0B18", "47193A", "9A3F63", "E2A0AC", "FBE6E8"],
+    "spec": 0.40, "gloss": 3.0, "fireflies": 0, "vignette": 0.28, "rim": 0.12
+  },
+  "sundar": {
+    "seed": 31, "rot": 0.4, "fx": 0.45, "fy": 1.15, "warp": 2.0, "scale": 0.60, "bump": 0.62,
+    "colours": ["08130F", "173A2E", "4B7F62", "B3CDB2", "EAF4E6"],
+    "spec": 0.36, "gloss": 3.0, "fireflies": 0, "vignette": 0.25, "rim": 0.1
+  },
+  "kalo": {
+    "seed": 22, "rot": -0.4, "fx": 0.5, "fy": 1.1, "warp": 2.0, "scale": 0.60, "bump": 0.66,
+    "colours": ["060607", "111214", "26282C", "5A5E66", "DADDE4"],
+    "spec": 0.34, "gloss": 3.2, "fireflies": 0, "vignette": 0.30, "rim": 0.08
+  }
+}
