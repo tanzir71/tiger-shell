@@ -138,4 +138,17 @@
     <string name="trackpad_tap_click_sub">Tap with one finger to click, tap-hold to drag</string>
     <string name="trackpad_volume_click">Volume keys click</string>
     <string name="trackpad_volume_click_sub">Volume up clicks, volume down right-clicks</string>
+
+    <!-- Type (A2-02) -->
+    <string name="type_field_hint">Swipe, speak or write in any language. Your own keyboard does the work; the desk gets finished words.</string>
+    <string name="type_send_enter">Send and press Enter</string>
+    <string name="type_terminal">Terminal</string>
+    <string name="type_terminal_sub">Use Ctrl+Shift+V so pasting works inside a terminal</string>
+    <string name="type_sent_feedback">Sent to the desk</string>
+    <string name="type_undo">Undo</string>
+    <string name="type_recent_section">Sent recently (not saved to disk)</string>
+    <string name="type_pinned_section">Pinned</string>
+    <string name="type_pin">Pin</string>
+    <string name="type_unpin">Unpin</string>
+    <string name="type_voice_action">Hold to talk</string>
 </resources>

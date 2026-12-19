@@ -65,6 +65,12 @@ fun TigerShellRoot(
     trackpadSettings: TrackpadSettings = TrackpadSettings(),
     inputSender: DeskInputSender? = null,
     onUpdateTrackpadSettings: (TrackpadSettings) -> Unit = {},
+    terminalMode: Boolean = false,
+    onSetTerminalMode: (Boolean) -> Unit = {},
+    pinnedSnippets: List<String> = emptyList(),
+    onTogglePinSnippet: (String) -> Unit = {},
+    recentSent: List<String> = emptyList(),
+    onRecordRecentSent: (String) -> Unit = {},
     onRegisterVolumeClick: (Boolean) -> Unit = {},
     needsLocalNetworkPermission: Boolean = false,
     onRequestLocalNetworkPermission: () -> Unit = {},
@@ -139,7 +145,16 @@ fun TigerShellRoot(
                     sink = trackpadSink,
                     onUpdateSettings = onUpdateTrackpadSettings,
                 )
-                DeskTab.TYPE -> TypeShell(deskStatus = deskStatus)
+                DeskTab.TYPE -> TypeScreen(
+                    deskStatus = deskStatus,
+                    inputSender = inputSender,
+                    terminalMode = terminalMode,
+                    onSetTerminalMode = onSetTerminalMode,
+                    pinnedSnippets = pinnedSnippets,
+                    onTogglePin = onTogglePinSnippet,
+                    recentInMemory = recentSent,
+                    onRecordRecent = onRecordRecentSent,
+                )
                 DeskTab.FILES -> FilesShell(deskStatus = deskStatus)
                 DeskTab.DESK -> DeskShell(
                     deskStatus = deskStatus,

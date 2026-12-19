@@ -26,6 +26,7 @@ import com.tanziro.tigershell.desk.DeskTab
 import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.TrackpadSettings
 import com.tanziro.tigershell.desk.TransportKind
+import com.tanziro.tigershell.desk.TypingHistory
 import com.tanziro.tigershell.link.BluetoothPermissions
 import com.tanziro.tigershell.link.DeskInputSender
 import com.tanziro.tigershell.link.LocalNetworkPermission
@@ -68,6 +69,9 @@ class MainActivity : AppCompatActivity() {
             val trackpadSettings by themeRepo.trackpadSettings.collectAsStateWithLifecycle(
                 initialValue = TrackpadSettings(),
             )
+            val terminalMode by themeRepo.terminalMode.collectAsStateWithLifecycle(initialValue = false)
+            val pinnedSnippets by themeRepo.pinnedSnippets.collectAsStateWithLifecycle(initialValue = emptyList())
+            var recentSent by remember { mutableStateOf<List<String>>(emptyList()) }
             val desks by deskFinder.desks.collectAsStateWithLifecycle()
             val inputSender = remember(deskFinder) {
                 DeskInputSender { deskFinder.activeConnection() }
@@ -193,6 +197,20 @@ class MainActivity : AppCompatActivity() {
                         inputSender = inputSender,
                         onUpdateTrackpadSettings = { updated ->
                             scope.launch { themeRepo.setTrackpadSettings(updated) }
+                        },
+                        terminalMode = terminalMode,
+                        onSetTerminalMode = { enabled ->
+                            scope.launch { themeRepo.setTerminalMode(enabled) }
+                        },
+                        pinnedSnippets = pinnedSnippets,
+                        onTogglePinSnippet = { text ->
+                            scope.launch {
+                                themeRepo.setPinnedSnippets(TypingHistory.togglePinned(pinnedSnippets, text))
+                            }
+                        },
+                        recentSent = recentSent,
+                        onRecordRecentSent = { text ->
+                            recentSent = TypingHistory.recordRecent(recentSent, text)
                         },
                         onRegisterVolumeClick = { active ->
                             volumeClickHandler = if (active && trackpadSettings.volumeKeysClick) {

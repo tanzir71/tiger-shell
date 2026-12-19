@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:08Z",
+ "updated": "2026-12-19T15:12Z",
  "milestones": [
   {
    "id": "A1",
@@ -112,11 +112,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Finished-text typing with native keyboard, Terminal switch, Undo, and in-memory history with pinning",
+     "started": "2026-12-19T15:08Z",
+     "finished": "2026-12-19T15:12Z",
+     "by": "gemini"
     },
     {
      "id": "A2-03",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:12Z",
+   "id": "A2-02",
+   "state": "done",
+   "text": "Finished-text typing with native keyboard, Terminal switch, Undo, and in-memory history with pinning",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:08Z",
    "id": "A2-01",

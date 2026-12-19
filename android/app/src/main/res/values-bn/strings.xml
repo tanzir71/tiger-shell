@@ -138,4 +138,17 @@
     <string name="trackpad_tap_click_sub">এক আঙুলে ট্যাপে ক্লিক, ট্যাপ করে ধরে টানলে ড্র্যাগ</string>
     <string name="trackpad_volume_click">ভলিউম বাটনে ক্লিক</string>
     <string name="trackpad_volume_click_sub">ভলিউম আপ ক্লিক, ভলিউম ডাউন রাইট-ক্লিক</string>
+
+    <!-- Type (A2-02) -->
+    <string name="type_field_hint">যেকোনো ভাষায় লিখুন, সোয়াইপ করুন বা বলুন। আপনার নিজের কিবোর্ডেই সব হবে, ডেস্কে যাবে পুরো বাক্য।</string>
+    <string name="type_send_enter">পাঠিয়ে Enter চাপুন</string>
+    <string name="type_terminal">টার্মিনাল</string>
+    <string name="type_terminal_sub">টার্মিনালে পেস্ট করতে Ctrl+Shift+V ব্যবহার করে</string>
+    <string name="type_sent_feedback">ডেস্কে পাঠানো হয়েছে</string>
+    <string name="type_undo">ফিরিয়ে আনুন</string>
+    <string name="type_recent_section">সম্প্রতি পাঠানো (সংরক্ষিত নয়)</string>
+    <string name="type_pinned_section">পিন করা</string>
+    <string name="type_pin">পিন করুন</string>
+    <string name="type_unpin">পিন সরান</string>
+    <string name="type_voice_action">চেপে ধরে কথা বলুন</string>
 </resources>

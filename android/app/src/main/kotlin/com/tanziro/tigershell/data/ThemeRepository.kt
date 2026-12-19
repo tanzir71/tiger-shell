@@ -19,6 +19,7 @@ import com.tanziro.tigershell.desk.TrackpadSettings
 import com.tanziro.tigershell.service.BackgroundHelper
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.json.Json
 
 private val Context.tigerPrefs: DataStore<Preferences> by preferencesDataStore(name = "tiger_settings")
 
@@ -31,6 +32,8 @@ class ThemeRepository(private val context: Context) {
         val TRACKPAD_NATURAL_SCROLL = booleanPreferencesKey("trackpad_natural_scroll")
         val TRACKPAD_TAP_CLICK = booleanPreferencesKey("trackpad_tap_click")
         val TRACKPAD_VOLUME_CLICK = booleanPreferencesKey("trackpad_volume_click")
+        val TYPE_TERMINAL_MODE = booleanPreferencesKey("type_terminal_mode")
+        val PINNED_SNIPPETS = stringPreferencesKey("pinned_snippets")
     }
 
     val tokens: TigerTokenSet by lazy {
@@ -62,6 +65,15 @@ class ThemeRepository(private val context: Context) {
         )
     }
 
+    val terminalMode: Flow<Boolean> = context.tigerPrefs.data.map { prefs ->
+        prefs[Keys.TYPE_TERMINAL_MODE] ?: false
+    }
+
+    val pinnedSnippets: Flow<List<String>> = context.tigerPrefs.data.map { prefs ->
+        val raw = prefs[Keys.PINNED_SNIPPETS] ?: return@map emptyList()
+        runCatching { Json.decodeFromString<List<String>>(raw) }.getOrDefault(emptyList())
+    }
+
     suspend fun setThemeSelection(selection: ThemeSelection) {
         context.tigerPrefs.edit { prefs ->
             prefs[Keys.THEME_SELECTION] = selection.name
@@ -87,6 +99,18 @@ class ThemeRepository(private val context: Context) {
             prefs[Keys.TRACKPAD_NATURAL_SCROLL] = settings.naturalScroll
             prefs[Keys.TRACKPAD_TAP_CLICK] = settings.tapToClick
             prefs[Keys.TRACKPAD_VOLUME_CLICK] = settings.volumeKeysClick
+        }
+    }
+
+    suspend fun setTerminalMode(enabled: Boolean) {
+        context.tigerPrefs.edit { prefs ->
+            prefs[Keys.TYPE_TERMINAL_MODE] = enabled
+        }
+    }
+
+    suspend fun setPinnedSnippets(items: List<String>) {
+        context.tigerPrefs.edit { prefs ->
+            prefs[Keys.PINNED_SNIPPETS] = Json.encodeToString(items)
         }
     }
 }
