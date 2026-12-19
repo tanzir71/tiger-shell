@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 21 of 65 built
+## The desk: 22 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -44,7 +44,7 @@ The parts under the desk that everything else uses.
 | M2-05 Commands land in the terminal, never run | Built | Place a line at an idle terminal prompt and read it before pressing Enter |
 | M2-06 Finished text into any app | Built | Paste finished words into the active window and restore the previous clipboard |
 
-### M3 The look (4 of 7)
+### M3 The look (5 of 7)
 
 Four themes, the bar, the dock, window buttons, login and wallpaper.
 
@@ -54,7 +54,7 @@ Four themes, the bar, the dock, window buttons, login and wallpaper.
 | M3-02 Top bar and dock | Built | The bar puts menus at the top and the dock keeps eleven apps within reach |
 | M3-03 Window buttons and corners | Built | All four themes now have rounded title bars and window buttons on the right |
 | M3-04 App icons | Built | Dock apps now have matching tiles and clear small icons in light and dark themes |
-| M3-05 Login, lock and start-up screens | Planned |  |
+| M3-05 Login, lock and start-up screens | Built | A still tiger at start-up and a keyboard-friendly sign-in screen with a Caps Lock warning |
 | M3-06 A wallpaper from your own stick | Planned |  |
 | M3-07 One switch repaints everything | Planned |  |
 

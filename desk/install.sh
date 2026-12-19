@@ -40,7 +40,9 @@ if ! /usr/bin/python3 -c 'import sys; sys.exit(sys.version_info < (3, 13))'; the
 fi
 apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-tomlkit python3-watchdog python3-pyudev \
     zsh konsole wl-clipboard xdg-desktop-portal-kde libkf6config-bin systemsettings kdialog \
-    appmenu-gtk3-module qml6-module-org-kde-plasma-workspace keepassxc fonts-noto-core kwin-style-aurorae
+    appmenu-gtk3-module qml6-module-org-kde-plasma-workspace keepassxc fonts-noto-core kwin-style-aurorae \
+    sddm kwin-wayland qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-templates \
+    plymouth plymouth-label plymouth-themes
 
 install -d "$lib" "$share" "$units"
 install -m 0644 /dev/null "$lib/.checkout-install"
@@ -61,6 +63,10 @@ done
 copy_tree ../docs "$share/docs"
 copy_tree plasma/kwin/front /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front
 copy_tree plasma/aurorae /usr/share/aurorae/themes
+copy_tree sddm/tiger-shell /usr/share/sddm/themes/tiger-shell
+install -D -m 0644 sddm/tiger-shell.conf /etc/sddm.conf.d/tiger-shell.conf
+copy_tree plymouth/tiger-shell /usr/share/plymouth/themes/tiger-shell
+install -m 0644 ../docs/assets/brand/tiger-shell-128.png /usr/share/plymouth/themes/tiger-shell/tiger-shell.png
 for widget in plasma/plasmoids/*; do
     copy_tree "$widget" "/usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.${widget##*/}"
 done
@@ -71,7 +77,7 @@ for app in toolbox watch ingle slate phone; do
     install -D -m 0644 "icons/$app.png" "/usr/share/icons/hicolor/256x256/apps/tiger-$app.png"
 done
 install -D -m 0644 plasma/config/tiger-shell.sh /etc/xdg/plasma-workspace/env/tiger-shell.sh
-for file in kdeglobals kwinrc; do
+for file in kdeglobals kwinrc kscreenlockerrc; do
     if [[ ! -e $lib/skel/$file && ! -e $lib/skel/$file.absent ]]; then
         if [[ -f /etc/skel/.config/$file ]]; then
             install -D -m 0600 "/etc/skel/.config/$file" "$lib/skel/$file"
@@ -81,7 +87,7 @@ for file in kdeglobals kwinrc; do
     fi
 done
 /bin/bash plasma/config/defaults.sh
-for file in kdeglobals kwinrc; do
+for file in kdeglobals kwinrc kscreenlockerrc; do
     install -m 0600 "/etc/skel/.config/$file" "$lib/skel/$file.installed"
 done
 install -m 0644 units/*.service "$units/"
@@ -115,4 +121,5 @@ fi
 echo 'Installed. Sign out and back in for the active window script.'
 echo 'To start the service at login, run: systemctl --user enable --now app-io.github.tanzir71.tigershell.service'
 echo 'To replace your panels with the Tiger Shell bar and dock, run: desk setup'
+echo 'To use the new start-up screen, run: sudo plymouth-set-default-theme -R tiger-shell'
 echo "To return to stock Kali, run: $lib/uninstall.sh"

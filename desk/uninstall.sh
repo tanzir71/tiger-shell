@@ -42,7 +42,12 @@ rm -f -- /usr/share/icons/hicolor/scalable/apps/tiger-shell.svg
 rm -rf -- /usr/share/icons/TigerShell{,-Light}
 rm -f -- /usr/share/icons/hicolor/256x256/apps/tiger-{toolbox,watch,ingle,slate,phone}.png
 rm -f -- /etc/xdg/plasma-workspace/env/tiger-shell.sh
-for file in kdeglobals kwinrc; do
+if command -v plymouth-set-default-theme >/dev/null && [[ $(plymouth-set-default-theme) == tiger-shell ]]; then
+    plymouth-set-default-theme --reset --rebuild-initrd
+fi
+rm -rf -- /usr/share/plymouth/themes/tiger-shell /usr/share/sddm/themes/tiger-shell
+rm -f -- /etc/sddm.conf.d/tiger-shell.conf
+for file in kdeglobals kwinrc kscreenlockerrc; do
     if cmp -s "/etc/skel/.config/$file" "$lib/skel/$file.installed"; then
         if [[ -e $lib/skel/$file.absent ]]; then
             rm -f -- "/etc/skel/.config/$file"

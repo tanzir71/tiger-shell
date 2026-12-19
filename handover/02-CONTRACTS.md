@@ -25,6 +25,8 @@ Window frames live in `plasma/aurorae/Tiger<Name>/`. In `kwinrc` the group `org.
 
 The icon theme is `TigerShell` for dark themes and `TigerShell-Light` for Padma. Tiger Shell app icons use `tiger-<app>`; Kali apps keep the names in their own desktop files. `icons/build.py` maps the aliases.
 
+SDDM and Plymouth both use the theme name `tiger-shell`. The SDDM `theme.conf` group `General` holds `Background` (an absolute wallpaper path), `Surface`, `Raised`, `Text`, `Secondary`, `Accent`, `OnAccent`, `Warning` and `Session=plasma.desktop`. Plymouth uses the supplied 128 px tiger mark as `tiger-shell.png`. Locking the session uses Plasma's own greeter and `kscreenlockerrc`.
+
 ## The list of controls: `desk/registry/controls.yaml`
 
 Everything a person can switch or run is one entry. The control centre, launcher, X-ray, phone commands and `desk` all read it. Nothing on screen may run a system command that is not in here.

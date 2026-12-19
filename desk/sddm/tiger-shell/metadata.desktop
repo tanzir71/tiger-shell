@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Tiger Shell
+Description=Sign in to the Tiger Shell desktop
+Type=sddm-theme
+License=GPL-3.0-or-later
+Version=1.0
+Theme-Id=tiger-shell
+Theme-API=2.0
+QtVersion=6
+MainScript=Main.qml
+ConfigFile=theme.conf

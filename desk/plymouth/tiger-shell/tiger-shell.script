@@ -1,0 +1,54 @@
+# Monsoon surface.window. No frame callbacks: the screen changes only for a prompt.
+Window.SetBackgroundTopColor(0.063, 0.090, 0.122);
+Window.SetBackgroundBottomColor(0.063, 0.090, 0.122);
+cx = Window.GetX() + Window.GetWidth() / 2;
+cy = Window.GetY() + Window.GetHeight() / 2;
+logo = Image("tiger-shell.png");
+tiger = Sprite(logo);
+tiger.SetPosition(cx - logo.GetWidth() / 2, cy - logo.GetHeight() / 2, 0);
+prompt_label = Sprite();
+answer = Sprite();
+message = Sprite();
+
+fun line(sprite, text, y) {
+    image = Image.Text(text, 0.933, 0.953, 0.973, 1, "Sans 12");
+    if (image.GetWidth() > Window.GetWidth() - 48) {
+        scale = (Window.GetWidth() - 48) / image.GetWidth();
+        image = image.Scale(image.GetWidth() * scale, image.GetHeight() * scale);
+    }
+    sprite.SetImage(image);
+    sprite.SetPosition(global.cx - image.GetWidth() / 2, global.cy + y, 1);
+    sprite.SetOpacity(1);
+}
+
+fun normal() {
+    global.prompt_label.SetOpacity(0);
+    global.answer.SetOpacity(0);
+}
+
+fun password(prompt, bullets) {
+    if (!prompt) prompt = "Passphrase";
+    line(global.prompt_label, prompt, 84);
+    dots = "";
+    for (i = 0; i < bullets && i < 40; i++) dots += "*";
+    line(global.answer, "[  " + dots + "_  ]", 112);
+}
+
+fun question(prompt, text) {
+    line(global.prompt_label, prompt, 84);
+    line(global.answer, "[  " + text + "_  ]", 112);
+}
+
+fun show_message(text) {
+    line(global.message, text, 150);
+}
+
+fun hide_message(text) {
+    global.message.SetOpacity(0);
+}
+
+Plymouth.SetDisplayNormalFunction(normal);
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetDisplayMessageFunction(show_message);
+Plymouth.SetHideMessageFunction(hide_message);

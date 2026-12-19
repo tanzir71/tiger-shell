@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Tiger Shell
+Description=Tiger Shell start-up and disk unlock
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/tiger-shell
+ScriptFile=/usr/share/plymouth/themes/tiger-shell/tiger-shell.script

@@ -24,3 +24,6 @@ write kwinrc "$decoration" BorderSize None
 for effect in blur contrast wobblywindows; do
     write kwinrc Plugins "${effect}Enabled" false
 done
+kwriteconfig6 --file "$config/kscreenlockerrc" --group Greeter --key WallpaperPlugin org.kde.image
+kwriteconfig6 --file "$config/kscreenlockerrc" --group Greeter --group Wallpaper \
+    --group org.kde.image --group General --key Image file:///usr/share/tigershell/wallpapers/monsoon.jpg

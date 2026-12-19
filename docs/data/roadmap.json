@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:40Z",
+ "updated": "2026-12-19T14:42Z",
  "milestones": [
   {
    "id": "M0",
@@ -307,11 +307,11 @@
      "feature": [
       "look"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "A still tiger at start-up and a keyboard-friendly sign-in screen with a Caps Lock warning",
+     "started": "2026-12-19T14:40Z",
+     "finished": "2026-12-19T14:42Z",
+     "by": "codex"
     },
     {
      "id": "M3-06",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:42Z",
+   "id": "M3-05",
+   "state": "done",
+   "text": "A still tiger at start-up and a keyboard-friendly sign-in screen with a Caps Lock warning",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:40Z",
    "id": "M3-04",
