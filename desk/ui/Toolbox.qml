@@ -526,8 +526,10 @@ Kit.Window {
                             Words {
                                 Layout.fillWidth: true
                                 text: row.modelData.does
+                                // One line as 2.6; a second at larger text sizes instead of cutting words.
+                                maximumLineCount: 2
                                 elide: Text.ElideRight
-                                wrapMode: Text.NoWrap
+                                wrapMode: Text.Wrap
                             }
                             Words {
                                 Layout.fillWidth: true

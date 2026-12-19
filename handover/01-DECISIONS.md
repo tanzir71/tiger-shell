@@ -18,6 +18,7 @@ A live USB stick that starts any 64-bit PC into Kali Linux with a friendlier des
 | Tools | All of them (`kali-linux-everything`). No kits to switch on, no "light" edition |
 | Motion and effects | No blur, no wobble, no slide. Plasma's animation speed is set to instant |
 | Dock | Files, Browser, Terminal, Toolbox, Wireshark, Burp Suite, Watch, Ingle, Slate, Vault (KeePassXC), Phone. Nothing else. No separators in this version |
+| Dock size | Plasma's own task manager, not a widget of ours. Each task is as wide as the dock is high, so the dock is 58 high with 44 px tiles 14 apart, close to picture 1.1 (64 high, 10 apart). Owner's choice, 20 December 2026; `tests/PARITY.md` has the measurements |
 | Our own apps on Linux | Nabbit and Shortcut are rebuilt here as parts of the desk. SayDraft, Slate and Ingle stay in their own repositories and are packaged from a fixed version, with patches kept in `tools/` |
 | Slate's licence | None needed. It is the owner's own app, and it ships |
 | Phone link | The KDE Connect protocol, over Wi-Fi and Bluetooth, with our own Android app. The official KDE Connect app also works with the desk |

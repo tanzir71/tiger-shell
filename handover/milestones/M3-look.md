@@ -21,7 +21,7 @@ Files: `desk/plasma/layout/org.kde.plasma.desktop-layout.js`, `desk/plasma/plasm
 
 Top panel: location top, height 34, `lengthMode` fill, not floating, opacity opaque. In order: the tiger (our `stick` widget: opens a short menu with About this stick, Settings, Lock, Sleep, Save and eject), `org.kde.plasma.appmenu`, spacer, a place for the island (M4-05), spacer, a place for X-ray (M4-04), `org.kde.plasma.systemtray` showing network, Bluetooth, battery only, a place for control centre (M4-03), `org.kde.plasma.digitalclock` as `Sat 19 Dec  17:46`.
 
-Bottom panel: floating, `lengthMode` fit, alignment center, height 64, `hiding` dodgewindows, `org.kde.plasma.icontasks` with the launchers in the order in `01-DECISIONS.md`, no labels, no grouping popups with pictures. Watch, Toolbox, Phone and Vault get `.desktop` files in `desk/apps/`. An app not built yet opens a small window that says what it will do and links to the roadmap.
+Bottom panel: floating, `lengthMode` fit, alignment center, height 58 (see "Dock size" in `01-DECISIONS.md`), `hiding` dodgewindows, `org.kde.plasma.icontasks` with the launchers in the order in `01-DECISIONS.md`, no labels, no grouping popups with pictures. Watch, Toolbox, Phone and Vault get `.desktop` files in `desk/apps/`. An app not built yet opens a small window that says what it will do and links to the roadmap.
 
 Defaults, written with `kwriteconfig6` by the installer, for new users in `/etc/skel/.config/`: `kdeglobals [KDE] AnimationDurationFactor=0`, `kwinrc [Plugins] blurEnabled=false contrastEnabled=false wobblywindowsEnabled=false`, fonts Geist 10 and Geist Mono 10, single click selects and double click opens. `GTK_MODULES` gets `appmenu-gtk-module` so GTK menus reach the bar.
 

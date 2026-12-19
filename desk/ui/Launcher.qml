@@ -45,7 +45,8 @@ Kit.Panel {
         }
         Kit.Theme.call("Find", [query.text], function(data) {
             if (current !== root.generation) return
-            root.results = Array.isArray(data) ? data : []
+            // A list from the bus arrives as a sequence, which Array.isArray does not count as an array.
+            root.results = data && typeof data.length === "number" && typeof data !== "string" ? Array.from(data) : []
             root.displayed = current
             root.status = data.message || (root.results.length ? "" : "No matches. Try a shorter phrase.")
             list.currentIndex = root.results.length ? 0 : -1
@@ -168,6 +169,7 @@ Kit.Panel {
                     tile: true
                     text: result.modelData.title
                     detail: result.modelData.text
+                    previewed: true
                     hint: result.modelData.kind
                     selected: list.currentIndex === result.index
                     focusPolicy: Qt.NoFocus

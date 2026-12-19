@@ -54,18 +54,22 @@ def _failure(error: OSError) -> Result:
 
 
 def run(args: Sequence[str], *, timeout: float = 10, stdin: bytes = b"",
-        env: Mapping[str, str] | None = None) -> Result:
-    """Run an argument vector, returning stdout separately from the error or success message."""
+        env: Mapping[str, str] | None = None, forks: bool = False) -> Result:
+    """Run an argument vector, returning stdout separately from the error or success message.
+
+    `forks` is for a program that leaves a child running, as wl-copy does to serve the clipboard. The
+    child would hold captured output open until the timeout, so it gets none."""
     argv = _argv(args)
+    pipe = subprocess.DEVNULL if forks else subprocess.PIPE
     try:
-        process = subprocess.run(argv, timeout=timeout, input=stdin, capture_output=True,
+        process = subprocess.run(argv, timeout=timeout, input=stdin, stdout=pipe, stderr=pipe,
                                  env={**os.environ, **(env or {})}, check=False)
     except subprocess.TimeoutExpired:
         return Result(1, "", f"{argv[0]} took longer than {timeout:g} seconds. Try again.")
     except OSError as error:
         return _failure(error)
-    output = process.stdout.decode("utf-8", "replace").rstrip("\r\n")
-    detail = process.stderr.decode("utf-8", "replace").strip()
+    output = (process.stdout or b"").decode("utf-8", "replace").rstrip("\r\n")
+    detail = (process.stderr or b"").decode("utf-8", "replace").strip()
     if process.returncode == 0:
         return Result(0, output, "Done")
     if argv[0] == "pkexec" and process.returncode in (126, 127):

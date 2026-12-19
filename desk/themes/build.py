@@ -165,9 +165,11 @@ def clear(prefixes):
     return "\n".join([*parts, "</svg>"])
 
 
-# The task manager fills the dock's height and Kirigami rounds icons to 48, so 60 high gives
-# 48 tiles 12 apart: the closest Plasma comes to 03-DESIGN.md's 44 tiles, 10 apart.
-DOCK = {"height": 60, "top": 4, "bottom": 8, "dot": 4, "gap": 10}
+# Each task is as wide as the dock is high (the task manager fills the panel), and Kirigami rounds
+# icon slots down to 48. The 48 picture holds a 44 tile (icons/build.py DOCK_TILE), so 58 high gives
+# 44 tiles 14 apart, 7 below the dock's top, 12 in from its ends (Plasma adds 5), and room for the
+# dot under the tile: the closest the task manager comes to 1.1's 44 tiles, 10 apart, 8 below the top.
+DOCK = {"height": 58, "top": 5, "bottom": 5, "dot": 4, "gap": 10}
 
 
 def tasks(c):
@@ -193,7 +195,8 @@ def tasks(c):
         parts.append(f'  <g id="{p}bottom">')
         parts.append(f'    <rect x="{corner}" y="{y0 + top + middle}" width="{dot}" height="{bottom}" fill-opacity="0"/>')
         if colour:
-            cy = y0 + top + middle + bottom / 2
+            # On whole pixels, so the dot stays sharp and clear of the dock's edge.
+            cy = y0 + top + middle + bottom // 2
             parts.append(f'    <circle cx="{corner + dot / 2}" cy="{cy}" r="{dot / 2}" fill="{colour}"/>')
         parts.append("  </g>")
         for name, w, h in (("left", 1, 1), ("right", 1, 1), ("top", 1, top), ("bottom", 1, bottom)):

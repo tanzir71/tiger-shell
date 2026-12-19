@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 58 of 65 built
+## The desk: 59 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -125,7 +125,7 @@ Everything above, on one USB stick that starts any PC.
 | M8-06 The manual, offline | Built | Open Help from the tiger menu to search and read all 32 manual pages without a connection. |
 | M8-07 Signed downloads | Built | Prepare signed downloads and a torrent, then show the release only after every public file has been verified. No image is out yet. |
 
-### M9 Test and fix (2 of 9)
+### M9 Test and fix (3 of 9)
 
 Nothing was tested on the way here. All of it happens now.
 
@@ -133,7 +133,7 @@ Nothing was tested on the way here. All of it happens now.
 |---|---|---|
 | M9-01 The website, everywhere | Tested | Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali. |
 | M9-02 The desk on real Kali | Built | Tested on Kali with Plasma: install, every key and window, setup undo that brings back your colours and wallpaper, and a clean uninstall |
-| M9-03 Every theme, every screen | Building now | Round 6, second batch, checked in fresh Plasma pictures: X-ray chip 24 high at 7%, clock 12 medium 15 from the edge, grey cheat-sheet handle 4 above the edge, popups corner 14 (new token shape.radius.panel), control centre text and icon colours, spacing, slider and power row as 4.3, Connections corner and height, start menu icons centred on their rows with 13 px titles. tests/PARITY.md lists every fix with its cause and the 32 open rows; the dock needs our own widget (owner decision). |
+| M9-03 Every theme, every screen | Built | Every desk window checked in all four themes at 1280 by 720, 1920 by 1080 and 150% text, and every screen compared with its picture. The launcher now shows its search results, Copy buttons and pasting finished words no longer time out, and the dock, popups, control centre, login and start menu sit closer to the pictures. What is left is listed in issues #24 to #31. |
 | M9-04 Bangla and English into every app | Planned |  |
 | M9-05 Phone and desk together | Planned |  |
 | M9-06 Memory and battery | Planned |  |

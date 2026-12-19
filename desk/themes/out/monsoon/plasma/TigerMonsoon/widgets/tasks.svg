@@ -1,86 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="68" height="320">
-  <rect id="topleft" x="0" y="0" width="28" height="4" fill-opacity="0"/>
-  <rect id="top" x="28" y="0" width="4" height="4" fill-opacity="0"/>
-  <rect id="topright" x="32" y="0" width="28" height="4" fill-opacity="0"/>
-  <rect id="left" x="0" y="4" width="28" height="48" fill-opacity="0"/>
-  <rect id="center" x="28" y="4" width="4" height="48" fill-opacity="0"/>
-  <rect id="right" x="32" y="4" width="28" height="48" fill-opacity="0"/>
-  <rect id="bottomleft" x="0" y="52" width="28" height="8" fill-opacity="0"/>
-  <rect id="bottomright" x="32" y="52" width="28" height="8" fill-opacity="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="66" height="310">
+  <rect id="topleft" x="0" y="0" width="27" height="5" fill-opacity="0"/>
+  <rect id="top" x="27" y="0" width="4" height="5" fill-opacity="0"/>
+  <rect id="topright" x="31" y="0" width="27" height="5" fill-opacity="0"/>
+  <rect id="left" x="0" y="5" width="27" height="48" fill-opacity="0"/>
+  <rect id="center" x="27" y="5" width="4" height="48" fill-opacity="0"/>
+  <rect id="right" x="31" y="5" width="27" height="48" fill-opacity="0"/>
+  <rect id="bottomleft" x="0" y="53" width="27" height="5" fill-opacity="0"/>
+  <rect id="bottomright" x="31" y="53" width="27" height="5" fill-opacity="0"/>
   <g id="bottom">
-    <rect x="28" y="52" width="4" height="8" fill-opacity="0"/>
+    <rect x="27" y="53" width="4" height="5" fill-opacity="0"/>
   </g>
-  <rect id="hint-left-margin" x="64" y="0" width="1" height="1" fill-opacity="0"/>
-  <rect id="hint-right-margin" x="64" y="0" width="1" height="1" fill-opacity="0"/>
-  <rect id="hint-top-margin" x="64" y="0" width="1" height="4" fill-opacity="0"/>
-  <rect id="hint-bottom-margin" x="64" y="0" width="1" height="8" fill-opacity="0"/>
-  <rect id="hint-stretch-borders" x="66" y="0" width="1" height="1" fill-opacity="0"/>
-  <rect id="normal-topleft" x="0" y="64" width="28" height="4" fill-opacity="0"/>
-  <rect id="normal-top" x="28" y="64" width="4" height="4" fill-opacity="0"/>
-  <rect id="normal-topright" x="32" y="64" width="28" height="4" fill-opacity="0"/>
-  <rect id="normal-left" x="0" y="68" width="28" height="48" fill-opacity="0"/>
-  <rect id="normal-center" x="28" y="68" width="4" height="48" fill-opacity="0"/>
-  <rect id="normal-right" x="32" y="68" width="28" height="48" fill-opacity="0"/>
-  <rect id="normal-bottomleft" x="0" y="116" width="28" height="8" fill-opacity="0"/>
-  <rect id="normal-bottomright" x="32" y="116" width="28" height="8" fill-opacity="0"/>
+  <rect id="hint-left-margin" x="62" y="0" width="1" height="1" fill-opacity="0"/>
+  <rect id="hint-right-margin" x="62" y="0" width="1" height="1" fill-opacity="0"/>
+  <rect id="hint-top-margin" x="62" y="0" width="1" height="5" fill-opacity="0"/>
+  <rect id="hint-bottom-margin" x="62" y="0" width="1" height="5" fill-opacity="0"/>
+  <rect id="hint-stretch-borders" x="64" y="0" width="1" height="1" fill-opacity="0"/>
+  <rect id="normal-topleft" x="0" y="62" width="27" height="5" fill-opacity="0"/>
+  <rect id="normal-top" x="27" y="62" width="4" height="5" fill-opacity="0"/>
+  <rect id="normal-topright" x="31" y="62" width="27" height="5" fill-opacity="0"/>
+  <rect id="normal-left" x="0" y="67" width="27" height="48" fill-opacity="0"/>
+  <rect id="normal-center" x="27" y="67" width="4" height="48" fill-opacity="0"/>
+  <rect id="normal-right" x="31" y="67" width="27" height="48" fill-opacity="0"/>
+  <rect id="normal-bottomleft" x="0" y="115" width="27" height="5" fill-opacity="0"/>
+  <rect id="normal-bottomright" x="31" y="115" width="27" height="5" fill-opacity="0"/>
   <g id="normal-bottom">
-    <rect x="28" y="116" width="4" height="8" fill-opacity="0"/>
-    <circle cx="30.0" cy="120.0" r="2.0" fill="#a9b7c6"/>
+    <rect x="27" y="115" width="4" height="5" fill-opacity="0"/>
+    <circle cx="29.0" cy="117" r="2.0" fill="#a9b7c6"/>
   </g>
-  <rect id="normal-hint-left-margin" x="64" y="64" width="1" height="1" fill-opacity="0"/>
-  <rect id="normal-hint-right-margin" x="64" y="64" width="1" height="1" fill-opacity="0"/>
-  <rect id="normal-hint-top-margin" x="64" y="64" width="1" height="4" fill-opacity="0"/>
-  <rect id="normal-hint-bottom-margin" x="64" y="64" width="1" height="8" fill-opacity="0"/>
-  <rect id="normal-hint-stretch-borders" x="66" y="64" width="1" height="1" fill-opacity="0"/>
-  <rect id="focus-topleft" x="0" y="128" width="28" height="4" fill-opacity="0"/>
-  <rect id="focus-top" x="28" y="128" width="4" height="4" fill-opacity="0"/>
-  <rect id="focus-topright" x="32" y="128" width="28" height="4" fill-opacity="0"/>
-  <rect id="focus-left" x="0" y="132" width="28" height="48" fill-opacity="0"/>
-  <rect id="focus-center" x="28" y="132" width="4" height="48" fill-opacity="0"/>
-  <rect id="focus-right" x="32" y="132" width="28" height="48" fill-opacity="0"/>
-  <rect id="focus-bottomleft" x="0" y="180" width="28" height="8" fill-opacity="0"/>
-  <rect id="focus-bottomright" x="32" y="180" width="28" height="8" fill-opacity="0"/>
+  <rect id="normal-hint-left-margin" x="62" y="62" width="1" height="1" fill-opacity="0"/>
+  <rect id="normal-hint-right-margin" x="62" y="62" width="1" height="1" fill-opacity="0"/>
+  <rect id="normal-hint-top-margin" x="62" y="62" width="1" height="5" fill-opacity="0"/>
+  <rect id="normal-hint-bottom-margin" x="62" y="62" width="1" height="5" fill-opacity="0"/>
+  <rect id="normal-hint-stretch-borders" x="64" y="62" width="1" height="1" fill-opacity="0"/>
+  <rect id="focus-topleft" x="0" y="124" width="27" height="5" fill-opacity="0"/>
+  <rect id="focus-top" x="27" y="124" width="4" height="5" fill-opacity="0"/>
+  <rect id="focus-topright" x="31" y="124" width="27" height="5" fill-opacity="0"/>
+  <rect id="focus-left" x="0" y="129" width="27" height="48" fill-opacity="0"/>
+  <rect id="focus-center" x="27" y="129" width="4" height="48" fill-opacity="0"/>
+  <rect id="focus-right" x="31" y="129" width="27" height="48" fill-opacity="0"/>
+  <rect id="focus-bottomleft" x="0" y="177" width="27" height="5" fill-opacity="0"/>
+  <rect id="focus-bottomright" x="31" y="177" width="27" height="5" fill-opacity="0"/>
   <g id="focus-bottom">
-    <rect x="28" y="180" width="4" height="8" fill-opacity="0"/>
-    <circle cx="30.0" cy="184.0" r="2.0" fill="#eef3f8"/>
+    <rect x="27" y="177" width="4" height="5" fill-opacity="0"/>
+    <circle cx="29.0" cy="179" r="2.0" fill="#eef3f8"/>
   </g>
-  <rect id="focus-hint-left-margin" x="64" y="128" width="1" height="1" fill-opacity="0"/>
-  <rect id="focus-hint-right-margin" x="64" y="128" width="1" height="1" fill-opacity="0"/>
-  <rect id="focus-hint-top-margin" x="64" y="128" width="1" height="4" fill-opacity="0"/>
-  <rect id="focus-hint-bottom-margin" x="64" y="128" width="1" height="8" fill-opacity="0"/>
-  <rect id="focus-hint-stretch-borders" x="66" y="128" width="1" height="1" fill-opacity="0"/>
-  <rect id="minimized-topleft" x="0" y="192" width="28" height="4" fill-opacity="0"/>
-  <rect id="minimized-top" x="28" y="192" width="4" height="4" fill-opacity="0"/>
-  <rect id="minimized-topright" x="32" y="192" width="28" height="4" fill-opacity="0"/>
-  <rect id="minimized-left" x="0" y="196" width="28" height="48" fill-opacity="0"/>
-  <rect id="minimized-center" x="28" y="196" width="4" height="48" fill-opacity="0"/>
-  <rect id="minimized-right" x="32" y="196" width="28" height="48" fill-opacity="0"/>
-  <rect id="minimized-bottomleft" x="0" y="244" width="28" height="8" fill-opacity="0"/>
-  <rect id="minimized-bottomright" x="32" y="244" width="28" height="8" fill-opacity="0"/>
+  <rect id="focus-hint-left-margin" x="62" y="124" width="1" height="1" fill-opacity="0"/>
+  <rect id="focus-hint-right-margin" x="62" y="124" width="1" height="1" fill-opacity="0"/>
+  <rect id="focus-hint-top-margin" x="62" y="124" width="1" height="5" fill-opacity="0"/>
+  <rect id="focus-hint-bottom-margin" x="62" y="124" width="1" height="5" fill-opacity="0"/>
+  <rect id="focus-hint-stretch-borders" x="64" y="124" width="1" height="1" fill-opacity="0"/>
+  <rect id="minimized-topleft" x="0" y="186" width="27" height="5" fill-opacity="0"/>
+  <rect id="minimized-top" x="27" y="186" width="4" height="5" fill-opacity="0"/>
+  <rect id="minimized-topright" x="31" y="186" width="27" height="5" fill-opacity="0"/>
+  <rect id="minimized-left" x="0" y="191" width="27" height="48" fill-opacity="0"/>
+  <rect id="minimized-center" x="27" y="191" width="4" height="48" fill-opacity="0"/>
+  <rect id="minimized-right" x="31" y="191" width="27" height="48" fill-opacity="0"/>
+  <rect id="minimized-bottomleft" x="0" y="239" width="27" height="5" fill-opacity="0"/>
+  <rect id="minimized-bottomright" x="31" y="239" width="27" height="5" fill-opacity="0"/>
   <g id="minimized-bottom">
-    <rect x="28" y="244" width="4" height="8" fill-opacity="0"/>
-    <circle cx="30.0" cy="248.0" r="2.0" fill="#8d9dae"/>
+    <rect x="27" y="239" width="4" height="5" fill-opacity="0"/>
+    <circle cx="29.0" cy="241" r="2.0" fill="#8d9dae"/>
   </g>
-  <rect id="minimized-hint-left-margin" x="64" y="192" width="1" height="1" fill-opacity="0"/>
-  <rect id="minimized-hint-right-margin" x="64" y="192" width="1" height="1" fill-opacity="0"/>
-  <rect id="minimized-hint-top-margin" x="64" y="192" width="1" height="4" fill-opacity="0"/>
-  <rect id="minimized-hint-bottom-margin" x="64" y="192" width="1" height="8" fill-opacity="0"/>
-  <rect id="minimized-hint-stretch-borders" x="66" y="192" width="1" height="1" fill-opacity="0"/>
-  <rect id="attention-topleft" x="0" y="256" width="28" height="4" fill-opacity="0"/>
-  <rect id="attention-top" x="28" y="256" width="4" height="4" fill-opacity="0"/>
-  <rect id="attention-topright" x="32" y="256" width="28" height="4" fill-opacity="0"/>
-  <rect id="attention-left" x="0" y="260" width="28" height="48" fill-opacity="0"/>
-  <rect id="attention-center" x="28" y="260" width="4" height="48" fill-opacity="0"/>
-  <rect id="attention-right" x="32" y="260" width="28" height="48" fill-opacity="0"/>
-  <rect id="attention-bottomleft" x="0" y="308" width="28" height="8" fill-opacity="0"/>
-  <rect id="attention-bottomright" x="32" y="308" width="28" height="8" fill-opacity="0"/>
+  <rect id="minimized-hint-left-margin" x="62" y="186" width="1" height="1" fill-opacity="0"/>
+  <rect id="minimized-hint-right-margin" x="62" y="186" width="1" height="1" fill-opacity="0"/>
+  <rect id="minimized-hint-top-margin" x="62" y="186" width="1" height="5" fill-opacity="0"/>
+  <rect id="minimized-hint-bottom-margin" x="62" y="186" width="1" height="5" fill-opacity="0"/>
+  <rect id="minimized-hint-stretch-borders" x="64" y="186" width="1" height="1" fill-opacity="0"/>
+  <rect id="attention-topleft" x="0" y="248" width="27" height="5" fill-opacity="0"/>
+  <rect id="attention-top" x="27" y="248" width="4" height="5" fill-opacity="0"/>
+  <rect id="attention-topright" x="31" y="248" width="27" height="5" fill-opacity="0"/>
+  <rect id="attention-left" x="0" y="253" width="27" height="48" fill-opacity="0"/>
+  <rect id="attention-center" x="27" y="253" width="4" height="48" fill-opacity="0"/>
+  <rect id="attention-right" x="31" y="253" width="27" height="48" fill-opacity="0"/>
+  <rect id="attention-bottomleft" x="0" y="301" width="27" height="5" fill-opacity="0"/>
+  <rect id="attention-bottomright" x="31" y="301" width="27" height="5" fill-opacity="0"/>
   <g id="attention-bottom">
-    <rect x="28" y="308" width="4" height="8" fill-opacity="0"/>
-    <circle cx="30.0" cy="312.0" r="2.0" fill="#f0c274"/>
+    <rect x="27" y="301" width="4" height="5" fill-opacity="0"/>
+    <circle cx="29.0" cy="303" r="2.0" fill="#f0c274"/>
   </g>
-  <rect id="attention-hint-left-margin" x="64" y="256" width="1" height="1" fill-opacity="0"/>
-  <rect id="attention-hint-right-margin" x="64" y="256" width="1" height="1" fill-opacity="0"/>
-  <rect id="attention-hint-top-margin" x="64" y="256" width="1" height="4" fill-opacity="0"/>
-  <rect id="attention-hint-bottom-margin" x="64" y="256" width="1" height="8" fill-opacity="0"/>
-  <rect id="attention-hint-stretch-borders" x="66" y="256" width="1" height="1" fill-opacity="0"/>
+  <rect id="attention-hint-left-margin" x="62" y="248" width="1" height="1" fill-opacity="0"/>
+  <rect id="attention-hint-right-margin" x="62" y="248" width="1" height="1" fill-opacity="0"/>
+  <rect id="attention-hint-top-margin" x="62" y="248" width="1" height="5" fill-opacity="0"/>
+  <rect id="attention-hint-bottom-margin" x="62" y="248" width="1" height="5" fill-opacity="0"/>
+  <rect id="attention-hint-stretch-borders" x="64" y="248" width="1" height="1" fill-opacity="0"/>
 </svg>

@@ -10,6 +10,7 @@ from PySide6.QtSvg import QSvgRenderer
 
 HERE = Path(__file__).resolve().parent
 SIZES = (16, 22, 24, 32, 44, 48, 64, 96, 128, 256)
+DOCK_SLOT, DOCK_TILE = 48, 44
 # Icon= in Kali's Dolphin, Firefox ESR, Konsole, Wireshark, kali-menu and
 # keepassxc-{full,minimal} desktop files, plus the generic and legacy names.
 APPS = {
@@ -138,7 +139,15 @@ def build(name, parent, colour):
         for size, folder in folders.items():
             source = mark if size <= 22 else image
             data = BytesIO()
-            source.resize((size, size), Image.Resampling.LANCZOS).save(data, format="PNG")
+            if size == DOCK_SLOT:
+                # The dock asks for 48 (Kirigami rounds smaller slots down to 32), and 1.1's tiles are 44:
+                # the tile is drawn at 44 in the middle of the 48 picture.
+                picture = Image.new("RGBA", (size, size))
+                inset = (size - DOCK_TILE) // 2
+                picture.paste(source.resize((DOCK_TILE, DOCK_TILE), Image.Resampling.LANCZOS), (inset, inset))
+                picture.save(data, format="PNG")
+            else:
+                source.resize((size, size), Image.Resampling.LANCZOS).save(data, format="PNG")
             for alias in aliases:
                 (root / folder / f"{alias}.png").write_bytes(data.getvalue())
     for size, folder in folders.items():

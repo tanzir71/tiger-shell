@@ -52,6 +52,8 @@ class Entry:
     path: Path | None = None
     window: str = ""
     mine_only: bool = False
+    # Ties within a kind: easiest first, as in the Toolbox. Tools that only support others go last.
+    level: int = 0
 
     def public(self, score):
         actions = []
@@ -137,7 +139,7 @@ def _catalogue():
                     tool["parts"],
                     "Selected files" if "FILE" in line or "FOLDER" in line else "",
                     "Creates a folder of recovered copies" if key == "foremost" else "Nothing",
-                    admin=line.startswith("sudo "))
+                    admin=line.startswith("sudo "), level=tool["level"] or 4)
     from .recipes import cards
     for recipe in cards().values():
         yield Entry("recipe:" + recipe["id"], "Recipe", recipe["title"], recipe["asks"], "cards-three",
@@ -238,7 +240,8 @@ class Index:
             scores = {id: score for id, score in scores.items() if not self.entries[id].mine_only}
         if not scores:
             return []
-        order = lambda id: (-scores[id], KINDS.index(self.entries[id].kind), self.names[id], id)
+        order = lambda id: (-scores[id], KINDS.index(self.entries[id].kind), self.entries[id].level,
+                            self.names[id], id)
         ranked = sorted(scores, key=order)
         chosen = [ranked[0]]
         for kind in KINDS:

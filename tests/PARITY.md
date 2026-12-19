@@ -91,6 +91,10 @@ terminal prompt.
 | Popup corners 10 where 4.1, 4.3 and 4.4 measure 14 | Plasma popups used the menu radius | New token `shape.radius.panel: 14` for popups and notices; Plasma's popup frame and the clipboard's black cover use it | `desk/themes/tokens.json`, `themes/build.py`, `island/contents/ui/main.qml` |
 | Control centre: white subtitles, icons, Lock and Sleep; loose rows; Plasma's slider; tall bottom row | The bridge had no secondary colour; link buttons were 28 high | `desk.secondary` (text.secondary) for subtitles, usage (now 11), unavailable rows, inactive tile icons, Lock and Sleep; rows 10 apart; links 18 high and flush; Wi-Fi rows 10 apart with the broadcast glyph when listening; the stick icon green or amber; a 6 px ink bar with the handle only while used; power buttons 22 high | `control/contents/ui/main.qml`, `plasma/tigershell/Desk.qml` |
 | Connections: corner 10, 29 px under the footer, title 4 low, the two empty states styled differently | A 290 minimum height | Corner 14, height from the content, title margin 2, error lines aligned with the title, the Wi-Fi empty line 11 tertiary like Bluetooth's | `desk/ui/Connections.qml` |
+| Dock: top too tight, sides too wide (owner) | Plasma's task manager makes each task as wide as the dock is high, and Kirigami rounds icon slots down to 48 | Owner's choice: keep Plasma's task manager with smaller tiles. The 48 px dock picture holds a 44 tile; the dock is 58 high with 5 above and below the icon slot, so tiles sit 7 below its top and 14 apart; the running dot is on whole pixels, clear of the edge | `desk/icons/build.py` `DOCK_TILE`, `themes/build.py` `DOCK`, `plasma/layout` |
+| The launcher showed "No matches" for every search, on the real desk as well as in the pictures | A list from the bus reaches QML as a sequence, and `Array.isArray` is false for it; the launcher threw the reply away. Round 6's first guess (stop words) was wrong | `Array.from` on any reply with a length. Checked in a session: 11 results for 1.3's words | `desk/ui/Launcher.qml` |
+| Toolbox rows cut the description at 150% on 1280 x 720 | One line, elided | Up to two lines; the row grows | `desk/ui/Toolbox.qml` |
+| Launcher tools that tie were listed by name ("0trace", "above") | No order inside a kind | Easiest first, tools that only support others last; written into the contract | `desk/tigershell/find.py`, `02-CONTRACTS.md` |
 
 Checked in the pictures of 20 December: Padma's terminal is white and Neel's navy after a theme change, Dolphin's
 place icons and the bar glyphs follow each theme, the tiger mark has only solid pixels, the login shows one
@@ -99,6 +103,17 @@ chip is 24 high with a faint fill, the clock 12 medium about 15 from the edge, t
 edge, popups round at 14, and the control centre's subtitles, inactive icons, Lock and Sleep grey with the
 stick icon green. The login's `size` property, lost in one edit, was put back after its warnings showed in
 the run's log: read `/tmp/sddm.log` lines in the Plasma run's output after changing the login screen.
+
+The window matrix that M9-03's brief asks for, run on 20 December after the fixes above (every desk window
+and its states, four themes; `tests/theme-windows.py` reports text that is cut, shortened, overflowing or
+below 4.5:1):
+
+| Screen | Text size | Windows | Findings |
+|---|---|---|---|
+| 1920 x 1080 | 100% | 76 | none |
+| 1280 x 720 | 100% | 76 | none |
+| 1280 x 720 | 150% | 76 | none after two fixes: 4 Toolbox rows were shortened (they now wrap to two lines); then the launcher's results, showing for the first time, shortened their one-line descriptions. Those repeat in full in the preview, as in 1.3, so `Kit.Row` marks them `previewed` and the report skips them |
+| 1440 x 900 | 100% | 76 | none (the earlier round) |
 
 Owner decisions this round (in `handover/01-DECISIONS.md` and #25): the paired Phone window gets four tabs,
 Photos, Files, Messages and Notices, with transfers and a drop zone; Arrivals becomes a tab there; no QR code
@@ -109,6 +124,10 @@ open.
 
 FIX means the report gives the exact change. Decision means the picture and a brief disagree, or the work is
 larger than a fix; ask the owner before building. The report column names the file in `tests/parity/`.
+
+Filed on GitHub when M9-03 shipped: rows 1 to 4, 8, 11 to 13 and 31 in #30; 6, 19 to 21 and 32 (owner
+decisions) in #31; 15 to 18 in #28; 22 to 26 in #29; 27 in #24; 28 to 30 in #25; 14 in #27. Close a row's
+issue line when its fix is checked in a picture.
 
 ### Theme changes (every theme but the first)
 
@@ -123,7 +142,7 @@ larger than a fix; ask the owner before building. The report column names the fi
 
 | # | Difference | Verdict | Report |
 |---|---|---|---|
-| 5 | Dock: ours 666 x 60 with 48 tiles at a 60 pitch, 4 above the tiles; 1.1 is 625 x 64, tiles 44 at a 54 pitch, 8 above, two 1 px group separators. See "The dock" below: needs our own dock widget | decision | desk 1.1 |
+| 5 | Dock: smaller tiles in round 6 (owner: keep Plasma's task manager). Now 58 high, 44 tiles 14 apart, 7 below the top, 12 in from the ends; 1.1 is 64 high, 44 tiles 10 apart, 8 below the top, 10 in. The rest is the price of the stock task manager (see "The dock"). 1.1's group separators stay out (`01-DECISIONS.md`) | accepted | desk 1.1 |
 | 6 | Each window has a 4 px `surface.window` edge on its sides and bottom (the price of round bottom corners under Aurorae). It shows as a ring where the app's own colour differs: terminal, Files sidebar | decision: square bottoms, or keep | desk 1.1 #23 |
 | 7 | X-ray chip: fixed in round 6 (24 tall, 7%) | check | desk 1.1 #12 |
 | 8 | Island goes off-centre with long menus (Kate) and its clip dot falls outside the pill | FIX | desk 1.4 #7 |
@@ -131,7 +150,7 @@ larger than a fix; ask the owner before building. The report column names the fi
 | 10 | Cheat-sheet handle: fixed in round 6 (grey, 4 above the edge) | check | desk 1.1 #48 |
 | 11 | No app name in the bar while our own windows are in front; 1.3 shows "Desk" | FIX | desk 1.3 #1 |
 | 12 | `desk xray` did not open the X-ray panel inside the session grab | investigate | desk 1.2 |
-| 13 | Launcher: search glyph 16 (14), recipe results should use the Toolbox tile, the preview's facts line needs its icons and "Only looks" in state.ok; "Also" grouping | FIX / decision | desk 1.3 |
+| 13 | Launcher: results show since round 6, and tools that tie go easiest first (`find.py`, `02-CONTRACTS.md` "Search results"): 1.3's words give arp-scan, Exploit Database, Netdiscover, netmask, where 1.3 has nmap (level 2) and arp-scan. A closer match needs better job data for "network", not ranking. Search glyph 16 (14), recipe results should use the Toolbox tile, the preview's facts line needs its icons and "Only looks" in state.ok; "Also" grouping | FIX / decision | desk 1.3 |
 | 14 | Window titles in one colour ("desk — Konsole"); Files' column header and places sections | filed #27 | desk 1.1 |
 
 ### Popups
@@ -174,10 +193,19 @@ What decides its size, found in round 6 from the installed Plasma 6.7:
   task manager.
 - Separators between app groups are not something the task manager draws.
 
-So the stock task manager cannot match 1.1. The way to match it is our own dock widget beside the others in
-`desk/plasma/plasmoids/`, built on `org.kde.taskmanager` (`TasksModel` for launchers and windows): 44 tiles,
-10 apart, 8 above, a 4 px dot 5 below the tile, two separators, the name on hover. Ask the owner: it
-replaces `org.kde.plasma.icontasks` in `plasma/layout/` and the tasks SVG in `themes/build.py`.
+So the stock task manager cannot match 1.1 exactly. An exact match would need our own dock widget built on
+`org.kde.taskmanager` (`TasksModel`). The owner chose to keep Plasma's task manager with smaller tiles
+(20 December): the 48 px picture in `desk/icons/build.py` holds a 44 tile (`DOCK_TILE`), and `DOCK` in
+`desk/themes/build.py` sets 58 high with 5 above and below the slot.
+
+| | Dock end to first tile | Between tiles | Dock top to tile | Height |
+|---|---|---|---|---|
+| 1.1 | 10 | 10 | 8 | 64 |
+| Before round 6 | 11 | 12 | 4 | 60 |
+| Now | 12 | 14 | 7 | 58 |
+
+Measured on row 850 of the 1440 x 900 pictures. Plasma adds 5 px at each end of the panel. A taller dock widens
+the gaps by the same amount, so 58 is the balance point.
 
 ## Not looked at yet: the next round
 

@@ -74,7 +74,7 @@ async def _copy(path, mode):
     else:
         data, mime = await asyncio.to_thread(path.read_bytes), "image/png"
     await require_unlocked(_host.bus)
-    result = await asyncio.to_thread(run, ["wl-copy", "--type", mime], stdin=data)
+    result = await asyncio.to_thread(run, ["wl-copy", "--type", mime], stdin=data, forks=True)
     if not result.ok:
         raise ControlError("Could not copy from this capture. Open the file to try again.", 1)
 

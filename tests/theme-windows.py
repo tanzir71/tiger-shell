@@ -29,7 +29,7 @@ WINDOWS = ("launcher", "look", "xray", "capture", "toolbox", "cheats", "phone", 
 # Windows in the state a picture shows: the name for the file, the window, what to run after it opens,
 # words to type into its first field, and what to run after typing.
 STATES = (
-    ("launcher-query", "launcher", "", "who is on my network", "launcher.search()"),
+    ("launcher-query", "launcher", "", "what is on my network", "launcher.search()"),
     ("toolbox-find", "toolbox", "toolbox.browse('', false)", "find pages my site doesn't link to",
      "toolbox.search(false)"),
     ("toolbox-tool", "toolbox", "toolbox.openLesson('ffuf')", "", ""),
@@ -125,7 +125,8 @@ def inspect(window, image):
             continue
         short = " ".join(text.split())[:60]
         content = item.property("contentWidth") or 0
-        if item.property("truncated"):
+        # A row marked "previewed" repeats a sentence that shows in full beside the list.
+        if item.property("truncated") and item.objectName() != "previewed":
             findings.append({"kind": "shortened", "text": short})
         elif content - item.width() > 1.5 and not item.property("elide"):
             findings.append({"kind": "overflows its box", "text": short, "by": round(content - item.width(), 1)})

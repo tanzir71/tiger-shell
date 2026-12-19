@@ -143,7 +143,7 @@ async def act(action, args):
             if args.get("token") != _scope["token"] or not _scope["mine"]:
                 raise ControlError("The connection changed. Review the network first.")
         if action == "copy":
-            result = await asyncio.to_thread(run, ["wl-copy"], stdin=line.encode())
+            result = await asyncio.to_thread(run, ["wl-copy"], stdin=line.encode(), forks=True)
             if not result.ok:
                 raise ControlError("Could not copy the line. Check the clipboard.", 1)
             return {"ok": True, "message": "Copied"}

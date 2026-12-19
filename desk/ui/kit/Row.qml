@@ -17,6 +17,8 @@ C.AbstractButton {
     property bool tile: false
     property int inset: 10
     property int typeSize: Theme.body
+    // The whole detail shows beside the list (the launcher's preview), so one line is enough here.
+    property bool previewed: false
     implicitWidth: 280
     implicitHeight: Theme.listHeight
     padding: 0
@@ -70,6 +72,7 @@ C.AbstractButton {
             }
             Text {
                 Layout.fillWidth: true
+                objectName: row.previewed ? "previewed" : ""
                 visible: row.detail.length > 0
                 text: row.detail
                 textFormat: Text.PlainText

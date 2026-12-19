@@ -100,7 +100,7 @@ async def act(action, args):
         await front.leave_launcher()
         return await _host.dispatch(Request("Put", (item.command,), 2))
     if choice == "copy":
-        result = await asyncio.to_thread(run, ["wl-copy"], stdin=(item.command or item.title).encode())
+        result = await asyncio.to_thread(run, ["wl-copy"], stdin=(item.command or item.title).encode(), forks=True)
     else:
         file = item.path
         if not file or file.is_symlink() or not file.is_file():

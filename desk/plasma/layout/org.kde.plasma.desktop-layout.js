@@ -62,8 +62,8 @@
         dock.floating = true;
         dock.lengthMode = "fit";
         dock.alignment = "center";
-        // DOCK in desk/themes/build.py explains 60 and the spacing below.
-        dock.height = 60;
+        // DOCK in desk/themes/build.py explains 58 and the spacing below.
+        dock.height = 58;
         dock.hiding = "dodgewindows";
         const apps = ["org.kde.dolphin", "firefox-esr", "org.kde.konsole", prefix + "toolbox",
                       "org.wireshark.Wireshark", "kali-burpsuite", prefix + "watch",

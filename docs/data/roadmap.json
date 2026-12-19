@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T22:22Z",
+ "updated": "2026-12-19T23:06Z",
  "milestones": [
   {
    "id": "M0",
@@ -859,10 +859,10 @@
      "feature": [
       "look"
      ],
-     "status": "doing",
-     "note": "Round 6, second batch, checked in fresh Plasma pictures: X-ray chip 24 high at 7%, clock 12 medium 15 from the edge, grey cheat-sheet handle 4 above the edge, popups corner 14 (new token shape.radius.panel), control centre text and icon colours, spacing, slider and power row as 4.3, Connections corner and height, start menu icons centred on their rows with 13 px titles. tests/PARITY.md lists every fix with its cause and the 32 open rows; the dock needs our own widget (owner decision).",
+     "status": "done",
+     "note": "Every desk window checked in all four themes at 1280 by 720, 1920 by 1080 and 150% text, and every screen compared with its picture. The launcher now shows its search results, Copy buttons and pasting finished words no longer time out, and the dock, popups, control centre, login and start menu sit closer to the pictures. What is left is listed in issues #24 to #31.",
      "started": "2026-12-19T18:28Z",
-     "finished": "",
+     "finished": "2026-12-19T23:06Z",
      "by": "claude"
     },
     {
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T23:06Z",
+   "id": "M9-03",
+   "state": "done",
+   "text": "Every desk window checked in all four themes at 1280 by 720, 1920 by 1080 and 150% text, and every screen compared with its picture. The launcher now shows its search results, Copy buttons and pasting finished words no longer time out, and the dock, popups, control centre, login and start menu sit closer to the pictures. What is left is listed in issues #24 to #31.",
+   "by": "claude"
+  },
   {
    "at": "2026-12-19T22:22Z",
    "id": "M9-03",
@@ -1583,13 +1590,6 @@
    "id": "M2-04",
    "state": "done",
    "text": "The session service connects desk commands, change notices and notification buttons",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:22Z",
-   "id": "M2-03",
-   "state": "done",
-   "text": "Use desk to find, explain and change settings from the terminal",
    "by": "codex"
   }
  ]

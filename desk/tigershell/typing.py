@@ -45,7 +45,7 @@ def _read_pipe(fd, remaining):
 
 
 async def _clipboard(*args, data=b""):
-    result = await asyncio.to_thread(run, list(args), stdin=data, env={"LC_ALL": "C"})
+    result = await asyncio.to_thread(run, list(args), stdin=data, env={"LC_ALL": "C"}, forks=args[0] == "wl-copy")
     if result.ok:
         return result.output
     if args[0] == "wl-paste" and "no selection" in result.message.lower():
@@ -101,8 +101,9 @@ class Typing:
         saved = await self._snapshot()
         keyboard.changed.clear()
         revision = keyboard.revision
-        await _clipboard("wl-copy", "--type", "text/plain;charset=utf-8", data=text.encode("utf-8"))
         try:
+            # Inside the try: a copy that fails halfway still gets the old clipboard back.
+            await _clipboard("wl-copy", "--type", "text/plain;charset=utf-8", data=text.encode("utf-8"))
             await asyncio.wait_for(keyboard.changed.wait(), 2)
             if keyboard.revision != revision + 1:
                 raise ControlError("The clipboard changed. The text was not pasted.", 1)
