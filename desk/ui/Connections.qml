@@ -9,8 +9,9 @@ import "kit" as Kit
 Kit.Panel {
     id: root
     title: "Connections"
+    corner: 14
     width: Math.min(screen.width - 24, 420 * Kit.Theme.scale)
-    height: Math.min(screen.height - 100, Math.max(290, content.implicitHeight + 32))
+    height: Math.min(screen.height - 100, content.implicitHeight + 28)
     property var dataSet: ({wifi: [], devices: [], vpns: [], errors: []})
     property bool busy: false
     property string message: ""
@@ -190,7 +191,7 @@ Kit.Panel {
                 Layout.fillWidth: true
                 Layout.leftMargin: 10
                 Layout.rightMargin: 10
-                Layout.topMargin: 6
+                Layout.topMargin: 2
                 Layout.bottomMargin: 4
                 Words {
                     text: "Connections"
@@ -206,6 +207,7 @@ Kit.Panel {
             }
             Words {
                 Layout.fillWidth: true
+                Layout.leftMargin: 10
                 text: [root.message, ...root.dataSet.errors].filter(Boolean).join("\n")
                 visible: !!text
                 color: Kit.Theme.textSecondary
@@ -218,6 +220,8 @@ Kit.Panel {
                     Layout.fillWidth: true
                     visible: root.dataSet.wifi.length === 0
                     text: "Choose a network from the Wi-Fi icon in the bar."
+                    font.pixelSize: Kit.Theme.caption
+                    color: Kit.Theme.textTertiary
                 }
             }
             Group {

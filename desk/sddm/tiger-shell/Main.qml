@@ -11,6 +11,7 @@ Rectangle {
     property bool signingIn: false
     property string failure: ""
     // Body text 13 and the date 15 at the default font, as 6.2; larger with a larger font.
+    readonly property int size: Math.max(13, Math.round(metrics.height * 0.75))
     FontMetrics { id: metrics; font.family: "Geist" }
     Timer {
         interval: Math.max(1000, (60 - root.now.getSeconds()) * 1000)
@@ -66,7 +67,7 @@ Rectangle {
             text: Qt.formatTime(root.now, "HH:mm")
             color: config.Text
             font.family: "Geist"
-            font.pixelSize: Math.min(64, root.height * 0.08)
+            font.pixelSize: Math.round(Math.min(64, root.height * 0.08))
             font.weight: Font.DemiBold
         }
         Text {

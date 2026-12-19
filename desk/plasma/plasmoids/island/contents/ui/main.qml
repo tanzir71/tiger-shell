@@ -256,10 +256,10 @@ PlasmoidItem {
             anchors.bottomMargin: -panel.padBottom
             anchors.leftMargin: -panel.padLeft
             anchors.rightMargin: -panel.padRight
-            topLeftRadius: panel.padTop > 0 && panel.padLeft > 0 ? 10 : 0
-            topRightRadius: panel.padTop > 0 && panel.padRight > 0 ? 10 : 0
-            bottomLeftRadius: panel.padBottom > 0 && panel.padLeft > 0 ? 10 : 0
-            bottomRightRadius: panel.padBottom > 0 && panel.padRight > 0 ? 10 : 0
+            topLeftRadius: panel.padTop > 0 && panel.padLeft > 0 ? 14 : 0
+            topRightRadius: panel.padTop > 0 && panel.padRight > 0 ? 14 : 0
+            bottomLeftRadius: panel.padBottom > 0 && panel.padLeft > 0 ? 14 : 0
+            bottomRightRadius: panel.padBottom > 0 && panel.padRight > 0 ? 14 : 0
             color: root.black
         }
         RowLayout {

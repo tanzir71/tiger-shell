@@ -237,6 +237,8 @@ def main():
             image = shown[0].grabWindow()
             image.save(str(out / f"{key}.png"))
             report[key] = inspect(shown[0], image)
+            if words:
+                field.setProperty("text", "")
             script(f"{name}.hide()")
         # Windows keep the page they last showed; the next theme's plain pictures start from the first page.
         script("toolbox.page = 'catalogue'; toolbox.learning = true; toolbox.job = ''; phone.choosing = false")

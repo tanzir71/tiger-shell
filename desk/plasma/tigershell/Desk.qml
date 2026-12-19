@@ -12,6 +12,8 @@ Item {
     readonly property string iface: service + ".Desk"
     readonly property color ink: K.Theme.textColor
     readonly property color muted: K.Theme.disabledTextColor
+    // text.secondary: between ink and the tertiary grey the scheme calls disabled.
+    readonly property color secondary: Qt.tint(muted, Qt.alpha(ink, .3))
     readonly property color accent: K.Theme.highlightColor
     readonly property color link: K.Theme.linkColor
     readonly property color onAccent: K.Theme.highlightedTextColor

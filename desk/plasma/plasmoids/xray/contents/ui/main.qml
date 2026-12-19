@@ -45,11 +45,14 @@ PlasmoidItem {
         Layout.preferredHeight: Math.round(24 * desk.scale)
         enabled: !root.waiting
         Accessible.name: root.toolTipSubText
+        // 24 high in the 34 bar, as 1.2: the panel stretches the button to the bar's height.
         background: Rectangle {
-            implicitHeight: Math.round(24 * desk.scale)
+            anchors.verticalCenter: parent.verticalCenter
+            width: parent.width
+            height: Math.round(24 * desk.scale)
             radius: 6
             color: root.showing ? (chip.hovered ? Qt.lighter(desk.accent, 1.08) : desk.accent)
-                                : Qt.alpha(desk.ink, chip.hovered || chip.visualFocus ? .18 : .12)
+                                : Qt.alpha(desk.ink, chip.hovered || chip.visualFocus ? .12 : .07)
         }
         contentItem: RowLayout {
             spacing: 6

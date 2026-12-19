@@ -12,7 +12,7 @@ work=$(mktemp -d)
 mkdir -p "$work/boot/grub"
 cp -r "$src/theme" "$work/boot/grub/theme"
 cp "$src/config.cfg" "$src/theme.cfg" "$work/boot/grub/"
-for size in 12 14; do
+for size in 12 13 14; do
     grub-mkfont -n Geist -s "$size" -r 0x20-0x7e -o "$work/boot/grub/theme/geist-$size.pf2" \
         /src/desk/fonts/Geist-Variable.ttf
 done

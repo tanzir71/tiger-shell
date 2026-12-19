@@ -83,7 +83,22 @@ terminal prompt.
 | Tiger mark in the bar dull and smeared | The SVG's squares sit half a pixel down and Qt ignores `crispEdges`, so every row was split over two at 75% | Drawn from the SVG's squares on the pixel grid | `desk/icons/build.py` `brand()` |
 | Launcher: "who is on my network" found nothing | Every non-stop word must match, and "who" was not a stop word | `who`, `are`, `there` added | `desk/tigershell/find.py` `STOP` |
 | Phone clock date faint at 150% text | Light picture behind white text | Flat 18% dim and a wider round ring. The phone audit says this makes 7.1's picture dull: see below | `desk/ui/Phone.qml` |
-| The pictures did not cover half the screens | | Window states (Find, tool, path, recipe, pairing, launcher query, voice strip), X-ray open, arranged windows, login, lock, start menu, four themes; Toolbox and Phone reset between themes; commands with inline colours skipped by the contrast check | `tests/desk-shots.sh`, `tests/theme-windows.py`, `tests/start-menu-shot.sh` |
+| The pictures did not cover half the screens | | Window states (Find, tool, path, recipe, pairing, launcher query, voice strip), X-ray open, arranged windows, login, lock, start menu, four themes; Toolbox and Phone reset between themes, typed words cleared; commands with inline colours skipped by the contrast check | `tests/desk-shots.sh`, `tests/theme-windows.py`, `tests/start-menu-shot.sh` |
+| Start menu icons 9 px above each row's middle; chosen row too light and blue; titles 14; countdown bright and close | GRUB centres a menu icon on the title line and cannot move it alone | The menu keeps an empty icon slot (`item_icon_space` 32) and each icon is its own image, centred on its row; chosen row `#26292E`; titles 13 (a `geist-13.pf2` is built); countdown in the description grey, 6 lower | `theme.txt`, `theme/focus_*.png`, `config.cfg`, `image/build.sh` |
+| X-ray chip filled the bar's 34 height at 12% ink | The panel stretches the button | Background 24 high, centred; 7% ink, 12% on hover | `plasma/plasmoids/xray/contents/ui/main.qml` |
+| Bar clock 13.3 regular, 9 from the edge | | 9 pt (12 px) medium, then a fixed 6 px spacer | `plasma/layout/org.kde.plasma.desktop-layout.js` |
+| Cheat-sheet handle an accent bar on the screen's edge | | Grey (text.tertiary) 72 x 3, round ends, 4 above the edge | `desk/ui/Cheats.qml` handle |
+| Popup corners 10 where 4.1, 4.3 and 4.4 measure 14 | Plasma popups used the menu radius | New token `shape.radius.panel: 14` for popups and notices; Plasma's popup frame and the clipboard's black cover use it | `desk/themes/tokens.json`, `themes/build.py`, `island/contents/ui/main.qml` |
+| Control centre: white subtitles, icons, Lock and Sleep; loose rows; Plasma's slider; tall bottom row | The bridge had no secondary colour; link buttons were 28 high | `desk.secondary` (text.secondary) for subtitles, usage (now 11), unavailable rows, inactive tile icons, Lock and Sleep; rows 10 apart; links 18 high and flush; Wi-Fi rows 10 apart with the broadcast glyph when listening; the stick icon green or amber; a 6 px ink bar with the handle only while used; power buttons 22 high | `control/contents/ui/main.qml`, `plasma/tigershell/Desk.qml` |
+| Connections: corner 10, 29 px under the footer, title 4 low, the two empty states styled differently | A 290 minimum height | Corner 14, height from the content, title margin 2, error lines aligned with the title, the Wi-Fi empty line 11 tertiary like Bluetooth's | `desk/ui/Connections.qml` |
+
+Checked in the pictures of 20 December: Padma's terminal is white and Neel's navy after a theme change, Dolphin's
+place icons and the bar glyphs follow each theme, the tiger mark has only solid pixels, the login shows one
+field, the start menu matches 6.1 row for row except the More row. Taken again after the last batch: the X-ray
+chip is 24 high with a faint fill, the clock 12 medium about 15 from the edge, the handle grey 4 above the
+edge, popups round at 14, and the control centre's subtitles, inactive icons, Lock and Sleep grey with the
+stick icon green. The login's `size` property, lost in one edit, was put back after its warnings showed in
+the run's log: read `/tmp/sddm.log` lines in the Plasma run's output after changing the login screen.
 
 Owner decisions this round (in `handover/01-DECISIONS.md` and #25): the paired Phone window gets four tabs,
 Photos, Files, Messages and Notices, with transfers and a drop zone; Arrivals becomes a tab there; no QR code
@@ -100,7 +115,7 @@ larger than a fix; ask the owner before building. The report column names the fi
 | # | Difference | Verdict | Report |
 |---|---|---|---|
 | 1 | Check that round 6's terminal and icon fixes hold in all four themes, including Kate and Firefox | verify | desk 5.x |
-| 2 | Control centre: inactive tile icons, Lock and Sleep white instead of grey; the stick icon should be state.ok green. Kirigami icon `color` was ignored under software rendering; `FollowsColorScheme` may have fixed it | verify, then FIX | control 4.3 |
+| 2 | Control centre colours: changed in round 6 (secondary colour, green stick icon). Check that Kirigami applies an icon `color` now that the icon themes follow the colour scheme; tile and card fills still drift from surface.raised (`Desk.qml` `raised`) | verify, FIX | control 4.3 #7, #39 |
 | 3 | Capture bar turns white in Padma; its fills are bluish where 4.2 is near-black neutral | FIX | control 4.2 |
 | 4 | Island dot is accent.base; 4.1 uses accent.live | FIX | control 4.1 |
 
@@ -110,10 +125,10 @@ larger than a fix; ask the owner before building. The report column names the fi
 |---|---|---|---|
 | 5 | Dock: ours 666 x 60 with 48 tiles at a 60 pitch, 4 above the tiles; 1.1 is 625 x 64, tiles 44 at a 54 pitch, 8 above, two 1 px group separators. See "The dock" below: needs our own dock widget | decision | desk 1.1 |
 | 6 | Each window has a 4 px `surface.window` edge on its sides and bottom (the price of round bottom corners under Aurorae). It shows as a ring where the app's own colour differs: terminal, Files sidebar | decision: square bottoms, or keep | desk 1.1 #23 |
-| 7 | X-ray chip 34 tall and 12% ink; 1.2 has 24 tall, 7% | FIX | desk 1.2 |
+| 7 | X-ray chip: fixed in round 6 (24 tall, 7%) | check | desk 1.1 #12 |
 | 8 | Island goes off-centre with long menus (Kate) and its clip dot falls outside the pill | FIX | desk 1.4 #7 |
-| 9 | Bar clock 13.3 regular; 1.1 has 12 medium, 15 from the right edge | FIX | desk 1.1 #18 |
-| 10 | Cheat-sheet handle is an accent bar on the screen edge; 1.1 has a grey 72 x 3 bar 4 above it | FIX | desk 1.1 #48 |
+| 9 | Bar clock: fixed in round 6 (12 medium, 15 from the edge) | check | desk 1.1 #18 |
+| 10 | Cheat-sheet handle: fixed in round 6 (grey, 4 above the edge) | check | desk 1.1 #48 |
 | 11 | No app name in the bar while our own windows are in front; 1.3 shows "Desk" | FIX | desk 1.3 #1 |
 | 12 | `desk xray` did not open the X-ray panel inside the session grab | investigate | desk 1.2 |
 | 13 | Launcher: search glyph 16 (14), recipe results should use the Toolbox tile, the preview's facts line needs its icons and "Only looks" in state.ok; "Also" grouping | FIX / decision | desk 1.3 |
@@ -123,16 +138,16 @@ larger than a fix; ask the owner before building. The report column names the fi
 
 | # | Difference | Verdict | Report |
 |---|---|---|---|
-| 15 | No shadow under popups (4.1 and 4.3 show 0 14 36); popup corners 10 where the pictures measure about 14 | FIX | control 4.1, 4.3 |
+| 15 | No shadow under popups (4.1 and 4.3 show 0 14 36 at 32% of `#03080F`). `frame()` writes no `shadow-*` elements for `dialogs/background`: render the shadow once with Pillow (Gaussian blur), slice it into the eight pieces with hint margins (top 22, sides 36, bottom 50). Corners: fixed in round 6 | FIX | control 4.3 #3 |
 | 16 | Clipboard: content 11 px low (Plasma's padding ignored), rows 20 in from the edge (10), times too faint, command clips mono 13 (12), "Copied" 12 (11), the island turns grey while open, a 1 px line along the top edge. Header pill against 4.1's tabs: decision | FIX / decision | control 4.1 |
-| 17 | Control centre: Plasma's slider with handle instead of a 6 px bar without one; looser spacing (rows 6 apart, 10 in 4.3), link buttons push card headers down, bottom row 54 (43), subtitle colours | FIX | control 4.3 |
-| 18 | Connections: corner 10 (14), title 4 px low, 29 px under the footer (17), wording of states | FIX | control 4.4 |
+| 17 | Control centre: slider, spacing, links, bottom row and colours changed in round 6. Still open: the popup is 356 wide where 4.3 is 372 with 14 insets (Plasma's frame adds 10; recheck after the corner change), tile subtitles say "On" where 4.3 names the network or device, the bar button glyph is 16 where 4.3 has about 13 | FIX | control 4.3 #1, #5, #13, #37 |
+| 18 | Connections: layout fixed in round 6. Still open: state wording ("Joined by itself at 17:02", "Connected at 17:03, 64%") | FIX | control 4.4 #14, #15 |
 
 ### Windows
 
 | # | Difference | Verdict | Report |
 |---|---|---|---|
-| 19 | 2.6: the picture's own query finds nothing. The search contract needs every word, and "my" matches no tool. Change the rule in `02-CONTRACTS.md` (drop stop words) on the site and the desk together | FIX (contract) | learn 2.6 |
+| 19 | 2.6: the picture's own query, "find pages my site doesn't link to", finds nothing: the search contract needs every word, and "my" matches no tool. Dropping stop words alone finds only ffuf (checked in round 6), because no job's `question` in `docs/data/tools.json` mentions pages or links. The picture's five tools (ffuf, gobuster, feroxbuster, dirsearch, wfuzz) need a job whose question is that sentence, plus the stop-word rule in `02-CONTRACTS.md`, `docs/assets/js/toolbox.js` and `desk/ui/Toolbox.qml` together | decision (content) | learn 2.6 |
 | 20 | 5.1 Look: one row of eight themes, tabs, "Next theme Super T", other cards, a borderless sheet 283 high above the dock. Ours: two rows (the second repeats), 440 high, titled window | decision | control 5.1 |
 | 21 | 4.2 Capture: 1040 wide with Scroll, Photo/Video, Show keys, Draw, Save to Slate; ours 512 with Area/Window/Screen, Record, Read text | decision (brief M4-07) | control 4.2 |
 | 22 | 2.7 path: the help panel is a lesson form, the picture has three fading-help cards and "Start step 3"; steps are two-line rows; extra Learn and Practice buttons; titles differ from the picture and M5-05 | FIX / decision | learn 2.7 |
@@ -144,7 +159,8 @@ larger than a fix; ask the owner before building. The report column names the fi
 | 28 | 7.3 pairing: phones grouped under Bluetooth and Wi-Fi, 48 tall cards, corner 10, a real Pair button each, no "Phones" heading or "Look again"; the code card is one 68 px row under the lists (code Geist 20, "They match") | FIX | phone-start 7.3 |
 | 29 | 7.2 Arrivals: the inline "Do it every time" card, buttons on each row, 18 px Phone/Stick pills with filled dots, header wording with a shield; the new-file notice is Plasma's, the picture draws its own card | FIX / decision | phone-start 7.2 |
 | 30 | 7.1 Phone: the dim dulls the picture (use a text shadow or a dim on the clock area only), clock 22, "Near" | FIX | phone-start 7.1 |
-| 31 | 6.1 start menu: icons 9 px above row centre and 2 px large, chosen row `#26292E`, titles 13, countdown in the description grey and 6 px lower | FIX | phone-start 6.1 |
+| 31 | 6.1 start menu: fixed in round 6 except the icons, which are still 20 where 6.1 has 18 | FIX (small) | phone-start 6.1 |
+| 32 | 2.4 voice strip: it ends with "Listening" where 2.4 shows the audio source ("Tanzir's phone" with a chevron); 2.4 adds a live transcript bubble above ("Bangla" and the words so far); the stop button is `state.stop` `#F08C84`, 2.4's record button is `#FB5E33`, which no token holds | decision (a `state.record` token; transcript preview in scope?) | not audited in a report yet |
 
 ## The dock
 

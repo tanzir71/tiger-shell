@@ -146,7 +146,7 @@ def plasma(out, name, colours, kde, radii, bar):
     write(root / "widgets/panel-background.svg", frame(bar, radii["dock"], margins))
     write(root / "solid/widgets/panel-background.svg", frame(colours["surface.bar"], radii["dock"], margins))
     for file, token, radius in (("widgets/background", "surface.raised", radii["tile"]),
-                                ("dialogs/background", "surface.menu", radii["menu"]),
+                                ("dialogs/background", "surface.menu", radii["panel"]),
                                 ("widgets/tooltip", "surface.menu", radii["control"])):
         write(root / f"{file}.svg", frame(colours[token], radius))
     write(root / "widgets/tasks.svg", tasks(colours))

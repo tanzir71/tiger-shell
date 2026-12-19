@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="52" height="36">
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="44">
   <g fill="#141c26" transform="translate(0 0)">
-    <rect id="center" x="10" y="10" width="16" height="16"/>
-    <rect id="left" x="0" y="10" width="10" height="16"/>
-    <rect id="top" x="10" y="0" width="16" height="10"/>
-    <rect id="right" x="26" y="10" width="10" height="16"/>
-    <rect id="bottom" x="10" y="26" width="16" height="10"/>
-    <path id="topleft" d="M0 10 A10 10 0 0 1 10 0 V10Z"/>
-    <path id="topright" d="M26 0 A10 10 0 0 1 36 10 H26Z"/>
-    <path id="bottomright" d="M36 26 A10 10 0 0 1 26 36 V26Z"/>
-    <path id="bottomleft" d="M10 36 A10 10 0 0 1 0 26 H10Z"/>
+    <rect id="center" x="14" y="14" width="16" height="16"/>
+    <rect id="left" x="0" y="14" width="14" height="16"/>
+    <rect id="top" x="14" y="0" width="16" height="14"/>
+    <rect id="right" x="30" y="14" width="14" height="16"/>
+    <rect id="bottom" x="14" y="30" width="16" height="14"/>
+    <path id="topleft" d="M0 14 A14 14 0 0 1 14 0 V14Z"/>
+    <path id="topright" d="M30 0 A14 14 0 0 1 44 14 H30Z"/>
+    <path id="bottomright" d="M44 30 A14 14 0 0 1 30 44 V30Z"/>
+    <path id="bottomleft" d="M14 44 A14 14 0 0 1 0 30 H14Z"/>
   </g>
 </svg>

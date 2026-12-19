@@ -41,17 +41,21 @@ Kit.Panel {
         transientParent: null
         visible: !root.visible && !root.busy
         flags: Qt.FramelessWindowHint | Qt.Tool | Qt.WindowDoesNotAcceptFocus
-        color: Kit.Theme.accentBase
+        // A quiet grey bar 4 above the edge, as 1.1; the accent is kept for what is on.
+        color: "transparent"
         width: 72
         height: 3
         LayerShell.Window.scope: "tiger-cheats-handle"
         LayerShell.Window.anchors: LayerShell.Window.AnchorBottom
+        LayerShell.Window.margins.bottom: 4
         LayerShell.Window.layer: LayerShell.Window.LayerTop
         LayerShell.Window.exclusionZone: 0
         LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
         LayerShell.Window.activateOnShow: false
-        Item {
+        Rectangle {
             anchors.fill: parent
+            radius: 1.5
+            color: Kit.Theme.textTertiary
             HoverHandler {
                 onHoveredChanged: if (hovered && !root.visible && !root.busy) {
                     root.hoverOpen = true

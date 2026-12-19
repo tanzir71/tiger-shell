@@ -117,17 +117,19 @@ PlasmoidItem {
                 root.showCommand(key, argument)
             }
         }
-        leftPadding: kind === "link" ? 4 : 10
-        rightPadding: kind === "link" ? 4 : 10
+        readonly property bool power: key.startsWith("power.")
+        leftPadding: kind === "link" ? 0 : power ? 6 : 10
+        rightPadding: kind === "link" ? 0 : power ? 6 : 10
         contentItem: Label {
             text: button.text
             font: button.font
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
-            color: button.kind === "link" ? desk.link : desk.ink
+            color: button.kind === "link" ? desk.link : button.key === "power.off" || !button.power ? desk.ink
+                : desk.secondary
         }
         background: Rectangle {
-            implicitHeight: Math.round(28 * desk.scale)
+            implicitHeight: Math.round((button.kind === "link" ? 18 : button.power ? 22 : 28) * desk.scale)
             radius: button.tile ? 12 : 6
             color: button.down || button.visualFocus || button.hovered || button.active
                 ? desk.chosen : button.tile ? desk.raised : button.kind === "button" ? Qt.alpha(desk.ink, .1)
@@ -153,7 +155,7 @@ PlasmoidItem {
             x: 12
             y: 10
             width: parent.width - 24
-            spacing: 6
+            spacing: 10
         }
     }
     compactRepresentation: PC.ToolButton {
@@ -178,7 +180,7 @@ PlasmoidItem {
         Layout.preferredWidth: Math.round(356 * desk.scale)
         Layout.preferredHeight: Math.min(contentHeight, Screen.height - 110)
         contentWidth: width
-        contentHeight: column.implicitHeight + 12
+        contentHeight: column.implicitHeight + 4
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         C.ScrollBar.vertical: C.ScrollBar {}
@@ -221,7 +223,7 @@ PlasmoidItem {
                                     height: 16
                                     source: desk.icon(tileButton.modelData.icon)
                                     isMask: true
-                                    color: tileButton.active ? desk.onAccent : desk.ink
+                                    color: tileButton.active ? desk.onAccent : desk.secondary
                                 }
                             }
                             ColumnLayout {
@@ -233,7 +235,7 @@ PlasmoidItem {
                                     text: tileButton.info.error ? "Unavailable" : !tileButton.info.value ? "Checking…"
                                         : tileButton.active ? "On" : "Off"
                                     font.pixelSize: Math.round(11 * desk.scale)
-                                    color: desk.muted
+                                    color: desk.secondary
                                 }
                             }
                         }
@@ -262,8 +264,9 @@ PlasmoidItem {
                         id: adapter
                         required property var modelData
                         Layout.fillWidth: true
+                        spacing: 10
                         K.Icon {
-                            source: desk.icon("wifi-high")
+                            source: desk.icon(adapter.modelData.listening ? "broadcast" : "wifi-high")
                             Layout.preferredWidth: 16
                             Layout.preferredHeight: 16
                             isMask: true
@@ -276,7 +279,7 @@ PlasmoidItem {
                             Label {
                                 Layout.fillWidth: true
                                 text: adapter.modelData.text
-                                color: adapter.modelData.listening ? desk.warning : desk.muted
+                                color: adapter.modelData.listening ? desk.warning : desk.secondary
                                 font.pixelSize: Math.round(11 * desk.scale)
                             }
                             TapHandler { onLongPressed: if (root.panel.xray) root.showCommand("wifi.cards", "") }
@@ -294,10 +297,11 @@ PlasmoidItem {
             Group {
                 RowLayout {
                     Layout.fillWidth: true
+                    spacing: 8
                     K.Icon {
                         source: desk.icon("usb")
                         isMask: true
-                        color: desk.ink
+                        color: root.panel.stick.saved ? desk.ok : desk.warning
                         Layout.preferredWidth: 16
                         Layout.preferredHeight: 16
                     }
@@ -321,7 +325,8 @@ PlasmoidItem {
                     Label {
                         Layout.fillWidth: true
                         text: root.panel.stick.usage || ""
-                        color: desk.muted
+                        color: desk.secondary
+                        font.pixelSize: Math.round(11 * desk.scale)
                         TapHandler { onLongPressed: if (root.panel.xray) root.showCommand("stick.space", "") }
                     }
                     Control { key: "stick.backup"; kind: "link"; visible: !!root.panel.stick.live }
@@ -335,6 +340,8 @@ PlasmoidItem {
                         required property string modelData
                         readonly property var info: root.panel.controls[modelData] || {}
                         Layout.fillWidth: true
+                        Layout.preferredHeight: Math.round(19 * desk.scale)
+                        spacing: 12
                         K.Icon {
                             Layout.preferredWidth: 16
                             Layout.preferredHeight: 16
@@ -346,6 +353,7 @@ PlasmoidItem {
                             Layout.fillWidth: true
                             visible: !!line.info.error
                             text: line.info.title + ": unavailable"
+                            color: desk.secondary
                             C.ToolTip.visible: hover.hovered
                             C.ToolTip.text: line.info.error || ""
                             HoverHandler { id: hover }
@@ -364,6 +372,30 @@ PlasmoidItem {
                             value: Number(line.info.value || 0)
                             snapMode: C.Slider.SnapAlways
                             Accessible.name: line.info.title || ""
+                            // A 6 px bar filled in ink, as 4.3. The handle shows only while it is used.
+                            background: Rectangle {
+                                x: slider.leftPadding
+                                y: slider.topPadding + (slider.availableHeight - height) / 2
+                                width: slider.availableWidth
+                                height: 6
+                                radius: 3
+                                color: Qt.alpha(desk.ink, .2)
+                                Rectangle {
+                                    width: slider.visualPosition * parent.width
+                                    height: 6
+                                    radius: 3
+                                    color: desk.ink
+                                }
+                            }
+                            handle: Rectangle {
+                                x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
+                                y: slider.topPadding + (slider.availableHeight - height) / 2
+                                width: 12
+                                height: 12
+                                radius: 6
+                                color: desk.ink
+                                visible: slider.visualFocus || slider.pressed
+                            }
                             C.ToolTip.visible: pressed || hovered || visualFocus
                             C.ToolTip.text: Accessible.name + " " + amount + "%"
                             Keys.onPressed: event => {
