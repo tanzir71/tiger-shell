@@ -1,0 +1,17 @@
+[Unit]
+Description=Tiger Shell desktop service
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+ConditionPathExists=/usr/lib/tigershell/tigershell/service_main.py
+
+[Service]
+Type=dbus
+BusName=io.github.tanzir71.TigerShell
+WorkingDirectory=/usr/lib/tigershell
+ExecStart=/usr/bin/python3 -Es -m tigershell.service_main
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target

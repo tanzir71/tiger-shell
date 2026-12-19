@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:17Z",
+ "updated": "2026-12-19T14:18Z",
  "milestones": [
   {
    "id": "M0",
@@ -162,11 +162,11 @@
      "summary": "One script puts the desk on a running Kali with Plasma.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Added the Kali installer, desktop service units and private settings storage",
+     "started": "2026-12-19T14:17Z",
+     "finished": "2026-12-19T14:18Z",
+     "by": "codex"
     },
     {
      "id": "M2-02",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:18Z",
+   "id": "M2-01",
+   "state": "done",
+   "text": "Added the Kali installer, desktop service units and private settings storage",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:17Z",
    "id": "M1-09",

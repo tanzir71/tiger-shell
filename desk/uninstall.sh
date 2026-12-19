@@ -1,0 +1,27 @@
+#!/bin/bash
+# Remove only files owned by the checkout installer. Keep all user settings and data.
+set -euo pipefail
+lib=/usr/lib/tigershell
+if [[ ! -f $lib/.checkout-install ]]; then
+    echo 'This copy was not installed by desk/install.sh. Check the package manager.' >&2
+    exit 4
+fi
+if (( EUID != 0 )); then
+    if [[ -f $lib/tigershell/cli.py ]]; then
+        desk setup --undo || { rc=$?; (( rc == 4 )) || exit "$rc"; }
+    fi
+    systemctl --user disable --now app-io.github.tanzir71.tigershell{.ui,}.service
+    sudo -- /bin/bash "$lib/uninstall.sh" --system
+    systemctl --user daemon-reload
+    echo 'Removed Tiger Shell. Your files are still here. Sign out and back in.'
+    exit 0
+fi
+if [[ ${1:-} != --system ]]; then
+    echo "Run $lib/uninstall.sh without sudo from your Plasma session." >&2
+    exit 2
+fi
+if [[ $(readlink /usr/bin/desk || true) == "$lib/desk" ]]; then
+    rm -- /usr/bin/desk
+fi
+rm -f -- /usr/lib/systemd/user/app-io.github.tanzir71.tigershell{,.ui}.service
+rm -rf -- /usr/share/tigershell "$lib"

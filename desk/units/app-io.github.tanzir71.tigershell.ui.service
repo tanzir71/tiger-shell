@@ -1,0 +1,16 @@
+[Unit]
+Description=Tiger Shell windows
+PartOf=graphical-session.target
+After=app-io.github.tanzir71.tigershell.service
+Wants=app-io.github.tanzir71.tigershell.service
+ConditionPathExists=/usr/lib/tigershell/tigershell/ui_main.py
+
+[Service]
+WorkingDirectory=/usr/lib/tigershell
+ExecStart=/usr/bin/python3 -Es -m tigershell.ui_main
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target
