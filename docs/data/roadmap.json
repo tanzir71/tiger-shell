@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:07Z",
+ "updated": "2026-12-19T14:08Z",
  "milestones": [
   {
    "id": "M0",
@@ -95,11 +95,11 @@
      "summary": "Says plainly that nothing is out yet, then becomes the download.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "The download page shows file status and how to make the USB stick",
+     "started": "2026-12-19T14:08Z",
+     "finished": "2026-12-19T14:08Z",
+     "by": "codex"
     },
     {
      "id": "M1-06",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:08Z",
+   "id": "M1-05",
+   "state": "done",
+   "text": "The download page shows file status and how to make the USB stick",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:07Z",
    "id": "M1-04",

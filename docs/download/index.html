@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download | Tiger Shell</title>
+  <meta name="description" content="Find the Tiger Shell image, phone app and signed checksums. Learn how to verify the file and make a bootable USB stick.">
+  <meta property="og:title" content="Download">
+  <meta property="og:description" content="Find the Tiger Shell image, phone app and signed checksums. Learn how to verify the file and make a bootable USB stick.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/download/">
+  <link rel="icon" href="../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/download.css">
+</head>
+<body>
+  <header class="header dark">
+  <!-- nav:download -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../"><img src="../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../#xray">The desk</a></li>
+      <li><a href="../toolbox/">Toolbox</a></li>
+      <li><a href="../#phone">Phone</a></li>
+      <li><a href="../roadmap/">Roadmap</a></li>
+      <li><a href="../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+    <div class="wrap headline">
+      <div>
+        <p class="kicker">Download</p>
+        <h1>The first build<br> isn't out yet</h1>
+        <p id="lead" class="muted">The desk is being built in the open. On the day it is ready, the file, its fingerprint and its signature will be on this page.</p>
+      </div>
+      <p class="buttons" id="actions">
+        <a class="button main" href="../roadmap/">See the roadmap</a>
+        <a class="button quiet" href="https://github.com/tanzir71/tiger-shell">Watch on GitHub</a>
+      </p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap section">
+      <div class="head">
+        <div><p class="kicker">Files</p><h2 id="files">What will be here</h2></div>
+        <p>Each row turns into a download when it is ready. Nothing here asks for an account.</p>
+      </div>
+      <ul class="rows">
+        <li class="row" id="image">
+          <div><h3>Tiger Shell for USB</h3><p>The whole desk, with every Kali tool. 64-bit PCs.</p></div>
+          <span class="mono">12 to 15 GB</span><span class="file"><span class="chip">Planned</span></span>
+        </li>
+        <li class="row" id="apk">
+          <div><h3>Phone app</h3><p>Trackpad, typing, files and microphone. Android 9 or newer.</p></div>
+          <span class="mono">About 15 MB</span><span class="file"><span class="chip">Planned</span></span>
+        </li>
+        <li class="row" id="checks">
+          <div><h3>Fingerprints and signature</h3><p>To check that the file you got is the file we made.</p></div>
+          <span class="mono">A few KB</span><span class="file"><span class="chip">Planned</span></span>
+        </li>
+      </ul>
+      <div id="fingerprint" hidden>
+        <h3>Image fingerprint (SHA-256)</h3>
+        <code class="command"></code>
+      </div>
+      <p class="small muted" id="unavailable" role="status"></p>
+    </section>
+    <section class="white"><div class="wrap section">
+      <div class="head"><div><p class="kicker">Before you start</p><h2>What you will need</h2></div></div>
+      <div class="three">
+        <div><h3>A USB stick</h3><p>32 GB at least. Choose 64 GB if you want to save your work on it, which most people do.</p></div>
+        <div><h3>A computer</h3><p>Any 64-bit PC with 8 GB of memory. It doesn't touch what is already installed. Macs with Apple chips can't start it.</p></div>
+        <div><h3>A phone, if you like</h3><p>Any Android phone from the last few years. The desk works without one.</p></div>
+      </div>
+    </div></section>
+    <section class="wrap section">
+      <div class="head">
+        <div><p class="kicker">Make the stick</p><h2>Three steps, about twenty minutes</h2></div>
+        <p>Most of that is waiting for the copy.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Check the file</h3>
+          <p>Check the signing key on the <a class="link" href="../manual/security/">Security page</a>. The first command checks the signature. The second checks the image against the signed list.</p>
+          <pre class="command"><span>gpg</span> --verify SHA256SUMS.sig SHA256SUMS
+<span>sha256sum</span> -c SHA256SUMS</pre>
+        </li>
+        <li>
+          <h3>Copy it to the stick</h3>
+          <p>Use Rufus or balenaEtcher on Windows, or balenaEtcher on a Mac. Choose the image and check the USB stick's name and size twice. Writing the image erases everything on the stick.</p>
+          <p>On Linux, use <code>lsblk</code> to identify the stick. Unmount its partitions. Replace <code>/dev/sdX</code> below with the whole USB device. <strong>The wrong letter erases the wrong disk.</strong></p>
+          <pre class="command"><span>sudo dd</span> if=tiger-shell.iso of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+        </li>
+        <li>
+          <h3>Start from it</h3>
+          <p>Restart, press the boot menu key (often F12, F9 or Esc), and pick the stick. Secure Boot may need to be off. <a class="link" href="../manual/make-the-stick/">See the keys and steps for your computer.</a></p>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../"><img src="../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../roadmap/">Roadmap</a></li>
+      <li><a href="../download/">Download</a></li>
+      <li><a href="../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../manual/security/">Security</a></li>
+      <li><a href="../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../assets/js/download.js"></script>
+</body>
+</html>
