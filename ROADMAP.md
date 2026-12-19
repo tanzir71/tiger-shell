@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 57 of 65 built
+## The desk: 58 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -125,14 +125,14 @@ Everything above, on one USB stick that starts any PC.
 | M8-06 The manual, offline | Built | Open Help from the tiger menu to search and read all 32 manual pages without a connection. |
 | M8-07 Signed downloads | Built | Prepare signed downloads and a torrent, then show the release only after every public file has been verified. No image is out yet. |
 
-### M9 Test and fix (1 of 9)
+### M9 Test and fix (2 of 9)
 
 Nothing was tested on the way here. All of it happens now.
 
 | Item | State | Note |
 |---|---|---|
 | M9-01 The website, everywhere | Tested | Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali. |
-| M9-02 The desk on real Kali | Building now | GTK menu bars stay in their windows on Wayland: the appmenu module now loads only in X11 sessions. Ingle packaging no longer collides with the shared control folder. 124 tests pass. Next: KWin QPainter crash in the TCG guest (#19), ingle-only rebuild result. |
+| M9-02 The desk on real Kali | Built | Tested on Kali with Plasma: install, every key and window, setup undo that brings back your colours and wallpaper, and a clean uninstall |
 | M9-03 Every theme, every screen | Planned |  |
 | M9-04 Bangla and English into every app | Planned |  |
 | M9-05 Phone and desk together | Planned |  |

@@ -845,10 +845,10 @@
       "look",
       "shortcut"
      ],
-     "status": "doing",
-     "note": "GTK menu bars stay in their windows on Wayland: the appmenu module now loads only in X11 sessions. Ingle packaging no longer collides with the shared control folder. 124 tests pass. Next: KWin QPainter crash in the TCG guest (#19), ingle-only rebuild result.",
+     "status": "done",
+     "note": "Tested on Kali with Plasma: install, every key and window, setup undo that brings back your colours and wallpaper, and a clean uninstall",
      "started": "2026-12-19T17:25Z",
-     "finished": "",
+     "finished": "2026-12-19T18:27Z",
      "by": "codex"
     },
     {
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T18:27Z",
+   "id": "M9-02",
+   "state": "done",
+   "text": "Tested on Kali with Plasma: install, every key and window, setup undo that brings back your colours and wallpaper, and a clean uninstall",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T18:27Z",
    "id": "M3-02",
@@ -1583,13 +1590,6 @@
    "id": "M1-03",
    "state": "done",
    "text": "Compare Tiger Shell with a Kali live stick and read the security answers",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:05Z",
-   "id": "M1-02",
-   "state": "done",
-   "text": "Explore reports, phone controls, connections, themes and saved setups",
    "by": "codex"
   }
  ]
