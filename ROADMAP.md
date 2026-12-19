@@ -51,7 +51,7 @@ Four themes, the bar, the dock, window buttons, login and wallpaper.
 | Item | State | Note |
 |---|---|---|
 | M3-01 Four themes from one colour file | Built | Monsoon, Padma, Jonaki and Neel now share colours across Plasma, Konsole, GTK and Slate |
-| M3-02 Top bar and dock | Built | The bar puts menus at the top and the dock keeps eleven apps within reach |
+| M3-02 Top bar and dock | Tested | Bar, dock and four widgets placed, then the original panels restored |
 | M3-03 Window buttons and corners | Built | All four themes now have rounded title bars and window buttons on the right |
 | M3-04 App icons | Built | Dock apps now have matching tiles and clear small icons in light and dark themes |
 | M3-05 Login, lock and start-up screens | Built | A still tiger at start-up and a keyboard-friendly sign-in screen with a Caps Lock warning |

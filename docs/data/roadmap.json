@@ -265,8 +265,8 @@
      "feature": [
       "look"
      ],
-     "status": "done",
-     "note": "The bar puts menus at the top and the dock keeps eleven apps within reach",
+     "status": "tested",
+     "note": "Bar, dock and four widgets placed, then the original panels restored",
      "started": "2026-12-19T14:33Z",
      "finished": "2026-12-19T14:36Z",
      "by": "codex"
@@ -1034,6 +1034,13 @@
  "log": [
   {
    "at": "2026-12-19T18:27Z",
+   "id": "M3-02",
+   "state": "tested",
+   "text": "Bar, dock and four widgets placed, then the original panels restored",
+   "by": "codex"
+  },
+  {
+   "at": "2026-12-19T18:27Z",
    "id": "M2-05",
    "state": "tested",
    "text": "Real interactive Zsh prompt received lines without running them",
@@ -1583,13 +1590,6 @@
    "id": "M1-02",
    "state": "done",
    "text": "Explore reports, phone controls, connections, themes and saved setups",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:04Z",
-   "id": "M1-01",
-   "state": "done",
-   "text": "See the desk, X-ray, Toolbox, Watch and Shortcut on the home page",
    "by": "codex"
   }
  ]
