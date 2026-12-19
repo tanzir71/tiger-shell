@@ -235,8 +235,9 @@ def _apply(action, choice, login):
                     raise ControlError("Choose a supplied theme for the login screen.")
                 _install_custom(theme)
             name = theme.name
-            step("Plasma colours", run, ["plasma-apply-colorscheme", name])
+            # Plasma redraws its bar pictures one change late. The colour change after it redraws them again.
             step("Bar and dock", run, ["plasma-apply-desktoptheme", name])
+            step("Plasma colours", run, ["plasma-apply-colorscheme", name])
             for key, value in (("library", "org.kde.kwin.aurorae.v2"), ("theme", "__aurorae__svg__" + name),
                                ("ButtonsOnLeft", ""), ("ButtonsOnRight", "IAX"),
                                ("BorderSizeAuto", "false"), ("BorderSize", "None")):

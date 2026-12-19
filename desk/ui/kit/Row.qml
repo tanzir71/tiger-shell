@@ -68,6 +68,13 @@ C.AbstractButton {
                 elide: Text.ElideRight
             }
         }
-        Key { visible: row.hint.length > 0; text: row.hint }
+        Text {
+            visible: row.hint.length > 0
+            text: row.hint
+            textFormat: Text.PlainText
+            font.family: Theme.family
+            font.pixelSize: Theme.caption
+            color: Theme.textSecondary
+        }
     }
 }

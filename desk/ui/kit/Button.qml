@@ -6,12 +6,13 @@ C.Button {
     property string kind: "quiet"
     property string glyph: ""
     readonly property color ink: !enabled ? Theme.textTertiary :
-        kind === "primary" ? Theme.accentOn : kind === "stop" ? Theme.stateStop : Theme.textPrimary
+        kind === "primary" ? Theme.accentOn : kind === "stop" ? Theme.stateStop :
+        kind === "link" ? Theme.accentBase : Theme.textPrimary
     focusPolicy: Qt.StrongFocus
     implicitHeight: Math.max(28, Theme.label + 12)
-    implicitWidth: contentItem.implicitWidth + 24
-    leftPadding: 12
-    rightPadding: 12
+    implicitWidth: contentItem.implicitWidth + leftPadding + rightPadding
+    leftPadding: kind === "link" ? 6 : 12
+    rightPadding: leftPadding
     font.family: Theme.family
     font.pixelSize: Theme.label
     hoverEnabled: true
@@ -20,7 +21,7 @@ C.Button {
         radius: 6
         color: button.kind === "primary" && button.enabled ? Theme.accentBase :
                button.down || button.visualFocus || button.checked ? Theme.accentSoft :
-               button.hovered ? Theme.surfaceHover : Theme.surfaceRaised
+               button.hovered ? Theme.surfaceHover : button.kind === "link" ? "transparent" : Theme.surfaceRaised
         Rectangle {
             width: parent.width - 16
             height: 2

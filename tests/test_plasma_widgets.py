@@ -1,0 +1,41 @@
+"""Faults that left the bar widgets blank on Plasma 6. They only show in a running Plasma session."""
+import json
+import re
+
+from tigershell import paths
+
+PLASMA = paths.PLASMA
+
+
+def qml_files():
+    return sorted(PLASMA.glob("tigershell/*.qml")) + sorted(PLASMA.glob("plasmoids/*/contents/ui/*.qml"))
+
+
+def test_dbus_signatures_are_structures():
+    # The Plasma D-Bus plugin encodes the argument list as one structure. "s" sends no arguments, "(s)" sends one.
+    found = 0
+    for file in qml_files():
+        for value in re.findall(r"signature:\s*([^,\n]+)", file.read_text(encoding="utf-8")):
+            found += 1
+            literals = re.findall(r'"([^"]*)"', value)
+            assert literals, f"{file.name}: {value}"
+            joined = "".join(literals)
+            assert joined.startswith("(") and joined.endswith(")"), f"{file.name}: {value}"
+    assert found >= 2
+
+
+def test_bridge_is_not_hidden():
+    # Kirigami never fills in theme colours for an item with visible: false, so every colour reads as black.
+    bridge = (PLASMA / "tigershell/Desk.qml").read_text(encoding="utf-8")
+    assert not re.search(r"^\s*visible:\s*false", bridge, re.M)
+    assert "K.Theme.textColor" in bridge
+
+
+def test_popupless_widgets_use_a_full_representation():
+    # Plasma builds no compact representation for a widget without a full one, and the bar shows nothing.
+    for folder in sorted((PLASMA / "plasmoids").iterdir()):
+        source = (folder / "contents/ui/main.qml").read_text(encoding="utf-8")
+        if "fullRepresentation:" not in source:
+            raise AssertionError(f"{folder.name} has no fullRepresentation")
+        metadata = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
+        assert metadata["KPlugin"]["Id"].endswith("." + folder.name)

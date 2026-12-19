@@ -8,7 +8,8 @@ import "../../../../tigershell" as Tiger
 
 PlasmoidItem {
     id: root
-    preferredRepresentation: compactRepresentation
+    // A button with no popup. Without a full representation Plasma would build neither.
+    preferredRepresentation: fullRepresentation
     toolTipMainText: "X-ray"
     toolTipSubText: problem || (showing ? "Hide commands" : "Show commands for the app in front")
     property bool showing: false
@@ -29,13 +30,14 @@ PlasmoidItem {
             root.showing = result.enabled === true
         })
     }
-    compactRepresentation: PC.ToolButton {
+    fullRepresentation: PC.ToolButton {
         text: "X-ray"
         icon.name: "help-contextual"
         icon.width: 14
         icon.height: 14
         font.family: "Geist"
         font.pixelSize: Math.round(12 * desk.scale)
+        Layout.minimumWidth: implicitWidth + 8
         Layout.preferredWidth: implicitWidth + 8
         enabled: !root.waiting
         checked: root.showing

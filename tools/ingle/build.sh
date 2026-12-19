@@ -21,6 +21,9 @@ sed -i -e 's/^Package: .*/Package: ingle/' \
     "$stage/DEBIAN/control"
 grep -q '^Maintainer:' "$stage/DEBIAN/control" ||
     sed -i '1iMaintainer: Tiger Shell <tanzir71@users.noreply.github.com>' "$stage/DEBIAN/control"
+# Tauri leaves these out, and the package archive refuses a package without a section.
+grep -q '^Section:' "$stage/DEBIAN/control" || sed -i '/^Version:/aSection: utils' "$stage/DEBIAN/control"
+grep -q '^Priority:' "$stage/DEBIAN/control" || sed -i '/^Section:/aPriority: optional' "$stage/DEBIAN/control"
 # Keep the upstream desktop identity for window matching. The desk provides the visible launcher.
 entries=("$stage"/usr/share/applications/*.desktop)
 [[ ${#entries[@]} == 1 ]]

@@ -161,17 +161,25 @@ Kit.Panel {
         }
         RowLayout {
             Layout.fillWidth: true
+            spacing: 6
+            readonly property bool readOnlyLine: root.selected?.changes === "Nothing"
+            Kit.Icon {
+                visible: !!root.selected
+                name: parent.readOnlyLine ? "shield-check" : "warning"
+                tint: parent.readOnlyLine ? Kit.Theme.stateOk : Kit.Theme.stateWarn
+                edge: Kit.Theme.label + 2
+            }
             Words {
                 Layout.fillWidth: true
-                readonly property bool readOnlyLine: root.selected?.changes === "Nothing"
-                color: readOnlyLine ? Kit.Theme.stateOk : Kit.Theme.stateWarn
-                text: !root.selected ? "" : readOnlyLine ? "Reads: " + root.selected.reads : "Changes: " + root.selected.changes
+                color: parent.readOnlyLine ? Kit.Theme.stateOk : Kit.Theme.stateWarn
+                text: !root.selected ? "" : parent.readOnlyLine ? "Only reads: " + root.selected.reads
+                                                                : "Changes: " + root.selected.changes
                 font.pixelSize: Kit.Theme.label
                 wrapMode: Text.Wrap
                 elide: Text.ElideNone
             }
-            Kit.Button { id: copy; text: "Copy"; onClicked: root.copyLine() }
-            Kit.Button { text: "Put in Terminal"; enabled: !root.sending; onClicked: root.putLine() }
+            Kit.Button { id: copy; kind: "link"; text: "Copy"; onClicked: root.copyLine() }
+            Kit.Button { kind: "link"; text: "Put in Terminal"; enabled: !root.sending; onClicked: root.putLine() }
         }
     }
 }

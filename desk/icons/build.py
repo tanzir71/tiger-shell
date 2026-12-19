@@ -41,6 +41,22 @@ def glyph(source, colour):
     return Image.frombytes("RGBA", (256, 256), bytes(canvas.constBits()))
 
 
+def brand(size):
+    """The 16-pixel tiger from the website, scaled by whole pixels and centred so it stays sharp."""
+    renderer = QSvgRenderer(str(HERE.parent.parent / "docs/assets/brand/tiger-shell.svg"))
+    if not renderer.isValid():
+        raise ValueError("Check docs/assets/brand/tiger-shell.svg")
+    canvas = QImage(16, 16, QImage.Format.Format_RGBA8888)
+    canvas.fill(0)
+    with QPainter(canvas) as painter:
+        renderer.render(painter)
+    mark = Image.frombytes("RGBA", (16, 16), bytes(canvas.constBits()))
+    step = max(1, size // 16) * 16
+    image = Image.new("RGBA", (size, size))
+    image.paste(mark.resize((step, step), Image.Resampling.NEAREST), ((size - step) // 2, (size - step) // 2))
+    return image
+
+
 def build(name, parent, colour):
     root = HERE / name
     folders = {size: f"{size}x{size}/apps" for size in SIZES}
@@ -60,6 +76,8 @@ def build(name, parent, colour):
             source.resize((size, size), Image.Resampling.LANCZOS).save(data, format="PNG")
             for alias in aliases:
                 (root / folder / f"{alias}.png").write_bytes(data.getvalue())
+    for size, folder in folders.items():
+        brand(size).save(root / folder / "tiger-shell.png", format="PNG")
     print(f"{name}: {len(APPS)} apps, {sum(len(a) for _, a in APPS.values())} names, {len(SIZES)} sizes")
 
 

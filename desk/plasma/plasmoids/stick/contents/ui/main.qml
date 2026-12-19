@@ -63,7 +63,8 @@ PlasmoidItem {
             path: "/io/github/tanzir71/TigerShell",
             iface: "io.github.tanzir71.TigerShell.Desk",
             member: about ? "Get" : "Set",
-            signature: about ? "s" : "ss",
+            // The Plasma D-Bus plugin reads the arguments as one structure, so the signature is in brackets.
+            signature: about ? "(s)" : "(ss)",
             arguments: about ? [control] : [control, ""]
         }, function(reply) {
             if (!root || ticket !== root.request) return

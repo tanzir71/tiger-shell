@@ -4,9 +4,9 @@ import QtQuick
 import org.kde.plasma.workspace.dbus as DBus
 import org.kde.kirigami as K
 
+// Stays visible with no size: Kirigami never fills in theme colours for a hidden item.
 Item {
     id: bridge
-    visible: false
     readonly property string service: "io.github.tanzir71.TigerShell"
     readonly property string path: "/io/github/tanzir71/TigerShell"
     readonly property string iface: service + ".Desk"
@@ -35,7 +35,8 @@ Item {
     function call(method, args, done) {
         DBus.SessionBus.asyncCall({
             service: service, path: path, iface: iface, member: method,
-            signature: args.map(v => typeof v === "boolean" ? "b" : "s").join(""),
+            // The Plasma D-Bus plugin reads the arguments as one structure, so the signature is in brackets.
+            signature: "(" + args.map(v => typeof v === "boolean" ? "b" : "s").join("") + ")",
             arguments: args
         }, function(reply) {
             if (!bridge) return

@@ -216,7 +216,7 @@ Kit.Panel {
             spacing: 6
             Kit.Button {
                 visible: root.keyPages > 1
-                text: "‹"
+                glyph: "caret-left"
                 Accessible.name: "Previous shortcuts"
                 onClicked: root.moveKeyPage(-1)
             }
@@ -235,12 +235,15 @@ Kit.Panel {
                         anchors.fill: parent
                         anchors.margins: 9
                         spacing: 4
-                        Words {
+                        Flow {
                             Layout.fillWidth: true
-                            font.family: Kit.Theme.mono
-                            text: shortcut.modelData.keys
-                            font.pixelSize: Kit.Theme.caption
-                            color: Kit.Theme.accentBase
+                            spacing: 4
+                            Accessible.role: Accessible.StaticText
+                            Accessible.name: shortcut.modelData.keys
+                            Repeater {
+                                model: shortcut.modelData.keys.split("+")
+                                delegate: Kit.Key { required property string modelData; text: modelData }
+                            }
                         }
                         Words {
                             Layout.fillWidth: true
