@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Themes and wallpaper | Tiger Shell</title>
+  <meta name="description" content="Choose Monsoon, Padma, Jonaki or Neel, then pick a wallpaper or weave one from your stick.">
+  <meta property="og:title" content="Themes and wallpaper">
+  <meta property="og:description" content="Choose Monsoon, Padma, Jonaki or Neel, then pick a wallpaper or weave one from your stick.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/themes/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="themes">
+        <h1>Themes and wallpaper</h1>
+        <p class="lead">Monsoon has a dark blue desk. Padma is light. Jonaki pairs deep green with yellow. Neel uses a brighter blue. Each has its own wallpaper and terminal colours.</p>
+        <h2>Change the theme</h2>
+        <p>Open Terminal. Run <code>desk theme</code> to see the current name. To try Padma, type:</p>
+        <pre class="command"><span>desk</span> theme padma</pre>
+        <p>The bar, window buttons, icons and terminal change together. Some apps pick up new colours the next time you open them. If a step fails, the desk names the parts that stayed the same.</p>
+        <p>To go back, repeat the command with the name you started with. The four names are <code>monsoon</code>, <code>padma</code>, <code>jonaki</code> and <code>neel</code>.</p>
+        <h2>Keep the colours and change the picture</h2>
+        <p>Use any theme name as a wallpaper. Four more pictures are available: <code>kash</code>, <code>shimul</code>, <code>sundar</code> and <code>kalo</code>. Try the red folds of Shimul:</p>
+        <pre class="command"><span>desk</span> wallpaper shimul</pre>
+        <h2>Weave a picture from this stick</h2>
+        <pre class="command"><span>desk</span> wallpaper mine</pre>
+        <p>The stick’s serial number shapes the folds. The theme supplies the colours. On an installed system the desk uses the computer’s machine ID instead. Both stay on the computer.</p>
+        <p>The first render takes a little time. The desk keeps a copy at your screen size. Change the theme and the pattern follows you. Choose a named picture to stop weaving.</p>
+        <h2>Change the login screen</h2>
+        <p>The lock screen follows your wallpaper. The login screen belongs to everyone who uses this computer. To include it, choose a supplied theme and add <code>--login</code>. Plasma asks for administrator approval.</p>
+        <pre class="command"><span>desk</span> theme monsoon --login</pre>
+        <aside class="note"><strong>Adding your own colours</strong>Copy a supplied <code>theme.json</code> into a new folder under <code>~/.local/share/tigershell/themes/</code>. Keep the colour names. Use six digits after each #. Add a PNG or JPEG if you want a picture. Use the folder name with <code>desk theme</code>.</aside>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@ desk_cmds=(
   'setup:Apply or remove Tiger Shell' 'ui:Show or hide a panel' 'xray:Show commands' 'app:Open a dock app'
 )
 if [[ $PREFIX == -* ]]; then
-  _values 'option' '--json' '--help' '--terminal' '--undo'
+  _values 'option' '--json' '--help' '--terminal' '--undo' '--login'
   return
 fi
 if (( CURRENT == 2 )); then

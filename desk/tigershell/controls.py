@@ -202,6 +202,12 @@ class Controls:
         item = self.entries[key]
         if key == "wifi.normal":
             return {name: value for name, value in item.items() if name != "undo"}
+        if key == "look.theme" and (paths.STATE / "themes").is_dir():
+            from .theme import catalogue
+            options = list(item["options"])
+            bundled = {option["id"] for option in options}
+            options.extend({"id": k, "title": k} for k in catalogue()[0] if k not in bundled)
+            return {**item, "options": options}
         return item
 
     def list(self, words="") -> list[dict]:

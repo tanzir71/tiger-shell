@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:44Z",
+ "updated": "2026-12-19T14:47Z",
  "milestones": [
   {
    "id": "M0",
@@ -335,11 +335,11 @@
      "feature": [
       "look"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Change the whole desk with one command and choose separately whether to update the login screen",
+     "started": "2026-12-19T14:44Z",
+     "finished": "2026-12-19T14:47Z",
+     "by": "codex"
     }
    ]
   },
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:47Z",
+   "id": "M3-07",
+   "state": "done",
+   "text": "Change the whole desk with one command and choose separately whether to update the login screen",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:44Z",
    "id": "M3-06",

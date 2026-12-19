@@ -42,7 +42,8 @@ apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-t
     zsh konsole wl-clipboard xdg-desktop-portal-kde libkf6config-bin systemsettings kdialog \
     appmenu-gtk3-module qml6-module-org-kde-plasma-workspace keepassxc fonts-noto-core kwin-style-aurorae \
     sddm kwin-wayland qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-templates \
-    plymouth plymouth-label plymouth-themes gcc libc6-dev libpng-dev kscreen
+    plymouth plymouth-label plymouth-themes gcc libc6-dev libpng-dev kscreen libkscreen-bin \
+    qdbus-qt6 pkexec python3-pil
 
 install -d "$lib" "$share" "$units"
 install -m 0644 /dev/null "$lib/.checkout-install"
@@ -56,6 +57,12 @@ copy_tree() {
     done < <(find "$source" -type f ! -name '*.pyc' ! -path '*/__pycache__/*' -print0)
 }
 for folder in tigershell ui; do copy_tree "$folder" "$lib/$folder"; done
+install -D -m 0644 themes/{__init__,build}.py -t "$lib/themes"
+for theme in themes/out/*; do
+    install -D -m 0644 "$theme"/*.colors -t /usr/share/color-schemes
+    install -D -m 0644 "$theme"/*.colorscheme "$theme"/*.profile -t /usr/share/konsole
+    copy_tree "$theme/plasma" /usr/share/plasma/desktoptheme
+done
 for folder in registry themes wallpapers fonts plasma shell; do copy_tree "$folder" "$share/$folder"; done
 copy_tree icons/ui "$share/icons/ui"
 install -m 0644 icons/*.png "$share/icons/"
@@ -66,6 +73,7 @@ copy_tree ../docs "$share/docs"
 copy_tree plasma/kwin/front /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front
 copy_tree plasma/aurorae /usr/share/aurorae/themes
 copy_tree sddm/tiger-shell /usr/share/sddm/themes/tiger-shell
+install -m 0755 sddm/set-login-theme "$lib/set-login-theme"
 install -D -m 0644 sddm/tiger-shell.conf /etc/sddm.conf.d/tiger-shell.conf
 copy_tree plymouth/tiger-shell /usr/share/plymouth/themes/tiger-shell
 install -m 0644 ../docs/assets/brand/tiger-shell-128.png /usr/share/plymouth/themes/tiger-shell/tiger-shell.png

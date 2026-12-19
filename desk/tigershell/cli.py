@@ -21,7 +21,8 @@ HELP = """desk — control Tiger Shell from the terminal
   find "words" | tool NAME     Search the desk or look up a tool
   put "line"                   Fill the terminal without pressing Enter
   type "text" [--terminal]     Paste text into the active window
-  theme [ID] | wallpaper [ID]  Show or change the look (mine for your stick)
+  theme [ID [--login]]         Show or change the theme, optionally at login
+  wallpaper [ID | mine]        Show or change the picture
   phone list|pair|ring|forget  Manage your phone
   phone send FILE...           Send files to your phone
   arrivals | networks | devices See files, connections or devices
@@ -69,6 +70,8 @@ def parse(words: list[str]) -> Request:
         return Request("Type", (args[0], count == 2), 2)
     if cmd in ("theme", "wallpaper") and count <= 1:
         return act("look", cmd, 3, **({"id": args[0]} if args else {}))
+    if cmd == "theme" and count == 2 and args[1] == "--login":
+        return act("look", cmd, 3, id=args[0], login=True)
     if cmd == "phone" and args:
         if args[0] == "send" and count > 1:
             return act("phone", "send", 7, files=[str(Path(p).expanduser().absolute()) for p in args[1:]])
@@ -109,6 +112,9 @@ def local(request: Request, controls: Controls | None = None):
         raise ControlError("Paste needs the running desktop service. Sign in to Plasma.", 4)
     if request.method == "Act" and request.args[0] == "setup":
         raise ControlError("Start the Tiger Shell service in Plasma before changing panels.", 4)
+    if request.method == "Act" and request.args[0] == "look":
+        from .theme import change
+        return change(request.args[1], json.loads(request.args[2]))
     if request.method not in ("List", "Get", "Set", "Undo", "Why"):
         unavailable(request)
     controls = controls or Controls(internal)
@@ -122,6 +128,8 @@ def internal(words: list[str]) -> Result:
     as_json = "--json" in words
     request = parse([w for w in words if w != "--json"])
     data = local(request)
+    if isinstance(data, dict) and data.get("ok") is False:
+        return Result(data.get("code", 1), "", data["message"])
     return Result(0, encode(data) if as_json else describe(request, data), "Done")
 
 
@@ -142,7 +150,9 @@ async def invoke(request: Request):
         msg = Message(destination=BUS, path=OBJECT, interface=INTERFACE, member=request.method,
                       signature=signature, body=list(request.args), flags=MessageFlag.NO_AUTO_START)
         try:
-            reply = await asyncio.wait_for(bus.call(msg), 30)
+            long_request = (request.method == "Act" and request.args[0] == "look" or
+                            request.method in ("Undo", "Set") and (not request.args or request.args[0].startswith("look.")))
+            reply = await asyncio.wait_for(bus.call(msg), 240 if long_request else 30)
         except (OSError, EOFError, asyncio.TimeoutError) as error:
             # Never repeat a write if the service might already have applied it.
             raise ControlError("The desk stopped answering. Check the setting before trying again.", 1) from error

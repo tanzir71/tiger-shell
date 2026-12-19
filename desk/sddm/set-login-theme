@@ -1,0 +1,11 @@
+#!/bin/bash
+# Called by pkexec. Only install a fixed, packaged colour file.
+set -euo pipefail
+[[ $EUID == 0 && $# == 1 ]] || exit 2
+case "$1" in
+    monsoon|padma|jonaki|neel) ;;
+    *) exit 2 ;;
+esac
+target=/usr/share/sddm/themes/tiger-shell/theme.conf
+/usr/bin/install -m 0644 -o root -g root "/usr/share/tigershell/themes/out/$1/login.conf" "$target.new"
+/usr/bin/mv -fT "$target.new" "$target"

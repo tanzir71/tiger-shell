@@ -267,9 +267,9 @@ def aurorae(root, name, colours, shape):
         write(root / f"{button}.svg", button_svg(button, colours, shape["radius"]["control"]))
 
 
-def generate(theme, tokens):
+def generate(theme, tokens, destination=None, frames=None):
     name = "Tiger" + theme["name"]
-    out = HERE / "out" / theme["id"]
+    out = destination or HERE / "out" / theme["id"]
     raw = theme["colour"]
     colours = {k: solid(value, raw["surface.window"]) for k, value in raw.items()}
     if check(name, colours):
@@ -278,13 +278,20 @@ def generate(theme, tokens):
     kde = scheme(name, kde_rgb)
     write(out / f"{name}.colors", kde)
     plasma(out, name, colours, kde, tokens["shape"]["radius"])
-    aurorae(HERE.parent / "plasma/aurorae" / name, name, colours, tokens["shape"])
+    aurorae((frames or HERE.parent / "plasma/aurorae") / name, name, colours, tokens["shape"])
     konsole(out, name, kde_rgb, tokens["type"]["mono"])
     write(out / "gtk.css", "\n".join(f"@define-color {k} {colours[v]};" for k, v in GTK.items()))
     css = "\n".join(f"  --{key}: {colours[value]};" for key, value in SLATE.items())
     write(out / "slate.css", ":root {\n" + css + "\n}")
     flat = {re.sub(r"\.(.)", lambda m: m[1].upper(), k): v for k, v in colours.items()}
     write(out / "theme.json", json.dumps(flat, indent=2))
+    if destination is None:
+        login = {"Background": "/usr/share/tigershell/wallpapers/" + theme["wallpaper"],
+                 "Surface": flat["surfaceWindow"], "Raised": flat["surfaceRaised"],
+                 "Text": flat["textPrimary"], "Secondary": flat["textSecondary"],
+                 "Accent": flat["accentBase"], "OnAccent": flat["accentOn"],
+                 "Warning": flat["stateWarn"], "Session": "plasma.desktop"}
+        write(out / "login.conf", ini({"General": login}))
     return True
 
 
