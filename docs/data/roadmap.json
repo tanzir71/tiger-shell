@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:29Z",
+ "updated": "2026-12-19T14:32Z",
  "milestones": [
   {
    "id": "M0",
@@ -251,11 +251,11 @@
      "feature": [
       "look"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Monsoon, Padma, Jonaki and Neel now share colours across Plasma, Konsole, GTK and Slate",
+     "started": "2026-12-19T14:29Z",
+     "finished": "2026-12-19T14:32Z",
+     "by": "codex"
     },
     {
      "id": "M3-02",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:32Z",
+   "id": "M3-01",
+   "state": "done",
+   "text": "Monsoon, Padma, Jonaki and Neel now share colours across Plasma, Konsole, GTK and Slate",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:29Z",
    "id": "M2-06",

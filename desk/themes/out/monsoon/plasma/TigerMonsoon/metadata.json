@@ -1,0 +1,10 @@
+{
+  "KPlugin": {
+    "Id": "TigerMonsoon",
+    "Name": "TigerMonsoon",
+    "Version": "1.0",
+    "License": "GPL-3.0-or-later",
+    "Description": "Tiger Shell desktop style"
+  },
+  "X-Plasma-API": "5.0"
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
+  <g fill="#0d1815">
+    <rect id="center" x="6" y="6" width="16" height="16"/>
+    <rect id="left" x="0" y="6" width="6" height="16"/>
+    <rect id="top" x="6" y="0" width="16" height="6"/>
+    <rect id="right" x="22" y="6" width="6" height="16"/>
+    <rect id="bottom" x="6" y="22" width="16" height="6"/>
+    <path id="topleft" d="M0 6 A6 6 0 0 1 6 0 V6Z"/>
+    <path id="topright" d="M22 0 A6 6 0 0 1 28 6 H22Z"/>
+    <path id="bottomright" d="M28 22 A6 6 0 0 1 22 28 V22Z"/>
+    <path id="bottomleft" d="M6 28 A6 6 0 0 1 0 22 H6Z"/>
+  </g>
+</svg>

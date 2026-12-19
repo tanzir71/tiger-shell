@@ -19,6 +19,8 @@ Names and shapes that more than one part uses. Don't rename. Add new ones here i
 
 In code, find data with `tigershell.paths`: it returns the installed folder, or the repository folders when run from a checkout. Never hard-code either.
 
+`themes/build.py` writes `themes/out/<id>/`. Each folder holds `Tiger<Name>.colors`, the Plasma style under `plasma/Tiger<Name>/`, `Tiger<Name>.colorscheme`, `Tiger<Name>.profile`, `gtk.css`, `slate.css` and `theme.json`. The latter maps camel-case keys (`surfaceWindow`, `accentBase`, etc.) to opaque `#rrggbb` values for QML.
+
 ## The list of controls: `desk/registry/controls.yaml`
 
 Everything a person can switch or run is one entry. The control centre, launcher, X-ray, phone commands and `desk` all read it. Nothing on screen may run a system command that is not in here.
