@@ -59,4 +59,7 @@
     <string name="desk_connection_waiting">যুক্ত হওয়ার অপেক্ষায়</string>
     <string name="desk_theme_label">চলতি থিম</string>
     <string name="desk_version_label">অ্যাপ সংস্করণ</string>
+    <string name="perm_local_network_title">লোকাল নেটওয়ার্ক অনুমতি</string>
+    <string name="perm_local_network_reason">ওয়াই-ফাইয়ে আপনার ডেস্ক খুঁজে পেতে ও কথা বলতে লোকাল নেটওয়ার্ক অনুমতি দরকার।</string>
+    <string name="perm_allow">অনুমতি দিন</string>
 </resources>

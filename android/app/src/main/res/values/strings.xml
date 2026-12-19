@@ -59,4 +59,7 @@
     <string name="desk_connection_waiting">Waiting for pairing</string>
     <string name="desk_theme_label">Active look</string>
     <string name="desk_version_label">App version</string>
+    <string name="perm_local_network_title">Allow local network</string>
+    <string name="perm_local_network_reason">Tiger Shell needs local network access to find and talk to your desk on Wi-Fi.</string>
+    <string name="perm_allow">Allow</string>
 </resources>

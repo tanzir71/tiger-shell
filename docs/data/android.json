@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:40Z",
+ "updated": "2026-12-19T14:51Z",
  "milestones": [
   {
    "id": "A1",
@@ -33,11 +33,11 @@
       "phone",
       "connections"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Encrypted Wi-Fi discovery, TLS handshake, pairing, and file streaming in :link",
+     "started": "2026-12-19T14:40Z",
+     "finished": "2026-12-19T14:51Z",
+     "by": "gemini"
     },
     {
      "id": "A1-03",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:51Z",
+   "id": "A1-02",
+   "state": "done",
+   "text": "Encrypted Wi-Fi discovery, TLS handshake, pairing, and file streaming in :link",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T14:40Z",
    "id": "A1-01",

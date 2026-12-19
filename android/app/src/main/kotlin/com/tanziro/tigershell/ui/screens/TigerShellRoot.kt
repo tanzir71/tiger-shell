@@ -58,6 +58,8 @@ import com.tanziro.tigershell.ui.theme.TigerTheme
 fun TigerShellRoot(
     deskStatus: DeskStatus,
     themeSelection: ThemeSelection,
+    needsLocalNetworkPermission: Boolean = false,
+    onRequestLocalNetworkPermission: () -> Unit = {},
     onSelectTheme: (ThemeSelection) -> Unit,
 ) {
     var currentTab by rememberSaveable { mutableStateOf(DeskTab.DESK) }
@@ -81,6 +83,8 @@ fun TigerShellRoot(
                 DeskTab.DESK -> DeskShell(
                     deskStatus = deskStatus,
                     themeSelection = themeSelection,
+                    needsLocalNetworkPermission = needsLocalNetworkPermission,
+                    onRequestLocalNetworkPermission = onRequestLocalNetworkPermission,
                     onSelectTheme = onSelectTheme,
                 )
             }
@@ -314,6 +318,8 @@ private fun FilesShell(deskStatus: DeskStatus) {
 private fun DeskShell(
     deskStatus: DeskStatus,
     themeSelection: ThemeSelection,
+    needsLocalNetworkPermission: Boolean,
+    onRequestLocalNetworkPermission: () -> Unit,
     onSelectTheme: (ThemeSelection) -> Unit,
 ) {
     val colours = TigerTheme.colours
@@ -349,6 +355,21 @@ private fun DeskShell(
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            if (needsLocalNetworkPermission) {
+                TigerNotice(
+                    title = stringResource(R.string.perm_local_network_title),
+                    body = stringResource(R.string.perm_local_network_reason),
+                    tone = TigerNoticeTone.Warn,
+                    actions = {
+                        TigerButton(
+                            text = stringResource(R.string.perm_allow),
+                            onClick = onRequestLocalNetworkPermission,
+                            style = TigerButtonStyle.Primary,
+                        )
+                    },
+                )
+            }
+
             if (!deskStatus.isConnected) {
                 TigerNotice(
                     title = stringResource(R.string.desk_pair_notice_title),
