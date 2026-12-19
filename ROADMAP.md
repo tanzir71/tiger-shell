@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 25 of 65 built
+## The desk: 26 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -58,14 +58,14 @@ Four themes, the bar, the dock, window buttons, login and wallpaper.
 | M3-06 A wallpaper from your own stick | Built | Weave a wallpaper from this stick and keep it at the size of your screen |
 | M3-07 One switch repaints everything | Built | Change the whole desk with one command and choose separately whether to update the login screen |
 
-### M4 Every day (1 of 8)
+### M4 Every day (2 of 8)
 
 What you touch all day.
 
 | Item | State | Note |
 |---|---|---|
 | M4-01 Shared window parts | Built | Choose themes, wallpapers and text size in the new Appearance window with shared keyboard controls |
-| M4-02 Launcher that understands plain words | Planned |  |
+| M4-02 Launcher that understands plain words | Built | Find apps, settings, tools and notes with everyday phrases in English and Bangla |
 | M4-03 Control centre | Planned |  |
 | M4-04 X-ray | Planned |  |
 | M4-05 Clipboard in the bar | Planned |  |

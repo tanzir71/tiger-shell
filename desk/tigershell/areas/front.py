@@ -5,6 +5,19 @@ from collections import deque
 from ..controls import ControlError
 
 _recent = deque(maxlen=10)
+_activation = asyncio.Event()
+
+
+async def leave_launcher():
+    """Let KWin return focus after a launcher closes, without polling the window."""
+    try:
+        async with asyncio.timeout(.5):
+            while _recent and _recent[0]["resourceClass"].casefold() in (
+                    "", "tiger shell", "io.github.tanzir71.tigershell.ui"):
+                _activation.clear()
+                await _activation.wait()
+    except TimeoutError:
+        return
 
 
 def state():
@@ -20,6 +33,7 @@ def act(action, args):
     window = {"resourceClass": name[:256], "title": title[:512], "pid": pid}
     if not _recent or window != _recent[0]:
         _recent.appendleft(window)
+        _activation.set()
     return {"ok": True, "message": "Updated"}
 
 

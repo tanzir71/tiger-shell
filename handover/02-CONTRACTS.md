@@ -130,6 +130,8 @@ The Qt host creates each window once in `desk/ui/main.qml`. In a window use `imp
 
 Kinds, in the order they win a tie: `Recipe`, `Tool`, `App`, `Setting`, `Cheat-sheet`, `Sheet`, `File`. Best match first, then groups of at most four.
 
+`registry/intents.yaml` entries have `say`, optional `bn` (Bangla), `to` (result id), optional `fallback` when a card is unavailable, and optional `value` for a switch or choice. `Open` accepts only the actions offered on the current result: `open` for a trusted desktop entry or Markdown file, `window` for a desk window, `put` for a reviewed line, `copy` for a name or line. Search never runs the line. A file in `~/Notes` is a Sheet. The index also reads Markdown in Documents and the top level of Home.
+
 ## Terminal
 
 Lines are never typed or run by a program. Each shell started in our terminal loads `desk/shell/tiger.zsh`, which:

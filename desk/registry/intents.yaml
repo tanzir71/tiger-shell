@@ -1,0 +1,51 @@
+# 50 everyday phrases. Ten have a second spelling in Bangla.
+- {say: what is on my network, bn: আমার নেটওয়ার্কে কী আছে, to: "recipe:map-my-network", fallback: "control:wifi"}
+- {say: is this download safe, bn: ফাইলটি কি নিরাপদ, to: "recipe:is-this-download-genuine", fallback: "tool:clamav"}
+- {say: who is using my wifi, bn: আমার ওয়াইফাই কে ব্যবহার করছে, to: "recipe:who-is-using-my-wifi", fallback: "control:wifi"}
+- {say: turn off the mic, bn: মাইক বন্ধ করো, to: "control:sound.mic", value: "off"}
+- {say: find hidden pages, to: "app:org.kde.dolphin"}
+- {say: recover deleted photos, bn: মুছে ফেলা ছবি ফেরত আনো, to: "tool:foremost"}
+- {say: open my files, bn: আমার ফাইল দেখাও, to: "app:org.kde.dolphin"}
+- {say: open the browser, bn: ব্রাউজার খোলো, to: "app:firefox-esr"}
+- {say: open a terminal, bn: টার্মিনাল খোলো, to: "app:org.kde.konsole"}
+- {say: how much battery is left, bn: ব্যাটারি কত আছে, to: "control:power.battery"}
+- {say: change the wallpaper, bn: ওয়ালপেপার বদলাও, to: "control:look.wallpaper"}
+- {say: change the theme, to: "control:look.theme"}
+- {say: use a light theme, to: "control:look.theme", value: padma}
+- {say: use a dark theme, to: "control:look.theme", value: monsoon}
+- {say: make the screen brighter, to: "control:screen.brightness"}
+- {say: dim the screen, to: "control:screen.brightness"}
+- {say: warm the screen at night, to: "control:screen.night", value: "on"}
+- {say: turn off night light, to: "control:screen.night", value: "off"}
+- {say: change the volume, to: "control:sound.volume"}
+- {say: mute the speakers, to: "control:sound.mute", value: "off"}
+- {say: turn the sound back on, to: "control:sound.mute", value: "on"}
+- {say: turn on the microphone, to: "control:sound.mic", value: "on"}
+- {say: mute me, to: "control:sound.mic", value: "off"}
+- {say: silence notifications, to: "control:notifications.quiet", value: "on"}
+- {say: show notifications again, to: "control:notifications.quiet", value: "off"}
+- {say: turn on wifi, to: "control:wifi", value: "on"}
+- {say: turn off wifi, to: "control:wifi", value: "off"}
+- {say: check my wifi, to: "control:wifi"}
+- {say: get wifi back to normal, to: "control:wifi.normal"}
+- {say: connect my headphones, to: "control:bluetooth"}
+- {say: turn off bluetooth, to: "control:bluetooth", value: "off"}
+- {say: connect to my vpn, to: "control:vpn", value: "on"}
+- {say: disconnect my vpn, to: "control:vpn", value: "off"}
+- {say: how full is my stick, to: "control:stick.space"}
+- {say: check for updates, to: "control:stick.update"}
+- {say: take a screenshot, to: "control:capture.region"}
+- {say: lock the computer, to: "control:power.lock"}
+- {say: put the computer to sleep, to: "control:power.sleep"}
+- {say: safely remove the stick, to: "control:power.off"}
+- {say: restart the computer, to: "control:power.restart"}
+- {say: open settings, to: "control:desk.settings"}
+- {say: find my phone, to: "control:phone.ring"}
+- {say: connect my phone, to: "app:io.github.tanzir71.tigershell.phone"}
+- {say: write a note, to: "app:io.github.tanzir71.tigershell.slate"}
+- {say: open my passwords, to: "app:io.github.tanzir71.tigershell.vault"}
+- {say: look for malware in a folder, to: "tool:clamav"}
+- {say: read photo details, to: "tool:libimage-exiftool-perl"}
+- {say: what is inside this file, to: "tool:binwalk"}
+- {say: recover a lost partition, to: "tool:testdisk"}
+- {say: check this computer for hidden software, to: "tool:chkrootkit"}

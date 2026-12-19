@@ -108,6 +108,9 @@ def local(request: Request, controls: Controls | None = None):
     if request.method == "Put":
         from .terminal import put
         return put(request.args[0])
+    if request.method == "Find":
+        from .find import Index
+        return Index().search(request.args[0])
     if request.method == "Type":
         raise ControlError("Paste needs the running desktop service. Sign in to Plasma.", 4)
     if request.method == "Act" and request.args[0] == "setup":

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The launcher | Tiger Shell</title>
+  <meta name="description" content="Press Meta and Space to find settings, apps, tools and notes using everyday words.">
+  <meta property="og:title" content="The launcher">
+  <meta property="og:description" content="Press Meta and Space to find settings, apps, tools and notes using everyday words.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/launcher/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="launcher">
+        <h1>The launcher</h1>
+        <p class="lead">Press Meta and Space together. On most keyboards, Meta has a Windows logo. Start with the job you want to do, even if you don’t know the app’s name.</p>
+        <h2>Try a phrase</h2>
+        <p>Type <strong>turn off the mic</strong>. The best match appears first. Use the arrow keys to move through the results. The preview on the right changes as you move.</p>
+        <p>Try <span lang="bn">মাইক বন্ধ করো</span> for the same setting in Bangla. You can also type part of an app name. For example, <strong>term</strong> finds Terminal.</p>
+        <h2>Read before you act</h2>
+        <ol>
+          <li>Read the title and description. Two results can have similar names.</li>
+          <li>Check what the command reads or changes. Words like FILE stand for a path you supply.</li>
+          <li>Press Enter for the first action. Press Tab to reach another action. Use Shift and Tab to move back.</li>
+        </ol>
+        <aside class="note"><strong>Put in Terminal leaves the line editable</strong>The launcher never presses Enter in the terminal. Read the line there. Change it, press Enter yourself, or clear it with Ctrl and U. If a program is busy, wait for the prompt.</aside>
+        <h2>Find a note</h2>
+        <p>Type part of a Markdown filename. The launcher looks in Documents, Notes and the top level of your home folder. It uses filenames and folder names. Your writing stays on the computer.</p>
+        <h2>Start again</h2>
+        <p>Escape clears your search. Press it again to close the launcher. If an app has taken the shortcut, open Terminal and type:</p>
+        <pre class="command"><span>desk</span> ui toggle launcher</pre>
+        <p>For a list in the terminal, try <code>desk find "read photo details"</code>. You can copy a tool’s name even when it has no suggested command.</p>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

@@ -70,7 +70,7 @@ class Areas:
             value = module.state() if action is None else module.act(action, args or {})
             if inspect.isawaitable(value):
                 value = await value
-            if action is not None:
+            if action is not None and name != "find":
                 self.host.Changed(name)
             return value
         except ControlError:

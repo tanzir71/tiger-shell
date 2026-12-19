@@ -53,7 +53,7 @@
      "title": "The launcher",
      "summary": "Find anything by saying what you want.",
      "item": "M4-02",
-     "written": false
+     "written": true
     },
     {
      "slug": "x-ray",

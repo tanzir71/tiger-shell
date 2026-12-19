@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:51Z",
+ "updated": "2026-12-19T14:55Z",
  "milestones": [
   {
    "id": "M0",
@@ -368,11 +368,11 @@
      "feature": [
       "toolbox"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Find apps, settings, tools and notes with everyday phrases in English and Bangla",
+     "started": "2026-12-19T14:51Z",
+     "finished": "2026-12-19T14:55Z",
+     "by": "codex"
     },
     {
      "id": "M4-03",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:55Z",
+   "id": "M4-02",
+   "state": "done",
+   "text": "Find apps, settings, tools and notes with everyday phrases in English and Bangla",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:51Z",
    "id": "M4-01",
