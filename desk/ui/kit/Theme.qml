@@ -1,0 +1,57 @@
+pragma Singleton
+import QtQuick
+
+QtObject {
+    id: theme
+    readonly property var colours: desk.appearance
+    readonly property color surfaceWindow: colours.surfaceWindow
+    readonly property color surfaceSidebar: colours.surfaceSidebar
+    readonly property color surfaceRaised: colours.surfaceRaised
+    readonly property color surfaceMenu: colours.surfaceMenu
+    readonly property color surfaceBar: colours.surfaceBar
+    readonly property color surfaceHover: colours.surfaceHover
+    readonly property color surfaceTerminal: colours.surfaceTerminal
+    readonly property color textPrimary: colours.textPrimary
+    readonly property color textSecondary: colours.textSecondary
+    readonly property color textTertiary: colours.textTertiary
+    readonly property color lineHairline: colours.lineHairline
+    readonly property color lineStrong: colours.lineStrong
+    readonly property color accentBase: colours.accentBase
+    readonly property color accentSoft: colours.accentSoft
+    readonly property color accentOn: colours.accentOn
+    readonly property color accentLive: colours.accentLive
+    readonly property color stateStop: colours.stateStop
+    readonly property color stateOk: colours.stateOk
+    readonly property color stateWarn: colours.stateWarn
+    readonly property color codeCommand: colours.codeCommand
+    readonly property color codeFlag: colours.codeFlag
+    readonly property color codeValue: colours.codeValue
+    readonly property real scale: colours.scale
+    readonly property string family: "Geist"
+    readonly property string mono: "Geist Mono"
+    readonly property int caption: Math.round(11 * scale)
+    readonly property int label: Math.round(12 * scale)
+    readonly property int body: Math.round(13 * scale)
+    readonly property int section: Math.round(15 * scale)
+    readonly property int title: Math.round(20 * scale)
+    readonly property int rowHeight: Math.max(26, label + 10)
+    readonly property int listHeight: Math.max(42, body + caption + 14)
+
+    property var callbacks: ({})
+    function call(method, args, done) {
+        const ticket = desk.request(method, args)
+        if (done) callbacks[ticket] = done
+        return ticket
+    }
+    function act(area, action, args, done) {
+        return call("Act", [area, action, JSON.stringify(args)], done)
+    }
+    property Connections responses: Connections {
+        target: desk
+        function onReply(ticket, data) {
+            const callback = theme.callbacks[ticket]
+            delete theme.callbacks[ticket]
+            if (callback) callback(data)
+        }
+    }
+}

@@ -97,7 +97,7 @@ class Desk(ServiceInterface):
                 if window not in WINDOWS:
                     raise ControlError("Unknown window. Use desk ui toggle and a window name.")
                 from .paths import UI
-                if not (UI / "main.qml").is_file():
+                if not (UI / "main.qml").is_file() or not (UI / (window.title() + ".qml")).is_file():
                     raise ControlError(f"This comes with M{WINDOWS[window]}.", 4)
                 self.ShowWindow(window)
                 return {"ok": True, "message": "Done"}

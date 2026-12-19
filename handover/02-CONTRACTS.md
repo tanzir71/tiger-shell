@@ -114,6 +114,8 @@ The command uses `Act` for `look` (`theme`, `wallpaper`, optional `id`), `phone`
 
 Each installed module under `tigershell.areas` exports `state()`, `act(action, args)` and `async watch()`. Optional `bind(host)` receives the service before watches start. State and actions return JSON-compatible data and may be async. Raise `ControlError` for a normal refusal. An unexpected failure disables that area. `State("controls")` gives the registry; `Changed("controls")` follows a set or undo.
 
+The Qt host creates each window once in `desk/ui/main.qml`. In a window use `import "kit" as Kit`, `Kit.Theme.call(method, args, callback)` or `Kit.Theme.act(area, action, args, callback)`. The `desk` context object exposes `changed(area)`, `showWindow(name)`, `notice(record)` and `copy(text)`. `Kit.Icon` takes a `name` from `icons/ui/` without its suffix. `Kit.Command` takes a `line` and only copies it.
+
 `await host.notice(area, title, text, actions)` returns a notice id. `Notice` carries `{id, area, title, text, actions: [{id, title}]}`. Either notification surface can answer once with `Act("notice", id, {"action": choice})`. The originating area receives `act("notice", {"id": id, "action": choice})`.
 
 ## Search results

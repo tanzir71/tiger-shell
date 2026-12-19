@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:47Z",
+ "updated": "2026-12-19T14:51Z",
  "milestones": [
   {
    "id": "M0",
@@ -354,11 +354,11 @@
      "summary": "Buttons, rows, switches and menus that match the design.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Choose themes, wallpapers and text size in the new Appearance window with shared keyboard controls",
+     "started": "2026-12-19T14:48Z",
+     "finished": "2026-12-19T14:51Z",
+     "by": "codex"
     },
     {
      "id": "M4-02",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:51Z",
+   "id": "M4-01",
+   "state": "done",
+   "text": "Choose themes, wallpapers and text size in the new Appearance window with shared keyboard controls",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:47Z",
    "id": "M3-07",

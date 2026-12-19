@@ -43,7 +43,9 @@ apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-t
     appmenu-gtk3-module qml6-module-org-kde-plasma-workspace keepassxc fonts-noto-core kwin-style-aurorae \
     sddm kwin-wayland qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-templates \
     plymouth plymouth-label plymouth-themes gcc libc6-dev libpng-dev kscreen libkscreen-bin \
-    qdbus-qt6 pkexec python3-pil
+    qdbus-qt6 pkexec python3-pil python3-pyside6.qtquick python3-pyside6.qtqml python3-pyside6.qtdbus \
+    python3-pyside6.qtsvg python3-pyside6.qtquickcontrols2 qml6-module-org-kde-layershell \
+    qml6-module-qtquick-window qml6-module-qtquick-effects qml6-module-qtqml qml6-module-qtqml-workerscript
 
 install -d "$lib" "$share" "$units"
 install -m 0644 /dev/null "$lib/.checkout-install"
@@ -129,7 +131,7 @@ if ! grep -Eq '^[[:space:]]*[^#[:space:]].*zshrc\.d/' /etc/zsh/zshrc; then
     fi
 fi
 echo 'Installed. Sign out and back in for the active window script.'
-echo 'To start the service at login, run: systemctl --user enable --now app-io.github.tanzir71.tigershell.service'
+echo 'To start the desk at login, run: systemctl --user enable --now app-io.github.tanzir71.tigershell.service app-io.github.tanzir71.tigershell.ui.service'
 echo 'To replace your panels with the Tiger Shell bar and dock, run: desk setup'
 echo 'To use the new start-up screen, run: sudo plymouth-set-default-theme -R tiger-shell'
 echo "To return to stock Kali, run: $lib/uninstall.sh"
