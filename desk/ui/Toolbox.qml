@@ -9,7 +9,7 @@ Kit.Window {
     id: root
     title: "Toolbox"
     width: Math.min(1180 * Kit.Theme.scale, screen.desktopAvailableWidth - 32)
-    height: Math.min(670 * Kit.Theme.scale, screen.desktopAvailableHeight - 64)
+    height: Math.min(654 * Kit.Theme.scale, screen.desktopAvailableHeight - 64)
     minimumWidth: Math.min(440, screen.desktopAvailableWidth - 32)
     minimumHeight: Math.min(370, screen.desktopAvailableHeight - 64)
     escapeCloses: false
@@ -146,7 +146,7 @@ Kit.Window {
         if (!job && !query.text.trim()) return "All " + n + " tools"
         if (n === 1) return "One match: " + first.name
         const number = ["", "", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][n] || String(n)
-        return number + " tools match." + (first.first && first.installed !== false ? " Start with " + first.name + "." : "")
+        return number + " tools do this." + (first.first && first.installed !== false ? " Start with " + first.name + "." : "")
     }
     onVisibleChanged: if (visible) {
         refresh()
@@ -228,11 +228,12 @@ Kit.Window {
             color: Kit.Theme.surfaceSidebar
             visible: root.showMenu
             Layout.fillHeight: true
-            Layout.preferredWidth: root.compact ? root.width : Math.round(240 * Kit.Theme.scale)
+            Layout.preferredWidth: root.compact ? root.width : Math.round(214 * Kit.Theme.scale)
             ColumnLayout {
                 anchors.fill: parent
-                anchors.margins: 10
-                spacing: 4
+                anchors.margins: 8
+                anchors.topMargin: 12
+                spacing: 1
                 Kit.Row {
                     Layout.fillWidth: true
                     text: "Learn"
@@ -267,7 +268,7 @@ Kit.Window {
                     text: "By job"
                     Layout.leftMargin: 10
                     Layout.topMargin: 12
-                    color: Kit.Theme.textSecondary
+                    color: Kit.Theme.textTertiary
                     font.pixelSize: Kit.Theme.caption
                 }
                 ListView {
@@ -286,6 +287,7 @@ Kit.Window {
                         text: modelData.title
                         hint: String(modelData.count)
                         typeSize: Kit.Theme.label
+                        ink: selected ? Kit.Theme.textPrimary : Kit.Theme.textSecondary
                         selected: modelData.id === root.job
                         Accessible.description: modelData.question + " " + hint + " tools"
                         C.ToolTip.text: modelData.title + " · " + modelData.question
@@ -439,13 +441,13 @@ Kit.Window {
                                     width: card.width - 28
                                     x: 14
                                     y: 14
-                                    spacing: 6
+                                    spacing: 4
                                     RowLayout {
                                         Layout.fillWidth: true
-                                        Words { Layout.fillWidth: true; text: card.modelData.name; font.weight: Font.DemiBold }
+                                        Words { Layout.fillWidth: true; text: card.modelData.name; font.weight: Font.Medium }
                                         Dots { level: card.modelData.level }
                                     }
-                                    Words { Layout.fillWidth: true; text: card.modelData.does; color: Kit.Theme.textSecondary }
+                                    Words { Layout.fillWidth: true; text: card.modelData.does; color: Kit.Theme.textSecondary; font.pixelSize: Kit.Theme.label }
                                     Words {
                                         Layout.fillWidth: true
                                         font.pixelSize: Kit.Theme.caption
@@ -459,7 +461,7 @@ Kit.Window {
                     Words {
                         Layout.fillWidth: true
                         color: Kit.Theme.textSecondary
-                        text: "Levels sort the list. You can open any tool."
+                        text: "Levels only sort the list. Nothing is locked."
                     }
                 }
             }
@@ -479,7 +481,7 @@ Kit.Window {
                 Layout.fillHeight: true
                 clip: true
                 model: root.matches
-                spacing: 7
+                spacing: 8
                 keyNavigationEnabled: true
                 boundsBehavior: Flickable.StopAtBounds
                 C.ScrollBar.vertical: C.ScrollBar {}
@@ -489,7 +491,7 @@ Kit.Window {
                     required property var modelData
                     readonly property var other: modelData.instead[0]
                     width: results.width
-                    height: summary.implicitHeight + 24
+                    height: Math.max(58, summary.implicitHeight + 16)
                     focusPolicy: Qt.StrongFocus
                     hoverEnabled: true
                     Accessible.name: modelData.name + ". " + modelData.does + " " + modelData.difficulty
@@ -504,31 +506,48 @@ Kit.Window {
                         results.currentIndex = index
                         results.positionViewAtIndex(index, ListView.Contain)
                     }
-                    ColumnLayout {
+                    // Three columns as 2.6: the name, what it does well over its catch, then its level.
+                    RowLayout {
                         id: summary
-                        width: row.width - 30
-                        x: 15
-                        y: 12
-                        spacing: 4
-                        RowLayout {
+                        width: row.width - 28
+                        x: 14
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 14
+                        Words {
+                            Layout.preferredWidth: Math.round(86 * Kit.Theme.scale)
+                            text: row.modelData.name
+                            font.weight: Font.Medium
+                            elide: Text.ElideRight
+                            wrapMode: Text.NoWrap
+                        }
+                        ColumnLayout {
                             Layout.fillWidth: true
-                            Words { Layout.fillWidth: true; text: row.modelData.name; font.weight: Font.DemiBold }
-                            Dots { level: row.modelData.level }
+                            spacing: 2
                             Words {
-                                text: row.modelData.installed === false ? "Missing" :
-                                      row.index === 0 && row.modelData.first ? "Start here" : row.modelData.difficulty
+                                Layout.fillWidth: true
+                                text: row.modelData.does
+                                elide: Text.ElideRight
+                                wrapMode: Text.NoWrap
+                            }
+                            Words {
+                                Layout.fillWidth: true
                                 color: Kit.Theme.textSecondary
-                                font.pixelSize: Kit.Theme.caption
-                                visible: summary.width > 290 * Kit.Theme.scale
+                                font.pixelSize: Kit.Theme.label
+                                text: row.modelData.limit || (row.other ? row.other.name + ": " + row.other.why : "")
+                                visible: !!text
+                                elide: Text.ElideRight
+                                wrapMode: Text.NoWrap
                             }
                         }
-                        Words { Layout.fillWidth: true; text: row.modelData.does }
+                        Dots { level: row.modelData.level }
                         Words {
-                            Layout.fillWidth: true
-                            color: Kit.Theme.textSecondary
+                            text: row.modelData.installed === false ? "Missing" :
+                                  row.index === 0 && row.modelData.first ? "Start here" : row.modelData.difficulty
+                            color: row.modelData.installed === false ? Kit.Theme.stateWarn :
+                                   row.index === 0 && row.modelData.first ? Kit.Theme.accentBase : Kit.Theme.textTertiary
                             font.pixelSize: Kit.Theme.label
-                            text: row.modelData.limit || (row.other ? row.other.name + ": " + row.other.why : "")
-                            visible: !!text
+                            wrapMode: Text.NoWrap
+                            visible: summary.width > 360 * Kit.Theme.scale
                         }
                     }
                 }
@@ -536,7 +555,7 @@ Kit.Window {
         }
         Rectangle {
             Layout.fillHeight: true
-            Layout.preferredWidth: 258 * Kit.Theme.scale
+            Layout.preferredWidth: 250 * Kit.Theme.scale
             color: Kit.Theme.surfaceSidebar
             visible: root.page === "catalogue" && root.learning && !root.compact
             ColumnLayout {
@@ -573,7 +592,7 @@ Kit.Window {
             id: detail
             visible: root.page === "catalogue" && root.showDetail && !root.menuOpen
             Layout.fillHeight: true
-            Layout.preferredWidth: root.narrow ? root.width : Math.round(304 * Kit.Theme.scale)
+            Layout.preferredWidth: root.narrow ? root.width : Math.round(290 * Kit.Theme.scale)
             tool: root.selected
             compact: root.narrow
             learning: root.review

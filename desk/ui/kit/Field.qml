@@ -16,8 +16,14 @@ C.TextField {
     font.family: Theme.family
     font.pixelSize: Theme.body
     Accessible.name: placeholderText
+    // Focus shows as the accent cursor, as in 1.3 and 2.6; the field keeps its fill.
+    cursorDelegate: Rectangle {
+        width: 2
+        color: Theme.accentBase
+        visible: field.cursorVisible
+    }
     background: Rectangle {
         radius: 6
-        color: field.activeFocus ? Theme.accentSoft : Theme.surfaceRaised
+        color: Theme.surfaceRaised
     }
 }

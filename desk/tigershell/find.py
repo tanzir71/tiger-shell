@@ -133,7 +133,7 @@ def _catalogue():
     for key, tool in tools.items():
         line = tool["first"]
         words = " ".join(topics.get(j, "") for j in tool["jobs"])
-        yield Entry("tool:" + key, "Tool", tool["name"], tool["does"], "toolbox", words, line,
+        yield Entry("tool:" + key, "Tool", tool["name"], tool["does"], "terminal", words, line,
                     tool["parts"],
                     "Selected files" if "FILE" in line or "FOLDER" in line else "",
                     "Creates a folder of recovered copies" if key == "foremost" else "Nothing",

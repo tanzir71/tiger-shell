@@ -133,7 +133,7 @@ Nothing was tested on the way here. All of it happens now.
 |---|---|---|
 | M9-01 The website, everywhere | Tested | Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali. |
 | M9-02 The desk on real Kali | Built | Tested on Kali with Plasma: install, every key and window, setup undo that brings back your colours and wallpaper, and a clean uninstall |
-| M9-03 Every theme, every screen | Building now | Round 4: bar popups float 6 to 8 under the bar with round corners (popup.margin set by each widget: Plasma 6.7.4's layout script has no floatingApplets); clipboard's black covers Plasma's frame; Look as 5.1's sheet (132 tiles, dot pill, shader-free corners, cards row); Phone sizes 1080x628 paired / 860x452 pairing, 132x272 phone, grey switch icons, design wording; Arrivals rows 48 apart, buttons visible on cards; Capture component renamed (PySide clash). Next: Toolbox Learn and Find rows, launcher row tiles, cheat-sheet header (audit g1). |
+| M9-03 Every theme, every screen | Building now | Round 5: terminal shows the design's minimal prompt (verified with the zsh hook loaded); launcher results on 26 px glyph tiles, tools as >_; Find a tool rows as 2.6 (58 px, three columns, 'tools do this'); Learn page measured to 2.1 (sidebar 214, panel 250, card type, note wording); fields keep their fill with a 2 px accent cursor; quiet tabs in Arrivals and the cheat-sheet; cheat-sheet 370 tall, corner 14. Gaps filed as #24 (Learn data), #25 (Phone paired page, owner decisions), #26 (launcher hints, cheat header, X-ray groups), #27 (Dolphin header and places). Next: cheat-sheet header per #26, then decide whether #24/#25 block shipping M9-03. |
 | M9-04 Bangla and English into every app | Planned |  |
 | M9-05 Phone and desk together | Planned |  |
 | M9-06 Memory and battery | Planned |  |
@@ -208,7 +208,7 @@ The parts that make it feel done.
 | A5-01 Larger text with two fingers | Built | Two-finger pinch text and row scaling from 85% to 160% on all screens except the trackpad |
 | A5-02 Settings and paired desks | Built | Settings screen with per-desk bidirectional switches, Forget desk, theme, trackpad tuning, language, and licences |
 | A5-03 Bangla and English | Built | Bangla and English strings in parity, localized digits and units, per-app language persistence, and 1.5x line height |
-| A5-04 A file you can install | Paused | Release workflow and reproducible 5.81 MB shrunk APK build are ready; add GitHub signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD) and push tag android-v0.1.0 to publish and set available to true |
+| A5-04 A file you can install | Building now | Allow unsigned shrunk release APK when signing secrets are not configured |
 
 ### A6 Test and fix (0 of 4)
 

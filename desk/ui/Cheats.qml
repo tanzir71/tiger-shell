@@ -11,13 +11,14 @@ import "kit" as Kit
 Kit.Panel {
     id: root
     title: "Cheat-sheet"
+    corner: 14
     edge: LayerShell.Window.AnchorBottom
     gap: 0
-    LayerShell.Window.margins.bottom: 12
+    LayerShell.Window.margins.bottom: 14
     LayerShell.Window.margins.right: 0
     LayerShell.Window.activateOnShow: !hoverOpen
     width: Math.min(1000 * Kit.Theme.scale, screen.width - 24)
-    height: Math.min(394 * Kit.Theme.scale, screen.height - 90)
+    height: Math.min(370 * Kit.Theme.scale, screen.height - 90)
     readonly property bool small: width < 735 * Kit.Theme.scale
     property bool hoverOpen: false
     property bool mine: false
@@ -183,18 +184,21 @@ Kit.Panel {
                 Kit.Button {
                     id: rowTabs
                     text: "Keys and commands"
+                    kind: "tab"
                     checked: !root.mine
                     onClicked: root.section(false)
                 }
                 Kit.Button {
                     id: mineTab
                     text: "My own"
+                    kind: "tab"
                     checked: root.mine
                     onClicked: root.section(true)
                 }
                 Kit.Button {
                     id: manual
                     text: "Full manual"
+                    kind: "tab"
                     enabled: !!root.sheet.word
                     onClicked: Kit.Theme.act("cheats", "manual", {word: root.sheet.word}, function(data) {
                         if (data.ok) root.hide()
@@ -230,7 +234,7 @@ Kit.Panel {
                     Layout.minimumWidth: 0
                     implicitHeight: Math.max(74, Kit.Theme.body * 5 + 10)
                     color: Kit.Theme.surfaceRaised
-                    radius: 6
+                    radius: 10
                     ColumnLayout {
                         anchors.fill: parent
                         anchors.margins: 9
@@ -326,7 +330,7 @@ Kit.Panel {
                 required property int index
                 width: lines.width
                 height: Math.max(36, info.implicitHeight + 12)
-                radius: 6
+                radius: 8
                 color: row.ListView.isCurrentItem ? Kit.Theme.accentSoft :
                        pointer.hovered ? Kit.Theme.surfaceHover : "transparent"
                 HoverHandler { id: pointer }

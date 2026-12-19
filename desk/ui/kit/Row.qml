@@ -13,6 +13,8 @@ C.AbstractButton {
     // Row glyphs are grey in the pictures; the accent marks only the chosen row.
     property color glyphInk: Theme.textSecondary
     property int corner: 6
+    // The glyph on a 26 raised tile, as the launcher's results in 1.3.
+    property bool tile: false
     property int inset: 10
     property int typeSize: Theme.body
     implicitWidth: 280
@@ -39,13 +41,20 @@ C.AbstractButton {
         }
     }
     contentItem: RowLayout {
-        spacing: 8
-        Icon {
-            name: row.glyph
-            visible: name.length > 0
-            tint: row.selected ? Theme.accentBase : row.enabled ? row.glyphInk : Theme.textTertiary
-            Layout.preferredWidth: edge
-            Layout.preferredHeight: edge
+        spacing: row.tile ? 12 : 8
+        Rectangle {
+            visible: row.glyph.length > 0
+            color: row.tile ? Theme.surfaceRaised : "transparent"
+            radius: 7
+            Layout.preferredWidth: row.tile ? 26 : mark.edge
+            Layout.preferredHeight: row.tile ? 26 : mark.edge
+            Icon {
+                id: mark
+                anchors.centerIn: parent
+                name: row.glyph
+                edge: row.tile ? 14 : Math.max(16, Theme.body + 3)
+                tint: row.selected && !row.tile ? Theme.accentBase : row.enabled ? row.glyphInk : Theme.textTertiary
+            }
         }
         ColumnLayout {
             spacing: 1

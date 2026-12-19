@@ -35,7 +35,8 @@ C.Button {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             color: button.ink
-            visible: button.visualFocus
+            // A chosen tab or segment already shows where focus is.
+            visible: button.visualFocus && !(button.plain && button.checked)
         }
     }
     contentItem: Item {

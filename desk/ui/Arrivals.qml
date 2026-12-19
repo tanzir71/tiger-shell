@@ -131,8 +131,8 @@ Kit.Window {
         spacing: 14
         RowLayout {
             spacing: 8
-            Kit.Button { text: "Arrivals"; checked: !root.editing; onClicked: root.editing = false }
-            Kit.Button { text: "Rules"; checked: root.editing; onClicked: root.editing = true }
+            Kit.Button { text: "Arrivals"; kind: "tab"; checked: !root.editing; onClicked: root.editing = false }
+            Kit.Button { text: "Rules"; kind: "tab"; checked: root.editing; onClicked: root.editing = true }
             Item { Layout.fillWidth: true }
             Label {
                 font.pixelSize: Kit.Theme.label

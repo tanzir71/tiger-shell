@@ -165,6 +165,7 @@ Kit.Panel {
                 Kit.Row {
                     width: parent.width
                     glyph: result.modelData.icon
+                    tile: true
                     text: result.modelData.title
                     detail: result.modelData.text
                     hint: result.modelData.kind
