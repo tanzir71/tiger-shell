@@ -150,6 +150,19 @@ def plasma(out, name, colours, kde, radii, bar):
                                 ("widgets/tooltip", "surface.menu", radii["control"])):
         write(root / f"{file}.svg", frame(colours[token], radius))
     write(root / "widgets/tasks.svg", tasks(colours))
+    write(root / "widgets/tabbar.svg",
+          clear([f"{side}-active-tab" for side in ("north", "south", "east", "west")] + ["active-tab"]))
+
+
+def clear(prefixes):
+    """Frames that draw nothing. Without our tabbar.svg, Plasma underlines a bar item whose popup is
+    open with Breeze's blue line; the pictures show the popup and no mark."""
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">']
+    for prefix in prefixes:
+        p = prefix + "-"
+        for name in ("topleft", "top", "topright", "left", "center", "right", "bottomleft", "bottom", "bottomright"):
+            parts.append(f'  <rect id="{p}{name}" x="0" y="0" width="4" height="4" fill-opacity="0"/>')
+    return "\n".join([*parts, "</svg>"])
 
 
 # The task manager fills the dock's height and Kirigami rounds icons to 48, so 60 high gives
@@ -204,8 +217,9 @@ def konsole(out, name, c, mono):
     write(out / f"{name}.profile", ini({
         "General": {"Name": name, "Parent": "FALLBACK/", "Command": "/usr/bin/zsh", "TerminalMargin": 18,
                     "LocalTabTitleFormat": "%d", "RemoteTabTitleFormat": "%H"},
-        "Appearance": {"ColorScheme": name, "Font": f"{mono},10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
-                       "LineSpacing": 5},
+        # 1.1-desk.jpg: 7.2 px a character is Geist Mono at 9 point, and lines 23 apart add 7 to its 16.
+        "Appearance": {"ColorScheme": name, "Font": f"{mono},9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+                       "LineSpacing": 7},
         # 2 hides the scroll bar. The wheel and Shift+Page Up still scroll.
         "Scrolling": {"ScrollBarPosition": 2},
     }))

@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T20:14Z",
+ "updated": "2026-12-19T20:24Z",
  "milestones": [
   {
    "id": "M0",
@@ -860,7 +860,7 @@
       "look"
      ],
      "status": "doing",
-     "note": "Desk chrome now close to 1.1/1.2: dock 60 high with 48 tiles 12 apart and 4 px dots (themes/build.py DOCK, tasks.svg), tile PNGs masked to corner 12 (no light corners), window frames rounded (side edges as wide as corners), thin title buttons, Files and Terminal without toolbars/scroll bar/status bar (window-state blobs in defaults.sh), apps get sidebar-coloured chrome and accent.soft selection, bold front-app name and black island in the bar, translucent bar with solid/ copy, X-ray chip and sidebar glyph. Pixel tiger drawn at 16. Next: check the latest Plasma shot, then work through the per-screen audit reports (Temp/opencode/audit/g1-g4.md) one by one.",
+     "note": "Desk polish round 2: control centre uses our line glyphs, link and filled-button kinds, popups float 8 under the bar (floatingApplets); clipboard popup without outlines, pin glyph, quiet search; Files places use grey line glyphs (icons/build.py PLACES); no blue tab underline (tabbar.svg); terminal 9 pt and the design's ~ prompt (TIGER_PROMPT=kali keeps Kali's). Next: audit fixes for Watch, Capture, Connections, Look, X-ray colours, tiger menu (see M9-03 notes).",
      "started": "2026-12-19T18:28Z",
      "finished": "",
      "by": "claude"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T20:24Z",
+   "id": "M9-03",
+   "state": "doing",
+   "text": "Desk polish round 2: control centre uses our line glyphs, link and filled-button kinds, popups float 8 under the bar (floatingApplets); clipboard popup without outlines, pin glyph, quiet search; Files places use grey line glyphs (icons/build.py PLACES); no blue tab underline (tabbar.svg); terminal 9 pt and the design's ~ prompt (TIGER_PROMPT=kali keeps Kali's). Next: audit fixes for Watch, Capture, Connections, Look, X-ray colours, tiger menu (see M9-03 notes).",
+   "by": "claude"
+  },
   {
    "at": "2026-12-19T20:14Z",
    "id": "M9-03",
@@ -1583,13 +1590,6 @@
    "id": "M1-07",
    "state": "done",
    "text": "Search the manual and read the first five guides, including how to make the stick",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:10Z",
-   "id": "M1-06",
-   "state": "done",
-   "text": "Search 396 tools by job, with copyable examples for selected local tasks",
    "by": "codex"
   }
  ]

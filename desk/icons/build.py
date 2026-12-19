@@ -71,14 +71,47 @@ def brand(size):
     return image
 
 
+# Small places and folders as the line glyphs in 1.2's Files sidebar and rows. Larger sizes are
+# left to the parent theme, so big folder icons stay full colour.
+PLACES = {
+    "folder": ("user-home", "folder"),
+    "monitor": ("user-desktop",),
+    "file-text": ("folder-documents",),
+    "download-simple": ("folder-downloads",),
+    "image": ("folder-pictures",),
+    "trash": ("user-trash", "user-trash-full"),
+    "share-network": ("folder-network", "network-workgroup"),
+    "clock": ("document-open-recent", "go-jump-today", "view-calendar-day"),
+    "usb": ("drive-removable-media", "drive-removable-media-usb", "drive-removable-media-usb-pendrive"),
+    "hard-drives": ("drive-harddisk",),
+}
+PLACE_SIZES = (16, 22, 24, 32)
+
+
+def place(source, colour):
+    """KDE repaints ColorScheme-Text with the palette's text colour; 0.7 of it is the design's grey."""
+    svg = (HERE / "ui" / f"{source}.svg").read_text(encoding="utf-8")
+    body = svg[svg.index(">") + 1:svg.rindex("</svg>")]
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">'
+            f'<style id="current-color-scheme" type="text/css">.ColorScheme-Text {{ color:{colour}; }}</style>'
+            f'<g class="ColorScheme-Text" fill="currentColor" opacity="0.7">{body}</g></svg>\n')
+
+
 def build(name, parent, colour):
     root = HERE / name
     folders = {size: f"{size}x{size}/apps" for size in SIZES}
+    places = {size: f"{size}x{size}/places" for size in PLACE_SIZES}
     index = ["[Icon Theme]", f"Name={name}", f"Inherits={parent},hicolor",
-             "Directories=" + ",".join(folders.values())]
+             "Directories=" + ",".join([*folders.values(), *places.values()])]
     for size, folder in folders.items():
         (root / folder).mkdir(parents=True, exist_ok=True)
         index.extend(["", f"[{folder}]", f"Size={size}", "Context=Applications", "Type=Fixed"])
+    for size, folder in places.items():
+        (root / folder).mkdir(parents=True, exist_ok=True)
+        index.extend(["", f"[{folder}]", f"Size={size}", "Context=Places", "Type=Fixed"])
+        for source, aliases in PLACES.items():
+            for alias in aliases:
+                (root / folder / f"{alias}.svg").write_text(place(source, colour), encoding="utf-8", newline="\n")
     (root / "index.theme").write_text("\n".join(index) + "\n", encoding="utf-8", newline="\n")
     for tile, (small, aliases) in APPS.items():
         mark = glyph(small, colour)
@@ -92,7 +125,8 @@ def build(name, parent, colour):
                 (root / folder / f"{alias}.png").write_bytes(data.getvalue())
     for size, folder in folders.items():
         brand(size).save(root / folder / "tiger-shell.png", format="PNG")
-    print(f"{name}: {len(APPS)} apps, {sum(len(a) for _, a in APPS.values())} names, {len(SIZES)} sizes")
+    print(f"{name}: {len(APPS)} apps, {sum(len(a) for _, a in APPS.values())} names, {len(SIZES)} sizes, "
+          f"{sum(len(a) for a in PLACES.values())} places")
 
 
 if __name__ == "__main__":

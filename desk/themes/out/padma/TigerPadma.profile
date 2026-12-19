@@ -8,8 +8,8 @@ RemoteTabTitleFormat=%H
 
 [Appearance]
 ColorScheme=TigerPadma
-Font=Geist Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-LineSpacing=5
+Font=Geist Mono,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+LineSpacing=7
 
 [Scrolling]
 ScrollBarPosition=2

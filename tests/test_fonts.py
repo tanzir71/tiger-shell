@@ -32,8 +32,8 @@ def test_first_login_fonts():
 def test_terminal_profiles(profile):
     line, = [row for row in profile.read_text(encoding="utf-8").splitlines() if row.startswith("Font=")]
     font = weight(line[5:])
-    # 10 point matches the terminal text in handover/design/desk/1.1-desk.jpg.
-    assert font.family() == "Geist Mono" and font.weight() == QFont.Weight.Normal and font.pointSize() == 10
+    # 9 point matches the terminal text in handover/design/desk/1.1-desk.jpg: 7.2 px a character.
+    assert font.family() == "Geist Mono" and font.weight() == QFont.Weight.Normal and font.pointSize() == 9
 
 
 @pytest.mark.parametrize("size", [100, 110, 125, 150])

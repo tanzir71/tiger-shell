@@ -95,6 +95,8 @@ PlasmoidItem {
         property string argument: ""
         property bool held: false
         property bool tile: false
+        // "link" for words in the accent, "button" for a filled button, as in 4.3.
+        property string kind: "plain"
         readonly property bool active: info.value === "on"
         text: key === "power.off" && root.confirmOff ? "Shut down" : info.title || ""
         enabled: !root.writing && !!info.title
@@ -115,10 +117,21 @@ PlasmoidItem {
                 root.showCommand(key, argument)
             }
         }
+        leftPadding: kind === "link" ? 4 : 10
+        rightPadding: kind === "link" ? 4 : 10
+        contentItem: Label {
+            text: button.text
+            font: button.font
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            color: button.kind === "link" ? desk.link : desk.ink
+        }
         background: Rectangle {
+            implicitHeight: Math.round(28 * desk.scale)
             radius: button.tile ? 12 : 6
             color: button.down || button.visualFocus || button.hovered || button.active
-                ? desk.chosen : button.tile ? desk.raised : "transparent"
+                ? desk.chosen : button.tile ? desk.raised : button.kind === "button" ? Qt.alpha(desk.ink, .1)
+                : "transparent"
             Rectangle {
                 anchors.bottom: parent.bottom
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -177,10 +190,8 @@ PlasmoidItem {
                 rowSpacing: 10
                 columnSpacing: 10
                 Repeater {
-                    model: [{key: "wifi", icon: "network-wireless"},
-                            {key: "bluetooth", icon: "preferences-system-bluetooth"},
-                            {key: "vpn", icon: "network-vpn"},
-                            {key: "sound.mic", icon: "audio-input-microphone"}]
+                    model: [{key: "wifi", icon: "wifi-high"}, {key: "bluetooth", icon: "bluetooth"},
+                            {key: "vpn", icon: "shield-check"}, {key: "sound.mic", icon: "microphone"}]
                     delegate: Control {
                         id: tileButton
                         required property var modelData
@@ -203,7 +214,7 @@ PlasmoidItem {
                                     anchors.centerIn: parent
                                     width: 16
                                     height: 16
-                                    source: tileButton.modelData.icon
+                                    source: desk.icon(tileButton.modelData.icon)
                                     isMask: true
                                     color: tileButton.active ? desk.onAccent : desk.ink
                                 }
@@ -231,7 +242,7 @@ PlasmoidItem {
                         text: root.panel.controls["wifi.cards"]?.title || "Wi-Fi cards"
                         TapHandler { onLongPressed: if (root.panel.xray) root.showCommand("wifi.cards", "") }
                     }
-                    Control { key: "networks.panel" }
+                    Control { key: "networks.panel"; kind: "link"; text: "Change" }
                 }
                 Label {
                     Layout.fillWidth: true
@@ -247,7 +258,7 @@ PlasmoidItem {
                         required property var modelData
                         Layout.fillWidth: true
                         K.Icon {
-                            source: "network-wireless"
+                            source: desk.icon("wifi-high")
                             Layout.preferredWidth: 16
                             Layout.preferredHeight: 16
                             isMask: true
@@ -269,6 +280,7 @@ PlasmoidItem {
                             key: "wifi.normal"
                             argument: adapter.modelData.name
                             text: "Back to normal"
+                            kind: "button"
                             visible: adapter.modelData.listening
                         }
                     }
@@ -277,7 +289,13 @@ PlasmoidItem {
             Group {
                 RowLayout {
                     Layout.fillWidth: true
-                    K.Icon { source: "drive-removable-media"; Layout.preferredWidth: 16; Layout.preferredHeight: 16 }
+                    K.Icon {
+                        source: desk.icon("usb")
+                        isMask: true
+                        color: desk.ink
+                        Layout.preferredWidth: 16
+                        Layout.preferredHeight: 16
+                    }
                     Label { text: root.panel.stick.live ? "This stick" : "Storage"; Layout.fillWidth: true }
                     Label { text: root.panel.stick.label || ""; color: root.panel.stick.saved ? desk.ok : desk.warning }
                     TapHandler { onLongPressed: if (root.panel.xray) root.showCommand("stick.space", "") }
@@ -301,7 +319,7 @@ PlasmoidItem {
                         color: desk.muted
                         TapHandler { onLongPressed: if (root.panel.xray) root.showCommand("stick.space", "") }
                     }
-                    Control { key: "stick.backup"; visible: !!root.panel.stick.live }
+                    Control { key: "stick.backup"; kind: "link"; visible: !!root.panel.stick.live }
                 }
             }
             Group {
@@ -315,7 +333,9 @@ PlasmoidItem {
                         K.Icon {
                             Layout.preferredWidth: 16
                             Layout.preferredHeight: 16
-                            source: line.modelData === "sound.volume" ? "audio-volume-high" : "brightness-high"
+                            source: desk.icon(line.modelData === "sound.volume" ? "speaker-high" : "sun")
+                            isMask: true
+                            color: desk.muted
                         }
                         Label {
                             Layout.fillWidth: true

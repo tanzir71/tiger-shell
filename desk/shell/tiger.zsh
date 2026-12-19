@@ -1,5 +1,11 @@
 # Show a line at a prompt without accepting it. Only interactive, job-controlled shells.
 [[ -o interactive && -o monitor && -t 0 && -n $XDG_RUNTIME_DIR ]] || return 0
+# The prompt in the pictures: the folder in grey, then what you type, and # in red as root.
+# Put TIGER_PROMPT=kali in ~/.zshrc, before the line that loads this file, to keep Kali's own.
+if [[ ${TIGER_PROMPT-} != kali ]]; then
+  PROMPT='%F{8}%~%f %(#.%F{1}#%f .)'
+  RPROMPT=''
+fi
 [[ -d $XDG_RUNTIME_DIR && -O $XDG_RUNTIME_DIR && ! -L $XDG_RUNTIME_DIR ]] || return 0
 (( ! ${+_tiger_dir} && ! ${+functions[TRAPUSR1]} )) || return 0
 zmodload zsh/datetime || return 0

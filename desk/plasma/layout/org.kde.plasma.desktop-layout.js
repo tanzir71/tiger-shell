@@ -22,6 +22,8 @@
         bar.height = 34;
         bar.lengthMode = "fill";
         bar.floating = false;
+        // Popups stand 8 below the bar with every corner round, as the control centre in 4.3.
+        bar.floatingApplets = true;
         // The wallpaper shows through, as in the pictures, until a window touches the bar.
         bar.opacity = "adaptive";
         bar.addWidget(prefix + "stick");

@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as C
 import org.kde.plasma.plasmoid
 import org.kde.plasma.components as PC
+import org.kde.kirigami as K
 import org.kde.plasma.private.clipboard as Klipper
 import "../../../../tigershell" as Tiger
 
@@ -165,13 +166,41 @@ PlasmoidItem {
             target: root
             function onFocusSearch() { search.forceActiveFocus() }
         }
+        // As 4.1, without the shelf and tabs this version leaves out: no outlines, a quiet header,
+        // grey for the chosen clip.
         RowLayout {
             Layout.fillWidth: true
-            Layout.margins: 8
+            Layout.leftMargin: 16
+            Layout.rightMargin: 16
+            Layout.topMargin: 10
+            PC.Label {
+                Layout.fillWidth: true
+                text: "Copied"
+                color: desk.muted
+                font.family: "Geist"
+                font.pixelSize: Math.round(12 * desk.scale)
+            }
+            PC.Label {
+                text: "Meta V"
+                color: desk.muted
+                font.family: "Geist Mono"
+                font.pixelSize: Math.round(11 * desk.scale)
+            }
+        }
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.leftMargin: 8
+            Layout.rightMargin: 8
             PC.TextField {
                 id: search
                 Layout.fillWidth: true
+                leftPadding: 10
                 placeholderText: "Search copied text"
+                background: Rectangle {
+                    implicitHeight: Math.round(30 * desk.scale)
+                    radius: 6
+                    color: Qt.alpha(desk.ink, search.activeFocus ? .1 : .06)
+                }
                 text: root.query
                 onTextEdited: root.query = text
                 focus: true
@@ -187,10 +216,20 @@ PlasmoidItem {
                     else root.expanded = false
                 }
             }
-            PC.Button {
+            PC.ToolButton {
                 text: panel.current?.pinned ? "Unpin" : "Pin"
+                display: C.AbstractButton.IconOnly
                 enabled: !!panel.current && !root.busy
                 onClicked: root.use("pin", panel.current)
+                C.ToolTip.text: text
+                C.ToolTip.visible: hovered
+                contentItem: K.Icon {
+                    source: desk.icon("push-pin")
+                    isMask: true
+                    color: panel.current?.pinned ? desk.link : desk.ink
+                    implicitWidth: 16
+                    implicitHeight: 16
+                }
             }
         }
         ListView {
@@ -226,18 +265,29 @@ PlasmoidItem {
                 }
                 onDoubleClicked: root.use("paste", modelData)
                 background: Rectangle {
-                    radius: 8
-                    color: root.selected === clip.modelData.id ? desk.chosen : clip.hovered ? desk.raised : "transparent"
+                    radius: 6
+                    color: root.selected === clip.modelData.id ? Qt.alpha(desk.ink, .08)
+                        : clip.hovered ? Qt.alpha(desk.ink, .04) : "transparent"
                 }
                 contentItem: RowLayout {
+                    spacing: 10
                     PC.Label {
                         Layout.fillWidth: true
                         text: clip.modelData.text
                         font.family: "Geist"
+                        font.pixelSize: Math.round(13 * desk.scale)
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
                     }
-                    PC.Label { visible: clip.modelData.pinned; color: desk.link; text: "Pinned" }
+                    K.Icon {
+                        visible: clip.modelData.pinned
+                        source: desk.icon("push-pin")
+                        isMask: true
+                        color: desk.link
+                        Layout.preferredWidth: 14
+                        Layout.preferredHeight: 14
+                        Accessible.name: "Pinned"
+                    }
                 }
             }
             PC.Label {
@@ -258,9 +308,9 @@ PlasmoidItem {
                 color: desk.muted
                 font.pixelSize: Math.round(11 * desk.scale)
             }
-            PC.Button { text: "Remove"; enabled: !!panel.current; onClicked: root.use("remove", panel.current) }
-            PC.Button { text: "Copy"; enabled: !!panel.current; onClicked: root.use("copy", panel.current) }
-            PC.Button { text: "Paste"; enabled: !!panel.current; onClicked: root.use("paste", panel.current) }
+            PC.ToolButton { text: "Remove"; enabled: !!panel.current; onClicked: root.use("remove", panel.current) }
+            PC.ToolButton { text: "Copy"; enabled: !!panel.current; onClicked: root.use("copy", panel.current) }
+            PC.ToolButton { text: "Paste"; enabled: !!panel.current; onClicked: root.use("paste", panel.current) }
         }
     }
 }
