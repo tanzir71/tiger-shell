@@ -1,0 +1,8 @@
+[Unit]
+Description=Tiger Shell local practice port %i
+BindsTo=tiger-practice-hold-%i.service tiger-site-%i.service
+After=tiger-practice-hold-%i.service tiger-site-%i.service
+
+[Socket]
+ListenStream=127.0.0.1:%i
+Accept=no

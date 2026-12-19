@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practise where it is safe | Tiger Shell</title>
+  <meta name="description" content="Start a local practice site from Toolbox and shut it down when you finish.">
+  <meta property="og:title" content="Practise where it is safe">
+  <meta property="og:description" content="Start a local practice site from Toolbox and shut it down when you finish.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/practice/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="practice">
+        <h1>Practise where it is safe</h1>
+        <p class="lead">Toolbox can open two practice sites on this computer. Both have deliberate faults. Use made-up details and close the sites when you finish.</p>
+        <h2>Start a site</h2>
+        <ol>
+          <li>In Toolbox choose <strong>Practice sites</strong>. You can also get there from <a href="../web-apps-path/">Web apps, step by step</a> without losing your place.</li>
+          <li>Choose DVWA for the learning path or Juice Shop to explore a sample store. Choose <strong>Start and open</strong> and approve the start in Plasma.</li>
+          <li>Wait for the page to open. The desk checks the local address first. If you close the tab, choose <strong>Open in browser</strong> to return.</li>
+        </ol>
+        <p>For DVWA, the practice username and password appear on its card. If this is a new practice database, DVWA may ask you to set it up. Resetting an existing database erases its practice data. Juice Shop lets you browse without an account.</p>
+        <aside class="note"><strong>Keep practice local</strong>DVWA uses port 42001 and Juice Shop uses port 42000 on <code>127.0.0.1</code>. Other people and programs on this computer can reach those ports. Don’t share the ports or enter real personal information.</aside>
+        <h2>Stop when you finish</h2>
+        <p>Return to <strong>Practice sites</strong> and choose <strong>Stop</strong> beside each site. Closing a tab or hiding Toolbox leaves the site running. The desk also closes both sites when you sign out.</p>
+        <h2>If the page stays closed</h2>
+        <p>Check that Kali’s <code>kali-linux-labs</code> package and the Tiger Shell practice services are installed. The checkout installer leaves the large lab packages optional.</p>
+        <p>If another program already uses the port, the desk leaves it alone. Close the program if you recognize it. If the address check fails, keep the site closed and ask the administrator to check the practice services.</p>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

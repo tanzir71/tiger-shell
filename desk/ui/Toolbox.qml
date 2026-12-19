@@ -16,6 +16,7 @@ Kit.Window {
     readonly property bool compact: width < 940 * Kit.Theme.scale
     readonly property bool narrow: width < 720 * Kit.Theme.scale
     property bool menuOpen: false
+    property bool practiceOpen: false
     property string page: "catalogue"
     property bool detailOpen: false
     property bool learning: true
@@ -61,6 +62,7 @@ Kit.Window {
         })
     }
     function openLesson(id) {
+        practiceOpen = false
         page = "catalogue"
         pending = id
         if (visible) refresh()
@@ -69,6 +71,7 @@ Kit.Window {
         requestActivate()
     }
     function openRecipe(id) {
+        practiceOpen = false
         menuOpen = false
         pending = ""
         page = "recipes"
@@ -102,6 +105,7 @@ Kit.Window {
         else results.positionViewAtBeginning()
     }
     function browse(id, learn) {
+        practiceOpen = false
         page = "catalogue"
         learning = learn
         review = detailOpen = menuOpen = false
@@ -154,7 +158,8 @@ Kit.Window {
         sequence: "Escape"
         enabled: root.visible
         onActivated: {
-            if (root.menuOpen) root.menuOpen = false
+            if (root.practiceOpen) root.practiceOpen = false
+            else if (root.menuOpen) root.menuOpen = false
             else if (root.page === "recipes") recipes.back()
             else if (root.page === "path") pathView.back()
             else if (root.review) root.review = false
@@ -167,6 +172,7 @@ Kit.Window {
         sequence: "Ctrl+F"
         enabled: root.visible
         onActivated: {
+            root.practiceOpen = false
             root.page = "catalogue"
             root.learning = root.detailOpen = root.menuOpen = root.review = false
             query.forceActiveFocus()
@@ -207,8 +213,14 @@ Kit.Window {
         active: root.visible && visible
         onLeave: root.browse("", true)
     }
+    Practice {
+        anchors.fill: parent
+        visible: root.practiceOpen
+        active: root.visible && root.practiceOpen
+        onLeave: root.practiceOpen = false
+    }
     RowLayout {
-        visible: root.page !== "recipes"
+        visible: root.page !== "recipes" && !root.practiceOpen
         anchors.fill: parent
         spacing: 0
         Rectangle {
@@ -242,6 +254,13 @@ Kit.Window {
                     glyph: "cards-three"
                     implicitHeight: Kit.Theme.rowHeight + 4
                     onClicked: root.openRecipe("")
+                }
+                Kit.Row {
+                    Layout.fillWidth: true
+                    text: "Practice sites"
+                    glyph: "flask"
+                    implicitHeight: Kit.Theme.rowHeight + 4
+                    onClicked: { root.menuOpen = false; root.practiceOpen = true }
                 }
                 Words {
                     text: "By job"
@@ -292,6 +311,7 @@ Kit.Window {
             Layout.fillHeight: true
             Layout.minimumWidth: 0
             onLeave: root.browse("", true)
+            onPractice: root.practiceOpen = true
         }
         ColumnLayout {
             visible: root.page === "catalogue" && root.showMain

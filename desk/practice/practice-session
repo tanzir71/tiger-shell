@@ -1,0 +1,16 @@
+#!/bin/bash
+# pkexec entry point. Only these two ports can acquire a desktop session.
+set -euo pipefail
+[[ $EUID == 0 && $# == 1 ]] || exit 2
+case $1 in
+    dvwa) port=42001 ;;
+    juice-shop) port=42000 ;;
+    *) exit 2 ;;
+esac
+# systemd passes the desk's pipe directly to the unprivileged process. Even if
+# the desktop crashes, EOF ends this unit and BindsTo stops all three dependents.
+exec /usr/bin/systemd-run --quiet --collect --pipe --wait --service-type=exec \
+    --unit="tiger-practice-hold-$port.service" \
+    --property="Wants=tiger-practice@$port.socket" \
+    --property=DynamicUser=yes --property=PrivateNetwork=yes --property=NoNewPrivileges=yes \
+    /usr/bin/cat

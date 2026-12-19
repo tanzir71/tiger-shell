@@ -1,0 +1,16 @@
+[Unit]
+Description=Tiger Shell private DVWA server
+BindsTo=tiger-practice-hold-42001.service
+Requires=php8.4-fpm.service mariadb.service
+After=tiger-practice-hold-42001.service php8.4-fpm.service mariadb.service
+ConditionPathExists=/etc/dvwa/nginx.conf
+
+[Service]
+Type=exec
+PrivateNetwork=yes
+RestrictNetworkInterfaces=lo
+ExecCondition=/usr/bin/test ! /proc/self/ns/net -ef /proc/1/ns/net
+ExecStartPre=/usr/share/dvwa/create-database-dvwa
+ExecStart=/usr/sbin/nginx -c /etc/dvwa/nginx.conf -g "daemon off;"
+KillMode=mixed
+TimeoutStopSec=8s

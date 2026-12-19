@@ -236,8 +236,8 @@
   title: Start the practice site
   words: [dvwa, lab, safe target]
   kind: action
-  set: "sudo systemctl start dvwa"
-  undo: "sudo systemctl stop dvwa"
+  set: "desk practice start dvwa"
+  undo: "desk practice stop dvwa"
   explain: A website broken on purpose, at http://127.0.0.1:42001. Only this computer can reach it.
   touches: This computer
   admin: true
@@ -245,8 +245,8 @@
   title: Stop the practice site
   words: [dvwa, lab]
   kind: action
-  set: "sudo systemctl stop dvwa"
-  undo: "sudo systemctl start dvwa"
+  set: "desk practice stop dvwa"
+  undo: "desk practice start dvwa"
   explain: Shuts the practice site down.
   touches: This computer
   admin: true

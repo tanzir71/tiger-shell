@@ -71,6 +71,7 @@ desk theme [ID [--login]]    show or change, optionally include the login screen
 desk wallpaper [ID | mine]
 desk phone list | pair | send FILE... | ring | forget
 desk arrivals | desk networks | desk devices
+desk practice start|open|stop dvwa|juice-shop
 desk loadout show | save FILE | check FILE | use FILE
 desk stick | desk stick setup
 desk setup [--undo]            turn the desk on for this user, or go back to stock Kali
@@ -194,6 +195,12 @@ Cards explain and place the line. They have no Run button in this version. `need
 `{id, title, line, steps: [{id, title, tool, goal, where, guided, gaps, check, next_hint}]}`. `guided` is the full line. `gaps` is the same line with `____`. `check` is a list of words that must be in the person's own line. Progress is `~/.local/share/tigershell/learned.json`: `{step_id: {times_alone: 2, last: "2027-01-14"}}`. Twice alone counts as known.
 
 `State("learn")` returns the path with `times_alone`, `last`, `known` in place of each step’s `check`. `Act("learn", "check", {id, mode, line})` accepts the short step id and `gaps` or `alone`. It returns `correct` and `message`, plus the updated `path` after a correct independent answer. Gap answers follow the example; independent answers match whole words in any order. These are observations about the local site. No answer is executed or saved. The progress key is `path-id/step-id`.
+
+## Local practice sites
+
+`State("practice")` returns `sites` with `id`, `name`, `url`, `installed`, `ready`, `busy`. `Act("practice", "start" | "open" | "stop", {site})` accepts `dvwa` (42001) and `juice-shop` (42000). `practice.start` and `practice.stop` use DVWA. Start waits for an HTTP response and opens the browser. Open rechecks a running site. Stop releases only the calling desk's session.
+
+The learn package installs `desk/practice/practice-session` as `/usr/lib/tigershell/practice-session` (0755) and the four units alongside it in `/usr/lib/systemd/system/` (0644, never enabled). The image provides `kali-linux-labs`; the host also needs `iproute2`, `pkexec`, systemd and `systemd-socket-proxyd`. The helper starts `tiger-practice-hold-PORT.service` with an anonymous pipe from the desk. `tiger-site-PORT.service` and `tiger-practice@PORT.service` share a private network namespace. `tiger-practice@PORT.socket` exposes only IPv4 loopback. The units stop when the pipe closes. A pre-existing listener blocks start; the desk never stops someone else's service.
 
 ## Loadout: one TOML file
 

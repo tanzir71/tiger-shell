@@ -24,6 +24,7 @@ HELP = """desk — control Tiger Shell from the terminal
   theme [ID [--login]]         Show or change the theme, optionally at login
   wallpaper [ID | mine]        Show or change the picture
   capture MODE                 Area, window, screen, record or text
+  practice start|open|stop SITE  Use dvwa or juice-shop on this computer
   phone list|pair|ring|forget  Manage your phone
   phone send FILE...           Send files to your phone
   arrivals | networks | devices See files, connections or devices
@@ -75,6 +76,8 @@ def parse(words: list[str]) -> Request:
         return act("look", cmd, 3, id=args[0], login=True)
     if cmd == "capture" and count == 1 and args[0] in ("area", "window", "screen", "record", "text"):
         return act("capture", args[0], 4)
+    if cmd == "practice" and count == 2 and args[0] in ("start", "open", "stop") and args[1] in ("dvwa", "juice-shop"):
+        return act("practice", args[0], 5, site=args[1])
     if cmd == "phone" and args:
         if args[0] == "send" and count > 1:
             return act("phone", "send", 7, files=[str(Path(p).expanduser().absolute()) for p in args[1:]])
@@ -125,7 +128,7 @@ def local(request: Request, controls: Controls | None = None):
         return show(json.loads(request.args[2])["name"])
     if request.method == "Type":
         raise ControlError("Paste needs the running desktop service. Sign in to Plasma.", 4)
-    if request.method == "Act" and request.args[0] in ("xray", "capture"):
+    if request.method == "Act" and request.args[0] in ("xray", "capture", "practice"):
         raise ControlError("This needs the running desktop service. Sign in to Plasma.", 4)
     if request.method == "Act" and request.args[0] == "setup":
         raise ControlError("Start the Tiger Shell service in Plasma before changing panels.", 4)
@@ -167,8 +170,9 @@ async def invoke(request: Request):
         msg = Message(destination=BUS, path=OBJECT, interface=INTERFACE, member=request.method,
                       signature=signature, body=list(request.args), flags=MessageFlag.NO_AUTO_START)
         try:
-            long_request = (request.method == "Act" and request.args[0] == "look" or
-                            request.method in ("Undo", "Set") and (not request.args or request.args[0].startswith("look.")))
+            long_request = (request.method == "Act" and request.args[0] in ("look", "practice") or
+                            request.method in ("Undo", "Set") and
+                            (not request.args or request.args[0].startswith(("look.", "practice."))))
             reply = await asyncio.wait_for(bus.call(msg), 240 if long_request else 30)
         except (OSError, EOFError, asyncio.TimeoutError) as error:
             # Never repeat a write if the service might already have applied it.

@@ -1,0 +1,12 @@
+[Unit]
+Description=Forward local practice connections to the isolated site on %i
+BindsTo=tiger-practice@%i.socket tiger-site-%i.service tiger-practice-hold-%i.service
+After=tiger-practice@%i.socket tiger-site-%i.service tiger-practice-hold-%i.service
+JoinsNamespaceOf=tiger-site-%i.service
+
+[Service]
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd 127.0.0.1:%i
+PrivateNetwork=yes
+DynamicUser=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_UNIX

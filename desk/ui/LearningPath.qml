@@ -9,6 +9,7 @@ Item {
     id: root
     required property bool active
     signal leave()
+    signal practice()
     readonly property bool narrow: width < 700 * Kit.Theme.scale
     property bool detail: false
     property int position: 0
@@ -116,7 +117,13 @@ Item {
             Layout.minimumWidth: 0
             Layout.margins: root.narrow ? 14 : 24
             spacing: 12
-            Kit.Button { glyph: "arrow-left"; text: "Learn"; onClicked: root.leave() }
+            Flow {
+                Layout.fillWidth: true
+                Layout.preferredHeight: implicitHeight
+                spacing: 6
+                Kit.Button { glyph: "arrow-left"; text: "Learn"; onClicked: root.leave() }
+                Kit.Button { glyph: "flask"; text: "Practice sites"; onClicked: root.practice() }
+            }
             Words {
                 font.pixelSize: Kit.Theme.title
                 font.weight: Font.DemiBold
@@ -185,6 +192,7 @@ Item {
                     Words { text: root.step?.title || ""; font.pixelSize: Kit.Theme.section; font.weight: Font.DemiBold }
                     Words { text: root.step?.goal || "" }
                     Small { text: root.step?.where || ""; font.family: Kit.Theme.mono }
+                    Kit.Button { visible: root.narrow; glyph: "flask"; text: "Practice sites"; onClicked: root.practice() }
                     Repeater {
                         model: root.modes
                         delegate: Kit.Row {

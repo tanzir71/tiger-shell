@@ -51,7 +51,8 @@ class Desk(ServiceInterface):
             raise ControlError("A control cannot call another control.", 1)
         future = asyncio.run_coroutine_threadsafe(self.dispatch(request), self.loop)
         try:
-            data = future.result(timeout=230 if request.method == "Act" and request.args[0] == "look" else 20)
+            long_action = request.method == "Act" and request.args[0] in ("look", "practice")
+            data = future.result(timeout=230 if long_action else 20)
         except TimeoutError as error:
             future.cancel()
             raise ControlError("The desktop did not answer in time.", 1) from error

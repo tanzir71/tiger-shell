@@ -48,7 +48,7 @@ apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-t
     qml6-module-qtquick-window qml6-module-qtquick-effects qml6-module-qtqml qml6-module-qtqml-workerscript \
     network-manager iw bluez wireplumber brightnessctl upower qml6-module-qtqml-models \
     kde-spectacle tesseract-ocr tesseract-ocr-eng tesseract-ocr-ben xdg-utils xdg-user-dirs \
-    tealdeer man-db
+    tealdeer man-db iproute2
 
 install -d "$lib" "$share" "$units"
 /usr/bin/python3 -I fetch_tldr.py "$share/tldr"
@@ -81,6 +81,9 @@ copy_tree plasma/kwin/arrange /usr/share/kwin/scripts/io.github.tanzir71.tigersh
 copy_tree plasma/aurorae /usr/share/aurorae/themes
 copy_tree sddm/tiger-shell /usr/share/sddm/themes/tiger-shell
 install -m 0755 sddm/set-login-theme "$lib/set-login-theme"
+install -m 0755 practice/practice-session "$lib/practice-session"
+install -m 0644 practice/*.{socket,service} -t /usr/lib/systemd/system/
+systemctl daemon-reload
 install -D -m 0644 sddm/tiger-shell.conf /etc/sddm.conf.d/tiger-shell.conf
 copy_tree plymouth/tiger-shell /usr/share/plymouth/themes/tiger-shell
 install -m 0644 ../docs/assets/brand/tiger-shell-128.png /usr/share/plymouth/themes/tiger-shell/tiger-shell.png

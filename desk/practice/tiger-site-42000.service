@@ -1,0 +1,17 @@
+[Unit]
+Description=Tiger Shell private Juice Shop
+BindsTo=tiger-practice-hold-42000.service
+After=tiger-practice-hold-42000.service
+ConditionPathExists=/var/lib/juice-shop/package.json
+
+[Service]
+Type=exec
+PrivateNetwork=yes
+RestrictNetworkInterfaces=lo
+ExecCondition=!/usr/bin/test ! /proc/self/ns/net -ef /proc/1/ns/net
+User=_juice
+Group=_juice
+WorkingDirectory=/var/lib/juice-shop
+ExecStart=/usr/bin/npm start
+NoNewPrivileges=yes
+TimeoutStopSec=8s

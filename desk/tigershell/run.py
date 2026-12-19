@@ -83,6 +83,13 @@ def launch(args: Sequence[str]) -> Result:
     return Result(0, "", "Opened")
 
 
+async def session(args: Sequence[str]) -> asyncio.subprocess.Process:
+    """Pass an anonymous pipe to a child whose lifetime ends on EOF."""
+    return await asyncio.create_subprocess_exec(*_argv(args), stdin=asyncio.subprocess.PIPE,
+                                                stdout=asyncio.subprocess.PIPE,
+                                                stderr=asyncio.subprocess.DEVNULL, umask=0o077)
+
+
 async def interactive(args: Sequence[str]) -> Result:
     """Wait for a user-driven process, including a recording of arbitrary length."""
     argv = _argv(args)

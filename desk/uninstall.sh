@@ -31,6 +31,9 @@ if [[ $(readlink /usr/bin/desk || true) == "$lib/desk" ]]; then
     rm -- /usr/bin/desk
 fi
 rm -f -- /usr/lib/systemd/user/app-io.github.tanzir71.tigershell{,.ui}.service
+rm -f -- /usr/lib/systemd/system/tiger-practice@.{service,socket}
+rm -f -- /usr/lib/systemd/system/tiger-site-{42000,42001}.service
+systemctl daemon-reload
 rm -f -- /usr/share/zsh/vendor-completions/_desk
 rm -f -- /etc/zsh/zshrc.d/tiger.zsh
 rm -rf -- /usr/share/kwin/scripts/io.github.tanzir71.tigershell.{front,arrange}

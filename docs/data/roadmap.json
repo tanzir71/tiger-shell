@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:53Z",
+ "updated": "2026-12-19T16:00Z",
  "milestones": [
   {
    "id": "M0",
@@ -541,11 +541,11 @@
      "feature": [
       "toolbox"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Start DVWA or Juice Shop from Toolbox with a local address check and automatic shutdown when the desk closes",
+     "started": "2026-12-19T15:54Z",
+     "finished": "2026-12-19T16:00Z",
+     "by": "codex"
     }
    ]
   },
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T16:00Z",
+   "id": "M5-06",
+   "state": "done",
+   "text": "Start DVWA or Juice Shop from Toolbox with a local address check and automatic shutdown when the desk closes",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T15:53Z",
    "id": "M5-05",
