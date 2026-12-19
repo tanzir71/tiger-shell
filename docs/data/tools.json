@@ -1524,13 +1524,18 @@
 "traffic",
 "after"
 ],
-"does": "DNS proxy for penetration testers",
-"level": 0,
+"does": "Lets developers test how apps respond to different answers for a domain name.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dnstracer",
+"why": "Traces where the real answer comes from."
+}
+],
 "home": "https://github.com/iphelix/dnschef",
-"plain": false
+"plain": true
 },
 {
 "id": "dnsenum",
@@ -1557,13 +1562,18 @@
 "jobs": [
 "network"
 ],
-"does": "DNS domain name brute forcing tool",
-"level": 0,
+"does": "Checks which names exist under a web domain.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dnswalk",
+"why": "Checks published domain records for mistakes."
+}
+],
 "home": "https://github.com/resurrecting-open-source-projects/dnsmap",
-"plain": false
+"plain": true
 },
 {
 "id": "dnsrecon",
@@ -1590,13 +1600,18 @@
 "jobs": [
 "network"
 ],
-"does": "Trace DNS queries to the source",
-"level": 0,
+"does": "Shows which name servers provide the address for a domain.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dnswalk",
+"why": "Checks the records themselves for inconsistencies."
+}
+],
 "home": "http://www.mavetju.org/unix/dnstracer.php",
-"plain": false
+"plain": true
 },
 {
 "id": "dnswalk",
@@ -1604,13 +1619,18 @@
 "jobs": [
 "network"
 ],
-"does": "Checks dns zone information using nameserver lookups",
-"level": 0,
+"does": "Checks a domain’s address records for mistakes and mismatched names.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dnstracer",
+"why": "Traces the source of a single answer."
+}
+],
 "home": "https://github.com/davebarr/dnswalk",
-"plain": false
+"plain": true
 },
 {
 "id": "dotdotpwn",
@@ -1618,13 +1638,18 @@
 "jobs": [
 "web"
 ],
-"does": "Directory Traversal Fuzzer.",
-"level": 0,
+"does": "Checks whether an app can reach files outside its allowed folder.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Helps organize findings and track repairs."
+}
+],
 "home": "https://dotdotpwn.blogspot.ca",
-"plain": false
+"plain": true
 },
 {
 "id": "dradis",
@@ -1632,13 +1657,18 @@
 "jobs": [
 "report"
 ],
-"does": "Collaboration tools for penetration testing",
-"level": 0,
+"does": "Gives a team one place to collect evidence and write security reports.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Tracks findings across repeated assessments."
+}
+],
 "home": "https://dradis.com/ce/",
-"plain": false
+"plain": true
 },
 {
 "id": "driftnet",
@@ -1646,13 +1676,18 @@
 "jobs": [
 "traffic"
 ],
-"does": "Picks out and displays images from network traffic",
-"level": 0,
+"does": "Displays pictures visible in unencrypted network traffic.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Also explains the messages that carried each picture."
+}
+],
 "home": "https://github.com/deiv/driftnet",
-"plain": false
+"plain": true
 },
 {
 "id": "dsniff",
@@ -1660,13 +1695,18 @@
 "jobs": [
 "traffic"
 ],
-"does": "Various tools to sniff network traffic for cleartext insecurities",
-"level": 0,
+"does": "Highlights private details exposed by unencrypted network conversations.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Lets you examine each message in context."
+}
+],
 "home": "https://github.com/hackerschoice/dsniff",
-"plain": false
+"plain": true
 },
 {
 "id": "dumpzilla",
@@ -1674,13 +1714,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Mozilla browser forensic tool",
-"level": 0,
+"does": "Summarizes browsing history and other records from a Firefox profile.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "autopsy",
+"why": "Examines browser records alongside other files on a disk."
+}
+],
 "home": "http://www.dumpzilla.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "eapmd5pass",
@@ -1688,13 +1733,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Tool for extracting and cracking EAP-MD5",
-"level": 0,
+"does": "Shows the password risks of an older network sign-in method called EAP-MD5.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Identifies the sign-in method in a saved network recording."
+}
+],
 "home": "https://www.willhackforsushi.com/?page_id=67",
-"plain": false
+"plain": true
 },
 {
 "id": "edb-debugger",
@@ -1703,13 +1753,18 @@
 "recover",
 "programs"
 ],
-"does": "Cross platform x86/x86-64 debugger",
-"level": 0,
+"does": "Lets you pause a running PC program and inspect its instructions visually.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "gdb",
+"why": "Provides a terminal interface and supports more processor types."
+}
+],
 "home": "https://github.com/eteran/edb-debugger",
-"plain": false
+"plain": true
 },
 {
 "id": "enum4linux",
@@ -1717,13 +1772,18 @@
 "jobs": [
 "network"
 ],
-"does": "Enumerates info from Windows and Samba systems",
-"level": 0,
+"does": "Lists information shared by Windows and Samba file servers.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Checks the security settings on a Linux server locally."
+}
+],
 "home": "https://labs.portcullis.co.uk/tools/enum4linux/",
-"plain": false
+"plain": true
 },
 {
 "id": "enumiax",
@@ -1732,13 +1792,18 @@
 "calls",
 "weak"
 ],
-"does": "IAX protocol username enumerator",
-"level": 0,
+"does": "Checks whether an internet phone system reveals its IAX account names.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "sentrypeer",
+"why": "Records suspicious calls directed at a decoy phone service."
+}
+],
 "home": "https://enumiax.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "ettercap-graphical",
@@ -1746,13 +1811,18 @@
 "jobs": [
 "traffic"
 ],
-"does": "Ettercap GUI-enabled executable",
-"level": 0,
+"does": "Displays local network conversations and demonstrates the risks of interception.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Focuses on reading and explaining recorded messages."
+}
+],
 "home": "https://ettercap.github.io/ettercap/",
-"plain": false
+"plain": true
 },
 {
 "id": "ewf-tools",
@@ -1760,13 +1830,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Collection of tools for reading and writing EWF files",
-"level": 0,
-"first": "",
+"does": "Reads and verifies disk copies in the EWF evidence format.",
+"level": 2,
+"first": "ewfinfo {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "afflib-tools",
+"why": "Handles AFF disk copies."
+}
+],
 "home": "https://github.com/libyal/libewf-legacy",
-"plain": false
+"plain": true
 },
 {
 "id": "exe2hexbat",
@@ -1774,13 +1849,18 @@
 "jobs": [
 "after"
 ],
-"does": "Convert EXE to bat",
-"level": 0,
+"does": "Represents a Windows program as text in a batch file.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "readpe",
+"why": "Lists the sections and properties of the original program."
+}
+],
 "home": "https://github.com/g0tmi1k/exe2hex/",
-"plain": false
+"plain": true
 },
 {
 "id": "exifprobe",
@@ -1788,13 +1868,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Read metadata from digital pictures",
-"level": 0,
-"first": "",
+"does": "Shows where a camera stored details inside a picture file.",
+"level": 2,
+"first": "exifprobe {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "libimage-exiftool-perl",
+"why": "Reads tags from many more kinds of files."
+}
+],
 "home": "https://github.com/hfiguiere/exifprobe",
-"plain": false
+"plain": true
 },
 {
 "id": "exiv2",
@@ -1802,13 +1887,18 @@
 "jobs": [
 "recover"
 ],
-"does": "EXIF/IPTC/XMP metadata manipulation tool",
-"level": 0,
-"first": "",
+"does": "Reads and edits the dates, camera settings and credits inside pictures.",
+"level": 1,
+"first": "exiv2 {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "exifprobe",
+"why": "Shows how a camera arranged the data in the file."
+}
+],
 "home": "https://www.exiv2.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "exploitdb",
@@ -1836,13 +1926,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Tool to help recover deleted files on ext3 filesystems",
-"level": 0,
+"does": "Looks for traces of deleted files on Linux disks using ext3.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "ext4magic",
+"why": "Also supports the newer ext4 format."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "ext4magic",
@@ -1850,13 +1945,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Recover deleted files from ext3 or ext4 partitions",
-"level": 0,
+"does": "Uses a Linux disk’s change history to recover deleted files and folders.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "foremost",
+"why": "Recognizes files by their contents when directory records are missing."
+}
+],
 "home": "http://ext4magic.sf.net/ext4magic_en.html",
-"plain": false
+"plain": true
 },
 {
 "id": "extundelete",
@@ -1864,13 +1964,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Utility to recover deleted files from ext3/ext4 partition",
-"level": 0,
+"does": "Restores deleted files from Linux partitions formatted as ext3 or ext4.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "testdisk",
+"why": "Also looks for entire missing partitions."
+}
+],
 "home": "http://extundelete.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "eyewitness",
@@ -1898,13 +2003,18 @@
 "jobs": [
 "report"
 ],
-"does": "Collaborative Penetration Test IDE",
-"level": 0,
+"does": "Brings security findings from several tools into one shared workspace.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dradis",
+"why": "Focuses on turning the evidence into a report."
+}
+],
 "home": "https://faradaysec.com",
-"plain": false
+"plain": true
 },
 {
 "id": "fcrackzip",
@@ -1913,13 +2023,18 @@
 "recover",
 "passwords"
 ],
-"does": "Password cracker for zip archives",
-"level": 0,
+"does": "Checks the strength of password protection on ZIP archives.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "7zip",
+"why": "Lists archive contents and opens files with a known password."
+}
+],
 "home": "http://oldhome.schmorp.de/marc/fcrackzip.html",
-"plain": false
+"plain": true
 },
 {
 "id": "fern-wifi-cracker",
@@ -1927,13 +2042,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Automated Wi-Fi cracker",
-"level": 0,
+"does": "Groups wireless password checks in a desktop window.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Displays the current state of your Wi-Fi adapter."
+}
+],
 "home": "https://github.com/savio-code/fern-wifi-cracker",
-"plain": false
+"plain": true
 },
 {
 "id": "feroxbuster",
@@ -1961,13 +2081,18 @@
 "traffic",
 "web"
 ],
-"does": "Monitors data and extracts interesting data",
-"level": 0,
+"does": "Identifies account and session details exposed in network traffic.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows each message in its original conversation."
+}
+],
 "home": "https://github.com/robertdavidgraham/ferret",
-"plain": false
+"plain": true
 },
 {
 "id": "ffuf",
@@ -1998,13 +2123,18 @@
 "jobs": [
 "network"
 ],
-"does": "Domain DNS scanner",
-"level": 0,
+"does": "Maps the relationship between domain names and network addresses.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dnswalk",
+"why": "Checks whether published domain records agree."
+}
+],
 "home": "https://github.com/mschwager/fierce",
-"plain": false
+"plain": true
 },
 {
 "id": "fiked",
@@ -2012,13 +2142,18 @@
 "jobs": [
 "traffic"
 ],
-"does": "Cisco VPN attack tool",
-"level": 0,
+"does": "Demonstrates the risks of trusting an imitation VPN server.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the connection messages in an existing recording."
+}
+],
 "home": "https://www.roe.ch/FakeIKEd",
-"plain": false
+"plain": true
 },
 {
 "id": "firewalk",
@@ -2026,13 +2161,18 @@
 "jobs": [
 "network"
 ],
-"does": "Active reconnaissance network security tool",
-"level": 0,
+"does": "Estimates what traffic a network firewall allows through.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "fwbuilder",
+"why": "Shows and edits the rules you manage."
+}
+],
 "home": "http://packetfactory.openwall.net/projects/firewalk/",
-"plain": false
+"plain": true
 },
 {
 "id": "firmware-mod-kit",
@@ -2040,13 +2180,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Deconstruct and reconstruct firmware images",
-"level": 0,
+"does": "Takes device software apart and puts it back together.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "binwalk",
+"why": "Lists the files inside a device software image."
+}
+],
 "home": "https://github.com/rampageX/firmware-mod-kit",
-"plain": false
+"plain": true
 },
 {
 "id": "flashrom",
@@ -2054,13 +2199,18 @@
 "jobs": [
 "programs"
 ],
-"does": "Identify, read, write, erase, and verify BIOS/ROM/flash chips",
-"level": 0,
+"does": "Reads, checks or replaces the startup software on supported chips.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "binwalk",
+"why": "Examines a saved copy without touching the chip."
+}
+],
 "home": "http://www.flashrom.org",
-"plain": false
+"plain": true
 },
 {
 "id": "foremost",
@@ -2091,13 +2241,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Knowledge base of forensic artifacts (data files)",
+"does": "Helps other tools locate records such as browser history and system logs.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "plaso",
+"why": "Puts events from the records in time order."
+}
+],
 "home": "https://github.com/ForensicArtifacts/artifacts",
-"plain": false
+"plain": true
 },
 {
 "id": "forensics-colorize",
@@ -2105,13 +2260,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Show differences between files using color graphics",
-"level": 0,
+"does": "Uses color to show where two files differ.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "hashdeep",
+"why": "Checks large groups of files against saved fingerprints."
+}
+],
 "home": "https://github.com/jessek/colorize",
-"plain": false
+"plain": true
 },
 {
 "id": "fping",
@@ -2119,13 +2279,18 @@
 "jobs": [
 "network"
 ],
-"does": "Sends ICMP ECHO_REQUEST packets to network hosts",
-"level": 0,
+"does": "Checks whether several computers answer and measures how long replies take.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "darkstat",
+"why": "Shows how much traffic each computer sends over time."
+}
+],
 "home": "https://www.fping.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "fragrouter",
@@ -2133,13 +2298,18 @@
 "jobs": [
 "network"
 ],
-"does": "IDS evasion toolkit",
-"level": 0,
+"does": "Demonstrates why network alarms sometimes miss traffic split into pieces.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows how the pieces of a recorded message fit together."
+}
+],
 "home": "http://www.anzen.com/research/nidsbench/fragrouter.html",
-"plain": false
+"plain": true
 },
 {
 "id": "freeradius-wpe",
@@ -2147,13 +2317,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "FreeRadius Wireless Pawn Edition",
-"level": 0,
+"does": "Demonstrates sign-in risks on networks that use a central authentication server.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Shows the network your own wireless card has joined."
+}
+],
 "home": "https://www.freeradius.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "freerdp-x11",
@@ -2161,13 +2336,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "RDP client for Windows Terminal Services (X11 client)",
-"level": 0,
+"does": "Opens a remote Windows desktop in an X11 window.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "qemu-system-x86",
+"why": "Runs a separate computer locally."
+}
+],
 "home": "https://www.freerdp.com/",
-"plain": false
+"plain": true
 },
 {
 "id": "ftester",
@@ -2176,13 +2356,18 @@
 "network",
 "web"
 ],
-"does": "Tool for testing firewalls and Intrusion Detection System (IDS)",
-"level": 0,
+"does": "Checks whether a firewall and its alarms handle traffic as expected.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "fwbuilder",
+"why": "Helps you edit the rules behind those decisions."
+}
+],
 "home": "https://dev.inversepath.com/ftester/",
-"plain": false
+"plain": true
 },
 {
 "id": "fwbuilder",
@@ -2190,13 +2375,18 @@
 "jobs": [
 "weak"
 ],
-"does": "Firewall administration tool GUI",
-"level": 0,
-"first": "",
+"does": "Lets you draw up firewall rules in a window and reuse them across machines.",
+"level": 2,
+"first": "fwbuilder",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "nipper-ng",
+"why": "Reviews an existing set of device settings."
+}
+],
 "home": "https://github.com/fwbuilder/fwbuilder/",
-"plain": false
+"plain": true
 },
 {
 "id": "galleta",
@@ -2204,13 +2394,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Internet Explorer cookie forensic analysis tool",
-"level": 0,
+"does": "Reads website cookies saved by older versions of Internet Explorer.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pasco",
+"why": "Reads records of cached pages and visits."
+}
+],
 "home": "https://odessa.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "gdb",
@@ -2218,13 +2413,18 @@
 "jobs": [
 "recover"
 ],
-"does": "GNU Debugger",
-"level": 0,
-"first": "",
+"does": "Pauses a program so you can inspect what went wrong.",
+"level": 3,
+"first": "gdb --version",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "edb-debugger",
+"why": "Shows instructions and memory side by side in a window."
+}
+],
 "home": "https://www.gnu.org/s/gdb/",
-"plain": false
+"plain": true
 },
 {
 "id": "ghidra",
@@ -2274,13 +2474,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Guess PC disk partition table, find lost partitions",
-"level": 0,
+"does": "Looks for disk partitions missing from the partition table.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "gparted",
+"why": "Shows and edits partitions that the system recognizes."
+}
+],
 "home": "https://github.com/baruch/gpart",
-"plain": false
+"plain": true
 },
 {
 "id": "gparted",
@@ -2288,13 +2493,18 @@
 "jobs": [
 "recover"
 ],
-"does": "GNOME partition editor",
-"level": 0,
+"does": "Shows how a disk is divided and lets you resize partitions.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "testdisk",
+"why": "Searches for partitions that disappeared."
+}
+],
 "home": "https://gparted.org",
-"plain": false
+"plain": true
 },
 {
 "id": "gpp-decrypt",
@@ -2302,13 +2512,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Group Policy Preferences decrypter",
-"level": 0,
+"does": "Highlights risks from passwords stored in old Windows Group Policy preferences.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "reglookup",
+"why": "Reads settings from a saved Windows registry file."
+}
+],
 "home": "http://carnal0wnage.attackresearch.com/2012/10/group-policy-preferences-and-getting.html",
-"plain": false
+"plain": true
 },
 {
 "id": "grokevt",
@@ -2317,13 +2532,18 @@
 "traffic",
 "recover"
 ],
-"does": "Scripts for reading Microsoft Windows event log files",
-"level": 0,
+"does": "Turns older Windows event logs into readable records.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "plaso",
+"why": "Combines events from many sources into a timeline."
+}
+],
 "home": "http://projects.sentinelchicken.org/grokevt/",
-"plain": false
+"plain": true
 },
 {
 "id": "guymager",
@@ -2331,13 +2551,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Forensic imaging tool based on Qt",
-"level": 0,
+"does": "Creates and checks exact disk copies through a graphical interface.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dc3dd",
+"why": "Makes verified copies from the terminal."
+}
+],
 "home": "https://guymager.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "gvm",
@@ -2364,13 +2589,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Software defined radio peripheral - utilities",
-"level": 0,
-"first": "",
+"does": "Helps you check and operate a HackRF radio from your computer.",
+"level": 2,
+"first": "hackrf_info",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "inspectrum",
+"why": "Shows a recording even when the radio is unplugged."
+}
+],
 "home": "http://greatscottgadgets.com/hackrf/",
-"plain": false
+"plain": true
 },
 {
 "id": "hakrawler",
@@ -2378,13 +2608,18 @@
 "jobs": [
 "web"
 ],
-"does": "Web crawler designed for easy, quick discovery of endpoints and assets",
-"level": 0,
+"does": "Lists links and resources referenced by a website.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "httrack",
+"why": "Saves the actual pages for offline reading."
+}
+],
 "home": "https://github.com/hakluke/hakrawler",
-"plain": false
+"plain": true
 },
 {
 "id": "hamster-sidejack",
@@ -2393,13 +2628,18 @@
 "traffic",
 "web"
 ],
-"does": "Sidejacking tool",
-"level": 0,
+"does": "Demonstrates the privacy risks of exposed website sessions.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Explains what information a recorded conversation contains."
+}
+],
 "home": "http://www.erratasec.com/research.html",
-"plain": false
+"plain": true
 },
 {
 "id": "hash-identifier",
@@ -2407,13 +2647,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Tool to identify hash types",
-"level": 0,
+"does": "Suggests which format a digital fingerprint might use.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "hashdeep",
+"why": "Calculates fingerprints from actual files."
+}
+],
 "home": "https://github.com/blackploit/hash-identifier",
-"plain": false
+"plain": true
 },
 {
 "id": "hashcat",
@@ -2441,13 +2686,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Set of small utilities for advanced password cracking",
+"does": "Helps other password assessment tools prepare and organize text lists.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pipal",
+"why": "Summarizes patterns in an existing list."
+}
+],
 "home": "https://github.com/hashcat/hashcat-utils/",
-"plain": false
+"plain": true
 },
 {
 "id": "hashdeep",
@@ -2455,13 +2705,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Recursively compute hashsums or piecewise hashings",
-"level": 0,
-"first": "",
+"does": "Compares files in a folder with a saved list of digital fingerprints.",
+"level": 2,
+"first": "hashdeep {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "hashrat",
+"why": "Also calculates fingerprints for individual pieces of text."
+}
+],
 "home": "https://md5deep.sourceforge.net",
-"plain": false
+"plain": true
 },
 {
 "id": "hashid",
@@ -2488,13 +2743,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Hashing tool supporting several hashes and recursivity",
-"level": 0,
-"first": "",
+"does": "Calculates digital fingerprints for text, files or whole folders.",
+"level": 2,
+"first": "hashrat {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "hashdeep",
+"why": "Compares a collection with a saved inventory."
+}
+],
 "home": "https://github.com/ColumPaget/Hashrat/",
-"plain": false
+"plain": true
 },
 {
 "id": "hb-honeypot",
@@ -2502,13 +2762,18 @@
 "jobs": [
 "network"
 ],
-"does": "Heartbleed Honeypot Script",
-"level": 0,
+"does": "Records attempts to use the Heartbleed flaw against a decoy service.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Keeps records of security findings and repairs."
+}
+],
 "home": "https://packetstormsecurity.com/files/126068/Heartbleed-Honeypot-Script.html",
-"plain": false
+"plain": true
 },
 {
 "id": "heartleech",
@@ -2517,13 +2782,18 @@
 "web",
 "after"
 ],
-"does": "Scanner detecting systems vulnerable to the heartbleed OpenSSL bug",
-"level": 0,
+"does": "Checks for the Heartbleed memory leak in older versions of OpenSSL.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "hb-honeypot",
+"why": "Records attempts against a decoy service."
+}
+],
 "home": "https://github.com/robertdavidgraham/heartleech",
-"plain": false
+"plain": true
 },
 {
 "id": "hexinject",
@@ -2531,13 +2801,18 @@
 "jobs": [
 "traffic"
 ],
-"does": "Versatile packet injector and sniffer",
-"level": 0,
+"does": "Displays raw network messages as pairs of hexadecimal digits and can transmit packets.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Labels the parts of each message in a window."
+}
+],
 "home": "https://hexinject.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "hostapd-wpe",
@@ -2545,13 +2820,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Modified hostapd to facilitate AP impersonation attacks",
-"level": 0,
+"does": "Demonstrates the risks of joining an imitation workplace Wi-Fi network.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Shows information about the access point in use."
+}
+],
 "home": "https://github.com/aircrack-ng/aircrack-ng/tree/master/patches/wpe",
-"plain": false
+"plain": true
 },
 {
 "id": "hping3",
@@ -2559,13 +2839,18 @@
 "jobs": [
 "network"
 ],
-"does": "Active Network Smashing Tool",
-"level": 0,
+"does": "Creates custom network messages and shows how the receiving system responds.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Explains the messages already present in a recording."
+}
+],
 "home": "http://www.hping.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "httpx-toolkit",
@@ -2573,13 +2858,18 @@
 "jobs": [
 "web"
 ],
-"does": "Fast and multi-purpose HTTP toolkit",
-"level": 0,
+"does": "Summarizes how web servers respond to requests.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "httrack",
+"why": "Saves linked pages for offline reading."
+}
+],
 "home": "https://github.com/projectdiscovery/httpx",
-"plain": false
+"plain": true
 },
 {
 "id": "httrack",
@@ -2587,13 +2877,18 @@
 "jobs": [
 "web"
 ],
-"does": "Copy websites to your computer (Offline browser)",
-"level": 0,
+"does": "Copies linked web pages so you can read them offline.",
+"level": 1,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cutycapt",
+"why": "Saves a picture of one rendered page."
+}
+],
 "home": "https://www.httrack.com",
-"plain": false
+"plain": true
 },
 {
 "id": "hydra",
@@ -2622,13 +2917,18 @@
 "passwords",
 "web"
 ],
-"does": "Very fast network logon cracker - GTK+ based GUI",
-"level": 0,
+"does": "Provides a graphical interface for reviewing network login security with Hydra.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Reviews local password rules and other system settings."
+}
+],
 "home": "https://github.com/vanhauser-thc/thc-hydra",
-"plain": false
+"plain": true
 },
 {
 "id": "hyperion",

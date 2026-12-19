@@ -79,7 +79,7 @@ Find a tool, understand it, then use it without help.
 
 | Item | State | Note |
 |---|---|---|
-| M5-01 Plain words for every tool | Building now | 122 of 396 tools now have plain descriptions and comparisons. Continue at dnschef in docs/data/tools.json. |
+| M5-01 Plain words for every tool | Building now | 182 of 396 tools now have plain descriptions and comparisons. Continue at hyperion in docs/data/tools.json. |
 | M5-02 The Toolbox app | Planned |  |
 | M5-03 Cheat-sheet that follows the terminal | Planned |  |
 | M5-04 Recipe cards | Planned |  |
