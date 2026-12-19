@@ -42,7 +42,7 @@ The parts under the desk that everything else uses.
 | M2-03 The desk command | Tested | desk list, why, get, set, undo, setup and theme in a Kali Plasma session |
 | M2-04 The background service | Tested | Service and windows ran under systemd user units through setup, undo and theme changes |
 | M2-05 Commands land in the terminal, never run | Tested | Real interactive Zsh prompt received lines without running them |
-| M2-06 Finished text into any app | Built | Paste finished words into the active window and restore the previous clipboard |
+| M2-06 Finished text into any app | Tested | Bangla, English and mixed lines reached Konsole, Kate, Firefox, VS Code, Slate and Ingle whole, typed and pasted from a clip, with the old clipboard back every time |
 
 ### M3 The look (7 of 7)
 

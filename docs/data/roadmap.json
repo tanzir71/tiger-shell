@@ -230,8 +230,8 @@
       "phone",
       "reports"
      ],
-     "status": "done",
-     "note": "Paste finished words into the active window and restore the previous clipboard",
+     "status": "tested",
+     "note": "Bangla, English and mixed lines reached Konsole, Kate, Firefox, VS Code, Slate and Ingle whole, typed and pasted from a clip, with the old clipboard back every time",
      "started": "2026-12-19T14:25Z",
      "finished": "2026-12-19T14:29Z",
      "by": "codex"
@@ -1034,6 +1034,13 @@
  "log": [
   {
    "at": "2026-12-19T23:50Z",
+   "id": "M2-06",
+   "state": "tested",
+   "text": "Bangla, English and mixed lines reached Konsole, Kate, Firefox, VS Code, Slate and Ingle whole, typed and pasted from a clip, with the old clipboard back every time",
+   "by": "codex"
+  },
+  {
+   "at": "2026-12-19T23:50Z",
    "id": "M9-07",
    "state": "done",
    "text": "Security review done. Commands placed in Terminal can no longer hide what they do behind invisible direction marks, admin prompts always come from the real pkexec, and the desk notices when another program takes its name. Leave no trace no longer swaps onto the computer's disk. The phone's defaults, DVWA's network and the admin prompts are open as issues 32 to 36.",
@@ -1583,13 +1590,6 @@
    "id": "M3-05",
    "state": "done",
    "text": "A still tiger at start-up and a keyboard-friendly sign-in screen with a Caps Lock warning",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:40Z",
-   "id": "M3-04",
-   "state": "done",
-   "text": "Dock apps now have matching tiles and clear small icons in light and dark themes",
    "by": "codex"
   }
  ]
