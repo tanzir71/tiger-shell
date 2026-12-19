@@ -40,9 +40,10 @@ def main():
             size.setHeight(edge)
             return image
 
+    # The Wayland plugin registers the identity while creating the application.
+    QGuiApplication.setApplicationName("Tiger Shell")
+    QGuiApplication.setDesktopFileName("io.github.tanzir71.tigershell.ui")
     app = QGuiApplication(sys.argv)
-    app.setApplicationName("Tiger Shell")
-    app.setDesktopFileName("io.github.tanzir71.tigershell.ui")
     app.setQuitOnLastWindowClosed(False)
     for font in (paths.SHARE / "fonts").glob("*.ttf"):
         QFontDatabase.addApplicationFont(str(font))

@@ -21,6 +21,7 @@ PlasmoidItem {
     }
     function refresh() {
         desk.state("stick", data => {
+            if (!root || !retry) return
             if (data.live) root.session = data.label
             else if (data.ok === false && retry.attempts < 8) retry.restart()
         })
@@ -65,13 +66,13 @@ PlasmoidItem {
             signature: about ? "s" : "ss",
             arguments: about ? [control] : [control, ""]
         }, function(reply) {
-            if (ticket !== root.request) return
+            if (!root || ticket !== root.request) return
             root.working = false
             const data = JSON.parse(reply.value)
             if (about || !data.ok) root.detail = intro + (data.text || data.message)
             else root.expanded = false
         }, function(reply) {
-            if (ticket !== root.request) return
+            if (!root || ticket !== root.request) return
             root.working = false
             root.detail = intro + (reply.error.message || "Start the Tiger Shell service and try again.")
         })

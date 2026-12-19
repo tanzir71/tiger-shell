@@ -3,6 +3,8 @@ import asyncio
 import json
 import os
 from pathlib import Path
+import stat
+from tempfile import NamedTemporaryFile
 
 from . import paths, settings
 from .controls import ControlError
@@ -13,6 +15,7 @@ _UNITS = ("app-io.github.tanzir71.tigershell.service", "app-io.github.tanzir71.t
           "saydraft.socket")
 _SCRIPTS = ("io.github.tanzir71.tigershell.frontEnabled", "io.github.tanzir71.tigershell.arrangeEnabled")
 _HOOK = b"\n# Tiger Shell: editable terminal lines\n[[ -r /etc/zsh/zshrc.d/tiger.zsh ]] && source /etc/zsh/zshrc.d/tiger.zsh\n"
+_GLOBAL_RC = Path("/etc/zsh/zshrc")
 
 
 def _change(*command):
@@ -65,18 +68,46 @@ def _scripts(saved, undo):
 
 def _shell(undo):
     path = Path.home() / ".zshrc"
-    if path.is_symlink() or not path.is_file() or not os.access(path, os.W_OK):
+    marker = paths.STATE / "terminal-hook"
+    if path.is_symlink() or (path.exists() and (not path.is_file() or path.stat().st_nlink != 1
+                                                or not os.access(path, os.W_OK))):
+        return
+    if undo:
+        if not marker.is_file() or not path.exists():
+            return
+        contents = path.read_bytes()
+        if contents.count(_HOOK) == 1:
+            remaining = contents.replace(_HOOK, b"", 1)
+            if not remaining and marker.read_bytes() == b"created\n":
+                path.unlink()
+            else:
+                # Keep the permissions and any edits on either side of our block.
+                mode = stat.S_IMODE(path.stat().st_mode)
+                temp = NamedTemporaryFile(dir=path.parent, prefix=".zshrc.", delete=False)
+                try:
+                    with temp:
+                        temp.write(remaining)
+                        temp.flush()
+                        os.fsync(temp.fileno())
+                    os.chmod(temp.name, mode)
+                    os.replace(temp.name, path)
+                finally:
+                    Path(temp.name).unlink(missing_ok=True)
+        marker.unlink(missing_ok=True)
+        return
+    if _GLOBAL_RC.is_file() and any(b"zshrc.d/" in line and not line.lstrip().startswith(b"#")
+                                    for line in _GLOBAL_RC.read_bytes().splitlines()):
+        return
+    if not path.exists():
+        with path.open("xb") as f:
+            settings.write_private(marker, "created\n")
+            f.write(_HOOK)
         return
     with path.open("r+b") as f:
         contents = f.read()
-        if undo and _HOOK in contents:
-            f.seek(0)
-            f.write(contents.replace(_HOOK, b"", 1))
-            f.truncate()
-        elif not undo and b"/etc/zsh/zshrc.d/tiger.zsh" not in contents:
-            global_rc = Path("/etc/zsh/zshrc")
-            if not global_rc.is_file() or b"zshrc.d/" not in global_rc.read_bytes():
-                f.write(_HOOK)
+        if b"/etc/zsh/zshrc.d/tiger.zsh" not in contents:
+            settings.write_private(marker, "appended\n")
+            f.write(_HOOK)
 
 
 def _restore(saved):

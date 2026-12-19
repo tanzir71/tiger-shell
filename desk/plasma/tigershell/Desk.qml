@@ -38,6 +38,7 @@ Item {
             signature: args.map(v => typeof v === "boolean" ? "b" : "s").join(""),
             arguments: args
         }, function(reply) {
+            if (!bridge) return
             let result
             try {
                 result = JSON.parse(reply.value)
@@ -46,6 +47,7 @@ Item {
             }
             done(result)
         }, function(reply) {
+            if (!bridge) return
             done({ok: false, message: reply.error.message || "Start the Tiger Shell service and try again."})
         })
     }

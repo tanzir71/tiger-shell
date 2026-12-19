@@ -4,5 +4,4 @@ Name=Tiger Shell clipboard
 Comment=Find a clip on this workspace
 Exec=desk ui toggle clips
 Icon=edit-paste
-NoDisplay=true
 X-KDE-Shortcuts=Meta+V

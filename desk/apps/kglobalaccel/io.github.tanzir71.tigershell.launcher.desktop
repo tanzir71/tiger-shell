@@ -4,5 +4,4 @@ Name=Tiger Shell launcher
 Comment=Find an app, tool, setting or note
 Exec=desk ui toggle launcher
 Icon=tiger-shell
-NoDisplay=true
 X-KDE-Shortcuts=Meta+Space

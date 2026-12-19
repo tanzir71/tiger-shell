@@ -250,6 +250,8 @@ The Tiger build of `org.kde.kdeconnect.device.share` sends targeted signals `Fil
 
 `tiger-shell` is the metapackage. Its `/etc/skel/.config/autostart/io.github.tanzir71.tigershell.desktop` runs `/usr/lib/tigershell/first-login` once for new Plasma accounts. `desk setup` starts the packaged user services and enables them after installing the panels. `activation.json` in the state folder records the original enablement and running states and the two KWin switches for `desk setup --undo`. The learn package's practice services stay off until requested.
 
+Both installers use `terminal-hook` under the state folder to mark an addition to `.zshrc` (`created` or `appended`). Undo removes only the unchanged block it added. A pre-existing hook, a symbolic link or a global Zsh loader needs no edit.
+
 ## Offline manual
 
 `desk.help` opens `/usr/share/tigershell/docs/manual/index.html` with `xdg-open` from the tiger menu. `desk/offline.py` stages the written chapters from `docs/data/manual.json` with local paths, chapter navigation, search and command copying. External addresses appear as text.

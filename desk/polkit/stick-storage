@@ -13,9 +13,6 @@ import subprocess
 import sys
 import tempfile
 
-os.environ.clear()
-os.environ.update(PATH="/usr/sbin:/usr/bin:/sbin:/bin", LC_ALL="C")
-os.umask(0o077)
 MEDIUM = "/run/live/medium"
 LABEL = "tiger-persistence"
 ALIGN = 2048  # 1 MiB in 512-byte sectors
@@ -186,6 +183,9 @@ def reply(**values):
 
 
 def main():
+    os.environ.clear()
+    os.environ.update(PATH="/usr/sbin:/usr/bin:/sbin:/bin", LC_ALL="C")
+    os.umask(0o077)
     require(os.geteuid() == 0 and len(sys.argv) == 1, "Use the stick window with administrator approval.")
     signal.alarm(30)
     action = sys.stdin.buffer.readline(12).decode().strip()
@@ -212,11 +212,12 @@ def main():
             reply(done=True)
 
 
-try:
-    main()
-except Refused as error:
-    reply(error=str(error))
-    sys.exit(1)
-except (KeyError, TypeError, ValueError, OSError, IndexError, OverflowError):
-    reply(error="Could not verify or finish the operation. Check the stick before trying again.")
-    sys.exit(1)
+if __name__ == "__main__":
+    try:
+        main()
+    except Refused as error:
+        reply(error=str(error))
+        sys.exit(1)
+    except (KeyError, TypeError, ValueError, OSError, IndexError, OverflowError):
+        reply(error="Could not verify or finish the operation. Check the stick before trying again.")
+        sys.exit(1)

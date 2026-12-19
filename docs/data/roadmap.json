@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T17:28Z",
+ "updated": "2026-12-19T17:35Z",
  "milestones": [
   {
    "id": "M0",
@@ -846,7 +846,7 @@
       "shortcut"
      ],
      "status": "doing",
-     "note": "Fixed the Kali command client, desktop identities, Toolbox dots and uninstall policy. 21 session tests pass. Next: run install, setup and undo under systemd and verify the panels and keys.",
+     "note": "Kali restored the original panels and assigned all six Tiger Shell keys. 62 tests cover storage, phones, Zsh and loadouts. Next: check login, the app menus and uninstall in the VM.",
      "started": "2026-12-19T17:25Z",
      "finished": "",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:35Z",
+   "id": "M9-02",
+   "state": "doing",
+   "text": "Kali restored the original panels and assigned all six Tiger Shell keys. 62 tests cover storage, phones, Zsh and loadouts. Next: check login, the app menus and uninstall in the VM.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:28Z",
    "id": "M9-02",

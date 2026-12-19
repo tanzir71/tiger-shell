@@ -1,0 +1,147 @@
+"""Exercise phone decisions in an isolated home without a phone or a running desk."""
+import asyncio
+import json
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock, call
+
+import pytest
+
+pytest.importorskip("dbus_fast")
+pytest.importorskip("watchdog")
+from tigershell import arrivals as files, loadout
+from tigershell.areas import arrivals, commands, phone
+from tigershell.controls import ControlError, Controls
+
+
+@pytest.fixture
+def desk(monkeypatch, tmp_path):
+    host = SimpleNamespace(bus=object(), Changed=Mock(), notice=AsyncMock(), controls=Controls(),
+                           areas=SimpleNamespace(call=AsyncMock()), dispatch=AsyncMock())
+    for module in (commands, arrivals):
+        monkeypatch.setattr(module, "_host", host, raising=False)
+        monkeypatch.setattr(module, "require_unlocked", AsyncMock())
+    monkeypatch.setattr(phone, "_remembered", lambda: "one")
+    monkeypatch.setattr(phone, "authorized", AsyncMock())
+    monkeypatch.setattr(phone, "small_message", AsyncMock())
+    monkeypatch.setattr(arrivals, "INDEX", tmp_path / "arrivals.json")
+    monkeypatch.setattr(arrivals, "_rows", [])
+    monkeypatch.setattr(arrivals, "_roots", {tmp_path})
+    monkeypatch.setattr(arrivals, "_offers", {})
+    monkeypatch.setattr(arrivals, "run", Mock(side_effect=AssertionError("No system actions")))
+    monkeypatch.setattr(loadout, "RULES", tmp_path / "rules.json")
+    return host
+
+
+@pytest.fixture
+def row(desk, tmp_path):
+    path = tmp_path / "বাংলা.jpg"
+    path.write_bytes(b"sample")
+    stamp = files.identity(path)
+    return arrivals._add(name=path.name, path=str(path), size=stamp[2], stamp=stamp, source="stick",
+                         kind=files.kind(path.name), sha256=files.fingerprint(path, stamp))
+
+
+@pytest.mark.parametrize("bad", [{"name": "../sample"}, {"name": "one\nline"}, {"name": "tiger-1.json"},
+                                 {"size": True}, {"size": -1}, {"size": 2**63}, {"kept": 1},
+                                 {"sha256": "123"}, {"v": True}])
+def test_invalid_receipts(bad):
+    packet = dict(v=1, name="photo.jpg", size=10, sha256="e" * 64, kept=True)
+    assert files.parse("tiger-receipt-1.json", json.dumps(packet | bad).encode()) is None
+
+
+def test_file_offer_is_one_use(desk, row):
+    packet = ("want", {"sha256": row["sha256"]})
+    asyncio.run(arrivals._incoming("one", packet))
+    desk.areas.call.assert_not_called()
+    asyncio.run(arrivals.act("offer", {"id": row["id"]}))
+    asyncio.run(arrivals._incoming("two", packet))
+    desk.areas.call.assert_not_called()
+    for _ in range(2):
+        asyncio.run(arrivals._incoming("one", packet))
+    desk.areas.call.assert_awaited_once_with("phone", "send", {"id": "one", "files": [row["path"]]})
+    arrivals._offers["one", row["sha256"]] = (row["id"], 0)
+    asyncio.run(arrivals._incoming("one", packet))
+    assert desk.areas.call.await_count == 1
+
+
+def test_removal_requires_current_file_and_receipt(desk, row, tmp_path):
+    def receipt(peer="one", **overrides):
+        packet = dict(v=1, name=row["name"], size=row["size"], sha256=row["sha256"], kept=True)
+        parsed = files.parse("tiger-receipt-3.json", json.dumps(packet | overrides).encode())
+        asyncio.run(arrivals._incoming(peer, parsed))
+
+    args = {"id": row["id"], "confirmed": True}
+    receipt()
+    assert not row["receipt"]
+    arrivals.sent("one", [row["path"]])
+    receipt("two")
+    receipt(size=1)
+    receipt(name="another.jpg")
+    receipt(sha256="e" * 64)
+    with pytest.raises(ControlError, match="fingerprint"):
+        asyncio.run(arrivals.act("remove", args))
+    receipt()
+    assert arrivals._public(row, "one")["canRemove"]
+    assert not arrivals._public(row, "two")["canRemove"]
+    with pytest.raises(ControlError, match="Confirm"):
+        asyncio.run(arrivals.act("remove", {"id": row["id"]}))
+    receipt(kept=False)
+    assert not arrivals._public(row, "one")["canRemove"]
+    receipt()
+    (tmp_path / row["name"]).write_bytes(b"changed")
+    with pytest.raises(ControlError, match="changed"):
+        asyncio.run(arrivals.act("remove", args))
+    assert (tmp_path / row["name"]).read_bytes() == b"changed"
+    assert arrivals.INDEX.stat().st_mode & 0o777 == 0o600
+    arrivals.run.assert_not_called()
+
+
+def test_first_matching_rule_wins(desk, row):
+    rules = [{"when": "a photo", "lands": "stick", "do": "do nothing"},
+             {"when": "a file", "lands": "stick", "do": "keep a copy on the phone"}]
+    loadout.write_rules(rules)
+    asyncio.run(arrivals._announce(row))
+    desk.areas.call.assert_not_called()
+    desk.notice.assert_not_called()
+    loadout.write_rules(rules[::-1])
+    asyncio.run(arrivals._announce(row))
+    desk.areas.call.assert_awaited_once_with("phone", "send", {"id": "one", "files": [row["path"]]})
+    arrivals.run.assert_not_called()
+
+
+def test_reject_changed_code(desk, monkeypatch):
+    data = {"main": "", "devices": [dict(id="one", request="incoming", paired=False, reachable=True, code="new")]}
+    monkeypatch.setattr(phone, "_call", AsyncMock())
+    with pytest.raises(ControlError, match="changed"):
+        asyncio.run(phone._pairing("accept", data, {"id": "one", "code": "old"}))
+    phone._call.assert_not_called()
+
+
+def test_quick_commands_exclude_admin_and_unknown_keys(desk):
+    desk.controls.entries["power.lock"]["admin"] = True
+    assert "lock" not in commands._menu()
+    for key in ("lock", "power.off", "unknown"):
+        asyncio.run(commands._run("one", key))
+    phone.authorized.assert_not_called()
+    desk.dispatch.assert_not_called()
+
+
+@pytest.mark.parametrize("decision", ["reject", "locked", "revoked", "allow"])
+def test_capture_approval_and_recheck(desk, monkeypatch, decision):
+    monkeypatch.setattr(commands, "interactive", AsyncMock(return_value=SimpleNamespace(ok=decision != "reject")))
+    monkeypatch.setattr(commands.capture, "start", Mock())
+    if decision == "locked":
+        commands.require_unlocked.side_effect = [None, ControlError("locked")]
+    if decision == "revoked":
+        phone.authorized.side_effect = [None, None, None, ControlError("revoked")]
+    if decision in ("locked", "revoked"):
+        with pytest.raises(ControlError, match=decision):
+            asyncio.run(commands._run("one", "capture"))
+    else:
+        asyncio.run(commands._run("one", "capture"))
+    commands.interactive.assert_awaited_once()
+    if decision == "allow":
+        assert phone.authorized.await_args_list == [call("one", "commands"), call("one", "files")] * 2
+        commands.capture.start.assert_called_once_with("screen", "one")
+    else:
+        commands.capture.start.assert_not_called()

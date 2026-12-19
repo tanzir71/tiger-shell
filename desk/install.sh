@@ -10,6 +10,7 @@ if (( EUID != 0 )); then
     sudo -- /bin/bash "$PWD/install.sh"
     cd /usr/lib/tigershell
     systemctl --user daemon-reload
+    /usr/bin/python3 -Es -c 'from tigershell.activation import _shell; _shell(False)'
     if [[ -t 0 && -n ${DBUS_SESSION_BUS_ADDRESS:-} ]]; then
         for app in io.github.tanzir71.tigershell org.kde.kdeconnect.daemon; do
             echo "Plasma can remember remote desktop permission for $app."
@@ -133,17 +134,8 @@ chmod 0755 "$lib/desk"
 ln -sfnT "$lib/desk" /usr/bin/desk
 install -D -m 0644 shell/_desk /usr/share/zsh/vendor-completions/_desk
 install -D -m 0644 shell/tiger.zsh /etc/zsh/zshrc.d/tiger.zsh
-if ! grep -Eq '^[[:space:]]*[^#[:space:]].*zshrc\.d/' /etc/zsh/zshrc; then
-    if [[ -n ${SUDO_USER:-} && $SUDO_USER != root ]]; then
-        # Edit the login user's file with their own permissions, never as root.
-        runuser -u "$SUDO_USER" -- /bin/bash -c '
-            line="[[ -r /etc/zsh/zshrc.d/tiger.zsh ]] && source /etc/zsh/zshrc.d/tiger.zsh"
-            grep -Fqx -- "$line" "$HOME/.zshrc" 2>/dev/null || printf "\n%s\n" "$line" >> "$HOME/.zshrc"
-        '
-    else
-        echo 'Add this line to your ~/.zshrc:'
-        echo '[[ -r /etc/zsh/zshrc.d/tiger.zsh ]] && source /etc/zsh/zshrc.d/tiger.zsh'
-    fi
+if [[ -z ${SUDO_USER:-} || $SUDO_USER == root ]]; then
+    echo 'For editable terminal lines, run desk/install.sh as the signed-in user.'
 fi
 echo 'Installed. Sign out and back in for the active window script.'
 echo 'To start the desk at login, run: systemctl --user enable --now app-io.github.tanzir71.tigershell.service app-io.github.tanzir71.tigershell.ui.service'

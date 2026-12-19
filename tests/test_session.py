@@ -1,6 +1,7 @@
 """Local tests for the Kali session. No access to the user's prompt, clipboard or settings."""
 import json
 import os
+from configparser import ConfigParser
 from pathlib import Path
 import select
 import shutil
@@ -13,6 +14,62 @@ import pytest
 
 from tigershell import paths, terminal
 from tigershell.controls import Controls, ControlError
+
+
+def test_kglobalaccel_actions():
+    """KGlobalAccel 6.7 ignores NoDisplay entries in its private directory."""
+    wanted = json.loads((paths.PLASMA / "config/shortcuts.json").read_text())
+    files = list((paths.LIB / "apps/kglobalaccel").glob("*.desktop"))
+    assert len(files) == 6
+    for entry in files:
+        config = ConfigParser()
+        config.read(entry, encoding="utf-8")
+        action = config["Desktop Entry"]
+        assert not action.getboolean("NoDisplay", fallback=False)
+        assert not action.getboolean("Hidden", fallback=False)
+        assert wanted[action["X-KDE-Shortcuts"]] == [entry.name, "_launch"]
+        assert action["Exec"] == "desk ui toggle " + entry.stem.split(".")[-1]
+
+
+@pytest.mark.parametrize("original", [None, b"", b"export LANG=C", b"export LANG=C\n",
+                                      b"source /etc/zsh/zshrc.d/tiger.zsh\n"])
+def test_uninstall_shell_preserves_user_config(tmp_path, monkeypatch, original):
+    from tigershell import activation
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.setattr(paths, "STATE", tmp_path / "state")
+    monkeypatch.setattr(activation, "_GLOBAL_RC", tmp_path / "global")
+    path = tmp_path / ".zshrc"
+    if original is not None:
+        path.write_bytes(original)
+        mode = path.stat().st_mode
+    activation._shell(False)
+    activation._shell(False)
+    assert path.read_bytes().count(b"source /etc/zsh/zshrc.d/tiger.zsh") == 1
+    activation._shell(True)
+    activation._shell(True)
+    if original is None:
+        assert not path.exists()
+    else:
+        assert path.read_bytes() == original
+        assert path.stat().st_mode == mode
+
+
+def test_shell_hook_keeps_later_edits(tmp_path, monkeypatch):
+    from tigershell import activation
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.setattr(paths, "STATE", tmp_path / "state")
+    monkeypatch.setattr(activation, "_GLOBAL_RC", tmp_path / "global")
+    path = tmp_path / ".zshrc"
+    path.write_bytes(activation._HOOK)
+    activation._shell(False)
+    activation._shell(True)
+    assert path.read_bytes() == activation._HOOK
+    path.write_bytes(b"original\n")
+    activation._shell(False)
+    with path.open("ab") as out:
+        out.write(b"more\n")
+    activation._shell(True)
+    assert path.read_bytes() == b"original\nmore\n"
 
 
 @pytest.mark.parametrize("line", ["", " ", "one\ntwo", "one\rtwo", "a\u2028b", "a\u2029b",

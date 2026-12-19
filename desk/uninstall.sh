@@ -8,17 +8,21 @@ if [[ ! -f $lib/.checkout-install ]]; then
 fi
 if (( EUID != 0 )); then
     if [[ -f $lib/tigershell/cli.py ]]; then
-        desk setup --undo || { rc=$?; (( rc == 4 )) || exit "$rc"; }
+        if ! desk setup --undo; then
+            state=${XDG_DATA_HOME:-$HOME/.local/share}/tigershell
+            if [[ -e $state/panels.json || -e $state/shortcuts.json ]]; then
+                echo 'Restore your panels and shortcuts from Plasma with desk setup --undo before removing Tiger Shell.' >&2
+                exit 1
+            fi
+        fi
     fi
     systemctl --user disable --now app-io.github.tanzir71.tigershell{.ui,}.service
     for app in io.github.tanzir71.tigershell org.kde.kdeconnect.daemon; do
         (cd "$lib" && /usr/bin/python3 -Es -m tigershell.portal remove "$app") ||
             echo "Check the saved remote desktop permission for $app in Plasma."
     done
+    (cd "$lib" && /usr/bin/python3 -Es -c 'from tigershell.activation import _shell; _shell(True)')
     sudo -- /bin/bash "$lib/uninstall.sh" --system
-    if [[ -f $HOME/.zshrc && ! -L $HOME/.zshrc ]]; then
-        sed -i '\|^\[\[ -r /etc/zsh/zshrc\.d/tiger\.zsh \]\] && source /etc/zsh/zshrc\.d/tiger\.zsh$|d' "$HOME/.zshrc"
-    fi
     systemctl --user daemon-reload
     echo 'Removed Tiger Shell. Your files are still here. Sign out and back in.'
     exit 0
