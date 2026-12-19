@@ -1,0 +1,25 @@
+diff --git a/plugins/CMakeLists.txt b/plugins/CMakeLists.txt
+--- a/plugins/CMakeLists.txt
++++ b/plugins/CMakeLists.txt
+@@ -27,3 +27,4 @@
+ add_subdirectory(contacts)
+ add_subdirectory(share)
++add_subdirectory(tigervoice)
+ add_subdirectory(remotekeyboard)
+diff --git a/core/device.cpp b/core/device.cpp
+--- a/core/device.cpp
++++ b/core/device.cpp
+@@ -390,3 +390,12 @@
+     } else if (isPaired()) {
+-        const QList<KdeConnectPlugin *> plugins = d->m_pluginsByIncomingCapability.values(np.type());
++        auto plugins = d->m_pluginsByIncomingCapability.values(np.type());
++        if (np.type() == QStringLiteral("kdeconnect.share.request")) {
++            const auto name = np.get<QString>(QStringLiteral("filename")).section(QLatin1Char('/'), -1);
++            const bool recording = name.startsWith(QStringLiteral("tiger-voice-"));
++            auto *voice = d->m_plugins.value(QStringLiteral("kdeconnect_tigervoice"));
++            // A recording must never fall through to the Downloads folder, even when muted.
++            plugins.removeIf([recording, voice](KdeConnectPlugin *plugin) {
++                return (plugin == voice) != recording;
++            });
++        }
+         if (plugins.isEmpty()) {

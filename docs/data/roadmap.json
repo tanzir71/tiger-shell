@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T16:30Z",
+ "updated": "2026-12-19T16:34Z",
  "milestones": [
   {
    "id": "M0",
@@ -655,11 +655,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Compare pairing codes, choose what your phone can do, ring it and send files from the dock or Terminal",
+     "started": "2026-12-19T16:30Z",
+     "finished": "2026-12-19T16:34Z",
+     "by": "codex"
     },
     {
      "id": "M7-03",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T16:34Z",
+   "id": "M7-02",
+   "state": "done",
+   "text": "Compare pairing codes, choose what your phone can do, ring it and send files from the dock or Terminal",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T16:30Z",
    "id": "M7-01",

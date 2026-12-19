@@ -1,7 +1,10 @@
 """KDE Connect owns discovery, pairing, authentication and choice of transport."""
 import asyncio
 from contextlib import suppress
+import os
+from pathlib import Path
 import re
+import stat
 
 from dbus_fast import DBusError, Message, MessageType
 
@@ -22,6 +25,8 @@ _CODE = re.compile(r"[0-9A-F]{8}")
 _lock = asyncio.Lock()
 _dirty = asyncio.Event()
 _host = None
+PLUGINS = {"input": "mousepad", "clipboard": "clipboard", "files": "share",
+           "notices": "sendnotifications", "microphone": "tigervoice", "ring": "findmyphone"}
 
 
 def bind(host):
@@ -96,6 +101,14 @@ async def _device(key, providers):
     links = [kind for kind, (label, ident, enabled) in providers.items()
              if enabled and online and (label in names or ident in names)]
     battery, charging = None, False
+    permissions = {}
+    if paired:
+        supported = props.get("supportedPlugins", [])
+        choices = {name: "kdeconnect_" + plugin for name, plugin in PLUGINS.items()
+                   if "kdeconnect_" + plugin in supported}
+        values = await asyncio.gather(*(_call(path, DEVICE, "isPluginEnabled", "s", [plugin])
+                                        for plugin in choices.values()), return_exceptions=True)
+        permissions = {name: value for name, value in zip(choices, values) if type(value) is bool}
     if online and paired:
         with suppress(ControlError):
             info = await _properties(path + "/battery", DEVICE + ".battery")
@@ -104,7 +117,7 @@ async def _device(key, providers):
                 battery, charging = charge, info.get("isCharging", False)
     return {"id": key, "name": _label(props.get("name", "")) or "Phone", "type": props["type"],
             "paired": paired, "reachable": online, "links": links, "battery": battery, "charging": charging,
-            "request": pending, "code": code if _CODE.fullmatch(code) else ""}
+            "permissions": permissions, "request": pending, "code": code if _CODE.fullmatch(code) else ""}
 
 
 def _remembered():
@@ -125,11 +138,12 @@ async def _snapshot():
     paired = [item["id"] for item in phones if item["paired"]]
     selected = _remembered()
     main = selected if selected in paired else ""
-    if not selected and len(paired) == 1:
+    if not selected and len(paired) == 1 and not any(isinstance(entry, Exception) for entry in entries):
         main = paired[0]
     for phone in phones:
         phone["main"] = main == phone["id"]
     return {"desk": _label(desk), "devices": phones, "main": main,
+            "picture": (paths.WALLPAPERS / "sundar.jpg").as_uri(),
             "bluetooth": providers.get("bluetooth", ("", "", False))[2],
             "wifi": providers.get("lan", ("", "", False))[2]}
 
@@ -164,7 +178,7 @@ async def state():
 
 
 async def _pairing(action, data, args):
-    phone = _find(data, args.get("id"), online=action not in ("forget", "main"))
+    phone = _find(data, args.get("id", data["main"]), online=action not in ("forget", "main"))
     key = phone["id"]
     path = _path(key)
     if action in ("forget", "main"):
@@ -189,22 +203,83 @@ async def _pairing(action, data, args):
     if action == "reject":
         await _call(path, DEVICE, "cancelPairing")
         return "Pairing cancelled."
-    if phone["request"] != "incoming" or not phone["code"]:
+    if not phone["code"]:
         raise ControlError("Confirm the matching code on your phone.")
+    if phone["request"] == "outgoing":
+        return "Finish pairing on your phone."
     await _call(path, DEVICE, "acceptPairing")
     return "Pairing accepted."
+
+
+async def _permission(data, args):
+    phone = _find(data, args.get("id"), paired=True)
+    name, enabled = args.get("name"), args.get("enabled")
+    if (not isinstance(name, str) or name == "ring" or name not in phone["permissions"]
+            or type(enabled) is not bool):
+        raise ControlError("That setting is unavailable for this phone.")
+    path = _path(phone["id"])
+    plugin = "kdeconnect_" + PLUGINS[name]
+    await _call(path, DEVICE, "setPluginEnabled", "sb", [plugin, enabled])
+    if await _call(path, DEVICE, "isPluginEnabled", "s", [plugin]) is not enabled:
+        raise ControlError("KDE Connect could not save that setting.", 1)
+    return "Saved"
+
+
+def _files(files):
+    if not isinstance(files, list) or not 1 <= len(files) <= 100:
+        raise ControlError("Choose one to 100 files.")
+    urls = []
+    for value in files:
+        if not isinstance(value, str) or not value.isprintable() or not Path(value).is_absolute():
+            raise ControlError("Choose local files using their full paths.")
+        path = Path(value)
+        if path.name.startswith("tiger-"):
+            raise ControlError("Names beginning with tiger- are reserved. Rename the file first.")
+        if not stat.S_ISREG(path.lstat().st_mode) or not os.access(path, os.R_OK):
+            raise ControlError("Choose ordinary files you can read.")
+        urls.append(path.as_uri())
+    return urls
+
+
+async def _transfer(action, data, args):
+    phone = _find(data, args.get("id", data["main"]), paired=True, online=True)
+    path = _path(phone["id"])
+    if action == "ring":
+        if not phone["permissions"].get("ring"):
+            raise ControlError("Turn on Find my phone in KDE Connect first.", 4)
+        await _call(path + "/findmyphone", DEVICE + ".findmyphone", "ring")
+        return "Asked the phone to ring."
+    if not phone["permissions"].get("files"):
+        raise ControlError("Turn on Files for this phone first.", 4)
+    try:
+        urls = await asyncio.to_thread(_files, args.get("files"))
+    except OSError as error:
+        raise ControlError("Check the files and their permissions.", 1) from error
+    await _call(path + "/share", DEVICE + ".share", "shareUrls", "as", [urls])
+    return "Sent to KDE Connect. Check the phone for the files."
 
 
 async def act(action, args):
     if action == "list" and not args:
         return {"ok": True, **await state()}
-    if action not in ("pair", "accept", "reject", "forget", "main"):
+    if action not in ("pair", "accept", "reject", "forget", "main", "permission", "ring", "send", "refresh"):
         raise ControlError("Choose a phone and a pairing action.")
     async with _lock:
         try:
             await require_unlocked(_host.bus)
+            if action == "pair" and not args:
+                _host.ShowWindow("phone:pair")
+                return {"ok": True, "message": "Choose a phone and compare the code on both screens."}
+            if action == "refresh":
+                await _call(ROOT, DAEMON, "forceOnNetworkChange")
+                return {"ok": True, "message": "Looking for phones…"}
             data = await _snapshot()
-            message = await _pairing(action, data, args)
+            if action == "permission":
+                message = await _permission(data, args)
+            elif action in ("ring", "send"):
+                message = await _transfer(action, data, args)
+            else:
+                message = await _pairing(action, data, args)
             _dirty.set()
             return {"ok": True, "message": message}
         except (ValueError, OSError) as error:

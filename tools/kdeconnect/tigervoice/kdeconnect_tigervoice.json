@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Name": "Phone microphone",
+        "Description": "Send short recordings to SayDraft on an unlocked desk",
+        "Icon": "audio-input-microphone",
+        "EnabledByDefault": false
+    },
+    "X-KdeConnect-SupportedPacketType": ["kdeconnect.share.request"],
+    "X-KdeConnect-OutgoingPacketType": []
+}

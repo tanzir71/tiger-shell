@@ -128,7 +128,7 @@ def local(request: Request, controls: Controls | None = None):
         return show(json.loads(request.args[2])["name"])
     if request.method == "Type":
         raise ControlError("Paste needs the running desktop service. Sign in to Plasma.", 4)
-    if request.method == "Act" and request.args[0] in ("xray", "capture", "practice", "loadout"):
+    if request.method == "Act" and request.args[0] in ("xray", "capture", "practice", "loadout", "phone"):
         raise ControlError("This needs the running desktop service. Sign in to Plasma.", 4)
     if request.method == "Act" and request.args[0] == "setup":
         raise ControlError("Start the Tiger Shell service in Plasma before changing panels.", 4)

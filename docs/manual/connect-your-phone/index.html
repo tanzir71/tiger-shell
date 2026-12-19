@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect your phone | Tiger Shell</title>
+  <meta name="description" content="Compare the code on both screens, choose what your phone can do and send files over Wi-Fi or Bluetooth.">
+  <meta property="og:title" content="Connect your phone">
+  <meta property="og:description" content="Compare the code on both screens, choose what your phone can do and send files over Wi-Fi or Bluetooth.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/connect-your-phone/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="phone">
+        <h1>Connect your phone</h1>
+        <p class="lead">Pair once to use your phone over Wi-Fi or Bluetooth. You can see the connection and battery level in <strong>Phone</strong> on the dock.</p>
+        <h2>Check the code together</h2>
+        <ol>
+          <li>Open KDE Connect on your phone. Join the same Wi-Fi as the desk. For Bluetooth, pair the devices in Bluetooth settings first.</li>
+          <li>Open <strong>Phone</strong> on the desk. Select the desk’s name on your phone, or choose the phone here and press <strong>Pair</strong>.</li>
+          <li>Compare all eight characters. If the codes agree, choose <strong>They match</strong> and finish on the device that received the request. If anything looks different, choose <strong>They don’t</strong>.</li>
+        </ol>
+        <p>Can’t see your phone? Keep the app open and choose <strong>Look again</strong>. Some guest networks keep devices apart. Try a network you own. Bluetooth needs support at both ends.</p>
+        <h2>Choose what to share</h2>
+        <p>Select a paired phone to see its switches. A switch marked unavailable needs support on the desk and the phone.</p>
+        <ul>
+          <li><strong>Trackpad and typing</strong> lets the phone move the pointer and press keys. Plasma may ask for permission.</li>
+          <li><strong>Share what I copy</strong> shares the clipboard in both directions. Turn it on for <a href="../type-in-bangla/">whole sentences in Bangla</a>. Turn it off before copying private text.</li>
+          <li><strong>Files</strong> lets you exchange files. Drop them onto the panel or choose <strong>Choose files…</strong>. Check they arrived before removing your copy.</li>
+          <li><strong>Notices</strong> sends desktop notifications to your phone. They may include private messages.</li>
+          <li><strong>Be my microphone</strong> allows short dictation recordings from the Tiger Shell phone app. It starts off.</li>
+        </ul>
+        <h2>Pick the main phone</h2>
+        <p>With several phones paired, select one and choose <strong>Make main phone</strong>. Terminal uses that phone even when another one is closer. If the main one is offline, reconnect it or choose a different one.</p>
+        <pre><code>desk phone list
+desk phone pair
+desk phone send ~/Documents/notes.txt
+desk phone ring</code></pre>
+        <aside class="note"><strong>Lost a phone?</strong>Ring phone can sound even when the phone is silent. Choose <strong>Forget phone</strong> and confirm to end the pairing, or use <code>desk phone forget</code> for the main phone. Files already sent stay on the phone.</aside>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

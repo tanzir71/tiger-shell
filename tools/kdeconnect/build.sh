@@ -18,8 +18,9 @@ if ! grep -Eq '^[[:space:]]+qt6-connectivity-dev([ ,]|$)' debian/control; then
     sed -i '/^Build-Depends:/a\               qt6-connectivity-dev,' debian/control
 fi
 for patch in "$tools"/kdeconnect/patches/*.patch; do
-    git apply --whitespace=error "$patch"
+    GIT_CEILING_DIRECTORIES="$build" git apply --whitespace=error "$patch"
 done
+cp -R -- "$tools/kdeconnect/tigervoice" plugins/
 cat > debian/changelog.new <<EOF
 kdeconnect ($version) kali-rolling; urgency=medium
 
