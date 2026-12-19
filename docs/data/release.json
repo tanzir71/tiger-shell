@@ -4,9 +4,15 @@
  "version": "",
  "date": "",
  "size": "12 to 15 GB",
+ "bytes": 0,
+ "file": "",
  "url": "",
  "torrent": "",
  "sha256": "",
  "checksums": "",
- "signature": ""
+ "signature": "",
+ "publicKey": "",
+ "fingerprint": "",
+ "packages": "",
+ "notes": ""
 }

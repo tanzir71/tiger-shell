@@ -264,6 +264,10 @@ The `desk` commands on manual pages follow the command table above. External exa
 
 `image/pin.toml` records the upstream revision, Kali mirror and signed snapshot digest, builder packages, required image versions and all 13 local packages. `TIGER_ARCHIVE_KEY` is the public fingerprint from the package build log. `bash image/build.sh` stages only the verified set under `image/work/live.*/kali-live/kali-config/variant-tiger/packages.chroot/`. `image/output/tiger-shell-VERSION-amd64.{iso,packages,size}` contains the image, the live filesystem's installed package list and the byte count.
 
+## Signed downloads
+
+`image/build.sh` also writes `tiger-shell-VERSION-amd64.commit` with the source revision. `bash image/release.sh prepare`, `sign DIRECTORY` (offline), `publish` and `verify` use `image/output/release-VERSION/`. See `image/README.md` for the environment. GitHub tag `vVERSION` points to the image source revision. `docs/data/release.json` stays at schema 1. `file`, `bytes`, `publicKey`, `fingerprint` (full primary key), `packages` and `notes` accompany `version`, `date`, `size`, `url`, `torrent`, `sha256`, `checksums`, `signature` and `available`. Only verified public downloads set `available: true`.
+
 ## Watch
 
 `State("devices")` returns `network`, `token`, `mine`, `checks`, `checking`, `note`, `text` and `devices`. Watch shares the active connection permission with Recipes. Actions take the current token: `mark` with `mine`, `checks` with `enabled`, `save` with `mac` and `label`, `look` with `mac`. `ShowWindow("watch:TOKEN:MAC")` selects the name field. The private `devices.json` in the data folder keeps `address`, `maker`, local `name`, `first`, `last` and `label` per hardware address per NetworkManager profile. Temporary sessions use memory.

@@ -7,6 +7,10 @@ here=$PWD
     { echo 'Use an amd64 Linux host with Docker access as a regular user.' >&2; exit 4; }
 for tool in git docker python3 dpkg-deb gpgv flock; do command -v "$tool" >/dev/null; done
 mkdir -p work output
+revision=$(git rev-parse HEAD)
+inputs=$(git -C .. status --porcelain -- image packaging desk tools docs)
+[[ -z $inputs ]] ||
+    { echo 'Commit the image inputs before building a release.' >&2; exit 4; }
 exec 9>work/.image-lock
 flock -n 9 || { echo 'Another image build is running.' >&2; exit 1; }
 [[ $(df -B1 --output=avail work | tail -1) -ge 120000000000 ]] ||
@@ -52,9 +56,10 @@ docker run --rm --network none --user "$(id -u):$(id -g)" -v "$job/output:/out" 
     xorriso -osirrox on -indev "/out/$file" -extract /live/filesystem.packages "/out/$stem.packages"
 python3 -I prepare.py finish "$job/output/$stem.packages"
 stat -c %s "${images[0]}" > "$job/output/$stem.size"
-for ext in iso packages size; do
+printf '%s\n' "$revision" > "$job/output/$stem.commit"
+for ext in iso packages size commit; do
     [[ ! -e output/$stem.$ext ]] || { echo "Move output/$stem.$ext before replacing it." >&2; exit 1; }
 done
-mv "$job/output/$stem."{size,packages} output/
+mv "$job/output/$stem."{size,packages,commit} output/
 mv "${images[0]}" "output/$stem.iso"
 echo "Built output/$stem.iso ($(cat "output/$stem.size") bytes). Package list: output/$stem.packages"

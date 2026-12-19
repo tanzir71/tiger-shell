@@ -72,6 +72,7 @@
         <h3>Image fingerprint (SHA-256)</h3>
         <code class="command"></code>
       </div>
+      <p id="release-details" class="buttons" hidden></p>
       <p class="small muted" id="unavailable" role="status"></p>
     </section>
     <section class="white"><div class="wrap section">
@@ -98,7 +99,7 @@
           <h3>Copy it to the stick</h3>
           <p>Use Rufus or balenaEtcher on Windows, or balenaEtcher on a Mac. Choose the image and check the USB stick's name and size twice. Writing the image erases everything on the stick.</p>
           <p>On Linux, use <code>lsblk</code> to identify the stick. Unmount its partitions. Replace <code>/dev/sdX</code> below with the whole USB device. <strong>The wrong letter erases the wrong disk.</strong></p>
-          <pre class="command"><span>sudo dd</span> if=tiger-shell.iso of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+          <pre class="command"><span>sudo dd</span> if=<span id="write-image">tiger-shell.iso</span> of=/dev/sdX bs=4M status=progress conv=fsync</pre>
         </li>
         <li>
           <h3>Start from it</h3>

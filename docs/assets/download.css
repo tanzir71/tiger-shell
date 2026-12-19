@@ -5,6 +5,8 @@
 #fingerprint { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; margin-top: 24px; }
 #fingerprint h3 { grid-column: 1 / -1; }
 #fingerprint code { white-space: normal; overflow-wrap: anywhere; }
+#release-details { margin-top: 20px; flex-wrap: wrap; }
+#fingerprint[hidden], #release-details[hidden] { display: none; }
 #unavailable:not(:empty) { margin-top: 20px; }
 .steps { display: grid; gap: 44px; counter-reset: step; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px 24px; }

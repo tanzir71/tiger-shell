@@ -36,6 +36,6 @@ if (spots.length) {
 if (release.length) {
   getData("release").then((r) => {
     if (!r.available) return;
-    for (const a of release) { a.textContent = "Get the first build"; a.href = new URL("../../download/", import.meta.url); }
+    for (const a of release) { a.textContent = `Get Tiger Shell ${r.version}`; a.href = new URL("../../download/", import.meta.url); }
   }).catch(() => {});
 }

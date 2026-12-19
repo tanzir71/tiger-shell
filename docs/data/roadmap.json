@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T17:10Z",
+ "updated": "2026-12-19T17:12Z",
  "milestones": [
   {
    "id": "M0",
@@ -810,11 +810,11 @@
      "summary": "Fingerprints, a signature, and a download page that fills itself in.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Prepare signed downloads and a torrent, then show the release only after every public file has been verified. No image is out yet.",
+     "started": "2026-12-19T17:10Z",
+     "finished": "2026-12-19T17:12Z",
+     "by": "codex"
     }
    ]
   },
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:12Z",
+   "id": "M8-07",
+   "state": "done",
+   "text": "Prepare signed downloads and a torrent, then show the release only after every public file has been verified. No image is out yet.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:10Z",
    "id": "M8-06",

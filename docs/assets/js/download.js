@@ -20,6 +20,10 @@ function desk(release) {
     link("Torrent", release.torrent, "button quiet"));
   $("#image .file").replaceChildren(link("Download the image", release.url));
   $("#checks .file").replaceChildren(link("Checksums", release.checksums), link("Signature", release.signature));
+  $("#release-details").replaceChildren(link("Signing key and fingerprint", "../manual/security/#check-a-download"),
+    link("Package list", release.packages), link("Release notes", release.notes));
+  $("#release-details").hidden = false;
+  $("#write-image").textContent = release.file;
   const hash = $("#fingerprint code");
   hash.textContent = release.sha256;
   $("#fingerprint").append(copyButton(hash, "image fingerprint"));
