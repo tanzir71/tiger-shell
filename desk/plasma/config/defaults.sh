@@ -1,7 +1,7 @@
 #!/bin/bash
-# Applied to the skeleton only. Existing Plasma users keep their own preferences.
+# The checkout installer writes the skeleton. Packages use the new user's config at first login.
 set -euo pipefail
-config=/etc/skel/.config
+config=${1:-/etc/skel/.config}
 install -d "$config"
 write() {
     kwriteconfig6 --file "$config/$1" --group "$2" --key "$3" "$4"

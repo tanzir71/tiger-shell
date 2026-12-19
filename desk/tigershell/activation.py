@@ -1,0 +1,116 @@
+"""Start a packaged desk from a stock Plasma session. Undo only changes we made."""
+import asyncio
+import json
+import os
+from pathlib import Path
+
+from . import paths, settings
+from .controls import ControlError
+from .run import run
+
+_FILE = paths.STATE / "activation.json"
+_UNITS = ("app-io.github.tanzir71.tigershell.service", "app-io.github.tanzir71.tigershell.ui.service",
+          "saydraft.socket")
+_SCRIPTS = ("io.github.tanzir71.tigershell.frontEnabled", "io.github.tanzir71.tigershell.arrangeEnabled")
+_HOOK = b"\n# Tiger Shell: editable terminal lines\n[[ -r /etc/zsh/zshrc.d/tiger.zsh ]] && source /etc/zsh/zshrc.d/tiger.zsh\n"
+
+
+def _change(*command):
+    result = run(command, timeout=35)
+    if not result.ok:
+        raise ControlError(result.message, 4)
+    return result.output
+
+
+def _system(*args):
+    return _change("systemctl", "--user", *args)
+
+
+def _read(key):
+    return _change("kreadconfig6", "--file", "kwinrc", "--group", "Plugins", "--key", key,
+                   "--default", "absent")
+
+
+def _prepare():
+    _system("daemon-reload")
+    if _FILE.exists():
+        saved = json.loads(_FILE.read_text(encoding="utf-8"))
+        if (not isinstance(saved, dict) or not isinstance(saved.get("units"), dict)
+                or not isinstance(saved.get("scripts"), dict) or set(saved["scripts"]) != set(_SCRIPTS)
+                or not all(k in _UNITS and isinstance(v, list) and len(v) == 2 and all(type(b) is bool for b in v)
+                           for k, v in saved["units"].items())
+                or any(v not in ("true", "false", "absent") for v in saved["scripts"].values())):
+            raise ControlError("Check activation.json before changing your Plasma session.")
+    else:
+        saved = {"units": {}, "scripts": {key: _read(key) for key in _SCRIPTS}}
+        if any(value not in ("true", "false", "absent") for value in saved["scripts"].values()):
+            raise ControlError("Check the Tiger Shell scripts in Window Management first.")
+    for unit in _UNITS:
+        if unit not in saved["units"] and Path("/usr/lib/systemd/user", unit).is_file():
+            saved["units"][unit] = [run(["systemctl", "--user", cmd, unit]).ok
+                                    for cmd in ("is-enabled", "is-active")]
+    settings.write_private(_FILE, json.dumps(saved) + "\n")
+    return saved
+
+
+def _scripts(saved, undo):
+    for key, before in saved["scripts"].items():
+        if undo and _read(key) != "true":
+            continue
+        value = before if undo else "true"
+        _change("kwriteconfig6", "--file", "kwinrc", "--group", "Plugins", "--key", key,
+                "--delete" if value == "absent" else value)
+    _change("qdbus6", "org.kde.KWin", "/KWin", "reconfigure")
+
+
+def _shell(undo):
+    path = Path.home() / ".zshrc"
+    if path.is_symlink() or not path.is_file() or not os.access(path, os.W_OK):
+        return
+    with path.open("r+b") as f:
+        contents = f.read()
+        if undo and _HOOK in contents:
+            f.seek(0)
+            f.write(contents.replace(_HOOK, b"", 1))
+            f.truncate()
+        elif not undo and b"/etc/zsh/zshrc.d/tiger.zsh" not in contents:
+            global_rc = Path("/etc/zsh/zshrc")
+            if not global_rc.is_file() or b"zshrc.d/" not in global_rc.read_bytes():
+                f.write(_HOOK)
+
+
+def _restore(saved):
+    _shell(True)
+    _scripts(saved, True)
+    for unit, (enabled, active) in reversed(list(saved["units"].items())):
+        if not Path("/usr/lib/systemd/user", unit).is_file():
+            continue
+        if not enabled:
+            _system("disable", unit)
+        if not active:
+            _system("stop", unit)
+    _FILE.unlink(missing_ok=True)
+
+
+async def setup(request, invoke):
+    if paths.CHECKOUT or (paths.LIB / ".checkout-install").is_file():
+        return await invoke(request)
+    if not os.getenv("DBUS_SESSION_BUS_ADDRESS") or not os.getenv("KDE_FULL_SESSION"):
+        raise ControlError("Sign in to Plasma and run desk setup in Terminal.", 4)
+    undo = request.args[1] == "undo"
+    if undo and not _FILE.exists():
+        return {"ok": True, "message": "This account already uses its own Plasma layout."}
+    saved = await asyncio.to_thread(_prepare)
+    if not undo:
+        await asyncio.to_thread(_scripts, saved, False)
+    if not saved["units"]:
+        raise ControlError("Install the Tiger Shell user services before running setup.", 4)
+    await asyncio.to_thread(_system, "start", *[u for u in saved["units"] if not undo or u == _UNITS[0]])
+    result = await invoke(request)
+    if result.get("ok"):
+        if undo:
+            await asyncio.to_thread(_restore, saved)
+        else:
+            await asyncio.to_thread(_system, "enable", *saved["units"])
+            await asyncio.to_thread(_shell, False)
+    return result

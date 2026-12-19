@@ -1,0 +1,75 @@
+Source: tiger-shell
+Section: kde
+Priority: optional
+Maintainer: Tiger Shell <tanzir71@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), libpng-dev, python3 (>= 3.13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://tanzir71.github.io/tiger-shell/
+
+Package: tiger-shell
+Architecture: all
+Depends: ${misc:Depends},
+ tiger-shell-core (= ${binary:Version}), tiger-shell-look (= ${binary:Version}),
+ tiger-shell-learn (= ${binary:Version}), tiger-shell-phone (= ${binary:Version}),
+ tiger-shell-apps (= ${binary:Version}),
+ kwin-wayland, kwin-style-aurorae, appmenu-gtk3-module, wl-clipboard,
+ brightnessctl, tealdeer, keepassxc, fcitx5, fcitx5-m17n, tesseract-ocr-ben,
+ python3-pyside6.qtquick, qml6-module-org-kde-layershell,
+ kdeconnect (>= 26.08.3-1+tiger1)
+Description: Tiger Shell desktop for Kali Linux
+ Installs the whole desk. New accounts start with the bar and dock.
+ Existing users can choose the layout with desk setup.
+
+Package: tiger-shell-core
+Architecture: all
+Depends: ${misc:Depends}, tiger-shell-look (= ${binary:Version}),
+ python3 (>= 3.13), python3-dbus-fast, python3-yaml, python3-tomlkit,
+ python3-watchdog, python3-pyudev, python3-pyside6.qtquick,
+ python3-pyside6.qtqml, python3-pyside6.qtdbus, python3-pyside6.qtquickcontrols2,
+ qml6-module-org-kde-layershell, qml6-module-org-kde-plasma-workspace,
+ qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-templates,
+ qml6-module-qtquick-window, qml6-module-qtquick-effects, qml6-module-qtquick-dialogs,
+ qml6-module-qtqml, qml6-module-qtqml-workerscript, qml6-module-qtqml-models,
+ systemd, plasma-workspace, plasma-desktop, kwin-wayland, konsole, zsh,
+ xdg-desktop-portal-kde, libkf6config-bin, systemsettings, kdialog,
+ qdbus-qt6, pkexec, kscreen, libkscreen-bin, network-manager, iw, bluez,
+ wireplumber, pipewire-bin, brightnessctl, upower, kde-spectacle, wl-clipboard,
+ tesseract-ocr, tesseract-ocr-eng, tesseract-ocr-ben, xdg-utils, xdg-user-dirs,
+ libglib2.0-bin, appmenu-gtk3-module, iproute2
+Description: Tiger Shell service, windows, Plasma panels and local manual
+ Provides the desk command, searchable controls, keyboard shortcuts,
+ clipboard, launcher and the local help pages.
+
+Package: tiger-shell-look
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}, python3-pil, python3-pyside6.qtsvg,
+ fonts-noto-core, kwin-style-aurorae, sddm, plymouth, plymouth-label, plymouth-themes
+Description: Colours, type, wallpapers and login artwork for Tiger Shell
+ Includes the four desktop themes and the local wallpaper renderer.
+
+Package: tiger-shell-learn
+Architecture: all
+Depends: ${misc:Depends}, tiger-shell-core (= ${binary:Version}), tealdeer, man-db
+Suggests: kali-linux-labs
+Description: Tiger Shell learning paths and offline command examples
+ Includes Toolbox, reference pages and on-demand local practice units.
+
+Package: tiger-shell-phone
+Architecture: all
+Depends: ${misc:Depends}, tiger-shell-core (= ${binary:Version}),
+ kdeconnect (= 26.08.3-1+tiger1), kdeconnect-libs (= 26.08.3-1+tiger1),
+ qml6-module-org-kde-kdeconnect (= 26.08.3-1+tiger1),
+ ieee-data, avahi-daemon, arp-scan, sound-theme-freedesktop
+Suggests: clamav
+Description: Tiger Shell phone link, Arrivals and Watch
+ Uses a paired KDE Connect device for sharing and phone controls.
+ Watch lists devices on a network the user has approved.
+
+Package: tiger-shell-apps
+Architecture: all
+Depends: ${misc:Depends}, tiger-shell-core (= ${binary:Version}),
+ tiger-shell-phone (= ${binary:Version}), keepassxc, slate (= 0.3.0-1+tiger1),
+ ingle (= 0.1.0-1+tiger1), saydraft (= 0.1.1-1+tiger1), saydraft-model-small
+Description: Tiger Shell notes, browser, local dictation and vault
+ Installs the pinned apps, speech integration and dock launchers.

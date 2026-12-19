@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+include /usr/share/dpkg/buildflags.mk
+%:
+	dh $@
+
+override_dh_auto_build:
+	$(CC) $(CPPFLAGS) $(CFLAGS) -O3 -ffast-math -fopenmp desk/wallpapers/weave.c -o weave $(LDFLAGS) -lpng -lm
+
+override_dh_auto_install:
+	bash debian/stage.sh
+
+override_dh_auto_clean:
+	rm -f weave
+
+# Start these only for people who selected the desk. The practice units are socket-driven.
+override_dh_installsystemduser:
+	dh_installsystemduser --no-enable
+
+override_dh_installsystemd:
+	dh_installsystemd --no-enable --no-start

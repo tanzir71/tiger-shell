@@ -1,0 +1,10 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Tiger Shell
+Source: https://github.com/tanzir71/tiger-shell
+
+Files: *
+Copyright: 2026 Tiger Shell contributors
+License: GPL-3+
+ On Debian systems the complete licence is in /usr/share/common-licenses/GPL-3.
+Comment: See the bundled credits and licence notices for third-party artwork,
+ fonts and command reference pages.

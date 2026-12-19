@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T16:48Z",
+ "updated": "2026-12-19T16:55Z",
  "milestones": [
   {
    "id": "M0",
@@ -731,11 +731,11 @@
      "summary": "Every part installs and removes cleanly.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Add the Debian package builder, signed local package source and one-time setup for new Plasma accounts",
+     "started": "2026-12-19T16:48Z",
+     "finished": "2026-12-19T16:55Z",
+     "by": "codex"
     },
     {
      "id": "M8-02",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T16:55Z",
+   "id": "M8-01",
+   "state": "done",
+   "text": "Add the Debian package builder, signed local package source and one-time setup for new Plasma accounts",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T16:48Z",
    "id": "M7-06",

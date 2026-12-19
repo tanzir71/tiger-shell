@@ -1,0 +1,26 @@
+name: Tiger Shell packages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the desk and pinned apps in Kali
+        run: bash packaging/container.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiger-packages-amd64
+          path: |
+            image/work/repo/dists
+            image/work/repo/pool
+            image/work/repo/tiger-archive-keyring.gpg
+            image/work/repo/SHA256SUMS*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

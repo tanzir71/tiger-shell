@@ -211,6 +211,9 @@ def describe(request: Request, data) -> str:
 
 
 async def _confirmed(request):
+    if request.method == "Act" and request.args[0] == "setup":
+        from .activation import setup
+        return await setup(request, invoke)
     if request.method != "Act" or request.args[:2] != ("loadout", "use"):
         return await invoke(request)
     review = await invoke(Request("Act", ("loadout", "check", request.args[2]), 6))

@@ -240,6 +240,12 @@ Only a paired phone with the `commands` permission can use the list. `lock` uses
 
 The Tiger build of `org.kde.kdeconnect.device.share` sends targeted signals `FileArrived(s)` for completed local paths and `TigerMessage(say)` for bounded in-memory JSON files. `sendTigerMessage(say)` sends the same format. Unknown versions are ignored. A phone's `want` is accepted only for a file explicitly offered to it within five minutes. Rules never delete. The Phone window links to Arrivals, and `ShowWindow("arrivals:ID")` selects an entry.
 
+## Debian packages
+
+`bash packaging/container.sh` runs `packaging/build.sh` as an unprivileged user in the pinned Kali build container. The complete `image/work/repo/` contains the signed `tiger` distribution, `pool/`, `tiger-archive-keyring.gpg`, `SHA256SUMS` and `SHA256SUMS.sig`. The key is made for that build only. The separate `--desk-only` output in `image/work/desk-repo/` cannot be used for an image. The `packages.yml` workflow is started by hand.
+
+`tiger-shell` is the metapackage. Its `/etc/skel/.config/autostart/io.github.tanzir71.tigershell.desktop` runs `/usr/lib/tigershell/first-login` once for new Plasma accounts. `desk setup` starts the packaged user services and enables them after installing the panels. `activation.json` in the state folder records the original enablement and running states and the two KWin switches for `desk setup --undo`. The learn package's practice services stay off until requested.
+
 ## Watch
 
 `State("devices")` returns `network`, `token`, `mine`, `checks`, `checking`, `note`, `text` and `devices`. Watch shares the active connection permission with Recipes. Actions take the current token: `mark` with `mine`, `checks` with `enabled`, `save` with `mac` and `label`, `look` with `mac`. `ShowWindow("watch:TOKEN:MAC")` selects the name field. The private `devices.json` in the data folder keeps `address`, `maker`, local `name`, `first`, `last` and `label` per hardware address per NetworkManager profile. Temporary sessions use memory.
