@@ -216,6 +216,12 @@ The learn package installs `desk/practice/practice-session` as `/usr/lib/tigersh
 
 `saydraft transcribe FILE` prints UTF-8 text. `-` reads a WAV from standard input. The desk uses `pw-record` from `pipewire-bin`, the GlobalShortcuts portal action `dictate` (preferred `LOGO+h`) and the existing `Type` request. Only portal activation starts listening. `State("speech")` has `bound`, `phase` (`idle`, `starting`, `listening`, `writing`, `returning`, `pasting`) and, during a recording, `id`, `seconds` and `levels`. No sound or words are published. `Speak.qml` uses `Act("speech", "visible" | "hidden" | "cancel", {id})` to confirm the indicator is present, confirm it has closed before pasting, or discard a recording.
 
+## Phone
+
+Build `tools/kdeconnect/build.sh` against the pinned Kali source. Install `kdeconnect`, `kdeconnect-libs` and `qml6-module-org-kde-kdeconnect` at `26.08.3-1+tiger1` together. Bluetooth is required at compile time. `phone-bluetooth-configured` in the configuration folder records the initial provider setup so later user preferences win. `main-phone` holds a KDE Connect device ID. A single paired phone becomes the main one. An offline main phone is never replaced with another reachable device.
+
+`State("phone")` and `Act("phone", "list", {})` return `desk`, `main`, `wifi`, `bluetooth`, `text` and `devices`. Each device has `id`, `name`, `type`, `main`, `paired`, `reachable`, `links` (`lan` or `bluetooth`), `battery` (percent or null), `charging`, `request` (`incoming`, `outgoing` or empty) and `code` (eight characters while pairing). `pair`, `forget` and `main` take `{id}`. `accept` and `reject` take `{id, code}` from the displayed request. Only KDE Connect handles trust and transport.
+
 ## Loadout: one TOML file
 
 ```toml

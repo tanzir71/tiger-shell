@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T16:27Z",
+ "updated": "2026-12-19T16:30Z",
  "milestones": [
   {
    "id": "M0",
@@ -641,11 +641,11 @@
       "phone",
       "connections"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Use one KDE Connect pairing over Wi-Fi and Bluetooth and remember your main phone when it goes offline",
+     "started": "2026-12-19T16:28Z",
+     "finished": "2026-12-19T16:30Z",
+     "by": "codex"
     },
     {
      "id": "M7-02",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T16:30Z",
+   "id": "M7-01",
+   "state": "done",
+   "text": "Use one KDE Connect pairing over Wi-Fi and Bluetooth and remember your main phone when it goes offline",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T16:27Z",
    "id": "M6-05",
