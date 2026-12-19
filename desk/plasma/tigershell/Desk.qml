@@ -1,0 +1,54 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import org.kde.plasma.workspace.dbus as DBus
+import org.kde.kirigami as K
+
+Item {
+    id: bridge
+    visible: false
+    readonly property string service: "io.github.tanzir71.TigerShell"
+    readonly property string path: "/io/github/tanzir71/TigerShell"
+    readonly property string iface: service + ".Desk"
+    readonly property color ink: K.Theme.textColor
+    readonly property color muted: K.Theme.disabledTextColor
+    readonly property color accent: K.Theme.highlightColor
+    readonly property color link: K.Theme.linkColor
+    readonly property color onAccent: K.Theme.highlightedTextColor
+    readonly property color ok: K.Theme.positiveTextColor
+    readonly property color warning: K.Theme.neutralTextColor
+    readonly property color raised: Qt.tint(K.Theme.backgroundColor, Qt.alpha(ink, .055))
+    readonly property color chosen: Qt.tint(K.Theme.backgroundColor, Qt.alpha(accent, .18))
+    readonly property real scale: Math.max(1, K.Theme.defaultFont.pointSize / 10)
+    signal changed(string area)
+    signal showWindow(string name)
+
+    DBus.SignalWatcher {
+        busType: DBus.BusType.Session
+        service: bridge.service
+        path: bridge.path
+        iface: bridge.iface
+        function dbusChanged(area) { bridge.changed(area) }
+        function dbusShowWindow(name) { bridge.showWindow(name) }
+        function dbusNotice(payload) {} // Notifications are handled by Plasma.
+    }
+    function call(method, args, done) {
+        DBus.SessionBus.asyncCall({
+            service: service, path: path, iface: iface, member: method,
+            signature: args.map(v => typeof v === "boolean" ? "b" : "s").join(""),
+            arguments: args
+        }, function(reply) {
+            let result
+            try {
+                result = JSON.parse(reply.value)
+            } catch (error) {
+                result = {ok: false, message: "The desk returned an unreadable answer."}
+            }
+            done(result)
+        }, function(reply) {
+            done({ok: false, message: reply.error.message || "Start the Tiger Shell service and try again."})
+        })
+    }
+    function state(area, done) { call("State", [area], done) }
+    function act(area, action, args, done) { call("Act", [area, action, JSON.stringify(args)], done) }
+}

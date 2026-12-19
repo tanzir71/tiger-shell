@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:55Z",
+ "updated": "2026-12-19T15:00Z",
  "milestones": [
   {
    "id": "M0",
@@ -382,11 +382,11 @@
      "feature": [
       "xray"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Check Wi-Fi cards, mute the microphone and see what the stick saves from Control centre",
+     "started": "2026-12-19T14:56Z",
+     "finished": "2026-12-19T15:00Z",
+     "by": "codex"
     },
     {
      "id": "M4-04",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:00Z",
+   "id": "M4-03",
+   "state": "done",
+   "text": "Check Wi-Fi cards, mute the microphone and see what the stick saves from Control centre",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:55Z",
    "id": "M4-02",

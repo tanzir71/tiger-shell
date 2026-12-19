@@ -12,7 +12,7 @@ from .run import Result
 BUS = "io.github.tanzir71.TigerShell"
 OBJECT = "/io/github/tanzir71/TigerShell"
 INTERFACE = BUS + ".Desk"
-WINDOWS = {"launcher": 4, "toolbox": 5, "cheats": 5, "control": 4, "capture": 4, "watch": 7,
+WINDOWS = {"launcher": 4, "toolbox": 5, "cheats": 5, "control": 4, "capture": 4, "watch": 7, "stick": 8,
            "phone": 7, "connections": 4, "look": 4, "arrivals": 7}
 HELP = """desk — control Tiger Shell from the terminal
   list [words]                 Find a setting
@@ -111,6 +111,12 @@ def local(request: Request, controls: Controls | None = None):
     if request.method == "Find":
         from .find import Index
         return Index().search(request.args[0])
+    if request.method == "State" and request.args[0] == "stick":
+        from .areas.stick import state
+        return state()
+    if request.method == "Act" and request.args[0:2] == ("networks", "vpn"):
+        from .areas.networks import vpn
+        return vpn()
     if request.method == "Type":
         raise ControlError("Paste needs the running desktop service. Sign in to Plasma.", 4)
     if request.method == "Act" and request.args[0] == "setup":

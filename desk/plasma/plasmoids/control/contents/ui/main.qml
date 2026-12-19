@@ -1,0 +1,382 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls as C
+import QtQuick.Layouts
+import org.kde.kirigami as K
+import org.kde.plasma.plasmoid
+import org.kde.plasma.components as PC
+import "../../../../tigershell" as Tiger
+
+PlasmoidItem {
+    id: root
+    preferredRepresentation: compactRepresentation
+    toolTipMainText: "Control centre"
+    toolTipSubText: "Connections, microphone, storage and power"
+    property var panel: ({controls: {}, cards: [], stick: {}})
+    property bool writing: false
+    property bool reading: false
+    property bool again: false
+    property bool confirmOff: false
+    property string message: ""
+
+    Tiger.Desk {
+        id: desk
+        onShowWindow: name => { if (name === "control") root.expanded = !root.expanded }
+        onChanged: area => {
+            if (["panel", "controls", "stick", "xray", "networks"].includes(area)) root.refresh()
+        }
+    }
+    onExpandedChanged: {
+        message = ""
+        confirmOff = false
+        if (expanded) refresh()
+    }
+    function refresh() {
+        if (!expanded) return
+        if (reading || writing) {
+            again = true
+            return
+        }
+        reading = true
+        again = false
+        desk.state("panel", function(data) {
+            root.reading = false
+            if (data.ok === false) root.message = data.message
+            else root.panel = data
+            if (root.again) root.refresh()
+        })
+    }
+    function showCommand(key, value) {
+        const info = panel.controls[key]
+        if (!info) return
+        confirmOff = false
+        const parameter = info.values ? info.values[value] : value
+        message = info.command.replace("{value}", parameter).replace("{card}", value)
+            .replace("{vpn}", "VPN") + "\n" + info.explain
+    }
+    function choose(key, value) {
+        const info = panel.controls[key]
+        if (writing || !info) return
+        if (key === "power.off" && !confirmOff) {
+            message = info.explain + " Press Shut down to continue."
+            confirmOff = true
+            return
+        }
+        confirmOff = false
+        if (info.error) {
+            message = info.error
+            return
+        }
+        if (key === "stick.backup" && !panel.canBackup) {
+            message = panel.stick.live && panel.stick.saved
+                ? "Back up opens with the stick tools in M8."
+                : "Back up needs a stick with saving turned on."
+            return
+        }
+        writing = true
+        message = ""
+        desk.call("Set", [key, value], function(data) {
+            root.writing = false
+            root.message = data.message
+            if (data.ok && (key.startsWith("power.") || key === "stick.backup")) root.expanded = false
+            else root.refresh()
+        })
+    }
+    component Label: PC.Label {
+        textFormat: Text.PlainText
+        font.family: "Geist"
+        font.pixelSize: Math.round(12 * desk.scale)
+        elide: Text.ElideRight
+        color: desk.ink
+    }
+    component Control: PC.Button {
+        id: button
+        required property string key
+        readonly property var info: root.panel.controls[key] || {}
+        property string argument: ""
+        property bool held: false
+        property bool tile: false
+        readonly property bool active: info.value === "on"
+        text: key === "power.off" && root.confirmOff ? "Shut down" : info.title || ""
+        enabled: !root.writing && !!info.title
+        flat: true
+        focusPolicy: Qt.StrongFocus
+        font.family: "Geist"
+        font.pixelSize: Math.round(12 * desk.scale)
+        Accessible.description: info.error || info.explain || ""
+        onPressed: held = false
+        onPressAndHold: {
+            held = root.panel.xray === true
+            if (held) root.showCommand(key, argument)
+        }
+        onClicked: if (!held) root.choose(key, argument)
+        Keys.onPressed: event => {
+            if (event.key === Qt.Key_F1 && root.panel.xray) {
+                event.accepted = true
+                root.showCommand(key, argument)
+            }
+        }
+        background: Rectangle {
+            radius: button.tile ? 12 : 6
+            color: button.down || button.visualFocus || button.hovered || button.active
+                ? desk.chosen : button.tile ? desk.raised : "transparent"
+            Rectangle {
+                anchors.bottom: parent.bottom
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: parent.width - 16
+                height: 2
+                color: desk.accent
+                visible: button.visualFocus
+            }
+        }
+    }
+    component Group: Rectangle {
+        default property alias items: stack.data
+        Layout.fillWidth: true
+        implicitHeight: stack.implicitHeight + 20
+        color: desk.raised
+        radius: 10
+        ColumnLayout {
+            id: stack
+            x: 12
+            y: 10
+            width: parent.width - 24
+            spacing: 6
+        }
+    }
+    compactRepresentation: PC.ToolButton {
+        text: root.toolTipMainText
+        display: C.AbstractButton.IconOnly
+        icon.name: "configure"
+        icon.width: 16
+        icon.height: 16
+        Layout.preferredWidth: 32
+        onClicked: root.expanded = !root.expanded
+    }
+    fullRepresentation: Flickable {
+        id: view
+        Layout.preferredWidth: Math.round(372 * desk.scale)
+        Layout.preferredHeight: Math.min(contentHeight, Screen.height - 110)
+        contentWidth: width
+        contentHeight: column.implicitHeight + 28
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+        C.ScrollBar.vertical: C.ScrollBar {}
+        ColumnLayout {
+            id: column
+            x: 14
+            y: 14
+            width: view.width - 28
+            spacing: 10
+            GridLayout {
+                columns: 2
+                Layout.fillWidth: true
+                rowSpacing: 10
+                columnSpacing: 10
+                Repeater {
+                    model: [{key: "wifi", icon: "network-wireless"},
+                            {key: "bluetooth", icon: "preferences-system-bluetooth"},
+                            {key: "vpn", icon: "network-vpn"},
+                            {key: "sound.mic", icon: "audio-input-microphone"}]
+                    delegate: Control {
+                        id: tileButton
+                        required property var modelData
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 167
+                        Layout.preferredHeight: Math.round(52 * desk.scale)
+                        key: modelData.key
+                        tile: true
+                        argument: active ? "off" : "on"
+                        leftPadding: 12
+                        Accessible.name: text + ", " + status.text
+                        contentItem: RowLayout {
+                            spacing: 10
+                            Rectangle {
+                                Layout.preferredWidth: 28
+                                Layout.preferredHeight: 28
+                                radius: 14
+                                color: tileButton.active ? desk.accent : Qt.alpha(desk.ink, .08)
+                                K.Icon {
+                                    anchors.centerIn: parent
+                                    width: 16
+                                    height: 16
+                                    source: tileButton.modelData.icon
+                                    isMask: true
+                                    color: tileButton.active ? desk.onAccent : desk.ink
+                                }
+                            }
+                            ColumnLayout {
+                                spacing: 1
+                                Label { Layout.fillWidth: true; text: tileButton.text }
+                                Label {
+                                    id: status
+                                    Layout.fillWidth: true
+                                    text: tileButton.info.error ? "Unavailable" : !tileButton.info.value ? "Checking…"
+                                        : tileButton.active ? "On" : "Off"
+                                    font.pixelSize: Math.round(11 * desk.scale)
+                                    color: desk.muted
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Group {
+                Label {
+                    Layout.fillWidth: true
+                    text: root.panel.controls["wifi.cards"]?.title || "Wi-Fi cards"
+                    TapHandler { onLongPressed: if (root.panel.xray) root.showCommand("wifi.cards", "") }
+                }
+                Label {
+                    Layout.fillWidth: true
+                    visible: !root.panel.cards.length
+                    text: root.panel.controls["wifi.cards"]?.error || (root.reading ? "Checking…" : "No Wi-Fi cards found")
+                    wrapMode: Text.Wrap
+                    color: desk.muted
+                }
+                Repeater {
+                    model: root.panel.cards
+                    delegate: RowLayout {
+                        id: adapter
+                        required property var modelData
+                        Layout.fillWidth: true
+                        K.Icon {
+                            source: "network-wireless"
+                            Layout.preferredWidth: 16
+                            Layout.preferredHeight: 16
+                            isMask: true
+                            color: adapter.modelData.listening ? desk.warning : desk.ok
+                        }
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 1
+                            Label { text: adapter.modelData.name; Layout.fillWidth: true }
+                            Label {
+                                Layout.fillWidth: true
+                                text: adapter.modelData.text
+                                color: adapter.modelData.listening ? desk.warning : desk.muted
+                                font.pixelSize: Math.round(11 * desk.scale)
+                            }
+                            TapHandler { onLongPressed: if (root.panel.xray) root.showCommand("wifi.cards", "") }
+                        }
+                        Control {
+                            key: "wifi.normal"
+                            argument: adapter.modelData.name
+                            text: "Back to normal"
+                            visible: adapter.modelData.listening
+                        }
+                    }
+                }
+            }
+            Group {
+                RowLayout {
+                    Layout.fillWidth: true
+                    K.Icon { source: "drive-removable-media"; Layout.preferredWidth: 16; Layout.preferredHeight: 16 }
+                    Label { text: root.panel.stick.live ? "This stick" : "Storage"; Layout.fillWidth: true }
+                    Label { text: root.panel.stick.label || ""; color: root.panel.stick.saved ? desk.ok : desk.warning }
+                    TapHandler { onLongPressed: if (root.panel.xray) root.showCommand("stick.space", "") }
+                }
+                Rectangle {
+                    Layout.fillWidth: true
+                    implicitHeight: 6
+                    radius: 3
+                    color: Qt.alpha(desk.ink, .20)
+                    Rectangle {
+                        height: 6
+                        radius: 3
+                        color: desk.accent
+                        width: root.panel.stick.total ? parent.width * root.panel.stick.used / root.panel.stick.total : 0
+                    }
+                }
+                RowLayout {
+                    Label {
+                        Layout.fillWidth: true
+                        text: root.panel.stick.usage || ""
+                        color: desk.muted
+                        TapHandler { onLongPressed: if (root.panel.xray) root.showCommand("stick.space", "") }
+                    }
+                    Control { key: "stick.backup"; visible: !!root.panel.stick.live }
+                }
+            }
+            Group {
+                Repeater {
+                    model: ["screen.brightness", "sound.volume"]
+                    delegate: RowLayout {
+                        id: line
+                        required property string modelData
+                        readonly property var info: root.panel.controls[modelData] || {}
+                        Layout.fillWidth: true
+                        K.Icon {
+                            Layout.preferredWidth: 16
+                            Layout.preferredHeight: 16
+                            source: line.modelData === "sound.volume" ? "audio-volume-high" : "brightness-high"
+                        }
+                        Label {
+                            Layout.fillWidth: true
+                            visible: !!line.info.error
+                            text: line.info.title + ": unavailable"
+                            C.ToolTip.visible: hover.hovered
+                            C.ToolTip.text: line.info.error || ""
+                            HoverHandler { id: hover }
+                        }
+                        PC.Slider {
+                            id: slider
+                            Layout.fillWidth: true
+                            visible: !line.info.error
+                            enabled: !!line.info.title && !root.writing
+                            property bool held: false
+                            property bool movedByUser: false
+                            readonly property string amount: String(Math.round(valueAt(position)))
+                            from: line.info.min || 0
+                            to: line.info.max || 100
+                            stepSize: line.info.step || 5
+                            value: Number(line.info.value || 0)
+                            snapMode: C.Slider.SnapAlways
+                            Accessible.name: line.info.title || ""
+                            C.ToolTip.visible: pressed || hovered || visualFocus
+                            C.ToolTip.text: Accessible.name + " " + amount + "%"
+                            Keys.onPressed: event => {
+                                if (event.key === Qt.Key_F1 && root.panel.xray) {
+                                    event.accepted = true
+                                    root.showCommand(line.modelData, amount)
+                                }
+                            }
+                            onMoved: {
+                                if (pressed) movedByUser = true
+                                else root.choose(line.modelData, amount)
+                            }
+                            onPressedChanged: {
+                                if (pressed) {
+                                    held = movedByUser = false
+                                } else if (held) root.refresh()
+                                else if (movedByUser) root.choose(line.modelData, amount)
+                            }
+                            TapHandler {
+                                onLongPressed: {
+                                    if (!root.panel.xray) return
+                                    slider.held = true
+                                    root.showCommand(line.modelData, slider.amount)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Label {
+                Layout.fillWidth: true
+                text: root.message
+                visible: !!text
+                wrapMode: Text.Wrap
+                elide: Text.ElideNone
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                Control { key: "power.lock" }
+                Control { key: "power.sleep" }
+                Item { Layout.fillWidth: true }
+                Control { key: "power.off" }
+            }
+        }
+    }
+}

@@ -45,7 +45,8 @@ apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-t
     plymouth plymouth-label plymouth-themes gcc libc6-dev libpng-dev kscreen libkscreen-bin \
     qdbus-qt6 pkexec python3-pil python3-pyside6.qtquick python3-pyside6.qtqml python3-pyside6.qtdbus \
     python3-pyside6.qtsvg python3-pyside6.qtquickcontrols2 qml6-module-org-kde-layershell \
-    qml6-module-qtquick-window qml6-module-qtquick-effects qml6-module-qtqml qml6-module-qtqml-workerscript
+    qml6-module-qtquick-window qml6-module-qtquick-effects qml6-module-qtqml qml6-module-qtqml-workerscript \
+    network-manager iw bluez wireplumber brightnessctl upower
 
 install -d "$lib" "$share" "$units"
 install -m 0644 /dev/null "$lib/.checkout-install"
@@ -79,6 +80,7 @@ install -m 0755 sddm/set-login-theme "$lib/set-login-theme"
 install -D -m 0644 sddm/tiger-shell.conf /etc/sddm.conf.d/tiger-shell.conf
 copy_tree plymouth/tiger-shell /usr/share/plymouth/themes/tiger-shell
 install -m 0644 ../docs/assets/brand/tiger-shell-128.png /usr/share/plymouth/themes/tiger-shell/tiger-shell.png
+copy_tree plasma/tigershell /usr/share/plasma/tigershell
 for widget in plasma/plasmoids/*; do
     copy_tree "$widget" "/usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.${widget##*/}"
 done

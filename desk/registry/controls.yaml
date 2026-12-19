@@ -44,12 +44,19 @@
   explain: The card hears every wireless message nearby, and can't browse while it does.
   touches: One Wi-Fi card
   admin: true
+- id: wifi.cards
+  title: Wi-Fi cards
+  words: [adapters, hardware, wireless]
+  kind: action
+  set: "iw dev"
+  explain: Lists the wireless cards on this computer and what each is doing.
+  touches: Nothing
+  admin: false
 - id: wifi.normal
   title: Put Wi-Fi back to normal
   words: [fix wifi, managed mode, no internet]
   kind: action
-  set: "sudo airmon-ng stop {card}mon"
-  undo: "sudo airmon-ng start {card}"
+  set: "sudo airmon-ng stop {card}"
   explain: The card stops listening and can join networks again.
   touches: One Wi-Fi card
   admin: true
@@ -88,8 +95,8 @@
   set: "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ {value}"
   values: {"on": "0", "off": "1"}
   undo: "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ {before}"
-  explain: When off, no app hears you, whatever it asks for.
-  touches: Every app that listens
+  explain: Mutes or unmutes the default microphone. Other recording devices have their own controls.
+  touches: The default audio input
   admin: false
 - id: screen.brightness
   title: Brightness
@@ -200,8 +207,16 @@
   words: [disk space, full, storage]
   kind: action
   set: "desk stick"
-  explain: Shows what fills the stick, largest first.
+  explain: Shows whether this session saves files and how much space is in use.
   touches: Nothing
+  admin: false
+- id: stick.backup
+  title: Back up
+  words: [copy, stick, save]
+  kind: action
+  set: "desk ui toggle stick"
+  explain: Opens the stick window so you can choose where to keep a copy.
+  touches: Nothing until you choose a destination
   admin: false
 - id: stick.update
   title: Check for updates
@@ -240,7 +255,7 @@
   words: [shut down, turn off, unplug]
   kind: action
   set: "systemctl poweroff"
-  explain: Finishes saving, then turns off. Pull the stick out when the screen is black.
+  explain: Shuts down the computer. Save your files first and wait for power to turn off before unplugging.
   touches: This computer
   admin: false
 - id: power.restart

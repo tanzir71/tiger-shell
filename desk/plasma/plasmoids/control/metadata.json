@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "io.github.tanzir71.tigershell.control",
+    "Name": "Control centre",
+    "Description": "Check connections, sound, storage and power.",
+    "Icon": "configure",
+    "Version": "1.0",
+    "License": "GPL-3.0-or-later",
+    "Category": "System"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

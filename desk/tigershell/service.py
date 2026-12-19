@@ -96,8 +96,10 @@ class Desk(ServiceInterface):
                 window = args[0]
                 if window not in WINDOWS:
                     raise ControlError("Unknown window. Use desk ui toggle and a window name.")
-                from .paths import UI
-                if not (UI / "main.qml").is_file() or not (UI / (window.title() + ".qml")).is_file():
+                from .paths import UI, PLASMA
+                target = (PLASMA / "plasmoids/control/metadata.json" if window == "control"
+                          else UI / (window.title() + ".qml"))
+                if not target.is_file():
                     raise ControlError(f"This comes with M{WINDOWS[window]}.", 4)
                 self.ShowWindow(window)
                 return {"ok": True, "message": "Done"}

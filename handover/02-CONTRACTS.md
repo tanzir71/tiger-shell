@@ -75,7 +75,7 @@ desk loadout show | save FILE | check FILE | use FILE
 desk stick | desk stick setup
 desk setup [--undo]            turn the desk on for this user, or go back to stock Kali
 desk app toolbox|watch|ingle|slate|vault|phone
-desk ui toggle launcher|toolbox|cheats|control|capture|phone|connections|look|arrivals|watch
+desk ui toggle launcher|toolbox|cheats|control|capture|phone|connections|look|arrivals|watch|stick
 desk xray on|off
 ```
 
@@ -113,6 +113,8 @@ The service only listens on the session bus. It has no network port of its own.
 The command uses `Act` for `look` (`theme`, `wallpaper`, optional `id`), `phone` (action as written, `files` for send), `loadout` (`file` where needed), `setup` (`apply`, `undo`), `networks` (`vpn`), `stick` (`setup`), `tools` (`show`, `name`) and `xray` (`show`, `on`, `off`). File paths are absolute. Errors under `io.github.tanzir71.TigerShell.Error` end in `Failed`, `Usage`, `Admin` or `Unavailable`, matching exit codes 1 to 4.
 
 Each installed module under `tigershell.areas` exports `state()`, `act(action, args)` and `async watch()`. Optional `bind(host)` receives the service before watches start. State and actions return JSON-compatible data and may be async. Raise `ControlError` for a normal refusal. An unexpected failure disables that area. `State("controls")` gives the registry; `Changed("controls")` follows a set or undo.
+
+`State("panel")` gives `controls` keyed by id, `cards` (name, listening, text), `stick`, `canBackup` and `xray`. `wifi.cards` reads local adapter status. `Set("wifi.normal", card)` restores a named listening adapter. `stick.backup` opens the stick window when installed. `State("stick")` gives `live`, `saved`, byte counts `used`, `total`, `free`, and `label`, `usage`, `text`. `Act("networks", "vpn", {})` gives the selected profile's `uuid`, `active` and `name`. Plasma widgets share the session bridge in `plasma/tigershell/Desk.qml`.
 
 The Qt host creates each window once in `desk/ui/main.qml`. In a window use `import "kit" as Kit`, `Kit.Theme.call(method, args, callback)` or `Kit.Theme.act(area, action, args, callback)`. The `desk` context object exposes `changed(area)`, `showWindow(name)`, `notice(record)` and `copy(text)`. `Kit.Icon` takes a `name` from `icons/ui/` without its suffix. `Kit.Command` takes a `line` and only copies it.
 

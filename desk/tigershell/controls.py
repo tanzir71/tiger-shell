@@ -200,8 +200,6 @@ class Controls:
         if key not in self.entries:
             raise ControlError(f"Unknown control: {key}. Try desk list.")
         item = self.entries[key]
-        if key == "wifi.normal":
-            return {name: value for name, value in item.items() if name != "undo"}
         if key == "look.theme" and (paths.STATE / "themes").is_dir():
             from .theme import catalogue
             options = list(item["options"])
@@ -250,7 +248,7 @@ class Controls:
     def get(self, key: str, **context) -> dict:
         item = self.entry(key)
         if item["kind"] == "action":
-            if key not in ("power.battery", "stick.space"):
+            if key not in ("power.battery", "stick.space", "wifi.cards"):
                 raise ControlError("This is an action. Use desk why to see what it does.")
             text = self._execute(item, "set", {})
             if key == "power.battery":
@@ -289,8 +287,13 @@ class Controls:
         context = _context(context)
         if set(context) != slots:
             raise ControlError("Select " + (", ".join(sorted(slots)) or "only the requested setting") + ".")
-        if key in ("power.battery", "stick.space"):
+        if key in ("power.battery", "stick.space", "wifi.cards"):
             return {"ok": True, "message": self.get(key)["text"], "undo": ""}
+        if key == "wifi.normal":
+            from .areas.panel import cards
+            adapters = cards(self.get("wifi.cards")["text"])
+            if not any(a["name"] == context["card"] and a["listening"] for a in adapters):
+                raise ControlError("Select a Wi-Fi card that is currently listening.")
         if key == "desk.settings":
             self._execute(item, "set", {})
             return {"ok": True, "message": "Opened Settings", "undo": ""}
