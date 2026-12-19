@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.tanziro.tigershell.R
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.FileTransferItem
-import com.tanziro.tigershell.desk.TigerSmallMessages
+import com.tanziro.tigershell.desk.LocaleDigits
 import com.tanziro.tigershell.desk.TransferDirection
 import com.tanziro.tigershell.desk.TransferStatus
 import com.tanziro.tigershell.ui.kit.TigerButton
@@ -39,6 +39,7 @@ import com.tanziro.tigershell.ui.kit.TigerNoticeTone
 import com.tanziro.tigershell.ui.kit.TigerRow
 import com.tanziro.tigershell.ui.kit.TigerTile
 import com.tanziro.tigershell.ui.theme.TigerTheme
+import com.tanziro.tigershell.ui.theme.isBanglaLocale
 
 @Composable
 fun FilesScreen(
@@ -177,11 +178,12 @@ private fun ActiveTransferCard(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            val bn = isBanglaLocale()
             BasicText(
                 text = if (item.status == TransferStatus.WAITING_WIFI) {
                     stringResource(R.string.files_waiting_wifi)
                 } else {
-                    "${item.progress}%"
+                    LocaleDigits.formatPercent(item.progress, bn)
                 },
                 style = TigerTheme.type.body.copy(color = colours.textSecondary),
             )
@@ -241,8 +243,9 @@ private fun HistoryTransferRow(
         TransferDirection.TO_DESK -> stringResource(R.string.files_dir_sent)
         TransferDirection.FROM_DESK -> stringResource(R.string.files_dir_received)
     }
+    val bn = isBanglaLocale()
     val statusLabel = when (item.status) {
-        TransferStatus.DONE -> TigerSmallMessages.formatSize(item.sizeBytes)
+        TransferStatus.DONE -> LocaleDigits.formatByteSize(item.sizeBytes, bn)
         TransferStatus.CANCELED -> stringResource(R.string.files_status_canceled)
         TransferStatus.FAILED -> stringResource(R.string.files_status_failed)
         else -> ""

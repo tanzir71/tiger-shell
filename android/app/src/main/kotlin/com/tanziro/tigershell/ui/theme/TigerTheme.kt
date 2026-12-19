@@ -12,11 +12,13 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -135,55 +137,77 @@ data class TigerTypography(
 
 fun tigerTypography(scale: Float = 1f): TigerTypography {
     val s = scale.coerceIn(0.85f, 1.60f)
+    // Preserve full ascender/descender room (1.5x line height + font padding) so Bangla glyphs never clip.
+    val platform = PlatformTextStyle(includeFontPadding = true)
+    val lineStyle = LineHeightStyle(
+        alignment = LineHeightStyle.Alignment.Center,
+        trim = LineHeightStyle.Trim.None,
+    )
     return TigerTypography(
         title = TextStyle(
             fontFamily = GeistFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = (20f * s).sp,
-            lineHeight = (20f * s * 1.45f).sp,
+            lineHeight = (20f * s * 1.5f).sp,
+            platformStyle = platform,
+            lineHeightStyle = lineStyle,
         ),
         section = TextStyle(
             fontFamily = GeistFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = (15f * s).sp,
             lineHeight = (15f * s * 1.5f).sp,
+            platformStyle = platform,
+            lineHeightStyle = lineStyle,
         ),
         body = TextStyle(
             fontFamily = GeistFontFamily,
             fontWeight = FontWeight.Normal,
             fontSize = (13f * s).sp,
             lineHeight = (13f * s * 1.5f).sp,
+            platformStyle = platform,
+            lineHeightStyle = lineStyle,
         ),
         bodyMedium = TextStyle(
             fontFamily = GeistFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = (13f * s).sp,
             lineHeight = (13f * s * 1.5f).sp,
+            platformStyle = platform,
+            lineHeightStyle = lineStyle,
         ),
         label = TextStyle(
             fontFamily = GeistFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = (12f * s).sp,
             lineHeight = (12f * s * 1.5f).sp,
+            platformStyle = platform,
+            lineHeightStyle = lineStyle,
         ),
         caption = TextStyle(
             fontFamily = GeistFontFamily,
             fontWeight = FontWeight.Normal,
             fontSize = (11f * s).sp,
             lineHeight = (11f * s * 1.5f).sp,
+            platformStyle = platform,
+            lineHeightStyle = lineStyle,
         ),
         mono = TextStyle(
             fontFamily = GeistMonoFontFamily,
             fontWeight = FontWeight.Normal,
             fontSize = (13f * s).sp,
             lineHeight = (13f * s * 1.5f).sp,
+            platformStyle = platform,
+            lineHeightStyle = lineStyle,
         ),
         monoLarge = TextStyle(
             fontFamily = GeistMonoFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = (28f * s).sp,
-            lineHeight = (28f * s * 1.35f).sp,
+            lineHeight = (28f * s * 1.5f).sp,
             letterSpacing = 2.sp,
+            platformStyle = platform,
+            lineHeightStyle = lineStyle,
         ),
         scale = s,
     )

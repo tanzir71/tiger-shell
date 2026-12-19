@@ -25,7 +25,7 @@ import com.tanziro.tigershell.R
 import com.tanziro.tigershell.desk.ArrivalEntry
 import com.tanziro.tigershell.desk.ArrivalKind
 import com.tanziro.tigershell.desk.ArrivalOrigin
-import com.tanziro.tigershell.desk.TigerSmallMessages
+import com.tanziro.tigershell.desk.LocaleDigits
 import com.tanziro.tigershell.ui.kit.TigerButton
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
 import com.tanziro.tigershell.ui.kit.TigerIcon
@@ -34,6 +34,7 @@ import com.tanziro.tigershell.ui.kit.TigerSheet
 import com.tanziro.tigershell.ui.kit.TigerSwitch
 import com.tanziro.tigershell.ui.kit.TigerTile
 import com.tanziro.tigershell.ui.theme.TigerTheme
+import com.tanziro.tigershell.ui.theme.isBanglaLocale
 
 @Composable
 fun ArrivalsSection(
@@ -157,8 +158,9 @@ private fun FeaturedArrivalCard(
             style = TigerTheme.type.title.copy(color = colours.textPrimary),
         )
         Spacer(Modifier.height(2.dp))
+        val bn = isBanglaLocale()
         BasicText(
-            text = TigerSmallMessages.formatSize(entry.sizeBytes),
+            text = LocaleDigits.formatByteSize(entry.sizeBytes, bn),
             style = TigerTheme.type.body.copy(color = colours.textSecondary),
         )
         Spacer(Modifier.height(12.dp))
@@ -210,7 +212,8 @@ private fun ArrivalItemRow(
         ArrivalKind.PDF, ArrivalKind.DOCUMENT -> R.drawable.ic_file_text
         ArrivalKind.OTHER -> R.drawable.ic_folder
     }
-    val sub = "${TigerSmallMessages.formatSize(entry.sizeBytes)} · " + when {
+    val bn = isBanglaLocale()
+    val sub = "${LocaleDigits.formatByteSize(entry.sizeBytes, bn)} · " + when {
         entry.onBoth -> stringResource(R.string.files_on_both)
         entry.fetching -> stringResource(R.string.arrivals_fetching)
         entry.origin == ArrivalOrigin.DESK -> stringResource(R.string.arrivals_on_desk_only)

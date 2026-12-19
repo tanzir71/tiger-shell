@@ -39,6 +39,7 @@ import androidx.core.os.LocaleListCompat
 import com.tanziro.tigershell.BuildConfig
 import com.tanziro.tigershell.R
 import com.tanziro.tigershell.desk.DeskFeatureFlags
+import com.tanziro.tigershell.desk.LocaleDigits
 import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.TrackpadSettings
 import com.tanziro.tigershell.link.DeskConnectionState
@@ -52,6 +53,7 @@ import com.tanziro.tigershell.ui.kit.TigerSheet
 import com.tanziro.tigershell.ui.kit.TigerSwitch
 import com.tanziro.tigershell.ui.kit.TigerTile
 import com.tanziro.tigershell.ui.theme.TigerTheme
+import com.tanziro.tigershell.ui.theme.isBanglaLocale
 
 @Composable
 fun SettingsScreen(
@@ -355,12 +357,16 @@ fun SettingsScreen(
                     )
                 },
             )
+            val bn = isBanglaLocale()
             TigerRow(
                 title = stringResource(R.string.desk_version_label),
-                subtitle = stringResource(
-                    R.string.settings_version_detail,
-                    BuildConfig.VERSION_NAME,
-                    BuildConfig.VERSION_CODE,
+                subtitle = LocaleDigits.localize(
+                    stringResource(
+                        R.string.settings_version_detail,
+                        BuildConfig.VERSION_NAME,
+                        BuildConfig.VERSION_CODE,
+                    ),
+                    bn,
                 ),
                 leadingIcon = R.drawable.ic_info,
             )

@@ -46,6 +46,7 @@ import com.tanziro.tigershell.desk.DeskNotice
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.DeskTab
 import com.tanziro.tigershell.desk.FileTransferItem
+import com.tanziro.tigershell.desk.LocaleDigits
 import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.TigerThemeId
 import com.tanziro.tigershell.desk.TrackpadSettings
@@ -67,6 +68,7 @@ import com.tanziro.tigershell.ui.kit.TigerSheet
 import com.tanziro.tigershell.ui.kit.TigerSwitch
 import com.tanziro.tigershell.ui.kit.TigerTile
 import com.tanziro.tigershell.ui.theme.TigerTheme
+import com.tanziro.tigershell.ui.theme.isBanglaLocale
 
 @Composable
 fun TigerShellRoot(
@@ -714,13 +716,17 @@ private fun DeskShell(
                 modifier = Modifier.padding(top = 4.dp),
             )
             TigerTile(modifier = Modifier.fillMaxWidth()) {
+                val bn = isBanglaLocale()
                 val batteryValue = when {
                     deskStatus.batteryPercent == null -> stringResource(R.string.desk_battery_unknown)
-                    deskStatus.batteryCharging -> stringResource(
-                        R.string.desk_battery_charging,
-                        deskStatus.batteryPercent!!,
+                    deskStatus.batteryCharging -> LocaleDigits.localize(
+                        stringResource(R.string.desk_battery_charging, deskStatus.batteryPercent!!),
+                        bn,
                     )
-                    else -> stringResource(R.string.desk_battery_percent, deskStatus.batteryPercent!!)
+                    else -> LocaleDigits.localize(
+                        stringResource(R.string.desk_battery_percent, deskStatus.batteryPercent!!),
+                        bn,
+                    )
                 }
                 StatusLine(
                     label = stringResource(R.string.desk_battery_label),
@@ -745,7 +751,7 @@ private fun DeskShell(
                 Spacer(Modifier.height(10.dp))
                 StatusLine(
                     label = stringResource(R.string.desk_version_label),
-                    value = BuildConfig.VERSION_NAME,
+                    value = LocaleDigits.localize(BuildConfig.VERSION_NAME, bn),
                 )
             }
 

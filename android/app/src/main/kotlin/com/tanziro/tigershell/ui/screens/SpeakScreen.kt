@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.tanziro.tigershell.R
 import com.tanziro.tigershell.desk.DeskStatus
+import com.tanziro.tigershell.desk.LocaleDigits
 import com.tanziro.tigershell.link.DeskConnection
 import com.tanziro.tigershell.ui.kit.TigerButton
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
@@ -67,6 +68,7 @@ import com.tanziro.tigershell.ui.kit.TigerNotice
 import com.tanziro.tigershell.ui.kit.TigerNoticeTone
 import com.tanziro.tigershell.ui.kit.TigerTile
 import com.tanziro.tigershell.ui.theme.TigerTheme
+import com.tanziro.tigershell.ui.theme.isBanglaLocale
 import com.tanziro.tigershell.voice.VoiceRecorder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -341,10 +343,9 @@ fun SpeakScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            val mins = elapsedSec / 60L
-            val secs = elapsedSec % 60L
+            val bn = isBanglaLocale()
             BasicText(
-                text = String.format("%02d:%02d", mins, secs),
+                text = LocaleDigits.formatTimer(elapsedSec, bn),
                 style = TigerTheme.type.mono.copy(color = colours.textSecondary),
             )
 

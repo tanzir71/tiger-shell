@@ -35,7 +35,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.tanziro.tigershell.R
+import com.tanziro.tigershell.desk.LocaleDigits
 import com.tanziro.tigershell.ui.theme.TigerTheme
+import com.tanziro.tigershell.ui.theme.isBanglaLocale
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -112,6 +114,7 @@ fun PinchTextScaleBox(
                 .padding(top = 12.dp, end = 16.dp),
         ) {
             val pct = (textScale * 100f).roundToInt()
+            val bn = isBanglaLocale()
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(16.dp))
@@ -127,7 +130,7 @@ fun PinchTextScaleBox(
                     .padding(horizontal = 12.dp, vertical = 6.dp),
             ) {
                 BasicText(
-                    text = stringResource(R.string.text_scale_percent, pct),
+                    text = LocaleDigits.localize(stringResource(R.string.text_scale_percent, pct), bn),
                     style = TigerTheme.type.label.copy(color = colours.accentBase),
                 )
             }

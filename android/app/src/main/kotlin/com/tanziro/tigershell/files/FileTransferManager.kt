@@ -17,6 +17,7 @@ import androidx.core.content.getSystemService
 import com.tanziro.tigershell.MainActivity
 import com.tanziro.tigershell.R
 import com.tanziro.tigershell.desk.FileTransferItem
+import com.tanziro.tigershell.desk.LocaleDigits
 import com.tanziro.tigershell.desk.TigerArrivedMessage
 import com.tanziro.tigershell.desk.TigerReceiptMessage
 import com.tanziro.tigershell.desk.TigerSmallMessages
@@ -28,6 +29,7 @@ import com.tanziro.tigershell.link.DeskFinder
 import com.tanziro.tigershell.link.FileSendHandle
 import com.tanziro.tigershell.link.LargeFileRequiresWifiException
 import com.tanziro.tigershell.link.kde.NetworkPacket
+import com.tanziro.tigershell.ui.theme.isBanglaLocale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -486,10 +488,11 @@ class FileTransferManager(
             if (isReceiving) R.string.files_notif_receiving else R.string.files_notif_sending,
             filename,
         )
+        val bn = context.isBanglaLocale()
         val builder = NotificationCompat.Builder(context, CHANNEL_PROGRESS)
             .setSmallIcon(R.drawable.ic_tiger_shell)
             .setContentTitle(title)
-            .setContentText("$progress%")
+            .setContentText(LocaleDigits.formatPercent(progress, bn))
             .setProgress(100, progress, progress == 0)
             .setOngoing(true)
             .setSilent(true)
@@ -532,13 +535,14 @@ class FileTransferManager(
         val sharePending = actionBroadcast(TransferActionReceiver.ACTION_SHARE_FILE, 2)
         val deletePending = actionBroadcast(TransferActionReceiver.ACTION_DELETE_FILE, 3)
 
+        val bn = context.isBanglaLocale()
         val notification = NotificationCompat.Builder(context, CHANNEL_RECEIVED)
             .setSmallIcon(R.drawable.ic_tiger_shell)
             .setContentTitle(saved.finalName)
             .setContentText(
                 context.getString(
                     R.string.files_notif_received_sub,
-                    TigerSmallMessages.formatSize(saved.sizeBytes),
+                    LocaleDigits.formatByteSize(saved.sizeBytes, bn),
                 ),
             )
             .setAutoCancel(true)

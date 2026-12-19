@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:48Z",
+ "updated": "2026-12-19T15:53Z",
  "milestones": [
   {
    "id": "A1",
@@ -289,11 +289,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Bangla and English strings in parity, localized digits and units, per-app language persistence, and 1.5x line height",
+     "started": "2026-12-19T15:49Z",
+     "finished": "2026-12-19T15:53Z",
+     "by": "gemini"
     },
     {
      "id": "A5-04",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:53Z",
+   "id": "A5-03",
+   "state": "done",
+   "text": "Bangla and English strings in parity, localized digits and units, per-app language persistence, and 1.5x line height",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:48Z",
    "id": "A5-02",
