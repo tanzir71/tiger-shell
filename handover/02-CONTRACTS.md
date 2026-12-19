@@ -226,6 +226,8 @@ Each phone's `permissions` maps the available `input`, `clipboard`, `files`, `no
 
 The Tiger build adds `kdeconnect_tigervoice`, disabled by default. It takes `tiger-voice-<ms>.ogg` out of the normal share path. Accepted packets arrive in memory as a targeted `org.kde.kdeconnect.device.tigervoice.Recording(ay)` signal on the paired device's object path. No extra packet types.
 
+The voice plugin accepts a single recording up to 16 MiB. `State("speech")` sets `phone: true` during phone dictation. The service verifies the signal owner, live pairing, microphone plugin and screen lock before recognition and again before `Type`. `saydraft transcribe --phone -` takes mono Ogg Opus on standard input. The network-isolated worker checks the decoded duration (five minutes maximum), resamples to 16 kHz and keeps all audio in memory. Ordinary WAV input retains the two-minute limit.
+
 ## Arrivals
 
 `State("arrivals")` gives `items`, `rules`, `kinds` and `text`. Up to 256 entries in private `arrivals.json` under the data folder. Public fields: `id`, `name`, `kind`, `when`, `size`, `sha256`, `source`, `stick`, `phone`, `confirmed`, `canRemove`. `Act("arrivals", "send" | "offer" | "keep" | "open" | "show" | "check", {id})` uses a current entry. `remove` requires `{id, confirmed: true}`, a matching receipt from the connected main phone and an unchanged local file. `rules` takes `{before, rules}` in loadout format. Only the service supplies `{file}` to `arrivals.open`, `arrivals.scan`, `arrivals.trash`.

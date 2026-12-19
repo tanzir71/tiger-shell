@@ -29,6 +29,7 @@ Windows.Window {
     property int seconds: 0
     property int generation: 0
     property bool announced: false
+    property bool phone: false
     function report(action) {
         if (clip) Kit.Theme.act("speech", action, {id: clip})
     }
@@ -37,6 +38,7 @@ Windows.Window {
         Kit.Theme.call("State", ["speech"], function(data) {
             if (serial !== root.generation) return
             root.phase = data.phase || "idle"
+            root.phone = !!data.phone
             if (root.clip !== data.id) root.announced = false
             root.clip = data.id || ""
             if (!["starting", "listening", "writing"].includes(root.phase)) {
@@ -136,7 +138,7 @@ Windows.Window {
                 font.family: Kit.Theme.mono
                 font.pixelSize: Kit.Theme.caption
                 color: Kit.Theme.textSecondary
-                text: "0" + Math.floor(root.seconds / 60) + ":" + String(root.seconds % 60).padStart(2, "0")
+                text: root.phone ? "Phone" : "0" + Math.floor(root.seconds / 60) + ":" + String(root.seconds % 60).padStart(2, "0")
             }
             Rectangle {
                 anchors.verticalCenter: parent.verticalCenter

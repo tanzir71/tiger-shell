@@ -18,6 +18,7 @@ OBJECT = "/io/github/tanzir71/TigerShell"
 MODELS = Path("/usr/share/saydraft/models")
 RATE = 16_000
 LIMIT = 120 * RATE * 2 + 4096
+PHONE_LIMIT = 16 * 1024 * 1024
 
 
 def sentences(samples):
@@ -57,15 +58,52 @@ def load():
     return engine
 
 
-def recognize(engine, payload):
-    import numpy as np
+def phone_pcm(payload):
+    """Decode only mono Opus inside the offline worker. Count decoded samples, not tags."""
+    import av
 
+    pcm = bytearray()
+    convert = av.AudioResampler(format="s16", layout="mono", rate=RATE)
+
+    def append(frame):
+        for block in convert.resample(frame):
+            if len(pcm) + block.samples * 2 > 300 * RATE * 2:
+                raise ValueError("Recording too long.")
+            pcm.extend(block.to_ndarray().tobytes())
+
+    with av.open(io.BytesIO(payload), mode="r", format="ogg") as media:
+        if len(media.streams) != 1 or len(media.streams.audio) != 1:
+            raise ValueError("Expected one voice recording.")
+        stream = media.streams.audio[0]
+        if stream.codec_context.name not in ("opus", "libopus") or stream.codec_context.channels != 1:
+            raise ValueError("Expected mono Opus.")
+        for frame in media.decode(audio=0):
+            if frame.layout.nb_channels != 1:
+                raise ValueError("Expected mono Opus.")
+            append(frame)
+        append(None)
+    if not pcm:
+        raise ValueError("Empty recording.")
+    return pcm
+
+
+def recording(payload):
+    if payload.startswith(b"OggS"):
+        return phone_pcm(payload)
+    if len(payload) > LIMIT:
+        raise ValueError("Recording too long.")
     with wave.open(io.BytesIO(payload), "rb") as source:
         if (source.getnchannels(), source.getsampwidth(), source.getframerate()) != (1, 2, RATE):
             raise ValueError("Use a mono 16 kHz WAV file.")
         frames = source.readframes(RATE * 120 + 1)
     if len(frames) > RATE * 120 * 2:
         raise ValueError("Recording too long.")
+    return frames
+
+
+def recognize(engine, frames):
+    import numpy as np
+
     samples = np.frombuffer(frames, dtype="<i2").astype(np.float32) / 32768.0
     parts = []
     for segment in sentences(samples):
@@ -114,19 +152,20 @@ def serve(private):
                 if uid != os.getuid():
                     continue
                 with stream.makefile("rb") as data:
-                    payload = data.read(LIMIT + 1)
-                if not payload or len(payload) > LIMIT:
+                    payload = data.read(PHONE_LIMIT + 1)
+                if not payload or len(payload) > PHONE_LIMIT:
                     raise ValueError
+                audio = recording(payload)
                 engine = engine or load()
-                result = {"text": recognize(engine, payload)}
+                result = {"text": recognize(engine, audio)}
             except FileNotFoundError:
                 result = {"error": "Install the local SayDraft model first."}
             except (EOFError, ValueError, wave.Error):
-                result = {"error": "Choose a mono 16 kHz, 16-bit WAV recording up to two minutes long."}
+                result = {"error": "Use a mono 16 kHz WAV up to two minutes or phone audio up to five minutes."}
             except Exception:
                 result = {"error": "SayDraft could not read this recording. Check the speech packages."}
             finally:
-                payload = None
+                payload = audio = None
             try:
                 stream.sendall(json.dumps(result, ensure_ascii=False).encode())
             except OSError:
@@ -135,20 +174,21 @@ def serve(private):
                 result = None
 
 
-def transcribe(file):
+def transcribe(file, phone=False):
+    limit = PHONE_LIMIT if phone else LIMIT
     if str(file) == "-":
-        audio = sys.stdin.buffer.read(LIMIT + 1)
+        audio = sys.stdin.buffer.read(limit + 1)
     else:
         with file.open("rb") as source:
-            audio = source.read(LIMIT + 1)
-    if not audio or len(audio) > LIMIT:
-        raise ValueError("Choose a recording up to two minutes long.")
+            audio = source.read(limit + 1)
+    if not audio or len(audio) > limit or phone != audio.startswith(b"OggS"):
+        raise ValueError("Check the recording format and length.")
     runtime = os.environ.get("XDG_RUNTIME_DIR", "")
     if not os.path.isabs(runtime):
         raise RuntimeError("Sign in to Plasma first.")
     subprocess.run(["/usr/bin/systemctl", "--user", "start", "saydraft.socket"], check=True, timeout=10)
     with socket.socket(socket.AF_UNIX) as stream:
-        stream.settimeout(120)
+        stream.settimeout(300 if phone else 120)
         stream.connect(str(Path(runtime) / "saydraft.sock"))
         stream.sendall(audio)
         stream.shutdown(socket.SHUT_WR)
@@ -194,11 +234,14 @@ def main(argv):
         return serve(len(argv) == 2)
     parser = argparse.ArgumentParser(prog="saydraft", description="Dictate locally. Meeting capture is unavailable on Linux.")
     parser.add_argument("action", choices=["type", "transcribe"])
+    parser.add_argument("--phone", action="store_true", help="Read a short mono Ogg Opus recording from standard input")
     parser.add_argument("file", type=Path, help="16-bit mono 16 kHz WAV, or - for standard input")
     args = parser.parse_args(argv)
+    if args.phone and (args.action != "transcribe" or str(args.file) != "-"):
+        parser.error("Use saydraft transcribe --phone -")
     try:
         if args.action == "transcribe":
-            sys.stdout.buffer.write((transcribe(args.file) + "\n").encode())
+            sys.stdout.buffer.write((transcribe(args.file, args.phone) + "\n").encode())
         else:
             asyncio.run(type_recording(args.file))
         return 0

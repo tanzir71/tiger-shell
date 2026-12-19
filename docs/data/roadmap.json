@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T16:39Z",
+ "updated": "2026-12-19T16:40Z",
  "milestones": [
   {
    "id": "M0",
@@ -684,11 +684,11 @@
       "phone",
       "reports"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Dictate from a paired phone with SayDraft, cancel with Escape and keep recordings out of Downloads",
+     "started": "2026-12-19T16:39Z",
+     "finished": "2026-12-19T16:40Z",
+     "by": "codex"
     },
     {
      "id": "M7-05",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T16:40Z",
+   "id": "M7-04",
+   "state": "done",
+   "text": "Dictate from a paired phone with SayDraft, cancel with Escape and keep recordings out of Downloads",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T16:39Z",
    "id": "M7-03",

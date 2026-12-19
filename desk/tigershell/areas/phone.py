@@ -188,6 +188,8 @@ async def _pairing(action, data, args):
             settings.write_private(_MAIN, key + "\n")
             return "Main phone saved."
         await _call(path, DEVICE, "unpair")
+        if "speech" in _host.areas.modules:
+            _host.areas.modules["speech"].revoke(key)
         if _remembered() == key:
             _MAIN.unlink(missing_ok=True)
         return "Phone forgotten."
@@ -220,6 +222,8 @@ async def _permission(data, args):
     path = _path(phone["id"])
     plugin = "kdeconnect_" + PLUGINS[name]
     await _call(path, DEVICE, "setPluginEnabled", "sb", [plugin, enabled])
+    if name == "microphone" and not enabled and "speech" in _host.areas.modules:
+        _host.areas.modules["speech"].revoke(phone["id"])
     if await _call(path, DEVICE, "isPluginEnabled", "s", [plugin]) is not enabled:
         raise ControlError("KDE Connect could not save that setting.", 1)
     return "Saved"
