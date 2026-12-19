@@ -131,8 +131,8 @@
      "summary": "Layouts for small screens.",
      "effort": "S",
      "feature": [],
-     "status": "done",
-     "note": "Phone layouts bring the part of each screen you are reading about into view",
+     "status": "tested",
+     "note": "Checked 38 pages at 14 widths from 320 to 1920 pixels with no horizontal page overflow.",
      "started": "2026-12-19T14:12Z",
      "finished": "2026-12-19T14:14Z",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:25Z",
+   "id": "M1-08",
+   "state": "tested",
+   "text": "Checked 38 pages at 14 widths from 320 to 1920 pixels with no horizontal page overflow.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:25Z",
    "id": "M1-07",
