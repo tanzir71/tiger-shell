@@ -113,4 +113,14 @@
     <string name="desk_connection_bluetooth">Bluetooth</string>
     <string name="desk_connection_both">Wi-Fi and Bluetooth</string>
     <string name="desk_wifi_only_notice">This desk uses Wi-Fi only</string>
+
+    <!-- Stay connected (A1-05) -->
+    <string name="service_channel_name">Desk connection</string>
+    <string name="service_channel_desc">Quiet notice while your desk is in reach</string>
+    <string name="service_looking_for_desk">Waiting for your desk</string>
+    <string name="bg_restricted_title">This phone may stop the link</string>
+    <string name="bg_restricted_body">Your phone\'s battery saver can close Tiger Shell when the screen turns off. Allow unrestricted battery use to keep the link steady.</string>
+    <string name="bg_open_settings">Open battery settings</string>
+    <string name="setting_start_on_boot">Start after restart</string>
+    <string name="setting_start_on_boot_sub">Reconnect when this phone turns back on</string>
 </resources>

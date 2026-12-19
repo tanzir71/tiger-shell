@@ -26,6 +26,8 @@ import com.tanziro.tigershell.desk.TransportKind
 import com.tanziro.tigershell.link.BluetoothPermissions
 import com.tanziro.tigershell.link.LocalNetworkPermission
 import com.tanziro.tigershell.link.kde.PairingHandler
+import com.tanziro.tigershell.service.BackgroundHelper
+import com.tanziro.tigershell.service.DeskLinkService
 import com.tanziro.tigershell.ui.screens.FindDeskScreen
 import com.tanziro.tigershell.ui.screens.TigerShellRoot
 import com.tanziro.tigershell.ui.theme.TigerTheme
@@ -46,6 +48,7 @@ class MainActivity : AppCompatActivity() {
                 initialValue = ThemeSelection.FOLLOW_DESK,
             )
             val textScale by themeRepo.textScale.collectAsStateWithLifecycle(initialValue = 1f)
+            val startOnBoot by themeRepo.startOnBoot.collectAsStateWithLifecycle(initialValue = false)
             val desks by deskFinder.desks.collectAsStateWithLifecycle()
             val deskIsWifiOnly by deskFinder.deskIsWifiOnly.collectAsStateWithLifecycle()
             val scope = rememberCoroutineScope()
@@ -76,9 +79,15 @@ class MainActivity : AppCompatActivity() {
 
             LaunchedEffect(Unit) {
                 deskFinder.start()
+                BackgroundHelper.observeCompanionPresenceIfAssociated(this@MainActivity)
             }
 
             val activeDesk = desks.firstOrNull { it.isPaired && it.isReachable }
+            LaunchedEffect(activeDesk?.deviceId) {
+                if (activeDesk != null) {
+                    DeskLinkService.start(this@MainActivity)
+                }
+            }
             var showFindDesk by rememberSaveable { mutableStateOf(activeDesk == null) }
             var manuallyOpenedFindDesk by rememberSaveable { mutableStateOf(false) }
 
@@ -163,6 +172,12 @@ class MainActivity : AppCompatActivity() {
                         needsBluetoothPermission = needsBluetooth,
                         onRequestBluetoothPermission = requestBluetooth,
                         deskIsWifiOnly = deskIsWifiOnly,
+                        isBackgroundRestricted = BackgroundHelper.isBackgroundRestricted(this@MainActivity),
+                        onOpenBatterySettings = { BackgroundHelper.openBatterySettings(this@MainActivity) },
+                        startOnBoot = startOnBoot,
+                        onSetStartOnBoot = { enabled ->
+                            scope.launch { themeRepo.setStartOnBoot(enabled) }
+                        },
                         onOpenFindDesk = {
                             manuallyOpenedFindDesk = true
                             showFindDesk = true

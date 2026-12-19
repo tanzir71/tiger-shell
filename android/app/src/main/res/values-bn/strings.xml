@@ -113,4 +113,14 @@
     <string name="desk_connection_bluetooth">ব্লুটুথ</string>
     <string name="desk_connection_both">ওয়াই-ফাই ও ব্লুটুথ</string>
     <string name="desk_wifi_only_notice">এই ডেস্ক শুধু ওয়াই-ফাই ব্যবহার করে</string>
+
+    <!-- Stay connected (A1-05) -->
+    <string name="service_channel_name">ডেস্ক সংযোগ</string>
+    <string name="service_channel_desc">ডেস্ক কাছাকাছি থাকলে নীরব বার্তা দেখায়</string>
+    <string name="service_looking_for_desk">ডেস্কের অপেক্ষায়</string>
+    <string name="bg_restricted_title">ফোনটি ব্যাকগ্রাউন্ডে সংযোগ বন্ধ করে দিতে পারে</string>
+    <string name="bg_restricted_body">স্ক্রিন বন্ধ হলে ব্যাটারি সেভার টাইগার শেল বন্ধ করতে পারে। সংযোগ স্থির রাখতে ব্যাটারি সেটিংসে অনুমতি দিন।</string>
+    <string name="bg_open_settings">ব্যাটারি সেটিংস খুলুন</string>
+    <string name="setting_start_on_boot">রিস্টার্টের পর চালু করুন</string>
+    <string name="setting_start_on_boot_sub">ফোন আবার চালু হলে নিজেই যুক্ত হবে</string>
 </resources>

@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:02Z",
+ "updated": "2026-12-19T15:05Z",
  "milestones": [
   {
    "id": "A1",
@@ -77,11 +77,11 @@
       "phone",
       "connections"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Foreground connectedDevice service with 10-minute idle stop, companion presence, opt-in boot start, and battery guidance",
+     "started": "2026-12-19T15:02Z",
+     "finished": "2026-12-19T15:05Z",
+     "by": "gemini"
     }
    ]
   },
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:05Z",
+   "id": "A1-05",
+   "state": "done",
+   "text": "Foreground connectedDevice service with 10-minute idle stop, companion presence, opt-in boot start, and battery guidance",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:02Z",
    "id": "A1-04",

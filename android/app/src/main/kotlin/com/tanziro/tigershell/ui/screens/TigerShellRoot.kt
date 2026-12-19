@@ -51,6 +51,7 @@ import com.tanziro.tigershell.ui.kit.TigerKey
 import com.tanziro.tigershell.ui.kit.TigerNotice
 import com.tanziro.tigershell.ui.kit.TigerNoticeTone
 import com.tanziro.tigershell.ui.kit.TigerRow
+import com.tanziro.tigershell.ui.kit.TigerSwitch
 import com.tanziro.tigershell.ui.kit.TigerTile
 import com.tanziro.tigershell.ui.theme.TigerTheme
 
@@ -63,6 +64,10 @@ fun TigerShellRoot(
     needsBluetoothPermission: Boolean = false,
     onRequestBluetoothPermission: () -> Unit = {},
     deskIsWifiOnly: Boolean = false,
+    isBackgroundRestricted: Boolean = false,
+    onOpenBatterySettings: () -> Unit = {},
+    startOnBoot: Boolean = false,
+    onSetStartOnBoot: (Boolean) -> Unit = {},
     onOpenFindDesk: () -> Unit = {},
     onSelectTheme: (ThemeSelection) -> Unit,
 ) {
@@ -92,6 +97,10 @@ fun TigerShellRoot(
                     needsBluetoothPermission = needsBluetoothPermission,
                     onRequestBluetoothPermission = onRequestBluetoothPermission,
                     deskIsWifiOnly = deskIsWifiOnly,
+                    isBackgroundRestricted = isBackgroundRestricted,
+                    onOpenBatterySettings = onOpenBatterySettings,
+                    startOnBoot = startOnBoot,
+                    onSetStartOnBoot = onSetStartOnBoot,
                     onOpenFindDesk = onOpenFindDesk,
                     onSelectTheme = onSelectTheme,
                 )
@@ -331,6 +340,10 @@ private fun DeskShell(
     needsBluetoothPermission: Boolean,
     onRequestBluetoothPermission: () -> Unit,
     deskIsWifiOnly: Boolean,
+    isBackgroundRestricted: Boolean,
+    onOpenBatterySettings: () -> Unit,
+    startOnBoot: Boolean,
+    onSetStartOnBoot: (Boolean) -> Unit,
     onOpenFindDesk: () -> Unit,
     onSelectTheme: (ThemeSelection) -> Unit,
 ) {
@@ -404,6 +417,21 @@ private fun DeskShell(
                 )
             }
 
+            if (isBackgroundRestricted && deskStatus.isConnected) {
+                TigerNotice(
+                    title = stringResource(R.string.bg_restricted_title),
+                    body = stringResource(R.string.bg_restricted_body),
+                    tone = TigerNoticeTone.Warn,
+                    actions = {
+                        TigerButton(
+                            text = stringResource(R.string.bg_open_settings),
+                            onClick = onOpenBatterySettings,
+                            style = TigerButtonStyle.Quiet,
+                        )
+                    },
+                )
+            }
+
             if (!deskStatus.isConnected) {
                 TigerNotice(
                     title = stringResource(R.string.desk_pair_notice_title),
@@ -459,6 +487,19 @@ private fun DeskShell(
                     value = BuildConfig.VERSION_NAME,
                 )
             }
+
+            TigerRow(
+                title = stringResource(R.string.setting_start_on_boot),
+                subtitle = stringResource(R.string.setting_start_on_boot_sub),
+                leadingIcon = R.drawable.ic_power,
+                onClick = { onSetStartOnBoot(!startOnBoot) },
+                trailing = {
+                    TigerSwitch(
+                        checked = startOnBoot,
+                        onCheckedChange = onSetStartOnBoot,
+                    )
+                },
+            )
 
             BasicText(
                 text = stringResource(R.string.theme_section_title),
