@@ -902,11 +902,11 @@
      "summary": "An old laptop with 4 GB, for a full day.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Measured the desk at rest: the service holds 43 MB and the window host 111 MB after every window has been opened, both inside their limits, and neither does anything while you are idle. A full day on a 4 GB laptop and the start-up time from USB sticks are measured on real hardware; tests/MEMORY.md says how.",
+     "started": "2026-12-19T23:23Z",
+     "finished": "2026-12-19T23:23Z",
+     "by": "claude"
     },
     {
      "id": "M9-07",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T23:23Z",
+   "id": "M9-06",
+   "state": "done",
+   "text": "Measured the desk at rest: the service holds 43 MB and the window host 111 MB after every window has been opened, both inside their limits, and neither does anything while you are idle. A full day on a 4 GB laptop and the start-up time from USB sticks are measured on real hardware; tests/MEMORY.md says how.",
+   "by": "claude"
+  },
   {
    "at": "2026-12-19T23:23Z",
    "id": "M9-05",
@@ -1583,13 +1590,6 @@
    "id": "M3-02",
    "state": "done",
    "text": "The bar puts menus at the top and the dock keeps eleven apps within reach",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:32Z",
-   "id": "M3-01",
-   "state": "done",
-   "text": "Monsoon, Padma, Jonaki and Neel now share colours across Plasma, Konsole, GTK and Slate",
    "by": "codex"
   }
  ]

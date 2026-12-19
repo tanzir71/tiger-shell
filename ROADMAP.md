@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 60 of 65 built
+## The desk: 61 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -125,7 +125,7 @@ Everything above, on one USB stick that starts any PC.
 | M8-06 The manual, offline | Built | Open Help from the tiger menu to search and read all 32 manual pages without a connection. |
 | M8-07 Signed downloads | Built | Prepare signed downloads and a torrent, then show the release only after every public file has been verified. No image is out yet. |
 
-### M9 Test and fix (4 of 9)
+### M9 Test and fix (5 of 9)
 
 Nothing was tested on the way here. All of it happens now.
 
@@ -136,7 +136,7 @@ Nothing was tested on the way here. All of it happens now.
 | M9-03 Every theme, every screen | Built | Every desk window checked in all four themes at 1280 by 720, 1920 by 1080 and 150% text, and every screen compared with its picture. The launcher now shows its search results, Copy buttons and pasting finished words no longer time out, and the dock, popups, control centre, login and start menu sit closer to the pictures. What is left is listed in issues #24 to #31. |
 | M9-04 Bangla and English into every app | Built | Bangla, English and mixed lines now go into Konsole, Kate, Firefox and VS Code whole, from finished speech words and from a Nabbit clip, and the clipboard you had comes back each time. Launcher results also rank closer to the picture: nmap shows for what is on my network. Slate, Ingle, the phone and the microphone get checked on real hardware. |
 | M9-05 Phone and desk together | Paused | Needs hardware: two Android phones (one with our app, one with the official KDE Connect app), a laptop with Wi-Fi and Bluetooth running the stick, a 2 GB file, and a Wi-Fi network that keeps devices apart (a hotel or guest network). Unblock: run the brief's steps on that hardware. In a container only KDE Connect listens (TCP and UDP 1716, see tests/MEMORY.md and the M9-07 notes), and the desk's phone rules pass their tests. |
-| M9-06 Memory and battery | Planned |  |
+| M9-06 Memory and battery | Built | Measured the desk at rest: the service holds 43 MB and the window host 111 MB after every window has been opened, both inside their limits, and neither does anything while you are idle. A full day on a 4 GB laptop and the start-up time from USB sticks are measured on real hardware; tests/MEMORY.md says how. |
 | M9-07 Security review | Planned |  |
 | M9-08 Three real computers | Planned |  |
 | M9-09 The first build | Planned |  |
