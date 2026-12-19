@@ -83,8 +83,8 @@
      "summary": "Reads the same file the builders work from.",
      "effort": "S",
      "feature": [],
-     "status": "done",
-     "note": "Roadmap links open each milestone and highlight where you are",
+     "status": "tested",
+     "note": "All 13 contents links opened their sections and no progress label was clipped at 1100 pixels.",
      "started": "2026-12-19T14:07Z",
      "finished": "2026-12-19T14:07Z",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:25Z",
+   "id": "M1-04",
+   "state": "tested",
+   "text": "All 13 contents links opened their sections and no progress label was clipped at 1100 pixels.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:25Z",
    "id": "M1-03",
