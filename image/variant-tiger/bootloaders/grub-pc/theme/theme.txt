@@ -12,6 +12,81 @@ terminal-font: "Geist Regular 14"
     file = "tiger.png"
 }
 
+# GRUB draws the last component first, so the labels come before the menu to stay on top of its rows.
+
++ label {
+    left = 50%-182
+    top = 50%-84
+    width = 392
+    height = 18
+    text = "Everything you saved, locked with your passphrase."
+    font = "Geist Regular 12"
+    color = "#9EA3AA"
+}
++ label {
+    left = 50%-182
+    top = 50%-12
+    width = 392
+    height = 18
+    text = "Runs in memory. Forgets everything when you shut down."
+    font = "Geist Regular 12"
+    color = "#9EA3AA"
+}
++ label {
+    left = 50%-182
+    top = 50%+60
+    width = 392
+    height = 18
+    text = "For evidence. Never opens the drives of this computer."
+    font = "Geist Regular 12"
+    color = "#9EA3AA"
+}
++ label {
+    left = 50%-182
+    top = 50%+132
+    width = 392
+    height = 18
+    text = "Other Kali start options and utilities"
+    font = "Geist Regular 12"
+    color = "#9EA3AA"
+}
++ label {
+    id = "__timeout__"
+    left = 0
+    top = 50%+184
+    width = 100%
+    height = 20
+    align = "center"
+    text = "Starts My desk in %d seconds. Use the arrow keys to change."
+    font = "Geist Regular 12"
+    color = "#D9DDE1"
+}
++ image {
+    left = 50%-62
+    top = 100%-53
+    width = 20
+    height = 18
+    file = "key.png"
+}
++ label {
+    left = 50%-62
+    top = 100%-53
+    width = 20
+    height = 18
+    align = "center"
+    text = "E"
+    font = "Geist Regular 12"
+    color = "#D9DDE1"
+}
++ label {
+    left = 50%-34
+    top = 100%-53
+    width = 200
+    height = 18
+    text = "Edit how it starts"
+    font = "Geist Regular 12"
+    color = "#9EA3AA"
+}
 + boot_menu {
     left = 50%-230
     top = 50%-118
@@ -29,52 +104,4 @@ terminal-font: "Geist Regular 14"
     item_pixmap_style = "row_*.png"
     selected_item_pixmap_style = "focus_*.png"
     scrollbar = false
-}
-
-+ label {
-    left = 50%-182
-    top = 50%-84
-    width = 392
-    height = 18
-    text = "Opens your saved work. Asks for your passphrase"
-    font = "Geist Regular 12"
-    color = "#B9BEC5"
-}
-+ label {
-    left = 50%-182
-    top = 50%-12
-    width = 392
-    height = 18
-    text = "Nothing is saved. Good for a borrowed computer"
-    font = "Geist Regular 12"
-    color = "#B9BEC5"
-}
-+ label {
-    left = 50%-182
-    top = 50%+60
-    width = 392
-    height = 18
-    text = "Never opens this computer's own drives"
-    font = "Geist Regular 12"
-    color = "#B9BEC5"
-}
-+ label {
-    left = 50%-182
-    top = 50%+132
-    width = 392
-    height = 18
-    text = "Other Kali start options and utilities"
-    font = "Geist Regular 12"
-    color = "#B9BEC5"
-}
-+ label {
-    id = "__timeout__"
-    left = 0
-    top = 50%+184
-    width = 100%
-    height = 20
-    align = "center"
-    text = "Starts My desk in %d seconds. Use the arrow keys to change."
-    font = "Geist Regular 12"
-    color = "#D9DDE1"
 }

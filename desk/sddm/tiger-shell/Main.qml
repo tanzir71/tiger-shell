@@ -10,7 +10,7 @@ Rectangle {
     property date now: new Date()
     property bool signingIn: false
     property string failure: ""
-    readonly property int size: Math.max(13, Math.round(metrics.height * 0.8))
+    // Body text 13 and the date 15 at the default font, as 6.2; larger with a larger font.
     FontMetrics { id: metrics; font.family: "Geist" }
     Timer {
         interval: Math.max(1000, (60 - root.now.getSeconds()) * 1000)
@@ -60,12 +60,13 @@ Rectangle {
     Column {
         anchors.horizontalCenter: parent.horizontalCenter
         y: parent.height * 0.13
+        spacing: -8
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             text: Qt.formatTime(root.now, "HH:mm")
             color: config.Text
             font.family: "Geist"
-            font.pixelSize: Math.min(68, root.height * 0.08)
+            font.pixelSize: Math.min(64, root.height * 0.08)
             font.weight: Font.DemiBold
         }
         Text {
@@ -91,6 +92,23 @@ Rectangle {
         palette.button: config.Raised
         palette.highlight: config.Accent
         palette.highlightedText: config.OnAccent
+        indicator: Canvas {
+            x: choice.width - width - 10
+            y: (choice.height - height) / 2
+            width: 8
+            height: 5
+            onPaint: {
+                const g = getContext("2d")
+                g.clearRect(0, 0, width, height)
+                g.strokeStyle = config.Secondary
+                g.lineWidth = 1.5
+                g.beginPath()
+                g.moveTo(.75, .75)
+                g.lineTo(width / 2, height - .75)
+                g.lineTo(width - .75, .75)
+                g.stroke()
+            }
+        }
         background: Rectangle {
             radius: 6
             color: choice.activeFocus ? config.Raised : config.Surface
@@ -108,13 +126,15 @@ Rectangle {
     ColumnLayout {
         width: Math.min(root.width - 48, Math.max(300, root.size * 21))
         anchors.horizontalCenter: parent.horizontalCenter
-        y: Math.max(root.height * 0.35, Math.min(root.height * 0.81 - field.height - account.height - 8,
+        y: Math.max(root.height * 0.35, Math.min(root.height * 0.81 - field.height - (account.visible ? account.height + 8 : 0),
                                               root.height - height - choices.height - 44))
         spacing: 8
         enabled: !root.signingIn
+        // One person on the stick: their name goes in the field, so the screen shows one field as 6.2.
         Choice {
             id: account
             Layout.fillWidth: true
+            visible: userModel.count !== 1
             Accessible.name: "User name"
             model: userModel
             textRole: "name"
@@ -135,7 +155,7 @@ Rectangle {
                 anchors.right: enter.left
                 anchors.verticalCenter: parent.verticalCenter
                 leftPadding: 14
-                placeholderText: "Passphrase"
+                placeholderText: account.visible || !account.editText ? "Passphrase" : "Passphrase for " + account.editText
                 Accessible.name: placeholderText
                 placeholderTextColor: config.Secondary
                 color: config.Text
@@ -198,7 +218,7 @@ Rectangle {
             model: sessionModel
             textRole: "name"
             valueRole: "file"
-            KeyNavigation.tab: layout.visible ? layout : account
+            KeyNavigation.tab: layout.visible ? layout : account.visible ? account : passphrase
         }
         Choice {
             id: layout
@@ -210,7 +230,7 @@ Rectangle {
             textRole: "longName"
             currentIndex: keyboard.currentLayout
             onActivated: index => keyboard.currentLayout = index
-            KeyNavigation.tab: account
+            KeyNavigation.tab: account.visible ? account : passphrase
         }
     }
 }

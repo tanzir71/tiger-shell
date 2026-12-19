@@ -26,6 +26,18 @@ from tigershell.cli import Request, encode, invoke, parse  # noqa: E402
 THEMES = ("monsoon", "padma", "jonaki", "neel")
 WINDOWS = ("launcher", "look", "xray", "capture", "toolbox", "cheats", "phone", "arrivals", "watch", "stick",
            "welcome", "networks")
+# Windows in the state a picture shows: the name for the file, the window, what to run after it opens,
+# words to type into its first field, and what to run after typing.
+STATES = (
+    ("launcher-query", "launcher", "", "who is on my network", "launcher.search()"),
+    ("toolbox-find", "toolbox", "toolbox.browse('', false)", "find pages my site doesn't link to",
+     "toolbox.search(false)"),
+    ("toolbox-tool", "toolbox", "toolbox.openLesson('ffuf')", "", ""),
+    ("toolbox-path", "toolbox", "toolbox.openPath()", "", ""),
+    ("toolbox-recipe", "toolbox", "toolbox.openRecipe('see-what-a-device-offers')", "", ""),
+    ("phone-pair", "phone", "phone.pair()", "", ""),
+    ("speak", "speak", "speak.phase = 'listening'; speak.seconds = 6; speak.levels = [.2, .5, .8, .4, .9, .3, .6, .7, .2, .5, .8, .3, .6, .4, .7, .2, .5, .3]; speak.show()", "", ""),
+)
 
 
 def luminance(colour):
@@ -122,7 +134,8 @@ def inspect(window, image):
             findings.append({"kind": "cut off", "text": short})
         colour = QColor(item.property("color"))
         behind = background(image, box, ratio_px)
-        if behind is None:
+        # Commands colour each part inside the text, so the item's own colour says nothing.
+        if behind is None or "<font color=" in text:
             continue
         alpha = colour.alphaF() * opacity(item)
         front = tuple(round(f * alpha + b * (1 - alpha)) for f, b in
@@ -196,6 +209,37 @@ def main():
             image = shown[0].grabWindow()
             image.save(str(out / f"{key}.png"))
             report[key] = inspect(shown[0], image)
+        for state, name, opened, words, typed in STATES:
+            key = f"{label}-{size}-{theme}-{state}"
+            for other in WINDOWS:
+                script(f"{other}.hide()")
+            wait(.4)
+            before = {pointer(w) for w in app.allWindows() if w.isVisible()}
+            script(f"if (typeof {name}.toggle === 'function') {name}.toggle()")
+            wait(1.5)
+            if opened:
+                script(opened)
+                wait(1.5)
+            shown = [w for w in app.allWindows() if w.isVisible() and pointer(w) not in before
+                     and hasattr(w, "grabWindow")]
+            if len(shown) != 1:
+                report[key] = [{"kind": "did not open", "new": [w.title() for w in shown]}]
+                continue
+            if words:
+                field = next((i for i in walk(shown[0].contentItem())
+                              if i.inherits("QQuickTextInput") and i.isVisible()), None)
+                if field is None:
+                    report[key] = [{"kind": "no field to type into"}]
+                    continue
+                field.setProperty("text", words)
+                script(typed)
+                wait(2.5)
+            image = shown[0].grabWindow()
+            image.save(str(out / f"{key}.png"))
+            report[key] = inspect(shown[0], image)
+            script(f"{name}.hide()")
+        # Windows keep the page they last showed; the next theme's plain pictures start from the first page.
+        script("toolbox.page = 'catalogue'; toolbox.learning = true; toolbox.job = ''; phone.choosing = false")
     (out / f"{label}-{size}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n",
                                               encoding="utf-8")
     font = app.font()

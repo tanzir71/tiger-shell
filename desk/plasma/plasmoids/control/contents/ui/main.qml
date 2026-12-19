@@ -175,18 +175,19 @@ PlasmoidItem {
         // for floating popups, so the popup is asked directly.
         readonly property var popup: Window.window
         onPopupChanged: if (popup && popup.margin !== undefined) popup.margin = 8
-        Layout.preferredWidth: Math.round(372 * desk.scale)
+        Layout.preferredWidth: Math.round(356 * desk.scale)
         Layout.preferredHeight: Math.min(contentHeight, Screen.height - 110)
         contentWidth: width
-        contentHeight: column.implicitHeight + 28
+        contentHeight: column.implicitHeight + 12
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         C.ScrollBar.vertical: C.ScrollBar {}
         ColumnLayout {
             id: column
-            x: 14
-            y: 14
-            width: view.width - 28
+            // With Plasma's 10 px frame, 12 from the popup's edge to the cards, as in 4.3.
+            x: 6
+            y: 6
+            width: view.width - 12
             spacing: 10
             GridLayout {
                 columns: 2

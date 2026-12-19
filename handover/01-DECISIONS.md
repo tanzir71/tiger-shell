@@ -22,6 +22,7 @@ A live USB stick that starts any 64-bit PC into Kali Linux with a friendlier des
 | Slate's licence | None needed. It is the owner's own app, and it ships |
 | Phone link | The KDE Connect protocol, over Wi-Fi and Bluetooth, with our own Android app. The official KDE Connect app also works with the desk |
 | Text from the phone or from speech | Goes to the clipboard, then the desk presses paste. This is the only way that keeps Bangla and swiped words whole today |
+| The Phone window once paired | Browses the phone in four tabs, Photos, Files, Messages and Notices, with the transfers and a drop zone, as picture 7.1. Arrivals becomes a tab there too. Pairing shows no QR code until the phone app and the desk agree what it holds (issue #25) |
 | Where the image lives | Outside Git, on Cloudflare R2, with a torrent. Fingerprints and signature are on GitHub releases |
 | Accounts, analytics, crash reports | None, on the site, the desk or the phone |
 | Website | Plain HTML, CSS and JavaScript in `docs/`. No framework, no build step, no outside fonts or scripts |

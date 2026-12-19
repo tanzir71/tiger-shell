@@ -14,7 +14,7 @@ from . import paths
 from .controls import ControlError, Controls
 
 KINDS = ("Recipe", "Tool", "App", "Setting", "Cheat-sheet", "Sheet", "File")
-STOP = frozenset("what is my the a an how do i to on".split())
+STOP = frozenset("what who is are there my the a an how do i to on".split())
 _ID = re.compile(r"[a-zA-Z0-9_.+-]+")
 _PLACES = (Path("/usr/share/applications"), Path("/usr/local/share/applications"),
            paths.STATE.parent / "applications", paths.SHARE / "apps")

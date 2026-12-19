@@ -2,6 +2,7 @@
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 
 from PIL import Image, ImageChops, ImageDraw
 from PySide6.QtGui import QImage, QPainter
@@ -56,15 +57,19 @@ def rounded(image):
 
 
 def brand(size):
-    """The 16-pixel tiger from the website, scaled by whole pixels and centred so it stays sharp."""
-    renderer = QSvgRenderer(str(HERE.parent.parent / "docs/assets/brand/tiger-shell.svg"))
-    if not renderer.isValid():
+    """The 16-pixel tiger from the website, scaled by whole pixels and centred so it stays sharp.
+
+    Drawn from the SVG's squares rather than rendered: the file moves them half a pixel down, and Qt ignores
+    crispEdges, so a render smears every row over two at partial opacity."""
+    svg = (HERE.parent.parent / "docs/assets/brand/tiger-shell.svg").read_text(encoding="utf-8")
+    squares = re.findall(r'<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" fill="(#[0-9A-Fa-f]{6})"/>', svg)
+    if not squares or len(squares) != svg.count("<rect "):
         raise ValueError("Check docs/assets/brand/tiger-shell.svg")
-    canvas = QImage(16, 16, QImage.Format.Format_RGBA8888)
-    canvas.fill(0)
-    with QPainter(canvas) as painter:
-        renderer.render(painter)
-    mark = Image.frombytes("RGBA", (16, 16), bytes(canvas.constBits()))
+    mark = Image.new("RGBA", (16, 16))
+    draw = ImageDraw.Draw(mark)
+    for x, y, width, height, fill in squares:
+        x, y, width, height = int(x), int(y), int(width), int(height)
+        draw.rectangle((x, y, x + width - 1, y + height - 1), fill=fill)
     step = max(1, size // 16) * 16
     image = Image.new("RGBA", (size, size))
     image.paste(mark.resize((step, step), Image.Resampling.NEAREST), ((size - step) // 2, (size - step) // 2))
@@ -107,7 +112,9 @@ def build(name, parent, colour):
     root = HERE / name
     folders = {size: f"{size}x{size}/apps" for size in SIZES}
     places = {size: f"{size}x{size}/places" for size in PLACE_SIZES}
-    index = ["[Icon Theme]", f"Name={name}", f"Inherits={parent},hicolor",
+    # Apps recolour ColorScheme-Text in our glyphs with their own palette only when the theme says so. Without
+    # it each glyph keeps the colour in its file, and apps that pick up a theme change late show the wrong set.
+    index = ["[Icon Theme]", f"Name={name}", f"Inherits={parent},hicolor", "FollowsColorScheme=true",
              "Directories=" + ",".join([*folders.values(), *places.values(), GLYPHS])]
     for size, folder in folders.items():
         (root / folder).mkdir(parents=True, exist_ok=True)

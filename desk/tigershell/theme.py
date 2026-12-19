@@ -171,6 +171,23 @@ def _terminals(name):
             continue
 
 
+def _konsoles(name, ours):
+    """Konsole reads DefaultProfile for new windows only. Move open sessions that use one of our profiles."""
+    services = run(["qdbus6"])
+    if not services.ok:
+        return services
+    for service in services.output.split():
+        if not re.fullmatch(r"org\.kde\.konsole(-[0-9]+)?", service):
+            continue
+        objects = run(["qdbus6", service])
+        for path in objects.output.split() if objects.ok else ():
+            if not re.fullmatch(r"/Sessions/[0-9]+", path):
+                continue
+            current = run(["qdbus6", service, path, "org.kde.konsole.Session.profile"])
+            if current.ok and current.output.strip() in ours - {name}:
+                run(["qdbus6", service, path, "org.kde.konsole.Session.setProfile", name])
+
+
 def _config(file, groups, key, value):
     argv = ["kwriteconfig6", "--notify", "--file", file]
     for group in groups:
@@ -249,6 +266,7 @@ def _apply(action, choice, login):
             step("Window manager", run, ["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
             step("New terminals", _config, "konsolerc", ["Desktop Entry"], "DefaultProfile", name + ".profile")
             step("Open terminals", _terminals, name)
+            step("Open terminals", _konsoles, name, {item.name for item in available.values()})
             for version in ("gtk-3.0", "gtk-4.0"):
                 step(version, _gtk, theme, version)
             step("Slate", lambda: settings.write_private(paths.CONFIG / "slate.css",

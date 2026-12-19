@@ -133,7 +133,7 @@ Nothing was tested on the way here. All of it happens now.
 |---|---|---|
 | M9-01 The website, everywhere | Tested | Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali. |
 | M9-02 The desk on real Kali | Built | Tested on Kali with Plasma: install, every key and window, setup undo that brings back your colours and wallpaper, and a clean uninstall |
-| M9-03 Every theme, every screen | Building now | Round 5: terminal shows the design's minimal prompt (verified with the zsh hook loaded); launcher results on 26 px glyph tiles, tools as >_; Find a tool rows as 2.6 (58 px, three columns, 'tools do this'); Learn page measured to 2.1 (sidebar 214, panel 250, card type, note wording); fields keep their fill with a 2 px accent cursor; quiet tabs in Arrivals and the cheat-sheet; cheat-sheet 370 tall, corner 14. Gaps filed as #24 (Learn data), #25 (Phone paired page, owner decisions), #26 (launcher hints, cheat header, X-ray groups), #27 (Dolphin header and places). Next: cheat-sheet header per #26, then decide whether #24/#25 block shipping M9-03. |
+| M9-03 Every theme, every screen | Building now | Round 6, full parity check: every desk picture now has a matching shot (window states, X-ray open, arranged windows, login, lock, start menu booted in QEMU, four themes), audited in four measured reports in tests/parity/. Fixed: open terminals and icons now follow theme changes (Konsole setProfile, FollowsColorScheme), start menu descriptions were hidden by GRUB's draw order, login shows one field, sharp tiger mark, control centre insets, launcher stop words. Next agent: read tests/PARITY.md 'Still different' (31 items in the order people notice them, each with its report), verify round 6 in all four themes, then the FIX rows; the dock needs our own widget (see 'The dock'). |
 | M9-04 Bangla and English into every app | Planned |  |
 | M9-05 Phone and desk together | Planned |  |
 | M9-06 Memory and battery | Planned |  |
@@ -154,7 +154,7 @@ Nothing was tested on the way here. All of it happens now.
 - **X-ray inside every real menu** (L09). Today it opens beside the menu. Inside it means changing other people's apps.
 - **Browse the desk from the phone** (L10). Today files are sent. Looking through folders needs a secure file service on the desk.
 
-## Phone app: 18 of 23 built
+## Phone app: 19 of 23 built
 
 ### A1 Pairing (5 of 5)
 
@@ -199,7 +199,7 @@ Talk to the desk, and hear from it.
 | A4-02 Notices from the desk | Built | Desk notifications in one channel with action buttons and two-way dismiss sync |
 | A4-03 Quick commands | Built | Desk battery, quick commands by name only, Trackpad Quick Settings tile, and full-volume Ring my phone |
 
-### A5 Finish (3 of 4)
+### A5 Finish (4 of 4)
 
 The parts that make it feel done.
 
@@ -208,7 +208,7 @@ The parts that make it feel done.
 | A5-01 Larger text with two fingers | Built | Two-finger pinch text and row scaling from 85% to 160% on all screens except the trackpad |
 | A5-02 Settings and paired desks | Built | Settings screen with per-desk bidirectional switches, Forget desk, theme, trackpad tuning, language, and licences |
 | A5-03 Bangla and English | Built | Bangla and English strings in parity, localized digits and units, per-app language persistence, and 1.5x line height |
-| A5-04 A file you can install | Building now | Allow unsigned shrunk release APK when signing secrets are not configured |
+| A5-04 A file you can install | Built | Published unsigned shrunk 0.1.0 release APK (5.8 MB) with SHA-256 checksum on GitHub Releases |
 
 ### A6 Test and fix (0 of 4)
 

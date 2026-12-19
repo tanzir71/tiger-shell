@@ -164,13 +164,20 @@ Kit.Window {
                         sourceSize.width: 480
                         fillMode: Image.PreserveAspectCrop
                     }
-                    // Rounds the phone at 22 without shaders: a ring in the column's own colour.
+                    // A flat dim, as a lock screen has, so the white clock reads on light pictures too.
                     Rectangle {
                         anchors.fill: parent
-                        anchors.margins: -8
-                        radius: 30
+                        color: "black"
+                        opacity: wallpaper.status === Image.Ready ? .18 : 0
+                    }
+                    // Rounds the phone at 22 without shaders: a ring in the column's own colour, wide
+                    // enough that its outer curve still covers the picture's square corners.
+                    Rectangle {
+                        anchors.fill: parent
+                        anchors.margins: -12
+                        radius: 34
                         color: "transparent"
-                        border.width: 8
+                        border.width: 12
                         border.color: Kit.Theme.surfaceSidebar
                     }
                     Column {
