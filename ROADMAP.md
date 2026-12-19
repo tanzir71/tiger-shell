@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 7 of 65 built
+## The desk: 8 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -15,7 +15,7 @@ A public home for the code, and an address for this page.
 | M0-01 The public repository | Built | The code has a public home |
 | M0-02 The website goes live | Built | Follow each push on the live roadmap |
 
-### M1 The website (5 of 9)
+### M1 The website (6 of 9)
 
 Landing page, this roadmap, downloads, manual and the tool finder.
 
@@ -26,7 +26,7 @@ Landing page, this roadmap, downloads, manual and the tool finder.
 | M1-03 Landing page, the rest | Built | Compare Tiger Shell with a Kali live stick and read the security answers |
 | M1-04 Roadmap page | Built | Roadmap links open each milestone and highlight where you are |
 | M1-05 Download page | Built | The download page shows file status and how to make the USB stick |
-| M1-06 Toolbox page | Planned |  |
+| M1-06 Toolbox page | Built | Search 396 tools by job, with copyable examples for selected local tasks |
 | M1-07 Manual and the first pages | Planned |  |
 | M1-08 Every page on a phone | Planned |  |
 | M1-09 Finishing touches | Planned |  |

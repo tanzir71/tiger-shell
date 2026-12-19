@@ -1,0 +1,174 @@
+import { getData } from "./state.js";
+import { copyButton } from "./copy.js";
+
+const $ = (id) => document.getElementById(id);
+const query = $("query");
+const list = $("tools");
+const more = $("more");
+const firstPage = 8;
+const node = (tag, text, cls = "") => {
+  const el = document.createElement(tag);
+  el.className = cls;
+  el.textContent = text;
+  return el;
+};
+
+// Review examples before showing them. New catalogue entries default to descriptions only.
+const examples = new Set([
+  "autopsy", "binwalk {file}", "clamscan -r {folder}", "exiftool {file}",
+  "foremost -i {file} -o found", "jadx-gui {file}", "wireshark",
+  "yara {file} {folder}", "sudo chkrootkit", "sudo lynis audit system"
+]);
+
+function catalogue({ tools, jobs, fill, levels }) {
+  const byId = new Map(tools.map((tool) => [tool.id, tool]));
+  const all = { id: "", title: "Everything" };
+  const groups = [all, ...jobs];
+  const params = new URLSearchParams(location.search);
+  const current = groups.find((j) => j.id === params.get("job")) || all;
+  const inGroup = (t, j) => !j.id || t.jobs.includes(j.id);
+  const entries = tools.filter((t) => inGroup(t, current)).map((tool) => {
+    const name = tool.name.toLowerCase();
+    const topics = jobs.filter((j) => inGroup(tool, j)).map((j) => `${j.title} ${j.question}`);
+    const text = [name, tool.does, ...topics].join(" ").toLowerCase();
+    const start = !!current.id && tool.start === current.id;
+    return { tool, name, text, start, level: start ? 0 : tool.plain && tool.level ? tool.level : 4 };
+  });
+  const links = groups.map((job) => {
+    const a = node("a", job.title);
+    a.append(node("span", tools.filter((t) => inGroup(t, job)).length, "mono"));
+    if (current === job) a.setAttribute("aria-current", "page");
+    const li = document.createElement("li");
+    li.append(a);
+    $("jobs").append(li);
+    return { job, a };
+  });
+  query.value = params.get("q") || "";
+
+  function address(job) {
+    const url = new URL(location.pathname, location.origin);
+    if (job.id) url.searchParams.set("job", job.id);
+    if (query.value.trim()) url.searchParams.set("q", query.value.trim());
+    return url;
+  }
+
+  function details(tool, code) {
+    const panel = node("div", "", "detail");
+    const choices = tool.instead.filter((other) => byId.has(other.id));
+    if (choices.length) {
+      panel.append(node("h3", "Other tools for this job"));
+      const dl = document.createElement("dl");
+      for (const { id, why } of choices) {
+        const pair = document.createElement("div");
+        pair.append(node("dt", byId.get(id).name), node("dd", why));
+        dl.append(pair);
+      }
+      panel.append(dl);
+    } else {
+      const p = node("p", "Browse the same jobs: ");
+      for (const j of jobs.filter((j) => inGroup(tool, j))) {
+        const link = node("a", j.title, "link");
+        const url = address(j);
+        url.searchParams.delete("q");
+        link.href = url;
+        if (p.childElementCount) p.append(" · ");
+        p.append(link);
+      }
+      panel.append(p);
+    }
+    if (code) panel.append(copyButton(code, `${tool.name} command`));
+    const site = node("a", tool.home ? `${tool.name} website` : "Kali package page", "link");
+    site.href = tool.home || `https://pkg.kali.org/pkg/${encodeURIComponent(tool.id)}`;
+    panel.append(site);
+    return panel;
+  }
+
+  function row({ tool, start }) {
+    const li = node("li", "", "tool");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-expanded", "false");
+    const label = document.createElement("span");
+    label.append(node("strong", tool.name));
+    if (levels[tool.level]) label.append(node("small", levels[tool.level]));
+    if (start) label.append(node("small", "Start here", "start"));
+    label.append(node("span", tool.does, "description"));
+    button.append(label);
+    let code, panel;
+    if (examples.has(tool.first)) {
+      code = node("code", tool.first.replace(/\{(\w+)\}/g, (_, key) => fill[key]), "mono");
+      button.append(code);
+    }
+    button.addEventListener("click", () => {
+      if (!panel) {
+        panel = details(tool, code);
+        panel.id = `info-${tool.id}`;
+        panel.hidden = true;
+        button.setAttribute("aria-controls", panel.id);
+        li.append(panel);
+      }
+      panel.hidden = !panel.hidden;
+      button.setAttribute("aria-expanded", !panel.hidden);
+    });
+    li.append(button);
+    return li;
+  }
+
+  let matches;
+  function render() {
+    const words = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const rank = (name) => words.reduce((score, word) =>
+      score + (name.startsWith(word) ? 2 : name.includes(word) ? 1 : 0), 0);
+    matches = entries.filter((entry) => words.every((word) => entry.text.includes(word)));
+    matches.sort((a, b) => rank(b.name) - rank(a.name) || a.level - b.level || a.name.localeCompare(b.name, "en"));
+    $("title").textContent = `${current.title}, ${matches.length} ${matches.length === 1 ? "tool" : "tools"}`;
+    $("order").textContent = words.length ? "Best matches first" : "Easiest first";
+    $("notice").hidden = matches.length > 0;
+    $("notice").textContent = "No tools found. Try fewer words or another job.";
+    list.replaceChildren(...matches.slice(0, firstPage).map(row));
+    more.hidden = matches.length <= firstPage;
+    more.textContent = more.hidden ? "" : `Show the other ${matches.length - firstPage}`;
+    for (const { job, a } of links) a.href = address(job);
+  }
+
+  more.addEventListener("click", () => {
+    list.append(...matches.slice(firstPage).map(row));
+    more.hidden = true;
+    list.children[firstPage].firstElementChild.focus();
+  });
+  query.addEventListener("input", () => {
+    history.replaceState(null, "", address(current));
+    render();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+    if (event.key === "/" && event.target !== query) {
+      event.preventDefault();
+      query.focus();
+    }
+    if (event.target === query && event.key === "Enter") {
+      const first = list.querySelector(".tool > button");
+      first?.focus();
+      first?.click();
+      return;
+    }
+    if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+    if (event.target !== query && event.target !== more && !event.target.matches(".tool > button")) return;
+    const buttons = [query, ...list.querySelectorAll(".tool > button")];
+    if (!more.hidden) buttons.push(more);
+    const next = buttons[buttons.indexOf(event.target) + (event.key === "ArrowDown" ? 1 : -1)];
+    if (next) {
+      event.preventDefault();
+      next.focus();
+    }
+  });
+  render();
+}
+
+try {
+  catalogue(await getData("tools"));
+} catch (error) {
+  $("notice").hidden = false;
+  $("notice").textContent = "The catalogue could not load. Reload the page to try again.";
+  console.error(error);
+}

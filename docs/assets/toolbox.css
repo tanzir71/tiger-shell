@@ -1,0 +1,34 @@
+.headline > :first-child { max-width: 100%; width: 100%; }
+.headline .muted, .search { max-width: 560px; width: 100%; }
+.search { margin-top: 12px; }
+.search input { height: 56px; font: var(--body); }
+.toolbox { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 60px; padding-block: 64px 100px; font: var(--small); }
+#jobs a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding: 6px 12px; color: var(--muted); border-radius: var(--r-row); }
+#jobs a:is(:hover, [aria-current]) { background: var(--card); color: var(--ink); }
+.results { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.results h2 { font: var(--h3); }
+.tool { background: var(--card); border-radius: var(--r-row); overflow-wrap: anywhere; }
+.tool > button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 20px; text-align: left; padding: 16px 20px; }
+.tool > button:hover strong { color: var(--accent); }
+.tool strong { font: var(--h3); }
+.tool small { font: 400 12px/16px var(--sans); color: var(--dim); margin-left: 10px; }
+.tool .start { color: var(--accent); }
+.description { display: block; margin-top: 4px; color: var(--muted); }
+.tool code { flex-shrink: 0; max-width: 40%; text-align: right; }
+.detail { margin: 0 20px; padding: 18px 0; border-top: 1px solid var(--sunk); }
+.detail dl { display: grid; gap: 12px; margin: 12px 0 16px; }
+.detail dt { font-weight: 500; }
+.detail dd { color: var(--muted); }
+.detail .button { background: var(--built-soft); margin-right: 20px; }
+.detail a, #more { display: inline-flex; align-items: center; min-height: 42px; }
+#more { margin-top: 12px; }
+@media (max-width: 960px) {
+  .toolbox { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 32px 64px; }
+  #jobs { display: flex; gap: 6px; overflow-x: auto; padding: 4px; }
+  #jobs a { white-space: nowrap; min-height: 42px; }
+}
+@media (max-width: 760px) {
+  .tool > button { flex-direction: column; align-items: start; gap: 8px; padding: 16px; }
+  .tool code { max-width: 100%; text-align: left; }
+  .detail { margin: 0 16px; }
+}

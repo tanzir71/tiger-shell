@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:08Z",
+ "updated": "2026-12-19T14:10Z",
  "milestones": [
   {
    "id": "M0",
@@ -107,11 +107,11 @@
      "summary": "Find a Kali tool by the job it does. Useful before the desk exists.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Search 396 tools by job, with copyable examples for selected local tasks",
+     "started": "2026-12-19T14:09Z",
+     "finished": "2026-12-19T14:10Z",
+     "by": "codex"
     },
     {
      "id": "M1-07",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:10Z",
+   "id": "M1-06",
+   "state": "done",
+   "text": "Search 396 tools by job, with copyable examples for selected local tasks",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:08Z",
    "id": "M1-05",

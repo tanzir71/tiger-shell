@@ -1,0 +1,5 @@
+.search { display: flex; gap: 12px; align-items: center; width: 420px; max-width: 100%; padding: 0 20px; background: var(--dark-card); border-radius: var(--r-field); color: var(--on-dark-muted); }
+.search:focus-within { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+.search input { width: 100%; min-width: 0; height: 52px; padding: 0; font: var(--small); color: var(--on-dark); background: transparent; border: none; outline: none; color-scheme: dark; }
+.search input::placeholder { color: var(--on-dark-muted); opacity: 1; }
+.search kbd { font: var(--code); }
