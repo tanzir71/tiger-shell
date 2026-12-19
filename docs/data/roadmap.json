@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T13:59Z",
+ "updated": "2026-12-19T14:02Z",
  "milestones": [
   {
    "id": "M0",
@@ -28,11 +28,11 @@
      "summary": "GitHub Pages serves the docs folder after each push.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Follow each push on the live roadmap",
+     "started": "2026-12-19T14:00Z",
+     "finished": "2026-12-19T14:02Z",
+     "by": "codex"
     }
    ]
   },
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:02Z",
+   "id": "M0-02",
+   "state": "done",
+   "text": "Follow each push on the live roadmap",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T13:59Z",
    "id": "M0-01",
