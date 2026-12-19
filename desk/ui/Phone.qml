@@ -30,7 +30,8 @@ Kit.Window {
         ["clipboard", "arrows-left-right", "Share what I copy", "Both ways, including typed words"],
         ["files", "folder", "Files", "Send and receive files"],
         ["notices", "bell", "Notices", "Show desk notices on the phone"],
-        ["microphone", "microphone", "Be my microphone", "Dictate with SayDraft"]
+        ["microphone", "microphone", "Be my microphone", "Dictate with SayDraft"],
+        ["commands", "device-mobile", "Quick commands", "Lock, arrange, ring and more"]
     ]
     function link(d) {
         if (!d.reachable) return "Offline"

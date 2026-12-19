@@ -48,7 +48,7 @@ apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-t
     qml6-module-qtquick-window qml6-module-qtquick-effects qml6-module-qtquick-dialogs qml6-module-qtqml qml6-module-qtqml-workerscript \
     network-manager iw bluez wireplumber pipewire-bin brightnessctl upower qml6-module-qtqml-models \
     kde-spectacle tesseract-ocr tesseract-ocr-eng tesseract-ocr-ben xdg-utils xdg-user-dirs \
-    tealdeer man-db iproute2 kdeconnect libglib2.0-bin
+    tealdeer man-db iproute2 kdeconnect libglib2.0-bin sound-theme-freedesktop
 
 install -d "$lib" "$share" "$units"
 /usr/bin/python3 -I fetch_tldr.py "$share/tldr"

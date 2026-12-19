@@ -196,6 +196,30 @@
   explain: Saves the area, reads English and Bangla from it and copies the words.
   touches: Pictures/Captures and clipboard
   admin: false
+- id: desk.arrange
+  title: Arrange windows
+  words: [tile, restore, arrange]
+  kind: action
+  set: "busctl --user call org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component invokeShortcut s 'Tiger Shell Arrange'"
+  explain: Arranges the windows on this screen. Choose it again to put them back.
+  touches: Positions of open windows
+  admin: false
+- id: desk.ring
+  title: Ring the desk
+  words: [find, lost, sound]
+  kind: action
+  set: "pw-play /usr/share/sounds/freedesktop/stereo/phone-incoming-call.oga"
+  explain: Plays the incoming call sound at the current volume.
+  touches: The active audio output
+  admin: false
+- id: phone.confirm
+  title: Approve sending a screenshot
+  words: [permission, screen, phone]
+  kind: action
+  set: "kdialog --warningyesno 'Allow your paired phone to take a picture of this screen and receive a copy now?' --title 'Tiger Shell'"
+  explain: Asks before taking and sharing a picture of the screen. The request expires after 30 seconds.
+  touches: Nothing until you approve
+  admin: false
 - id: phone.ring
   title: Ring my phone
   words: [find phone, lost phone]

@@ -228,6 +228,12 @@ The Tiger build adds `kdeconnect_tigervoice`, disabled by default. It takes `tig
 
 The voice plugin accepts a single recording up to 16 MiB. `State("speech")` sets `phone: true` during phone dictation. The service verifies the signal owner, live pairing, microphone plugin and screen lock before recognition and again before `Type`. `saydraft transcribe --phone -` takes mono Ogg Opus on standard input. The network-isolated worker checks the decoded duration (five minutes maximum), resamples to 16 kHz and keeps all audio in memory. Ordinary WAV input retains the two-minute limit.
 
+### Quick commands
+
+`State("commands")` returns the available keys and labels in `commands`. The Tiger version of KDE Connect's `runcommand` plugin accepts a live list from the owner of the Tiger Shell bus name at `devices/<id>/runcommand`, `org.kde.kdeconnect.device.runcommand.setDeskCommands(s)`. It replaces the list as a whole, leaves every `command` string empty, disables remote setup and directs `DeskCommand(s)` only to the desk. The regular KDE Connect command file is ignored and left intact for users returning to the stock package.
+
+Only a paired phone with the `commands` permission can use the list. `lock` uses `power.lock`, `theme` cycles the built-in `look.theme` options, `arrange` invokes `desk.arrange`, `ring` plays `desk.ring` at the current volume. `capture` requires Files, a 30-second `phone.confirm` prompt and `capture.screen`; it sends only to the requesting phone. `temporary` explains how to choose Leave no trace. It cannot reboot the computer. No administrative entries.
+
 ## Arrivals
 
 `State("arrivals")` gives `items`, `rules`, `kinds` and `text`. Up to 256 entries in private `arrivals.json` under the data folder. Public fields: `id`, `name`, `kind`, `when`, `size`, `sha256`, `source`, `stick`, `phone`, `confirmed`, `canRemove`. `Act("arrivals", "send" | "offer" | "keep" | "open" | "show" | "check", {id})` uses a current entry. `remove` requires `{id, confirmed: true}`, a matching receipt from the connected main phone and an unchanged local file. `rules` takes `{before, rules}` in loadout format. Only the service supplies `{file}` to `arrivals.open`, `arrivals.scan`, `arrivals.trash`.

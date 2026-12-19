@@ -1,0 +1,28 @@
+diff --git a/plugins/runcommand/runcommandplugin.h b/plugins/runcommand/runcommandplugin.h
+--- a/plugins/runcommand/runcommandplugin.h
++++ b/plugins/runcommand/runcommandplugin.h
+@@ -15,8 +15,11 @@
+ #include <QString>
++#include <QDBusContext>
++#include <QJsonObject>
+ #include <core/kdeconnectplugin.h>
+-
++
+-class RunCommandPlugin : public KdeConnectPlugin
++class RunCommandPlugin : public KdeConnectPlugin, protected QDBusContext
+ {
+     Q_OBJECT
++    Q_CLASSINFO("D-Bus Interface", "org.kde.kdeconnect.device.runcommand")
+-
++
+ public:
+@@ -26,5 +29,8 @@
+     void connected() override;
++    QString dbusPath() const override;
++    Q_SCRIPTABLE void setDeskCommands(const QString &menu);
+-
++
+ private:
++    QJsonObject m_commands;
+     void sendConfig();
+ };

@@ -98,7 +98,7 @@ async def _finished(path, mode):
     _notices[key] = (path, mode, identity, {a["id"] for a in actions})
 
 
-async def _take(mode, app, pid):
+async def _take(mode, app, pid, recipient=""):
     global _mode
     try:
         path = await asyncio.to_thread(_path, mode, app)
@@ -111,6 +111,14 @@ async def _take(mode, app, pid):
         if not result.ok:
             raise ControlError(result.message, 1)
         if path.exists():
+            if recipient:
+                from . import phone
+                _identity(path)
+                await require_unlocked(_host.bus)
+                await phone.authorized(recipient, "commands")
+                await _host.areas.call("phone", "send", {"id": recipient, "files": [str(path)]})
+                await _host.notice("capture", "Picture sent to KDE Connect", path.name)
+                return
             await _finished(path, mode)
         else:
             await _host.notice("capture", "Capture cancelled", "No file was saved.")
@@ -146,16 +154,20 @@ async def _respond(args):
 
 
 async def act(action, args):
-    global _job, _mode
     if action == "notice":
         return await _respond(args)
     if action not in _MODES or args:
         raise ControlError("Choose area, window, screen, record or text.")
+    return start(action)
+
+
+def start(action, recipient=""):
+    global _job, _mode
     if _job and not _job.done():
         raise ControlError("Finish the current capture in Spectacle first.", 1)
     current = front.behind_panel()
     _mode = action
-    _job = asyncio.create_task(_take(action, current.get("resourceClass", ""), current.get("pid", 0)))
+    _job = asyncio.create_task(_take(action, current.get("resourceClass", ""), current.get("pid", 0), recipient))
     return {"ok": True, "message": "Capture requested"}
 
 

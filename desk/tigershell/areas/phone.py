@@ -26,7 +26,8 @@ _lock = asyncio.Lock()
 _dirty = asyncio.Event()
 _host = None
 PLUGINS = {"input": "mousepad", "clipboard": "clipboard", "files": "share",
-           "notices": "sendnotifications", "microphone": "tigervoice", "ring": "findmyphone"}
+           "notices": "sendnotifications", "microphone": "tigervoice", "ring": "findmyphone",
+           "commands": "runcommand"}
 
 
 def bind(host):
@@ -342,6 +343,8 @@ async def watch():
                         if data["main"]:
                             settings.write_private(_MAIN, data["main"] + "\n")
             _host.Changed("phone")
+            if "commands" in _host.areas.modules:
+                _host.areas.modules["commands"].refresh()
     finally:
         _host.bus.remove_message_handler(changed)
         for rule in rules:

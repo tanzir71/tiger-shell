@@ -22,6 +22,7 @@ for patch in "$tools"/kdeconnect/patches/*.patch; do
 done
 cp -R -- "$tools/kdeconnect/tigervoice" plugins/
 cp -- "$tools/kdeconnect/tigerfiles.h" plugins/share/
+cp -- "$tools/kdeconnect/runcommandplugin.cpp" plugins/runcommand/
 cat > debian/changelog.new <<EOF
 kdeconnect ($version) kali-rolling; urgency=medium
 

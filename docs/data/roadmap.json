@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T16:40Z",
+ "updated": "2026-12-19T16:43Z",
  "milestones": [
   {
    "id": "M0",
@@ -698,11 +698,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Lock, change themes, arrange windows or ring the desk from your phone, and approve screenshot requests on the desk",
+     "started": "2026-12-19T16:41Z",
+     "finished": "2026-12-19T16:43Z",
+     "by": "codex"
     },
     {
      "id": "M7-06",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T16:43Z",
+   "id": "M7-05",
+   "state": "done",
+   "text": "Lock, change themes, arrange windows or ring the desk from your phone, and approve screenshot requests on the desk",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T16:40Z",
    "id": "M7-04",
