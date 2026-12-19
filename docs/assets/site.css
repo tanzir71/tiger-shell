@@ -20,7 +20,7 @@ h3 { font: var(--h3); letter-spacing: var(--h3-track); }
 .muted { color: var(--muted); }
 .kicker, .mono { font: var(--code); color: var(--dim); }
 .link { color: var(--accent); }
-.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.link:hover, :is(p, ol, article, aside, td) a.link { text-decoration: underline; text-underline-offset: 3px; }
 .dark { background: var(--dark); color: var(--on-dark); }
 .dark .muted, .dark .kicker { color: var(--on-dark-muted); }
 .dark .link { color: var(--accent-light); }
@@ -162,4 +162,11 @@ h3 { font: var(--h3); letter-spacing: var(--h3-track); }
   .footer .brand { margin: 0; }
   .footer p { order: 1; }
   .footer ul { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 36px; }
+}
+@media (max-width: 860px) and (scripting: none) {
+  .nav .menu { display: none; }
+  .nav > .button { display: inline-flex; order: 1; }
+  .nav ul { display: flex; order: 2; flex-flow: row wrap; gap: 0 18px; }
+  .nav ul a { padding-block: 6px; }
+  .nav .brand { min-height: 64px; }
 }

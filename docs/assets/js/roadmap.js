@@ -30,7 +30,7 @@ function progress(t) {
     label.title = m.title;
     bar.append(el("div", "", i, label));
   }
-  const s = el("section", "", el("header", "", el("h3", "", t.title), el("span", "mono", `${count(all)} of ${all.length}`)), bar);
+  const s = el("section", "", el("header", "", el("h2", "", t.title), el("span", "mono", `${count(all)} of ${all.length}`)), bar);
   s.setAttribute("aria-label", `${t.title}, ${count(all)} of ${all.length} built`);
   return s;
 }
@@ -58,7 +58,12 @@ function milestone(m, n, all) {
   more.type = "button";
   rows.id = `${s.id}-items`;
   more.setAttribute("aria-controls", rows.id);
-  const set = (open) => { rows.hidden = !open; more.textContent = open ? "Show fewer" : `Show the ${m.items.length} items`; more.setAttribute("aria-expanded", open); };
+  const set = (open) => {
+    rows.hidden = !open;
+    more.textContent = open ? "Show fewer" : `Show the ${m.items.length} items`;
+    more.setAttribute("aria-label", `${more.textContent}: ${m.title}`);
+    more.setAttribute("aria-expanded", open);
+  };
   expand.set(s.id, () => set(true));
   more.addEventListener("click", () => set(rows.hidden));
   set(active || location.hash === `#${s.id}`);

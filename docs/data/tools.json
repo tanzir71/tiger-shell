@@ -169,7 +169,7 @@
 "why": "Helps protect the data stored on a disk."
 }
 ],
-"home": "https://citp.princeton.edu/our-work/memory/code/",
+"home": "",
 "plain": true
 },
 {
@@ -188,7 +188,7 @@
 "why": "Looks for patterns you describe in a rule."
 }
 ],
-"home": "https://citp.princeton.edu/our-work/memory/code/",
+"home": "",
 "plain": true
 },
 {
@@ -246,7 +246,7 @@
 "why": "Runs the whole set of steps for you."
 }
 ],
-"home": "https://www.aircrack-ng.org/",
+"home": "",
 "plain": true
 },
 {
@@ -2366,7 +2366,7 @@
 "why": "Helps you edit the rules behind those decisions."
 }
 ],
-"home": "https://dev.inversepath.com/ftester/",
+"home": "",
 "plain": true
 },
 {
@@ -2423,7 +2423,7 @@
 "why": "Shows instructions and memory side by side in a window."
 }
 ],
-"home": "https://www.gnu.org/s/gdb/",
+"home": "",
 "plain": true
 },
 {
@@ -4500,7 +4500,7 @@
 "why": "Displays the partitions as a picture you can edit."
 }
 ],
-"home": "https://www.gnu.org/software/parted",
+"home": "",
 "plain": true
 },
 {
@@ -4692,7 +4692,7 @@
 "why": "Checks the rules for new passwords on Linux."
 }
 ],
-"home": "https://www.digininja.org/projects/pipal.php",
+"home": "",
 "plain": true
 },
 {
@@ -4808,7 +4808,7 @@
 "why": "Shows the call setup messages from a recorded conversation."
 }
 ],
-"home": "https://www.ee.oulu.fi/research/ouspg/PROTOS_Test-Suite_c07-sip",
+"home": "",
 "plain": true
 },
 {
@@ -4886,7 +4886,7 @@
 "why": "Reads older Outlook Express mailboxes."
 }
 ],
-"home": "https://www.five-ten-sg.com/libpst/",
+"home": "",
 "plain": true
 },
 {
@@ -5116,7 +5116,7 @@
 "why": "Reviews password settings on the installed system."
 }
 ],
-"home": "https://project-rainbowcrack.com/index.htm",
+"home": "",
 "plain": true
 },
 {
@@ -5268,7 +5268,7 @@
 "why": "Searches specifically for lost photos and videos."
 }
 ],
-"home": "https://www.vanheusden.com/recoverdm",
+"home": "",
 "plain": true
 },
 {
@@ -5574,7 +5574,7 @@
 "why": "Finds patterns in files using rules you supply."
 }
 ],
-"home": "https://citp.princeton.edu/our-work/memory/code/",
+"home": "",
 "plain": true
 },
 {
@@ -6002,7 +6002,7 @@
 "why": "Shows the individual requests and their timing."
 }
 ],
-"home": "https://www.joedog.org/JoeDog/Siege",
+"home": "",
 "plain": true
 },
 {
@@ -6864,7 +6864,7 @@
 "why": "Manages remote files over WebDAV."
 }
 ],
-"home": "https://tftpd32.jounin.net/tftpd32.html",
+"home": "",
 "plain": true
 },
 {
@@ -7063,7 +7063,7 @@
 "why": "Summarizes patterns in an existing list."
 }
 ],
-"home": "https://www.digininja.org/projects/twofi.php",
+"home": "",
 "plain": true
 },
 {
@@ -7177,7 +7177,7 @@
 "why": "Also examines files and settings for signs of tampering."
 }
 ],
-"home": "https://www.unhide-forensics.info",
+"home": "",
 "plain": true
 },
 {
@@ -7507,7 +7507,7 @@
 "why": "Shows your wireless adapter and its current connection."
 }
 ],
-"home": "https://www.digininja.org/projects/wifi_honey.php",
+"home": "",
 "plain": true
 },
 {

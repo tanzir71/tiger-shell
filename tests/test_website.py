@@ -1,0 +1,176 @@
+"""Run with `python -m pytest tests/test_website.py` and Playwright Chromium.
+
+Set BROWSER_CHANNEL to use a local browser and AXE_SCRIPT to a local axe.min.js
+for additional accessibility checks. No production servers or credentials needed.
+"""
+import json
+import os
+from functools import partial
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from urllib.parse import urlsplit
+
+import pytest
+from playwright.sync_api import sync_playwright
+
+from handover.site import DOCS, SiteHandler
+
+
+def data(name):
+    return json.loads((Path(DOCS) / "data" / f"{name}.json").read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def site():
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(SiteHandler, directory=DOCS)) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/tiger-shell/"
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with sync_playwright() as engine:
+        instance = engine.chromium.launch(channel=os.getenv("BROWSER_CHANNEL"))
+        yield instance
+        instance.close()
+
+
+def test_pages_and_links(browser, site):
+    page = browser.new_page(reduced_motion="reduce")
+    errors, links, targets = [], set(), {}
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+    for file in Path(DOCS).rglob("*.html"):
+        path = file.relative_to(DOCS).as_posix().removesuffix("index.html")
+        assert page.goto(site + path).ok
+        assert page.locator("h1").count() == 1
+        if path == "roadmap/":
+            page.wait_for_selector("#m9")
+            assert page.locator(".progress h2").count() == 2
+        if path.startswith("manual/") and path != "manual/":
+            page.wait_for_selector(".adjacent")
+            assert page.locator(".chapters-nav a[aria-current]").count() == 1
+        if path == "toolbox/":
+            page.locator("#more").click()
+            page.locator(".tool > button").evaluate_all("buttons => buttons.forEach(b => b.click())")
+            assert page.locator(".detail").count() == len(data("tools")["tools"])
+        page.evaluate("document.fonts.ready")
+        for width in (320, 360, 390, 760, 768, 860, 861, 960, 961, 1024, 1100, 1280, 1440, 1920):
+            page.set_viewport_size({"width": width, "height": 850})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (path, width)
+        if script := os.getenv("AXE_SCRIPT"):
+            page.add_script_tag(path=script)
+            assert not page.evaluate("async () => (await axe.run()).violations.map(v => v.id)"), path
+        links.update(page.locator("a[href]").evaluate_all("all => all.map(a => a.href)"))
+        ids = page.locator("[id]").evaluate_all("all => all.map(el => el.id)")
+        assert len(set(ids)) == len(ids), path
+        targets[site + path] = set(ids)
+    assert not errors
+    for link in links:
+        url = urlsplit(link)
+        assert url.scheme in ("https", "http") and url.hostname, link
+        if url.hostname == "127.0.0.1":
+            key = link.split("#")[0].split("?")[0]
+            assert key in targets or key == site + "data/tools.json", link
+            if url.fragment:
+                assert url.fragment in targets[key], link
+        else:
+            assert url.scheme == "https" and not url.path.endswith((".gz", ".zip", ".exe", ".deb")), link
+    page.close()
+
+
+def test_without_scripts(browser, site):
+    page = browser.new_page(java_script_enabled=False, viewport={"width": 320, "height": 700})
+    page.goto(site + "manual/")
+    assert page.locator(".nav a:visible").count() == 8
+    assert not page.locator(".menu").is_visible()
+    assert not page.locator("input").is_visible()
+    written = [p["slug"] + "/" for c in data("manual")["chapters"] for p in c["pages"] if p["written"]]
+    assert page.locator("#chapters a").evaluate_all("all => all.map(a => a.getAttribute('href'))") == written
+    page.goto(site + "toolbox/")
+    assert page.locator("#basic a:visible").count() == 2
+    assert not page.locator("input").is_visible()
+    page.goto(site + "download/")
+    assert page.locator("#apk .mono").inner_text() == data("android-release")["size"]
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.goto(site + "manual/security/")
+    assert page.locator("article").bounding_box()["width"] == 680
+    page.close()
+
+
+def test_keyboard(browser, site):
+    page = browser.new_page(viewport={"width": 360, "height": 720}, reduced_motion="reduce")
+    press = page.keyboard.press
+    page.goto(site)
+    for selector in (".skip", ".brand", ".menu"):
+        press("Tab")
+        assert page.locator(f"{selector}:focus").count() == 1
+    press("Enter")
+    press("Tab")
+    assert page.locator("#links a:focus").inner_text() == "The desk"
+    press("Escape")
+    assert page.locator(".menu:focus").get_attribute("aria-expanded") == "false"
+    for key in ("Enter", "Tab", "Tab", "Enter"):
+        press(key)
+    page.wait_for_url(site + "toolbox/")
+    page.wait_for_selector("#tools button")
+    press("/")
+    assert page.locator("#query:focus").count() == 1
+    press("ArrowDown")
+    press("Enter")
+    assert page.locator(".tool button:focus").get_attribute("aria-expanded") == "true"
+    press("ArrowUp")
+    page.keyboard.type("exiv2")
+    press("Enter")
+    assert page.locator(".tool button:focus strong").inner_text().lower() == "exiv2"
+    assert "?q=exiv2" in page.url
+    page.goto(site + "manual/")
+    page.wait_for_selector("#query")
+    press("/")
+    page.keyboard.type("desk command terminal")
+    press("Tab")
+    assert page.locator("#chapters a:focus").get_attribute("href") == "desk-command/"
+    press("Enter")
+    page.wait_for_selector(".chapters-nav summary")
+    labels = page.locator(".snippet button").evaluate_all("all => all.map(b => b.getAttribute('aria-label'))")
+    assert len(labels) == len(set(labels)) == 3
+    page.goto(site + "roadmap/#m4")
+    page.wait_for_selector("#m4-items")
+    assert page.locator("#m4 button").get_attribute("aria-expanded") == "true"
+    page.close()
+
+
+@pytest.mark.parametrize("desktop,phone", [(False, False), (True, False), (False, True), (True, True)])
+def test_release_states(browser, site, desktop, phone):
+    page = browser.new_page(viewport={"width": 320, "height": 720})
+
+    def handler(obj):
+        return lambda route: route.fulfill(json=obj)
+
+    for name, enabled in (("release", desktop), ("android-release", phone)):
+        release = dict(data(name), available=enabled, version="1.2.3", date="2026-01-02",
+                       file="tiger-shell-1.2.3-amd64.iso", sha256="a" * 64, fingerprint="B" * 40)
+        for key in ("url", "checksums", "signature", "torrent", "publicKey", "packages", "notes"):
+            release[key] = f"https://example.org/{key}"
+        page.route(f"**/data/{name}.json?*", handler(release))
+    page.goto(site + "download/", wait_until="networkidle")
+    assert page.locator("#image a").count() == int(desktop)
+    assert page.locator("#apk a").count() == int(phone)
+    assert page.locator("#fingerprint").is_visible() == desktop
+    assert page.locator("#checks a").count() == int(desktop) * 2
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if desktop:
+        assert page.locator("#write-image").inner_text() == "tiger-shell-1.2.3-amd64.iso"
+        page.goto(site + "manual/security/#check-a-download", wait_until="networkidle")
+        assert page.locator("#release-key code").inner_text() == "B" * 40
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(site, wait_until="networkidle")
+        assert page.locator("a[data-release]").first.inner_text() == "Get Tiger Shell 1.2.3"
+    page.close()

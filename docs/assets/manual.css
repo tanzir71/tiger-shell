@@ -13,6 +13,7 @@
 .chapters-nav, .outline { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
 .chapters-nav summary { display: none; }
 .reading article { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; overflow-wrap: anywhere; }
+@media (min-width: 961px) { .reading article { grid-column: 2; } }
 .reading h1 { font: var(--h2); letter-spacing: var(--h2-track); }
 .reading h2 { margin-top: 4px; scroll-margin-top: 30px; }
 .reading .lead, .reading p { color: var(--muted); }

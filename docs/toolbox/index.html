@@ -42,7 +42,7 @@
         <p class="kicker">Toolbox</p>
         <h1>Find the tool by what it does</h1>
         <p class="muted">Kali sorts its tools by stage of attack. This list is sorted by the job you have in mind, in plain words. Some tools include a local command to try.</p>
-        <label class="search">
+        <label class="search" hidden>
           <input type="search" id="query" aria-label="Find a tool" placeholder="What do you want to do?" aria-keyshortcuts="/" autocomplete="off">
           <kbd>/</kbd>
         </label>
@@ -50,10 +50,10 @@
     </div>
   </header>
   <main class="wrap toolbox" id="main">
-    <nav aria-label="By job"><p class="kicker">By job</p><ul id="jobs"></ul></nav>
+    <nav aria-label="By job" hidden><p class="kicker">By job</p><ul id="jobs"></ul></nav>
     <section aria-labelledby="title">
       <div class="results"><h2 id="title" aria-live="polite">Tools</h2><span class="small muted" id="order"></span></div>
-      <noscript>Turn on JavaScript to search the tool catalogue.</noscript>
+      <p id="basic">Read <a class="link" href="../manual/find-a-tool/">Find a tool</a> or open the <a class="link" href="../data/tools.json">catalogue as JSON</a>. Search needs JavaScript.</p>
       <p class="muted" id="notice" hidden></p>
       <ul id="tools" class="rows"></ul>
       <button class="link" id="more" type="button" hidden></button>

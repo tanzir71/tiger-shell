@@ -32,9 +32,10 @@ try {
       list.append(li);
       return { li, text: `${chapter.title} ${chapter.summary} ${page.title} ${page.summary}`.toLowerCase() };
     });
-    cards.append(section);
     return { section, pages };
   });
+  cards.replaceChildren(...chapters.map(({ section }) => section));
+  query.closest("label").hidden = false;
 
   function filter() {
     const words = query.value.trim().toLowerCase().split(/\s+/);
@@ -46,7 +47,8 @@ try {
       }
       section.hidden = pages.every(({ li }) => li.hidden);
     }
-    message.textContent = found ? "" : "No pages found. Try fewer words.";
+    message.textContent = !found ? "No pages found. Try fewer words." :
+      query.value.trim() ? `${found} ${found === 1 ? "page" : "pages"} found.` : "";
   }
   filter();
   query.addEventListener("input", filter);
@@ -58,5 +60,5 @@ try {
   });
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 } catch {
-  message.textContent = "The manual index could not load. Reload the page to try again.";
+  message.textContent = "Search could not load. Choose a chapter below.";
 }

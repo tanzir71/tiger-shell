@@ -1,4 +1,5 @@
 .headline .muted p + p { margin-top: 8px; }
+.progress h2 { font: var(--h3); letter-spacing: var(--h3-track); }
 .contents { max-height: calc(100vh - 64px); overflow-y: auto; }
 .contents a[aria-current] { font-weight: 600; }
 .segments span { white-space: normal; text-wrap: balance; overflow-wrap: anywhere; }

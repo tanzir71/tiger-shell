@@ -4,7 +4,8 @@ export function copyButton(source, label) {
   button.className = "button";
   button.type = "button";
   button.textContent = "Copy";
-  button.setAttribute("aria-label", `Copy ${label}`);
+  const name = label === "command" ? `command: ${source.textContent.trim()}` : label;
+  button.setAttribute("aria-label", `Copy ${name}`);
   const message = document.createElement("span");
   message.setAttribute("role", "status");
   button.append(message);

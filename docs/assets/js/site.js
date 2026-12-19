@@ -7,6 +7,13 @@ menu?.addEventListener("click", () => {
   const open = nav.toggleAttribute("data-open");
   menu.setAttribute("aria-expanded", open);
 });
+nav?.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.hasAttribute("data-open")) {
+    nav.removeAttribute("data-open");
+    menu.setAttribute("aria-expanded", "false");
+    menu.focus();
+  }
+});
 // On small screens the Download button moves into the menu.
 const small = matchMedia("(max-width: 860px)");
 const place = () => { const li = nav?.querySelector(".only-small"); if (li) li.hidden = !small.matches; };

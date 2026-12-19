@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T17:12Z",
+ "updated": "2026-12-19T17:25Z",
  "milestones": [
   {
    "id": "M0",
@@ -829,11 +829,11 @@
      "summary": "Phones, slow connections, keyboards, screen readers.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Checked 38 pages from 320 to 1920 pixels, fixed keyboard and screen reader labels, and made every chapter reachable without scripts.",
+     "started": "2026-12-19T17:12Z",
+     "finished": "2026-12-19T17:25Z",
+     "by": "codex"
     },
     {
      "id": "M9-02",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:25Z",
+   "id": "M9-01",
+   "state": "done",
+   "text": "Checked 38 pages from 320 to 1920 pixels, fixed keyboard and screen reader labels, and made every chapter reachable without scripts.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:12Z",
    "id": "M8-07",

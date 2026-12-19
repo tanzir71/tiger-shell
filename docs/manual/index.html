@@ -43,16 +43,72 @@
         <h1>Short answers first,<br> then the long ones</h1>
         <p class="muted">Every page also ships on the stick, so it works with no internet.</p>
       </div>
-      <label class="search">
+      <label class="search" hidden>
         <input type="search" id="query" aria-label="Search the manual" placeholder="Search the manual" aria-keyshortcuts="/" autocomplete="off">
         <kbd>/</kbd>
       </label>
     </div>
   </header>
   <main id="main" class="wrap chapters">
-    <noscript>Turn on JavaScript to see the chapters. You can also start with <a class="link" href="make-the-stick/">Make the stick</a>.</noscript>
     <p id="message" role="status"></p>
-    <div id="chapters" class="cards"></div>
+    <div id="chapters" class="cards"><!-- chapters -->
+      <section class="card" id="start">
+        <h2>Start here</h2>
+        <p>From an empty stick to a working desk.</p><ul>
+          <li><a class="link" href="make-the-stick/">Make the stick</a></li>
+          <li><a class="link" href="first-ten-minutes/">Your first ten minutes</a></li>
+          <li><a class="link" href="three-ways-to-start/">Three ways to start</a></li>
+          <li><a class="link" href="save-your-work/">Save your work on the stick</a></li>
+        </ul></section>
+      <section class="card" id="desk">
+        <h2>The desk</h2>
+        <p>The parts you use all day.</p><ul>
+          <li><a class="link" href="bar-and-dock/">The bar and the dock</a></li>
+          <li><a class="link" href="launcher/">The launcher</a></li>
+          <li><a class="link" href="x-ray/">X-ray</a></li>
+          <li><a class="link" href="control-centre/">Control centre</a></li>
+          <li><a class="link" href="themes/">Themes and wallpaper</a></li>
+          <li><a class="link" href="windows/">Arrange windows</a></li>
+          <li><a class="link" href="keys/">Every key</a></li>
+        </ul></section>
+      <section class="card" id="learn">
+        <h2>Learn the tools</h2>
+        <p>For people who have never used Kali.</p><ul>
+          <li><a class="link" href="find-a-tool/">Find a tool by what it does</a></li>
+          <li><a class="link" href="recipe-cards/">Read a recipe card</a></li>
+          <li><a class="link" href="cheat-sheet/">The cheat-sheet</a></li>
+          <li><a class="link" href="web-apps-path/">Web apps, step by step</a></li>
+          <li><a class="link" href="practice/">Practise where it is safe</a></li>
+        </ul></section>
+      <section class="card" id="phone">
+        <h2>Phone and connections</h2>
+        <p>Trackpad, typing, files, Wi-Fi.</p><ul>
+          <li><a class="link" href="connect-your-phone/">Connect your phone</a></li>
+          <li><a class="link" href="type-in-bangla/">Type in Bangla</a></li>
+          <li><a class="link" href="arrivals/">Files that live in both places</a></li>
+          <li><a class="link" href="networks/">Networks the desk remembers</a></li>
+          <li><a class="link" href="new-devices/">When a new device joins</a></li>
+        </ul></section>
+      <section class="card" id="apps">
+        <h2>Built-in apps</h2>
+        <p>Clipboard, notes, workspaces, speech.</p><ul>
+          <li><a class="link" href="clipboard/">The clipboard in the bar</a></li>
+          <li><a class="link" href="slate/">Slate, your notes</a></li>
+          <li><a class="link" href="ingle/">Ingle, one workspace per client</a></li>
+          <li><a class="link" href="saydraft/">SayDraft, speak to type</a></li>
+          <li><a class="link" href="capture/">Capture</a></li>
+          <li><a class="link" href="loadouts/">Loadouts</a></li>
+          <li><a class="link" href="desk-command/">The desk command</a></li>
+        </ul></section>
+      <section class="card" id="rules">
+        <h2>Rules and safety</h2>
+        <p>What is allowed, and what we promise.</p><ul>
+          <li><a class="link" href="permission/">Only test what you may test</a></li>
+          <li><a class="link" href="security/">Security</a></li>
+          <li><a class="link" href="trademarks/">Trademark notes</a></li>
+          <li><a class="link" href="how-it-is-built/">How this is built</a></li>
+        </ul></section>
+    <!-- /chapters --></div>
   </main>
   <!-- footer -->
   <footer class="footer dark"><div class="wrap">

@@ -81,7 +81,7 @@ try {
   if (item) {
     const info = document.createElement("p");
     info.className = "article-state";
-    info.append(chip(item.status), item.status === "tested" ? "Checked on hardware." : "In development. Hardware checks come later.");
+    info.append(chip(item.status), item.status === "tested" ? item.note : "In development. Hardware checks come later.");
     article.querySelector(".lead").after(info);
   }
 } catch {

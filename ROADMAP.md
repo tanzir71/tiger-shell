@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 56 of 65 built
+## The desk: 57 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -125,13 +125,13 @@ Everything above, on one USB stick that starts any PC.
 | M8-06 The manual, offline | Built | Open Help from the tiger menu to search and read all 32 manual pages without a connection. |
 | M8-07 Signed downloads | Built | Prepare signed downloads and a torrent, then show the release only after every public file has been verified. No image is out yet. |
 
-### M9 Test and fix (0 of 9)
+### M9 Test and fix (1 of 9)
 
 Nothing was tested on the way here. All of it happens now.
 
 | Item | State | Note |
 |---|---|---|
-| M9-01 The website, everywhere | Planned |  |
+| M9-01 The website, everywhere | Built | Checked 38 pages from 320 to 1920 pixels, fixed keyboard and screen reader labels, and made every chapter reachable without scripts. |
 | M9-02 The desk on real Kali | Planned |  |
 | M9-03 Every theme, every screen | Planned |  |
 | M9-04 Bangla and English into every app | Planned |  |

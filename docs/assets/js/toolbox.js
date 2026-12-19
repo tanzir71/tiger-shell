@@ -29,7 +29,7 @@ function catalogue({ tools, jobs, fill, levels }, examples) {
   });
   const links = groups.map((job) => {
     const a = node("a", job.title);
-    a.append(node("span", tools.filter((t) => inGroup(t, job)).length, "mono"));
+    a.append(" ", node("span", tools.filter((t) => inGroup(t, job)).length, "mono"));
     if (current === job) a.setAttribute("aria-current", "page");
     const li = document.createElement("li");
     li.append(a);
@@ -70,8 +70,10 @@ function catalogue({ tools, jobs, fill, levels }, examples) {
       panel.append(p);
     }
     if (code) panel.append(copyButton(code, `${tool.name} command`));
-    const site = node("a", tool.home ? `${tool.name} website` : "Kali package page", "link");
-    site.href = tool.home || `https://pkg.kali.org/pkg/${encodeURIComponent(tool.id)}`;
+    const home = tool.home?.startsWith("https://") && URL.canParse(tool.home) ? new URL(tool.home) : null;
+    const website = home && !/\.(?:gz|xz|bz2|zip|tar|exe|deb|rpm)$/i.test(home.pathname);
+    const site = node("a", website ? `${tool.name} website` : "Kali package page", "link");
+    site.href = website ? home.href : `https://pkg.kali.org/pkg/${encodeURIComponent(tool.id)}`;
     panel.append(site);
     return panel;
   }
@@ -83,8 +85,8 @@ function catalogue({ tools, jobs, fill, levels }, examples) {
     button.setAttribute("aria-expanded", "false");
     const label = document.createElement("span");
     label.append(node("strong", tool.name));
-    if (levels[tool.level]) label.append(node("small", levels[tool.level]));
-    if (start) label.append(node("small", "Start here", "start"));
+    if (levels[tool.level]) label.append(" ", node("small", levels[tool.level]));
+    if (start) label.append(" ", node("small", "Start here", "start"));
     label.append(node("span", tool.does, "description"));
     button.append(label);
     let code, panel;
@@ -158,6 +160,9 @@ function catalogue({ tools, jobs, fill, levels }, examples) {
     }
   });
   render();
+  $("basic").hidden = true;
+  $("jobs").closest("nav").hidden = false;
+  query.closest("label").hidden = false;
 }
 
 try {

@@ -12,6 +12,7 @@ Pages mark where the shared parts go:
 import functools
 import html
 import http.server
+import json
 import os
 import re
 import sys
@@ -59,6 +60,23 @@ def footer(up):
   <script type="module" src="{up}assets/js/site.js"></script>"""
 
 
+def chapters():
+    """Keep a usable index in the HTML while data loads or scripts are off."""
+    with open(os.path.join(DOCS, "data", "manual.json"), encoding="utf-8") as f:
+        manual = json.load(f)
+    lines = ["<!-- chapters -->"]
+    for chapter in manual["chapters"]:
+        lines.append(f'      <section class="card" id="{html.escape(chapter["id"])}">')
+        lines.append(f'        <h2>{html.escape(chapter["title"])}</h2>')
+        lines.append(f'        <p>{html.escape(chapter["summary"])}</p><ul>')
+        for item in chapter["pages"]:
+            if item["written"]:
+                lines.append(f'          <li><a class="link" href="{html.escape(item["slug"])}/">'
+                             f'{html.escape(item["title"])}</a></li>')
+        lines.append("        </ul></section>")
+    return "\n".join(lines + ["    <!-- /chapters -->"])
+
+
 def stamp():
     n = 0
     for folder, _, files in os.walk(DOCS):
@@ -76,6 +94,8 @@ def stamp():
                        lambda m: f"<!-- nav:{m[1]} -->\n  {nav(up, m[1])}\n  <!-- /nav -->", s, flags=re.S)
             t = re.sub(r"<!-- footer -->.*?<!-- /footer -->",
                        lambda m: f"<!-- footer -->\n  {footer(up)}\n  <!-- /footer -->", t, flags=re.S)
+            if "<!-- chapters -->" in t:
+                t = re.sub(r"<!-- chapters -->.*?<!-- /chapters -->", lambda _: chapters(), t, flags=re.S)
             if t != s:
                 with open(p, "w", encoding="utf-8", newline="\n") as f:
                     f.write(t)

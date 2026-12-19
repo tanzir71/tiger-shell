@@ -7,6 +7,8 @@
 #jobs a:is(:hover, [aria-current]) { background: var(--card); color: var(--ink); }
 .results { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .results h2 { font: var(--h3); }
+#basic { max-width: 580px; }
+.toolbox > nav[hidden] + section { grid-column: 1 / -1; }
 .tool { background: var(--card); border-radius: var(--r-row); overflow-wrap: anywhere; }
 .tool > button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 20px; text-align: left; padding: 16px 20px; }
 .tool > button:hover strong { color: var(--accent); }
