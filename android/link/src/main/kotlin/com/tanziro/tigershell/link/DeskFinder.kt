@@ -14,6 +14,7 @@ import androidx.core.content.getSystemService
 import com.tanziro.tigershell.link.kde.DeviceInfo
 import com.tanziro.tigershell.link.kde.backends.BaseLink
 import com.tanziro.tigershell.link.kde.backends.BaseLinkProvider
+import com.tanziro.tigershell.link.kde.backends.bluetooth.BluetoothLinkProvider
 import com.tanziro.tigershell.link.kde.backends.lan.LanLinkProvider
 import com.tanziro.tigershell.link.kde.helpers.DeviceHelper
 import com.tanziro.tigershell.link.kde.helpers.security.RsaHelper
@@ -28,6 +29,7 @@ class DeskFinder(private val context: Context) {
 
     private val providers = mutableListOf<BaseLinkProvider>()
     private val lanProvider: LanLinkProvider
+    private val bluetoothProvider: BluetoothLinkProvider
 
     private val connectionsMap = ConcurrentHashMap<String, DeskConnection>()
 
@@ -36,6 +38,9 @@ class DeskFinder(private val context: Context) {
 
     private val _activeDeskId = MutableStateFlow<String?>(null)
     val activeDeskId: StateFlow<String?> = _activeDeskId.asStateFlow()
+
+    val deskIsWifiOnly: StateFlow<Boolean>
+        get() = bluetoothProvider.serviceNotFoundOnDesk
 
     @Volatile
     private var started = false
@@ -73,14 +78,15 @@ class DeskFinder(private val context: Context) {
         RsaHelper.initialiseRsaKeys(context)
         SslHelper.initialiseCertificate(context)
 
-        // Restore paired desks so they appear even while offline
         for (paired in trust.pairedDesks.value) {
             val info = trust.loadDeviceInfo(paired.deviceId) ?: continue
             connectionsMap[info.id] = DeskConnection(context, info, trust) { publishDesks() }
         }
 
         lanProvider = LanLinkProvider(context)
+        bluetoothProvider = BluetoothLinkProvider(context)
         registerProvider(lanProvider)
+        registerProvider(bluetoothProvider)
         publishDesks()
     }
 
@@ -171,6 +177,7 @@ class DeskFinder(private val context: Context) {
     }
 
     fun hasLocalNetworkPermission(): Boolean = LocalNetworkPermission.isGranted(context)
+    fun hasBluetoothPermissions(): Boolean = BluetoothPermissions.isGranted(context)
 
     private fun autoSelectIfPaired(conn: DeskConnection) {
         if (conn.state.value.isPaired && _activeDeskId.value == null) {
@@ -195,15 +202,11 @@ class DeskFinder(private val context: Context) {
         if (networkCallback != null) return
         val cb = object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {
-                for (provider in providers) {
-                    provider.onNetworkChange(network)
-                }
+                lanProvider.onNetworkChange(network)
             }
 
             override fun onLost(network: Network) {
-                for (provider in providers) {
-                    provider.onNetworkChange(null)
-                }
+                lanProvider.onNetworkChange(null)
             }
         }
         val req = NetworkRequest.Builder()
@@ -219,7 +222,8 @@ class DeskFinder(private val context: Context) {
     private fun unregisterNetworkCallback() {
         val cb = networkCallback ?: return
         networkCallback = null
-        runCatching { connectivityManager?.unregisterNetworkCallback(cb) }
+        val ignored = runCatching { connectivityManager?.unregisterNetworkCallback(cb) }
+        ignored.exceptionOrNull()?.let { Log.d(TAG, "Unregister callback: ${it.message}") }
     }
 
     companion object {

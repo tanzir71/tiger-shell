@@ -6,6 +6,7 @@ package com.tanziro.tigershell.link
 
 import android.content.Context
 import android.net.Uri
+import android.os.SystemClock
 import android.provider.OpenableColumns
 import android.util.Log
 import com.tanziro.tigershell.desk.TransportKind
@@ -16,6 +17,7 @@ import com.tanziro.tigershell.link.kde.PairingHandler
 import com.tanziro.tigershell.link.kde.PairingPeer
 import com.tanziro.tigershell.link.kde.SendPacketCallback
 import com.tanziro.tigershell.link.kde.backends.BaseLink
+import com.tanziro.tigershell.link.kde.backends.bluetooth.BluetoothLink
 import com.tanziro.tigershell.link.kde.backends.lan.LanLink
 import com.tanziro.tigershell.link.kde.helpers.ThreadHelper
 import kotlinx.coroutines.CompletableDeferred
@@ -27,10 +29,15 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.security.cert.Certificate
+import java.util.ArrayDeque
 import java.util.concurrent.CopyOnWriteArrayList
+
+class LargeFileRequiresWifiException(val sizeBytes: Long) :
+    IOException("File is larger than 20 MB and waiting for Wi-Fi")
 
 data class DeskConnectionState(
     val deviceId: String,
@@ -51,6 +58,12 @@ data class FileSendHandle(
     val cancel: () -> Unit,
 )
 
+private data class QueuedPacket(
+    val packet: NetworkPacket,
+    val deadlineMs: Long,
+    val onResult: ((Boolean) -> Unit)?,
+)
+
 class DeskConnection(
     private val context: Context,
     initialInfo: DeviceInfo,
@@ -62,6 +75,8 @@ class DeskConnection(
     private var info: DeviceInfo = initialInfo
 
     private val links = CopyOnWriteArrayList<BaseLink>()
+    private val pendingLock = Any()
+    private val pendingPackets = ArrayDeque<QueuedPacket>()
 
     private val _packets = MutableSharedFlow<NetworkPacket>(
         replay = 0,
@@ -121,6 +136,7 @@ class DeskConnection(
         }
         links.sortByDescending { it.linkProvider.priority }
         updateState(lastFailure = _state.value.lastPairingFailure)
+        flushPendingPackets()
     }
 
     @Synchronized
@@ -144,6 +160,7 @@ class DeskConnection(
             link.disconnect()
         }
         links.clear()
+        clearExpiredPending(forceClearAll = true)
         updateState(lastFailure = null)
     }
 
@@ -192,57 +209,155 @@ class DeskConnection(
         }
     }
 
+    /**
+     * Sends a packet over the highest-priority link (Wi-Fi before Bluetooth).
+     * If a link drops mid-send and another link is up, fails over cleanly.
+     * If no link is momentarily up, holds the packet for up to 5 seconds waiting for one.
+     */
     fun send(packet: NetworkPacket, onResult: ((Boolean) -> Unit)? = null) {
-        val link = bestLink()
-        if (link == null) {
-            packet.payload?.close()
-            onResult?.invoke(false)
+        val orderedLinks = sortedLinks()
+        if (orderedLinks.isEmpty()) {
+            enqueuePending(packet, onResult)
             return
         }
         ThreadHelper.runOnNewThread {
+            sendWithFailover(packet, orderedLinks, onResult)
+        }
+    }
+
+    private fun sendWithFailover(
+        packet: NetworkPacket,
+        candidates: List<BaseLink>,
+        onResult: ((Boolean) -> Unit)?,
+    ) {
+        for (link in candidates) {
+            var succeeded = false
             val ok = link.sendPacket(
                 packet,
                 object : SendPacketCallback {
                     override fun onSuccess() {
-                        onResult?.invoke(true)
-                    }
-
-                    override fun onFailure(e: Throwable) {
-                        onResult?.invoke(false)
+                        succeeded = true
                     }
                 },
                 sendPayloadFromSameThread = false,
             )
-            if (!ok && onResult != null) {
-                // onFailure already invoked by link.sendPacket
+            if (ok && succeeded) {
+                onResult?.invoke(true)
+                return
+            }
+        }
+        // Check if another link became available while trying
+        val fresh = sortedLinks().filterNot { it in candidates }
+        if (fresh.isNotEmpty()) {
+            sendWithFailover(packet, fresh, onResult)
+            return
+        }
+        if (!packet.hasPayload()) {
+            enqueuePending(packet, onResult)
+        } else {
+            packet.payload?.close()
+            onResult?.invoke(false)
+        }
+    }
+
+    private fun enqueuePending(packet: NetworkPacket, onResult: ((Boolean) -> Unit)?) {
+        val now = SystemClock.elapsedRealtime()
+        synchronized(pendingLock) {
+            pruneExpiredLocked(now)
+            if (pendingPackets.size >= MAX_PENDING_PACKETS) {
+                val dropped = pendingPackets.removeFirst()
+                dropped.packet.payload?.close()
+                dropped.onResult?.invoke(false)
+            }
+            pendingPackets.addLast(
+                QueuedPacket(
+                    packet = packet,
+                    deadlineMs = now + PENDING_PACKET_WAIT_MS,
+                    onResult = onResult,
+                ),
+            )
+        }
+    }
+
+    private fun flushPendingPackets() {
+        val now = SystemClock.elapsedRealtime()
+        val toSend = mutableListOf<QueuedPacket>()
+        synchronized(pendingLock) {
+            pruneExpiredLocked(now)
+            while (pendingPackets.isNotEmpty()) {
+                toSend.add(pendingPackets.removeFirst())
+            }
+        }
+        if (toSend.isEmpty()) return
+        val candidates = sortedLinks()
+        if (candidates.isEmpty()) return
+        ThreadHelper.runOnNewThread {
+            for (item in toSend) {
+                if (SystemClock.elapsedRealtime() > item.deadlineMs) {
+                    item.packet.payload?.close()
+                    item.onResult?.invoke(false)
+                    continue
+                }
+                sendWithFailover(item.packet, candidates, item.onResult)
             }
         }
     }
 
+    private fun clearExpiredPending(forceClearAll: Boolean) {
+        val now = SystemClock.elapsedRealtime()
+        synchronized(pendingLock) {
+            if (forceClearAll) {
+                while (pendingPackets.isNotEmpty()) {
+                    val item = pendingPackets.removeFirst()
+                    item.packet.payload?.close()
+                    item.onResult?.invoke(false)
+                }
+            } else {
+                pruneExpiredLocked(now)
+            }
+        }
+    }
+
+    private fun pruneExpiredLocked(now: Long) {
+        while (pendingPackets.isNotEmpty() && pendingPackets.peekFirst()!!.deadlineMs < now) {
+            val expired = pendingPackets.removeFirst()
+            expired.packet.payload?.close()
+            expired.onResult?.invoke(false)
+        }
+    }
+
     suspend fun sendPacketBlocking(packet: NetworkPacket): Boolean = withContext(Dispatchers.IO) {
-        val link = bestLink() ?: run {
+        val candidates = sortedLinks()
+        if (candidates.isEmpty()) {
             packet.payload?.close()
             return@withContext false
         }
-        val result = CompletableDeferred<Boolean>()
-        link.sendPacket(
-            packet,
-            object : SendPacketCallback {
-                override fun onSuccess() {
-                    result.complete(true)
-                }
+        for (link in candidates) {
+            val result = CompletableDeferred<Boolean>()
+            link.sendPacket(
+                packet,
+                object : SendPacketCallback {
+                    override fun onSuccess() {
+                        result.complete(true)
+                    }
 
-                override fun onFailure(e: Throwable) {
-                    result.complete(false)
-                }
-            },
-            sendPayloadFromSameThread = true,
-        )
-        result.await()
+                    override fun onFailure(e: Throwable) {
+                        result.complete(false)
+                    }
+                },
+                sendPayloadFromSameThread = true,
+            )
+            if (result.await()) return@withContext true
+        }
+        false
     }
+
+    fun needsWifiForSize(sizeBytes: Long): Boolean =
+        sizeBytes > LARGE_FILE_THRESHOLD_BYTES && !hasWifiLink()
 
     /**
      * Streams a content Uri to the paired desk via kdeconnect.share.request without loading it into memory.
+     * Files above 20 MB wait for Wi-Fi unless [allowOverBluetooth] is true.
      */
     suspend fun sendFile(
         uri: Uri,
@@ -250,16 +365,32 @@ class DeskConnection(
         numberOfFiles: Int = 1,
         totalPayloadSize: Long? = null,
         lastModified: Long? = null,
+        allowOverBluetooth: Boolean = false,
+        waitForWifi: Boolean = false,
         onProgress: (Int) -> Unit = {},
         onHandleReady: ((FileSendHandle) -> Unit)? = null,
     ): Result<Unit> = withContext(Dispatchers.IO) {
-        val link = bestLink() ?: return@withContext Result.failure(IOException("Desk is not reachable"))
         val resolver = context.contentResolver
-
         val (resolvedName, resolvedSize) = queryUriMeta(uri)
         val finalName = filename ?: resolvedName ?: "file"
         val size = resolvedSize ?: resolver.openAssetFileDescriptor(uri, "r")?.use { it.length }
             ?.takeIf { it >= 0 } ?: -1L
+
+        val effectiveSize = totalPayloadSize ?: size
+        if (effectiveSize > LARGE_FILE_THRESHOLD_BYTES && !hasWifiLink() && !allowOverBluetooth) {
+            if (!waitForWifi) {
+                return@withContext Result.failure(LargeFileRequiresWifiException(effectiveSize))
+            }
+            // Wait until Wi-Fi comes up on this desk
+            state.first { it.transport == TransportKind.WIFI || it.transport == TransportKind.BOTH }
+        }
+
+        val link = if (effectiveSize > LARGE_FILE_THRESHOLD_BYTES && !allowOverBluetooth) {
+            wifiLink() ?: return@withContext Result.failure(LargeFileRequiresWifiException(effectiveSize))
+        } else {
+            bestLink() ?: return@withContext Result.failure(IOException("Desk is not reachable"))
+        }
+
         val stream = resolver.openInputStream(uri)
             ?: return@withContext Result.failure(IOException("Cannot open file stream"))
 
@@ -299,9 +430,6 @@ class DeskConnection(
         outcome.await()
     }
 
-    /**
-     * Sends a small in-memory payload (such as a tiger-*.json message or voice clip).
-     */
     suspend fun sendBytes(
         filename: String,
         bytes: ByteArray,
@@ -338,7 +466,7 @@ class DeskConnection(
     private fun queryUriMeta(uri: Uri): Pair<String?, Long?> {
         var name: String? = null
         var size: Long? = null
-        runCatching {
+        val ignored = runCatching {
             context.contentResolver.query(
                 uri,
                 arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE),
@@ -354,16 +482,24 @@ class DeskConnection(
                 }
             }
         }
+        ignored.exceptionOrNull()?.let { Log.d(TAG, "Metadata lookup skipped: ${it.message}") }
         return name to size
     }
 
-    fun bestLink(): BaseLink? = links.maxByOrNull { it.linkProvider.priority }
+    private fun sortedLinks(): List<BaseLink> =
+        links.sortedByDescending { it.linkProvider.priority }
 
-    fun hasWifiLink(): Boolean = links.any { it is LanLink }
+    fun bestLink(): BaseLink? = sortedLinks().firstOrNull()
+
+    fun wifiLink(): BaseLink? = links.firstOrNull { it is LanLink }
+
+    fun hasWifiLink(): Boolean = wifiLink() != null
+
+    fun hasBluetoothLink(): Boolean = links.any { it is BluetoothLink }
 
     private fun currentTransport(): TransportKind {
-        val hasWifi = links.any { it is LanLink }
-        val hasBt = links.any { it !is LanLink }
+        val hasWifi = hasWifiLink()
+        val hasBt = hasBluetoothLink()
         return when {
             hasWifi && hasBt -> TransportKind.BOTH
             hasWifi -> TransportKind.WIFI
@@ -392,5 +528,8 @@ class DeskConnection(
 
     companion object {
         private const val TAG = "TigerLink/DeskConn"
+        const val PENDING_PACKET_WAIT_MS: Long = 5_000L
+        const val LARGE_FILE_THRESHOLD_BYTES: Long = 20L * 1024L * 1024L
+        private const val MAX_PENDING_PACKETS: Int = 64
     }
 }

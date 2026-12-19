@@ -105,4 +105,12 @@
     <string name="device_type_phone">Phone</string>
     <string name="device_type_tablet">Tablet</string>
     <string name="device_type_tv">TV</string>
+
+    <!-- Bluetooth (A1-04) -->
+    <string name="perm_bluetooth_title">Allow Bluetooth</string>
+    <string name="perm_bluetooth_reason">Tiger Shell uses Bluetooth to reach your desk when Wi-Fi is off or unavailable.</string>
+    <string name="desk_connection_wifi">Wi-Fi</string>
+    <string name="desk_connection_bluetooth">Bluetooth</string>
+    <string name="desk_connection_both">Wi-Fi and Bluetooth</string>
+    <string name="desk_wifi_only_notice">This desk uses Wi-Fi only</string>
 </resources>

@@ -23,6 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.TransportKind
+import com.tanziro.tigershell.link.BluetoothPermissions
 import com.tanziro.tigershell.link.LocalNetworkPermission
 import com.tanziro.tigershell.link.kde.PairingHandler
 import com.tanziro.tigershell.ui.screens.FindDeskScreen
@@ -46,6 +47,7 @@ class MainActivity : AppCompatActivity() {
             )
             val textScale by themeRepo.textScale.collectAsStateWithLifecycle(initialValue = 1f)
             val desks by deskFinder.desks.collectAsStateWithLifecycle()
+            val deskIsWifiOnly by deskFinder.deskIsWifiOnly.collectAsStateWithLifecycle()
             val scope = rememberCoroutineScope()
 
             var hasLocalNet by remember {
@@ -60,12 +62,23 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
+            var hasBluetooth by remember {
+                mutableStateOf(BluetoothPermissions.isGranted(this@MainActivity))
+            }
+            val bluetoothLauncher = rememberLauncherForActivityResult(
+                contract = ActivityResultContracts.RequestMultiplePermissions(),
+            ) {
+                hasBluetooth = BluetoothPermissions.isGranted(this@MainActivity)
+                if (hasBluetooth) {
+                    deskFinder.refresh()
+                }
+            }
+
             LaunchedEffect(Unit) {
                 deskFinder.start()
             }
 
             val activeDesk = desks.firstOrNull { it.isPaired && it.isReachable }
-            // Opening the app with a paired desk in reach skips Find my desk
             var showFindDesk by rememberSaveable { mutableStateOf(activeDesk == null) }
             var manuallyOpenedFindDesk by rememberSaveable { mutableStateOf(false) }
 
@@ -96,6 +109,13 @@ class MainActivity : AppCompatActivity() {
             val requestLocalNet: () -> Unit = {
                 if (LocalNetworkPermission.isRequired()) {
                     localNetLauncher.launch(LocalNetworkPermission.permissionName())
+                }
+            }
+            val needsBluetooth = BluetoothPermissions.isRequired() && !hasBluetooth
+            val requestBluetooth: () -> Unit = {
+                val perms = BluetoothPermissions.requiredPermissions()
+                if (perms.isNotEmpty()) {
+                    bluetoothLauncher.launch(perms)
                 }
             }
 
@@ -132,6 +152,7 @@ class MainActivity : AppCompatActivity() {
                             manuallyOpenedFindDesk = false
                             showFindDesk = false
                         },
+                        lookingOverBluetoothToo = hasBluetooth,
                     )
                 } else {
                     TigerShellRoot(
@@ -139,6 +160,9 @@ class MainActivity : AppCompatActivity() {
                         themeSelection = themeSelection,
                         needsLocalNetworkPermission = needsLocalNet,
                         onRequestLocalNetworkPermission = requestLocalNet,
+                        needsBluetoothPermission = needsBluetooth,
+                        onRequestBluetoothPermission = requestBluetooth,
+                        deskIsWifiOnly = deskIsWifiOnly,
                         onOpenFindDesk = {
                             manuallyOpenedFindDesk = true
                             showFindDesk = true

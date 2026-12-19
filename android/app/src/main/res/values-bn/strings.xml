@@ -105,4 +105,12 @@
     <string name="device_type_phone">ফোন</string>
     <string name="device_type_tablet">ট্যাবলেট</string>
     <string name="device_type_tv">টিভি</string>
+
+    <!-- Bluetooth (A1-04) -->
+    <string name="perm_bluetooth_title">ব্লুটুথ অনুমতি</string>
+    <string name="perm_bluetooth_reason">ওয়াই-ফাই না থাকলে বা বন্ধ থাকলে ব্লুটুথ দিয়ে ডেস্কের সঙ্গে যুক্ত হতে এই অনুমতি দরকার।</string>
+    <string name="desk_connection_wifi">ওয়াই-ফাই</string>
+    <string name="desk_connection_bluetooth">ব্লুটুথ</string>
+    <string name="desk_connection_both">ওয়াই-ফাই ও ব্লুটুথ</string>
+    <string name="desk_wifi_only_notice">এই ডেস্ক শুধু ওয়াই-ফাই ব্যবহার করে</string>
 </resources>

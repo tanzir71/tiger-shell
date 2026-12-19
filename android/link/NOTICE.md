@@ -31,3 +31,6 @@ The `:link` module adapts networking, TLS, identity, pairing, Wi-Fi (LAN/mDNS), 
 | `kde/backends/lan/LanLinkProvider.kt` | `backends/lan/LanLinkProvider.kt` | Removed KDE `TrustedNetworkHelper` and `CustomDevicesActivity` UI coupling; added direct address list API |
 | `kde/backends/lan/MdnsDiscovery.kt` | `backends/lan/MdnsDiscovery.kt` | Removed KDE `TrustedNetworkHelper` coupling |
 | `kde/backends/lan/NsdResolveQueue.kt` | `backends/lan/NsdResolveQueue.kt` | Repackaged for Tiger Shell `:link` |
+| `kde/backends/bluetooth/ConnectionMultiplexer.kt` | `backends/bluetooth/ConnectionMultiplexer.kt` | Repackaged for Tiger Shell `:link` |
+| `kde/backends/bluetooth/BluetoothLink.kt` | `backends/bluetooth/BluetoothLink.kt` | Replaced `Device.SendPacketStatusCallback` with `SendPacketCallback`; synchronized writes |
+| `kde/backends/bluetooth/BluetoothLinkProvider.kt` | `backends/bluetooth/BluetoothLinkProvider.kt` | Enabled by default; uses `BluetoothManager`, Android 12+ permission checks, and tracks desks without the Bluetooth service |

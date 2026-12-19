@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:55Z",
+ "updated": "2026-12-19T15:02Z",
  "milestones": [
   {
    "id": "A1",
@@ -62,11 +62,11 @@
       "phone",
       "connections"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Bluetooth RFCOMM link with automatic Wi-Fi priority, 5-second packet queue, and 20 MB Wi-Fi threshold",
+     "started": "2026-12-19T14:56Z",
+     "finished": "2026-12-19T15:02Z",
+     "by": "gemini"
     },
     {
      "id": "A1-05",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:02Z",
+   "id": "A1-04",
+   "state": "done",
+   "text": "Bluetooth RFCOMM link with automatic Wi-Fi priority, 5-second packet queue, and 20 MB Wi-Fi threshold",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T14:55Z",
    "id": "A1-03",

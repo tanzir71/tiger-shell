@@ -60,6 +60,9 @@ fun TigerShellRoot(
     themeSelection: ThemeSelection,
     needsLocalNetworkPermission: Boolean = false,
     onRequestLocalNetworkPermission: () -> Unit = {},
+    needsBluetoothPermission: Boolean = false,
+    onRequestBluetoothPermission: () -> Unit = {},
+    deskIsWifiOnly: Boolean = false,
     onOpenFindDesk: () -> Unit = {},
     onSelectTheme: (ThemeSelection) -> Unit,
 ) {
@@ -86,6 +89,9 @@ fun TigerShellRoot(
                     themeSelection = themeSelection,
                     needsLocalNetworkPermission = needsLocalNetworkPermission,
                     onRequestLocalNetworkPermission = onRequestLocalNetworkPermission,
+                    needsBluetoothPermission = needsBluetoothPermission,
+                    onRequestBluetoothPermission = onRequestBluetoothPermission,
+                    deskIsWifiOnly = deskIsWifiOnly,
                     onOpenFindDesk = onOpenFindDesk,
                     onSelectTheme = onSelectTheme,
                 )
@@ -322,6 +328,9 @@ private fun DeskShell(
     themeSelection: ThemeSelection,
     needsLocalNetworkPermission: Boolean,
     onRequestLocalNetworkPermission: () -> Unit,
+    needsBluetoothPermission: Boolean,
+    onRequestBluetoothPermission: () -> Unit,
+    deskIsWifiOnly: Boolean,
     onOpenFindDesk: () -> Unit,
     onSelectTheme: (ThemeSelection) -> Unit,
 ) {
@@ -373,6 +382,28 @@ private fun DeskShell(
                 )
             }
 
+            if (needsBluetoothPermission) {
+                TigerNotice(
+                    title = stringResource(R.string.perm_bluetooth_title),
+                    body = stringResource(R.string.perm_bluetooth_reason),
+                    tone = TigerNoticeTone.Warn,
+                    actions = {
+                        TigerButton(
+                            text = stringResource(R.string.perm_allow),
+                            onClick = onRequestBluetoothPermission,
+                            style = TigerButtonStyle.Primary,
+                        )
+                    },
+                )
+            }
+
+            if (deskIsWifiOnly && deskStatus.transport == TransportKind.WIFI) {
+                TigerNotice(
+                    title = stringResource(R.string.desk_wifi_only_notice),
+                    tone = TigerNoticeTone.Neutral,
+                )
+            }
+
             if (!deskStatus.isConnected) {
                 TigerNotice(
                     title = stringResource(R.string.desk_pair_notice_title),
@@ -407,9 +438,15 @@ private fun DeskShell(
                 modifier = Modifier.padding(top = 4.dp),
             )
             TigerTile(modifier = Modifier.fillMaxWidth()) {
+                val connectionValue = when (deskStatus.transport) {
+                    TransportKind.WIFI -> stringResource(R.string.desk_connection_wifi)
+                    TransportKind.BLUETOOTH -> stringResource(R.string.desk_connection_bluetooth)
+                    TransportKind.BOTH -> stringResource(R.string.desk_connection_both)
+                    TransportKind.NONE -> stringResource(R.string.desk_connection_waiting)
+                }
                 StatusLine(
                     label = stringResource(R.string.desk_connection_label),
-                    value = stringResource(R.string.desk_connection_waiting),
+                    value = connectionValue,
                 )
                 Spacer(Modifier.height(10.dp))
                 StatusLine(
