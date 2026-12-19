@@ -14,7 +14,7 @@ lib=/usr/lib/tigershell
 share=/usr/share/tigershell
 units=/usr/lib/systemd/user
 if [[ ! -f $lib/.checkout-install ]]; then
-    for target in "$lib" "$share" /usr/bin/desk /usr/share/zsh/vendor-completions/_desk "$units"/app-io.github.tanzir71.tigershell{,.ui}.service; do
+    for target in "$lib" "$share" /usr/bin/desk /usr/share/zsh/vendor-completions/_desk /etc/zsh/zshrc.d/tiger.zsh "$units"/app-io.github.tanzir71.tigershell{,.ui}.service; do
         if [[ -e $target || -L $target ]]; then
             echo "Already installed: $target. Remove the existing installation first." >&2
             exit 1
@@ -25,7 +25,7 @@ if ! /usr/bin/python3 -c 'import sys; sys.exit(sys.version_info < (3, 13))'; the
     echo 'Use Kali with Python 3.13 or newer.' >&2
     exit 4
 fi
-apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-tomlkit python3-watchdog python3-pyudev
+apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-tomlkit python3-watchdog python3-pyudev zsh konsole
 
 install -d "$lib" "$share" "$units"
 install -m 0644 /dev/null "$lib/.checkout-install"
@@ -54,6 +54,19 @@ PY
 chmod 0755 "$lib/desk"
 ln -sfnT "$lib/desk" /usr/bin/desk
 install -D -m 0644 shell/_desk /usr/share/zsh/vendor-completions/_desk
+install -D -m 0644 shell/tiger.zsh /etc/zsh/zshrc.d/tiger.zsh
+if ! grep -Eq '^[[:space:]]*[^#[:space:]].*zshrc\.d/' /etc/zsh/zshrc; then
+    if [[ -n ${SUDO_USER:-} && $SUDO_USER != root ]]; then
+        # Edit the login user's file with their own permissions, never as root.
+        runuser -u "$SUDO_USER" -- /bin/bash -c '
+            line="[[ -r /etc/zsh/zshrc.d/tiger.zsh ]] && source /etc/zsh/zshrc.d/tiger.zsh"
+            grep -Fqx -- "$line" "$HOME/.zshrc" 2>/dev/null || printf "\n%s\n" "$line" >> "$HOME/.zshrc"
+        '
+    else
+        echo 'Add this line to your ~/.zshrc:'
+        echo '[[ -r /etc/zsh/zshrc.d/tiger.zsh ]] && source /etc/zsh/zshrc.d/tiger.zsh'
+    fi
+fi
 echo 'Installed. In your Plasma session, run: systemctl --user daemon-reload'
 echo 'When the desktop layout is available, run: desk setup'
 echo "To return to stock Kali, run: $lib/uninstall.sh"

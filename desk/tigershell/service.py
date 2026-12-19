@@ -84,7 +84,9 @@ class Desk(ServiceInterface):
             case "Open":
                 return await self.areas.call("find", "open", {"id": args[0], "action": args[1]})
             case "Put":
-                return await self.areas.call("terminal", "put", {"line": args[0]})
+                from .terminal import put
+                front = await self.areas.call("front") if "front" in self.areas.modules else {}
+                return await asyncio.to_thread(put, args[0], front.get("pid", 0))
             case "Type":
                 return await self.areas.call("typing", "type", {"text": args[0], "terminal": args[1]})
             case "Toggle":

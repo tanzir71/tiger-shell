@@ -101,6 +101,9 @@ def unavailable(request: Request):
 
 def local(request: Request, controls: Controls | None = None):
     """The service can reuse these handlers without connecting back to its own bus."""
+    if request.method == "Put":
+        from .terminal import put
+        return put(request.args[0])
     if request.method not in ("List", "Get", "Set", "Undo", "Why"):
         unavailable(request)
     controls = controls or Controls(internal)

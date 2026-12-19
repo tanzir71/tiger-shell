@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:23Z",
+ "updated": "2026-12-19T14:25Z",
  "milestones": [
   {
    "id": "M0",
@@ -215,11 +215,11 @@
       "xray",
       "shortcut"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Place a line at an idle terminal prompt and read it before pressing Enter",
+     "started": "2026-12-19T14:24Z",
+     "finished": "2026-12-19T14:25Z",
+     "by": "codex"
     },
     {
      "id": "M2-06",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:25Z",
+   "id": "M2-05",
+   "state": "done",
+   "text": "Place a line at an idle terminal prompt and read it before pressing Enter",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:23Z",
    "id": "M2-04",

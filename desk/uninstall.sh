@@ -12,6 +12,9 @@ if (( EUID != 0 )); then
     fi
     systemctl --user disable --now app-io.github.tanzir71.tigershell{.ui,}.service
     sudo -- /bin/bash "$lib/uninstall.sh" --system
+    if [[ -f $HOME/.zshrc && ! -L $HOME/.zshrc ]]; then
+        sed -i '\|^\[\[ -r /etc/zsh/zshrc\.d/tiger\.zsh \]\] && source /etc/zsh/zshrc\.d/tiger\.zsh$|d' "$HOME/.zshrc"
+    fi
     systemctl --user daemon-reload
     echo 'Removed Tiger Shell. Your files are still here. Sign out and back in.'
     exit 0
@@ -25,4 +28,5 @@ if [[ $(readlink /usr/bin/desk || true) == "$lib/desk" ]]; then
 fi
 rm -f -- /usr/lib/systemd/user/app-io.github.tanzir71.tigershell{,.ui}.service
 rm -f -- /usr/share/zsh/vendor-completions/_desk
+rm -f -- /etc/zsh/zshrc.d/tiger.zsh
 rm -rf -- /usr/share/tigershell "$lib"

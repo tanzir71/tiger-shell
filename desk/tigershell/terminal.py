@@ -1,0 +1,144 @@
+"""Deliver one editable line to an idle, registered Zsh prompt on Linux."""
+from dataclasses import dataclass
+import os
+from pathlib import Path
+import signal
+import stat
+import threading
+from time import monotonic
+import unicodedata
+
+from . import paths, settings
+from .controls import ControlError
+from .run import launch
+
+
+@dataclass(frozen=True)
+class Shell:
+    pid: int
+    parent: int
+    token: str
+    folder: str
+    ready: bool
+    updated: int
+
+    def idle(self) -> bool:
+        try:
+            proc = Path("/proc") / str(self.pid)
+            if proc.stat().st_uid != os.getuid() or (proc / "exe").resolve().name != "zsh":
+                return False
+            # /proc/pid/stat after the final ')': state, ppid, pgrp, session, tty_nr, tpgid.
+            fields = (proc / "stat").read_text().rsplit(")", 1)[1].split()
+            return (self.ready and int(fields[1]) == self.parent and int(fields[4]) != 0
+                    and int(fields[2]) == self.pid == int(fields[5]) and fields[0] not in ("T", "Z"))
+        except (OSError, ValueError, IndexError):
+            return False
+
+
+def _shells(folder: Path) -> list[Shell]:
+    shells = []
+    for file in folder.iterdir():
+        if not file.name.isdecimal():
+            continue
+        try:
+            info = file.lstat()
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid()
+                    or info.st_mode & 0o077 or info.st_size > 16384):
+                continue
+            pid, parent, token, cwd, ready, end = file.read_bytes().decode().split("\0")
+            if end or pid != file.name or not token.startswith(pid + "-"):
+                continue
+            shell = Shell(int(pid), int(parent), token, cwd, ready == "1", info.st_mtime_ns)
+            if (Path("/proc") / pid).exists():
+                shells.append(shell)
+        except (OSError, ValueError):
+            continue
+    return sorted(shells, key=lambda shell: shell.updated, reverse=True)
+
+
+def _changed(directory: Path, event: threading.Event):
+    """Wait for registrations and receipt by filesystem event, with no polling loop."""
+    from watchdog.events import FileSystemEventHandler
+    from watchdog.observers import Observer
+
+    class Updates(FileSystemEventHandler):
+        def on_any_event(self, change):
+            if change.event_type in {"moved", "created", "deleted"} and not change.is_directory:
+                event.set()
+
+    observer = Observer()
+    observer.schedule(Updates(), str(directory), recursive=True)
+    observer.start()
+    return observer
+
+
+def _select(folder, front_pid, event):
+    shells = _shells(folder)
+    if shells:
+        for shell in shells:
+            if (not front_pid or shell.parent == front_pid) and shell.idle():
+                return shell
+        raise ControlError("Focus an empty terminal prompt. Wait for the current program to finish.", 1)
+
+    result = launch(["konsole", "--separate", "-e", "zsh", "-i"])
+    if not result.ok:
+        raise ControlError(result.message, result.code)
+    deadline = monotonic() + 3
+    while True:
+        event.clear()
+        for shell in _shells(folder):
+            if shell.idle():
+                return shell
+        if not event.wait(max(0, deadline - monotonic())):
+            raise ControlError("Konsole did not open a prompt in three seconds. Check the zsh setup.", 4)
+
+
+def put(line: str, front_pid: int = 0) -> dict:
+    if not isinstance(line, str) or not line.strip() or any(
+            unicodedata.category(c) in {"Cc", "Cs", "Zl", "Zp"} for c in line):
+        raise ControlError("Supply one line without control characters or line breaks.")
+    if not hasattr(os, "pidfd_open") or not hasattr(signal, "pidfd_send_signal"):
+        raise ControlError("This needs a Linux desktop with a running zsh prompt.", 4)
+    import fcntl
+    directory = paths.runtime()
+    folder = directory / "shells"
+    folder.mkdir(mode=0o700, exist_ok=True)
+    if folder.is_symlink() or folder.stat().st_uid != os.getuid() or folder.stat().st_mode & 0o077:
+        raise ControlError("The terminal folder must be private. Sign in again.", 4)
+    event = threading.Event()
+    with (directory / ".put.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise ControlError("Another line is on its way. Try again.", 1) from error
+        try:
+            observer = _changed(directory, event)
+        except ImportError as error:
+            raise ControlError("Terminal delivery needs the Kali package python3-watchdog.", 4) from error
+        target, payload = directory / "line.target", directory / "line"
+        try:
+            target.unlink(missing_ok=True)
+            payload.unlink(missing_ok=True)
+            shell = _select(folder, front_pid, event)
+            # A pidfd cannot signal another process if the selected shell exits and its pid is reused.
+            descriptor = os.pidfd_open(shell.pid)
+            try:
+                settings.write_private(payload, line)
+                settings.write_private(target, shell.token)
+                if not shell.idle() or shell not in _shells(folder):
+                    raise ControlError("The terminal changed. Choose the prompt again.", 1)
+                signal.pidfd_send_signal(descriptor, signal.SIGUSR1)
+                deadline = monotonic() + 2
+                while True:
+                    event.clear()
+                    if not payload.exists():
+                        return {"ok": True, "message": "Placed in Terminal. Read the line and press Enter when ready."}
+                    if not event.wait(max(0, deadline - monotonic())):
+                        raise ControlError("The terminal did not confirm receipt. Check the prompt.", 1)
+            finally:
+                os.close(descriptor)
+        finally:
+            target.unlink(missing_ok=True)
+            payload.unlink(missing_ok=True)
+            observer.stop()
+            observer.join()
