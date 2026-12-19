@@ -151,4 +151,35 @@
     <string name="type_pin">পিন করুন</string>
     <string name="type_unpin">পিন সরান</string>
     <string name="type_voice_action">চেপে ধরে কথা বলুন</string>
+
+    <!-- Extra keys & shortcuts (A2-03) -->
+    <string name="key_shift">Shift</string>
+    <string name="key_left">←</string>
+    <string name="key_up">↑</string>
+    <string name="key_down">↓</string>
+    <string name="key_right">→</string>
+    <string name="key_home">Home</string>
+    <string name="key_end">End</string>
+    <string name="key_page_up">PgUp</string>
+    <string name="key_page_down">PgDn</string>
+    <string name="key_delete">Del</string>
+    <string name="key_f1">F1</string>
+    <string name="key_f2">F2</string>
+    <string name="key_f3">F3</string>
+    <string name="key_f4">F4</string>
+    <string name="key_f5">F5</string>
+    <string name="key_f6">F6</string>
+    <string name="key_f7">F7</string>
+    <string name="key_f8">F8</string>
+    <string name="key_f9">F9</string>
+    <string name="key_f10">F10</string>
+    <string name="key_f11">F11</string>
+    <string name="key_f12">F12</string>
+    <string name="shortcut_copy">কপি</string>
+    <string name="shortcut_paste">পেস্ট</string>
+    <string name="shortcut_undo">আনডু</string>
+    <string name="shortcut_close_window">উইন্ডো বন্ধ</string>
+    <string name="shortcut_switch_window">উইন্ডো বদলান</string>
+    <string name="shortcut_launcher">লঞ্চার</string>
+    <string name="shortcut_arrange">উইন্ডো সাজান</string>
 </resources>

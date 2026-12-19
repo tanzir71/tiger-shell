@@ -45,6 +45,8 @@ import com.tanziro.tigershell.desk.TigerThemeId
 import com.tanziro.tigershell.desk.TrackpadSettings
 import com.tanziro.tigershell.desk.TransportKind
 import com.tanziro.tigershell.link.DeskInputSender
+import com.tanziro.tigershell.ui.kit.DeskKeySink
+import com.tanziro.tigershell.ui.kit.DeskKeyStrip
 import com.tanziro.tigershell.ui.kit.TigerBottomBar
 import com.tanziro.tigershell.ui.kit.TigerButton
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
@@ -154,6 +156,33 @@ fun TigerShellRoot(
                     onTogglePin = onTogglePinSnippet,
                     recentInMemory = recentSent,
                     onRecordRecent = onRecordRecentSent,
+                    keyStripContent = {
+                        DeskKeyStrip(
+                            enabled = deskStatus.isConnected,
+                            terminalMode = terminalMode,
+                            sink = remember(inputSender) {
+                                object : DeskKeySink {
+                                    override fun sendKey(
+                                        key: String?,
+                                        specialKey: Int?,
+                                        ctrl: Boolean,
+                                        alt: Boolean,
+                                        shift: Boolean,
+                                        superKey: Boolean,
+                                    ) {
+                                        inputSender?.sendKey(
+                                            key = key,
+                                            specialKey = specialKey,
+                                            ctrl = ctrl,
+                                            alt = alt,
+                                            shift = shift,
+                                            superKey = superKey,
+                                        )
+                                    }
+                                }
+                            },
+                        )
+                    },
                 )
                 DeskTab.FILES -> FilesShell(deskStatus = deskStatus)
                 DeskTab.DESK -> DeskShell(
