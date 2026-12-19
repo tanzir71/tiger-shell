@@ -65,6 +65,10 @@ class MainActivity : AppCompatActivity() {
 
     @Suppress("DEPRECATION")
     private fun handleShareIntent(intent: Intent?) {
+        val tabExtra = intent?.getStringExtra(EXTRA_OPEN_TAB)
+        if (tabExtra != null) {
+            DeskTab.entries.firstOrNull { it.name == tabExtra }?.let { openTabOverride = it }
+        }
         val action = intent?.action ?: return
         val app = application as? TigerShellApp ?: return
         when (action) {
@@ -116,6 +120,7 @@ class MainActivity : AppCompatActivity() {
         val fileManager = app.fileTransferManager
         val arrivalsManager = app.arrivalsManager
         val noticeManager = app.deskNoticeManager
+        val controlManager = app.deskControlManager
         handleShareIntent(intent)
 
         setContent {
@@ -134,6 +139,10 @@ class MainActivity : AppCompatActivity() {
             val transfers by fileManager.transfers.collectAsStateWithLifecycle()
             val arrivals by arrivalsManager.arrivals.collectAsStateWithLifecycle()
             val deskNotices by noticeManager.notices.collectAsStateWithLifecycle()
+            val deskCommands by controlManager.commands.collectAsStateWithLifecycle()
+            val deskBattery by controlManager.deskBattery.collectAsStateWithLifecycle()
+            val deskTheme by controlManager.deskTheme.collectAsStateWithLifecycle()
+            val isRinging by controlManager.ringer.isRinging.collectAsStateWithLifecycle()
             var recentSent by remember { mutableStateOf<List<String>>(emptyList()) }
             val desks by deskFinder.desks.collectAsStateWithLifecycle()
 
@@ -206,6 +215,9 @@ class MainActivity : AppCompatActivity() {
                 deskId = activeDesk?.deviceId,
                 deskName = activeDesk?.name,
                 transport = activeDesk?.transport ?: TransportKind.NONE,
+                deskTheme = deskTheme,
+                batteryPercent = deskBattery?.percent,
+                batteryCharging = deskBattery?.isCharging ?: false,
             )
             val resolvedId = themeSelection.resolve(deskStatus.deskTheme)
             val themeSpec = tokens[resolvedId]
@@ -320,6 +332,11 @@ class MainActivity : AppCompatActivity() {
                         deskNotices = deskNotices,
                         onDeskNoticeAction = { id, action -> noticeManager.triggerAction(id, action) },
                         onDeskNoticeDismiss = { id -> noticeManager.dismissNotice(id) },
+                        deskCommands = deskCommands,
+                        onRunDeskCommand = { key -> controlManager.runCommand(key) },
+                        onRefreshDeskCommands = { controlManager.requestCommandList() },
+                        isRinging = isRinging,
+                        onStopRinging = { controlManager.stopRinging() },
                         trackpadSettings = trackpadSettings,
                         inputSender = inputSender,
                         onUpdateTrackpadSettings = { updated ->
@@ -377,5 +394,9 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    companion object {
+        const val EXTRA_OPEN_TAB = "open_tab"
     }
 }

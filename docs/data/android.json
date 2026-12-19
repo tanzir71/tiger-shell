@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:35Z",
+ "updated": "2026-12-19T15:39Z",
  "milestones": [
   {
    "id": "A1",
@@ -240,11 +240,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Desk battery, quick commands by name only, Trackpad Quick Settings tile, and full-volume Ring my phone",
+     "started": "2026-12-19T15:36Z",
+     "finished": "2026-12-19T15:39Z",
+     "by": "gemini"
     }
    ]
   },
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:39Z",
+   "id": "A4-03",
+   "state": "done",
+   "text": "Desk battery, quick commands by name only, Trackpad Quick Settings tile, and full-volume Ring my phone",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:35Z",
    "id": "A4-02",

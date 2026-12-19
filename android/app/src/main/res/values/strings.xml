@@ -271,4 +271,19 @@
     <string name="notices_channel_desc">Notifications forwarded from your paired desk</string>
     <string name="notices_section_title">From your desk</string>
     <string name="notices_dismiss">Dismiss</string>
+
+    <!-- Quick commands & Ring my phone (A4-03) -->
+    <string name="qs_tile_trackpad">Tiger Trackpad</string>
+    <string name="desk_battery_label">Battery</string>
+    <string name="desk_battery_charging">%1$d%% · Charging</string>
+    <string name="desk_battery_percent">%1$d%%</string>
+    <string name="desk_battery_unknown">Not reported</string>
+    <string name="desk_commands_section">Quick commands</string>
+    <string name="desk_commands_empty">Commands offered by your desk will show up here.</string>
+    <string name="desk_commands_refresh">Refresh commands</string>
+    <string name="ring_channel_name">Ring my phone</string>
+    <string name="ring_channel_desc">Full-volume alert when your desk rings this phone</string>
+    <string name="ring_phone_title">Your desk is ringing this phone</string>
+    <string name="ring_phone_body">Tap to stop ringing</string>
+    <string name="ring_phone_stop">Found it</string>
 </resources>

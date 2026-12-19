@@ -271,4 +271,19 @@
     <string name="notices_channel_desc">যুক্ত ডেস্ক থেকে আসা বিজ্ঞপ্তি</string>
     <string name="notices_section_title">ডেস্ক থেকে এসেছে</string>
     <string name="notices_dismiss">বাদ দিন</string>
+
+    <!-- Quick commands & Ring my phone (A4-03) -->
+    <string name="qs_tile_trackpad">টাইগার ট্র্যাকপ্যাড</string>
+    <string name="desk_battery_label">ব্যাটারি</string>
+    <string name="desk_battery_charging">%1$d%% · চার্জ হচ্ছে</string>
+    <string name="desk_battery_percent">%1$d%%</string>
+    <string name="desk_battery_unknown">জানা নেই</string>
+    <string name="desk_commands_section">দ্রুত কাজ</string>
+    <string name="desk_commands_empty">ডেস্ক যেসব কাজ দেখাবে, সেগুলো এখানে আসবে।</string>
+    <string name="desk_commands_refresh">তালিকা আনুন</string>
+    <string name="ring_channel_name">ফোন বাজানো</string>
+    <string name="ring_channel_desc">ডেস্ক থেকে ফোন খুঁজতে পূর্ণ শব্দে রিং করে</string>
+    <string name="ring_phone_title">ডেস্ক থেকে আপনার ফোন বাজানো হচ্ছে</string>
+    <string name="ring_phone_body">থামাতে ট্যাপ করুন</string>
+    <string name="ring_phone_stop">পেয়ে গেছি</string>
 </resources>

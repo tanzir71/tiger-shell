@@ -40,6 +40,7 @@ import com.tanziro.tigershell.BuildConfig
 import com.tanziro.tigershell.R
 import com.tanziro.tigershell.desk.ArrivalEntry
 import com.tanziro.tigershell.desk.ArrivalKind
+import com.tanziro.tigershell.desk.DeskCommand
 import com.tanziro.tigershell.desk.DeskNotice
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.DeskTab
@@ -60,6 +61,7 @@ import com.tanziro.tigershell.ui.kit.TigerKey
 import com.tanziro.tigershell.ui.kit.TigerNotice
 import com.tanziro.tigershell.ui.kit.TigerNoticeTone
 import com.tanziro.tigershell.ui.kit.TigerRow
+import com.tanziro.tigershell.ui.kit.TigerSheet
 import com.tanziro.tigershell.ui.kit.TigerSwitch
 import com.tanziro.tigershell.ui.kit.TigerTile
 import com.tanziro.tigershell.ui.theme.TigerTheme
@@ -84,6 +86,11 @@ fun TigerShellRoot(
     deskNotices: List<DeskNotice> = emptyList(),
     onDeskNoticeAction: (String, String) -> Unit = { _, _ -> },
     onDeskNoticeDismiss: (String) -> Unit = {},
+    deskCommands: List<DeskCommand> = emptyList(),
+    onRunDeskCommand: (String) -> Unit = {},
+    onRefreshDeskCommands: () -> Unit = {},
+    isRinging: Boolean = false,
+    onStopRinging: () -> Unit = {},
     trackpadSettings: TrackpadSettings = TrackpadSettings(),
     inputSender: DeskInputSender? = null,
     onUpdateTrackpadSettings: (TrackpadSettings) -> Unit = {},
@@ -168,12 +175,15 @@ fun TigerShellRoot(
                 .weight(1f)
                 .fillMaxWidth(),
         ) {
+            val lockCommand = deskCommands.firstOrNull { it.name.contains("lock", ignoreCase = true) }
             when (currentTab) {
                 DeskTab.TRACKPAD -> TrackpadScreen(
                     deskStatus = deskStatus,
                     settings = trackpadSettings,
                     sink = trackpadSink,
                     onUpdateSettings = onUpdateTrackpadSettings,
+                    headerActionLabel = lockCommand?.name,
+                    onHeaderAction = lockCommand?.let { cmd -> { onRunDeskCommand(cmd.key) } },
                 )
                 DeskTab.TYPE -> TypeScreen(
                     deskStatus = deskStatus,
@@ -238,6 +248,9 @@ fun TigerShellRoot(
                     deskNotices = deskNotices,
                     onDeskNoticeAction = onDeskNoticeAction,
                     onDeskNoticeDismiss = onDeskNoticeDismiss,
+                    deskCommands = deskCommands,
+                    onRunDeskCommand = onRunDeskCommand,
+                    onRefreshDeskCommands = onRefreshDeskCommands,
                     needsLocalNetworkPermission = needsLocalNetworkPermission,
                     onRequestLocalNetworkPermission = onRequestLocalNetworkPermission,
                     needsBluetoothPermission = needsBluetoothPermission,
@@ -256,6 +269,26 @@ fun TigerShellRoot(
             current = currentTab,
             onSelect = { currentTab = it },
         )
+    }
+
+    if (isRinging) {
+        TigerSheet(
+            visible = true,
+            title = stringResource(R.string.ring_phone_title),
+            onDismiss = onStopRinging,
+        ) {
+            BasicText(
+                text = stringResource(R.string.ring_phone_body),
+                style = TigerTheme.type.body.copy(color = colours.textSecondary),
+            )
+            Spacer(Modifier.height(12.dp))
+            TigerButton(
+                text = stringResource(R.string.ring_phone_stop),
+                onClick = onStopRinging,
+                style = TigerButtonStyle.Primary,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 
@@ -484,6 +517,9 @@ private fun DeskShell(
     deskNotices: List<DeskNotice>,
     onDeskNoticeAction: (String, String) -> Unit,
     onDeskNoticeDismiss: (String) -> Unit,
+    deskCommands: List<DeskCommand>,
+    onRunDeskCommand: (String) -> Unit,
+    onRefreshDeskCommands: () -> Unit,
     needsLocalNetworkPermission: Boolean,
     onRequestLocalNetworkPermission: () -> Unit,
     needsBluetoothPermission: Boolean,
@@ -663,6 +699,19 @@ private fun DeskShell(
                 modifier = Modifier.padding(top = 4.dp),
             )
             TigerTile(modifier = Modifier.fillMaxWidth()) {
+                val batteryValue = when {
+                    deskStatus.batteryPercent == null -> stringResource(R.string.desk_battery_unknown)
+                    deskStatus.batteryCharging -> stringResource(
+                        R.string.desk_battery_charging,
+                        deskStatus.batteryPercent!!,
+                    )
+                    else -> stringResource(R.string.desk_battery_percent, deskStatus.batteryPercent!!)
+                }
+                StatusLine(
+                    label = stringResource(R.string.desk_battery_label),
+                    value = batteryValue,
+                )
+                Spacer(Modifier.height(10.dp))
                 val connectionValue = when (deskStatus.transport) {
                     TransportKind.WIFI -> stringResource(R.string.desk_connection_wifi)
                     TransportKind.BLUETOOTH -> stringResource(R.string.desk_connection_bluetooth)
@@ -683,6 +732,51 @@ private fun DeskShell(
                     label = stringResource(R.string.desk_version_label),
                     value = BuildConfig.VERSION_NAME,
                 )
+            }
+
+            // Quick commands offered by the desk, by name only (never shows or sends shell command lines)
+            if (deskStatus.isConnected) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    BasicText(
+                        text = stringResource(R.string.desk_commands_section),
+                        style = TigerTheme.type.label.copy(color = colours.textTertiary),
+                    )
+                    TigerButton(
+                        text = stringResource(R.string.desk_commands_refresh),
+                        onClick = onRefreshDeskCommands,
+                        style = TigerButtonStyle.Quiet,
+                    )
+                }
+                if (deskCommands.isEmpty()) {
+                    TigerNotice(
+                        title = stringResource(R.string.desk_commands_empty),
+                        tone = TigerNoticeTone.Neutral,
+                    )
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        for (cmd in deskCommands) {
+                            TigerRow(
+                                title = cmd.name,
+                                leadingIcon = iconForCommandName(cmd.name),
+                                leadingTint = colours.accentBase,
+                                onClick = { onRunDeskCommand(cmd.key) },
+                                trailing = {
+                                    TigerIcon(
+                                        resId = R.drawable.ic_play,
+                                        size = 16.dp,
+                                        tint = colours.textTertiary,
+                                    )
+                                },
+                            )
+                        }
+                    }
+                }
             }
 
             TigerRow(
@@ -756,5 +850,17 @@ private fun StatusLine(label: String, value: String) {
             text = value,
             style = TigerTheme.type.bodyMedium.copy(color = colours.textPrimary),
         )
+    }
+}
+
+private fun iconForCommandName(name: String): Int {
+    val lower = name.lowercase()
+    return when {
+        "lock" in lower -> R.drawable.ic_lock_simple
+        "theme" in lower -> R.drawable.ic_palette
+        "arrange" in lower || "window" in lower -> R.drawable.ic_layout
+        "capture" in lower || "screen" in lower || "shot" in lower -> R.drawable.ic_camera
+        "ring" in lower || "bell" in lower || "ping" in lower -> R.drawable.ic_bell
+        else -> R.drawable.ic_lightning
     }
 }

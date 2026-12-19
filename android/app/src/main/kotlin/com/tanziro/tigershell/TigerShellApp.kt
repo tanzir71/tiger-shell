@@ -5,6 +5,7 @@
 package com.tanziro.tigershell
 
 import android.app.Application
+import com.tanziro.tigershell.control.DeskControlManager
 import com.tanziro.tigershell.data.ThemeRepository
 import com.tanziro.tigershell.files.ArrivalsManager
 import com.tanziro.tigershell.files.FileTransferManager
@@ -27,6 +28,9 @@ class TigerShellApp : Application() {
     lateinit var deskNoticeManager: DeskNoticeManager
         private set
 
+    lateinit var deskControlManager: DeskControlManager
+        private set
+
     override fun onCreate() {
         super.onCreate()
         themeRepository = ThemeRepository(this)
@@ -34,5 +38,6 @@ class TigerShellApp : Application() {
         fileTransferManager = FileTransferManager(this, deskFinder)
         arrivalsManager = ArrivalsManager(this, deskFinder, fileTransferManager, themeRepository)
         deskNoticeManager = DeskNoticeManager(this, deskFinder)
+        deskControlManager = DeskControlManager(this, deskFinder)
     }
 }
