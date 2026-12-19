@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a tool by what it does | Tiger Shell</title>
+  <meta name="description" content="Search the Toolbox by job, compare tools and read a command before putting it in Terminal.">
+  <meta property="og:title" content="Find a tool by what it does">
+  <meta property="og:description" content="Search the Toolbox by job, compare tools and read a command before putting it in Terminal.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/find-a-tool/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="find-a-tool">
+        <h1>Find a tool by what it does</h1>
+        <p class="lead">You have a photo and you want to see what the camera saved with it. Open Toolbox from the dock and type <strong>photo</strong>. You can search all 396 tools without an internet connection.</p>
+        <h2>Find a match</h2>
+        <p>Choose <strong>Find a tool</strong> to search everything. If you know the job, choose it on the left first. In a small window, open Jobs to see the list. Each number tells you how many tools fit that job.</p>
+        <p>Every word counts. If a search comes up empty, try two words like <a href="../../toolbox/?q=camera+settings">camera settings</a>. The <a href="../../toolbox/">website</a> uses the same search order as the desk.</p>
+        <p>Use the arrow keys to move through matches. Press Enter to see a tool’s details. Ctrl and F brings you back to the search box.</p>
+        <h2>Compare two tools</h2>
+        <p>Choose <strong>exiv2</strong> for a short summary of the picture’s tags. Look under After this for <strong>exifprobe</strong>. It shows where those details sit inside the file. Choose its name to read more.</p>
+        <p>Select <strong>Learn it</strong> for a question about the difference. The Learn page keeps a count for this session. You can open tools at any level.</p>
+        <h2>Read the command</h2>
+        <p>Where a command is available, the panel explains each part. Choose the line to copy it, or choose <strong>Put in Terminal</strong> to edit it at a prompt.</p>
+        <pre><code>exiv2 FILE</code></pre>
+        <p>Replace <code>FILE</code> with a path to a photo you own. Put the path in quotes if it contains spaces. Read the whole line before you press Enter. The desk never presses Enter for you.</p>
+        <p>For the same explanation in Terminal, type <code>desk tool exiv2</code>. You can also use the <a href="../launcher/">launcher</a> and choose Learn it beside a tool.</p>
+        <h2>If a package is missing</h2>
+        <p>Toolbox checks the installed package list. For tools with reviewed examples it can offer an install line. That line needs an internet connection, enough disk space and administrator approval. Reopen Toolbox after installing.</p>
+        <aside class="note"><strong>Some entries are for reading</strong>Tools without a reviewed example still have a description and a comparison. Some are parts that other tools use.</aside>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

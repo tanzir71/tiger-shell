@@ -5030,7 +5030,7 @@
 ],
 "does": "Runs a virtual PC with its own operating system in a window.",
 "level": 3,
-"first": "qemu-system-x86 --version",
+"first": "qemu-system-x86_64 --version",
 "start": "",
 "instead": [
 {
@@ -6587,7 +6587,7 @@
 ],
 "does": "Hides a message or file inside a picture using a graphical window.",
 "level": 2,
-"first": "stegosuite",
+"first": "stegosuite gui",
 "start": "",
 "instead": [
 {

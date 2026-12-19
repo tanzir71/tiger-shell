@@ -103,7 +103,7 @@ Interface `io.github.tanzir71.TigerShell.Desk`. Anything richer than a word is a
 | `Open` | result id `s`, action `s` | `{ok, message}` |
 | `Put` | line `s` | `{ok, message}` |
 | `Type` | text `s`, terminal `b` | `{ok, message}` |
-| `State` | area `s` | JSON for one area: `clips`, `xray`, `phone`, `arrivals`, `networks`, `devices`, `stick`, `look`, `front` |
+| `State` | area `s` | JSON for one area: `clips`, `xray`, `phone`, `arrivals`, `networks`, `devices`, `stick`, `look`, `front`, `tools` |
 | `Act` | area `s`, action `s`, args `s` (JSON) | `{ok, message}` |
 | `Toggle` | window `s` | |
 
@@ -215,6 +215,7 @@ Only these tables. Unknown keys are refused with their name. It never holds a pa
 | `docs/data/roadmap.json` | Roadmap page, chips | `handover/state.py` only |
 | `docs/data/android.json` | Roadmap page, chips | The phone agent, through `state.py --track phone` |
 | `docs/data/tools.json` | Toolbox page, Toolbox app, launcher | M5-01, by hand |
+| `docs/data/tool-examples.json` | Reviewed examples for the same three readers | M5-02, by hand |
 | `docs/data/manual.json` | Manual page, search | Whoever writes a page. Set `written: true` |
 | `docs/data/release.json` | Download page, main buttons | M8-07 |
 | `docs/data/android-release.json` | Download page | The phone agent, A5-04 |
@@ -224,3 +225,7 @@ A chip on a page: `<span data-feature="xray"></span>`. Feature words: `xray tool
 ## Tools: `docs/data/tools.json`
 
 `{id, name, jobs[], does, level 0-3, first, start, instead: [{id, why}], home, plain}`. `id` is the Kali package. `does` is one plain sentence. `first` is the first command worth running, with placeholders from `fill`. `start` names the one job where this is the tool to begin with. `plain: false` means the sentence is still Kali's own and needs rewriting. Each job has exactly one `start`.
+
+**Toolbox search order, on the website and on the desk.** Filter to the selected job first. Lowercase the query and split on whitespace. Every word must occur somewhere in the name, the description or any of the tool’s job titles or questions. Score each word once: two points for a name starting with that word, one for another match in the name, zero otherwise. Sort by total points descending, then the selected job’s starting tool, then levels 1, 2, 3, then supporting tools. Break ties by lowercase name in character order. An empty query gives everyone zero points.
+
+`tool-examples.json` maps package id to `[reviewed template, explanation of the program, limitation]`. Only an exact match with the entry’s `first` gets a command. Installation previews use that same set of packages. `State("tools")` returns `jobs` with counts, `tools` with `first` (filled or empty), `parts`, `limit`, `difficulty`, `instead`, `installed` (true, false or null if unknown) and `install`, and a list of `featured` ids. `Act("tools", "show", {"name": ...})` and `desk tool NAME` accept the package or displayed name. `Open("tool:ID", "learn")` sends `ShowWindow("toolbox:ID")` to open that tool’s question. Ordinary `ShowWindow("toolbox")` toggles the window.

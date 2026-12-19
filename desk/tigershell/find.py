@@ -3,7 +3,6 @@ from collections import Counter, defaultdict
 import configparser
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
-import json
 import os
 from pathlib import Path
 import re
@@ -17,15 +16,6 @@ from .controls import ControlError, Controls
 KINDS = ("Recipe", "Tool", "App", "Setting", "Cheat-sheet", "Sheet", "File")
 STOP = frozenset("what is my the a an how do i to on".split())
 _ID = re.compile(r"[a-zA-Z0-9_.+-]+")
-_EXAMPLES = {
-    "autopsy": "autopsy", "binwalk": "binwalk FILE", "clamav": "clamscan -r FOLDER",
-    "libimage-exiftool-perl": "exiftool FILE", "foremost": "foremost -i FILE -o found",
-    "jadx": "jadx-gui FILE", "wireshark": "wireshark", "yara": "yara FILE FOLDER",
-    "chkrootkit": "sudo chkrootkit", "lynis": "sudo lynis audit system",
-}
-_PARTS = {"FILE": "Replace with the path to your file.", "FOLDER": "Choose a folder you own.",
-          "-r": "Include the folders inside it.", "-i": "Read from the following file.",
-          "-o": "Write recovered copies to this folder.", "sudo": "Requires administrator approval."}
 _PLACES = (Path("/usr/share/applications"), Path("/usr/local/share/applications"),
            paths.STATE.parent / "applications", paths.SHARE / "apps")
 
@@ -70,6 +60,8 @@ class Entry:
             actions.append({"id": "window", "title": "Open Appearance"})
         if self.command:
             actions.append({"id": "put", "title": "Put in Terminal"})
+        if self.kind == "Tool":
+            actions.append({"id": "learn", "title": "Learn it"})
         actions.append({"id": "copy", "title": "Copy command" if self.command else "Copy name"})
         return {"id": self.id, "kind": self.kind, "title": self.title, "text": self.text,
                 "icon": self.icon, "score": score, "actions": actions,
@@ -132,14 +124,14 @@ def _notes():
 
 
 def _catalogue():
-    data = json.loads((paths.DATA / "tools.json").read_text(encoding="utf-8"))
-    topics = {job["id"]: job["title"] + " " + job["question"] for job in data["jobs"]}
-    for tool in data["tools"]:
-        key = tool["id"]
-        line = _EXAMPLES.get(key, "")
+    from .areas.tools import catalogue
+    tools, jobs = catalogue()
+    topics = {job["id"]: job["title"] + " " + job["question"] for job in jobs}
+    for key, tool in tools.items():
+        line = tool["first"]
         words = " ".join(topics.get(j, "") for j in tool["jobs"])
         yield Entry("tool:" + key, "Tool", tool["name"], tool["does"], "toolbox", words, line,
-                    [[part, _PARTS[part]] for part in line.split() if part in _PARTS],
+                    tool["parts"],
                     "Selected files" if "FILE" in line or "FOLDER" in line else "",
                     "Creates a folder of recovered copies" if key == "foremost" else "Nothing",
                     admin=line.startswith("sudo "))

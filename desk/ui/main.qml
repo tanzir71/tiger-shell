@@ -8,12 +8,14 @@ QtObject {
     readonly property Launcher launcher: Launcher {}
     readonly property Xray xray: Xray {}
     readonly property Capture capture: Capture {}
+    readonly property Toolbox toolbox: Toolbox {}
     readonly property DeskUI.Connections networks: DeskUI.Connections {}
-    readonly property var windows: ({look: look, launcher: launcher, capture: capture, connections: networks})
+    readonly property var windows: ({look: look, launcher: launcher, capture: capture, connections: networks, toolbox: toolbox})
     property Qml.Connections signalsFromDesk: Qml.Connections {
         target: desk
         function onShowWindow(name) {
-            if (Object.hasOwnProperty.call(host.windows, name)) host.windows[name].toggle()
+            if (name.startsWith("toolbox:")) host.toolbox.openLesson(name.slice(8))
+            else if (Object.hasOwnProperty.call(host.windows, name)) host.windows[name].toggle()
         }
     }
 }

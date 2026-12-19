@@ -120,6 +120,9 @@ def local(request: Request, controls: Controls | None = None):
     if request.method == "Act" and request.args[0:2] == ("networks", "vpn"):
         from .areas.networks import vpn
         return vpn()
+    if request.method == "Act" and request.args[:2] == ("tools", "show"):
+        from .areas.tools import show
+        return show(json.loads(request.args[2])["name"])
     if request.method == "Type":
         raise ControlError("Paste needs the running desktop service. Sign in to Plasma.", 4)
     if request.method == "Act" and request.args[0] in ("xray", "capture"):

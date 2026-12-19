@@ -1,0 +1,146 @@
+"""Read the same catalogue as the website. Only reviewed examples reach the terminal."""
+import asyncio
+from functools import lru_cache
+import json
+from pathlib import Path
+import re
+
+from .. import paths
+from ..controls import ControlError
+from ..run import run
+
+_CATALOGUE = paths.DATA / "tools.json"
+_EXAMPLES = paths.DATA / "tool-examples.json"
+_FEATURED = ("libimage-exiftool-perl", "hashdeep", "rfkill", "sqlitebrowser", "clamav", "binwalk")
+_WORDS = {
+    "sudo": "Ask for administrator approval.",
+    "-l": "List the contents without unpacking anything.",
+    "-r": "Include the folders inside this one.",
+    "-i": "Read the disk copy named next.",
+    "-o": "Write the recovered files into the next folder.",
+    "found": "A new folder in the current directory. Choose an unused name.",
+    "audit": "Review the settings and report possible improvements.",
+    "system": "Look at this computer.",
+    "dev": "List the wireless interfaces.",
+    "list": "Show the switches without changing them.",
+    "gui": "Open the graphical window.",
+    "-v": "Show the installed version.",
+    "--version": "Show the installed version.",
+    "{file}": "Replace FILE with the path of a file you own.",
+    "{folder}": "Replace FOLDER with the folder to check.",
+    "{network}": "A sample network range. The number after / sets its size.",
+}
+
+
+def _example(tool, examples, fill):
+    example = examples.get(tool["id"])
+    if not example or not tool["first"] or tool["first"] != example[0]:
+        return "", [], ""
+    template, purpose, limit = example
+    parts = []
+    program = 1 if template.startswith("sudo ") else 0
+    for index, token in enumerate(template.split()):
+        display = fill[token[1:-1]] if token.startswith("{") else token
+        if index == program:
+            explanation = purpose
+        elif token == "{file}" and tool["id"] == "yara":
+            explanation = "Replace FILE with a trusted YARA rule file."
+        else:
+            explanation = _WORDS[token]
+        parts.append([display, explanation])
+    return " ".join(part[0] for part in parts), parts, limit
+
+
+@lru_cache(maxsize=1)
+def _read(catalogue_stamp, example_stamp):
+    data = json.loads(_CATALOGUE.read_text(encoding="utf-8"))
+    examples = json.loads(_EXAMPLES.read_text(encoding="utf-8"))
+    by_id = {row["id"]: row for row in data["tools"]}
+    jobs = [{**job, "count": sum(job["id"] in row["jobs"] for row in by_id.values())}
+            for job in data["jobs"]]
+    rows = {}
+    for key, tool in by_id.items():
+        if not re.fullmatch(r"[a-z0-9][a-z0-9+.-]*", key):
+            raise ValueError("Invalid package name.")
+        line, parts, limit = _example(tool, examples, data["fill"])
+        choices = [{**option, "name": by_id[option["id"]]["name"]} for option in tool["instead"]]
+        rows[key] = {
+            "id": key, "name": tool["name"], "does": tool["does"], "level": tool["level"],
+            "difficulty": data["levels"][str(tool["level"])] or "Supports other tools",
+            "start": tool["start"], "jobs": tool["jobs"], "first": line, "parts": parts,
+            "instead": choices, "limit": limit,
+        }
+    return rows, jobs
+
+
+def catalogue():
+    try:
+        return _read(_CATALOGUE.stat().st_mtime_ns, _EXAMPLES.stat().st_mtime_ns)
+    except (OSError, KeyError, IndexError, TypeError, ValueError) as error:
+        raise ControlError("Check the installed Toolbox catalogue and examples.", 4) from error
+
+
+@lru_cache(maxsize=1)
+def _installed(stamp):
+    result = run(["dpkg-query", "-W", "-f=${Package}\\t${db:Status-Status}\\n"])
+    if not result.ok:
+        return None
+    return {line.split("\t")[0] for line in result.output.splitlines() if line.endswith("\tinstalled")}
+
+
+def _packages():
+    try:
+        return _installed(Path("/var/lib/dpkg/status").stat().st_mtime_ns)
+    except OSError:
+        return None
+
+
+def _availability(row, packages):
+    present = None if packages is None else row["id"] in packages
+    # An example is reviewed per package. Catalogue-only entries remain informational.
+    install = "sudo apt install " + row["id"] if present is False and row["first"] else ""
+    return {**row, "installed": present, "install": install}
+
+
+def _snapshot():
+    rows, jobs = catalogue()
+    packages = _packages()
+    return {"jobs": jobs, "tools": [_availability(row, packages) for row in rows.values()],
+            "featured": [key for key in _FEATURED if key in rows]}
+
+
+async def state():
+    return await asyncio.to_thread(_snapshot)
+
+
+def show(name):
+    if not isinstance(name, str) or not name.strip():
+        raise ControlError("Give a tool name or a Kali package name.")
+    rows, _ = catalogue()
+    key = name.strip().casefold()
+    row = rows.get(key) or next((r for r in rows.values() if r["name"].casefold() == key), None)
+    if row is None:
+        raise ControlError("No tool with that name. Try desk find followed by a few words.", 1)
+    result = _availability(row, _packages())
+    lines = [result["name"] + ": " + result["does"], result["difficulty"]]
+    if result["installed"] is False:
+        lines.append("Missing from this system.")
+        if result["install"]:
+            lines.append(result["install"])
+    if result["first"]:
+        lines.append(result["first"])
+        lines.extend(f"  {word}: {why}" for word, why in result["parts"])
+        lines.append(result["limit"])
+    lines.extend(f"{other['name']}: {other['why']}" for other in result["instead"])
+    return {**result, "text": "\n".join(lines)}
+
+
+async def act(action, args):
+    if action == "show":
+        return await asyncio.to_thread(show, args.get("name"))
+    raise ControlError("Give the name of a tool to look up.")
+
+
+async def watch():
+    # State checks the file timestamps on each visit; no polling while the window is closed.
+    await asyncio.Future()

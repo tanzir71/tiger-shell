@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:28Z",
+ "updated": "2026-12-19T15:33Z",
  "milestones": [
   {
    "id": "M0",
@@ -485,11 +485,11 @@
      "feature": [
       "toolbox"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Search 396 tools offline, compare their uses and send one of 42 explained examples to Terminal for editing",
+     "started": "2026-12-19T15:28Z",
+     "finished": "2026-12-19T15:33Z",
+     "by": "codex"
     },
     {
      "id": "M5-03",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:33Z",
+   "id": "M5-02",
+   "state": "done",
+   "text": "Search 396 tools offline, compare their uses and send one of 42 explained examples to Terminal for editing",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T15:28Z",
    "id": "M5-01",

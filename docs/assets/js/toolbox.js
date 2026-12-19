@@ -13,14 +13,7 @@ const node = (tag, text, cls = "") => {
   return el;
 };
 
-// Review examples before showing them. New catalogue entries default to descriptions only.
-const examples = new Set([
-  "autopsy", "binwalk {file}", "clamscan -r {folder}", "exiftool {file}",
-  "foremost -i {file} -o found", "jadx-gui {file}", "wireshark",
-  "yara {file} {folder}", "sudo chkrootkit", "sudo lynis audit system"
-]);
-
-function catalogue({ tools, jobs, fill, levels }) {
+function catalogue({ tools, jobs, fill, levels }, examples) {
   const byId = new Map(tools.map((tool) => [tool.id, tool]));
   const all = { id: "", title: "Everything" };
   const groups = [all, ...jobs];
@@ -95,7 +88,7 @@ function catalogue({ tools, jobs, fill, levels }) {
     label.append(node("span", tool.does, "description"));
     button.append(label);
     let code, panel;
-    if (examples.has(tool.first)) {
+    if (tool.first && examples[tool.id]?.[0] === tool.first) {
       code = node("code", tool.first.replace(/\{(\w+)\}/g, (_, key) => fill[key]), "mono");
       button.append(code);
     }
@@ -120,7 +113,9 @@ function catalogue({ tools, jobs, fill, levels }) {
     const rank = (name) => words.reduce((score, word) =>
       score + (name.startsWith(word) ? 2 : name.includes(word) ? 1 : 0), 0);
     matches = entries.filter((entry) => words.every((word) => entry.text.includes(word)));
-    matches.sort((a, b) => rank(b.name) - rank(a.name) || a.level - b.level || a.name.localeCompare(b.name, "en"));
+    // Use the same character order as the offline catalogue, including punctuation.
+    matches.sort((a, b) => rank(b.name) - rank(a.name) || a.level - b.level ||
+      (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     $("title").textContent = `${current.title}, ${matches.length} ${matches.length === 1 ? "tool" : "tools"}`;
     $("order").textContent = words.length ? "Best matches first" : "Easiest first";
     $("notice").hidden = matches.length > 0;
@@ -166,7 +161,7 @@ function catalogue({ tools, jobs, fill, levels }) {
 }
 
 try {
-  catalogue(await getData("tools"));
+  catalogue(...await Promise.all([getData("tools"), getData("tool-examples")]));
 } catch (error) {
   $("notice").hidden = false;
   $("notice").textContent = "The catalogue could not load. Reload the page to try again.";

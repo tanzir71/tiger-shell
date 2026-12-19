@@ -49,7 +49,7 @@ async def watch():
                 return
             names = (event.src_path, getattr(event, "dest_path", ""))
             if (event.is_directory and event.event_type != "modified"
-                    or any(str(n).lower().endswith((".md", ".markdown", ".yaml", ".desktop", "tools.json"))
+                    or any(str(n).lower().endswith((".md", ".markdown", ".yaml", ".desktop", "tools.json", "tool-examples.json"))
                            for n in names)):
                 loop.call_soon_threadsafe(dirty.set)
 
@@ -88,6 +88,9 @@ async def act(action, args):
         raise ControlError("Choose a search result first.")
     choice = args.get("action")
     item = index.resolve(args.get("id"), choice)
+    if choice == "learn":
+        _host.ShowWindow("toolbox:" + item.id.removeprefix("tool:"))
+        return {"ok": True, "message": "Opened in Toolbox"}
     if choice == "window":
         return await _host.dispatch(Request("Toggle", (item.window,), 4))
     if choice == "put":
