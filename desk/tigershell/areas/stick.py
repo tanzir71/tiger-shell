@@ -6,6 +6,14 @@ import re
 import shutil
 
 from ..controls import ControlError
+from ..stick import usage
+
+_host = None
+
+
+def bind(host):
+    global _host
+    _host = host
 
 
 def state():
@@ -35,9 +43,14 @@ def state():
             "mode": mode, "label": label, "usage": text, "text": f"{label}. {text}."}
 
 
-def act(action, args):
+async def act(action, args):
+    if args:
+        raise ControlError("Review the stick in its own window.")
+    if action == "usage":
+        return await asyncio.to_thread(usage)
     if action == "setup":
-        raise ControlError("Setting up storage comes with M8.", 4)
+        _host.ShowWindow("stick:setup")
+        return {"ok": True, "message": "Review storage in the stick window."}
     raise ControlError("Use desk stick to check space.")
 
 

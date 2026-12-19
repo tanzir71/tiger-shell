@@ -1,0 +1,222 @@
+#!/usr/bin/python3 -I
+"""One approved transaction on the boot USB. Never accept a path from the caller."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import signal
+import stat
+import struct
+import subprocess
+import sys
+import tempfile
+
+os.environ.clear()
+os.environ.update(PATH="/usr/sbin:/usr/bin:/sbin:/bin", LC_ALL="C")
+os.umask(0o077)
+MEDIUM = "/run/live/medium"
+LABEL = "tiger-persistence"
+ALIGN = 2048  # 1 MiB in 512-byte sectors
+
+
+class Refused(Exception):
+    pass
+
+
+def require(ok, reason):
+    if not ok:
+        raise Refused(reason)
+
+
+def run(*cmd, data=b"", codes=(0,)):
+    result = subprocess.run(cmd, input=data, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                            check=False)
+    require(result.returncode in codes, f"{cmd[0]} could not finish. Stop and check the stick.")
+    return result.stdout.decode("utf-8", errors="replace").strip()
+
+
+def read(file):
+    return file.read_text(encoding="ascii", errors="replace").strip()
+
+
+def device(path):
+    info = os.stat(path, follow_symlinks=False)
+    require(stat.S_ISBLK(info.st_mode), "The boot device changed.")
+    return f"{os.major(info.st_rdev)}:{os.minor(info.st_rdev)}"
+
+
+def check_fd(fd, seq):
+    # BLKGETDISKSEQ also works on a partition. A replacement can reuse the device name.
+    value, = struct.unpack("=Q", fcntl.ioctl(fd, 0x80081280, bytes(8)))
+    require(value == seq, "The original stick is no longer connected.")
+
+
+def image_end(path):
+    # ISO9660 volume size includes padding that may lie beyond the EFI partition.
+    with open(path, "rb", buffering=0) as image:
+        image.seek(16 * 2048)
+        header = image.read(2048)
+    require(header[:7] == b"\x01CD001\x01" and header[128:132] == b"\x00\x08\x08\x00",
+            "Could not read the original live image size.")
+    blocks = int.from_bytes(header[80:84], "little")
+    require(blocks > 0 and blocks == int.from_bytes(header[84:88], "big"), "The image size is inconsistent.")
+    return blocks * 4
+
+
+def boot():
+    flags = read(Path("/proc/cmdline")).split()
+    require("boot=live" in flags and "noautomount" not in flags,
+            "Start this stick in Leave no trace to manage its storage.")
+    source, fs, number, options = run("findmnt", "-rn", "-M", MEDIUM, "-o", "SOURCE,FSTYPE,MAJ:MIN,OPTIONS").split()
+    require(fs == "iso9660" and "ro" in options.split(",") and re.fullmatch(r"/dev/sd[a-z]+1?", source)
+            and device(source) == number, "Start directly from a Tiger Shell USB image.")
+    node = Path("/sys/dev/block", number).resolve(strict=True)
+    disk = node.parent if (node / "partition").exists() else node
+    path = "/dev/" + disk.name
+    require(re.fullmatch(r"sd[a-z]+", disk.name) and re.search(r"/usb\d+/", str(disk))
+            and read(disk / "dev") == device(path) and read(disk / "queue/logical_block_size") == "512",
+            "Only the USB stick that started this live session can be changed.")
+    return disk, path, int(read(disk / "diskseq"))
+
+
+def table(disk, path):
+    # The pinned hybrid ISO uses a DOS table: the live image, then the EFI image.
+    # Never repair, convert or extend another table, even on a USB drive.
+    info = json.loads(run("sfdisk", "--json", path))["partitiontable"]
+    parts = info["partitions"]
+    require(info["label"] == "dos" and info["unit"] == "sectors" and info["sectorsize"] == 512
+            and len(parts) in (2, 3) and int(parts[1]["type"], 16) in (1, 0xef)
+            and int(parts[0]["type"], 16) in (0, 0x17, 0x83) and parts[0]["start"] <= ALIGN,
+            "This stick has a different partition layout. Keep its partitions as they are.")
+    end = 0
+    for index, entry in enumerate(parts, 1):
+        part = disk / f"{disk.name}{index}"
+        require(entry["node"] == path + str(index) and entry["size"] > 0 and entry["start"] >= end
+                and int(read(part / "start")) == entry["start"] and int(read(part / "size")) == entry["size"]
+                and read(part / "dev") == device(entry["node"]), "The partition table and the running system differ.")
+        end = entry["start"] + entry["size"]
+    return parts, end
+
+
+def plan(action):
+    disk, path, seq = boot()
+    parts, end = table(disk, path)
+    total = int(read(disk / "size"))
+    require(end <= total, "The image extends past the end of this stick.")
+    name = " ".join((read(disk / "device/vendor") + " " + read(disk / "device/model")).split())
+    name = re.sub(r"[^A-Za-z0-9 _+.-]", "", name).strip() or "USB stick"
+    if action == "setup":
+        end = max(end, image_end(path))
+        require(read(disk / "ro") == "0", "This stick is read-only.")
+        labels = run("lsblk", "-nro", "LABEL,PARTLABEL", path).lower()
+        require("persistence" not in labels and len(parts) == 2,
+                "There is already storage after the image. No partition was changed.")
+        start = ((end + ALIGN - 1) // ALIGN) * ALIGN
+        size = (total // ALIGN) * ALIGN - start
+        require(size >= 512 * ALIGN and total < 2**32, "This layout needs 512 MiB free and a stick below 2 TiB.")
+        # Refuse an unlisted filesystem at the proposed start, including an old LUKS header.
+        run("blkid", "-p", "-O", str(start * 512), "-S", str(size * 512), path, codes=(2,))
+    else:
+        require(len(parts) == 3, "No encrypted Tiger Shell storage was found on this stick.")
+        start, size = parts[2]["start"], parts[2]["size"]
+        part = path + "3"
+        require(start >= image_end(path) and run("blkid", "-p", "-s", "TYPE", "-o", "value", part) == "crypto_LUKS"
+                and run("blkid", "-p", "-s", "LABEL", "-o", "value", part) == LABEL,
+                "Only the encrypted space created by this desk can be copied.")
+        require(not any((disk / (disk.name + "3") / "holders").iterdir()),
+                "The saved space is open. Restart into Leave no trace before copying.")
+    return dict(action=action, name=name, disk=path, sequence=seq, total=total * 512, start=start,
+                size=size * 512, parts=parts, confirmation=f"{name} ({disk.name})")
+
+
+def create(p, secret, fd):
+    disk, path, seq = boot()
+    require(seq == p["sequence"] and path == p["disk"], "The boot stick changed.")
+    start, sectors = p["start"], p["size"] // 512
+    part = path + "3"
+    require(not os.path.lexists(part), "A third partition already exists.")
+    check_fd(fd, seq)
+    run("sfdisk", "--append", "--no-reread", "--no-tell-kernel", "--wipe", "never",
+        "--wipe-partitions", "never", path, data=f"start={start}, size={sectors}, type=83\n".encode())
+    os.fsync(fd)
+    check_fd(fd, seq)
+    if not (disk / (disk.name + "3")).exists():
+        run("partx", "--add", "--nr", "3", path)
+    run("udevadm", "settle", "--timeout=20")
+    parts, end = table(disk, path)
+    require(len(parts) == 3 and parts[:2] == p["parts"] and parts[2]["start"] == start
+            and end == start + sectors and int(parts[2]["type"], 16) == 0x83,
+            "The new partition differs from the plan. Formatting stopped.")
+    with open(part, "rb", buffering=0) as raw:
+        check_fd(raw.fileno(), seq)
+        run("blkid", "-p", part, codes=(2,))
+        mapper = "tiger-" + secrets.token_hex(8)
+        check_fd(raw.fileno(), seq)
+        run("cryptsetup", "luksFormat", "--type", "luks2", "--batch-mode", "--label", LABEL,
+            "--key-file", "-", part, data=secret)
+        check_fd(raw.fileno(), seq)
+        run("cryptsetup", "open", "--type", "luks2", "--key-file", "-", part, mapper, data=secret)
+        try:
+            # Populate the new filesystem directly. No mount point is exposed to the user.
+            with tempfile.TemporaryDirectory(dir="/run") as seed:
+                Path(seed, "persistence.conf").write_text("/ union\n", encoding="ascii")
+                run("mkfs.ext4", "-E", "nodiscard", "-m", "0", "-L", "persistence",
+                    "-d", seed, "/dev/mapper/" + mapper)
+        finally:
+            run("cryptsetup", "close", mapper)
+
+
+def copy(p):
+    # An active device-mapper mapping prevents an exclusive open.
+    fd = os.open(p["disk"] + "3", os.O_RDONLY | os.O_EXCL | os.O_NOFOLLOW)
+    with os.fdopen(fd, "rb", buffering=0) as stream:
+        check_fd(fd, p["sequence"])
+        require(os.lseek(fd, 0, os.SEEK_END) == p["size"], "The partition size changed.")
+        stream.seek(0)
+        reply(ready=True)
+        while chunk := stream.read(1024 * 1024):
+            sys.stdout.buffer.write(chunk)
+        sys.stdout.buffer.flush()
+
+
+def reply(**values):
+    print(json.dumps(values), flush=True)
+
+
+def main():
+    require(os.geteuid() == 0 and len(sys.argv) == 1, "Use the stick window with administrator approval.")
+    signal.alarm(30)
+    action = sys.stdin.buffer.readline(12).decode().strip()
+    require(action in ("setup", "copy"), "Choose storage setup or a copy.")
+    p = plan(action)
+    reply(plan=p)
+    signal.alarm(300)
+    answer = json.loads(sys.stdin.buffer.readline(4096))
+    require(isinstance(answer, dict) and answer.get("name") == p["confirmation"], "The stick name did not match.")
+    secret = answer.get("secret", "")
+    require(isinstance(secret, str) and (action == "copy" or
+            12 <= len(secret) <= 256 and all(" " <= c <= "~" for c in secret)),
+            "Use a passphrase of 12 to 256 characters.")
+    signal.alarm(0)
+    fd = os.open(p["disk"], os.O_RDONLY | os.O_NOFOLLOW)
+    with os.fdopen(fd, "rb", buffering=0), open("/run/tigershell-storage.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        check_fd(fd, p["sequence"])
+        require(plan(action) == p, "The stick changed. Review it again.")
+        if action == "copy":
+            copy(p)
+        else:
+            create(p, secret.encode(), fd)
+            reply(done=True)
+
+
+try:
+    main()
+except Refused as error:
+    reply(error=str(error))
+    sys.exit(1)
+except (KeyError, TypeError, ValueError, OSError, IndexError, OverflowError):
+    reply(error="Could not verify or finish the operation. Check the stick before trying again.")
+    sys.exit(1)

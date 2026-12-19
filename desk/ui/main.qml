@@ -14,15 +14,17 @@ QtObject {
     readonly property Phone phone: Phone {}
     readonly property Arrivals arrivals: Arrivals {}
     readonly property Watch watch: Watch {}
+    readonly property Stick stick: Stick {}
     readonly property DeskUI.Connections networks: DeskUI.Connections {}
     readonly property var windows: ({look: look, launcher: launcher, capture: capture, connections: networks,
-                                     toolbox: toolbox, cheats: cheats, phone: phone, arrivals: arrivals, watch: watch})
+                                     toolbox: toolbox, cheats: cheats, phone: phone, arrivals: arrivals, watch: watch, stick: stick})
     property Qml.Connections signalsFromDesk: Qml.Connections {
         target: desk
         function onShowWindow(name) {
             if (name.startsWith("toolbox:")) host.toolbox.openLesson(name.slice(8))
             else if (name.startsWith("recipe:")) host.toolbox.openRecipe(name.slice(7))
             else if (name === "phone:pair") host.phone.pair()
+            else if (name === "stick:setup") host.stick.openSetup()
             else if (name.startsWith("arrivals:")) host.arrivals.reveal(name.slice(9))
             else if (name.startsWith("watch:")) host.watch.rename(name.slice(6, 38), name.slice(39))
             else if (Object.hasOwnProperty.call(host.windows, name)) host.windows[name].toggle()

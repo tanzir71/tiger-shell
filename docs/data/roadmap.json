@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T17:01Z",
+ "updated": "2026-12-19T17:05Z",
  "milestones": [
   {
    "id": "M0",
@@ -774,11 +774,11 @@
       "loadouts",
       "connections"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Review the boot stick before creating encrypted storage, see what fills it and save a locked copy on another drive.",
+     "started": "2026-12-19T17:01Z",
+     "finished": "2026-12-19T17:05Z",
+     "by": "codex"
     },
     {
      "id": "M8-05",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:05Z",
+   "id": "M8-04",
+   "state": "done",
+   "text": "Review the boot stick before creating encrypted storage, see what fills it and save a locked copy on another drive.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:01Z",
    "id": "M8-03",

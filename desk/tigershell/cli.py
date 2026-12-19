@@ -211,6 +211,14 @@ def describe(request: Request, data) -> str:
 
 
 async def _confirmed(request):
+    if request.method == "Act" and request.args[:2] == ("stick", "setup"):
+        from .stick import terminal
+        return terminal()
+    if request.method == "State" and request.args == ("stick",):
+        from .stick import usage
+        state = await invoke(request)
+        detail = await asyncio.to_thread(usage)
+        return {**state, "folders": detail["folders"], "text": state["text"] + "\n" + detail["text"]}
     if request.method == "Act" and request.args[0] == "setup":
         from .activation import setup
         return await setup(request, invoke)

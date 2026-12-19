@@ -69,9 +69,7 @@ PlasmoidItem {
             return
         }
         if (key === "stick.backup" && !panel.canBackup) {
-            message = panel.stick.live && panel.stick.saved
-                ? "Back up opens with the stick tools in M8."
-                : "Back up needs a stick with saving turned on."
+            message = "Start this stick in Leave no trace to copy encrypted storage."
             return
         }
         writing = true

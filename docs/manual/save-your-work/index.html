@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save your work on the stick | Tiger Shell</title>
+  <meta name="description" content="Make an encrypted space for your files, then keep a copy on another drive.">
+  <meta property="og:title" content="Save your work on the stick">
+  <meta property="og:description" content="Make an encrypted space for your files, then keep a copy on another drive.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/save-your-work/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="save-your-work">
+        <h1>Save your work on the stick</h1>
+        <p class="lead">Set aside the unused space after the live image for your files and settings. A passphrase unlocks it each time you choose My desk.</p>
+        <h2>Before you start</h2>
+        <p>Keep a separate copy of anything important. Start directly from the stick and choose <a href="../three-ways-to-start/">Leave no trace</a>. Plug the computer into power. Keep the stick connected until the desk tells you it has finished.</p>
+        <h2>Check the plan</h2>
+        <ol>
+          <li>Choose the tiger in the bar, then <strong>Storage and copies</strong> and <strong>Set up saving</strong>. In Terminal, use <code>desk stick setup</code>.</li>
+          <li>Approve the administrator prompt to see the plan. Check the maker, device name, total size and free space. If anything looks wrong, cancel.</li>
+          <li>Choose a long, unique passphrase. Use 12 to 256 characters you can enter on a US keyboard at startup. Enter it twice. Keep a copy somewhere safe away from the stick.</li>
+          <li>Type the exact stick name shown, including the part in brackets. Choose <strong>Create encrypted space</strong>. The desk makes a new partition, locks it with LUKS2 and prepares it for your files.</li>
+        </ol>
+        <aside class="note"><strong>There is no passphrase reset.</strong>A backup of the encrypted partition needs the same passphrase. If setup stops partway through, leave the partitions in place and check the stick before another attempt.</aside>
+        <h2>Start saving</h2>
+        <p>Restart into <strong>My desk</strong>. Enter your passphrase. Check the bar before you work. If it says <strong>Temporary</strong>, your changes will disappear when you shut down. Files you created before the restart stay in that earlier session.</p>
+        <p>Open <strong>Storage and copies</strong> or run <code>desk stick</code> to see used space and your largest home folders. The total also includes system changes.</p>
+        <h2>Make a copy</h2>
+        <p>Save your files and restart into <strong>Leave no trace</strong> so the encrypted space stays closed. Connect a second drive and open it in the file manager. It needs room for the whole partition, including unused space, and a filesystem that can hold a file that large.</p>
+        <p>Choose <strong>Storage and copies</strong>, then <strong>Make a copy</strong>. Approve the check, read the size and choose a new file on the other drive. Wait for “Encrypted copy saved” before ejecting it. The file holds your encrypted space. You still need the original live image to start a computer.</p>
+        <h2>If setup stops</h2>
+        <p>Setup accepts the original two-partition USB layout with at least 512 MiB left after the image. It refuses a different disk, an existing storage partition, or a stick with no usable space. It never moves or shrinks an existing partition. Use a larger stick if you need more room.</p>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

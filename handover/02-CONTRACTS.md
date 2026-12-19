@@ -248,6 +248,10 @@ The Tiger build of `org.kde.kdeconnect.device.share` sends targeted signals `Fil
 
 ## Live image
 
+`desk stick` adds `folders` (up to six home folders with `name` and `bytes`) to the quick session state. `Act("stick", "usage", {})` counts those folders. `Act("stick", "setup", {})` opens `ShowWindow("stick:setup")` for local review. `desk stick setup` reviews the plan in a terminal. Neither accepts a target device, passphrase or confirmation over D-Bus.
+
+`/usr/lib/tigershell/stick-storage` runs through `pkexec`, action `io.github.tanzir71.tigershell.stick`. One approval covers one `setup` or `copy` request over private pipes. The helper reports the boot device and exact partition boundaries, waits up to five minutes and checks the complete plan again. Setup supports the pinned ISO's two-partition DOS table on 512-byte-sector USB storage below 2 TiB, with at least 512 MiB available. Partition 3 has LUKS2 label `tiger-persistence`, inner ext4 label `persistence` and `/persistence.conf` containing `/ union`. Copy streams the locked partition to the signed-in user, who creates a new file on another physical drive.
+
 `State("stick").mode` is `My desk`, `Leave no trace`, `Touch nothing` or `Installed system`. The bar uses `label`, including a temporary warning when My desk started without a writable persistent overlay. Use `saved` to decide whether changes survive shutdown.
 
 `image/pin.toml` records the upstream revision, Kali mirror and signed snapshot digest, builder packages, required image versions and all 13 local packages. `TIGER_ARCHIVE_KEY` is the public fingerprint from the package build log. `bash image/build.sh` stages only the verified set under `image/work/live.*/kali-live/kali-config/variant-tiger/packages.chroot/`. `image/output/tiger-shell-VERSION-amd64.{iso,packages,size}` contains the image, the live filesystem's installed package list and the byte count.

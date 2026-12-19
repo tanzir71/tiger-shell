@@ -68,7 +68,7 @@ async def state():
     values["wifi.cards"].pop("text", None)
     return {"controls": values, "cards": adapters,
             "stick": storage, "xray": xray,
-            "canBackup": storage["live"] and storage["saved"] and (paths.UI / "Stick.qml").is_file()}
+            "canBackup": storage["live"] and storage.get("mode") != "Touch nothing" and (paths.UI / "Stick.qml").is_file()}
 
 
 def act(action, args):

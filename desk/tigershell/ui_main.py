@@ -16,6 +16,7 @@ def main():
     from PySide6.QtQuick import QQuickImageProvider
     from PySide6.QtSvg import QSvgRenderer
     from .bus import DeskBus
+    from .stick_ui import StickStorage
 
     class Icons(QQuickImageProvider):
         def __init__(self):
@@ -48,6 +49,9 @@ def main():
     engine = QQmlApplicationEngine()
     bus = DeskBus(app)
     engine.rootContext().setContextProperty("desk", bus)
+    storage = StickStorage(app)
+    engine.rootContext().setContextProperty("stickStorage", storage)
+    app.aboutToQuit.connect(storage.dismiss)
     engine.addImageProvider("tiger", Icons())
     engine.load(QUrl.fromLocalFile(str(paths.UI / "main.qml")))
     if not engine.rootObjects():
