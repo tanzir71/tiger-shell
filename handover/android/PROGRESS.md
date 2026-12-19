@@ -2,7 +2,7 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 12 of 23 built
+## Phone app: 13 of 23 built
 
 ### A1 Pairing (5 of 5)
 
@@ -37,13 +37,13 @@ Send, receive, and keep a copy in both places.
 | A3-02 Receive from the desk | Built | Receive files into Downloads/Tiger Shell via MediaStore pending writes, SHA-256 receipts, and Open/Share/Delete notices |
 | A3-03 Arrivals | Built | Arrivals watcher with MediaStore detection, tiger-arrived/want flow, SHA-256 verified marks, and copy-only rules |
 
-### A4 Speaking and answering (0 of 3)
+### A4 Speaking and answering (1 of 3)
 
 Talk to the desk, and hear from it.
 
 | Item | State | Note |
 |---|---|---|
-| A4-01 Hold to talk | Planned |  |
+| A4-01 Hold to talk | Built | Hold-to-talk Opus OGG voice recording with slide-to-cancel, waveform, microphone FGS, and desk confirmation |
 | A4-02 Notices from the desk | Planned |  |
 | A4-03 Quick commands | Planned |  |
 

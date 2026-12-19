@@ -100,6 +100,7 @@ fun TigerShellRoot(
     startOnBoot: Boolean = false,
     onSetStartOnBoot: (Boolean) -> Unit = {},
     onOpenFindDesk: () -> Unit = {},
+    onOpenSpeak: () -> Unit = {},
     onSelectTheme: (ThemeSelection) -> Unit,
 ) {
     var currentTab by rememberSaveable { mutableStateOf(DeskTab.TRACKPAD) }
@@ -179,6 +180,7 @@ fun TigerShellRoot(
                     onTogglePin = onTogglePinSnippet,
                     recentInMemory = recentSent,
                     onRecordRecent = onRecordRecentSent,
+                    onOpenVoice = onOpenSpeak,
                     keyStripContent = {
                         DeskKeyStrip(
                             enabled = deskStatus.isConnected,

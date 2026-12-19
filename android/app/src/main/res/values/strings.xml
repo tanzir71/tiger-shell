@@ -248,4 +248,21 @@
     <string name="arrivals_kind_documents">Documents</string>
     <string name="arrivals_join_two">%1$s and %2$s</string>
     <string name="arrivals_rule_sentence">%1$s: keep a copy on the desk.</string>
+
+    <!-- Hold to talk (A4-01) -->
+    <string name="speak_title">Speak</string>
+    <string name="speak_privacy_note">This phone is the microphone. Your desk turns the sound into text with SayDraft, and nothing goes online.</string>
+    <string name="speak_hold_hint">Hold to talk</string>
+    <string name="speak_release_or_slide">Let go to finish · Slide away to cancel</string>
+    <string name="speak_release_to_cancel">Release to cancel</string>
+    <string name="speak_sending">Sending voice to the desk…</string>
+    <string name="speak_waiting_desk">Desk is turning your voice into text…</string>
+    <string name="speak_written_on_desk">Written on the desk</string>
+    <string name="speak_failed">Could not send voice to the desk</string>
+    <string name="speak_desk_not_reachable_title">Desk not in reach</string>
+    <string name="speak_desk_not_reachable_body">Connect to your desk before recording so your words can be sent right away.</string>
+    <string name="speak_mic_disabled_title">Microphone is off for this desk</string>
+    <string name="speak_mic_disabled_body">Turn on Microphone for this desk in Settings to speak into it.</string>
+    <string name="perm_mic_title">Allow microphone</string>
+    <string name="perm_mic_reason">Tiger Shell uses the microphone only while you hold the talk button.</string>
 </resources>

@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:30Z",
+ "updated": "2026-12-19T15:33Z",
  "milestones": [
   {
    "id": "A1",
@@ -211,11 +211,11 @@
       "phone",
       "reports"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Hold-to-talk Opus OGG voice recording with slide-to-cancel, waveform, microphone FGS, and desk confirmation",
+     "started": "2026-12-19T15:30Z",
+     "finished": "2026-12-19T15:33Z",
+     "by": "gemini"
     },
     {
      "id": "A4-02",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:33Z",
+   "id": "A4-01",
+   "state": "done",
+   "text": "Hold-to-talk Opus OGG voice recording with slide-to-cancel, waveform, microphone FGS, and desk confirmation",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:30Z",
    "id": "A3-03",

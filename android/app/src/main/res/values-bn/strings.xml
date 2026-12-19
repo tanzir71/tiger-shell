@@ -248,4 +248,21 @@
     <string name="arrivals_kind_documents">নথিপত্র</string>
     <string name="arrivals_join_two">%1$s ও %2$s</string>
     <string name="arrivals_rule_sentence">%1$s: ডেস্কে একটি কপি রাখো।</string>
+
+    <!-- Hold to talk (A4-01) -->
+    <string name="speak_title">কথা বলুন</string>
+    <string name="speak_privacy_note">এই ফোনটিই আপনার মাইক্রোফোন। ডেস্ক SayDraft দিয়ে কথাকে লেখায় রূপ দেয়, কোনো কিছুই অনলাইনে যায় না।</string>
+    <string name="speak_hold_hint">চেপে ধরে কথা বলুন</string>
+    <string name="speak_release_or_slide">শেষ করতে ছাড়ুন · বাতিল করতে আঙুল সরান</string>
+    <string name="speak_release_to_cancel">বাতিল করতে ছাড়ুন</string>
+    <string name="speak_sending">ডেস্কে কথা পাঠানো হচ্ছে…</string>
+    <string name="speak_waiting_desk">ডেস্ক কথাকে লেখায় পরিণত করছে…</string>
+    <string name="speak_written_on_desk">ডেস্কে লেখা হয়ে গেছে</string>
+    <string name="speak_failed">ডেস্কে কথা পাঠানো যায়নি</string>
+    <string name="speak_desk_not_reachable_title">ডেস্ক নাগালের বাইরে</string>
+    <string name="speak_desk_not_reachable_body">কথা বলার আগে ডেস্কের সঙ্গে যুক্ত হোন, যেন রেকর্ড করা মাত্রই পাঠানো যায়।</string>
+    <string name="speak_mic_disabled_title">এই ডেস্কের জন্য মাইক্রোফোন বন্ধ আছে</string>
+    <string name="speak_mic_disabled_body">কথা পাঠাতে সেটিংস থেকে এই ডেস্কের মাইক্রোফোন চালু করুন।</string>
+    <string name="perm_mic_title">মাইক্রোফোন অনুমতি</string>
+    <string name="perm_mic_reason">টাইগার শেল শুধু আপনি বোতাম চেপে ধরে থাকলেই মাইক্রোফোন ব্যবহার করে।</string>
 </resources>

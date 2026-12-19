@@ -46,6 +46,7 @@ import com.tanziro.tigershell.ui.kit.TigerButton
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
 import com.tanziro.tigershell.ui.screens.FindDeskScreen
 import com.tanziro.tigershell.ui.screens.PlainBluetoothScreen
+import com.tanziro.tigershell.ui.screens.SpeakScreen
 import com.tanziro.tigershell.ui.screens.TigerShellRoot
 import com.tanziro.tigershell.ui.theme.TigerTheme
 import kotlinx.coroutines.launch
@@ -186,6 +187,7 @@ class MainActivity : AppCompatActivity() {
             }
             var showFindDesk by rememberSaveable { mutableStateOf(activeDesk == null) }
             var showPlainBluetooth by rememberSaveable { mutableStateOf(false) }
+            var showSpeak by rememberSaveable { mutableStateOf(false) }
             var manuallyOpenedFindDesk by rememberSaveable { mutableStateOf(false) }
 
             LaunchedEffect(activeDesk?.deviceId) {
@@ -230,7 +232,13 @@ class MainActivity : AppCompatActivity() {
             }
 
             TigerTheme(spec = themeSpec, textScale = textScale) {
-                if (showPlainBluetooth) {
+                if (showSpeak) {
+                    SpeakScreen(
+                        deskStatus = deskStatus,
+                        connectionProvider = { deskFinder.activeConnection() },
+                        onClose = { showSpeak = false },
+                    )
+                } else if (showPlainBluetooth) {
                     PlainBluetoothScreen(
                         controller = hidController,
                         trackpadSettings = trackpadSettings,
@@ -356,6 +364,7 @@ class MainActivity : AppCompatActivity() {
                             showFindDesk = true
                             deskFinder.refresh()
                         },
+                        onOpenSpeak = { showSpeak = true },
                         onSelectTheme = { selection ->
                             scope.launch { themeRepo.setThemeSelection(selection) }
                         },
