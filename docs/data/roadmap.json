@@ -940,8 +940,8 @@
      "summary": "Publish the image, the fingerprint and the notes.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
-     "note": "",
+     "status": "blocked",
+     "note": "Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor.",
      "started": "",
      "finished": "",
      "by": ""
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T23:51Z",
+   "id": "M9-09",
+   "state": "blocked",
+   "text": "Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor.",
+   "by": ""
+  },
   {
    "at": "2026-12-19T23:51Z",
    "id": "M9-08",
@@ -1583,13 +1590,6 @@
    "id": "M4-01",
    "state": "done",
    "text": "Choose themes, wallpapers and text size in the new Appearance window with shared keyboard controls",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:47Z",
-   "id": "M3-07",
-   "state": "done",
-   "text": "Change the whole desk with one command and choose separately whether to update the login screen",
    "by": "codex"
   }
  ]
