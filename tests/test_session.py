@@ -31,6 +31,21 @@ def test_kglobalaccel_actions():
         assert action["Exec"] == "desk ui toggle " + entry.stem.split(".")[-1]
 
 
+@pytest.mark.parametrize("session, before, after", [
+    ("wayland", None, ""), ("wayland", "canberra-gtk-module", "canberra-gtk-module"),
+    ("x11", None, "appmenu-gtk-module"), ("x11", "canberra-gtk-module", "canberra-gtk-module:appmenu-gtk-module"),
+    ("x11", "appmenu-gtk-module", "appmenu-gtk-module"), (None, None, "")])
+def test_gtk_menus_stay_in_windows_on_wayland(session, before, after):
+    """KWin cannot receive GTK menus on Wayland. The module would hide the menu bar anyway."""
+    env = {"PATH": os.environ["PATH"]}
+    for key, value in (("XDG_SESSION_TYPE", session), ("GTK_MODULES", before)):
+        if value is not None:
+            env[key] = value
+    result = subprocess.run(["sh", "-c", '. "$1"; printf %s "${GTK_MODULES:-}"', "sh",
+                             str(paths.PLASMA / "config/tiger-shell.sh")], env=env, capture_output=True, text=True)
+    assert result.returncode == 0 and result.stdout == after
+
+
 @pytest.mark.parametrize("original", [None, b"", b"export LANG=C", b"export LANG=C\n",
                                       b"source /etc/zsh/zshrc.d/tiger.zsh\n"])
 def test_uninstall_shell_preserves_user_config(tmp_path, monkeypatch, original):

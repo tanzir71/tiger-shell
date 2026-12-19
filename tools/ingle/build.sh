@@ -9,6 +9,8 @@ pnpm tauri build --bundles deb --ci --no-sign -- --locked
 shopt -s nullglob
 packages=("$CARGO_TARGET_DIR"/release/bundle/deb/*.deb)
 [[ ${#packages[@]} == 1 ]] || { echo 'Expected one Ingle release package.' >&2; exit 1; }
+# The shared stage starts with an empty control folder. Take Tauri's package metadata instead.
+rmdir -- "$stage/DEBIAN"
 dpkg-deb --raw-extract "${packages[0]}" "$stage"
 [[ -x "$stage/usr/bin/ingle" ]]
 [[ $(dpkg-deb -f "${packages[0]}" Architecture) == "$arch" ]]
