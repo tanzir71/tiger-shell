@@ -10,7 +10,7 @@ import tempfile
 import threading
 
 from themes import build
-from . import paths, settings, wallpaper
+from . import appearance, paths, settings, wallpaper
 from .controls import ControlError
 from .run import Result, run
 
@@ -201,6 +201,7 @@ def _apply(action, choice, login):
     look = prefs.setdefault("look", {})
     available, refused = catalogue()
     failures = {}
+    before = appearance.snapshot(wallpaper=action != "textSize")
 
     def step(label, function, *values, **kwargs):
         try:
@@ -266,6 +267,7 @@ def _apply(action, choice, login):
                 look["wallpaper"] = picture
         except (OSError, ValueError, ControlError) as error:
             failures["Wallpaper"] = str(error)
+    step("Restore point", appearance.remember, before)
     step("Settings", settings.write, prefs)
     if failures:
         return {"ok": False, "code": 1, "message": "Could not change: " + ", ".join(failures) + ".",

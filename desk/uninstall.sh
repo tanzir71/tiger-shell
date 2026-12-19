@@ -10,8 +10,8 @@ if (( EUID != 0 )); then
     if [[ -f $lib/tigershell/cli.py ]]; then
         if ! desk setup --undo; then
             state=${XDG_DATA_HOME:-$HOME/.local/share}/tigershell
-            if [[ -e $state/panels.json || -e $state/shortcuts.json ]]; then
-                echo 'Restore your panels and shortcuts from Plasma with desk setup --undo before removing Tiger Shell.' >&2
+            if [[ -e $state/panels.json || -e $state/shortcuts.json || -e $state/appearance.json ]]; then
+                echo 'Restore your panels, shortcuts and appearance from Plasma with desk setup --undo before removing Tiger Shell.' >&2
                 exit 1
             fi
         fi

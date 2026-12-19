@@ -132,7 +132,7 @@ Nothing was tested on the way here. All of it happens now.
 | Item | State | Note |
 |---|---|---|
 | M9-01 The website, everywhere | Tested | Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali. |
-| M9-02 The desk on real Kali | Building now | Dolphin is now required, widget warnings are gone and setup waits longer for a busy Plasma. 109 tests pass, including every control's undo. Next: theme restore on uninstall (#20) and the VM undo failure (#19). |
+| M9-02 The desk on real Kali | Building now | desk setup --undo now restores colours, frames, terminal profile, lock screen, wallpaper and GTK imports from appearance.json, keeping later edits. 118 tests pass. Next: KWin crash after setup in the QEMU guest (#19), then GTK and code-oss menus with tiger-qa:editors. |
 | M9-03 Every theme, every screen | Planned |  |
 | M9-04 Bangla and English into every app | Planned |  |
 | M9-05 Phone and desk together | Planned |  |

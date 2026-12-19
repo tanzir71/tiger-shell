@@ -5,7 +5,7 @@ import logging
 
 from dbus_fast import Message, MessageType
 
-from .. import paths, settings, shortcuts
+from .. import appearance, paths, settings, shortcuts
 from ..controls import ControlError
 
 _backup = paths.STATE / "panels.json"
@@ -92,19 +92,24 @@ async def act(action, args):
                     message += " Check Settings → Shortcuts after signing in again: " + ", ".join(pending) + "."
                 return {"ok": True, "message": message}
             await shortcuts.restore(_bus)
-            if not _backup.exists():
-                return {"ok": True, "message": "Restored shortcuts. No saved panels."}
-            panels = json.loads(_backup.read_text(encoding="utf-8"))
-            if not isinstance(panels, list):
-                raise ValueError("Invalid panel list")
-            data = json.dumps({"serializationFormatVersion": "1", "desktops": [], "panels": panels},
-                              allow_nan=False)
-            script = ("(function(){const previous = panels();"
-                      "getApiVersion(1).loadSerializedLayout(JSON.parse(" + json.dumps(data) + "));"
-                      "previous.forEach(function(panel){panel.remove();});})();")
-            await _plasma("evaluateScript", script, timeout=90)
-            _backup.unlink()
-            return {"ok": True, "message": "Restored your Plasma panels and shortcuts."}
+            message = "Restored shortcuts and appearance. No saved panels."
+            if _backup.exists():
+                panels = json.loads(_backup.read_text(encoding="utf-8"))
+                if not isinstance(panels, list):
+                    raise ValueError("Invalid panel list")
+                data = json.dumps({"serializationFormatVersion": "1", "desktops": [], "panels": panels},
+                                  allow_nan=False)
+                script = ("(function(){const previous = panels();"
+                          "getApiVersion(1).loadSerializedLayout(JSON.parse(" + json.dumps(data) + "));"
+                          "previous.forEach(function(panel){panel.remove();});})();")
+                await _plasma("evaluateScript", script, timeout=90)
+                _backup.unlink()
+                message = "Restored your Plasma panels, shortcuts and appearance."
+            failed = await asyncio.to_thread(appearance.restore)
+            if failed:
+                raise ControlError("Restored panels and shortcuts. Could not put back: " + ", ".join(failed)
+                                   + ". Run desk setup --undo again.", 1)
+            return {"ok": True, "message": message + " Sign out and back in to see every change."}
         except TimeoutError as error:
             logging.warning("Timed out waiting for Plasma during setup %s", action)
             raise ControlError("Plasma is still busy. Wait for the panels to settle, then run desk setup --undo "

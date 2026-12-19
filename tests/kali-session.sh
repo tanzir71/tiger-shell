@@ -70,7 +70,23 @@ for key in xray screen.night notifications.quiet; do
     desk undo
     [[ $(desk get "$key") == "$original" ]]
 done
+look() {
+    (cd /usr/lib/tigershell && python3 -Es -c 'import json; from tigershell import appearance as a
+print(json.dumps({f: sorted(map(list, a._read(f).items())) for f in a.FILES}, sort_keys=True))')
+    qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript 'print(JSON.stringify(desktops().map(
+        function (d) { d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
+                       return [d.wallpaperPlugin, d.readConfig("Image", "")]; })))'
+}
+kwriteconfig6 --file konsolerc --group 'Desktop Entry' --key DefaultProfile Original.profile
+original=$(look)
+desk theme padma
+desk theme monsoon
+[[ $(kreadconfig6 --file plasmarc --group Theme --key name) == TigerMonsoon ]]
+[[ $(look) != "$original" ]]
+echo 'Theme applied'
 desk setup --undo
 trap - EXIT
 [[ $(panels) == "$before" && ! -e $state/panels.json && ! -e $state/shortcuts.json ]]
 echo 'Original panel locations and ordered widget lists restored'
+[[ $(look) == "$original" && ! -e $state/appearance.json ]]
+echo 'Original colours, frames, terminal profile, lock screen and wallpaper restored'

@@ -9,7 +9,7 @@ if ! cmp -s "$entry" /etc/skel/.config/autostart/io.github.tanzir71.tigershell.d
 fi
 # Wait for the actual Plasma session. A failed login leaves the entry for the next one.
 gdbus wait --session --timeout 60 org.kde.plasmashell
-/bin/bash /usr/share/tigershell/plasma/config/defaults.sh "$config"
+(cd /usr/lib/tigershell && /usr/bin/python3 -Es -m tigershell.appearance defaults)
 /usr/bin/desk setup
 /usr/bin/desk theme monsoon || echo 'Choose an appearance in Welcome.' >&2
 rm -- "$entry"
