@@ -149,12 +149,52 @@
   touches: Nothing
   admin: false
 - id: capture.region
-  title: Picture of part of the screen
+  title: Open Capture
   words: [screenshot, print screen, snip]
   kind: action
   set: "desk ui toggle capture"
-  explain: Drag over the part you want. Saved to Pictures, and copied.
-  touches: Your Pictures folder
+  explain: Opens the bar for taking pictures, recording an area or reading text.
+  touches: Nothing until you choose a capture
+  admin: false
+- id: capture.area
+  title: Area
+  words: [screenshot, selection, region]
+  kind: action
+  set: "spectacle -b -n -i -r -o {file}"
+  explain: Select a rectangle to save as a picture.
+  touches: Pictures/Captures
+  admin: false
+- id: capture.window
+  title: Window
+  words: [screenshot, active]
+  kind: action
+  set: "spectacle -b -n -i -a -o {file}"
+  explain: Saves a picture of the active window.
+  touches: Pictures/Captures
+  admin: false
+- id: capture.screen
+  title: Screen
+  words: [screenshot, monitor]
+  kind: action
+  set: "spectacle -b -n -i -m -o {file}"
+  explain: Saves a picture of the screen with the pointer.
+  touches: Pictures/Captures
+  admin: false
+- id: capture.record
+  title: Record
+  words: [video, region]
+  kind: action
+  set: "spectacle -R region -b -n -i -o {file}"
+  explain: Records a selected area until you stop it in Spectacle.
+  touches: Videos/Captures
+  admin: false
+- id: capture.text
+  title: Read text
+  words: [ocr, bangla, english]
+  kind: action
+  set: "tesseract {file} - -l eng+ben"
+  explain: Saves the area, reads English and Bangla from it and copies the words.
+  touches: Pictures/Captures and clipboard
   admin: false
 - id: phone.ring
   title: Ring my phone

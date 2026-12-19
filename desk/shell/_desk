@@ -9,6 +9,7 @@ desk_cmds=(
   'arrivals:Show shared files' 'networks:Show connections' 'devices:Show devices'
   'loadout:Manage a saved setup' 'stick:Check space or set up saving'
   'setup:Apply or remove Tiger Shell' 'ui:Show or hide a panel' 'xray:Show commands' 'app:Open a dock app'
+  'capture:Save a picture or recording or read text'
 )
 if [[ $PREFIX == -* ]]; then
   _values 'option' '--json' '--help' '--terminal' '--undo' '--login'
@@ -32,6 +33,7 @@ case $words[2] in
       esac
     fi ;;
   xray) _values 'switch' on off ;;
+  capture) _values 'mode' area window screen record text ;;
   app) _values 'app' toolbox watch ingle slate vault phone ;;
   theme) _values 'theme' monsoon padma jonaki neel ;;
   wallpaper) _values 'wallpaper' mine monsoon padma jonaki neel sundar kalo kash shimul ;;

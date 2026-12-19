@@ -77,6 +77,7 @@ desk setup [--undo]            turn the desk on for this user, or go back to sto
 desk app toolbox|watch|ingle|slate|vault|phone
 desk ui toggle launcher|toolbox|cheats|control|capture|phone|connections|look|arrivals|watch|stick|clips
 desk xray [on|off]
+desk capture area|window|screen|record|text
 ```
 
 Every command takes `--json`. Output for people by default. Exit codes: 0 done, 1 could not, 2 wrong use, 3 needs admin, 4 not available here. Errors say what happened and what to do next.
@@ -155,6 +156,8 @@ Each private `shells/<pid>` registration is NUL-separated: pid, parent pid, shel
 `Type` keeps the old clipboard, sets the new text with `wl-copy`, presses paste, and puts the old clipboard back after one second. Paste is Ctrl+V, or Ctrl+Shift+V when the app in front is a terminal. Keys go through the desktop's remote-desktop portal (`org.freedesktop.portal.RemoteDesktop`, keyboard only, `persist_mode` 2, restore token kept in the state folder). Text marked secret by a password manager is never stored.
 
 `State("clips")` returns `workspace`, `target` (destination pid) and `clips` (`id`, `index`, `pinned`). The island matches text UUIDs against Plasma's `HistoryModel` for display and single-row removal. `Act("clips", "pin" | "copy" | "paste", {"id": ...})` also takes `pinned` for pin and `target` for paste. `clips.json` in the state folder records Klipper identifiers, workspace id and name, and pin status. Clip contents remain in Plasma.
+
+`State("capture")` gives `busy`, `mode` and `modes` (id, title). `Act("capture", mode, {})` starts a capture; the result arrives in a notice with `copy`, `open` and, when available, `send`. The `capture.region` control opens the bar. `capture.area`, `capture.window`, `capture.screen`, `capture.record` and `capture.text` use `{file}` for the service-generated output path only. Text mode reads the result of `capture.area` locally. Pictures and recordings use the XDG media folders under `Captures/`.
 
 The KWin script `io.github.tanzir71.tigershell.front` sends `Act("front", "changed", {"resourceClass": string, "title": string, "pid": number})`. `State("front")` returns these fields plus `recent`, up to ten windows in memory, newest first. The state folder holds `keyboard.token` and `portal-<app id>` markers for permissions granted at installation. Only the two named apps `io.github.tanzir71.tigershell` and `org.kde.kdeconnect.daemon` are offered remembered permission. The clipboard portal serves all restored MIME types until the next copy.
 

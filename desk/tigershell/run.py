@@ -1,4 +1,5 @@
 """The only process boundary in the desk. No command goes through a shell."""
+import asyncio
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 import os
@@ -80,3 +81,28 @@ def launch(args: Sequence[str]) -> Result:
     except OSError as error:
         return _failure(error)
     return Result(0, "", "Opened")
+
+
+async def interactive(args: Sequence[str]) -> Result:
+    """Wait for a user-driven process, including a recording of arbitrary length."""
+    argv = _argv(args)
+    try:
+        process = await asyncio.create_subprocess_exec(*argv, stdin=asyncio.subprocess.DEVNULL,
+                                                       stdout=asyncio.subprocess.DEVNULL,
+                                                       stderr=asyncio.subprocess.DEVNULL, umask=0o077)
+    except OSError as error:
+        return _failure(error)
+    try:
+        code = await process.wait()
+    except asyncio.CancelledError:
+        if process.returncode is None:
+            try:
+                process.terminate()
+                await asyncio.wait_for(process.wait(), 3)
+            except TimeoutError:
+                process.kill()
+                await process.wait()
+            except ProcessLookupError:
+                pass
+        raise
+    return Result(code, "", "Done" if not code else f"{argv[0]} could not finish.")

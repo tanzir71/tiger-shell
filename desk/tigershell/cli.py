@@ -23,6 +23,7 @@ HELP = """desk — control Tiger Shell from the terminal
   type "text" [--terminal]     Paste text into the active window
   theme [ID [--login]]         Show or change the theme, optionally at login
   wallpaper [ID | mine]        Show or change the picture
+  capture MODE                 Area, window, screen, record or text
   phone list|pair|ring|forget  Manage your phone
   phone send FILE...           Send files to your phone
   arrivals | networks | devices See files, connections or devices
@@ -72,6 +73,8 @@ def parse(words: list[str]) -> Request:
         return act("look", cmd, 3, **({"id": args[0]} if args else {}))
     if cmd == "theme" and count == 2 and args[1] == "--login":
         return act("look", cmd, 3, id=args[0], login=True)
+    if cmd == "capture" and count == 1 and args[0] in ("area", "window", "screen", "record", "text"):
+        return act("capture", args[0], 4)
     if cmd == "phone" and args:
         if args[0] == "send" and count > 1:
             return act("phone", "send", 7, files=[str(Path(p).expanduser().absolute()) for p in args[1:]])
@@ -119,8 +122,8 @@ def local(request: Request, controls: Controls | None = None):
         return vpn()
     if request.method == "Type":
         raise ControlError("Paste needs the running desktop service. Sign in to Plasma.", 4)
-    if request.method == "Act" and request.args[0] == "xray":
-        raise ControlError("X-ray needs the running desktop service. Sign in to Plasma.", 4)
+    if request.method == "Act" and request.args[0] in ("xray", "capture"):
+        raise ControlError("This needs the running desktop service. Sign in to Plasma.", 4)
     if request.method == "Act" and request.args[0] == "setup":
         raise ControlError("Start the Tiger Shell service in Plasma before changing panels.", 4)
     if request.method == "Act" and request.args[0] == "look":

@@ -5,7 +5,8 @@ QtObject {
     readonly property Look look: Look {}
     readonly property Launcher launcher: Launcher {}
     readonly property Xray xray: Xray {}
-    readonly property var windows: ({look: look, launcher: launcher})
+    readonly property Capture capture: Capture {}
+    readonly property var windows: ({look: look, launcher: launcher, capture: capture})
     property Connections signalsFromDesk: Connections {
         target: desk
         function onShowWindow(name) {

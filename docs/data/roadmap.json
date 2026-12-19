@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:11Z",
+ "updated": "2026-12-19T15:15Z",
  "milestones": [
   {
    "id": "M0",
@@ -436,11 +436,11 @@
      "feature": [
       "reports"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Capture a window, record an area or copy English and Bangla words from the screen",
+     "started": "2026-12-19T15:12Z",
+     "finished": "2026-12-19T15:15Z",
+     "by": "codex"
     },
     {
      "id": "M4-08",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:15Z",
+   "id": "M4-07",
+   "state": "done",
+   "text": "Capture a window, record an area or copy English and Bangla words from the screen",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T15:11Z",
    "id": "M4-06",
