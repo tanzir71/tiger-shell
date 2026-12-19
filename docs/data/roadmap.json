@@ -251,8 +251,8 @@
      "feature": [
       "look"
      ],
-     "status": "done",
-     "note": "Monsoon, Padma, Jonaki and Neel now share colours across Plasma, Konsole, GTK and Slate",
+     "status": "tested",
+     "note": "All 76 desk windows in each of the four themes at 1280 by 720 with 100% and 150% text, 1440 by 900 and 1920 by 1080, with no clipped or faint text",
      "started": "2026-12-19T14:29Z",
      "finished": "2026-12-19T14:32Z",
      "by": "codex"
@@ -1034,6 +1034,13 @@
  "log": [
   {
    "at": "2026-12-19T23:50Z",
+   "id": "M3-01",
+   "state": "tested",
+   "text": "All 76 desk windows in each of the four themes at 1280 by 720 with 100% and 150% text, 1440 by 900 and 1920 by 1080, with no clipped or faint text",
+   "by": "codex"
+  },
+  {
+   "at": "2026-12-19T23:50Z",
    "id": "M2-06",
    "state": "tested",
    "text": "Bangla, English and mixed lines reached Konsole, Kate, Firefox, VS Code, Slate and Ingle whole, typed and pasted from a clip, with the old clipboard back every time",
@@ -1583,13 +1590,6 @@
    "id": "M3-06",
    "state": "done",
    "text": "Weave a wallpaper from this stick and keep it at the size of your screen",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:42Z",
-   "id": "M3-05",
-   "state": "done",
-   "text": "A still tiger at start-up and a keyboard-friendly sign-in screen with a Caps Lock warning",
    "by": "codex"
   }
  ]
