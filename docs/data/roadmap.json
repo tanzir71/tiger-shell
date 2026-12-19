@@ -143,8 +143,8 @@
      "summary": "Share image, icons, a page for wrong addresses, a site map.",
      "effort": "S",
      "feature": [],
-     "status": "done",
-     "note": "Shared links now show a desk preview and broken links lead back to the site",
+     "status": "tested",
+     "note": "Verified 38 unique titles, one main heading and description per page, the error page and 37 sitemap entries.",
      "started": "2026-12-19T14:15Z",
      "finished": "2026-12-19T14:17Z",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:25Z",
+   "id": "M1-09",
+   "state": "tested",
+   "text": "Verified 38 unique titles, one main heading and description per page, the error page and 37 sitemap entries.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:25Z",
    "id": "M1-08",
