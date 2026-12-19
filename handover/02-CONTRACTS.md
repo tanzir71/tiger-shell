@@ -153,6 +153,10 @@ Lines are never typed or run by a program. Each shell started in our terminal lo
 
 Each private `shells/<pid>` registration is NUL-separated: pid, parent pid, shell instance id, current directory, ready flag (`1` at a focused prompt, `0` otherwise), then a final NUL. Focus and prompt changes refresh the file. `line.target` names the shell instance allowed to take `line`. Removing `line` confirms delivery. `.put.lock` protects this single delivery slot.
 
+`State("cheats")` returns `app`, `name`, `target` (pid), `word`, `keys`, `examples` and `message`. The first word is empty unless it matches `registry/tldr.txt` in Terminal. `registry/keys/APP.yaml` is a list of `{keys, title}`. The package stages selected tldr-pages v2.3 sources with `python3 desk/fetch_tldr.py DESTDIR/usr/share/tigershell/tldr` for tealdeer 1.9. The cache holds `tldr-pages/pages.en/{linux,common}`. Page retrieval is offline.
+
+`Act("cheats", action, args)` accepts `mine` with `{}`, `add` with `title` and `line`, `remove` with `id`, `manual` with `word`, or `put` with `target`, `line` and either `id` or `word` and `index`. The private state file `mine.yaml` is a list of at most 200 `{id, title, line}` records. Saved lines are returned only on an explicit personal-list request or change. `put` rechecks the chosen row before delivering it to the editing buffer.
+
 ## Finished text
 
 `Type` keeps the old clipboard, sets the new text with `wl-copy`, presses paste, and puts the old clipboard back after one second. Paste is Ctrl+V, or Ctrl+Shift+V when the app in front is a terminal. Keys go through the desktop's remote-desktop portal (`org.freedesktop.portal.RemoteDesktop`, keyboard only, `persist_mode` 2, restore token kept in the state folder). Text marked secret by a password manager is never stored.

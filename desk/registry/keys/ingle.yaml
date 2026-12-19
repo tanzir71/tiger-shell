@@ -1,0 +1,13 @@
+- {keys: Ctrl+T, title: Find an app or open an address}
+- {keys: Ctrl+Tab, title: Switch to the next app}
+- {keys: Ctrl+Shift+Tab, title: Switch to the previous app}
+- {keys: Ctrl+Shift+S, title: Open Save for later}
+- {keys: Ctrl+Alt+1, title: Open workspace 1}
+- {keys: Ctrl+Alt+2, title: Open workspace 2}
+- {keys: Ctrl+Alt+3, title: Open workspace 3}
+- {keys: Ctrl+Alt+4, title: Open workspace 4}
+- {keys: Ctrl+Alt+5, title: Open workspace 5}
+- {keys: Ctrl+Alt+6, title: Open workspace 6}
+- {keys: Ctrl+Alt+7, title: Open workspace 7}
+- {keys: Ctrl+Alt+8, title: Open workspace 8}
+- {keys: Ctrl+Alt+9, title: Open workspace 9}

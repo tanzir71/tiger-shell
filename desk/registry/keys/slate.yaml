@@ -1,0 +1,16 @@
+- {keys: Ctrl+N, title: Create a sheet}
+- {keys: Ctrl+Shift+D, title: Open today’s note}
+- {keys: Ctrl+Shift+F, title: Search everywhere}
+- {keys: Ctrl+S, title: Save the sheet}
+- {keys: Ctrl+O, title: Open a folder}
+- {keys: Ctrl+Enter, title: Check or uncheck a task}
+- {keys: Ctrl+Shift+9, title: Make a task list}
+- {keys: Ctrl+Shift+8, title: Make a bulleted list}
+- {keys: Ctrl+Shift+7, title: Make a numbered list}
+- {keys: Ctrl+B, title: Make the selection bold}
+- {keys: Ctrl+K, title: Link selected text or open commands}
+- {keys: Ctrl+Shift+H, title: Highlight text}
+- {keys: Ctrl+1, title: Make a main heading}
+- {keys: Ctrl+2, title: Make a section heading}
+- {keys: Ctrl+0, title: Return to paragraph text}
+- {keys: Ctrl+., title: Switch focus mode on or off}

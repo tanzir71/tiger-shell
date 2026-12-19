@@ -1,0 +1,16 @@
+- {keys: Ctrl+Shift+T, title: Bring back a closed tab}
+- {keys: Ctrl+L, title: Select the address}
+- {keys: Ctrl+T, title: Open a tab}
+- {keys: Ctrl+Shift+P, title: Open a private window}
+- {keys: Ctrl+Shift+S, title: Take a screenshot}
+- {keys: F9, title: Switch reader view on or off}
+- {keys: Ctrl+M, title: Mute or unmute this tab}
+- {keys: Ctrl+Shift+N, title: Reopen the last closed window}
+- {keys: Ctrl+Shift+R, title: Reload from the site}
+- {keys: Ctrl+B, title: Show bookmarks}
+- {keys: Ctrl+Shift+Y, title: Show downloads}
+- {keys: Ctrl+I, title: Read page information}
+- {keys: Ctrl+F, title: Find words on this page}
+- {keys: Ctrl+D, title: Bookmark the page}
+- {keys: Ctrl+W, title: Close this tab}
+- {keys: F11, title: Switch full screen on or off}

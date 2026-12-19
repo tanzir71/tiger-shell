@@ -1,0 +1,6 @@
+ls pwd cd tree du df stat file basename dirname realpath readlink
+cat head tail less more wc cut sort uniq tr grep diff cmp comm
+date cal uptime whoami id uname hostname arch free lscpu lsblk
+findmnt lsusb lspci rfkill which whereis whatis man help
+echo printf seq factor fmt fold nl column paste tac rev
+sha256sum sha512sum b2sum exiftool mediainfo ffprobe

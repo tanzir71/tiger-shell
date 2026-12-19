@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 34 of 65 built
+## The desk: 35 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -73,7 +73,7 @@ What you touch all day.
 | M4-07 Capture | Built | Capture a window, record an area or copy English and Bangla words from the screen |
 | M4-08 Connections that come back | Built | Choose which Wi-Fi networks and paired devices reconnect, check a new router and keep a hotspot as a spare |
 
-### M5 Learning (2 of 6)
+### M5 Learning (3 of 6)
 
 Find a tool, understand it, then use it without help.
 
@@ -81,7 +81,7 @@ Find a tool, understand it, then use it without help.
 |---|---|---|
 | M5-01 Plain words for every tool | Built | Read what all 396 tools do in under 15 words each and compare them with related tools |
 | M5-02 The Toolbox app | Built | Search 396 tools offline, compare their uses and send one of 42 explained examples to Terminal for editing |
-| M5-03 Cheat-sheet that follows the terminal | Planned |  |
+| M5-03 Cheat-sheet that follows the terminal | Built | See 133 shortcuts across nine lists, read offline examples for 63 commands and save your own lines |
 | M5-04 Recipe cards | Planned |  |
 | M5-05 The first learning path | Planned |  |
 | M5-06 Practice sites on the stick | Planned |  |
@@ -154,7 +154,7 @@ Nothing was tested on the way here. All of it happens now.
 - **X-ray inside every real menu** (L09). Today it opens beside the menu. Inside it means changing other people's apps.
 - **Browse the desk from the phone** (L10). Today files are sent. Looking through folders needs a secure file service on the desk.
 
-## Phone app: 11 of 23 built
+## Phone app: 13 of 23 built
 
 ### A1 Pairing (5 of 5)
 
@@ -179,7 +179,7 @@ Control the desk from the sofa.
 | A2-03 Keys you don't have on a phone | Built | Extra key strip with sticky Ctrl, Alt, Shift, Super, arrows, F1-F12, and one-tap desk shortcuts |
 | A2-04 Works before the desk is awake | Built | Plain Bluetooth HID combo trackpad, keys, and hidden passphrase entry before the desk wakes |
 
-### A3 Files (2 of 3)
+### A3 Files (3 of 3)
 
 Send, receive, and keep a copy in both places.
 
@@ -187,15 +187,15 @@ Send, receive, and keep a copy in both places.
 |---|---|---|
 | A3-01 Send to the desk | Built | Streaming file sends from picker and Android share sheet with cancelable progress notice |
 | A3-02 Receive from the desk | Built | Receive files into Downloads/Tiger Shell via MediaStore pending writes, SHA-256 receipts, and Open/Share/Delete notices |
-| A3-03 Arrivals | Planned |  |
+| A3-03 Arrivals | Built | Arrivals watcher with MediaStore detection, tiger-arrived/want flow, SHA-256 verified marks, and copy-only rules |
 
-### A4 Speaking and answering (0 of 3)
+### A4 Speaking and answering (1 of 3)
 
 Talk to the desk, and hear from it.
 
 | Item | State | Note |
 |---|---|---|
-| A4-01 Hold to talk | Planned |  |
+| A4-01 Hold to talk | Built | Hold-to-talk Opus OGG voice recording with slide-to-cancel, waveform, microphone FGS, and desk confirmation |
 | A4-02 Notices from the desk | Planned |  |
 | A4-03 Quick commands | Planned |  |
 

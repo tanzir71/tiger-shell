@@ -1,0 +1,12 @@
+- {keys: Ctrl+S, title: Highlight matches for the selection}
+- {keys: Ctrl+A, title: Select the whole message}
+- {keys: Ctrl+C, title: Copy selected text}
+- {keys: Ctrl+V, title: Paste text}
+- {keys: Ctrl+Shift+V, title: Paste from clipboard history}
+- {keys: Ctrl+Z, title: Undo the last edit}
+- {keys: Ctrl+Y, title: Redo the last edit}
+- {keys: Ctrl+X, title: Cut selected text}
+- {keys: Ctrl+U, title: Encode selected text for a URL}
+- {keys: Ctrl+Shift+U, title: Read URL encoded text}
+- {keys: Ctrl+H, title: Encode selected text for HTML}
+- {keys: Ctrl+Shift+H, title: Read HTML encoded text}

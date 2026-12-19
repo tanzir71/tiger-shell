@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The cheat-sheet | Tiger Shell</title>
+  <meta name="description" content="See the keys for your app and read offline command examples while you type in Terminal.">
+  <meta property="og:title" content="The cheat-sheet">
+  <meta property="og:description" content="See the keys for your app and read offline command examples while you type in Terminal.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/cheat-sheet/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="cheat-sheet">
+        <h1>The cheat-sheet</h1>
+        <p class="lead">Hold Meta and press / to see shortcuts for the app in front. You can also point at the short line at the bottom centre of the screen. Escape closes the sheet.</p>
+        <h2>Find a key</h2>
+        <p>Open Files and bring up the sheet. Look for F3 to split the window. The arrows beside the shortcuts show more keys. Close the sheet and press the shortcut in Files.</p>
+        <p>There are lists for Terminal, Firefox, Wireshark, Burp Suite, Files, Kate, Slate and Ingle. For other apps you’ll see <a href="../keys/">keys for the desk</a>. An app’s own settings can change its shortcuts.</p>
+        <h2>Look up a command as you type</h2>
+        <ol>
+          <li>Open Terminal with Meta and T. Type <code>ls</code> at an empty prompt. Leave the cursor there.</li>
+          <li>Press Meta and / to see examples. Use Up and Down to pick a line. For example, <code>ls -a</code> includes hidden files.</li>
+          <li>Press Enter in the sheet to replace the line at the prompt. Read it and change any sample paths. It runs only when you press Enter in Terminal.</li>
+        </ol>
+        <p>The sheet uses the first word at the prompt. It does not read the arguments. It has offline examples for 63 everyday commands. For a supported command, Full manual opens its installed manual in a new Terminal tab. Press <kbd>q</kbd> to leave the manual.</p>
+        <p>From <a href="https://github.com/tldr-pages/tldr/tree/3b17800dbd75c5e19287e2f955c5886c446d2ec3">tldr-pages</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The desk shortens some examples and shows one choice at a time.</p>
+        <h2>Keep your own lines</h2>
+        <p>Choose <strong>My own</strong>, then <strong>Add a line</strong>. Give it a name you’ll recognize, like “Show where I am”. Enter <code>pwd</code> as the command and press Save. Choose the bin beside a line to remove it.</p>
+        <aside class="note"><strong>Keep secrets out</strong>The desk saves these lines as readable text in <code>~/.local/share/tigershell/mine.yaml</code>. Leave passwords and private keys out of the file.</aside>
+        <p>If you don’t know the name of the command yet, <a href="../find-a-tool/">find a tool by what it does</a>.</p>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

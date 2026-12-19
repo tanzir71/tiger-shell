@@ -9,8 +9,10 @@ QtObject {
     readonly property Xray xray: Xray {}
     readonly property Capture capture: Capture {}
     readonly property Toolbox toolbox: Toolbox {}
+    readonly property Cheats cheats: Cheats {}
     readonly property DeskUI.Connections networks: DeskUI.Connections {}
-    readonly property var windows: ({look: look, launcher: launcher, capture: capture, connections: networks, toolbox: toolbox})
+    readonly property var windows: ({look: look, launcher: launcher, capture: capture, connections: networks,
+                                     toolbox: toolbox, cheats: cheats})
     property Qml.Connections signalsFromDesk: Qml.Connections {
         target: desk
         function onShowWindow(name) {

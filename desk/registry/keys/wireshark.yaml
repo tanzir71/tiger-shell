@@ -1,0 +1,15 @@
+- {keys: Ctrl+O, title: Open a recording}
+- {keys: Ctrl+F, title: Find a packet}
+- {keys: Ctrl+G, title: Go to a packet number}
+- {keys: Ctrl+M, title: Mark or unmark this packet}
+- {keys: Ctrl+Down, title: Go to the next packet}
+- {keys: Ctrl+Up, title: Go to the previous packet}
+- {keys: Ctrl+N, title: Find the next match}
+- {keys: Ctrl+B, title: Find the previous match}
+- {keys: Ctrl+Home, title: Go to the first packet}
+- {keys: Ctrl+End, title: Go to the last packet}
+- {keys: Ctrl+Shift+N, title: Jump to the next mark}
+- {keys: Ctrl+Shift+B, title: Jump to the previous mark}
+- {keys: Ctrl+T, title: Set or clear a time reference}
+- {keys: Ctrl+Alt+C, title: Add a packet comment}
+- {keys: Ctrl+Shift+P, title: Open preferences}

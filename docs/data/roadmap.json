@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:33Z",
+ "updated": "2026-12-19T15:42Z",
  "milestones": [
   {
    "id": "M0",
@@ -499,11 +499,11 @@
      "feature": [
       "shortcut"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "See 133 shortcuts across nine lists, read offline examples for 63 commands and save your own lines",
+     "started": "2026-12-19T15:34Z",
+     "finished": "2026-12-19T15:42Z",
+     "by": "codex"
     },
     {
      "id": "M5-04",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:42Z",
+   "id": "M5-03",
+   "state": "done",
+   "text": "See 133 shortcuts across nine lists, read offline examples for 63 commands and save your own lines",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T15:33Z",
    "id": "M5-02",

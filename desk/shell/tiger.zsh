@@ -25,6 +25,11 @@ _tiger_prompt() {
 }
 
 _tiger_busy() {
+  if [[ $_tiger_ready == 1 && -n $_tiger_word ]]; then
+    _tiger_word=''
+    local tmp="$_tiger_dir/.typing-$$"
+    (umask 077; print -rn -- '' >| "$tmp") && zf_mv -f -- "$tmp" "$_tiger_dir/typing"
+  fi
   _tiger_ready=0
   [[ $TERM == (xterm*|konsole*) ]] && printf '\e[?1004l' > /dev/tty
   _tiger_register
@@ -33,6 +38,7 @@ _tiger_busy() {
 
 _tiger_redraw() {
   emulate -L zsh
+  [[ $_tiger_ready == 1 ]] || return 0
   local first=${${(z)BUFFER}[1]-}
   # The helper needs a program name only. Never publish the rest of the line.
   [[ $first == [[:alnum:]]* && $first != *[^[:alnum:]_.+-]* ]] || first=''
@@ -68,7 +74,7 @@ _tiger_exit() {
 zle -N _tiger_receive
 if [[ $TERM == (xterm*|konsole*) ]]; then
   # Focus reports distinguish tabs sharing the same Konsole process.
-  _tiger_focused() { _tiger_ready=1; _tiger_register }
+  _tiger_focused() { _tiger_ready=1; _tiger_word='!'; _tiger_register; _tiger_redraw }
   _tiger_unfocused() { _tiger_ready=0; _tiger_word=''; _tiger_register }
   zle -N _tiger_focused
   zle -N _tiger_unfocused

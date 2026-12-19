@@ -1,0 +1,15 @@
+- {keys: Ctrl+S, title: Save the file}
+- {keys: Ctrl+F, title: Find text}
+- {keys: Ctrl+R, title: Find and replace}
+- {keys: Ctrl+G, title: Jump to a line}
+- {keys: Ctrl+O, title: Open a file}
+- {keys: Ctrl+N, title: Start a new file}
+- {keys: F3, title: Find the next match}
+- {keys: Shift+F3, title: Find the previous match}
+- {keys: Ctrl+Shift+S, title: Save under a new name}
+- {keys: Ctrl+Z, title: Undo the last edit}
+- {keys: Ctrl+Shift+Z, title: Redo the last edit}
+- {keys: Ctrl+B, title: Set or clear a bookmark}
+- {keys: Ctrl+Home, title: Move to the first line}
+- {keys: Ctrl+End, title: Move to the last line}
+- {keys: Ctrl+W, title: Close this file}
