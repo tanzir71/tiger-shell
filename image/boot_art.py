@@ -1,0 +1,44 @@
+"""Build the GRUB nine-slice fills, glyphs and BIOS background from desk assets."""
+from pathlib import Path
+import sys
+
+from PIL import Image, ImageDraw, ImageOps
+
+HERE = Path(__file__).resolve().parent
+DESK = HERE.parent / "desk"
+sys.path.insert(0, str(DESK))
+from icons.build import glyph
+
+LOADERS = HERE / "variant-tiger/bootloaders"
+THEME = LOADERS / "grub-pc/theme"
+
+
+def slices(name, colour):
+    # GRUB stretches the centre between these margins around a 26-pixel title.
+    tile = Image.new("RGBA", (40 * 4, 44 * 4))
+    ImageDraw.Draw(tile).rounded_rectangle((0, 0, tile.width - 1, tile.height - 1), 40, fill=colour)
+    tile = tile.resize((40, 44), Image.Resampling.LANCZOS)
+    for y, row in enumerate((("nw", "n", "ne"), ("w", "c", "e"), ("sw", "s", "se"))):
+        for x, suffix in enumerate(row):
+            left, right = (0, 16, 24, 40)[x:x + 2]
+            top, bottom = (0, 10, 16, 44)[y:y + 2]
+            tile.crop((left, top, right, bottom)).save(THEME / f"{name}_{suffix}.png")
+
+
+def build():
+    (THEME / "icons").mkdir(parents=True, exist_ok=True)
+    for name in ("usb", "eye-slash", "fingerprint", "gear-six"):
+        glyph(name, "#E2E5E9").resize((20, 20), Image.Resampling.LANCZOS).save(THEME / "icons" / f"{name}.png")
+    slices("row", "#121418")
+    slices("focus", "#2B3036")
+    mark = Image.open(HERE.parent / "docs/assets/brand/tiger-shell-64.png").convert("RGBA")
+    mark.save(THEME / "tiger.png")
+    background = Image.open(DESK / "wallpapers/kalo.jpg").convert("RGB")
+    background.resize((1440, 900), Image.Resampling.LANCZOS).save(THEME / "kalo.png", optimize=True)
+    bios = ImageOps.fit(background, (640, 480))
+    bios.paste(mark, (288, 52), mark)
+    bios.save(LOADERS / "syslinux_common/tiger.png", optimize=True)
+
+
+if __name__ == "__main__":
+    build()

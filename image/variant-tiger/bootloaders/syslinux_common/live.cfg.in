@@ -1,0 +1,57 @@
+label tiger-saved
+        menu label My desk
+        menu default
+        text help
+Opens your saved work. Asks for your passphrase.
+        endtext
+        linux @LINUX@
+        initrd @INITRD@
+        append @APPEND_LIVE@ persistent=cryptsetup persistence-encryption=luks persistence
+label tiger-temporary
+        menu label Leave no trace
+        text help
+Nothing is saved. Good for a borrowed computer.
+        endtext
+        linux @LINUX@
+        initrd @INITRD@
+        append @APPEND_LIVE@
+label tiger-forensic
+        menu label Touch nothing
+        text help
+Never opens this computer's own drives.
+        endtext
+        linux @LINUX@
+        initrd @INITRD@
+        append @APPEND_LIVE@ noswap noautomount systemd.swap=no
+menu begin other
+        menu label More
+        menu title Other Kali start options
+        include stdmenu.cfg
+        label back
+                menu label Back
+                menu exit
+        label live-@FLAVOUR@
+                menu label Live system (@FLAVOUR@)
+                linux @LINUX@
+                initrd @INITRD@
+                append @APPEND_LIVE@
+        label live-@FLAVOUR@-failsafe
+                menu label Live system (fail-safe mode)
+                linux @LINUX@
+                initrd @INITRD@
+                append @APPEND_LIVE_FAILSAFE@
+        label live-forensic
+                menu label Live system (forensic mode)
+                linux @LINUX@
+                initrd @INITRD@
+                append @APPEND_LIVE@ noswap noautomount systemd.swap=no
+        label live-persistence
+                menu label Live system with USB persistence
+                linux @LINUX@
+                initrd @INITRD@
+                append @APPEND_LIVE@ persistence
+        label live-encrypted
+                menu label Live system with encrypted USB persistence
+                linux @LINUX@
+                initrd @INITRD@
+                append @APPEND_LIVE@ persistent=cryptsetup persistence-encryption=luks persistence

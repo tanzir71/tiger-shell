@@ -7,12 +7,31 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasmoid
 import org.kde.plasma.components as PC
 import org.kde.plasma.workspace.dbus as DBus
+import "../../../../tigershell" as Tiger
 
 PlasmoidItem {
     id: root
     preferredRepresentation: compactRepresentation
     toolTipMainText: "Tiger Shell"
-    toolTipSubText: "About this stick, settings and power"
+    toolTipSubText: session || "About this stick, settings and power"
+    property string session: ""
+    Tiger.Desk {
+        id: desk
+        onChanged: area => { if (area === "stick") root.refresh() }
+    }
+    function refresh() {
+        desk.state("stick", data => {
+            if (data.live) root.session = data.label
+            else if (data.ok === false && retry.attempts < 8) retry.restart()
+        })
+    }
+    Timer {
+        id: retry
+        property int attempts: 0
+        interval: 2000
+        onTriggered: { attempts++; root.refresh() }
+    }
+    Component.onCompleted: refresh()
     property string detail: ""
     property bool confirmOff: false
     property bool working: false
@@ -54,19 +73,17 @@ PlasmoidItem {
         }, function(reply) {
             if (ticket !== root.request) return
             root.working = false
-            root.detail = intro + (reply.error.name.endsWith(".Unavailable") && about
-                ? "Space details come with the stick tools in M8."
-                : reply.error.message || "Start the Tiger Shell service and try again.")
+            root.detail = intro + (reply.error.message || "Start the Tiger Shell service and try again.")
         })
     }
 
     compactRepresentation: PC.ToolButton {
-        text: root.toolTipMainText
-        display: QQC2.AbstractButton.IconOnly
+        text: root.session || root.toolTipMainText
+        display: root.session ? QQC2.AbstractButton.TextBesideIcon : QQC2.AbstractButton.IconOnly
         icon.name: "tiger-shell"
         icon.width: 18
         icon.height: 18
-        Layout.preferredWidth: 36
+        Layout.preferredWidth: root.session ? implicitWidth : 36
         onClicked: root.expanded = !root.expanded
     }
     fullRepresentation: ColumnLayout {

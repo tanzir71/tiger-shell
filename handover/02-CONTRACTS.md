@@ -248,6 +248,8 @@ The Tiger build of `org.kde.kdeconnect.device.share` sends targeted signals `Fil
 
 ## Live image
 
+`State("stick").mode` is `My desk`, `Leave no trace`, `Touch nothing` or `Installed system`. The bar uses `label`, including a temporary warning when My desk started without a writable persistent overlay. Use `saved` to decide whether changes survive shutdown.
+
 `image/pin.toml` records the upstream revision, Kali mirror and signed snapshot digest, builder packages, required image versions and all 13 local packages. `TIGER_ARCHIVE_KEY` is the public fingerprint from the package build log. `bash image/build.sh` stages only the verified set under `image/work/live.*/kali-live/kali-config/variant-tiger/packages.chroot/`. `image/output/tiger-shell-VERSION-amd64.{iso,packages,size}` contains the image, the live filesystem's installed package list and the byte count.
 
 ## Watch

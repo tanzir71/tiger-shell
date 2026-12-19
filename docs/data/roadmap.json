@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T16:58Z",
+ "updated": "2026-12-19T17:01Z",
  "milestones": [
   {
    "id": "M0",
@@ -759,11 +759,11 @@
      "feature": [
       "loadouts"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Choose My desk, Leave no trace or Touch nothing at startup and check the current mode beside the tiger.",
+     "started": "2026-12-19T16:58Z",
+     "finished": "2026-12-19T17:01Z",
+     "by": "codex"
     },
     {
      "id": "M8-04",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:01Z",
+   "id": "M8-03",
+   "state": "done",
+   "text": "Choose My desk, Leave no trace or Touch nothing at startup and check the current mode beside the tiger.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T16:58Z",
    "id": "M8-02",

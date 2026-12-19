@@ -25,12 +25,14 @@ mv packaging/debian .
 # Windows bind mounts can mark all files executable. Install scripts get explicit modes.
 find desk docs -type f -exec chmod 0644 {} +
 chmod 0755 debian/rules
-export DEB_BUILD_OPTIONS="nocheck parallel=${JOBS:-2}"
+export DEB_BUILD_OPTIONS="nocheck noautodbgsym parallel=${JOBS:-2}"
 export CARGO_BUILD_JOBS=${JOBS:-2}
 python3 -I desk/fetch_tldr.py "$PWD/tldr"
 dpkg-buildpackage -us -uc -b
-mv "$work"/tiger-shell*.deb "$work/debs/"
 packages=(tiger-shell tiger-shell-{core,look,learn,phone,apps})
+for package in "${packages[@]}"; do
+    mv "$work/${package}_"*.deb "$work/debs/"
+done
 
 pnpm_for() {
     local version=$1 digest=$2 dest="$work/pnpm-$1"

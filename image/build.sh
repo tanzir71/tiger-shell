@@ -31,6 +31,12 @@ git -C "$source" -c core.autocrlf=false checkout --detach "$commit"
 [[ $(git -C "$source" rev-parse HEAD) == "$commit" ]]
 variant=$source/kali-config/variant-tiger
 cp -a variant-tiger "$variant"
+for size in 12 14; do
+    docker run --rm --network none --user "$(id -u):$(id -g)" \
+        -v "$here/../desk/fonts:/fonts:ro" -v "$variant/bootloaders/grub-pc/theme:/theme" \
+        "$IMAGE" grub-mkfont -n Geist -s "$size" -r 0x20-0x7e \
+        -o "/theme/geist-$size.pf2" /fonts/Geist-Variable.ttf
+done
 python3 -I prepare.py stage "$here/work/repo" "$variant/packages.chroot" "$TIGER_ARCHIVE_KEY"
 mkdir "$job/output"
 (

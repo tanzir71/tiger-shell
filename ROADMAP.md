@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 51 of 65 built
+## The desk: 52 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -111,7 +111,7 @@ Pairing, files, the microphone and a word when something new appears.
 | M7-05 Quick commands | Built | Lock, change themes, arrange windows or ring the desk from your phone, and approve screenshot requests on the desk |
 | M7-06 A new device joined | Built | See new devices on a network you own, recognise private addresses and save a name for each device in Watch |
 
-### M8 The stick (2 of 7)
+### M8 The stick (3 of 7)
 
 Everything above, on one USB stick that starts any PC.
 
@@ -119,7 +119,7 @@ Everything above, on one USB stick that starts any PC.
 |---|---|---|
 | M8-01 Packages | Built | Add the Debian package builder, signed local package source and one-time setup for new Plasma accounts |
 | M8-02 An image with every Kali tool | Built | Pin the Kali snapshot and add the live image recipe with every Kali tool. The ISO has not been built yet. |
-| M8-03 Three ways to start | Planned |  |
+| M8-03 Three ways to start | Built | Choose My desk, Leave no trace or Touch nothing at startup and check the current mode beside the tiger. |
 | M8-04 Save your work, locked | Planned |  |
 | M8-05 Your first ten minutes | Planned |  |
 | M8-06 The manual, offline | Planned |  |

@@ -15,7 +15,11 @@ def state():
         mounts = Path("/proc/self/mountinfo").read_text(encoding="utf-8").splitlines()
         live = any(row.split()[4] == "/run/live/medium" for row in mounts)
         saved = not live
+        mode = "Installed system"
         if live:
+            options = set(Path("/proc/cmdline").read_text(encoding="utf-8", errors="replace").split())
+            mode = ("Touch nothing" if {"noswap", "noautomount"} <= options else
+                    "My desk" if "persistence" in options else "Leave no trace")
             root = next((m for m in mounts if m.split()[4] == "/"), "")
             upper = re.search(r"(?:,| )upperdir=([^, ]+)", root)
             saved = bool(upper and upper[1].startswith(("/run/live/persistence/", "/lib/live/mount/persistence/")))
@@ -25,10 +29,10 @@ def state():
         usage = shutil.disk_usage(Path.home())
     except OSError as error:
         raise ControlError("Could not read the space in your home folder.", 1) from error
-    label = "Installed system" if not live else "Saved" if saved else "Temporary session"
+    label = mode + (" · Temporary" if mode == "My desk" and not saved else "")
     text = f"{usage.used / 1e9:.1f} of {usage.total / 1e9:.1f} GB used"
     return {"live": live, "saved": saved, "used": usage.used, "total": usage.total, "free": usage.free,
-            "label": label, "usage": text, "text": f"{label}. {text}."}
+            "mode": mode, "label": label, "usage": text, "text": f"{label}. {text}."}
 
 
 def act(action, args):
