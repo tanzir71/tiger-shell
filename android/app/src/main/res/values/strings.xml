@@ -286,4 +286,7 @@
     <string name="ring_phone_title">Your desk is ringing this phone</string>
     <string name="ring_phone_body">Tap to stop ringing</string>
     <string name="ring_phone_stop">Found it</string>
+
+    <!-- Larger text (A5-01) -->
+    <string name="text_scale_percent">%1$d%%</string>
 </resources>

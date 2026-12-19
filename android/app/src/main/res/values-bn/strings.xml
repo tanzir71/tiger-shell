@@ -286,4 +286,7 @@
     <string name="ring_phone_title">ডেস্ক থেকে আপনার ফোন বাজানো হচ্ছে</string>
     <string name="ring_phone_body">থামাতে ট্যাপ করুন</string>
     <string name="ring_phone_stop">পেয়ে গেছি</string>
+
+    <!-- Larger text (A5-01) -->
+    <string name="text_scale_percent">%1$d%%</string>
 </resources>

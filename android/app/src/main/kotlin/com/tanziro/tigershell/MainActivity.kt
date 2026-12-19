@@ -42,7 +42,9 @@ import com.tanziro.tigershell.link.LocalNetworkPermission
 import com.tanziro.tigershell.link.kde.PairingHandler
 import com.tanziro.tigershell.service.BackgroundHelper
 import com.tanziro.tigershell.service.DeskLinkService
+import com.tanziro.tigershell.ui.kit.PinchTextScaleBox
 import com.tanziro.tigershell.ui.kit.TigerButton
+import com.tanziro.tigershell.ui.kit.PinchTextScaleBox
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
 import com.tanziro.tigershell.ui.screens.FindDeskScreen
 import com.tanziro.tigershell.ui.screens.PlainBluetoothScreen
@@ -245,13 +247,23 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
+            val updateTextScale: (Float) -> Unit = { newScale ->
+                scope.launch { themeRepo.setTextScale(newScale) }
+            }
+
             TigerTheme(spec = themeSpec, textScale = textScale) {
                 if (showSpeak) {
-                    SpeakScreen(
-                        deskStatus = deskStatus,
-                        connectionProvider = { deskFinder.activeConnection() },
-                        onClose = { showSpeak = false },
-                    )
+                    PinchTextScaleBox(
+                        enabled = true,
+                        textScale = textScale,
+                        onScaleChange = updateTextScale,
+                    ) {
+                        SpeakScreen(
+                            deskStatus = deskStatus,
+                            connectionProvider = { deskFinder.activeConnection() },
+                            onClose = { showSpeak = false },
+                        )
+                    }
                 } else if (showPlainBluetooth) {
                     PlainBluetoothScreen(
                         controller = hidController,
@@ -263,52 +275,60 @@ class MainActivity : AppCompatActivity() {
                         onBack = { showPlainBluetooth = false },
                     )
                 } else if (showFindDesk) {
-                    FindDeskScreen(
-                        desks = desks,
-                        needsLocalNetworkPermission = needsLocalNet,
-                        onRequestLocalNetworkPermission = requestLocalNet,
-                        onRefresh = { deskFinder.refresh() },
-                        onSelectDesk = { desk ->
-                            val conn = deskFinder.connectionFor(desk.deviceId) ?: return@FindDeskScreen
-                            if (desk.isPaired) {
-                                deskFinder.selectDesk(desk.deviceId)
+                    PinchTextScaleBox(
+                        enabled = true,
+                        textScale = textScale,
+                        onScaleChange = updateTextScale,
+                    ) {
+                        FindDeskScreen(
+                            desks = desks,
+                            needsLocalNetworkPermission = needsLocalNet,
+                            onRequestLocalNetworkPermission = requestLocalNet,
+                            onRefresh = { deskFinder.refresh() },
+                            onSelectDesk = { desk ->
+                                val conn = deskFinder.connectionFor(desk.deviceId) ?: return@FindDeskScreen
+                                if (desk.isPaired) {
+                                    deskFinder.selectDesk(desk.deviceId)
+                                    manuallyOpenedFindDesk = false
+                                    showFindDesk = false
+                                } else if (desk.pairState == PairingHandler.PairState.NotPaired) {
+                                    conn.requestPairing()
+                                }
+                            },
+                            onConfirmMatch = { desk ->
+                                val conn = deskFinder.connectionFor(desk.deviceId) ?: return@FindDeskScreen
+                                if (desk.pairState == PairingHandler.PairState.RequestedByPeer) {
+                                    conn.acceptPairing()
+                                }
+                            },
+                            onRejectMatch = { desk ->
+                                deskFinder.connectionFor(desk.deviceId)?.cancelPairing()
+                            },
+                            onConnectAddress = { host ->
+                                deskFinder.connectByAddress(host)
+                            },
+                            onDismiss = {
                                 manuallyOpenedFindDesk = false
                                 showFindDesk = false
-                            } else if (desk.pairState == PairingHandler.PairState.NotPaired) {
-                                conn.requestPairing()
-                            }
-                        },
-                        onConfirmMatch = { desk ->
-                            val conn = deskFinder.connectionFor(desk.deviceId) ?: return@FindDeskScreen
-                            if (desk.pairState == PairingHandler.PairState.RequestedByPeer) {
-                                conn.acceptPairing()
-                            }
-                        },
-                        onRejectMatch = { desk ->
-                            deskFinder.connectionFor(desk.deviceId)?.cancelPairing()
-                        },
-                        onConnectAddress = { host ->
-                            deskFinder.connectByAddress(host)
-                        },
-                        onDismiss = {
-                            manuallyOpenedFindDesk = false
-                            showFindDesk = false
-                        },
-                        lookingOverBluetoothToo = hasBluetooth,
-                        extraBottomAction = {
-                            TigerButton(
-                                text = stringResource(R.string.find_desk_not_answering),
-                                onClick = { showPlainBluetooth = true },
-                                style = TigerButtonStyle.Quiet,
-                                leadingIcon = R.drawable.ic_bluetooth,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        },
-                    )
+                            },
+                            lookingOverBluetoothToo = hasBluetooth,
+                            extraBottomAction = {
+                                TigerButton(
+                                    text = stringResource(R.string.find_desk_not_answering),
+                                    onClick = { showPlainBluetooth = true },
+                                    style = TigerButtonStyle.Quiet,
+                                    leadingIcon = R.drawable.ic_bluetooth,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            },
+                        )
+                    }
                 } else {
                     TigerShellRoot(
                         deskStatus = deskStatus,
                         themeSelection = themeSelection,
+                        textScale = textScale,
+                        onTextScaleChange = updateTextScale,
                         requestedTab = openTabOverride,
                         onClearRequestedTab = { openTabOverride = null },
                         transfers = transfers,

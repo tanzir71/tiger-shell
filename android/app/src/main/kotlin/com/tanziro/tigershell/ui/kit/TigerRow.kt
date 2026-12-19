@@ -66,14 +66,16 @@ fun TigerRow(
         Modifier
     }
 
+    val scaledMinHeight = (48f * TigerTheme.type.scale.coerceAtLeast(1f)).dp
+
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .defaultMinSize(minHeight = TigerTheme.spacing.minTouch)
+            .defaultMinSize(minHeight = scaledMinHeight)
             .clip(TigerTheme.shapes.card)
             .background(bg)
             .then(clickModifier)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = 16.dp, vertical = (12f * TigerTheme.type.scale.coerceAtLeast(1f)).dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -93,14 +95,14 @@ fun TigerRow(
                 style = TigerTheme.type.section.copy(
                     color = if (selected) colours.accentBase else colours.textPrimary,
                 ),
-                maxLines = 2,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
             if (!subtitle.isNullOrEmpty()) {
                 BasicText(
                     text = subtitle,
                     style = TigerTheme.type.body.copy(color = colours.textSecondary),
-                    maxLines = 3,
+                    maxLines = 4,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

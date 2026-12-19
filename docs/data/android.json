@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:39Z",
+ "updated": "2026-12-19T15:43Z",
  "milestones": [
   {
    "id": "A1",
@@ -261,11 +261,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Two-finger pinch text and row scaling from 85% to 160% on all screens except the trackpad",
+     "started": "2026-12-19T15:40Z",
+     "finished": "2026-12-19T15:43Z",
+     "by": "gemini"
     },
     {
      "id": "A5-02",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:43Z",
+   "id": "A5-01",
+   "state": "done",
+   "text": "Two-finger pinch text and row scaling from 85% to 160% on all screens except the trackpad",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:39Z",
    "id": "A4-03",

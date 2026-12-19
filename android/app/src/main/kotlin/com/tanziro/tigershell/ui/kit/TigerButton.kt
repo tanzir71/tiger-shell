@@ -69,9 +69,11 @@ fun TigerButton(
         label = "buttonBg",
     )
 
+    val scaledMinHeight = (48f * TigerTheme.type.scale.coerceAtLeast(1f)).dp
+
     Row(
         modifier = modifier
-            .defaultMinSize(minHeight = TigerTheme.spacing.minTouch)
+            .defaultMinSize(minHeight = scaledMinHeight)
             .clip(TigerTheme.shapes.button)
             .background(bg)
             .alpha(if (enabled) 1f else 0.45f)
@@ -92,7 +94,7 @@ fun TigerButton(
         BasicText(
             text = text,
             style = TigerTheme.type.section.copy(color = fg),
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
     }

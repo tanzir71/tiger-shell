@@ -52,6 +52,7 @@ import com.tanziro.tigershell.desk.TransportKind
 import com.tanziro.tigershell.link.DeskInputSender
 import com.tanziro.tigershell.ui.kit.DeskKeySink
 import com.tanziro.tigershell.ui.kit.DeskKeyStrip
+import com.tanziro.tigershell.ui.kit.PinchTextScaleBox
 import com.tanziro.tigershell.ui.kit.TigerBottomBar
 import com.tanziro.tigershell.ui.kit.TigerButton
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
@@ -70,6 +71,8 @@ import com.tanziro.tigershell.ui.theme.TigerTheme
 fun TigerShellRoot(
     deskStatus: DeskStatus,
     themeSelection: ThemeSelection,
+    textScale: Float = 1f,
+    onTextScaleChange: (Float) -> Unit = {},
     requestedTab: DeskTab? = null,
     onClearRequestedTab: () -> Unit = {},
     transfers: List<FileTransferItem> = emptyList(),
@@ -170,7 +173,10 @@ fun TigerShellRoot(
             .background(colours.surfaceWindow)
             .windowInsetsPadding(WindowInsets.statusBars),
     ) {
-        Box(
+        PinchTextScaleBox(
+            enabled = currentTab != DeskTab.TRACKPAD,
+            textScale = textScale,
+            onScaleChange = onTextScaleChange,
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth(),
@@ -312,9 +318,12 @@ fun ScreenHeader(
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
             BasicText(
                 text = title,
                 style = TigerTheme.type.title.copy(color = colours.textPrimary),
@@ -839,12 +848,13 @@ private fun StatusLine(label: String, value: String) {
     val colours = TigerTheme.colours
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BasicText(
             text = label,
             style = TigerTheme.type.body.copy(color = colours.textSecondary),
+            modifier = Modifier.weight(1f),
         )
         BasicText(
             text = value,

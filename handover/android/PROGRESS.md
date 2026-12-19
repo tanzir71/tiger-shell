@@ -2,7 +2,7 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 15 of 23 built
+## Phone app: 16 of 23 built
 
 ### A1 Pairing (5 of 5)
 
@@ -47,13 +47,13 @@ Talk to the desk, and hear from it.
 | A4-02 Notices from the desk | Built | Desk notifications in one channel with action buttons and two-way dismiss sync |
 | A4-03 Quick commands | Built | Desk battery, quick commands by name only, Trackpad Quick Settings tile, and full-volume Ring my phone |
 
-### A5 Finish (0 of 4)
+### A5 Finish (1 of 4)
 
 The parts that make it feel done.
 
 | Item | State | Note |
 |---|---|---|
-| A5-01 Larger text with two fingers | Planned |  |
+| A5-01 Larger text with two fingers | Built | Two-finger pinch text and row scaling from 85% to 160% on all screens except the trackpad |
 | A5-02 Settings and paired desks | Planned |  |
 | A5-03 Bangla and English | Planned |  |
 | A5-04 A file you can install | Planned |  |
