@@ -829,8 +829,8 @@
      "summary": "Phones, slow connections, keyboards, screen readers.",
      "effort": "S",
      "feature": [],
-     "status": "done",
-     "note": "Checked 38 pages from 320 to 1920 pixels, fixed keyboard and screen reader labels, and made every chapter reachable without scripts.",
+     "status": "tested",
+     "note": "Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali.",
      "started": "2026-12-19T17:12Z",
      "finished": "2026-12-19T17:25Z",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:25Z",
+   "id": "M9-01",
+   "state": "tested",
+   "text": "Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:25Z",
    "id": "M1-09",

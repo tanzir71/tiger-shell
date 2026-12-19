@@ -131,7 +131,7 @@ Nothing was tested on the way here. All of it happens now.
 
 | Item | State | Note |
 |---|---|---|
-| M9-01 The website, everywhere | Built | Checked 38 pages from 320 to 1920 pixels, fixed keyboard and screen reader labels, and made every chapter reachable without scripts. |
+| M9-01 The website, everywhere | Tested | Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali. |
 | M9-02 The desk on real Kali | Planned |  |
 | M9-03 Every theme, every screen | Planned |  |
 | M9-04 Bangla and English into every app | Planned |  |
