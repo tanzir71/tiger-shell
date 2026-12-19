@@ -26,7 +26,7 @@ Landing page, this roadmap, downloads, manual and the tool finder.
 | M1-03 Landing page, the rest | Tested | Checked the comparison, inline links and closing buttons with keyboard navigation and axe. |
 | M1-04 Roadmap page | Tested | All 13 contents links opened their sections and no progress label was clipped at 1100 pixels. |
 | M1-05 Download page | Tested | Checked all four desktop and phone release combinations using local sample data. |
-| M1-06 Toolbox page | Built | Search 396 tools by job, with copyable examples for selected local tasks |
+| M1-06 Toolbox page | Tested | Opened 396 entries, all 16 filters and a search by keyboard. Orca read the results in Firefox. |
 | M1-07 Manual and the first pages | Built | Search the manual and read the first five guides, including how to make the stick |
 | M1-08 Every page on a phone | Built | Phone layouts bring the part of each screen you are reading about into view |
 | M1-09 Finishing touches | Built | Shared links now show a desk preview and broken links lead back to the site |

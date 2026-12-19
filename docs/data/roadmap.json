@@ -107,8 +107,8 @@
      "summary": "Find a Kali tool by the job it does. Useful before the desk exists.",
      "effort": "M",
      "feature": [],
-     "status": "done",
-     "note": "Search 396 tools by job, with copyable examples for selected local tasks",
+     "status": "tested",
+     "note": "Opened 396 entries, all 16 filters and a search by keyboard. Orca read the results in Firefox.",
      "started": "2026-12-19T14:09Z",
      "finished": "2026-12-19T14:10Z",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:25Z",
+   "id": "M1-06",
+   "state": "tested",
+   "text": "Opened 396 entries, all 16 filters and a search by keyboard. Orca read the results in Firefox.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:25Z",
    "id": "M1-05",
