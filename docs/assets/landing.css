@@ -27,6 +27,13 @@
 .storage div::after { content: ""; grid-column: 1 / -1; height: 8px; background: var(--sunk); border-radius: 3px; }
 .storage div:first-child { margin-bottom: 16px; }
 .storage div:first-child::after { width: 35%; background: var(--accent); }
+.case .dark p { color: var(--on-dark-muted); }
+.phones { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 30px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.phones img { width: 100%; border-radius: 18px; scroll-snap-align: start; }
+.themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+.themes figcaption { margin-top: 12px; font: var(--small); color: var(--muted); }
+.story .command { min-width: 0; white-space: pre-wrap; }
+.story .command span { color: var(--accent-light); }
 @media (min-width: 961px) {
   .case .section { padding-block: 110px; }
   .case .head { margin-bottom: 52px; }
@@ -35,6 +42,7 @@
   .case .head > p { flex-basis: 38%; }
 }
 @media (max-width: 960px) {
+  .phones { grid-auto-columns: 216px; gap: 18px; }
   .opening { padding-bottom: 44px; }
   .opening .headline { padding-block: 40px 28px; gap: 24px; }
   .case .head > p { flex-basis: auto; max-width: 580px; }
@@ -45,6 +53,7 @@
   .numbers { grid-template-columns: 1fr 1fr; gap: 26px; padding-block: 46px 16px; }
 }
 @media (max-width: 760px) {
+  .themes { grid-template-columns: minmax(0, 1fr); }
   .opening h1 br, .case h2 br, .verify { display: none; }
   .actions { gap: 12px; }
   .actions .button { width: 100%; min-height: 46px; }

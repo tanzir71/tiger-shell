@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:04Z",
+ "updated": "2026-12-19T14:05Z",
  "milestones": [
   {
    "id": "M0",
@@ -59,11 +59,11 @@
      "summary": "Reports, Ingle, phone, connections, arrivals, themes and loadouts.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Explore reports, phone controls, connections, themes and saved setups",
+     "started": "2026-12-19T14:04Z",
+     "finished": "2026-12-19T14:05Z",
+     "by": "codex"
     },
     {
      "id": "M1-03",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:05Z",
+   "id": "M1-02",
+   "state": "done",
+   "text": "Explore reports, phone controls, connections, themes and saved setups",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:04Z",
    "id": "M1-01",
