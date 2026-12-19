@@ -152,7 +152,7 @@ Kit.Window {
             Layout.fillHeight: true
             visible: !root.editing
             clip: true
-            spacing: 4
+            spacing: 0
             boundsBehavior: Flickable.StopAtBounds
             C.ScrollBar.vertical: C.ScrollBar {}
             model: root.dataSet.items
@@ -169,22 +169,23 @@ Kit.Window {
                 required property var modelData
                 readonly property var row: modelData
                 readonly property bool expanded: root.selected === row.id
-                width: entries.width - 12
-                height: content.implicitHeight + 16
-                radius: 10
+                width: entries.width
+                height: content.implicitHeight + (expanded ? 32 : 6)
+                radius: 12
                 color: expanded ? Kit.Theme.surfaceRaised : "transparent"
                 ColumnLayout {
                     id: content
                     anchors.centerIn: parent
-                    width: parent.width - 24
+                    width: parent.width - (entry.expanded ? 32 : 0)
                     spacing: 10
                     RowLayout {
                         Kit.Row {
                             Layout.fillWidth: true
-                            glyph: "file-text"
+                            glyph: /photo|screenshot|image|picture/i.test(entry.row.kind) ? "image" : "file-text"
+                            typeSize: Kit.Theme.label
                             text: entry.row.name
-                            detail: "From the " + entry.row.source + " · " + Qt.formatDateTime(new Date(entry.row.when), "d MMM, hh:mm")
-                                + " · " + root.size(entry.row.size) + " · " + entry.row.kind
+                            detail: "Landed on the " + entry.row.source + ", " + Qt.formatDateTime(new Date(entry.row.when), "d MMM, hh:mm")
+                                + ". " + root.size(entry.row.size)
                             onClicked: {
                                 root.selected = entry.expanded ? "" : entry.row.id
                                 root.confirming = ""
@@ -209,29 +210,34 @@ Kit.Window {
                         Layout.preferredHeight: implicitHeight
                         visible: entry.expanded
                         enabled: !root.busy
-                        spacing: 6
+                        spacing: 8
                         Kit.Button {
+                            surface: Kit.Theme.surfaceHover
                             visible: (entry.row.stick || entry.row.phone) && !entry.row.canRemove
                             text: entry.row.phone ? "Keep on both" : "Send to phone"
                             kind: "primary"
                             onClicked: root.change(entry.row.phone ? "keep" : "send", {id: entry.row.id})
                         }
                         Kit.Button {
+                            surface: Kit.Theme.surfaceHover
                             visible: entry.row.stick && !entry.row.phone
                             text: "Offer for 5 minutes"
                             onClicked: root.change("offer", {id: entry.row.id})
                         }
                         Kit.Button {
+                            surface: Kit.Theme.surfaceHover
                             visible: entry.row.stick
-                            text: "Open"
+                            text: "Open here"
                             onClicked: root.change("open", {id: entry.row.id})
                         }
                         Kit.Button {
+                            surface: Kit.Theme.surfaceHover
                             visible: entry.row.stick
                             text: "Check it"
                             onClicked: root.change("check", {id: entry.row.id})
                         }
                         Kit.Button {
+                            surface: Kit.Theme.surfaceHover
                             visible: entry.row.canRemove
                             text: root.confirming === entry.row.id ? "Move to bin" : "Remove from here"
                             kind: "stop"
@@ -241,6 +247,7 @@ Kit.Window {
                             }
                         }
                         Kit.Button {
+                            surface: Kit.Theme.surfaceHover
                             visible: root.confirming === entry.row.id
                             text: "Cancel"
                             onClicked: root.confirming = ""

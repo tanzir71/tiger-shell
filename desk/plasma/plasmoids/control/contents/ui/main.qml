@@ -171,6 +171,10 @@ PlasmoidItem {
     }
     fullRepresentation: Flickable {
         id: view
+        // 8 under the bar with every corner round, as 4.3. Plasma 6.7's layout scripts cannot ask
+        // for floating popups, so the popup is asked directly.
+        readonly property var popup: Window.window
+        onPopupChanged: if (popup && popup.margin !== undefined) popup.margin = 8
         Layout.preferredWidth: Math.round(372 * desk.scale)
         Layout.preferredHeight: Math.min(contentHeight, Screen.height - 110)
         contentWidth: width

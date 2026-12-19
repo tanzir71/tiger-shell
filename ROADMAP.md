@@ -133,7 +133,7 @@ Nothing was tested on the way here. All of it happens now.
 |---|---|---|
 | M9-01 The website, everywhere | Tested | Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali. |
 | M9-02 The desk on real Kali | Built | Tested on Kali with Plasma: install, every key and window, setup undo that brings back your colours and wallpaper, and a clean uninstall |
-| M9-03 Every theme, every screen | Building now | Round 3: rounded window bottoms (aurorae 4 px frame, BorderSize=Normal, contract updated); bar glyphs as tiger-<name> theme icons so they tint under software rendering (control centre icons were black); clipboard rebuilt as 4.1's black panel (workspace pill, search glyph, 44 px rows with kind glyph, source app and time; clips.py records time and app); tiger menu fill-only rows; Watch with sidebar list; Capture segmented bar; Connections per 4.4; X-ray and cheat-sheet commands coloured by part; kit Button tab/segment kinds and surface; key caps see-through. Next: Look sheet, Phone/Arrivals sizes, Toolbox Learn and Find rows, launcher row tiles (audit notes in M9-03). |
+| M9-03 Every theme, every screen | Building now | Round 4: bar popups float 6 to 8 under the bar with round corners (popup.margin set by each widget: Plasma 6.7.4's layout script has no floatingApplets); clipboard's black covers Plasma's frame; Look as 5.1's sheet (132 tiles, dot pill, shader-free corners, cards row); Phone sizes 1080x628 paired / 860x452 pairing, 132x272 phone, grey switch icons, design wording; Arrivals rows 48 apart, buttons visible on cards; Capture component renamed (PySide clash). Next: Toolbox Learn and Find rows, launcher row tiles, cheat-sheet header (audit g1). |
 | M9-04 Bangla and English into every app | Planned |  |
 | M9-05 Phone and desk together | Planned |  |
 | M9-06 Memory and battery | Planned |  |
@@ -216,10 +216,10 @@ Nothing was tested on the way here. All of it happens now.
 
 | Item | State | Note |
 |---|---|---|
-| A6-01 Three phones, two Android versions | Planned |  |
-| A6-02 Every keyboard we promise | Planned |  |
-| A6-03 Large files and lost connections | Planned |  |
-| A6-04 Permissions and privacy | Planned |  |
+| A6-01 Three phones, two Android versions | Paused | Fixed all 6 lint API-level and TileService errors, verified emulator smoke test across all tabs, themes and Bangla, added :desk unit tests and CI lint+test; needs three physical phones (Android 9/10 and newest, two makers) paired with live Kali desk and plain KDE Connect |
+| A6-02 Every keyboard we promise | Paused | Verified Type screen layout, DeskKeyStrip, finished-text clipboard-paste protocol and Bangla rendering on emulator; needs physical-device testing with Gboard, SwiftKey and Ridmik into browser, notes and terminal |
+| A6-03 Large files and lost connections | Paused | Verified tiger-* wire protocol parity with desk tigerfiles.h/tigervoice.cpp, SHA-256 receipt rules and :desk unit tests; needs live 2 GB video, 200-photo batch, Wi-Fi-drop and full-storage tests with a paired desk |
+| A6-04 Permissions and privacy | Paused | Added explicit no-backup dataExtractionRules/backup_rules, audited 0 internet URLs and minimal emulator private storage (28 B settings + 1.4 KB identity); needs physical-device permission cycling, stolen-phone desk test and packet-capture check |
 
 ### Later, phone app
 

@@ -230,6 +230,9 @@ PlasmoidItem {
         // Plasma's popup frame cannot be switched off, so the black reaches over its padding and
         // keeps its corners: round where Plasma draws an edge, square where it drops one at the bar.
         readonly property var popup: Window.window
+        // 6 under the bar with every corner round, as 4.1. Plasma 6.7's layout scripts cannot ask
+        // for floating popups, so the popup is asked directly.
+        onPopupChanged: if (popup && popup.margin !== undefined) popup.margin = 6
         readonly property real padTop: popup?.topPadding ?? 0
         readonly property real padBottom: popup?.bottomPadding ?? 0
         readonly property real padLeft: popup?.leftPadding ?? 0

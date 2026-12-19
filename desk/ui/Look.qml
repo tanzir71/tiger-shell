@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQml as Qml
-import QtQuick.Effects
 import QtQuick.Controls.Basic as Controls
 import QtQuick.Layouts
 import "kit" as Kit
@@ -10,8 +9,10 @@ import "kit" as Kit
 Kit.Window {
     id: root
     title: "Appearance"
-    width: Math.min(840, screen.desktopAvailableWidth - 32)
-    height: Math.min(530 * Kit.Theme.scale, screen.desktopAvailableHeight - 48)
+    // A sheet as 5.1: one row of themes, one of pictures, two cards. It grows with its content.
+    width: Math.min(1120 * Kit.Theme.scale, screen.desktopAvailableWidth - 32)
+    height: Math.min(stack.implicitHeight + pages.height + 18 * 3 + 14, screen.desktopAvailableHeight - 48)
+    color: Kit.Theme.surfaceSidebar
     minimumWidth: Math.min(540, screen.desktopAvailableWidth - 32)
     minimumHeight: Math.min(410, screen.desktopAvailableHeight - 48)
     property var look: ({themes: [], wallpapers: [], textSize: 100, theme: "", wallpaper: ""})
@@ -52,12 +53,6 @@ Kit.Window {
         }
     }
 
-    component Heading: Text {
-        font.family: Kit.Theme.family
-        font.pixelSize: Kit.Theme.section
-        font.weight: Font.DemiBold
-        color: Kit.Theme.textPrimary
-    }
     component Picture: Controls.AbstractButton {
         id: tile
         required property var modelData
@@ -65,11 +60,15 @@ Kit.Window {
         required property int index
         readonly property bool isTheme: actionName === "theme"
         readonly property bool current: root.look[actionName] === modelData.id
+        // Opaque, so the ring that rounds the picture matches what is behind it.
+        readonly property color fill: current || visualFocus ? Kit.Theme.accentSoft :
+                                      hovered ? Kit.Theme.surfaceHover : Kit.Theme.surfaceSidebar
         text: modelData.name
         focusPolicy: Qt.StrongFocus
         hoverEnabled: true
         Accessible.name: text + (current ? ", selected" : "")
-        implicitHeight: preview.height + Kit.Theme.label + 24
+        width: Math.round(132 * Kit.Theme.scale)
+        implicitHeight: preview.height + Kit.Theme.label + 26
         onClicked: root.choose(actionName, modelData.id)
         Keys.onReturnPressed: click()
         onActiveFocusChanged: {
@@ -78,61 +77,61 @@ Kit.Window {
             if (y < scroll.contentY) scroll.contentY = y
             if (y + height > scroll.contentY + scroll.height) scroll.contentY = y + height - scroll.height
         }
-        background: Rectangle {
-            radius: 12
-            color: tile.current || tile.visualFocus ? Kit.Theme.accentSoft :
-                   tile.hovered ? Kit.Theme.surfaceHover : "transparent"
-        }
+        background: Rectangle { radius: 12; color: tile.fill }
         Rectangle {
             id: preview
             x: 6
             y: 6
             width: parent.width - 12
-            height: tile.isTheme ? 96 : 62
+            height: 96
             color: Kit.Theme.surfaceRaised
-            radius: 8
             Image {
                 anchors.fill: parent
                 source: tile.modelData.image
-                sourceSize.width: 480
+                sourceSize.width: 360
                 asynchronous: true
                 fillMode: Image.PreserveAspectCrop
                 retainWhileLoading: true
-                // The software renderer has no shaders. Show the picture with square corners there.
-                layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
-                layer.effect: MultiEffect {
-                    maskEnabled: true
-                    maskSource: cutout
-                }
+            }
+            // Rounds the picture at 8 without shaders, which the software renderer lacks.
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: -6
+                radius: 14
+                color: "transparent"
+                border.width: 6
+                border.color: tile.fill
             }
             Rectangle {
-                id: cutout
-                anchors.fill: parent
-                radius: preview.radius
-                visible: false
-                layer.enabled: true
-            }
-            Row {
-                x: 8
-                y: parent.height - 20
-                spacing: 4
                 visible: tile.isTheme
-                Repeater {
-                    model: tile.isTheme ? ["accentBase", "codeFlag", "codeValue"] : []
-                    delegate: Rectangle {
-                        required property string modelData
-                        width: 10
-                        height: 10
-                        radius: 5
-                        color: tile.modelData.colours[modelData]
+                x: 8
+                y: parent.height - height - 8
+                width: 48
+                height: 20
+                radius: 10
+                color: tile.isTheme ? tile.modelData.colours.surfaceWindow : "transparent"
+                Row {
+                    x: 6
+                    y: 5
+                    spacing: 3
+                    Repeater {
+                        model: tile.isTheme ? ["accentBase", "codeFlag", "stateWarn"] : []
+                        delegate: Rectangle {
+                            required property string modelData
+                            width: 10
+                            height: 10
+                            radius: 5
+                            color: tile.modelData.colours[modelData]
+                        }
                     }
                 }
             }
         }
         Text {
-            x: 8
-            y: preview.y + preview.height + 5
-            width: parent.width - 32
+            id: name
+            x: 10
+            y: preview.y + preview.height + 9
+            width: parent.width - 36
             text: tile.text
             textFormat: Text.PlainText
             elide: Text.ElideRight
@@ -143,9 +142,10 @@ Kit.Window {
         Kit.Icon {
             visible: tile.current
             anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            anchors.margins: 6
+            anchors.rightMargin: 10
+            anchors.verticalCenter: name.verticalCenter
             name: "check"
+            edge: 12
             tint: Kit.Theme.accentBase
         }
         Rectangle {
@@ -163,15 +163,17 @@ Kit.Window {
         anchors.left: parent.left
         anchors.top: parent.top
         anchors.margins: 18
-        spacing: 6
+        spacing: 4
         Kit.Button {
             text: "Themes"
+            kind: "tab"
             checked: !root.loadouts
             enabled: !portable.busy
             onClicked: root.loadouts = false
         }
         Kit.Button {
             text: "Loadouts"
+            kind: "tab"
             checked: root.loadouts
             enabled: !root.busy
             onClicked: root.loadouts = true
@@ -180,17 +182,16 @@ Kit.Window {
     Loadouts {
         id: portable
         anchors.fill: parent
-        anchors.margins: 22
-        anchors.topMargin: pages.y + pages.height + 16
+        anchors.margins: 18
+        anchors.topMargin: pages.y + pages.height + 14
         visible: root.loadouts && root.visible
     }
     Flickable {
         id: scroll
         visible: !root.loadouts
         anchors.fill: parent
-        anchors.margins: 22
-        anchors.topMargin: pages.y + pages.height + 12
-        anchors.bottomMargin: 46
+        anchors.margins: 18
+        anchors.topMargin: pages.y + pages.height + 14
         clip: true
         contentWidth: width
         contentHeight: stack.implicitHeight
@@ -198,71 +199,80 @@ Kit.Window {
         Controls.ScrollBar.vertical: Controls.ScrollBar {}
         Column {
             id: stack
-            width: parent.width - 10
-            spacing: 10
-            Grid {
-                id: themes
+            width: parent.width
+            spacing: 8
+            Flow {
                 width: parent.width
-                columns: width < 580 ? 2 : 4
-                spacing: 8
-                Repeater {
-                    model: root.look.themes
-                    delegate: Picture {
-                        actionName: "theme"
-                        width: (themes.width + themes.spacing) / themes.columns - themes.spacing
-                    }
-                }
-            }
-            Heading { text: "Wallpaper" }
-            Kit.Tile {
-                width: parent.width
-                text: "From this stick"
-                glyph: "usb-fill"
-                detail: "Weave a picture in the current theme’s colours."
-                selected: root.look.wallpaper === "mine"
-                onClicked: root.choose("wallpaper", "mine")
-            }
-            Grid {
-                id: pictures
-                width: parent.width
-                columns: width < 720 || Kit.Theme.scale > 1.1 ? 4 : 8
                 spacing: 4
                 Repeater {
-                    model: root.look.wallpapers
-                    delegate: Picture {
-                        actionName: "wallpaper"
-                        width: (pictures.width + pictures.spacing) / pictures.columns - pictures.spacing
-                    }
+                    model: root.look.themes
+                    delegate: Picture { actionName: "theme" }
                 }
             }
             Flow {
                 width: parent.width
-                spacing: 8
-                Heading { text: "Text size"; height: 32; verticalAlignment: Text.AlignVCenter; rightPadding: 8 }
+                spacing: 4
                 Repeater {
-                    model: [100, 110, 125, 150]
-                    delegate: Kit.Button {
-                        required property int modelData
-                        text: modelData + "%"
-                        kind: root.look.textSize === modelData ? "primary" : "quiet"
-                        onClicked: root.choose("textSize", modelData)
-                        onActiveFocusChanged: if (activeFocus) scroll.contentY = Math.max(0, scroll.contentHeight - scroll.height)
+                    model: root.look.wallpapers
+                    delegate: Picture { actionName: "wallpaper" }
+                }
+            }
+            Flow {
+                id: cards
+                width: parent.width
+                spacing: 8
+                readonly property real half: width < 700 ? width : (width - spacing) / 2
+                Kit.Tile {
+                    width: cards.half
+                    height: Math.max(60, implicitHeight)
+                    text: "From this stick"
+                    glyph: "usb-fill"
+                    detail: "Weave a picture in the current theme’s colours."
+                    selected: root.look.wallpaper === "mine"
+                    onClicked: root.choose("wallpaper", "mine")
+                }
+                Rectangle {
+                    width: cards.half
+                    height: Math.max(60, sizes.implicitHeight + 20)
+                    radius: 10
+                    color: Kit.Theme.surfaceRaised
+                    RowLayout {
+                        id: sizes
+                        anchors.fill: parent
+                        anchors.leftMargin: 14
+                        anchors.rightMargin: 14
+                        spacing: 4
+                        Text {
+                            Layout.fillWidth: true
+                            text: "Text size"
+                            color: Kit.Theme.textPrimary
+                            font.family: Kit.Theme.family
+                            font.pixelSize: Kit.Theme.label
+                        }
+                        Repeater {
+                            model: [100, 110, 125, 150]
+                            delegate: Kit.Button {
+                                required property int modelData
+                                text: modelData + "%"
+                                kind: "tab"
+                                checked: root.look.textSize === modelData
+                                onClicked: root.choose("textSize", modelData)
+                                onActiveFocusChanged: if (activeFocus) scroll.contentY = Math.max(0, scroll.contentHeight - scroll.height)
+                            }
+                        }
                     }
                 }
             }
+            Text {
+                width: parent.width
+                visible: !!text
+                text: root.message
+                textFormat: Text.PlainText
+                color: root.failed ? Kit.Theme.stateStop : Kit.Theme.textSecondary
+                font.family: Kit.Theme.family
+                font.pixelSize: Kit.Theme.label
+                wrapMode: Text.Wrap
+            }
         }
-    }
-    Text {
-        visible: !root.loadouts
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        anchors.margins: 16
-        text: root.message
-        textFormat: Text.PlainText
-        color: root.failed ? Kit.Theme.stateStop : Kit.Theme.textSecondary
-        font.family: Kit.Theme.family
-        font.pixelSize: Kit.Theme.label
-        wrapMode: Text.Wrap
     }
 }

@@ -77,7 +77,7 @@ Kit.Panel {
     }
     // As 4.2: the three shots in one segmented group, then Record and Read text after hairlines.
     // The chosen mode is a neutral segment; Escape closes.
-    component Mode: Kit.Button {
+    component Choice: Kit.Button {
         required property var modelData
         property int place: 0
         text: modelData.title
@@ -107,7 +107,7 @@ Kit.Panel {
                 Repeater {
                     id: shotButtons
                     model: root.shots
-                    delegate: Mode {
+                    delegate: Choice {
                         required property int index
                         place: index
                     }
@@ -130,7 +130,7 @@ Kit.Panel {
                     Layout.leftMargin: 13
                     Layout.rightMargin: 13
                 }
-                Mode {
+                Choice {
                     id: mode
                     modelData: other.modelData
                     place: shotButtons.count + other.index

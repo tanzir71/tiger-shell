@@ -4,15 +4,15 @@ import QtQuick
 import QtQml as Qml
 import QtQuick.Layouts
 import QtQuick.Dialogs
-import QtQuick.Effects
 import QtQuick.Controls.Basic as C
 import "kit" as Kit
 
 Kit.Window {
     id: root
     title: current.paired ? current.name : "Pair a phone"
-    width: Math.min(860 * Kit.Theme.scale, screen.desktopAvailableWidth - 32)
-    height: Math.min(610 * Kit.Theme.scale, screen.desktopAvailableHeight - 48)
+    // 7.1 paired, 7.3 while pairing.
+    width: Math.min((current.paired ? 1080 : 860) * Kit.Theme.scale, screen.desktopAvailableWidth - 32)
+    height: Math.min((current.paired ? 628 : 452) * Kit.Theme.scale, screen.desktopAvailableHeight - 48)
     minimumWidth: Math.min(640, screen.desktopAvailableWidth - 32)
     minimumHeight: Math.min(380, screen.desktopAvailableHeight - 48)
     property var info: ({devices: [], desk: "", main: "", picture: ""})
@@ -26,11 +26,11 @@ Kit.Window {
     readonly property var current: info.devices.find(d => d.id === selected) || ({permissions: {}, links: []})
     readonly property bool canSend: !!(current.reachable && current.paired && current.permissions.files)
     readonly property var switches: [
-        ["input", "keyboard", "Trackpad and typing", "Control the desk from your phone"],
-        ["clipboard", "arrows-left-right", "Share what I copy", "Both ways, including typed words"],
+        ["input", "keyboard", "Trackpad and keyboard", "Open on the phone"],
+        ["microphone", "microphone", "Be my microphone", "For SayDraft and recordings"],
+        ["clipboard", "arrows-clockwise", "Share what I copy", "Both ways"],
         ["files", "folder", "Files", "Send and receive files"],
         ["notices", "bell", "Notices", "Show desk notices on the phone"],
-        ["microphone", "microphone", "Be my microphone", "Dictate with SayDraft"],
         ["commands", "device-mobile", "Quick commands", "Lock, arrange, ring and more"]
     ]
     function link(d) {
@@ -136,12 +136,12 @@ Kit.Window {
 
     Rectangle {
         id: side
-        width: Math.min(root.width * 0.42, 288 * Kit.Theme.scale)
+        width: Math.min(root.width * 0.42, (root.current.paired ? 280 : 330) * Kit.Theme.scale)
         height: parent.height
         color: Kit.Theme.surfaceSidebar
         Flickable {
             anchors.fill: parent
-            anchors.margins: 18
+            anchors.margins: 20
             clip: true
             contentHeight: status.implicitHeight
             boundsBehavior: Flickable.StopAtBounds
@@ -150,55 +150,84 @@ Kit.Window {
                 id: status
                 width: parent.width
                 spacing: 10
-                y: Math.max(0, (side.height - 36 - implicitHeight) / 2)
+                y: root.current.paired ? 2 : Math.max(0, (side.height - 40 - implicitHeight) / 2)
                 Rectangle {
                     Layout.alignment: Qt.AlignHCenter
-                    Layout.preferredWidth: 106
-                    Layout.preferredHeight: 204
+                    Layout.preferredWidth: 132
+                    Layout.preferredHeight: 272
+                    Layout.bottomMargin: 6
                     color: Kit.Theme.surfaceRaised
-                    radius: 16
                     Image {
                         id: wallpaper
                         anchors.fill: parent
                         source: root.info.picture
                         sourceSize.width: 480
                         fillMode: Image.PreserveAspectCrop
-                        // The software renderer has no shaders. Show the picture with square corners there.
-                        layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
-                        layer.effect: MultiEffect { maskEnabled: true; maskSource: shape }
                     }
+                    // Rounds the phone at 22 without shaders: a ring in the column's own colour.
                     Rectangle {
-                        id: shape
                         anchors.fill: parent
-                        radius: 16
-                        visible: false
-                        layer.enabled: true
+                        anchors.margins: -8
+                        radius: 30
+                        color: "transparent"
+                        border.width: 8
+                        border.color: Kit.Theme.surfaceSidebar
+                    }
+                    Column {
+                        property date time: new Date()
+                        id: clock
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        y: 34
+                        spacing: 4
+                        // White suits the phone's picture. Without one, the clock sits on the theme's surface.
+                        readonly property color ink: wallpaper.status === Image.Ready ? "white" : Kit.Theme.textPrimary
+                        Timer { interval: 10000; running: root.visible; repeat: true; onTriggered: clock.time = new Date() }
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: Qt.formatTime(clock.time, "hh:mm")
+                            font.family: Kit.Theme.family
+                            font.pixelSize: 20
+                            font.weight: Font.DemiBold
+                            color: clock.ink
+                        }
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: Qt.formatDate(clock.time, "ddd d MMM")
+                            font.family: Kit.Theme.family
+                            font.pixelSize: Kit.Theme.caption
+                            color: clock.ink
+                        }
+                    }
+                }
+                RowLayout {
+                    Layout.alignment: Qt.AlignHCenter
+                    spacing: 6
+                    Rectangle {
+                        visible: !!root.current.paired
+                        implicitWidth: 6
+                        implicitHeight: 6
+                        radius: 3
+                        color: root.current.reachable ? Kit.Theme.stateOk : Kit.Theme.textTertiary
                     }
                     Text {
-                        property date time: new Date()
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        y: 26
-                        text: Qt.formatTime(time, "hh:mm")
+                        text: !root.current.paired ? (root.info.desk || "This desk")
+                            : (root.current.reachable ? "Here" : "Away")
+                              + (root.current.battery == null ? "" : ", " + root.current.battery + "%")
+                              + (root.current.charging ? ", charging" : "")
+                        textFormat: Text.PlainText
                         font.family: Kit.Theme.family
-                        font.pixelSize: 20
-                        font.weight: Font.DemiBold
-                        // White suits the phone's picture. Without one, the clock sits on the theme's surface.
-                        color: wallpaper.status === Image.Ready ? "white" : Kit.Theme.textPrimary
-                        style: wallpaper.status === Image.Ready ? Text.Raised : Text.Normal
-                        styleColor: "black"
-                        Timer { interval: 10000; running: root.visible; repeat: true; onTriggered: parent.time = new Date() }
+                        font.pixelSize: Kit.Theme.label
+                        color: Kit.Theme.textPrimary
                     }
                 }
-                Label {
-                    horizontalAlignment: Text.AlignHCenter
-                    font.weight: Font.DemiBold
-                    text: root.current.name || root.info.desk || "This desk"
-                }
                 Detail {
+                    Layout.bottomMargin: 8
                     horizontalAlignment: Text.AlignHCenter
-                    text: !root.selected ? "Choose this desk on your phone" : root.link(root.current)
-                        + (root.current.battery == null ? "" : " · " + root.current.battery + "%")
-                        + (root.current.charging ? " · Charging" : "")
+                    font.pixelSize: Kit.Theme.caption
+                    text: !root.selected || !root.current.paired ? "Choose this desk on your phone"
+                        : !root.current.reachable ? "Offline"
+                        : root.current.links.length === 2 ? "Linked over Bluetooth and Wi-Fi"
+                        : "Linked over " + root.link(root.current)
                 }
                 Repeater {
                     model: root.current.paired ? root.switches : []
@@ -208,11 +237,11 @@ Kit.Window {
                         readonly property string key: modelData[0]
                         readonly property bool available: typeof root.current.permissions[key] === "boolean"
                         Layout.fillWidth: true
-                        spacing: 9
-                        Kit.Icon { name: permission.modelData[1]; tint: Kit.Theme.accentBase }
+                        spacing: 10
+                        Kit.Icon { name: permission.modelData[1]; tint: Kit.Theme.textSecondary }
                         ColumnLayout {
                             spacing: 2
-                            Label { text: permission.modelData[2] }
+                            Label { text: permission.modelData[2]; font.pixelSize: Kit.Theme.label }
                             Detail {
                                 font.pixelSize: Kit.Theme.caption
                                 text: permission.available ? permission.modelData[3] : "Unavailable on this link"
@@ -235,7 +264,7 @@ Kit.Window {
         anchors.top: parent.top
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.margins: 24
+        anchors.margins: root.current.paired ? 24 : 28
         clip: true
         contentHeight: body.implicitHeight
         boundsBehavior: Flickable.StopAtBounds
@@ -244,13 +273,15 @@ Kit.Window {
             id: body
             width: parent.width
             spacing: 14
-            Title { text: root.current.paired ? "Your phone" : "Pair a phone" }
+            Title { text: root.current.paired ? "Your phone" : "Pick your phone" }
             Detail {
-                text: "This desk: " + (root.info.desk || "Looking…") + (root.info.bluetooth === false ? " · Bluetooth unavailable" : "")
+                visible: root.info.bluetooth === false
+                text: "Bluetooth is unavailable on this computer."
             }
             Detail {
                 visible: !root.current.paired && !root.current.request
-                text: "Open KDE Connect on your phone. Use the same Wi-Fi or pair the devices in Bluetooth settings first."
+                font.pixelSize: Kit.Theme.body
+                text: "Open KDE Connect on your phone, on the same Wi-Fi or over Bluetooth. One pairing links both, so when one drops the other carries on."
             }
             Rectangle {
                 visible: !!root.current.request

@@ -132,6 +132,9 @@ PlasmoidItem {
         color: Qt.alpha(desk.ink, .1)
     }
     fullRepresentation: ColumnLayout {
+        // 8 under the bar, every corner round, like the control centre.
+        readonly property var popup: Window.window
+        onPopupChanged: if (popup && popup.margin !== undefined) popup.margin = 8
         spacing: 0
         Layout.preferredWidth: Math.round(220 * desk.scale)
         Layout.preferredHeight: implicitHeight
