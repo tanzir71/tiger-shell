@@ -119,8 +119,8 @@
      "summary": "Make the stick, rules, security, trademark notes, how this is built.",
      "effort": "M",
      "feature": [],
-     "status": "done",
-     "note": "Search the manual and read the first five guides, including how to make the stick",
+     "status": "tested",
+     "note": "Checked all 32 articles and the chapter list with scripts off. Orca read headings and copy buttons.",
      "started": "2026-12-19T14:10Z",
      "finished": "2026-12-19T14:12Z",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:25Z",
+   "id": "M1-07",
+   "state": "tested",
+   "text": "Checked all 32 articles and the chapter list with scripts off. Orca read headings and copy buttons.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:25Z",
    "id": "M1-06",
