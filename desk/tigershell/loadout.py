@@ -1,0 +1,336 @@
+"""Read, preview and apply the portable part of one desk. No file supplies code."""
+import asyncio
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import time
+import tomllib
+from uuid import uuid4
+
+from . import learn, paths, settings, shortcuts, theme, wallpaper
+from .areas import setup
+from .controls import ControlError, _argument, _history
+
+RULES = paths.CONFIG / "arrival-rules.json"
+KINDS = ("a photo or PDF", "a photo", "a PDF", "a screenshot", "a file")
+DEVICES = {"phone": "stick", "stick": "phone"}
+CONTROLS = ("wifi", "bluetooth", "sound.mic", "sound.mute", "sound.volume",
+            "screen.brightness", "screen.night", "notifications.quiet", "xray")
+LIMIT = 65536
+
+
+def _steps():
+    course = learn.course()
+    return {course["id"] + "/" + step["id"]: step["title"] for step in course["steps"]}
+
+
+def _only(data, keys, prefix):
+    if not isinstance(data, dict):
+        raise ControlError(f"Use a table for {prefix.rstrip('.') or 'the loadout'}.")
+    for name in data:
+        if name not in keys:
+            raise ControlError(f"Unknown setting: {prefix}{ascii(name)[:120]}.")
+
+
+def _choice(name, value, options):
+    if not isinstance(value, str) or value not in options:
+        raise ControlError(f"Check {name}: {ascii(value)[:100]} is not an available choice.")
+
+
+def validate_rules(rules):
+    if not isinstance(rules, list) or len(rules) > len(KINDS) * 2:
+        raise ControlError("Check arrivals.rules. Use a list of at most ten rules.")
+    used = set()
+    for n, rule in enumerate(rules, 1):
+        prefix = f"arrivals.rules[{n}]."
+        _only(rule, ("when", "lands", "do"), prefix)
+        _choice(prefix + "when", rule.get("when"), KINDS)
+        _choice(prefix + "lands", rule.get("lands"), DEVICES)
+        copy = "keep a copy on the " + DEVICES[rule["lands"]]
+        _choice(prefix + "do", rule.get("do"), ("ask me", "do nothing", copy))
+        pair = rule["when"], rule["lands"]
+        if pair in used:
+            raise ControlError(f"More than one rule for {pair[0]} on the {pair[1]}.")
+        used.add(pair)
+    return rules
+
+
+def read_rules():
+    try:
+        return validate_rules(json.loads(_read(RULES)))
+    except FileNotFoundError:
+        return []
+
+
+def write_rules(rules):
+    settings.write_private(RULES, json.dumps(validate_rules(rules), indent=2) + "\n")
+
+
+def _read(path):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as stream:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ControlError("Choose an ordinary file.")
+        raw = stream.read(LIMIT + 1)
+    if len(raw) > LIMIT:
+        raise ControlError("Choose a loadout under 64 KiB.")
+    return raw.decode("utf-8-sig")
+
+
+def _write(path, text):
+    # Refuse replacement, including symlinks and other people's existing files.
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    except FileExistsError as error:
+        raise ControlError("That file already exists. Choose a new file name.") from error
+    with os.fdopen(fd, "w", encoding="utf-8") as stream:
+        stream.write(text)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def _shortcut(name, value):
+    if not isinstance(value, str) or not re.fullmatch(
+            r"off|Print|(?:Meta|Ctrl\+Alt)\+(?:Shift\+)?(?:Space|Return|/|[A-Z0-9])", value):
+        raise ControlError(f"Check keys.{name}. Choose a single desk shortcut, such as Meta+Space.")
+    if value in ("Meta+L", "Meta+H"):
+        raise ControlError(f"Check keys.{name}. {value} is reserved.")
+
+
+def validate(data, controls):
+    allowed = {"look": ("theme", "wallpaper"), "dock": ("apps",), "keys": shortcuts.PORTABLE,
+               "controls": CONTROLS, "arrivals": ("rules",), "learned": _steps()}
+    _only(data, ("tiger_shell", *allowed), "")
+    if type(data.get("tiger_shell")) is not int or data["tiger_shell"] != 1:
+        raise ControlError("Start the file with tiger_shell = 1.")
+    for table, names in allowed.items():
+        _only(data.get(table, {}), names, table + ".")
+    look = data.get("look", {})
+    if look:
+        available = theme.catalogue()[0]
+        if "theme" in look:
+            _choice("look.theme", look["theme"], available)
+        if "wallpaper" in look:
+            _choice("look.wallpaper", look["wallpaper"], {*available, *wallpaper.recipes(), "mine"})
+        for name, value in look.items():
+            if not re.fullmatch("[a-zA-Z0-9][a-zA-Z0-9 _-]{0,79}", value):
+                raise ControlError(f"Use a local name without paths in look.{name}.")
+    if "apps" in data.get("dock", {}):
+        apps = data["dock"]["apps"]
+        if not isinstance(apps, list) or len(apps) > len(setup.DOCK):
+            raise ControlError("Use a list of supplied apps for dock.apps.")
+        for app in apps:
+            _choice("dock.apps", app, setup.DOCK)
+        if len(set(apps)) != len(apps):
+            raise ControlError("Each entry in dock.apps may appear once.")
+    used = set()
+    for name, value in data.get("keys", {}).items():
+        _shortcut(name, value)
+        if value != "off" and value in used:
+            raise ControlError(f"Check keys.{name}. {value} appears twice.")
+        used.add(value)
+    for name, value in data.get("controls", {}).items():
+        item = controls.entry(name)
+        if item["admin"] or item["kind"] not in ("switch", "range") or not isinstance(value, str):
+            raise ControlError(f"Check controls.{name}. Use a quoted control value.")
+        try:
+            _argument(item, value, restoring=True)
+        except ControlError as error:
+            raise ControlError(f"Check controls.{name}. {error}") from error
+    if "rules" in data.get("arrivals", {}):
+        validate_rules(data["arrivals"]["rules"])
+    for name, count in data.get("learned", {}).items():
+        if type(count) is not int or not 0 <= count <= 1_000_000:
+            raise ControlError(f"Check learned.{name}. Use a whole number from 0 to 1000000.")
+    return data
+
+
+def _display(table, value):
+    if table == "dock":
+        return ", ".join(value) or "no pinned apps"
+    if table == "arrivals":
+        return "; ".join(f"when {r['when']} lands on the {r['lands']}, {r['do']}" for r in value) or "no rules"
+    if table == "learned":
+        return f"{value} completed alone"
+    return str(value)
+
+
+class Loadout:
+    """Runs in a control worker. Only the existing session loop touches D-Bus."""
+    def __init__(self, host):
+        self.host = host
+        self.controls = host.controls
+        self.reviews = {}
+
+    def bus(self, coroutine):
+        return asyncio.run_coroutine_threadsafe(coroutine, self.host.loop).result()
+
+    def snapshot(self, wanted=None):
+        whole = wanted is None
+        wanted = wanted or {}
+        data = {"tiger_shell": 1}
+        skipped = []
+        dates = {}
+
+        def add(table, name, get):
+            if not whole and name not in wanted.get(table, {}):
+                return
+            try:
+                value = get()
+                validate({"tiger_shell": 1, table: {name: value}}, self.controls)
+            except (ControlError, TimeoutError, OSError, ValueError) as error:
+                if not whole:
+                    raise ControlError(f"Cannot read {table}.{name}. {error}", 4) from error
+                skipped.append(f"{table}.{name}")
+            else:
+                data.setdefault(table, {})[name] = value
+
+        if whole or wanted.get("look"):
+            look = theme.state()
+            for key in ("theme", "wallpaper"):
+                add("look", key, lambda: look[key])
+        add("dock", "apps", lambda: self.bus(setup.dock()))
+        for key in shortcuts.PORTABLE:
+            add("keys", key, lambda: self.bus(shortcuts.portable(
+                self.host.bus, key, wanted.get("keys", {}).get(key), check=True)))
+        for key in CONTROLS:
+            add("controls", key, lambda: self.controls.get(key)["value"])
+        add("arrivals", "rules", read_rules)
+        if whole or wanted.get("learned"):
+            saved = learn.progress()
+            for key in _steps():
+                if whole and key not in saved:
+                    continue
+                add("learned", key, lambda: saved.get(key, {}).get("times_alone", 0))
+                if key in saved and key in data.get("learned", {}):
+                    dates[key] = saved[key]["last"]
+        return validate(data, self.controls), dates, skipped
+
+    def export(self, path=None):
+        import tomlkit
+        data, _, skipped = self.snapshot()
+        text = tomlkit.dumps(data)
+        if skipped:
+            text += "\n# Unavailable on this desk: " + ", ".join(skipped) + "\n"
+        validate(tomllib.loads(text), self.controls)
+        if path is not None:
+            _write(path, text)
+        return {"ok": True, "text": text if path is None else "Saved", "skipped": skipped}
+
+    def preview(self, path):
+        raw = _read(path)
+        try:
+            desired = validate(tomllib.loads(raw), self.controls)
+        except tomllib.TOMLDecodeError as error:
+            raise ControlError(f"Check the TOML in this loadout: {ascii(str(error))[:220]}") from error
+        # Applying a theme normally selects its wallpaper. Make that visible and reversible.
+        look = desired.get("look", {})
+        implied = "theme" in look and "wallpaper" not in look
+        if implied:
+            look["wallpaper"] = look["theme"]
+        old, dates, _ = self.snapshot(desired)
+        if implied and (old["look"]["theme"] == look["theme"] or old["look"]["wallpaper"] == "mine"):
+            look["wallpaper"] = old["look"]["wallpaper"]
+        theme_changed = "theme" in look and old["look"]["theme"] != look["theme"]
+        before, after = {"tiger_shell": 1}, {"tiger_shell": 1}
+        lines = []
+        labels = {"look": {"theme": "Theme", "wallpaper": "Wallpaper"}, "dock": {"apps": "Dock order"},
+                  "arrivals": {"rules": "Arrival rules"}, "learned": _steps(),
+                  "controls": {key: self.controls.entry(key)["title"] for key in CONTROLS}}
+        for table in ("look", "dock", "keys", "controls", "arrivals", "learned"):
+            for name, previous in old.get(table, {}).items():
+                value = desired[table][name]
+                if value == previous and not (theme_changed and name == "wallpaper"):
+                    continue
+                before.setdefault(table, {})[name] = previous
+                after.setdefault(table, {})[name] = value
+                label = labels.get(table, {}).get(name, f"Shortcut for {name}")
+                if previous != value:
+                    lines.append(f"{label}: {_display(table, previous)} → {_display(table, value)}")
+                elif value == "mine":
+                    lines.append("Weave the picture again in the new colours.")
+        return raw, before, after, dates, lines
+
+    def check(self, path):
+        plan = self.preview(path)
+        token = uuid4().hex
+        while len(self.reviews) >= 16:
+            self.reviews.pop(next(iter(self.reviews)))
+        self.reviews[token] = (time.monotonic(), path, plan)
+        return {"ok": True, "review": token, "changes": plan[-1],
+                "text": "\n".join(plan[-1]) or "No settings would change."}
+
+    def _set(self, table, values, dates):
+        if table == "look":
+            for name in ("theme", "wallpaper"):
+                if name in values:
+                    if name == "wallpaper" and theme.state()["wallpaper"] == values[name]:
+                        continue
+                    result = theme.change(name, {"id": values[name]})
+                    if not result["ok"]:
+                        raise ControlError(result["message"], 1)
+        elif table == "dock":
+            self.bus(setup.dock(values["apps"]))
+        elif table == "keys":
+            for name, value in values.items():
+                self.bus(shortcuts.portable(self.host.bus, name, value))
+        elif table == "controls":
+            for name, value in values.items():
+                if self.controls.get(name)["value"] != value:
+                    item = self.controls.entry(name)
+                    self.controls._execute(item, "set", {"value": _argument(item, value, restoring=True)})
+        elif table == "arrivals":
+            write_rules(values["rules"])
+        elif table == "learned":
+            learn.import_progress(values, dates)
+
+    def _apply(self, after, dates, touched):
+        for table in ("look", "dock", "keys", "controls", "arrivals", "learned"):
+            if after.get(table):
+                touched.append(table)
+                self._set(table, after[table], dates)
+
+    def _rollback(self, before, dates, touched):
+        failed = []
+        for table in reversed(touched):
+            try:
+                self._set(table, before[table], dates)
+            except Exception:
+                failed.append(table)
+        if failed:
+            raise ControlError("Some settings could not be restored. Check " + ", ".join(failed) + ".", 1)
+
+    def use(self, path, token):
+        review = self.reviews.pop(token, None) if isinstance(token, str) else None
+        if not review or time.monotonic() - review[0] > 300 or path != review[1]:
+            raise ControlError("Review the loadout again before applying it.")
+        touched = []
+        try:
+            with _history() as history:
+                plan = self.preview(path)
+                if review[2] != plan:
+                    raise ControlError("The file or your settings changed. Review the loadout again.")
+                _, before, after, dates, changes = plan
+                if not changes:
+                    return {"ok": True, "message": "No settings would change."}
+                self._apply(after, {}, touched)
+                history.append({"what": "loadout", "from": before, "to": after, "dates": dates,
+                                "when": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+        except Exception:
+            if touched:
+                self._rollback(before, dates, touched)
+            raise
+        return {"ok": True, "message": "Applied. Use desk undo to restore your settings."}
+
+    def restore(self, row):
+        before = validate(row.get("from"), self.controls)
+        current, dates, _ = self.snapshot(before)
+        touched = []
+        try:
+            self._apply(before, row.get("dates", {}), touched)
+        except Exception:
+            self._rollback(current, dates, touched)
+            raise

@@ -237,6 +237,12 @@ rules = [{when = "a photo or PDF", lands = "phone", do = "keep a copy on the sti
 
 Only these tables. Unknown keys are refused with their name. It never holds a password, a key or a command.
 
+`tiger_shell = 1` is required. Tables and their fields are optional. The dock list uses the eleven IDs above. `keys` accepts `launcher`, `clips`, `cheats`, `control`, `phone` and `capture`. Use a single free Meta or Ctrl+Alt shortcut, Print, or `off`. `controls` takes quoted registry values for `wifi`, `bluetooth`, `sound.mic`, `sound.mute`, `sound.volume`, `screen.brightness`, `screen.night`, `notifications.quiet` and `xray`. `learned` keys must name installed steps. Counts are whole numbers; zero removes that step's progress.
+
+`loadout.read_rules()` and `write_rules()` share `arrival-rules.json` in the configuration folder with Arrivals. `when` is `a photo or PDF`, `a photo`, `a PDF`, `a screenshot` or `a file`. `lands` is `phone` or `stick`. `do` is `ask me`, `do nothing` or `keep a copy on the stick` (or `phone` for the other direction). The list replaces the old rules. The first match wins.
+
+`Act("loadout", "check", {file})` returns `text`, `changes` and a one-use `review` valid for five minutes. `use` takes `{file, review}` after confirmation, checks the file and affected settings again, then records a single `what: "loadout"` history row. `desk undo` handles it; `Act("loadout", "undo", {})` refuses to undo an unrelated change. `show` returns TOML in `text`. `save` creates a new private file. Loadouts are at most 64 KiB. Appearance uses `qml6-module-qtquick-dialogs`.
+
 ## Website data
 
 | File | Read by | Written by |

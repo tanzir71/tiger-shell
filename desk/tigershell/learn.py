@@ -89,6 +89,19 @@ def snapshot():
         return _public(course(), progress())
 
 
+def import_progress(counts, dates):
+    """Replace only the steps named in a loadout, preserving other course data."""
+    with _lock:
+        saved = progress()
+        for name, count in counts.items():
+            if count:
+                last = date.fromisoformat(dates[name]) if name in dates else date.today()
+                saved[name] = {"times_alone": count, "last": last.isoformat()}
+            else:
+                saved.pop(name, None)
+        settings.write_private(PROGRESS, json.dumps(saved, indent=2, sort_keys=True) + "\n")
+
+
 def check(key, mode, line):
     path = course()
     step = next((s for s in path["steps"] if s["id"] == key), None)

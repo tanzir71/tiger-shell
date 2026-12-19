@@ -12,6 +12,12 @@ _backup = paths.STATE / "panels.json"
 _layout = paths.PLASMA / "layout/org.kde.plasma.desktop-layout.js"
 _lock = asyncio.Lock()
 _bus = None
+DOCK = {
+    "files": "org.kde.dolphin", "browser": "firefox-esr", "terminal": "org.kde.konsole",
+    "wireshark": "org.wireshark.Wireshark", "burpsuite": "kali-burpsuite",
+    **{name: "io.github.tanzir71.tigershell." + name
+       for name in ("toolbox", "watch", "ingle", "slate", "vault", "phone")},
+}
 
 
 def bind(host):
@@ -31,6 +37,37 @@ async def _plasma(method, script=None):
     if reply.message_type == MessageType.ERROR:
         raise ControlError(reply.body[0] if reply.body else "Check that Plasma is running.", 4)
     return reply.body[0]
+
+
+async def dock(apps=None):
+    """The only values written to Plasma are launcher IDs from the fixed map."""
+    launchers = {"applications:" + value + ".desktop": key for key, value in DOCK.items()}
+    new = None if apps is None else ["applications:" + DOCK[key] + ".desktop" for key in apps]
+    script = """(function (next) {
+        const docks = [];
+        panels().forEach(function (panel) {
+            if (panel.location !== "bottom") return;
+            panel.widgets().forEach(function (widget) {
+                if (widget.type === "org.kde.plasma.icontasks") docks.push(widget);
+            });
+        });
+        if (docks.length !== 1) throw new Error("Expected one dock.");
+        const dock = docks[0];
+        dock.currentConfigGroup = ["General"];
+        if (next !== null) dock.writeConfig("launchers", next);
+        const pins = dock.readConfig("launchers", []);
+        print(JSON.stringify(typeof pins === "string" ? pins.split(",") : pins));
+    })(""" + json.dumps(new) + ");"
+    value = await _plasma("evaluateScript", script)
+    try:
+        pins = json.loads(value)
+        if not isinstance(pins, list) or len(set(pins)) != len(pins):
+            raise ValueError
+        if new is not None and pins != new:
+            raise ControlError("Plasma did not save the dock.", 1)
+        return [launchers[pin] for pin in pins]
+    except (KeyError, TypeError, ValueError) as error:
+        raise ControlError("Use one bottom dock with only the supplied apps before changing dock.apps.") from error
 
 
 async def act(action, args):

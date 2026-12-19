@@ -67,7 +67,11 @@ class Desk(ServiceInterface):
             case "List" | "Get" | "Set" | "Undo" | "Why":
                 async with self.control_lock:
                     data = await asyncio.to_thread(local, request, self.controls)
-                if request.method in ("Set", "Undo"):
+                if request.method == "Undo" and data.get("loadout"):
+                    from .areas.loadout import changed
+                    changed(self)
+                    self.Changed("loadout")
+                elif request.method in ("Set", "Undo"):
                     self.Changed("controls")
                 return data
             case "State":

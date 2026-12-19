@@ -128,7 +128,7 @@ def local(request: Request, controls: Controls | None = None):
         return show(json.loads(request.args[2])["name"])
     if request.method == "Type":
         raise ControlError("Paste needs the running desktop service. Sign in to Plasma.", 4)
-    if request.method == "Act" and request.args[0] in ("xray", "capture", "practice"):
+    if request.method == "Act" and request.args[0] in ("xray", "capture", "practice", "loadout"):
         raise ControlError("This needs the running desktop service. Sign in to Plasma.", 4)
     if request.method == "Act" and request.args[0] == "setup":
         raise ControlError("Start the Tiger Shell service in Plasma before changing panels.", 4)
@@ -170,7 +170,7 @@ async def invoke(request: Request):
         msg = Message(destination=BUS, path=OBJECT, interface=INTERFACE, member=request.method,
                       signature=signature, body=list(request.args), flags=MessageFlag.NO_AUTO_START)
         try:
-            long_request = (request.method == "Act" and request.args[0] in ("look", "practice") or
+            long_request = (request.method == "Act" and request.args[0] in ("look", "practice", "loadout") or
                             request.method in ("Undo", "Set") and
                             (not request.args or request.args[0].startswith(("look.", "practice."))))
             reply = await asyncio.wait_for(bus.call(msg), 240 if long_request else 30)
@@ -210,6 +210,23 @@ def describe(request: Request, data) -> str:
     return str(data)
 
 
+async def _confirmed(request):
+    if request.method != "Act" or request.args[:2] != ("loadout", "use"):
+        return await invoke(request)
+    review = await invoke(Request("Act", ("loadout", "check", request.args[2]), 6))
+    if not review.get("changes"):
+        return review
+    print(review["text"], file=sys.stderr)
+    if not sys.stdin.isatty():
+        raise ControlError("Review and confirm in a terminal or in Appearance. Nothing changed.", 3)
+    print("Apply these changes? [y/N] ", file=sys.stderr, end="", flush=True)
+    if sys.stdin.readline().strip().casefold() not in ("y", "yes"):
+        return {"ok": True, "message": "Cancelled. Nothing changed."}
+    args = json.loads(request.args[2])
+    args["review"] = review["review"]
+    return await invoke(Request("Act", ("loadout", "use", encode(args)), 6))
+
+
 def main(argv=None) -> int:
     words = list(sys.argv[1:] if argv is None else argv)
     as_json = "--json" in words
@@ -225,7 +242,7 @@ def main(argv=None) -> int:
             print(encode(data) if as_json else data["message"])
             return 0
         request = parse(words)
-        data = asyncio.run(invoke(request))
+        data = asyncio.run(_confirmed(request))
         if isinstance(data, dict) and data.get("ok") is False:
             raise ControlError(data.get("message", "The change failed."), data.get("code", 1))
         print(encode(data) if as_json else describe(request, data))

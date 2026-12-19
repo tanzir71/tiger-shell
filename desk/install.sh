@@ -45,7 +45,7 @@ apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-t
     plymouth plymouth-label plymouth-themes gcc libc6-dev libpng-dev kscreen libkscreen-bin \
     qdbus-qt6 pkexec python3-pil python3-pyside6.qtquick python3-pyside6.qtqml python3-pyside6.qtdbus \
     python3-pyside6.qtsvg python3-pyside6.qtquickcontrols2 qml6-module-org-kde-layershell \
-    qml6-module-qtquick-window qml6-module-qtquick-effects qml6-module-qtqml qml6-module-qtqml-workerscript \
+    qml6-module-qtquick-window qml6-module-qtquick-effects qml6-module-qtquick-dialogs qml6-module-qtqml qml6-module-qtqml-workerscript \
     network-manager iw bluez wireplumber pipewire-bin brightnessctl upower qml6-module-qtqml-models \
     kde-spectacle tesseract-ocr tesseract-ocr-eng tesseract-ocr-ben xdg-utils xdg-user-dirs \
     tealdeer man-db iproute2

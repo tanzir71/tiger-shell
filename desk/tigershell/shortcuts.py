@@ -9,6 +9,47 @@ FIRST = paths.CONFIG / "shortcuts-first-login"
 SAVED = paths.STATE / "shortcuts.json"
 _MAP = paths.PLASMA / "config/shortcuts.json"
 _ACCEL = ("org.kde.kglobalaccel", "/kglobalaccel", "org.kde.KGlobalAccel")
+PORTABLE = ("launcher", "clips", "cheats", "control", "phone", "capture")
+
+
+async def portable(bus, name, value=None, *, check=False):
+    """Read or replace one Tiger Shell key without moving another app's keys."""
+    from PySide6.QtGui import QKeySequence
+
+    if name not in PORTABLE:
+        raise ControlError("Unknown shortcut.")
+    component = f"io.github.tanzir71.tigershell.{name}.desktop"
+    actions, = await _call(bus, *_ACCEL, "allActionsForComponent", "as", [[component, "", "", ""]])
+    action = next((row for row in actions if row[:2] == [component, "_launch"]), None)
+    if not action:
+        raise ControlError(f"Run desk setup before changing keys.{name}.", 4)
+    keys = await _keys(bus, action)
+    if len(keys) > 1 or (keys and any(keys[0][1:])):
+        raise ControlError(f"Keep one shortcut for keys.{name} in Plasma first.")
+    fmt = QKeySequence.SequenceFormat.PortableText
+    current = QKeySequence(keys[0][0]).toString(fmt) if keys else "off"
+    if value is None or value == current:
+        return current
+    wanted = []
+    if value != "off":
+        sequence = QKeySequence.fromString(value, fmt)
+        if sequence.count() != 1 or sequence.toString(fmt) != value:
+            raise ControlError(f"Check keys.{name}.")
+        code = sequence[0].toCombined()
+        wanted = [[code, 0, 0, 0]]
+        conflicts, = await _call(bus, *_ACCEL, "globalShortcutsByKey", "(ai)(i)", [wanted, [0]])
+        if any((info[2], info[0]) != (component, "_launch") for info in conflicts):
+            raise ControlError(f"Another app uses {value}. Choose a different key for keys.{name}.")
+    if not check:
+        rows = _saved()
+        for key in keys + wanted:
+            if not any(row["action"][:2] == action[:2] and row["key"] == key[0] for row in rows):
+                rows.append({"action": action, "key": key[0], "had": key in keys})
+        settings.write_private(SAVED, json.dumps(rows, indent=2) + "\n")
+        await _assign(bus, action, wanted)
+        if await _keys(bus, action) != wanted:
+            raise ControlError(f"Plasma could not change keys.{name}.", 1)
+    return current
 
 
 async def _keys(bus, action):

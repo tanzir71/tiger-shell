@@ -197,6 +197,7 @@ class Controls:
     def __init__(self, internal: Callable[[list[str]], Result] | None = None):
         self.entries = load()
         self.internal = internal
+        self.restore_loadout = None
 
     def entry(self, key: str) -> dict:
         if key == "wifi.listen":
@@ -335,16 +336,24 @@ class Controls:
         return {"ok": True, "message": output if action and output else "Saved",
                 "undo": "desk undo" if undo else ""}
 
-    def undo(self) -> dict:
+    def undo(self, *, loadout_only=False) -> dict:
         with _history() as history:
             for index in range(len(history) - 1, -1, -1):
                 row = history[index]
                 key = row.get("what")
+                if key == "loadout":
+                    if not self.restore_loadout:
+                        raise ControlError("Sign in to Tiger Shell to undo the loadout.", 4)
+                    self.restore_loadout(row)
+                    del history[index]
+                    return {"ok": True, "message": "Restored the previous loadout.", "loadout": True}
                 if not isinstance(key, str) or key not in self.entries or key == "wifi.listen":
                     continue
                 item = self.entry(key)
                 if "undo" not in item:
                     continue
+                if loadout_only:
+                    raise ControlError("The latest change was a setting. Use desk undo for that change first.")
                 before = row.get("from")
                 if not isinstance(before, str) or ("{before}" in item["undo"] and not before):
                     continue

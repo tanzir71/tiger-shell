@@ -221,7 +221,7 @@
      "title": "Loadouts",
      "summary": "Your whole setup in one file.",
      "item": "M6-05",
-     "written": false
+     "written": true
     },
     {
      "slug": "desk-command",

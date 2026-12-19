@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T16:23Z",
+ "updated": "2026-12-19T16:27Z",
  "milestones": [
   {
    "id": "M0",
@@ -619,11 +619,11 @@
      "feature": [
       "loadouts"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Save your desk in one readable loadout, review each change in Appearance or Terminal and undo the whole set together",
+     "started": "2026-12-19T16:23Z",
+     "finished": "2026-12-19T16:27Z",
+     "by": "codex"
     }
    ]
   },
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T16:27Z",
+   "id": "M6-05",
+   "state": "done",
+   "text": "Save your desk in one readable loadout, review each change in Appearance or Terminal and undo the whole set together",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T16:23Z",
    "id": "M6-04",

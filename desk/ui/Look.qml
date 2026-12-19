@@ -19,6 +19,7 @@ Kit.Window {
     property bool failed: false
     property bool busy: false
     property int revision: 0
+    property bool loadouts: false
 
     function refresh() {
         const ticket = ++revision
@@ -156,10 +157,38 @@ Kit.Window {
         }
     }
 
-    Flickable {
-        id: scroll
+    Row {
+        id: pages
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.margins: 18
+        spacing: 6
+        Kit.Button {
+            text: "Themes"
+            checked: !root.loadouts
+            enabled: !portable.busy
+            onClicked: root.loadouts = false
+        }
+        Kit.Button {
+            text: "Loadouts"
+            checked: root.loadouts
+            enabled: !root.busy
+            onClicked: root.loadouts = true
+        }
+    }
+    Loadouts {
+        id: portable
         anchors.fill: parent
         anchors.margins: 22
+        anchors.topMargin: pages.y + pages.height + 16
+        visible: root.loadouts && root.visible
+    }
+    Flickable {
+        id: scroll
+        visible: !root.loadouts
+        anchors.fill: parent
+        anchors.margins: 22
+        anchors.topMargin: pages.y + pages.height + 12
         anchors.bottomMargin: 46
         clip: true
         contentWidth: width
@@ -170,7 +199,6 @@ Kit.Window {
             id: stack
             width: parent.width - 10
             spacing: 10
-            Heading { text: "Themes" }
             Grid {
                 id: themes
                 width: parent.width
@@ -224,6 +252,7 @@ Kit.Window {
         }
     }
     Text {
+        visible: !root.loadouts
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
