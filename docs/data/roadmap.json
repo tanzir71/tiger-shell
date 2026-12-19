@@ -1,0 +1,1035 @@
+{
+ "schema": 1,
+ "track": "desk",
+ "title": "The desk",
+ "repo": "tanzir71/tiger-shell",
+ "updated": "",
+ "milestones": [
+  {
+   "id": "M0",
+   "title": "Open the repo",
+   "summary": "A public home for the code, and an address for this page.",
+   "items": [
+    {
+     "id": "M0-01",
+     "title": "The public repository",
+     "summary": "Everything is built here, in the open, on the main branch.",
+     "effort": "S",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M0-02",
+     "title": "The website goes live",
+     "summary": "GitHub Pages serves the docs folder after each push.",
+     "effort": "S",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "M1",
+   "title": "The website",
+   "summary": "Landing page, this roadmap, downloads, manual and the tool finder.",
+   "items": [
+    {
+     "id": "M1-01",
+     "title": "Landing page, first half",
+     "summary": "The opening, the numbers, and the first four parts of the desk.",
+     "effort": "M",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M1-02",
+     "title": "Landing page, second half",
+     "summary": "Reports, Ingle, phone, connections, arrivals, themes and loadouts.",
+     "effort": "M",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M1-03",
+     "title": "Landing page, the rest",
+     "summary": "How it is built, what changes, questions, and a status on every part.",
+     "effort": "S",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M1-04",
+     "title": "Roadmap page",
+     "summary": "Reads the same file the builders work from.",
+     "effort": "S",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M1-05",
+     "title": "Download page",
+     "summary": "Says plainly that nothing is out yet, then becomes the download.",
+     "effort": "S",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M1-06",
+     "title": "Toolbox page",
+     "summary": "Find a Kali tool by the job it does. Useful before the desk exists.",
+     "effort": "M",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M1-07",
+     "title": "Manual and the first pages",
+     "summary": "Make the stick, rules, security, trademark notes, how this is built.",
+     "effort": "M",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M1-08",
+     "title": "Every page on a phone",
+     "summary": "Layouts for small screens.",
+     "effort": "S",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M1-09",
+     "title": "Finishing touches",
+     "summary": "Share image, icons, a page for wrong addresses, a site map.",
+     "effort": "S",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "M2",
+   "title": "The core",
+   "summary": "The parts under the desk that everything else uses.",
+   "items": [
+    {
+     "id": "M2-01",
+     "title": "Project layout and installer",
+     "summary": "One script puts the desk on a running Kali with Plasma.",
+     "effort": "S",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M2-02",
+     "title": "One list of settings and commands",
+     "summary": "Menus, launcher and terminal all read from it.",
+     "effort": "S",
+     "feature": [
+      "xray"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M2-03",
+     "title": "The desk command",
+     "summary": "Everything the desk can do, from the terminal too.",
+     "effort": "M",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M2-04",
+     "title": "The background service",
+     "summary": "Answers the desk and keeps track of what changes.",
+     "effort": "M",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M2-05",
+     "title": "Commands land in the terminal, never run",
+     "summary": "You read the line first. You press Enter.",
+     "effort": "S",
+     "feature": [
+      "xray",
+      "shortcut"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M2-06",
+     "title": "Finished text into any app",
+     "summary": "One safe way for speech, clips and the phone to type.",
+     "effort": "M",
+     "feature": [
+      "phone",
+      "reports"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "M3",
+   "title": "The look",
+   "summary": "Four themes, the bar, the dock, window buttons, login and wallpaper.",
+   "items": [
+    {
+     "id": "M3-01",
+     "title": "Four themes from one colour file",
+     "summary": "Monsoon, Padma, Jonaki and Neel.",
+     "effort": "M",
+     "feature": [
+      "look"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M3-02",
+     "title": "Top bar and dock",
+     "summary": "Menus above, apps below, nothing unexplained.",
+     "effort": "S",
+     "feature": [
+      "look"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M3-03",
+     "title": "Window buttons and corners",
+     "summary": "Minimise, maximise and close, on the right.",
+     "effort": "S",
+     "feature": [
+      "look"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M3-04",
+     "title": "App icons",
+     "summary": "One family of tiles for every app in the dock.",
+     "effort": "S",
+     "feature": [
+      "look"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M3-05",
+     "title": "Login, lock and start-up screens",
+     "summary": "Still images, no waiting for animation.",
+     "effort": "S",
+     "feature": [
+      "look"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M3-06",
+     "title": "A wallpaper from your own stick",
+     "summary": "Woven from its serial number, so no two match.",
+     "effort": "S",
+     "feature": [
+      "look"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M3-07",
+     "title": "One switch repaints everything",
+     "summary": "Change the theme from a window or a command.",
+     "effort": "M",
+     "feature": [
+      "look"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "M4",
+   "title": "Every day",
+   "summary": "What you touch all day.",
+   "items": [
+    {
+     "id": "M4-01",
+     "title": "Shared window parts",
+     "summary": "Buttons, rows, switches and menus that match the design.",
+     "effort": "M",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M4-02",
+     "title": "Launcher that understands plain words",
+     "summary": "Type what you want. It offers the tool, the setting or the file.",
+     "effort": "M",
+     "feature": [
+      "toolbox"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M4-03",
+     "title": "Control centre",
+     "summary": "Wi-Fi, sound, privacy and power in one panel.",
+     "effort": "M",
+     "feature": [
+      "xray"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M4-04",
+     "title": "X-ray",
+     "summary": "Shows the command behind what you click.",
+     "effort": "M",
+     "feature": [
+      "xray"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M4-05",
+     "title": "Clipboard in the bar",
+     "summary": "What you copied, sorted by the work you are doing.",
+     "effort": "M",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M4-06",
+     "title": "One key arranges the windows",
+     "summary": "Layouts that snap, and go back.",
+     "effort": "M",
+     "feature": [
+      "look"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M4-07",
+     "title": "Capture",
+     "summary": "Screenshots, recording, and text read out of a picture.",
+     "effort": "M",
+     "feature": [
+      "reports"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M4-08",
+     "title": "Connections that come back",
+     "summary": "Wi-Fi and devices you approved return by themselves.",
+     "effort": "M",
+     "feature": [
+      "connections"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "M5",
+   "title": "Learning",
+   "summary": "Find a tool, understand it, then use it without help.",
+   "items": [
+    {
+     "id": "M5-01",
+     "title": "Plain words for every tool",
+     "summary": "Sorted by the job they do, with one command to start from.",
+     "effort": "M",
+     "feature": [
+      "toolbox"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M5-02",
+     "title": "The Toolbox app",
+     "summary": "Search, compare, and see which one to start with.",
+     "effort": "M",
+     "feature": [
+      "toolbox"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M5-03",
+     "title": "Cheat-sheet that follows the terminal",
+     "summary": "Keys and commands for what you are typing.",
+     "effort": "M",
+     "feature": [
+      "shortcut"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M5-04",
+     "title": "Recipe cards",
+     "summary": "Each step explained, then placed in the terminal for you.",
+     "effort": "M",
+     "feature": [
+      "toolbox"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M5-05",
+     "title": "The first learning path",
+     "summary": "Web apps, from a first look to a written report.",
+     "effort": "M",
+     "feature": [
+      "toolbox"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M5-06",
+     "title": "Practice sites on the stick",
+     "summary": "Broken on purpose, and shut off from your network.",
+     "effort": "S",
+     "feature": [
+      "toolbox"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "M6",
+   "title": "Built-in apps",
+   "summary": "Notes, client workspaces, speech, and your setup in one file.",
+   "items": [
+    {
+     "id": "M6-01",
+     "title": "Slate, your notes",
+     "summary": "Packaged, themed, and opened by every Markdown file.",
+     "effort": "S",
+     "feature": [
+      "reports"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M6-02",
+     "title": "Ingle, one workspace per client",
+     "summary": "Packaged, with idle apps asleep to save memory.",
+     "effort": "S",
+     "feature": [
+      "ingle"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M6-03",
+     "title": "SayDraft runs on Linux",
+     "summary": "Speech to text on the device, in Bangla and English.",
+     "effort": "M",
+     "feature": [
+      "reports"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M6-04",
+     "title": "Hold a key and talk",
+     "summary": "Your words arrive in whatever app is in front.",
+     "effort": "M",
+     "feature": [
+      "reports",
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M6-05",
+     "title": "Loadouts",
+     "summary": "Your theme, dock, keys and rules in one readable file.",
+     "effort": "M",
+     "feature": [
+      "loadouts"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "M7",
+   "title": "The phone, from the desk",
+   "summary": "Pairing, files, the microphone and a word when something new appears.",
+   "items": [
+    {
+     "id": "M7-01",
+     "title": "One link over Wi-Fi and Bluetooth",
+     "summary": "If one drops, the other carries on.",
+     "effort": "M",
+     "feature": [
+      "phone",
+      "connections"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M7-02",
+     "title": "The phone panel",
+     "summary": "Pair, see its battery, choose what it may do.",
+     "effort": "M",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M7-03",
+     "title": "Arrivals",
+     "summary": "Files that land on either device, with one tap to act.",
+     "effort": "M",
+     "feature": [
+      "arrivals"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M7-04",
+     "title": "The phone as a microphone",
+     "summary": "Hold to talk on the phone. The words appear on the desk.",
+     "effort": "S",
+     "feature": [
+      "phone",
+      "reports"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M7-05",
+     "title": "Quick commands",
+     "summary": "Lock, next theme, find the desk, from the phone.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M7-06",
+     "title": "A new device joined",
+     "summary": "Tells you when something new appears on your own network.",
+     "effort": "M",
+     "feature": [
+      "watch"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "M8",
+   "title": "The stick",
+   "summary": "Everything above, on one USB stick that starts any PC.",
+   "items": [
+    {
+     "id": "M8-01",
+     "title": "Packages",
+     "summary": "Every part installs and removes cleanly.",
+     "effort": "M",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M8-02",
+     "title": "An image with every Kali tool",
+     "summary": "Built from a list anyone can rebuild.",
+     "effort": "M",
+     "feature": [
+      "toolbox"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M8-03",
+     "title": "Three ways to start",
+     "summary": "My desk, leave no trace, or touch nothing.",
+     "effort": "S",
+     "feature": [
+      "loadouts"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M8-04",
+     "title": "Save your work, locked",
+     "summary": "Your files live in an encrypted part of the stick.",
+     "effort": "M",
+     "feature": [
+      "loadouts",
+      "connections"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M8-05",
+     "title": "Your first ten minutes",
+     "summary": "Language, keyboard, passphrase, phone, then out of the way.",
+     "effort": "M",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M8-06",
+     "title": "The manual, offline",
+     "summary": "Every page ships on the stick.",
+     "effort": "S",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M8-07",
+     "title": "Signed downloads",
+     "summary": "Fingerprints, a signature, and a download page that fills itself in.",
+     "effort": "S",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "M9",
+   "title": "Test and fix",
+   "summary": "Nothing was tested on the way here. All of it happens now.",
+   "items": [
+    {
+     "id": "M9-01",
+     "title": "The website, everywhere",
+     "summary": "Phones, slow connections, keyboards, screen readers.",
+     "effort": "S",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M9-02",
+     "title": "The desk on real Kali",
+     "summary": "Install it, use every part, fix what breaks.",
+     "effort": "M",
+     "feature": [
+      "xray",
+      "look",
+      "shortcut"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M9-03",
+     "title": "Every theme, every screen",
+     "summary": "Contrast, clipped words, odd sizes.",
+     "effort": "S",
+     "feature": [
+      "look"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M9-04",
+     "title": "Bangla and English into every app",
+     "summary": "Terminal, browser, notes, editors.",
+     "effort": "M",
+     "feature": [
+      "phone",
+      "reports"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M9-05",
+     "title": "Phone and desk together",
+     "summary": "Pair, drop out, come back, send large files.",
+     "effort": "M",
+     "feature": [
+      "phone",
+      "arrivals",
+      "connections"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M9-06",
+     "title": "Memory and battery",
+     "summary": "An old laptop with 4 GB, for a full day.",
+     "effort": "M",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M9-07",
+     "title": "Security review",
+     "summary": "Who can call what, what is stored, what listens.",
+     "effort": "M",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M9-08",
+     "title": "Three real computers",
+     "summary": "Start, save, pull the stick out, start again.",
+     "effort": "M",
+     "feature": [
+      "loadouts"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M9-09",
+     "title": "The first build",
+     "summary": "Publish the image, the fingerprint and the notes.",
+     "effort": "S",
+     "feature": [],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  }
+ ],
+ "later": [
+  {
+   "id": "L01",
+   "title": "Recipes that run, with undo",
+   "why": "Explaining a command is easy. Promising to undo one is not. It waits until it can be tested properly.",
+   "feature": [
+    "toolbox"
+   ]
+  },
+  {
+   "id": "L02",
+   "title": "Watch, by behaviour",
+   "why": "The desk first tells you a new device joined. Learning what is normal for it comes after.",
+   "feature": [
+    "watch"
+   ]
+  },
+  {
+   "id": "L03",
+   "title": "The phone as the only screen",
+   "why": "For the day no monitor is near. It needs a graphics session of its own.",
+   "feature": [
+    "phone"
+   ]
+  },
+  {
+   "id": "L04",
+   "title": "Any phone keyboard, live in any app",
+   "why": "Today text goes across as finished words. Live typing needs changes inside KDE.",
+   "feature": [
+    "phone"
+   ]
+  },
+  {
+   "id": "L05",
+   "title": "A start menu that remembers",
+   "why": "Today it offers the three choices each time.",
+   "feature": [
+    "loadouts"
+   ]
+  },
+  {
+   "id": "L06",
+   "title": "A notebook that fills itself",
+   "why": "Commands and results written into Slate as you work.",
+   "feature": [
+    "reports"
+   ]
+  },
+  {
+   "id": "L07",
+   "title": "Screenshots that hide secrets",
+   "why": "Finds addresses and names, and covers them with solid blocks.",
+   "feature": [
+    "reports"
+   ]
+  },
+  {
+   "id": "L08",
+   "title": "Learning paths for every field",
+   "why": "Web apps is first. The others follow the same shape.",
+   "feature": [
+    "toolbox"
+   ]
+  },
+  {
+   "id": "L09",
+   "title": "X-ray inside every real menu",
+   "why": "Today it opens beside the menu. Inside it means changing other people's apps.",
+   "feature": [
+    "xray"
+   ]
+  },
+  {
+   "id": "L10",
+   "title": "Browse the desk from the phone",
+   "why": "Today files are sent. Looking through folders needs a secure file service on the desk.",
+   "feature": [
+    "arrivals"
+   ]
+  }
+ ],
+ "log": []
+}

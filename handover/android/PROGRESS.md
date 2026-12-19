@@ -1,0 +1,76 @@
+# Phone app progress
+
+Written by `handover/state.py --track phone`. Do not edit by hand.
+
+## Phone app: 0 of 23 built
+
+### A1 Pairing (0 of 5)
+
+Find the desk, check the code, stay connected.
+
+| Item | State | Note |
+|---|---|---|
+| A1-01 The app and its look | Planned |  |
+| A1-02 Link over Wi-Fi | Planned |  |
+| A1-03 Find my desk | Planned |  |
+| A1-04 Link over Bluetooth | Planned |  |
+| A1-05 Stay connected | Planned |  |
+
+### A2 Trackpad and typing (0 of 4)
+
+Control the desk from the sofa.
+
+| Item | State | Note |
+|---|---|---|
+| A2-01 Trackpad | Planned |  |
+| A2-02 Type a finished sentence | Planned |  |
+| A2-03 Keys you don't have on a phone | Planned |  |
+| A2-04 Works before the desk is awake | Planned |  |
+
+### A3 Files (0 of 3)
+
+Send, receive, and keep a copy in both places.
+
+| Item | State | Note |
+|---|---|---|
+| A3-01 Send to the desk | Planned |  |
+| A3-02 Receive from the desk | Planned |  |
+| A3-03 Arrivals | Planned |  |
+
+### A4 Speaking and answering (0 of 3)
+
+Talk to the desk, and hear from it.
+
+| Item | State | Note |
+|---|---|---|
+| A4-01 Hold to talk | Planned |  |
+| A4-02 Notices from the desk | Planned |  |
+| A4-03 Quick commands | Planned |  |
+
+### A5 Finish (0 of 4)
+
+The parts that make it feel done.
+
+| Item | State | Note |
+|---|---|---|
+| A5-01 Larger text with two fingers | Planned |  |
+| A5-02 Settings and paired desks | Planned |  |
+| A5-03 Bangla and English | Planned |  |
+| A5-04 A file you can install | Planned |  |
+
+### A6 Test and fix (0 of 4)
+
+Nothing was tested on the way here. All of it happens now.
+
+| Item | State | Note |
+|---|---|---|
+| A6-01 Three phones, two Android versions | Planned |  |
+| A6-02 Every keyboard we promise | Planned |  |
+| A6-03 Large files and lost connections | Planned |  |
+| A6-04 Permissions and privacy | Planned |  |
+
+### Later, phone app
+
+- **See the desk on the phone** (P01). For emergencies with no monitor near. It depends on the desk doing its part first.
+- **Full screen and pinch to zoom the desk** (P02). Comes with seeing the desk.
+- **Unlock the desk from the phone** (P03). Needs a careful security design before any code.

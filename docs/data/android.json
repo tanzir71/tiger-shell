@@ -1,0 +1,405 @@
+{
+ "schema": 1,
+ "track": "phone",
+ "title": "Phone app",
+ "repo": "tanzir71/tiger-shell",
+ "updated": "",
+ "milestones": [
+  {
+   "id": "A1",
+   "title": "Pairing",
+   "summary": "Find the desk, check the code, stay connected.",
+   "items": [
+    {
+     "id": "A1-01",
+     "title": "The app and its look",
+     "summary": "Four themes, the same type and colours as the desk.",
+     "effort": "M",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A1-02",
+     "title": "Link over Wi-Fi",
+     "summary": "Encrypted, device to device. No server.",
+     "effort": "M",
+     "feature": [
+      "phone",
+      "connections"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A1-03",
+     "title": "Find my desk",
+     "summary": "Shows the desk by name, and the same code on both screens.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A1-04",
+     "title": "Link over Bluetooth",
+     "summary": "For rooms where the Wi-Fi keeps devices apart.",
+     "effort": "M",
+     "feature": [
+      "phone",
+      "connections"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A1-05",
+     "title": "Stay connected",
+     "summary": "Comes back by itself when the desk starts.",
+     "effort": "S",
+     "feature": [
+      "phone",
+      "connections"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "Trackpad and typing",
+   "summary": "Control the desk from the sofa.",
+   "items": [
+    {
+     "id": "A2-01",
+     "title": "Trackpad",
+     "summary": "Move, tap, scroll with two fingers, drag.",
+     "effort": "M",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A2-02",
+     "title": "Type a finished sentence",
+     "summary": "Swipe, speak or type phonetic Bangla on your own keyboard, then send it.",
+     "effort": "M",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A2-03",
+     "title": "Keys you don't have on a phone",
+     "summary": "Escape, Tab, arrows, Ctrl, and one-tap shortcuts.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A2-04",
+     "title": "Works before the desk is awake",
+     "summary": "A plain Bluetooth trackpad and keyboard, even at the passphrase.",
+     "effort": "M",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "title": "Files",
+   "summary": "Send, receive, and keep a copy in both places.",
+   "items": [
+    {
+     "id": "A3-01",
+     "title": "Send to the desk",
+     "summary": "From any app's share button.",
+     "effort": "M",
+     "feature": [
+      "arrivals"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A3-02",
+     "title": "Receive from the desk",
+     "summary": "Lands in Downloads, with a notice you can act on.",
+     "effort": "S",
+     "feature": [
+      "arrivals"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A3-03",
+     "title": "Arrivals",
+     "summary": "Offers to pass on what just landed, and remembers your answer.",
+     "effort": "M",
+     "feature": [
+      "arrivals"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "title": "Speaking and answering",
+   "summary": "Talk to the desk, and hear from it.",
+   "items": [
+    {
+     "id": "A4-01",
+     "title": "Hold to talk",
+     "summary": "The phone records. SayDraft on the desk writes it down.",
+     "effort": "M",
+     "feature": [
+      "phone",
+      "reports"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A4-02",
+     "title": "Notices from the desk",
+     "summary": "See them on the phone and answer there.",
+     "effort": "S",
+     "feature": [
+      "phone",
+      "watch"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A4-03",
+     "title": "Quick commands",
+     "summary": "Lock, next theme, ring the desk.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "title": "Finish",
+   "summary": "The parts that make it feel done.",
+   "items": [
+    {
+     "id": "A5-01",
+     "title": "Larger text with two fingers",
+     "summary": "Pinch any screen to make it easier to read.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A5-02",
+     "title": "Settings and paired desks",
+     "summary": "What each desk may do, and how to forget one.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A5-03",
+     "title": "Bangla and English",
+     "summary": "Every word in both languages.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A5-04",
+     "title": "A file you can install",
+     "summary": "A signed APK on the releases page.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "title": "Test and fix",
+   "summary": "Nothing was tested on the way here. All of it happens now.",
+   "items": [
+    {
+     "id": "A6-01",
+     "title": "Three phones, two Android versions",
+     "summary": "Pair, sleep, wake, walk away, come back.",
+     "effort": "M",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A6-02",
+     "title": "Every keyboard we promise",
+     "summary": "Gboard, SwiftKey, Ridmik, in Bangla and English.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A6-03",
+     "title": "Large files and lost connections",
+     "summary": "Nothing half-arrives.",
+     "effort": "S",
+     "feature": [
+      "arrivals"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A6-04",
+     "title": "Permissions and privacy",
+     "summary": "Asks only when needed, stores nothing it should not.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  }
+ ],
+ "later": [
+  {
+   "id": "P01",
+   "title": "See the desk on the phone",
+   "why": "For emergencies with no monitor near. It depends on the desk doing its part first.",
+   "feature": [
+    "phone"
+   ]
+  },
+  {
+   "id": "P02",
+   "title": "Full screen and pinch to zoom the desk",
+   "why": "Comes with seeing the desk.",
+   "feature": [
+    "phone"
+   ]
+  },
+  {
+   "id": "P03",
+   "title": "Unlock the desk from the phone",
+   "why": "Needs a careful security design before any code.",
+   "feature": [
+    "phone"
+   ]
+  }
+ ],
+ "log": []
+}

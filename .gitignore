@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+build/
+*.deb
+*.iso
+*.img
+*.AppImage
+image/work/
+image/output/
+tools/work/
+# phone app
+android/.gradle/
+android/local.properties
+android/**/build/
+*.jks
+*.keystore
+# editors and systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

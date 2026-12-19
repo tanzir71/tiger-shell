@@ -1,0 +1,245 @@
+# Every switch, slider and action on the desk. Shape: handover/02-CONTRACTS.md
+- id: wifi
+  title: Wi-Fi
+  words: [wireless, internet, network]
+  kind: switch
+  get: "nmcli radio wifi"
+  on_value: enabled
+  set: "nmcli radio wifi {value}"
+  values: {"on": "on", "off": "off"}
+  undo: "nmcli radio wifi {before}"
+  explain: Turns the wireless radio on or off. Saved networks stay saved.
+  touches: This computer
+  admin: false
+- id: bluetooth
+  title: Bluetooth
+  words: [headphones, mouse, earbuds]
+  kind: switch
+  get: "bluetoothctl show"
+  on_value: "Powered: yes"
+  set: "bluetoothctl power {value}"
+  values: {"on": "on", "off": "off"}
+  undo: "bluetoothctl power {before}"
+  explain: Turns the Bluetooth radio on or off. Paired devices stay paired.
+  touches: This computer
+  admin: false
+- id: vpn
+  title: VPN
+  words: [tunnel, private]
+  kind: switch
+  get: "desk networks --vpn --json"
+  on_value: '"active": true'
+  set: "nmcli connection {value} {vpn}"
+  values: {"on": "up", "off": "down"}
+  undo: "nmcli connection {before} {vpn}"
+  explain: Sends your traffic through the private network you set up.
+  touches: Everything this computer sends
+  admin: false
+- id: wifi.listen
+  title: Listen on this Wi-Fi card
+  words: [monitor mode, airmon, capture wifi]
+  kind: action
+  set: "sudo airmon-ng start {card}"
+  undo: "sudo airmon-ng stop {card}mon"
+  explain: The card hears every wireless message nearby, and can't browse while it does.
+  touches: One Wi-Fi card
+  admin: true
+- id: wifi.normal
+  title: Put Wi-Fi back to normal
+  words: [fix wifi, managed mode, no internet]
+  kind: action
+  set: "sudo airmon-ng stop {card}mon"
+  undo: "sudo airmon-ng start {card}"
+  explain: The card stops listening and can join networks again.
+  touches: One Wi-Fi card
+  admin: true
+- id: sound.volume
+  title: Volume
+  words: [loud, quiet, speaker]
+  kind: range
+  min: 0
+  max: 100
+  step: 5
+  unit: "%"
+  get: "wpctl get-volume @DEFAULT_AUDIO_SINK@"
+  set: "wpctl set-volume @DEFAULT_AUDIO_SINK@ {value}%"
+  undo: "wpctl set-volume @DEFAULT_AUDIO_SINK@ {before}%"
+  explain: How loud the speakers are.
+  touches: Sound
+  admin: false
+- id: sound.mute
+  title: Sound
+  words: [mute, silent]
+  kind: switch
+  get: "wpctl get-volume @DEFAULT_AUDIO_SINK@"
+  on_value: "!MUTED"
+  set: "wpctl set-mute @DEFAULT_AUDIO_SINK@ {value}"
+  values: {"on": "0", "off": "1"}
+  undo: "wpctl set-mute @DEFAULT_AUDIO_SINK@ {before}"
+  explain: Silences the speakers without changing how loud they are set.
+  touches: Sound
+  admin: false
+- id: sound.mic
+  title: Microphone
+  words: [mic, mute me, privacy]
+  kind: switch
+  get: "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
+  on_value: "!MUTED"
+  set: "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ {value}"
+  values: {"on": "0", "off": "1"}
+  undo: "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ {before}"
+  explain: When off, no app hears you, whatever it asks for.
+  touches: Every app that listens
+  admin: false
+- id: screen.brightness
+  title: Brightness
+  words: [dim, bright, backlight]
+  kind: range
+  min: 5
+  max: 100
+  step: 5
+  unit: "%"
+  get: "brightnessctl -m"
+  set: "brightnessctl set {value}%"
+  undo: "brightnessctl set {before}%"
+  explain: How bright the screen is.
+  touches: This screen
+  admin: false
+- id: look.theme
+  title: Theme
+  words: [colours, dark, light, monsoon, padma, jonaki, neel]
+  kind: choice
+  options:
+    - {id: monsoon, title: Monsoon}
+    - {id: padma, title: Padma}
+    - {id: jonaki, title: Jonaki}
+    - {id: neel, title: Neel}
+  get: "desk theme"
+  set: "desk theme {value}"
+  undo: "desk theme {before}"
+  explain: Repaints the bar, windows, terminal, notes and wallpaper together.
+  touches: How the desk looks
+  admin: false
+- id: look.wallpaper
+  title: Wallpaper from this stick
+  words: [background, picture]
+  kind: action
+  set: "desk wallpaper mine"
+  undo: "desk wallpaper {before}"
+  explain: Weaves a picture from this stick's serial number. Nobody else has the same one.
+  touches: How the desk looks
+  admin: false
+- id: xray
+  title: X-ray
+  words: [show command, what does this run]
+  kind: switch
+  get: "desk xray"
+  on_value: "on"
+  set: "desk xray {value}"
+  values: {"on": "on", "off": "off"}
+  undo: "desk xray {before}"
+  explain: Shows the command behind what you click.
+  touches: Nothing
+  admin: false
+- id: capture.region
+  title: Picture of part of the screen
+  words: [screenshot, print screen, snip]
+  kind: action
+  set: "desk ui toggle capture"
+  explain: Drag over the part you want. Saved to Pictures, and copied.
+  touches: Your Pictures folder
+  admin: false
+- id: phone.ring
+  title: Ring my phone
+  words: [find phone, lost phone]
+  kind: action
+  set: "desk phone ring"
+  explain: Rings a paired phone at full volume, even when it is silent.
+  touches: Your phone
+  admin: false
+- id: networks.forget
+  title: Forget this network
+  words: [remove wifi, delete password]
+  kind: action
+  set: "nmcli connection delete {network}"
+  explain: Removes the saved password. You can join again later.
+  touches: One saved network
+  admin: false
+- id: networks.address
+  title: Use a new hardware address each time
+  words: [mac address, randomise, hide computer]
+  kind: switch
+  get: "nmcli -g 802-11-wireless.cloned-mac-address connection show {network}"
+  on_value: random
+  set: "nmcli connection modify {network} 802-11-wireless.cloned-mac-address {value}"
+  values: {"on": "random", "off": "permanent"}
+  undo: "nmcli connection modify {network} 802-11-wireless.cloned-mac-address {before}"
+  explain: This network sees a different computer each time you join.
+  touches: One saved network
+  admin: false
+- id: practice.start
+  title: Start the practice site
+  words: [dvwa, lab, safe target]
+  kind: action
+  set: "sudo systemctl start dvwa"
+  undo: "sudo systemctl stop dvwa"
+  explain: A website broken on purpose, at http://127.0.0.1:42001. Only this computer can reach it.
+  touches: This computer
+  admin: true
+- id: practice.stop
+  title: Stop the practice site
+  words: [dvwa, lab]
+  kind: action
+  set: "sudo systemctl stop dvwa"
+  undo: "sudo systemctl start dvwa"
+  explain: Shuts the practice site down.
+  touches: This computer
+  admin: true
+- id: stick.space
+  title: Room on this stick
+  words: [disk space, full, storage]
+  kind: action
+  set: "desk stick"
+  explain: Shows what fills the stick, largest first.
+  touches: Nothing
+  admin: false
+- id: stick.update
+  title: Check for updates
+  words: [upgrade, apt]
+  kind: action
+  set: "sudo apt update"
+  explain: Asks Kali's servers what is newer. Installs nothing.
+  touches: The list of packages
+  admin: true
+- id: power.lock
+  title: Lock
+  words: [lock screen, away]
+  kind: action
+  set: "loginctl lock-session"
+  explain: Asks for your passphrase to come back.
+  touches: This screen
+  admin: false
+- id: power.sleep
+  title: Sleep
+  words: [suspend, close lid]
+  kind: action
+  set: "systemctl suspend"
+  explain: Everything stays open and wakes in a second or two.
+  touches: This computer
+  admin: false
+- id: power.off
+  title: Save and eject
+  words: [shut down, turn off, unplug]
+  kind: action
+  set: "systemctl poweroff"
+  explain: Finishes saving, then turns off. Pull the stick out when the screen is black.
+  touches: This computer
+  admin: false
+- id: power.restart
+  title: Restart
+  words: [reboot]
+  kind: action
+  set: "systemctl reboot"
+  explain: Turns off and starts again.
+  touches: This computer
+  admin: false

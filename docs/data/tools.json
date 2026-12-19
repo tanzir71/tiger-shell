@@ -1,0 +1,6096 @@
+{
+"schema": 1,
+"source": "Kali rolling package index, 19 December 2026",
+"levels": {
+"0": "",
+"1": "First steps",
+"2": "Getting comfortable",
+"3": "On your own"
+},
+"fill": {
+"network": "192.168.1.0/24",
+"url": "http://127.0.0.1:42001",
+"domain": "example.com",
+"target": "127.0.0.1",
+"list": "/usr/share/wordlists/dirb/common.txt",
+"file": "FILE",
+"folder": "FOLDER",
+"name": "NAME",
+"hash": "HASH"
+},
+"jobs": [
+{
+"id": "network",
+"title": "Look around a network",
+"question": "What is connected, and what is it running?"
+},
+{
+"id": "web",
+"title": "Test a web app",
+"question": "Is this site built safely?"
+},
+{
+"id": "passwords",
+"title": "Crack or check passwords",
+"question": "Would this password hold?"
+},
+{
+"id": "wifi",
+"title": "Work with Wi-Fi",
+"question": "Is this wireless network safe?"
+},
+{
+"id": "traffic",
+"title": "Watch traffic",
+"question": "What is being sent, and where?"
+},
+{
+"id": "weak",
+"title": "Check for weak spots",
+"question": "What needs fixing here?"
+},
+{
+"id": "exploit",
+"title": "Prove a weak spot is real",
+"question": "Can this really be used?"
+},
+{
+"id": "after",
+"title": "See how far it goes",
+"question": "What could someone reach from here?"
+},
+{
+"id": "recover",
+"title": "Find what was deleted",
+"question": "What was on this disk?"
+},
+{
+"id": "programs",
+"title": "Take programs apart",
+"question": "What does this file really do?"
+},
+{
+"id": "database",
+"title": "Test databases",
+"question": "Is the data behind this safe?"
+},
+{
+"id": "radio",
+"title": "Bluetooth, radio and cards",
+"question": "What is on the air?"
+},
+{
+"id": "calls",
+"title": "Test phone systems",
+"question": "Can these calls be listened to?"
+},
+{
+"id": "hide",
+"title": "Hide and find hidden data",
+"question": "Is something inside this file?"
+},
+{
+"id": "report",
+"title": "Write it up",
+"question": "How do I show what I found?"
+}
+],
+"tools": [
+{
+"id": "0trace",
+"name": "0trace",
+"jobs": [
+"network"
+],
+"does": "Traceroute tool that can run within an existing TCP connection",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://lcamtuf.coredump.cx",
+"plain": false
+},
+{
+"id": "7zip",
+"name": "7zip",
+"jobs": [
+"recover"
+],
+"does": "7-Zip file archiver with a high compression ratio",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.7-zip.org/",
+"plain": false
+},
+{
+"id": "above",
+"name": "above",
+"jobs": [
+"traffic"
+],
+"does": "Network security sniffer",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/ifritnoises/above",
+"plain": false
+},
+{
+"id": "aesfix",
+"name": "aesfix",
+"jobs": [
+"hide"
+],
+"does": "Tool for correcting bit errors in an AES key schedule",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://citp.princeton.edu/our-work/memory/code/",
+"plain": false
+},
+{
+"id": "aeskeyfind",
+"name": "aeskeyfind",
+"jobs": [
+"hide"
+],
+"does": "Tool for locating AES keys in a captured memory image",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://citp.princeton.edu/our-work/memory/code/",
+"plain": false
+},
+{
+"id": "afflib-tools",
+"name": "afflib-tools",
+"jobs": [
+"recover"
+],
+"does": "Advanced Forensics Format Library (utilities)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/sshock/AFFLIBv3",
+"plain": false
+},
+{
+"id": "afl++",
+"name": "afl++",
+"jobs": [
+"web",
+"weak"
+],
+"does": "Instrumentation-driven fuzzer for binary formats",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/AFLplusplus/AFLplusplus",
+"plain": false
+},
+{
+"id": "aircrack-ng",
+"name": "Aircrack-ng",
+"jobs": [
+"wifi"
+],
+"does": "Checks whether a Wi-Fi password is strong enough, from a saved recording.",
+"level": 2,
+"first": "aircrack-ng -w {list} {file}",
+"start": "wifi",
+"instead": [
+{
+"id": "wifite",
+"why": "Runs the whole set of steps for you."
+}
+],
+"home": "https://www.aircrack-ng.org/",
+"plain": true
+},
+{
+"id": "airgeddon",
+"name": "airgeddon",
+"jobs": [
+"wifi"
+],
+"does": "Multi-use bash script for Linux systems to audit wireless networks",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/v1s1t0r1sh3r3/airgeddon",
+"plain": false
+},
+{
+"id": "amass",
+"name": "Amass",
+"jobs": [
+"network"
+],
+"does": "Maps the websites and servers that belong to a company.",
+"level": 3,
+"first": "amass enum -passive -d {domain}",
+"start": "",
+"instead": [
+{
+"id": "subfinder",
+"why": "Quicker, and enough for a first look."
+}
+],
+"home": "https://github.com/OWASP/Amass",
+"plain": true
+},
+{
+"id": "apache-users",
+"name": "apache-users",
+"jobs": [
+"web"
+],
+"does": "Enumerate usernames on systems with Apache UserDir module",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://labs.portcullis.co.uk/downloads/",
+"plain": false
+},
+{
+"id": "apache2",
+"name": "apache2",
+"jobs": [
+"web"
+],
+"does": "Apache HTTP Server",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://httpd.apache.org/",
+"plain": false
+},
+{
+"id": "apktool",
+"name": "Apktool",
+"jobs": [
+"recover",
+"programs"
+],
+"does": "Opens an Android app so you can see what is inside.",
+"level": 2,
+"first": "apktool d {file}",
+"start": "",
+"instead": [
+{
+"id": "jadx",
+"why": "Shows the code in a readable form."
+}
+],
+"home": "https://ibotpeaches.github.io/Apktool/",
+"plain": true
+},
+{
+"id": "armitage",
+"name": "armitage",
+"jobs": [
+"exploit"
+],
+"does": "Cyber attack management for Metasploit",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/r00t0v3rr1d3/armitage",
+"plain": false
+},
+{
+"id": "arp-scan",
+"name": "arp-scan",
+"jobs": [
+"network"
+],
+"does": "Lists every device on the network you are plugged into, in seconds.",
+"level": 1,
+"first": "sudo arp-scan --localnet",
+"start": "",
+"instead": [
+{
+"id": "nmap",
+"why": "Also tells you what each device is running."
+}
+],
+"home": "https://github.com/royhills/arp-scan",
+"plain": true
+},
+{
+"id": "arping",
+"name": "arping",
+"jobs": [
+"network"
+],
+"does": "Sends IP and/or ARP pings (to the MAC address)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.habets.pp.se/synscan/programs.php?prog=arping",
+"plain": false
+},
+{
+"id": "asleap",
+"name": "asleap",
+"jobs": [
+"wifi"
+],
+"does": "A tool for exploiting Cisco LEAP networks",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.willhackforsushi.com/",
+"plain": false
+},
+{
+"id": "assetfinder",
+"name": "assetfinder",
+"jobs": [
+"network"
+],
+"does": "Find domains and subdomains related to a given domain",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/tomnomnom/assetfinder",
+"plain": false
+},
+{
+"id": "autopsy",
+"name": "Autopsy",
+"jobs": [
+"recover"
+],
+"does": "Opens a copy of a disk and helps you find what was on it.",
+"level": 2,
+"first": "autopsy",
+"start": "",
+"instead": [
+{
+"id": "sleuthkit",
+"why": "The same engine, in the terminal."
+}
+],
+"home": "https://www.sleuthkit.org/autopsy/",
+"plain": true
+},
+{
+"id": "bed",
+"name": "bed",
+"jobs": [
+"weak"
+],
+"does": "A network protocol fuzzer",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.snake-basket.de",
+"plain": false
+},
+{
+"id": "beef-xss",
+"name": "beef-xss",
+"jobs": [
+"exploit",
+"web"
+],
+"does": "Browser Exploitation Framework (BeEF)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://beefproject.com/",
+"plain": false
+},
+{
+"id": "bettercap",
+"name": "bettercap",
+"jobs": [
+"traffic"
+],
+"does": "Watches a network and shows how a nearby attacker would see it.",
+"level": 3,
+"first": "sudo bettercap",
+"start": "",
+"instead": [
+{
+"id": "wireshark",
+"why": "Only listens, so nothing can go wrong."
+}
+],
+"home": "https://www.bettercap.org",
+"plain": true
+},
+{
+"id": "binwalk",
+"name": "Binwalk",
+"jobs": [
+"recover",
+"programs"
+],
+"does": "Finds files packed inside another file, such as a router update.",
+"level": 2,
+"first": "binwalk {file}",
+"start": "programs",
+"instead": [
+{
+"id": "binwalk3",
+"why": "The newer, faster version."
+}
+],
+"home": "https://github.com/ReFirmLabs/binwalk",
+"plain": true
+},
+{
+"id": "binwalk3",
+"name": "binwalk3",
+"jobs": [
+"recover",
+"programs"
+],
+"does": "Tool library for analyzing binary blobs and executable code",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/ReFirmLabs/binwalk",
+"plain": false
+},
+{
+"id": "blue-hydra",
+"name": "blue-hydra",
+"jobs": [
+"radio"
+],
+"does": "Bluetooth device discovery service",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/ZeroChaos-/blue_hydra",
+"plain": false
+},
+{
+"id": "bluelog",
+"name": "bluelog",
+"jobs": [
+"radio"
+],
+"does": "Bluetooth scanner and logger",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.digifail.com/software/bluelog.shtml",
+"plain": false
+},
+{
+"id": "blueranger",
+"name": "blueranger",
+"jobs": [
+"radio"
+],
+"does": "Simple Bash script to locate Bluetooth devices",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.hackfromacave.com/projects/blueranger.html",
+"plain": false
+},
+{
+"id": "bluesnarfer",
+"name": "bluesnarfer",
+"jobs": [
+"radio"
+],
+"does": "Bluesnarfing utility",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.alighieri.org/",
+"plain": false
+},
+{
+"id": "bluez",
+"name": "BlueZ",
+"jobs": [
+"radio"
+],
+"does": "Shows and manages the Bluetooth devices near you.",
+"level": 1,
+"first": "bluetoothctl scan on",
+"start": "radio",
+"instead": [
+{
+"id": "btscanner",
+"why": "Collects more about each device."
+}
+],
+"home": "https://bluez.github.io/",
+"plain": true
+},
+{
+"id": "braa",
+"name": "braa",
+"jobs": [
+"network"
+],
+"does": "Mass SNMP scanner",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/mteg/braa",
+"plain": false
+},
+{
+"id": "btscanner",
+"name": "btscanner",
+"jobs": [
+"radio"
+],
+"does": "Ncurses-based scanner for Bluetooth devices",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://salsa.debian.org/pkg-security-team/btscanner",
+"plain": false
+},
+{
+"id": "bully",
+"name": "bully",
+"jobs": [
+"wifi"
+],
+"does": "Implementation of the WPS brute force attack, written in C",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/kimocoder/bully",
+"plain": false
+},
+{
+"id": "burpsuite",
+"name": "Burp Suite",
+"jobs": [
+"web"
+],
+"does": "Lets you stop, read and change each request before it is sent.",
+"level": 2,
+"first": "burpsuite",
+"start": "",
+"instead": [
+{
+"id": "zaproxy",
+"why": "Free, and gentler for a first project."
+},
+{
+"id": "mitmproxy",
+"why": "The same idea, in the terminal."
+}
+],
+"home": "https://portswigger.net",
+"plain": true
+},
+{
+"id": "bytecode-viewer",
+"name": "bytecode-viewer",
+"jobs": [
+"recover",
+"programs"
+],
+"does": "Java 8+ Jar & Android APK Reverse Engineering Suite",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/Konloch/bytecode-viewer",
+"plain": false
+},
+{
+"id": "cabextract",
+"name": "cabextract",
+"jobs": [
+"recover"
+],
+"does": "Microsoft Cabinet file unpacker",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "cadaver",
+"name": "cadaver",
+"jobs": [
+"web"
+],
+"does": "Command-line WebDAV client",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/notroj/cadaver",
+"plain": false
+},
+{
+"id": "ccrypt",
+"name": "ccrypt",
+"jobs": [
+"hide"
+],
+"does": "Secure encryption and decryption of files and streams",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://ccrypt.sourceforge.net/",
+"plain": false
+},
+{
+"id": "cewl",
+"name": "CeWL",
+"jobs": [
+"passwords"
+],
+"does": "Makes a word list from the words on a website.",
+"level": 2,
+"first": "cewl {url} -w words.txt",
+"start": "",
+"instead": [
+{
+"id": "crunch",
+"why": "Makes every combination of the letters you choose."
+}
+],
+"home": "https://github.com/digininja/CeWL",
+"plain": true
+},
+{
+"id": "chirp",
+"name": "chirp",
+"jobs": [
+"radio"
+],
+"does": "Configuration tool for amateur radios",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://chirpmyradio.com/",
+"plain": false
+},
+{
+"id": "chkrootkit",
+"name": "chkrootkit",
+"jobs": [
+"recover"
+],
+"does": "Looks for signs that someone has hidden inside this computer.",
+"level": 1,
+"first": "sudo chkrootkit",
+"start": "",
+"instead": [
+{
+"id": "rkhunter",
+"why": "A second opinion. Run both."
+}
+],
+"home": "https://www.chkrootkit.org/",
+"plain": true
+},
+{
+"id": "chntpw",
+"name": "chntpw",
+"jobs": [
+"passwords"
+],
+"does": "NT SAM password recovery utility",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://pogostick.net/~pnh/ntpasswd/",
+"plain": false
+},
+{
+"id": "cisco-auditing-tool",
+"name": "cisco-auditing-tool",
+"jobs": [
+"network",
+"passwords",
+"weak"
+],
+"does": "Scans Cisco routers for vulnerabilities",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.scrypt.net/",
+"plain": false
+},
+{
+"id": "cisco-global-exploiter",
+"name": "cisco-global-exploiter",
+"jobs": [
+"weak"
+],
+"does": "Simple and fast Cisco exploitation tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.blackangels.it",
+"plain": false
+},
+{
+"id": "cisco-ocs",
+"name": "cisco-ocs",
+"jobs": [
+"weak"
+],
+"does": "Mass Cisco scanner",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://hacklab.altervista.org/",
+"plain": false
+},
+{
+"id": "cisco-torch",
+"name": "cisco-torch",
+"jobs": [
+"weak"
+],
+"does": "Cisco device scanner",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "clamav",
+"name": "ClamAV",
+"jobs": [
+"weak"
+],
+"does": "Checks files for known viruses.",
+"level": 1,
+"first": "clamscan -r {folder}",
+"start": "",
+"instead": [
+{
+"id": "yara",
+"why": "Finds files by a pattern you describe."
+}
+],
+"home": "https://www.clamav.net/",
+"plain": true
+},
+{
+"id": "clang",
+"name": "clang",
+"jobs": [
+"programs"
+],
+"does": "C, C++ and Objective-C compiler (LLVM based), clang binary",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "cmospwd",
+"name": "cmospwd",
+"jobs": [
+"passwords"
+],
+"does": "Decrypt BIOS passwords from CMOS",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.cgsecurity.org/wiki/CmosPwd",
+"plain": false
+},
+{
+"id": "commix",
+"name": "commix",
+"jobs": [
+"web"
+],
+"does": "Automated tool for detecting OS command injection vulnerabilities",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/commixproject/commix",
+"plain": false
+},
+{
+"id": "copy-router-config",
+"name": "copy-router-config",
+"jobs": [
+"weak"
+],
+"does": "Copies Cisco configs via SNMP",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.offsec.com",
+"plain": false
+},
+{
+"id": "cowpatty",
+"name": "cowpatty",
+"jobs": [
+"wifi"
+],
+"does": "Brute-force WPA dictionary attack",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.willhackforsushi.com/?page_id=50",
+"plain": false
+},
+{
+"id": "crackle",
+"name": "crackle",
+"jobs": [
+"radio",
+"passwords"
+],
+"does": "Crack and decrypt BLE encryption",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/mikeryan/crackle",
+"plain": false
+},
+{
+"id": "creddump7",
+"name": "creddump7",
+"jobs": [
+"recover",
+"passwords"
+],
+"does": "Python tool to extract credentials and secrets from Windows registry hives",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/CiscoCXSecurity/creddump7",
+"plain": false
+},
+{
+"id": "crunch",
+"name": "Crunch",
+"jobs": [
+"passwords"
+],
+"does": "Makes a list of every combination of the letters you choose.",
+"level": 2,
+"first": "crunch 4 4 0123456789 -o pins.txt",
+"start": "",
+"instead": [
+{
+"id": "cewl",
+"why": "Makes a shorter list from real words."
+}
+],
+"home": "http://sourceforge.net/projects/crunch-wordlist/",
+"plain": true
+},
+{
+"id": "cryptsetup",
+"name": "cryptsetup",
+"jobs": [
+"weak"
+],
+"does": "Disk encryption support - startup scripts",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://gitlab.com/cryptsetup/cryptsetup",
+"plain": false
+},
+{
+"id": "cryptsetup-initramfs",
+"name": "cryptsetup-initramfs",
+"jobs": [
+"weak"
+],
+"does": "Disk encryption support - initramfs integration",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://gitlab.com/cryptsetup/cryptsetup",
+"plain": false
+},
+{
+"id": "cryptsetup-nuke-password",
+"name": "cryptsetup-nuke-password",
+"jobs": [
+"weak"
+],
+"does": "Erase the LUKS keys with a special password on the unlock prompt",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://salsa.debian.org/pkg-security-team/cryptsetup-nuke-password",
+"plain": false
+},
+{
+"id": "cutecom",
+"name": "cutecom",
+"jobs": [
+"programs"
+],
+"does": "Graphical serial terminal, like minicom",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://gitlab.com/cutecom/cutecom",
+"plain": false
+},
+{
+"id": "cutycapt",
+"name": "CutyCapt",
+"jobs": [
+"report",
+"web"
+],
+"does": "Saves a web page as a picture.",
+"level": 1,
+"first": "cutycapt --url={url} --out=page.png",
+"start": "",
+"instead": [
+{
+"id": "eyewitness",
+"why": "Does a whole list, with a summary page."
+}
+],
+"home": "https://github.com/Crystalix007/CutyCapt",
+"plain": true
+},
+{
+"id": "cymothoa",
+"name": "cymothoa",
+"jobs": [
+"after"
+],
+"does": "Stealth backdooring tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://cymothoa.sourceforge.net/",
+"plain": false
+},
+{
+"id": "darkstat",
+"name": "darkstat",
+"jobs": [
+"traffic"
+],
+"does": "Network traffic analyzer",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://unix4lyfe.org/darkstat/",
+"plain": false
+},
+{
+"id": "davtest",
+"name": "davtest",
+"jobs": [
+"web"
+],
+"does": "Testing tool for WebDAV servers",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/cldrn/davtest",
+"plain": false
+},
+{
+"id": "dbd",
+"name": "dbd",
+"jobs": [
+"after"
+],
+"does": "Netcat clone with encryption",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/gitdurandal/dbd",
+"plain": false
+},
+{
+"id": "dc3dd",
+"name": "dc3dd",
+"jobs": [
+"recover"
+],
+"does": "Patched version of GNU dd with forensic features",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sourceforge.net/projects/dc3dd/",
+"plain": false
+},
+{
+"id": "dcfldd",
+"name": "dcfldd",
+"jobs": [
+"recover"
+],
+"does": "Enhanced version of dd for forensics and security",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/resurrecting-open-source-projects/dcfldd",
+"plain": false
+},
+{
+"id": "ddrescue",
+"name": "ddrescue",
+"jobs": [
+"recover"
+],
+"does": "Data recovery and protection tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.garloff.de/kurt/linux/ddrescue/",
+"plain": false
+},
+{
+"id": "default-mysql-server",
+"name": "default-mysql-server",
+"jobs": [
+"web"
+],
+"does": "MySQL database server binaries and system database setup (metapackage)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "defectdojo",
+"name": "defectdojo",
+"jobs": [
+"network"
+],
+"does": "Security orchestration and vulnerability management platform",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/DefectDojo/django-DefectDojo",
+"plain": false
+},
+{
+"id": "dex2jar",
+"name": "dex2jar",
+"jobs": [
+"programs"
+],
+"does": "Tools to work with android .dex and java .class files",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/pxb1988/dex2jar/tree/2.x",
+"plain": false
+},
+{
+"id": "dhcpig",
+"name": "dhcpig",
+"jobs": [
+"weak"
+],
+"does": "DHCP exhaustion and network-hardening validation tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/kamorin/DHCPig",
+"plain": false
+},
+{
+"id": "dirb",
+"name": "dirb",
+"jobs": [
+"web"
+],
+"does": "URL bruteforcing tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://dirb.sourceforge.net/",
+"plain": false
+},
+{
+"id": "dirbuster",
+"name": "dirbuster",
+"jobs": [
+"web"
+],
+"does": "Web server directory brute-forcer",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.owasp.org/index.php/Category:OWASP_DirBuster_Project",
+"plain": false
+},
+{
+"id": "dmitry",
+"name": "dmitry",
+"jobs": [
+"network"
+],
+"does": "Deepmagic Information Gathering Tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://mor-pah.net/software/dmitry-deepmagic-information-gathering-tool/",
+"plain": false
+},
+{
+"id": "dns2tcp",
+"name": "dns2tcp",
+"jobs": [
+"after"
+],
+"does": "TCP-over-DNS tunnel server and client",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "dnschef",
+"name": "dnschef",
+"jobs": [
+"traffic",
+"after"
+],
+"does": "DNS proxy for penetration testers",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/iphelix/dnschef",
+"plain": false
+},
+{
+"id": "dnsenum",
+"name": "dnsenum",
+"jobs": [
+"network"
+],
+"does": "Collects the names and mail servers that belong to a domain.",
+"level": 2,
+"first": "dnsenum {domain}",
+"start": "",
+"instead": [
+{
+"id": "dnsrecon",
+"why": "Cleaner output, easier to save."
+}
+],
+"home": "https://github.com/SparrowOchon/dnsenum2",
+"plain": true
+},
+{
+"id": "dnsmap",
+"name": "dnsmap",
+"jobs": [
+"network"
+],
+"does": "DNS domain name brute forcing tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/resurrecting-open-source-projects/dnsmap",
+"plain": false
+},
+{
+"id": "dnsrecon",
+"name": "DNSRecon",
+"jobs": [
+"network"
+],
+"does": "Reads the public records behind a domain name.",
+"level": 2,
+"first": "dnsrecon -d {domain}",
+"start": "",
+"instead": [
+{
+"id": "dnsenum",
+"why": "Does much the same, and guesses more names."
+}
+],
+"home": "https://github.com/darkoperator/dnsrecon",
+"plain": true
+},
+{
+"id": "dnstracer",
+"name": "dnstracer",
+"jobs": [
+"network"
+],
+"does": "Trace DNS queries to the source",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.mavetju.org/unix/dnstracer.php",
+"plain": false
+},
+{
+"id": "dnswalk",
+"name": "dnswalk",
+"jobs": [
+"network"
+],
+"does": "Checks dns zone information using nameserver lookups",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/davebarr/dnswalk",
+"plain": false
+},
+{
+"id": "dotdotpwn",
+"name": "dotdotpwn",
+"jobs": [
+"web"
+],
+"does": "Directory Traversal Fuzzer.",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://dotdotpwn.blogspot.ca",
+"plain": false
+},
+{
+"id": "dradis",
+"name": "dradis",
+"jobs": [
+"report"
+],
+"does": "Collaboration tools for penetration testing",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://dradis.com/ce/",
+"plain": false
+},
+{
+"id": "driftnet",
+"name": "driftnet",
+"jobs": [
+"traffic"
+],
+"does": "Picks out and displays images from network traffic",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/deiv/driftnet",
+"plain": false
+},
+{
+"id": "dsniff",
+"name": "dsniff",
+"jobs": [
+"traffic"
+],
+"does": "Various tools to sniff network traffic for cleartext insecurities",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/hackerschoice/dsniff",
+"plain": false
+},
+{
+"id": "dumpzilla",
+"name": "dumpzilla",
+"jobs": [
+"recover"
+],
+"does": "Mozilla browser forensic tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.dumpzilla.org/",
+"plain": false
+},
+{
+"id": "eapmd5pass",
+"name": "eapmd5pass",
+"jobs": [
+"wifi"
+],
+"does": "Tool for extracting and cracking EAP-MD5",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.willhackforsushi.com/?page_id=67",
+"plain": false
+},
+{
+"id": "edb-debugger",
+"name": "edb-debugger",
+"jobs": [
+"recover",
+"programs"
+],
+"does": "Cross platform x86/x86-64 debugger",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/eteran/edb-debugger",
+"plain": false
+},
+{
+"id": "enum4linux",
+"name": "enum4linux",
+"jobs": [
+"network"
+],
+"does": "Enumerates info from Windows and Samba systems",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://labs.portcullis.co.uk/tools/enum4linux/",
+"plain": false
+},
+{
+"id": "enumiax",
+"name": "enumiax",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "IAX protocol username enumerator",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://enumiax.sourceforge.net/",
+"plain": false
+},
+{
+"id": "ettercap-graphical",
+"name": "ettercap-graphical",
+"jobs": [
+"traffic"
+],
+"does": "Ettercap GUI-enabled executable",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://ettercap.github.io/ettercap/",
+"plain": false
+},
+{
+"id": "ewf-tools",
+"name": "ewf-tools",
+"jobs": [
+"recover"
+],
+"does": "Collection of tools for reading and writing EWF files",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/libyal/libewf-legacy",
+"plain": false
+},
+{
+"id": "exe2hexbat",
+"name": "exe2hexbat",
+"jobs": [
+"after"
+],
+"does": "Convert EXE to bat",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/g0tmi1k/exe2hex/",
+"plain": false
+},
+{
+"id": "exifprobe",
+"name": "exifprobe",
+"jobs": [
+"recover"
+],
+"does": "Read metadata from digital pictures",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/hfiguiere/exifprobe",
+"plain": false
+},
+{
+"id": "exiv2",
+"name": "exiv2",
+"jobs": [
+"recover"
+],
+"does": "EXIF/IPTC/XMP metadata manipulation tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.exiv2.org/",
+"plain": false
+},
+{
+"id": "exploitdb",
+"name": "Exploit Database",
+"jobs": [
+"exploit",
+"network"
+],
+"does": "Searches a library of known weak spots, offline.",
+"level": 1,
+"first": "searchsploit {name}",
+"start": "exploit",
+"instead": [
+{
+"id": "nuclei",
+"why": "Checks a site for them, not only lists them."
+}
+],
+"home": "https://www.exploit-db.com",
+"plain": true
+},
+{
+"id": "ext3grep",
+"name": "ext3grep",
+"jobs": [
+"recover"
+],
+"does": "Tool to help recover deleted files on ext3 filesystems",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "ext4magic",
+"name": "ext4magic",
+"jobs": [
+"recover"
+],
+"does": "Recover deleted files from ext3 or ext4 partitions",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://ext4magic.sf.net/ext4magic_en.html",
+"plain": false
+},
+{
+"id": "extundelete",
+"name": "extundelete",
+"jobs": [
+"recover"
+],
+"does": "Utility to recover deleted files from ext3/ext4 partition",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://extundelete.sourceforge.net/",
+"plain": false
+},
+{
+"id": "eyewitness",
+"name": "EyeWitness",
+"jobs": [
+"report",
+"web"
+],
+"does": "Takes a picture of every website in a list, for your report.",
+"level": 1,
+"first": "eyewitness -f {file} --web",
+"start": "report",
+"instead": [
+{
+"id": "cutycapt",
+"why": "One page at a time."
+}
+],
+"home": "https://www.christophertruncer.com/eyewitness-triage-tool/",
+"plain": true
+},
+{
+"id": "faraday",
+"name": "faraday",
+"jobs": [
+"report"
+],
+"does": "Collaborative Penetration Test IDE",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://faradaysec.com",
+"plain": false
+},
+{
+"id": "fcrackzip",
+"name": "fcrackzip",
+"jobs": [
+"recover",
+"passwords"
+],
+"does": "Password cracker for zip archives",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://oldhome.schmorp.de/marc/fcrackzip.html",
+"plain": false
+},
+{
+"id": "fern-wifi-cracker",
+"name": "fern-wifi-cracker",
+"jobs": [
+"wifi"
+],
+"does": "Automated Wi-Fi cracker",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/savio-code/fern-wifi-cracker",
+"plain": false
+},
+{
+"id": "feroxbuster",
+"name": "feroxbuster",
+"jobs": [
+"web"
+],
+"does": "Looks for hidden pages, then looks inside every folder it finds.",
+"level": 2,
+"first": "feroxbuster -u {url} -w {list}",
+"start": "",
+"instead": [
+{
+"id": "ffuf",
+"why": "Stays where you point it."
+}
+],
+"home": "https://github.com/epi052/feroxbuster",
+"plain": true
+},
+{
+"id": "ferret-sidejack",
+"name": "ferret-sidejack",
+"jobs": [
+"traffic",
+"web"
+],
+"does": "Monitors data and extracts interesting data",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/robertdavidgraham/ferret",
+"plain": false
+},
+{
+"id": "ffuf",
+"name": "ffuf",
+"jobs": [
+"web"
+],
+"does": "Finds pages a site doesn't link to, by trying names from a list.",
+"level": 1,
+"first": "ffuf -w {list} -u {url}/FUZZ",
+"start": "",
+"instead": [
+{
+"id": "gobuster",
+"why": "Simpler options, the same job."
+},
+{
+"id": "feroxbuster",
+"why": "Follows each folder it finds, on its own."
+}
+],
+"home": "https://github.com/ffuf/ffuf",
+"plain": true
+},
+{
+"id": "fierce",
+"name": "fierce",
+"jobs": [
+"network"
+],
+"does": "Domain DNS scanner",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/mschwager/fierce",
+"plain": false
+},
+{
+"id": "fiked",
+"name": "fiked",
+"jobs": [
+"traffic"
+],
+"does": "Cisco VPN attack tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.roe.ch/FakeIKEd",
+"plain": false
+},
+{
+"id": "firewalk",
+"name": "firewalk",
+"jobs": [
+"network"
+],
+"does": "Active reconnaissance network security tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://packetfactory.openwall.net/projects/firewalk/",
+"plain": false
+},
+{
+"id": "firmware-mod-kit",
+"name": "firmware-mod-kit",
+"jobs": [
+"recover"
+],
+"does": "Deconstruct and reconstruct firmware images",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/rampageX/firmware-mod-kit",
+"plain": false
+},
+{
+"id": "flashrom",
+"name": "flashrom",
+"jobs": [
+"programs"
+],
+"does": "Identify, read, write, erase, and verify BIOS/ROM/flash chips",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.flashrom.org",
+"plain": false
+},
+{
+"id": "foremost",
+"name": "Foremost",
+"jobs": [
+"recover"
+],
+"does": "Finds deleted pictures and documents by their shape.",
+"level": 1,
+"first": "foremost -i {file} -o found",
+"start": "recover",
+"instead": [
+{
+"id": "testdisk",
+"why": "Brings back whole partitions, with folder names."
+},
+{
+"id": "scalpel",
+"why": "Faster on large disks, with more to set up."
+}
+],
+"home": "https://sourceforge.net/projects/foremost/",
+"plain": true
+},
+{
+"id": "forensic-artifacts",
+"name": "forensic-artifacts",
+"jobs": [
+"recover"
+],
+"does": "Knowledge base of forensic artifacts (data files)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/ForensicArtifacts/artifacts",
+"plain": false
+},
+{
+"id": "forensics-colorize",
+"name": "forensics-colorize",
+"jobs": [
+"recover"
+],
+"does": "Show differences between files using color graphics",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/jessek/colorize",
+"plain": false
+},
+{
+"id": "fping",
+"name": "fping",
+"jobs": [
+"network"
+],
+"does": "Sends ICMP ECHO_REQUEST packets to network hosts",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.fping.org/",
+"plain": false
+},
+{
+"id": "fragrouter",
+"name": "fragrouter",
+"jobs": [
+"network"
+],
+"does": "IDS evasion toolkit",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.anzen.com/research/nidsbench/fragrouter.html",
+"plain": false
+},
+{
+"id": "freeradius-wpe",
+"name": "freeradius-wpe",
+"jobs": [
+"wifi"
+],
+"does": "FreeRadius Wireless Pawn Edition",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.freeradius.org/",
+"plain": false
+},
+{
+"id": "freerdp-x11",
+"name": "freerdp-x11",
+"jobs": [
+"passwords"
+],
+"does": "RDP client for Windows Terminal Services (X11 client)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.freerdp.com/",
+"plain": false
+},
+{
+"id": "ftester",
+"name": "ftester",
+"jobs": [
+"network",
+"web"
+],
+"does": "Tool for testing firewalls and Intrusion Detection System (IDS)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://dev.inversepath.com/ftester/",
+"plain": false
+},
+{
+"id": "fwbuilder",
+"name": "fwbuilder",
+"jobs": [
+"weak"
+],
+"does": "Firewall administration tool GUI",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/fwbuilder/fwbuilder/",
+"plain": false
+},
+{
+"id": "galleta",
+"name": "galleta",
+"jobs": [
+"recover"
+],
+"does": "Internet Explorer cookie forensic analysis tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://odessa.sourceforge.net/",
+"plain": false
+},
+{
+"id": "gdb",
+"name": "gdb",
+"jobs": [
+"recover"
+],
+"does": "GNU Debugger",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.gnu.org/s/gdb/",
+"plain": false
+},
+{
+"id": "ghidra",
+"name": "Ghidra",
+"jobs": [
+"recover"
+],
+"does": "Turns a finished program back into something a person can read.",
+"level": 3,
+"first": "ghidra",
+"start": "",
+"instead": [
+{
+"id": "radare2",
+"why": "Quicker to open, in the terminal."
+},
+{
+"id": "rizin-cutter",
+"why": "Friendlier windows, fewer features."
+}
+],
+"home": "https://github.com/NationalSecurityAgency/ghidra",
+"plain": true
+},
+{
+"id": "gobuster",
+"name": "Gobuster",
+"jobs": [
+"web"
+],
+"does": "Tries common page names and lists the ones that exist.",
+"level": 1,
+"first": "gobuster dir -u {url} -w {list}",
+"start": "",
+"instead": [
+{
+"id": "ffuf",
+"why": "More control over what counts as a hit."
+}
+],
+"home": "https://github.com/OJ/gobuster",
+"plain": true
+},
+{
+"id": "gpart",
+"name": "gpart",
+"jobs": [
+"recover"
+],
+"does": "Guess PC disk partition table, find lost partitions",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/baruch/gpart",
+"plain": false
+},
+{
+"id": "gparted",
+"name": "gparted",
+"jobs": [
+"recover"
+],
+"does": "GNOME partition editor",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://gparted.org",
+"plain": false
+},
+{
+"id": "gpp-decrypt",
+"name": "gpp-decrypt",
+"jobs": [
+"passwords"
+],
+"does": "Group Policy Preferences decrypter",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://carnal0wnage.attackresearch.com/2012/10/group-policy-preferences-and-getting.html",
+"plain": false
+},
+{
+"id": "grokevt",
+"name": "grokevt",
+"jobs": [
+"traffic",
+"recover"
+],
+"does": "Scripts for reading Microsoft Windows event log files",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://projects.sentinelchicken.org/grokevt/",
+"plain": false
+},
+{
+"id": "guymager",
+"name": "guymager",
+"jobs": [
+"recover"
+],
+"does": "Forensic imaging tool based on Qt",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://guymager.sourceforge.net/",
+"plain": false
+},
+{
+"id": "gvm",
+"name": "Greenbone",
+"jobs": [
+"weak"
+],
+"does": "Scans a network for known weak spots and writes a report.",
+"level": 3,
+"first": "sudo gvm-start",
+"start": "",
+"instead": [
+{
+"id": "nuclei",
+"why": "Much quicker, for websites."
+}
+],
+"home": "https://www.greenbone.net/",
+"plain": true
+},
+{
+"id": "hackrf",
+"name": "hackrf",
+"jobs": [
+"radio"
+],
+"does": "Software defined radio peripheral - utilities",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://greatscottgadgets.com/hackrf/",
+"plain": false
+},
+{
+"id": "hakrawler",
+"name": "hakrawler",
+"jobs": [
+"web"
+],
+"does": "Web crawler designed for easy, quick discovery of endpoints and assets",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/hakluke/hakrawler",
+"plain": false
+},
+{
+"id": "hamster-sidejack",
+"name": "hamster-sidejack",
+"jobs": [
+"traffic",
+"web"
+],
+"does": "Sidejacking tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.erratasec.com/research.html",
+"plain": false
+},
+{
+"id": "hash-identifier",
+"name": "hash-identifier",
+"jobs": [
+"passwords"
+],
+"does": "Tool to identify hash types",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/blackploit/hash-identifier",
+"plain": false
+},
+{
+"id": "hashcat",
+"name": "Hashcat",
+"jobs": [
+"wifi",
+"passwords"
+],
+"does": "Tests scrambled passwords at great speed, using the graphics card.",
+"level": 2,
+"first": "hashcat -m 0 {file} {list}",
+"start": "",
+"instead": [
+{
+"id": "john",
+"why": "Works out the type for you. Better on a laptop."
+}
+],
+"home": "https://hashcat.net/hashcat/",
+"plain": true
+},
+{
+"id": "hashcat-utils",
+"name": "hashcat-utils",
+"jobs": [
+"passwords"
+],
+"does": "Set of small utilities for advanced password cracking",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/hashcat/hashcat-utils/",
+"plain": false
+},
+{
+"id": "hashdeep",
+"name": "hashdeep",
+"jobs": [
+"recover"
+],
+"does": "Recursively compute hashsums or piecewise hashings",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://md5deep.sourceforge.net",
+"plain": false
+},
+{
+"id": "hashid",
+"name": "hashID",
+"jobs": [
+"passwords"
+],
+"does": "Tells you what kind of scrambled password you are looking at.",
+"level": 1,
+"first": "hashid '{hash}'",
+"start": "passwords",
+"instead": [
+{
+"id": "hash-identifier",
+"why": "The same question, asked step by step."
+}
+],
+"home": "https://psypanda.github.io/hashID/",
+"plain": true
+},
+{
+"id": "hashrat",
+"name": "hashrat",
+"jobs": [
+"recover"
+],
+"does": "Hashing tool supporting several hashes and recursivity",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/ColumPaget/Hashrat/",
+"plain": false
+},
+{
+"id": "hb-honeypot",
+"name": "hb-honeypot",
+"jobs": [
+"network"
+],
+"does": "Heartbleed Honeypot Script",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://packetstormsecurity.com/files/126068/Heartbleed-Honeypot-Script.html",
+"plain": false
+},
+{
+"id": "heartleech",
+"name": "heartleech",
+"jobs": [
+"web",
+"after"
+],
+"does": "Scanner detecting systems vulnerable to the heartbleed OpenSSL bug",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/robertdavidgraham/heartleech",
+"plain": false
+},
+{
+"id": "hexinject",
+"name": "hexinject",
+"jobs": [
+"traffic"
+],
+"does": "Versatile packet injector and sniffer",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://hexinject.sourceforge.net/",
+"plain": false
+},
+{
+"id": "hostapd-wpe",
+"name": "hostapd-wpe",
+"jobs": [
+"wifi"
+],
+"does": "Modified hostapd to facilitate AP impersonation attacks",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/aircrack-ng/aircrack-ng/tree/master/patches/wpe",
+"plain": false
+},
+{
+"id": "hping3",
+"name": "hping3",
+"jobs": [
+"network"
+],
+"does": "Active Network Smashing Tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.hping.org/",
+"plain": false
+},
+{
+"id": "httpx-toolkit",
+"name": "httpx-toolkit",
+"jobs": [
+"web"
+],
+"does": "Fast and multi-purpose HTTP toolkit",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/projectdiscovery/httpx",
+"plain": false
+},
+{
+"id": "httrack",
+"name": "httrack",
+"jobs": [
+"web"
+],
+"does": "Copy websites to your computer (Offline browser)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.httrack.com",
+"plain": false
+},
+{
+"id": "hydra",
+"name": "Hydra",
+"jobs": [
+"passwords",
+"web"
+],
+"does": "Tests whether a login page accepts common passwords.",
+"level": 2,
+"first": "hydra -l {name} -P {list} ssh://{target}",
+"start": "",
+"instead": [
+{
+"id": "medusa",
+"why": "Very similar. Useful when Hydra lacks a service."
+}
+],
+"home": "https://github.com/vanhauser-thc/thc-hydra",
+"plain": true
+},
+{
+"id": "hydra-gtk",
+"name": "hydra-gtk",
+"jobs": [
+"passwords",
+"web"
+],
+"does": "Very fast network logon cracker - GTK+ based GUI",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/vanhauser-thc/thc-hydra",
+"plain": false
+},
+{
+"id": "hyperion",
+"name": "hyperion",
+"jobs": [
+"after"
+],
+"does": "Runtime encrypter for 32-bit portable executables",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.nullsecurity.net/tools/binary.html",
+"plain": false
+},
+{
+"id": "iaxflood",
+"name": "iaxflood",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "VoIP flooder tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.hackingexposedvoip.com/sec_tools.html",
+"plain": false
+},
+{
+"id": "ike-scan",
+"name": "ike-scan",
+"jobs": [
+"network"
+],
+"does": "Discover and fingerprint IKE hosts (IPsec VPN Servers)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/royhills/ike-scan",
+"plain": false
+},
+{
+"id": "impacket-scripts",
+"name": "Impacket",
+"jobs": [
+"recover",
+"after"
+],
+"does": "Speaks the languages Windows computers use with each other.",
+"level": 3,
+"first": "impacket-smbclient {name}@{target}",
+"start": "after",
+"instead": [
+{
+"id": "smbmap",
+"why": "Only lists shared folders, in one command."
+}
+],
+"home": "",
+"plain": true
+},
+{
+"id": "inspectrum",
+"name": "inspectrum",
+"jobs": [
+"radio"
+],
+"does": "Tool for visualising captured radio signals",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/miek/inspectrum",
+"plain": false
+},
+{
+"id": "intrace",
+"name": "intrace",
+"jobs": [
+"network"
+],
+"does": "Traceroute-like application piggybacking on existing TCP connections",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/robertswiecki/intrace",
+"plain": false
+},
+{
+"id": "inviteflood",
+"name": "inviteflood",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "SIP/SDP INVITE message flooding over UDP/IP",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.hackingvoip.com/sec_tools.html",
+"plain": false
+},
+{
+"id": "iodine",
+"name": "iodine",
+"jobs": [
+"after"
+],
+"does": "Tool for tunneling IPv4 data through a DNS server",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://code.kryo.se/iodine",
+"plain": false
+},
+{
+"id": "isr-evilgrade",
+"name": "isr-evilgrade",
+"jobs": [
+"traffic"
+],
+"does": "Evilgrade framework",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/infobyte/evilgrade",
+"plain": false
+},
+{
+"id": "iw",
+"name": "iw",
+"jobs": [
+"wifi"
+],
+"does": "Tool for configuring Linux wireless devices",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://wireless.wiki.kernel.org/en/users/documentation/iw",
+"plain": false
+},
+{
+"id": "jadx",
+"name": "JADX",
+"jobs": [
+"recover",
+"programs"
+],
+"does": "Shows the code of an Android app in a readable form.",
+"level": 1,
+"first": "jadx-gui {file}",
+"start": "",
+"instead": [
+{
+"id": "apktool",
+"why": "Lets you change the app and pack it again."
+}
+],
+"home": "https://github.com/skylot/jadx",
+"plain": true
+},
+{
+"id": "javasnoop",
+"name": "javasnoop",
+"jobs": [
+"recover",
+"programs"
+],
+"does": "Intercept Java applications locally",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "jboss-autopwn",
+"name": "jboss-autopwn",
+"jobs": [
+"web"
+],
+"does": "JBoss script for obtaining remote shell access",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/SpiderLabs/jboss-autopwn",
+"plain": false
+},
+{
+"id": "jd-gui",
+"name": "jd-gui",
+"jobs": [
+"programs"
+],
+"does": "GUI Java .class decompiler",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://jd.benow.ca/",
+"plain": false
+},
+{
+"id": "john",
+"name": "John the Ripper",
+"jobs": [
+"passwords"
+],
+"does": "Tests whether scrambled passwords can be guessed.",
+"level": 1,
+"first": "john --wordlist={list} {file}",
+"start": "",
+"instead": [
+{
+"id": "hashcat",
+"why": "Much faster if the computer has a good graphics card."
+}
+],
+"home": "https://github.com/openwall/john",
+"plain": true
+},
+{
+"id": "johnny",
+"name": "johnny",
+"jobs": [
+"passwords"
+],
+"does": "GUI for John the Ripper",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://openwall.info/wiki/john/johnny",
+"plain": false
+},
+{
+"id": "joomscan",
+"name": "joomscan",
+"jobs": [
+"web"
+],
+"does": "OWASP Joomla Vulnerability Scanner Project",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.owasp.org/index.php/Category:OWASP_Joomla_Vulnerability_Scanner_Project",
+"plain": false
+},
+{
+"id": "jsql-injection",
+"name": "jsql-injection",
+"jobs": [
+"database",
+"web"
+],
+"does": "Java tool for automatic database injection",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/ron190/jsql-injection",
+"plain": false
+},
+{
+"id": "kali-autopilot",
+"name": "kali-autopilot",
+"jobs": [
+"network"
+],
+"does": "Tool for automatic attack scripts in Kali",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://gitlab.com/kalilinux/packages/kali-autopilot",
+"plain": false
+},
+{
+"id": "kalibrate-rtl",
+"name": "kalibrate-rtl",
+"jobs": [
+"radio"
+],
+"does": "Calculate local oscillator frequency offset using GSM base stations",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/steve-m/kalibrate-rtl",
+"plain": false
+},
+{
+"id": "kismet",
+"name": "Kismet",
+"jobs": [
+"wifi"
+],
+"does": "Lists the wireless networks and devices around you, without joining any.",
+"level": 2,
+"first": "kismet",
+"start": "",
+"instead": [
+{
+"id": "airgeddon",
+"why": "A guided menu for testing your own network."
+}
+],
+"home": "https://www.kismetwireless.net/",
+"plain": true
+},
+{
+"id": "laudanum",
+"name": "laudanum",
+"jobs": [
+"after",
+"web"
+],
+"does": "Collection of injectable web files",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sourceforge.net/projects/laudanum/",
+"plain": false
+},
+{
+"id": "lbd",
+"name": "lbd",
+"jobs": [
+"network",
+"web"
+],
+"does": "Load balancer detector",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://ge.mine.nu/code/",
+"plain": false
+},
+{
+"id": "legion",
+"name": "legion",
+"jobs": [
+"network",
+"weak"
+],
+"does": "Semi-automated network penetration testing tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/Hackman238/legion",
+"plain": false
+},
+{
+"id": "libfindrtp",
+"name": "libfindrtp",
+"jobs": [
+"calls"
+],
+"does": "Library required by multiple VoIP tools",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.hackingvoip.com/sec_tools.html",
+"plain": false
+},
+{
+"id": "libhivex-bin",
+"name": "libhivex-bin",
+"jobs": [
+"recover"
+],
+"does": "Utilities for reading and writing Windows Registry hives",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://libguestfs.org/",
+"plain": false
+},
+{
+"id": "libimage-exiftool-perl",
+"name": "ExifTool",
+"jobs": [
+"recover",
+"hide"
+],
+"does": "Shows what a photo or document says about you: place, time, device.",
+"level": 1,
+"first": "exiftool {file}",
+"start": "hide",
+"instead": [
+{
+"id": "metacam",
+"why": "Photos only, with less detail."
+}
+],
+"home": "https://exiftool.org/",
+"plain": true
+},
+{
+"id": "libsmali-java",
+"name": "libsmali-java",
+"jobs": [
+"recover"
+],
+"does": "Assembler/disassembler for Android's dex format",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/JesusFreke/smali",
+"plain": false
+},
+{
+"id": "lvm2",
+"name": "lvm2",
+"jobs": [
+"recover"
+],
+"does": "Linux Logical Volume Manager",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sourceware.org/lvm2/",
+"plain": false
+},
+{
+"id": "lynis",
+"name": "Lynis",
+"jobs": [
+"recover",
+"weak"
+],
+"does": "Checks your own Linux machine and tells you what to tighten.",
+"level": 1,
+"first": "sudo lynis audit system",
+"start": "weak",
+"instead": [
+{
+"id": "chkrootkit",
+"why": "Looks only for signs of a hidden intruder."
+}
+],
+"home": "https://cisofy.com/lynis/",
+"plain": true
+},
+{
+"id": "mac-robber",
+"name": "mac-robber",
+"jobs": [
+"recover"
+],
+"does": "Collects data about allocated files in mounted filesystems",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.sleuthkit.org/mac-robber",
+"plain": false
+},
+{
+"id": "macchanger",
+"name": "macchanger",
+"jobs": [
+"wifi",
+"traffic"
+],
+"does": "Utility for manipulating the MAC address of network interfaces",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/alobbs/macchanger",
+"plain": false
+},
+{
+"id": "magicrescue",
+"name": "magicrescue",
+"jobs": [
+"recover"
+],
+"does": "Recover files by looking for magic bytes",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/jbj/magicrescue",
+"plain": false
+},
+{
+"id": "maryam",
+"name": "maryam",
+"jobs": [
+"network"
+],
+"does": "OWASP Maryam is a modular/optional open source framework bas",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/saeeddhqan/Maryam",
+"plain": false
+},
+{
+"id": "maskprocessor",
+"name": "maskprocessor",
+"jobs": [
+"passwords"
+],
+"does": "High-performance word generator with a per-position configurable charset",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/hashcat/maskprocessor",
+"plain": false
+},
+{
+"id": "masscan",
+"name": "Masscan",
+"jobs": [
+"network"
+],
+"does": "Checks thousands of addresses for open doors, very quickly.",
+"level": 3,
+"first": "sudo masscan {network} -p80,443 --rate 1000",
+"start": "",
+"instead": [
+{
+"id": "nmap",
+"why": "Slower, but it explains what it found."
+}
+],
+"home": "https://github.com/robertdavidgraham/masscan",
+"plain": true
+},
+{
+"id": "mdbtools",
+"name": "mdbtools",
+"jobs": [
+"database",
+"recover"
+],
+"does": "JET / MS Access database (MDB) tools",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/mdbtools/mdbtools",
+"plain": false
+},
+{
+"id": "mdk3",
+"name": "mdk3",
+"jobs": [
+"wifi"
+],
+"does": "Wireless attack tool for IEEE 802.11 networks",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/aircrack-ng/mdk3",
+"plain": false
+},
+{
+"id": "mdk4",
+"name": "mdk4",
+"jobs": [
+"wifi"
+],
+"does": "Wireless attack tool for IEEE 802.11 networks",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/aircrack-ng/mdk4",
+"plain": false
+},
+{
+"id": "medusa",
+"name": "medusa",
+"jobs": [
+"passwords",
+"web"
+],
+"does": "Fast, parallel, modular, login brute-forcer for network services",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://foofus.net/?page_id=51",
+"plain": false
+},
+{
+"id": "memdump",
+"name": "memdump",
+"jobs": [
+"recover"
+],
+"does": "Utility to dump memory contents to standard output",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.porcupine.org/forensics/tct.html",
+"plain": false
+},
+{
+"id": "metacam",
+"name": "metacam",
+"jobs": [
+"recover"
+],
+"does": "Extract EXIF information from digital camera files",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.cheeseplant.org/~daniel/pages/metacam.html",
+"plain": false
+},
+{
+"id": "metagoofil",
+"name": "metagoofil",
+"jobs": [
+"network",
+"report"
+],
+"does": "Tool designed for extracting metadata of public documents",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/opsdisk/metagoofil",
+"plain": false
+},
+{
+"id": "metasploit-framework",
+"name": "Metasploit",
+"jobs": [
+"exploit",
+"programs"
+],
+"does": "Proves that a known weak spot can really be used, on systems you may test.",
+"level": 3,
+"first": "msfconsole",
+"start": "",
+"instead": [
+{
+"id": "exploitdb",
+"why": "Look the weak spot up first."
+}
+],
+"home": "https://www.metasploit.com/",
+"plain": true
+},
+{
+"id": "mimikatz",
+"name": "mimikatz",
+"jobs": [
+"passwords",
+"after"
+],
+"does": "Uses admin rights on Windows to display passwords in plaintext",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://blog.gentilkiwi.com/mimikatz",
+"plain": false
+},
+{
+"id": "minicom",
+"name": "minicom",
+"jobs": [
+"programs"
+],
+"does": "Menu-driven serial communication program",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://salsa.debian.org/minicom-team/minicom",
+"plain": false
+},
+{
+"id": "miredo",
+"name": "miredo",
+"jobs": [
+"after"
+],
+"does": "Teredo IPv6 tunneling through NATs",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.remlab.net/miredo/",
+"plain": false
+},
+{
+"id": "missidentify",
+"name": "missidentify",
+"jobs": [
+"recover"
+],
+"does": "Find win32 applications",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://missidentify.sf.net",
+"plain": false
+},
+{
+"id": "mitmproxy",
+"name": "mitmproxy",
+"jobs": [
+"traffic",
+"web"
+],
+"does": "Shows what an app sends and receives, in the terminal.",
+"level": 2,
+"first": "mitmproxy",
+"start": "",
+"instead": [
+{
+"id": "burpsuite",
+"why": "Easier to change and repeat a request."
+}
+],
+"home": "https://mitmproxy.org",
+"plain": true
+},
+{
+"id": "msfpc",
+"name": "msfpc",
+"jobs": [
+"exploit"
+],
+"does": "MSFvenom Payload Creator (MSFPC)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/g0tmi1k/msfpc",
+"plain": false
+},
+{
+"id": "multimon-ng",
+"name": "multimon-ng",
+"jobs": [
+"radio"
+],
+"does": "Digital radio transmission decoder",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/EliasOenal/multimon-ng/",
+"plain": false
+},
+{
+"id": "myrescue",
+"name": "myrescue",
+"jobs": [
+"recover"
+],
+"does": "Rescue data from damaged disks",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://myrescue.sf.net",
+"plain": false
+},
+{
+"id": "nasm",
+"name": "nasm",
+"jobs": [
+"recover"
+],
+"does": "General-purpose x86 assembler",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.nasm.us/",
+"plain": false
+},
+{
+"id": "nasty",
+"name": "nasty",
+"jobs": [
+"recover"
+],
+"does": "Tool which helps you to recover your GPG passphrase",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/folkertvanheusden/nasty",
+"plain": false
+},
+{
+"id": "nbtscan",
+"name": "nbtscan",
+"jobs": [
+"network"
+],
+"does": "Scan networks searching for NetBIOS information",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/resurrecting-open-source-projects/nbtscan",
+"plain": false
+},
+{
+"id": "ncat",
+"name": "ncat",
+"jobs": [
+"network"
+],
+"does": "NMAP netcat reimplementation",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://nmap.org/",
+"plain": false
+},
+{
+"id": "ncat-w32",
+"name": "ncat-w32",
+"jobs": [
+"after"
+],
+"does": "Netcat for the 21st century",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://nmap.org/ncat/",
+"plain": false
+},
+{
+"id": "ncrack",
+"name": "ncrack",
+"jobs": [
+"passwords",
+"web"
+],
+"does": "High-speed network authentication cracking tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://nmap.org/ncrack/",
+"plain": false
+},
+{
+"id": "netdiscover",
+"name": "Netdiscover",
+"jobs": [
+"network"
+],
+"does": "Waits quietly and lists devices as they speak.",
+"level": 1,
+"first": "sudo netdiscover -p",
+"start": "",
+"instead": [
+{
+"id": "arp-scan",
+"why": "Asks directly, so the answer comes at once."
+}
+],
+"home": "https://github.com/netdiscover-scanner/netdiscover",
+"plain": true
+},
+{
+"id": "netexec",
+"name": "netexec",
+"jobs": [
+"after"
+],
+"does": "Network Execution Tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/Pennyw0rth/NetExec",
+"plain": false
+},
+{
+"id": "netmask",
+"name": "netmask",
+"jobs": [
+"network"
+],
+"does": "Helps determine network masks",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/tlby/netmask",
+"plain": false
+},
+{
+"id": "netsniff-ng",
+"name": "netsniff-ng",
+"jobs": [
+"recover",
+"traffic"
+],
+"does": "Linux network packet sniffer toolkit",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://netsniff-ng.org/",
+"plain": false
+},
+{
+"id": "nipper-ng",
+"name": "nipper-ng",
+"jobs": [
+"network"
+],
+"does": "Device security configuration review tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "nishang",
+"name": "nishang",
+"jobs": [
+"after",
+"web"
+],
+"does": "Collection of PowerShell scripts and payloads",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/samratashok/nishang",
+"plain": false
+},
+{
+"id": "nmap",
+"name": "Nmap",
+"jobs": [
+"network",
+"calls",
+"weak",
+"web"
+],
+"does": "Asks which devices are on a network, and what each one is running.",
+"level": 1,
+"first": "nmap -sn {network}",
+"start": "network",
+"instead": [
+{
+"id": "arp-scan",
+"why": "Quicker on your own network. Also sees devices that ignore a ping."
+},
+{
+"id": "masscan",
+"why": "Far faster on very large ranges, with less detail."
+}
+],
+"home": "https://nmap.org/",
+"plain": true
+},
+{
+"id": "nuclei",
+"name": "Nuclei",
+"jobs": [
+"weak",
+"web"
+],
+"does": "Checks a site against a long list of known mistakes.",
+"level": 2,
+"first": "nuclei -u {url}",
+"start": "",
+"instead": [
+{
+"id": "zaproxy",
+"why": "Finds problems as you use the site yourself."
+}
+],
+"home": "https://github.com/projectdiscovery/nuclei",
+"plain": true
+},
+{
+"id": "oclgausscrack",
+"name": "oclgausscrack",
+"jobs": [
+"passwords"
+],
+"does": "Cracks verification hashes of the Gauss Virus",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/jsteube/oclGaussCrack",
+"plain": false
+},
+{
+"id": "ohrwurm",
+"name": "ohrwurm",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "RTP fuzzer",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://mazzoo.de/blog/2006/08/25#ohrwurm",
+"plain": false
+},
+{
+"id": "ollydbg",
+"name": "ollydbg",
+"jobs": [
+"recover",
+"programs",
+"after"
+],
+"does": "32-bit assembler level analysing debugger",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.ollydbg.de/",
+"plain": false
+},
+{
+"id": "onesixtyone",
+"name": "onesixtyone",
+"jobs": [
+"network",
+"passwords"
+],
+"does": "Fast and simple SNMP scanner",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/trailofbits/onesixtyone",
+"plain": false
+},
+{
+"id": "openocd",
+"name": "openocd",
+"jobs": [
+"programs"
+],
+"does": "Open on-chip JTAG/SWD debug solution for embedded target devices",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://openocd.sourceforge.net/",
+"plain": false
+},
+{
+"id": "ophcrack",
+"name": "ophcrack",
+"jobs": [
+"passwords"
+],
+"does": "Microsoft Windows password cracker using rainbow tables (gui)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://ophcrack.sourceforge.net/",
+"plain": false
+},
+{
+"id": "ophcrack-cli",
+"name": "ophcrack-cli",
+"jobs": [
+"passwords"
+],
+"does": "Microsoft Windows password cracker using rainbow tables (cmdline)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://ophcrack.sourceforge.net/",
+"plain": false
+},
+{
+"id": "oscanner",
+"name": "oscanner",
+"jobs": [
+"database",
+"web"
+],
+"does": "Oracle assessment framework",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.cqure.net/wp/tools/database/oscanner/",
+"plain": false
+},
+{
+"id": "osrframework",
+"name": "osrframework",
+"jobs": [
+"network"
+],
+"does": "Open Sources Research Framework",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://pypi.org/project/osrframework/",
+"plain": false
+},
+{
+"id": "p0f",
+"name": "p0f",
+"jobs": [
+"network"
+],
+"does": "Passive OS fingerprinting tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://lcamtuf.coredump.cx/p0f3/",
+"plain": false
+},
+{
+"id": "pack",
+"name": "pack",
+"jobs": [
+"passwords"
+],
+"does": "Password analysis and cracking kit",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/Hydraze/pack",
+"plain": false
+},
+{
+"id": "pack2",
+"name": "pack2",
+"jobs": [
+"passwords"
+],
+"does": "Password analysis and cracking kit 2",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/hops/pack2",
+"plain": false
+},
+{
+"id": "padbuster",
+"name": "padbuster",
+"jobs": [
+"web"
+],
+"does": "Script for performing Padding Oracle attacks",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/GDSSecurity/PadBuster",
+"plain": false
+},
+{
+"id": "paros",
+"name": "paros",
+"jobs": [
+"web"
+],
+"does": "Web application proxy",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.parosproxy.org/index.shtml",
+"plain": false
+},
+{
+"id": "parted",
+"name": "parted",
+"jobs": [
+"recover"
+],
+"does": "Disk partition manipulator",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.gnu.org/software/parted",
+"plain": false
+},
+{
+"id": "pasco",
+"name": "pasco",
+"jobs": [
+"recover"
+],
+"does": "Internet Explorer cache forensic analysis tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sf.net/projects/odessa",
+"plain": false
+},
+{
+"id": "passing-the-hash",
+"name": "passing-the-hash",
+"jobs": [
+"passwords"
+],
+"does": "Patched tools to use password hashes as authentication input",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://passing-the-hash.blogspot.fr",
+"plain": false
+},
+{
+"id": "patator",
+"name": "patator",
+"jobs": [
+"passwords",
+"web"
+],
+"does": "Multi-purpose brute-forcer",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/lanjelot/patator",
+"plain": false
+},
+{
+"id": "pdf-parser",
+"name": "pdf-parser",
+"jobs": [
+"recover"
+],
+"does": "Parses PDF files to identify fundamental elements",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://blog.didierstevens.com/programs/pdf-tools/",
+"plain": false
+},
+{
+"id": "pdfcrack",
+"name": "pdfcrack",
+"jobs": [
+"passwords"
+],
+"does": "PDF files password cracker",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://pdfcrack.sf.net",
+"plain": false
+},
+{
+"id": "pdfid",
+"name": "pdfid",
+"jobs": [
+"recover"
+],
+"does": "Scans PDF files for certain PDF keywords",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://blog.didierstevens.com/programs/pdf-tools/",
+"plain": false
+},
+{
+"id": "peass",
+"name": "peass",
+"jobs": [
+"weak"
+],
+"does": "Privilege Escalation Awesome Scripts SUITE",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/carlospolop/PEASS-ng",
+"plain": false
+},
+{
+"id": "php",
+"name": "php",
+"jobs": [
+"web"
+],
+"does": "Server-side, HTML-embedded scripting language (default)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "php-mysql",
+"name": "php-mysql",
+"jobs": [
+"web"
+],
+"does": "MySQL module for PHP [default]",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "pipal",
+"name": "pipal",
+"jobs": [
+"passwords",
+"report"
+],
+"does": "Statistical analysis on password dumps",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.digininja.org/projects/pipal.php",
+"plain": false
+},
+{
+"id": "pixiewps",
+"name": "pixiewps",
+"jobs": [
+"wifi"
+],
+"does": "Offline WPS bruteforce tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/wiire/pixiewps",
+"plain": false
+},
+{
+"id": "plaso",
+"name": "plaso",
+"jobs": [
+"recover"
+],
+"does": "Super timeline all the things -- metapackage",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/log2timeline/plaso",
+"plain": false
+},
+{
+"id": "polenum",
+"name": "polenum",
+"jobs": [
+"recover",
+"passwords"
+],
+"does": "Extracts the password policy from a Windows system",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/Wh1t3Fox/polenum/",
+"plain": false
+},
+{
+"id": "powercat",
+"name": "powercat",
+"jobs": [
+"after"
+],
+"does": "Netcat features all in powershell v2",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/besimorhino/powercat",
+"plain": false
+},
+{
+"id": "powersploit",
+"name": "powersploit",
+"jobs": [
+"after"
+],
+"does": "PowerShell Post-Exploitation Framework",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/PowerShellMafia/PowerSploit",
+"plain": false
+},
+{
+"id": "protos-sip",
+"name": "protos-sip",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "SIP test suite",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.ee.oulu.fi/research/ouspg/PROTOS_Test-Suite_c07-sip",
+"plain": false
+},
+{
+"id": "proxmark3",
+"name": "proxmark3",
+"jobs": [
+"radio"
+],
+"does": "Firmware, flasher, and client for the Proxmark3",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/RfidResearchGroup/proxmark3",
+"plain": false
+},
+{
+"id": "proxychains4",
+"name": "proxychains4",
+"jobs": [
+"after",
+"web"
+],
+"does": "Redirect connections through socks/http proxies (proxychains-ng)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/rofl0r/proxychains-ng",
+"plain": false
+},
+{
+"id": "proxytunnel",
+"name": "proxytunnel",
+"jobs": [
+"after",
+"web"
+],
+"does": "Help SSH and other protocols through HTTP(S) proxies",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://proxytunnel.sourceforge.io/",
+"plain": false
+},
+{
+"id": "pst-utils",
+"name": "pst-utils",
+"jobs": [
+"recover"
+],
+"does": "Tools for reading Microsoft Outlook PST files",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.five-ten-sg.com/libpst/",
+"plain": false
+},
+{
+"id": "ptunnel",
+"name": "ptunnel",
+"jobs": [
+"after"
+],
+"does": "Tunnel TCP connections over ICMP packets",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.mit.edu/afs.new/sipb/user/golem/tmp/ptunnel-0.61.orig/web/",
+"plain": false
+},
+{
+"id": "pwnat",
+"name": "pwnat",
+"jobs": [
+"after"
+],
+"does": "NAT to NAT client-server communication",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://samy.pl/pwnat/",
+"plain": false
+},
+{
+"id": "python3-capstone",
+"name": "python3-capstone",
+"jobs": [
+"recover"
+],
+"does": "Lightweight multi-architecture disassembly framework - Python bindings",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.capstone-engine.org/",
+"plain": false
+},
+{
+"id": "python3-dfdatetime",
+"name": "python3-dfdatetime",
+"jobs": [
+"recover"
+],
+"does": "Digital Forensics date and time library for Python 3",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/log2timeline/dfdatetime",
+"plain": false
+},
+{
+"id": "python3-dfvfs",
+"name": "python3-dfvfs",
+"jobs": [
+"recover"
+],
+"does": "Digital Forensics Virtual File System",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/log2timeline/dfvfs",
+"plain": false
+},
+{
+"id": "python3-dfwinreg",
+"name": "python3-dfwinreg",
+"jobs": [
+"recover"
+],
+"does": "Digital Forensics Windows Registry library for Python 3",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/log2timeline/dfwinreg",
+"plain": false
+},
+{
+"id": "python3-distorm3",
+"name": "python3-distorm3",
+"jobs": [
+"recover"
+],
+"does": "Powerful disassembler library for x86/AMD64 binary streams (Python3 bindings)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/gdabah/distorm",
+"plain": false
+},
+{
+"id": "qemu-system-x86",
+"name": "qemu-system-x86",
+"jobs": [
+"programs"
+],
+"does": "QEMU full system emulation binaries (x86)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.qemu.org/",
+"plain": false
+},
+{
+"id": "qemu-user",
+"name": "qemu-user",
+"jobs": [
+"programs"
+],
+"does": "QEMU user mode emulation (static binaries)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.qemu.org/",
+"plain": false
+},
+{
+"id": "qsslcaudit",
+"name": "qsslcaudit",
+"jobs": [
+"network",
+"web"
+],
+"does": "Test SSL/TLS clients how secure they are",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/gremwell/qsslcaudit",
+"plain": false
+},
+{
+"id": "radare2",
+"name": "radare2",
+"jobs": [
+"recover",
+"programs"
+],
+"does": "Reads the inside of a program, in the terminal.",
+"level": 3,
+"first": "r2 {file}",
+"start": "",
+"instead": [
+{
+"id": "ghidra",
+"why": "Shows readable code beside it."
+}
+],
+"home": "https://www.radare.org",
+"plain": true
+},
+{
+"id": "rainbowcrack",
+"name": "rainbowcrack",
+"jobs": [
+"passwords"
+],
+"does": "Rainbow table password cracker",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://project-rainbowcrack.com/index.htm",
+"plain": false
+},
+{
+"id": "rarcrack",
+"name": "rarcrack",
+"jobs": [
+"passwords"
+],
+"does": "Password cracker for rar archives",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://rarcrack.sourceforge.net/",
+"plain": false
+},
+{
+"id": "rcracki-mt",
+"name": "rcracki-mt",
+"jobs": [
+"passwords"
+],
+"does": "Version of rcrack that supports hybrid and indexed tables",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://freerainbowtables.com/",
+"plain": false
+},
+{
+"id": "readpe",
+"name": "readpe",
+"jobs": [
+"recover"
+],
+"does": "Command-line tools to manipulate Windows PE files",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/mentebinaria/readpe/wiki",
+"plain": false
+},
+{
+"id": "reaver",
+"name": "reaver",
+"jobs": [
+"wifi"
+],
+"does": "Brute force attack tool against Wi-Fi Protected Setup PIN number",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/t6x/reaver-wps-fork-t6x",
+"plain": false
+},
+{
+"id": "rebind",
+"name": "rebind",
+"jobs": [
+"traffic"
+],
+"does": "DNS rebinding tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "recon-ng",
+"name": "Recon-ng",
+"jobs": [
+"network"
+],
+"does": "A workbench for public research, with one command per question.",
+"level": 3,
+"first": "recon-ng",
+"start": "",
+"instead": [
+{
+"id": "spiderfoot",
+"why": "The same idea, in the browser."
+}
+],
+"home": "https://github.com/lanmaster53/recon-ng",
+"plain": true
+},
+{
+"id": "recordmydesktop",
+"name": "recordmydesktop",
+"jobs": [
+"report"
+],
+"does": "Captures audio-video data of a Linux desktop session",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://enselic.github.io/recordmydesktop/",
+"plain": false
+},
+{
+"id": "recoverdm",
+"name": "recoverdm",
+"jobs": [
+"recover"
+],
+"does": "Recover files on disks with damaged sectors",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.vanheusden.com/recoverdm",
+"plain": false
+},
+{
+"id": "recoverjpeg",
+"name": "recoverjpeg",
+"jobs": [
+"recover"
+],
+"does": "Recover JFIF (JPEG) pictures and MOV movies",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.rfc1149.net/devel/recoverjpeg",
+"plain": false
+},
+{
+"id": "redfang",
+"name": "redfang",
+"jobs": [
+"radio"
+],
+"does": "Locates non-discoverable bluetooth devices",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "redsocks",
+"name": "redsocks",
+"jobs": [
+"web"
+],
+"does": "Arbitrary TCP connection redirector to a SOCKS or HTTPS proxy server",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://darkk.net.ru/redsocks/",
+"plain": false
+},
+{
+"id": "reglookup",
+"name": "reglookup",
+"jobs": [
+"recover"
+],
+"does": "Utility to analysis for Windows NT-based registry",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://web.archive.org/web/20240804024044/http://projects.sentinelchicken.org/reglookup/",
+"plain": false
+},
+{
+"id": "regripper",
+"name": "regripper",
+"jobs": [
+"recover",
+"after"
+],
+"does": "Perform forensic analysis of registry hives",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/keydet89/RegRipper3.0",
+"plain": false
+},
+{
+"id": "rephrase",
+"name": "rephrase",
+"jobs": [
+"recover"
+],
+"does": "Specialized passphrase recovery tool for GnuPG",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.roguedaemon.net/rephrase/",
+"plain": false
+},
+{
+"id": "responder",
+"name": "responder",
+"jobs": [
+"traffic"
+],
+"does": "LLMNR/NBT-NS/mDNS Poisoner",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/lgandx/Responder",
+"plain": false
+},
+{
+"id": "rfcat",
+"name": "rfcat",
+"jobs": [
+"wifi"
+],
+"does": "Swiss army knife of sub-GHz radio",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/atlas0fd00m/rfcat",
+"plain": false
+},
+{
+"id": "rfdump",
+"name": "rfdump",
+"jobs": [
+"radio"
+],
+"does": "Tool to decode RFID tag data",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.rfdump.org/",
+"plain": false
+},
+{
+"id": "rfkill",
+"name": "rfkill",
+"jobs": [
+"wifi"
+],
+"does": "Tool for enabling and disabling wireless devices",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/util-linux/util-linux",
+"plain": false
+},
+{
+"id": "rifiuti",
+"name": "rifiuti",
+"jobs": [
+"recover"
+],
+"does": "MS Windows recycle bin analysis tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sf.net/projects/odessa",
+"plain": false
+},
+{
+"id": "rifiuti2",
+"name": "rifiuti2",
+"jobs": [
+"recover"
+],
+"does": "Replacement for rifiuti, a MS Windows recycle bin analysis tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://abelcheung.github.io/rifiuti2",
+"plain": false
+},
+{
+"id": "rizin",
+"name": "rizin",
+"jobs": [
+"programs"
+],
+"does": "Reverse engineering framework and command-line toolset",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://rizin.re/",
+"plain": false
+},
+{
+"id": "rizin-cutter",
+"name": "rizin-cutter",
+"jobs": [
+"recover",
+"programs"
+],
+"does": "Reverse engineering platform powered by rizin",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://cutter.re",
+"plain": false
+},
+{
+"id": "rkhunter",
+"name": "rkhunter",
+"jobs": [
+"recover"
+],
+"does": "Rootkit, backdoor, sniffer and exploit scanner",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://rkhunter.sourceforge.net",
+"plain": false
+},
+{
+"id": "rsakeyfind",
+"name": "rsakeyfind",
+"jobs": [
+"recover"
+],
+"does": "Locates BER-encoded RSA private keys in memory images",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://citp.princeton.edu/our-work/memory/code/",
+"plain": false
+},
+{
+"id": "rsmangler",
+"name": "rsmangler",
+"jobs": [
+"passwords"
+],
+"does": "Wordlist mangling tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://digi.ninja/projects/rsmangler.php",
+"plain": false
+},
+{
+"id": "rtpbreak",
+"name": "rtpbreak",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "Detects, reconstructs, and analyzes RTP sessions",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://dallachiesa.com/code/rtpbreak/",
+"plain": false
+},
+{
+"id": "rtpflood",
+"name": "rtpflood",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "Tool to flood any RTP device",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.hackingvoip.com/sec_tools.html",
+"plain": false
+},
+{
+"id": "rtpinsertsound",
+"name": "rtpinsertsound",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "Inserts audio into a specified stream",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.hackingvoip.com/sec_tools.html",
+"plain": false
+},
+{
+"id": "rtpmixsound",
+"name": "rtpmixsound",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "Mixes pre-recorded audio in real-time",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.hackingvoip.com/sec_tools.html",
+"plain": false
+},
+{
+"id": "rz-ghidra",
+"name": "rz-ghidra",
+"jobs": [
+"recover",
+"programs"
+],
+"does": "Ghidra decompiler and sleigh disassembler for rizin",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/rizinorg/rz-ghidra",
+"plain": false
+},
+{
+"id": "safecopy",
+"name": "safecopy",
+"jobs": [
+"recover"
+],
+"does": "Data recovery tool for problematic or damaged media",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://safecopy.sf.net",
+"plain": false
+},
+{
+"id": "sakis3g",
+"name": "sakis3g",
+"jobs": [
+"wifi"
+],
+"does": "Tool for establishing 3G connections",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.sakis3g.org",
+"plain": false
+},
+{
+"id": "samdump2",
+"name": "samdump2",
+"jobs": [
+"recover",
+"passwords"
+],
+"does": "Dump Windows 2k/NT/XP password hashes",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://ophcrack.sourceforge.net/",
+"plain": false
+},
+{
+"id": "sbd",
+"name": "sbd",
+"jobs": [
+"after"
+],
+"does": "Secure backdoor for Linux and Windows",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://mirrors.kernel.org/gentoo/distfiles/sbd-1.37.tar.gz",
+"plain": false
+},
+{
+"id": "scalpel",
+"name": "scalpel",
+"jobs": [
+"recover"
+],
+"does": "Fast filesystem-independent file recovery",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/nolaforensix/scalpel-1.60",
+"plain": false
+},
+{
+"id": "scrounge-ntfs",
+"name": "scrounge-ntfs",
+"jobs": [
+"recover"
+],
+"does": "Data recovery program for NTFS filesystems",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://thewalter.net/stef/software/scrounge/",
+"plain": false
+},
+{
+"id": "sctpscan",
+"name": "sctpscan",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "SCTP network scanner for discovery and security",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/philpraxis/sctpscan",
+"plain": false
+},
+{
+"id": "seclists",
+"name": "SecLists",
+"jobs": [
+"passwords"
+],
+"does": "The word lists most other tools ask for.",
+"level": 1,
+"first": "ls /usr/share/seclists",
+"start": "",
+"instead": [
+{
+"id": "wordlists",
+"why": "The classic lists that come with Kali."
+}
+],
+"home": "https://github.com/danielmiessler/SecLists",
+"plain": true
+},
+{
+"id": "secure-socket-funneling-windows-binaries",
+"name": "secure-socket-funneling-windows-binaries",
+"jobs": [
+"after"
+],
+"does": "SSF - windows binaries",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/securesocketfunneling/ssf",
+"plain": false
+},
+{
+"id": "sentrypeer",
+"name": "sentrypeer",
+"jobs": [
+"traffic"
+],
+"does": "SIP peer to peer honeypot for VoIP",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sentrypeer.org",
+"plain": false
+},
+{
+"id": "set",
+"name": "set",
+"jobs": [
+"exploit"
+],
+"does": "Social-Engineer Toolkit",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.trustedsec.com/downloads/social-engineer-toolkit/",
+"plain": false
+},
+{
+"id": "sfuzz",
+"name": "sfuzz",
+"jobs": [
+"web",
+"weak"
+],
+"does": "Black Box testing utilities",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://aconole.brad-x.com/programs/sfuzz.html",
+"plain": false
+},
+{
+"id": "shellnoob",
+"name": "shellnoob",
+"jobs": [
+"exploit"
+],
+"does": "Shellcode writing toolkit",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/reyammer/shellnoob",
+"plain": false
+},
+{
+"id": "sherlock",
+"name": "Sherlock",
+"jobs": [
+"network"
+],
+"does": "Checks which social sites have an account with a given name.",
+"level": 1,
+"first": "sherlock {name}",
+"start": "",
+"instead": [
+{
+"id": "spiderfoot",
+"why": "Looks at far more than names."
+}
+],
+"home": "https://github.com/sherlock-project/sherlock",
+"plain": true
+},
+{
+"id": "sidguesser",
+"name": "sidguesser",
+"jobs": [
+"database",
+"web"
+],
+"does": "Guesses sids against an Oracle database",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.cqure.net/wp/tools/database/sidguesser/",
+"plain": false
+},
+{
+"id": "siege",
+"name": "siege",
+"jobs": [
+"weak",
+"web"
+],
+"does": "HTTP regression testing and benchmarking utility",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.joedog.org/JoeDog/Siege",
+"plain": false
+},
+{
+"id": "siparmyknife",
+"name": "siparmyknife",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "SIP fuzzing tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://packetstormsecurity.com/files/107301/SIP-Army-Knife-Fuzzer-11232011.html",
+"plain": false
+},
+{
+"id": "sipcrack",
+"name": "sipcrack",
+"jobs": [
+"passwords",
+"calls"
+],
+"does": "SIP login dumper/cracker",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.remote-exploit.org/codes_sipcrack.html",
+"plain": false
+},
+{
+"id": "sipp",
+"name": "sipp",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "Traffic generator for the SIP protocol",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sipp.sourceforge.net/",
+"plain": false
+},
+{
+"id": "sipsak",
+"name": "sipsak",
+"jobs": [
+"weak"
+],
+"does": "SIP Swiss army knife",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/nils-ohlmeier/sipsak",
+"plain": false
+},
+{
+"id": "sipvicious",
+"name": "SIPVicious",
+"jobs": [
+"passwords",
+"calls",
+"weak"
+],
+"does": "Finds internet phone systems on a network and checks their setup.",
+"level": 2,
+"first": "svmap {network}",
+"start": "calls",
+"instead": [
+{
+"id": "nmap",
+"why": "Finds the same devices among everything else."
+}
+],
+"home": "https://github.com/EnableSecurity/sipvicious",
+"plain": true
+},
+{
+"id": "skipfish",
+"name": "skipfish",
+"jobs": [
+"web"
+],
+"does": "Fully automated, active web application security reconnaissance tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "",
+"plain": false
+},
+{
+"id": "sleuthkit",
+"name": "sleuthkit",
+"jobs": [
+"recover"
+],
+"does": "Tools for forensics analysis on volume and filesystem data",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.sleuthkit.org/sleuthkit",
+"plain": false
+},
+{
+"id": "slowhttptest",
+"name": "slowhttptest",
+"jobs": [
+"weak",
+"web"
+],
+"does": "Application layer Denial of Service attacks simulation tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/shekyan/slowhttptest",
+"plain": false
+},
+{
+"id": "smbmap",
+"name": "SMBMap",
+"jobs": [
+"network",
+"passwords"
+],
+"does": "Lists the folders a Windows computer shares, and who can read them.",
+"level": 2,
+"first": "smbmap -H {target}",
+"start": "",
+"instead": [
+{
+"id": "enum4linux",
+"why": "Lists users and rules as well."
+}
+],
+"home": "https://github.com/ShawnDEvans/smbmap",
+"plain": true
+},
+{
+"id": "smtp-user-enum",
+"name": "smtp-user-enum",
+"jobs": [
+"network"
+],
+"does": "Username guessing tool for the SMTP service",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://pentestmonkey.net/tools/user-enumeration/smtp-user-enum",
+"plain": false
+},
+{
+"id": "sniffjoke",
+"name": "sniffjoke",
+"jobs": [
+"traffic"
+],
+"does": "Transparent TCP connection scrambler",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/vecna/sniffjoke",
+"plain": false
+},
+{
+"id": "snmpcheck",
+"name": "snmpcheck",
+"jobs": [
+"network"
+],
+"does": "SNMP service enumeration tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.nothink.org/codes/snmpcheck/index.php",
+"plain": false
+},
+{
+"id": "spiderfoot",
+"name": "SpiderFoot",
+"jobs": [
+"network"
+],
+"does": "Collects everything public about a name or domain, shown in the browser.",
+"level": 2,
+"first": "spiderfoot -l 127.0.0.1:5001",
+"start": "",
+"instead": [
+{
+"id": "recon-ng",
+"why": "More control, from the terminal."
+}
+],
+"home": "https://www.spiderfoot.net",
+"plain": true
+},
+{
+"id": "spike",
+"name": "spike",
+"jobs": [
+"web",
+"weak"
+],
+"does": "Network protocol fuzzer",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.immunitysec.com/resources-freesoftware.shtml",
+"plain": false
+},
+{
+"id": "spooftooph",
+"name": "spooftooph",
+"jobs": [
+"radio"
+],
+"does": "Automates spoofing or cloning Bluetooth devices",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.hackfromacave.com/projects/spooftooph.html",
+"plain": false
+},
+{
+"id": "sqldict",
+"name": "sqldict",
+"jobs": [
+"database",
+"passwords",
+"web"
+],
+"does": "Dictionary attack tool for SQL Server",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://ntsecurity.nu/toolbox/sqldict/",
+"plain": false
+},
+{
+"id": "sqlitebrowser",
+"name": "sqlitebrowser",
+"jobs": [
+"database",
+"recover",
+"web"
+],
+"does": "GUI editor for SQLite databases",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sqlitebrowser.org/",
+"plain": false
+},
+{
+"id": "sqlmap",
+"name": "sqlmap",
+"jobs": [
+"database",
+"exploit",
+"web"
+],
+"does": "Checks whether a form passes your text straight to the database.",
+"level": 2,
+"first": "sqlmap -u \"{url}/?id=1\" --batch",
+"start": "database",
+"instead": [
+{
+"id": "jsql-injection",
+"why": "The same test, with windows and buttons."
+}
+],
+"home": "https://sqlmap.org/",
+"plain": true
+},
+{
+"id": "sqlninja",
+"name": "sqlninja",
+"jobs": [
+"database",
+"web"
+],
+"does": "SQL server injection and takeover tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sqlninja.sourceforge.net/",
+"plain": false
+},
+{
+"id": "sqlsus",
+"name": "sqlsus",
+"jobs": [
+"database",
+"web"
+],
+"does": "MySQL injection tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sqlsus.sourceforge.net/",
+"plain": false
+},
+{
+"id": "ssdeep",
+"name": "ssdeep",
+"jobs": [
+"recover"
+],
+"does": "Recursive piecewise hashing tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/ssdeep-project/ssdeep",
+"plain": false
+},
+{
+"id": "ssldump",
+"name": "ssldump",
+"jobs": [
+"network",
+"web"
+],
+"does": "SSLv3/TLS network protocol analyzer",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/adulau/ssldump",
+"plain": false
+},
+{
+"id": "sslh",
+"name": "sslh",
+"jobs": [
+"network",
+"after",
+"web"
+],
+"does": "Applicative protocol multiplexer",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.rutschle.net/tech/sslh/README.html",
+"plain": false
+},
+{
+"id": "sslscan",
+"name": "sslscan",
+"jobs": [
+"network",
+"web"
+],
+"does": "Checks whether a site's encryption is out of date.",
+"level": 1,
+"first": "sslscan {domain}",
+"start": "",
+"instead": [
+{
+"id": "testssl.sh",
+"why": "Longer, and explains each problem."
+}
+],
+"home": "https://github.com/rbsec/sslscan",
+"plain": true
+},
+{
+"id": "sslsniff",
+"name": "sslsniff",
+"jobs": [
+"traffic",
+"web"
+],
+"does": "SSL/TLS man-in-the-middle attack tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/moxie0/sslsniff",
+"plain": false
+},
+{
+"id": "sslsplit",
+"name": "sslsplit",
+"jobs": [
+"traffic",
+"web"
+],
+"does": "Transparent and scalable SSL/TLS interception",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.roe.ch/SSLsplit",
+"plain": false
+},
+{
+"id": "sslyze",
+"name": "sslyze",
+"jobs": [
+"network",
+"web"
+],
+"does": "Fast and full-featured SSL scanner",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/nabla-c0d3/sslyze",
+"plain": false
+},
+{
+"id": "statsprocessor",
+"name": "statsprocessor",
+"jobs": [
+"passwords"
+],
+"does": "Word generator based on per-position Markov chains",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/hashcat/statsprocessor",
+"plain": false
+},
+{
+"id": "steghide",
+"name": "Steghide",
+"jobs": [
+"hide"
+],
+"does": "Hides a file inside a picture, or finds one.",
+"level": 1,
+"first": "steghide info {file}",
+"start": "",
+"instead": [
+{
+"id": "stegosuite",
+"why": "The same idea, with windows."
+}
+],
+"home": "https://steghide.sourceforge.net/",
+"plain": true
+},
+{
+"id": "stegosuite",
+"name": "stegosuite",
+"jobs": [
+"hide"
+],
+"does": "Steganography tool to hide information in image files",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://codeberg.org/tob/stegosuite",
+"plain": false
+},
+{
+"id": "stegsnow",
+"name": "stegsnow",
+"jobs": [
+"hide"
+],
+"does": "Steganography using ASCII files",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.darkside.com.au/snow",
+"plain": false
+},
+{
+"id": "stunnel4",
+"name": "stunnel4",
+"jobs": [
+"after",
+"web"
+],
+"does": "Universal SSL tunnnel for network daemons - compatibility package",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.stunnel.org/",
+"plain": false
+},
+{
+"id": "subfinder",
+"name": "subfinder",
+"jobs": [
+"network"
+],
+"does": "Finds the smaller sites under a main domain, from public records.",
+"level": 1,
+"first": "subfinder -d {domain}",
+"start": "",
+"instead": [
+{
+"id": "amass",
+"why": "Slower, and goes deeper."
+}
+],
+"home": "https://github.com/projectdiscovery/subfinder",
+"plain": true
+},
+{
+"id": "sucrack",
+"name": "sucrack",
+"jobs": [
+"passwords"
+],
+"does": "Multithreaded su bruteforcer",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://labs.portcullis.co.uk/tools/sucrack/",
+"plain": false
+},
+{
+"id": "swaks",
+"name": "swaks",
+"jobs": [
+"network"
+],
+"does": "SMTP command-line test tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.jetmore.org/john/code/swaks/",
+"plain": false
+},
+{
+"id": "t50",
+"name": "t50",
+"jobs": [
+"weak"
+],
+"does": "Multi-protocol packet injector tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://gitlab.com/fredericopissarra/t50",
+"plain": false
+},
+{
+"id": "tcpdump",
+"name": "tcpdump",
+"jobs": [
+"recover"
+],
+"does": "Records network traffic to a file, with almost no effort from the computer.",
+"level": 2,
+"first": "sudo tcpdump -i any -w capture.pcap",
+"start": "",
+"instead": [
+{
+"id": "wireshark",
+"why": "Opens the file afterwards."
+}
+],
+"home": "https://www.tcpdump.org/",
+"plain": true
+},
+{
+"id": "tcpflow",
+"name": "tcpflow",
+"jobs": [
+"recover",
+"traffic"
+],
+"does": "TCP flow recorder",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/simsong/tcpflow",
+"plain": false
+},
+{
+"id": "tcpick",
+"name": "tcpick",
+"jobs": [
+"recover"
+],
+"does": "TCP stream sniffer and connection tracker",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://tcpick.sourceforge.net",
+"plain": false
+},
+{
+"id": "tcpreplay",
+"name": "tcpreplay",
+"jobs": [
+"recover",
+"traffic"
+],
+"does": "Tool to replay saved tcpdump files at arbitrary speeds",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://tcpreplay.appneta.com/",
+"plain": false
+},
+{
+"id": "termineter",
+"name": "termineter",
+"jobs": [
+"exploit"
+],
+"does": "Smart meter testing framework",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/rsmusllp/termineter",
+"plain": false
+},
+{
+"id": "testdisk",
+"name": "TestDisk",
+"jobs": [
+"recover"
+],
+"does": "Brings back lost partitions and deleted files, step by step.",
+"level": 1,
+"first": "sudo testdisk",
+"start": "",
+"instead": [
+{
+"id": "foremost",
+"why": "Finds files even when the disk's index is gone."
+}
+],
+"home": "https://www.cgsecurity.org/",
+"plain": true
+},
+{
+"id": "testssl.sh",
+"name": "testssl.sh",
+"jobs": [
+"web"
+],
+"does": "Tests a site's encryption and explains each problem it finds.",
+"level": 2,
+"first": "testssl {domain}",
+"start": "",
+"instead": [
+{
+"id": "sslscan",
+"why": "Quicker for a first look."
+}
+],
+"home": "https://testssl.sh/",
+"plain": true
+},
+{
+"id": "tftpd32",
+"name": "tftpd32",
+"jobs": [
+"after"
+],
+"does": "Open source ipv6-ready TFTP server for Windows",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://tftpd32.jounin.net/tftpd32.html",
+"plain": false
+},
+{
+"id": "thc-ipv6",
+"name": "thc-ipv6",
+"jobs": [
+"network"
+],
+"does": "The Hacker Choice's IPv6 Attack Toolkit",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.thc.org/thc-ipv6/",
+"plain": false
+},
+{
+"id": "thc-pptp-bruter",
+"name": "thc-pptp-bruter",
+"jobs": [
+"passwords"
+],
+"does": "THC PPTP Brute Force",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.thc.org/releases.php",
+"plain": false
+},
+{
+"id": "thc-ssl-dos",
+"name": "thc-ssl-dos",
+"jobs": [
+"weak",
+"web"
+],
+"does": "Stress tester for the SSL handshake",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.thc.org/thc-ssl-dos/",
+"plain": false
+},
+{
+"id": "theharvester",
+"name": "theHarvester",
+"jobs": [
+"network"
+],
+"does": "Gathers names and addresses a company has made public.",
+"level": 2,
+"first": "theHarvester -d {domain} -b duckduckgo",
+"start": "",
+"instead": [
+{
+"id": "recon-ng",
+"why": "More sources, and it keeps a project for you."
+}
+],
+"home": "https://github.com/laramies/theHarvester",
+"plain": true
+},
+{
+"id": "tiger",
+"name": "tiger",
+"jobs": [
+"network"
+],
+"does": "Security auditing and intrusion detection tools for Linux",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://savannah.nongnu.org/projects/tiger/",
+"plain": false
+},
+{
+"id": "tlssled",
+"name": "tlssled",
+"jobs": [
+"network",
+"web"
+],
+"does": "Evaluates the security of a target SSL/TLS (HTTPS) server",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.taddong.com/en/lab.html",
+"plain": false
+},
+{
+"id": "tnscmd10g",
+"name": "tnscmd10g",
+"jobs": [
+"database",
+"web"
+],
+"does": "Tool to prod the oracle tnslsnr process",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.red-database-security.com/",
+"plain": false
+},
+{
+"id": "truecrack",
+"name": "truecrack",
+"jobs": [
+"recover",
+"passwords"
+],
+"does": "Bruteforce password cracker for TrueCrypt volumes",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/lvaccaro/truecrack",
+"plain": false
+},
+{
+"id": "tshark",
+"name": "TShark",
+"jobs": [
+"traffic"
+],
+"does": "Reads network traffic in the terminal, and filters it.",
+"level": 2,
+"first": "tshark -i any",
+"start": "",
+"instead": [
+{
+"id": "wireshark",
+"why": "Easier for looking around."
+},
+{
+"id": "tcpdump",
+"why": "Lighter, and found on almost every server."
+}
+],
+"home": "https://www.wireshark.org/",
+"plain": true
+},
+{
+"id": "twofi",
+"name": "twofi",
+"jobs": [
+"network",
+"passwords"
+],
+"does": "Twitter words of interest",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.digininja.org/projects/twofi.php",
+"plain": false
+},
+{
+"id": "ubertooth",
+"name": "ubertooth",
+"jobs": [
+"radio"
+],
+"does": "2.4 GHz wireless development platform for Bluetooth experimentation",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://ubertooth.sourceforge.net/",
+"plain": false
+},
+{
+"id": "udptunnel",
+"name": "udptunnel",
+"jobs": [
+"after"
+],
+"does": "Tunnel UDP packets over a TCP connection",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www1.cs.columbia.edu/~lennox/udptunnel/",
+"plain": false
+},
+{
+"id": "uhd-host",
+"name": "uhd-host",
+"jobs": [
+"radio"
+],
+"does": "Universal hardware driver for Ettus Research products - host apps",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.ettus.com/sdr-software/uhd-usrp-hardware-driver/",
+"plain": false
+},
+{
+"id": "uhd-images",
+"name": "uhd-images",
+"jobs": [
+"radio"
+],
+"does": "Various UHD Images",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.ettus.com",
+"plain": false
+},
+{
+"id": "undbx",
+"name": "undbx",
+"jobs": [
+"recover"
+],
+"does": "Tool to extract, recover and undelete e-mail messages from .dbx files",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/ZungBang/undbx",
+"plain": false
+},
+{
+"id": "unhide",
+"name": "unhide",
+"jobs": [
+"recover"
+],
+"does": "Forensic tool to find hidden processes and ports",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.unhide-forensics.info",
+"plain": false
+},
+{
+"id": "unicornscan",
+"name": "unicornscan",
+"jobs": [
+"network"
+],
+"does": "Userland distributed TCP/IP stack",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "http://www.unicornscan.org/",
+"plain": false
+},
+{
+"id": "uniscan",
+"name": "uniscan",
+"jobs": [
+"web"
+],
+"does": "LFI, RFI, and RCE vulnerability scanner",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sourceforge.net/projects/uniscan/",
+"plain": false
+},
+{
+"id": "unix-privesc-check",
+"name": "unix-privesc-check",
+"jobs": [
+"weak"
+],
+"does": "Script to check for simple privilege escalation vectors",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://pentestmonkey.net/tools/audit/unix-privesc-check",
+"plain": false
+},
+{
+"id": "upx-ucl",
+"name": "upx-ucl",
+"jobs": [
+"recover"
+],
+"does": "Efficient live-compressor for executables",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://upx.github.io/",
+"plain": false
+},
+{
+"id": "veil",
+"name": "veil",
+"jobs": [
+"after",
+"exploit"
+],
+"does": "Generates payloads to bypass anti-virus solutions",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/Veil-Framework/Veil",
+"plain": false
+},
+{
+"id": "vinetto",
+"name": "vinetto",
+"jobs": [
+"recover"
+],
+"does": "Forensics tool to examine Thumbs.db files",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/AtesComp/Vinetto",
+"plain": false
+},
+{
+"id": "voiphopper",
+"name": "voiphopper",
+"jobs": [
+"calls",
+"weak"
+],
+"does": "Runs a VLAN hop security test",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sourceforge.net/projects/voiphopper",
+"plain": false
+},
+{
+"id": "wafw00f",
+"name": "wafw00f",
+"jobs": [
+"network",
+"web"
+],
+"does": "Tells you whether a firewall is guarding a website.",
+"level": 1,
+"first": "wafw00f {url}",
+"start": "",
+"instead": [
+{
+"id": "whatweb",
+"why": "Shows the rest of what the site is built with."
+}
+],
+"home": "https://github.com/EnableSecurity/wafw00f",
+"plain": true
+},
+{
+"id": "wapiti",
+"name": "wapiti",
+"jobs": [
+"network",
+"web"
+],
+"does": "Web application vulnerability scanner",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://wapiti.sourceforge.net/",
+"plain": false
+},
+{
+"id": "watobo",
+"name": "watobo",
+"jobs": [
+"web"
+],
+"does": "Semi-automated web application scanner",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://sourceforge.net/projects/watobo/",
+"plain": false
+},
+{
+"id": "webacoo",
+"name": "webacoo",
+"jobs": [
+"after",
+"web"
+],
+"does": "Web backdoor cookie script kit",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/anestisb/WeBaCoo",
+"plain": false
+},
+{
+"id": "webscarab",
+"name": "webscarab",
+"jobs": [
+"web"
+],
+"does": "Web application review tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/OWASP/OWASP-WebScarab",
+"plain": false
+},
+{
+"id": "webshells",
+"name": "webshells",
+"jobs": [
+"web"
+],
+"does": "Collection of webshells",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.kali.org",
+"plain": false
+},
+{
+"id": "weevely",
+"name": "weevely",
+"jobs": [
+"after",
+"web"
+],
+"does": "Stealth tiny web shell",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/epinna/weevely3/",
+"plain": false
+},
+{
+"id": "wfuzz",
+"name": "Wfuzz",
+"jobs": [
+"web"
+],
+"does": "Tries many values in any part of a request.",
+"level": 3,
+"first": "wfuzz -w {list} {url}/FUZZ",
+"start": "",
+"instead": [
+{
+"id": "ffuf",
+"why": "Faster, and easier to read."
+}
+],
+"home": "http://www.edge-security.com/wfuzz.php",
+"plain": true
+},
+{
+"id": "whatweb",
+"name": "WhatWeb",
+"jobs": [
+"web"
+],
+"does": "Tells you what a website is built with.",
+"level": 1,
+"first": "whatweb {url}",
+"start": "web",
+"instead": [
+{
+"id": "httpx-toolkit",
+"why": "Better for a long list of sites."
+}
+],
+"home": "https://github.com/urbanadventurer/WhatWeb",
+"plain": true
+},
+{
+"id": "wifi-honey",
+"name": "wifi-honey",
+"jobs": [
+"wifi",
+"traffic"
+],
+"does": "Wi-Fi honeypot",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.digininja.org/projects/wifi_honey.php",
+"plain": false
+},
+{
+"id": "wifite",
+"name": "Wifite",
+"jobs": [
+"wifi"
+],
+"does": "Tests your own Wi-Fi with the usual steps, one after another.",
+"level": 2,
+"first": "sudo wifite",
+"start": "",
+"instead": [
+{
+"id": "aircrack-ng",
+"why": "The steps themselves, if you want to learn them."
+}
+],
+"home": "https://github.com/kimocoder/wifite2",
+"plain": true
+},
+{
+"id": "windows-privesc-check",
+"name": "windows-privesc-check",
+"jobs": [
+"after"
+],
+"does": "Windows privilege escalation checking tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://pentestmonkey.net/tools/windows-privesc-check",
+"plain": false
+},
+{
+"id": "winregfs",
+"name": "winregfs",
+"jobs": [
+"recover"
+],
+"does": "Windows registry FUSE filesystem",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://codeberg.org/jbruchon/winregfs",
+"plain": false
+},
+{
+"id": "wireshark",
+"name": "Wireshark",
+"jobs": [
+"recover",
+"traffic",
+"calls",
+"web",
+"wifi"
+],
+"does": "Records network traffic and lets you read every message in it.",
+"level": 1,
+"first": "wireshark",
+"start": "traffic",
+"instead": [
+{
+"id": "tshark",
+"why": "The same engine, in the terminal."
+}
+],
+"home": "https://www.wireshark.org/",
+"plain": true
+},
+{
+"id": "witnessme",
+"name": "witnessme",
+"jobs": [
+"network"
+],
+"does": "Web Inventory tool",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/byt3bl33d3r/WitnessMe",
+"plain": false
+},
+{
+"id": "wordlists",
+"name": "wordlists",
+"jobs": [
+"passwords"
+],
+"does": "Contains the rockyou wordlist",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.kali.org",
+"plain": false
+},
+{
+"id": "xmount",
+"name": "xmount",
+"jobs": [
+"recover"
+],
+"does": "Tool for crossmounting between disk image formats",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.sits.lu/xmount",
+"plain": false
+},
+{
+"id": "xplico",
+"name": "xplico",
+"jobs": [
+"recover"
+],
+"does": "Network Forensic Analysis Tool (NFAT)",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://www.xplico.org",
+"plain": false
+},
+{
+"id": "xsser",
+"name": "xsser",
+"jobs": [
+"web"
+],
+"does": "XSS testing framework",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://xsser.03c8.net/",
+"plain": false
+},
+{
+"id": "yara",
+"name": "YARA",
+"jobs": [
+"recover"
+],
+"does": "Finds files that match a pattern you describe.",
+"level": 3,
+"first": "yara {file} {folder}",
+"start": "",
+"instead": [
+{
+"id": "clamav",
+"why": "Looks for known viruses without writing a pattern."
+}
+],
+"home": "https://virustotal.github.io/yara/",
+"plain": true
+},
+{
+"id": "yersinia",
+"name": "yersinia",
+"jobs": [
+"weak"
+],
+"does": "Network vulnerabilities check software",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://github.com/tomac/yersinia",
+"plain": false
+},
+{
+"id": "zaproxy",
+"name": "ZAP",
+"jobs": [
+"network",
+"web"
+],
+"does": "Sits between your browser and the site, and notes weak spots as you click.",
+"level": 1,
+"first": "zaproxy",
+"start": "",
+"instead": [
+{
+"id": "burpsuite",
+"why": "What most professionals use. Harder to start with."
+}
+],
+"home": "https://github.com/zaproxy/zaproxy",
+"plain": true
+},
+{
+"id": "zenmap",
+"name": "zenmap",
+"jobs": [
+"network"
+],
+"does": "The Network Mapper Front End",
+"level": 0,
+"first": "",
+"start": "",
+"instead": [],
+"home": "https://nmap.org/",
+"plain": false
+}
+]
+}

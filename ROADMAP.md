@@ -1,0 +1,228 @@
+# Roadmap
+
+Written by `handover/state.py`. Do not edit by hand. The same data drives the roadmap page on the website.
+
+Built means the code is in. Tested comes at the end, for everything at once.
+
+## The desk: 0 of 65 built
+
+### M0 Open the repo (0 of 2)
+
+A public home for the code, and an address for this page.
+
+| Item | State | Note |
+|---|---|---|
+| M0-01 The public repository | Planned |  |
+| M0-02 The website goes live | Planned |  |
+
+### M1 The website (0 of 9)
+
+Landing page, this roadmap, downloads, manual and the tool finder.
+
+| Item | State | Note |
+|---|---|---|
+| M1-01 Landing page, first half | Planned |  |
+| M1-02 Landing page, second half | Planned |  |
+| M1-03 Landing page, the rest | Planned |  |
+| M1-04 Roadmap page | Planned |  |
+| M1-05 Download page | Planned |  |
+| M1-06 Toolbox page | Planned |  |
+| M1-07 Manual and the first pages | Planned |  |
+| M1-08 Every page on a phone | Planned |  |
+| M1-09 Finishing touches | Planned |  |
+
+### M2 The core (0 of 6)
+
+The parts under the desk that everything else uses.
+
+| Item | State | Note |
+|---|---|---|
+| M2-01 Project layout and installer | Planned |  |
+| M2-02 One list of settings and commands | Planned |  |
+| M2-03 The desk command | Planned |  |
+| M2-04 The background service | Planned |  |
+| M2-05 Commands land in the terminal, never run | Planned |  |
+| M2-06 Finished text into any app | Planned |  |
+
+### M3 The look (0 of 7)
+
+Four themes, the bar, the dock, window buttons, login and wallpaper.
+
+| Item | State | Note |
+|---|---|---|
+| M3-01 Four themes from one colour file | Planned |  |
+| M3-02 Top bar and dock | Planned |  |
+| M3-03 Window buttons and corners | Planned |  |
+| M3-04 App icons | Planned |  |
+| M3-05 Login, lock and start-up screens | Planned |  |
+| M3-06 A wallpaper from your own stick | Planned |  |
+| M3-07 One switch repaints everything | Planned |  |
+
+### M4 Every day (0 of 8)
+
+What you touch all day.
+
+| Item | State | Note |
+|---|---|---|
+| M4-01 Shared window parts | Planned |  |
+| M4-02 Launcher that understands plain words | Planned |  |
+| M4-03 Control centre | Planned |  |
+| M4-04 X-ray | Planned |  |
+| M4-05 Clipboard in the bar | Planned |  |
+| M4-06 One key arranges the windows | Planned |  |
+| M4-07 Capture | Planned |  |
+| M4-08 Connections that come back | Planned |  |
+
+### M5 Learning (0 of 6)
+
+Find a tool, understand it, then use it without help.
+
+| Item | State | Note |
+|---|---|---|
+| M5-01 Plain words for every tool | Planned |  |
+| M5-02 The Toolbox app | Planned |  |
+| M5-03 Cheat-sheet that follows the terminal | Planned |  |
+| M5-04 Recipe cards | Planned |  |
+| M5-05 The first learning path | Planned |  |
+| M5-06 Practice sites on the stick | Planned |  |
+
+### M6 Built-in apps (0 of 5)
+
+Notes, client workspaces, speech, and your setup in one file.
+
+| Item | State | Note |
+|---|---|---|
+| M6-01 Slate, your notes | Planned |  |
+| M6-02 Ingle, one workspace per client | Planned |  |
+| M6-03 SayDraft runs on Linux | Planned |  |
+| M6-04 Hold a key and talk | Planned |  |
+| M6-05 Loadouts | Planned |  |
+
+### M7 The phone, from the desk (0 of 6)
+
+Pairing, files, the microphone and a word when something new appears.
+
+| Item | State | Note |
+|---|---|---|
+| M7-01 One link over Wi-Fi and Bluetooth | Planned |  |
+| M7-02 The phone panel | Planned |  |
+| M7-03 Arrivals | Planned |  |
+| M7-04 The phone as a microphone | Planned |  |
+| M7-05 Quick commands | Planned |  |
+| M7-06 A new device joined | Planned |  |
+
+### M8 The stick (0 of 7)
+
+Everything above, on one USB stick that starts any PC.
+
+| Item | State | Note |
+|---|---|---|
+| M8-01 Packages | Planned |  |
+| M8-02 An image with every Kali tool | Planned |  |
+| M8-03 Three ways to start | Planned |  |
+| M8-04 Save your work, locked | Planned |  |
+| M8-05 Your first ten minutes | Planned |  |
+| M8-06 The manual, offline | Planned |  |
+| M8-07 Signed downloads | Planned |  |
+
+### M9 Test and fix (0 of 9)
+
+Nothing was tested on the way here. All of it happens now.
+
+| Item | State | Note |
+|---|---|---|
+| M9-01 The website, everywhere | Planned |  |
+| M9-02 The desk on real Kali | Planned |  |
+| M9-03 Every theme, every screen | Planned |  |
+| M9-04 Bangla and English into every app | Planned |  |
+| M9-05 Phone and desk together | Planned |  |
+| M9-06 Memory and battery | Planned |  |
+| M9-07 Security review | Planned |  |
+| M9-08 Three real computers | Planned |  |
+| M9-09 The first build | Planned |  |
+
+### Later, the desk
+
+- **Recipes that run, with undo** (L01). Explaining a command is easy. Promising to undo one is not. It waits until it can be tested properly.
+- **Watch, by behaviour** (L02). The desk first tells you a new device joined. Learning what is normal for it comes after.
+- **The phone as the only screen** (L03). For the day no monitor is near. It needs a graphics session of its own.
+- **Any phone keyboard, live in any app** (L04). Today text goes across as finished words. Live typing needs changes inside KDE.
+- **A start menu that remembers** (L05). Today it offers the three choices each time.
+- **A notebook that fills itself** (L06). Commands and results written into Slate as you work.
+- **Screenshots that hide secrets** (L07). Finds addresses and names, and covers them with solid blocks.
+- **Learning paths for every field** (L08). Web apps is first. The others follow the same shape.
+- **X-ray inside every real menu** (L09). Today it opens beside the menu. Inside it means changing other people's apps.
+- **Browse the desk from the phone** (L10). Today files are sent. Looking through folders needs a secure file service on the desk.
+
+## Phone app: 0 of 23 built
+
+### A1 Pairing (0 of 5)
+
+Find the desk, check the code, stay connected.
+
+| Item | State | Note |
+|---|---|---|
+| A1-01 The app and its look | Planned |  |
+| A1-02 Link over Wi-Fi | Planned |  |
+| A1-03 Find my desk | Planned |  |
+| A1-04 Link over Bluetooth | Planned |  |
+| A1-05 Stay connected | Planned |  |
+
+### A2 Trackpad and typing (0 of 4)
+
+Control the desk from the sofa.
+
+| Item | State | Note |
+|---|---|---|
+| A2-01 Trackpad | Planned |  |
+| A2-02 Type a finished sentence | Planned |  |
+| A2-03 Keys you don't have on a phone | Planned |  |
+| A2-04 Works before the desk is awake | Planned |  |
+
+### A3 Files (0 of 3)
+
+Send, receive, and keep a copy in both places.
+
+| Item | State | Note |
+|---|---|---|
+| A3-01 Send to the desk | Planned |  |
+| A3-02 Receive from the desk | Planned |  |
+| A3-03 Arrivals | Planned |  |
+
+### A4 Speaking and answering (0 of 3)
+
+Talk to the desk, and hear from it.
+
+| Item | State | Note |
+|---|---|---|
+| A4-01 Hold to talk | Planned |  |
+| A4-02 Notices from the desk | Planned |  |
+| A4-03 Quick commands | Planned |  |
+
+### A5 Finish (0 of 4)
+
+The parts that make it feel done.
+
+| Item | State | Note |
+|---|---|---|
+| A5-01 Larger text with two fingers | Planned |  |
+| A5-02 Settings and paired desks | Planned |  |
+| A5-03 Bangla and English | Planned |  |
+| A5-04 A file you can install | Planned |  |
+
+### A6 Test and fix (0 of 4)
+
+Nothing was tested on the way here. All of it happens now.
+
+| Item | State | Note |
+|---|---|---|
+| A6-01 Three phones, two Android versions | Planned |  |
+| A6-02 Every keyboard we promise | Planned |  |
+| A6-03 Large files and lost connections | Planned |  |
+| A6-04 Permissions and privacy | Planned |  |
+
+### Later, phone app
+
+- **See the desk on the phone** (P01). For emergencies with no monitor near. It depends on the desk doing its part first.
+- **Full screen and pinch to zoom the desk** (P02). Comes with seeing the desk.
+- **Unlock the desk from the phone** (P03). Needs a careful security design before any code.

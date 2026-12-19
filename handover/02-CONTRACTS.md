@@ -1,0 +1,180 @@
+# Contracts
+
+Names and shapes that more than one part uses. Don't rename. Add new ones here in the same push.
+
+## Names
+
+| Thing | Name |
+|---|---|
+| Python package | `tigershell`, in `desk/tigershell/` |
+| Command | `desk` (entry point `tigershell.cli:main`) |
+| Background service | `tigershell.service_main`, run by the user unit `app-io.github.tanzir71.tigershell.service` (this exact pattern lets the desktop give it permissions) |
+| Window host | `tigershell.ui_main`, unit `app-io.github.tanzir71.tigershell.ui.service` |
+| D-Bus name | `io.github.tanzir71.TigerShell`, object `/io/github/tanzir71/TigerShell`, session bus |
+| Plasma widgets | `io.github.tanzir71.tigershell.<name>`: `island`, `xray`, `stick`, `control` |
+| Theme ids | `monsoon`, `padma`, `jonaki`, `neel`. Plasma names: `TigerMonsoon` and so on |
+| Installed files | `/usr/lib/tigershell/` (Python, QML), `/usr/share/tigershell/` (data) |
+| Your files | `~/.config/tigershell/` settings, `~/.local/share/tigershell/` state, `$XDG_RUNTIME_DIR/tigershell/` short-lived |
+| Packages | `tiger-shell` (pulls in all), `tiger-shell-core`, `-look`, `-learn`, `-phone`, `-apps` |
+
+In code, find data with `tigershell.paths`: it returns the installed folder, or the repository folders when run from a checkout. Never hard-code either.
+
+## The list of controls: `desk/registry/controls.yaml`
+
+Everything a person can switch or run is one entry. The control centre, launcher, X-ray, phone commands and `desk` all read it. Nothing on screen may run a system command that is not in here.
+
+```yaml
+- id: wifi                      # dotted, lower case, never reused
+  title: Wi-Fi                  # what the control centre shows
+  words: [wireless, internet]   # what people might type
+  kind: switch                  # switch | range | choice | action
+  get: "nmcli radio wifi"       # prints the current value
+  on_value: enabled             # switch: the text in get that means on
+  set: "nmcli radio wifi {value}"
+  values: {"on": "on", "off": "off"}  # switch: what {value} becomes. Keep the quotes: bare on and off are true and false in YAML
+  undo: "nmcli radio wifi {before}"
+  explain: "Turns the wireless radio on or off. Saved networks stay saved."
+  touches: This computer        # what it changes, in plain words
+  admin: false                  # true shows a lock and asks for the password
+```
+
+An `on_value` that starts with `!` means on when that text is absent. `{before}` is whatever would restore the state `get` reported, in the same form as `{value}`. `range` adds `min`, `max`, `step`, `unit`. `choice` adds `options: [{id, title}]`. `action` has only `set`. Placeholders are always in braces. Values are passed as separate arguments, never pasted into a shell string. A command starting with `desk ` is run inside the service.
+
+## The `desk` command
+
+```
+desk                         short help
+desk list [words]            controls that match
+desk get ID | desk set ID VALUE | desk undo
+desk why ID                  the command, what it touches, how to undo it
+desk find "plain words"      same answer as the launcher
+desk tool NAME               what it does, first command, what else does the job
+desk put "command line"      place it in the terminal in front, without running it
+desk type "text" [--terminal] put finished text into the app in front
+desk theme [ID]              show or change
+desk wallpaper [ID | mine]
+desk phone list | pair | send FILE... | ring | forget
+desk arrivals | desk networks | desk devices
+desk loadout show | save FILE | check FILE | use FILE
+desk stick | desk stick setup
+desk setup [--undo]            turn the desk on for this user, or go back to stock Kali
+desk ui toggle launcher|toolbox|cheats|control|capture|phone|connections|look|arrivals
+desk xray on|off
+```
+
+Every command takes `--json`. Output for people by default. Exit codes: 0 done, 1 could not, 2 wrong use, 3 needs admin, 4 not available here. Errors say what happened and what to do next.
+
+## The service, over D-Bus
+
+Interface `io.github.tanzir71.TigerShell.Desk`. Anything richer than a word is a JSON string, so QML stays simple.
+
+| Method | In | Out |
+|---|---|---|
+| `List` | words `s` | controls `s` (JSON) |
+| `Get` | id `s` | `{value, text}` |
+| `Set` | id `s`, value `s` | `{ok, message, undo}` |
+| `Undo` | | `{ok, message}` |
+| `Why` | id `s` | `{command, explain, touches, undo, admin}` |
+| `Find` | query `s` | results, see below |
+| `Open` | result id `s`, action `s` | `{ok, message}` |
+| `Put` | line `s` | `{ok, message}` |
+| `Type` | text `s`, terminal `b` | `{ok, message}` |
+| `State` | area `s` | JSON for one area: `clips`, `xray`, `phone`, `arrivals`, `networks`, `devices`, `stick`, `look`, `front` |
+| `Act` | area `s`, action `s`, args `s` (JSON) | `{ok, message}` |
+| `Toggle` | window `s` | |
+
+| Signal | Meaning |
+|---|---|
+| `Changed(area s)` | Ask `State` again |
+| `Notice(json s)` | Something to tell the person: `{id, area, title, text, actions: [{id, title}]}` |
+| `ShowWindow(window s)` | The window host shows or hides it |
+
+The service only listens on the session bus. It has no network port of its own.
+
+## Search results
+
+```json
+{"id": "tool:nmap", "kind": "Tool", "title": "nmap", "text": "Who is on this network",
+ "icon": "tool", "score": 0.92,
+ "preview": {"command": "nmap -sn 192.168.1.0/24", "explain": [["-sn", "Only look, don't test doors"]],
+             "reads": "Your network", "changes": "Nothing", "time": "About 3 s", "admin": false},
+ "actions": [{"id": "put", "title": "Put in Terminal"}, {"id": "learn", "title": "Learn it"}]}
+```
+
+Kinds, in the order they win a tie: `Recipe`, `Tool`, `App`, `Setting`, `Cheat-sheet`, `Sheet`, `File`. Best match first, then groups of at most four.
+
+## Terminal
+
+Lines are never typed or run by a program. Each shell started in our terminal loads `desk/shell/tiger.zsh`, which:
+
+1. writes its process id and folder to `$XDG_RUNTIME_DIR/tigershell/shells/<pid>`, and removes it on exit
+2. on signal `USR1`, reads `$XDG_RUNTIME_DIR/tigershell/line` into the editing buffer with the cursor at the end, and deletes the file
+3. writes the first word being typed to `$XDG_RUNTIME_DIR/tigershell/typing`, only when that word changes
+
+`Put` finds the newest shell whose window is in front, writes the file with mode 600, and sends the signal. No shell open? It opens Konsole and waits up to three seconds.
+
+## Finished text
+
+`Type` keeps the old clipboard, sets the new text with `wl-copy`, presses paste, and puts the old clipboard back after one second. Paste is Ctrl+V, or Ctrl+Shift+V when the app in front is a terminal. Keys go through the desktop's remote-desktop portal (`org.freedesktop.portal.RemoteDesktop`, keyboard only, `persist_mode` 2, restore token kept in the state folder). Text marked secret by a password manager is never stored.
+
+## Recipe cards: `desk/registry/recipes/*.yaml`
+
+```yaml
+id: map-my-network
+title: Map my network
+group: On my network
+asks: Asks every address on your network if anyone is home, then lists who answers.
+needs: {network: "the network you are on"}
+command: "nmap -sn {network}"
+parts: [["nmap", "The tool that asks"], ["-sn", "Only look. Don't test any doors"], ["{network}", "Every address on your network"]]
+touches: Your network
+changes: Nothing
+time: About 3 s
+admin: false
+mine_only: true        # shown only for networks marked as yours
+next: [see-what-a-device-offers]
+```
+
+Cards explain and place the line. They have no Run button in this version.
+
+## Learning path: `desk/registry/paths/*.yaml`
+
+`{id, title, line, steps: [{id, title, tool, goal, where, guided, gaps, check, next_hint}]}`. `guided` is the full line. `gaps` is the same line with `____`. `check` is a list of words that must be in the person's own line. Progress is `~/.local/share/tigershell/learned.json`: `{step_id: {times_alone: 2, last: "2027-01-14"}}`. Twice alone counts as known.
+
+## Loadout: one TOML file
+
+```toml
+tiger_shell = 1
+[look]
+theme = "monsoon"
+wallpaper = "mine"
+[dock]
+apps = ["files", "browser", "terminal", "toolbox", "wireshark", "burpsuite", "watch", "ingle", "slate", "vault", "phone"]
+[keys]
+launcher = "Meta+Space"
+[controls]
+"sound.mic" = "off"
+[arrivals]
+rules = [{when = "a photo or PDF", lands = "phone", do = "keep a copy on the stick"}]
+[learned]
+"web-apps/see-what-a-page-sends" = 2
+```
+
+Only these tables. Unknown keys are refused with their name. It never holds a password, a key or a command.
+
+## Website data
+
+| File | Read by | Written by |
+|---|---|---|
+| `docs/data/roadmap.json` | Roadmap page, chips | `handover/state.py` only |
+| `docs/data/android.json` | Roadmap page, chips | The phone agent, through `state.py --track phone` |
+| `docs/data/tools.json` | Toolbox page, Toolbox app, launcher | M5-01, by hand |
+| `docs/data/manual.json` | Manual page, search | Whoever writes a page. Set `written: true` |
+| `docs/data/release.json` | Download page, main buttons | M8-07 |
+| `docs/data/android-release.json` | Download page | The phone agent, A5-04 |
+
+A chip on a page: `<span data-feature="xray"></span>`. Feature words: `xray toolbox watch shortcut reports ingle phone connections arrivals look loadouts`.
+
+## Tools: `docs/data/tools.json`
+
+`{id, name, jobs[], does, level 0-3, first, start, instead: [{id, why}], home, plain}`. `id` is the Kali package. `does` is one plain sentence. `first` is the first command worth running, with placeholders from `fill`. `start` names the one job where this is the tool to begin with. `plain: false` means the sentence is still Kali's own and needs rewriting. Each job has exactly one `start`.

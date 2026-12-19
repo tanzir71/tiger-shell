@@ -1,0 +1,271 @@
+{
+ "schema": 1,
+ "chapters": [
+  {
+   "id": "start",
+   "title": "Start here",
+   "summary": "From an empty stick to a working desk.",
+   "pages": [
+    {
+     "slug": "make-the-stick",
+     "title": "Make the stick",
+     "summary": "Check the file, copy it, start from it.",
+     "item": "M1-07",
+     "written": false
+    },
+    {
+     "slug": "first-ten-minutes",
+     "title": "Your first ten minutes",
+     "summary": "Language, keyboard, passphrase, phone.",
+     "item": "M8-05",
+     "written": false
+    },
+    {
+     "slug": "three-ways-to-start",
+     "title": "Three ways to start",
+     "summary": "My desk, leave no trace, or touch nothing.",
+     "item": "M8-03",
+     "written": false
+    },
+    {
+     "slug": "save-your-work",
+     "title": "Save your work on the stick",
+     "summary": "An encrypted place for your files, and how to copy it.",
+     "item": "M8-04",
+     "written": false
+    }
+   ]
+  },
+  {
+   "id": "desk",
+   "title": "The desk",
+   "summary": "The parts you use all day.",
+   "pages": [
+    {
+     "slug": "bar-and-dock",
+     "title": "The bar and the dock",
+     "summary": "What every item is for.",
+     "item": "M3-02",
+     "written": false
+    },
+    {
+     "slug": "launcher",
+     "title": "The launcher",
+     "summary": "Find anything by saying what you want.",
+     "item": "M4-02",
+     "written": false
+    },
+    {
+     "slug": "x-ray",
+     "title": "X-ray",
+     "summary": "See the command behind what you click.",
+     "item": "M4-04",
+     "written": false
+    },
+    {
+     "slug": "control-centre",
+     "title": "Control centre",
+     "summary": "Wi-Fi, sound, privacy and power.",
+     "item": "M4-03",
+     "written": false
+    },
+    {
+     "slug": "themes",
+     "title": "Themes and wallpaper",
+     "summary": "Four themes, and a picture from your own stick.",
+     "item": "M3-07",
+     "written": false
+    },
+    {
+     "slug": "windows",
+     "title": "Arrange windows",
+     "summary": "One key, and back again.",
+     "item": "M4-06",
+     "written": false
+    },
+    {
+     "slug": "keys",
+     "title": "Every key",
+     "summary": "The whole list on one page.",
+     "item": "M4-06",
+     "written": false
+    }
+   ]
+  },
+  {
+   "id": "learn",
+   "title": "Learn the tools",
+   "summary": "For people who have never used Kali.",
+   "pages": [
+    {
+     "slug": "find-a-tool",
+     "title": "Find a tool by what it does",
+     "summary": "Search, compare, start.",
+     "item": "M5-02",
+     "written": false
+    },
+    {
+     "slug": "recipe-cards",
+     "title": "Read a recipe card",
+     "summary": "What each part of a command means.",
+     "item": "M5-04",
+     "written": false
+    },
+    {
+     "slug": "cheat-sheet",
+     "title": "The cheat-sheet",
+     "summary": "Keys and commands for what you are typing.",
+     "item": "M5-03",
+     "written": false
+    },
+    {
+     "slug": "web-apps-path",
+     "title": "Web apps, step by step",
+     "summary": "Eight steps, from a first look to a report.",
+     "item": "M5-05",
+     "written": false
+    },
+    {
+     "slug": "practice",
+     "title": "Practise where it is safe",
+     "summary": "Sites broken on purpose, on your own stick.",
+     "item": "M5-06",
+     "written": false
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "title": "Phone and connections",
+   "summary": "Trackpad, typing, files, Wi-Fi.",
+   "pages": [
+    {
+     "slug": "connect-your-phone",
+     "title": "Connect your phone",
+     "summary": "One pairing, over Wi-Fi and Bluetooth.",
+     "item": "M7-02",
+     "written": false
+    },
+    {
+     "slug": "type-in-bangla",
+     "title": "Type in Bangla",
+     "summary": "From the phone, or on the desk.",
+     "item": "M2-06",
+     "written": false
+    },
+    {
+     "slug": "arrivals",
+     "title": "Files that live in both places",
+     "summary": "What arrives, where it is, and rules.",
+     "item": "M7-03",
+     "written": false
+    },
+    {
+     "slug": "networks",
+     "title": "Networks the desk remembers",
+     "summary": "And what happens on a strange router.",
+     "item": "M4-08",
+     "written": false
+    },
+    {
+     "slug": "new-devices",
+     "title": "When a new device joins",
+     "summary": "What the notice means, and what to do.",
+     "item": "M7-06",
+     "written": false
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "title": "Built-in apps",
+   "summary": "Clipboard, notes, workspaces, speech.",
+   "pages": [
+    {
+     "slug": "clipboard",
+     "title": "The clipboard in the bar",
+     "summary": "Find, pin and paste what you copied.",
+     "item": "M4-05",
+     "written": false
+    },
+    {
+     "slug": "slate",
+     "title": "Slate, your notes",
+     "summary": "Plain Markdown files, on the stick.",
+     "item": "M6-01",
+     "written": false
+    },
+    {
+     "slug": "ingle",
+     "title": "Ingle, one workspace per client",
+     "summary": "Accounts that never mix.",
+     "item": "M6-02",
+     "written": false
+    },
+    {
+     "slug": "saydraft",
+     "title": "SayDraft, speak to type",
+     "summary": "Hold a key and talk, in Bangla or English.",
+     "item": "M6-04",
+     "written": false
+    },
+    {
+     "slug": "capture",
+     "title": "Capture",
+     "summary": "Pictures, recordings, and text from an image.",
+     "item": "M4-07",
+     "written": false
+    },
+    {
+     "slug": "loadouts",
+     "title": "Loadouts",
+     "summary": "Your whole setup in one file.",
+     "item": "M6-05",
+     "written": false
+    },
+    {
+     "slug": "desk-command",
+     "title": "The desk command",
+     "summary": "Everything above, from the terminal.",
+     "item": "M2-03",
+     "written": false
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Rules and safety",
+   "summary": "What is allowed, and what we promise.",
+   "pages": [
+    {
+     "slug": "permission",
+     "title": "Only test what you may test",
+     "summary": "Where the line is, and what to get in writing.",
+     "item": "M1-07",
+     "written": false
+    },
+    {
+     "slug": "security",
+     "title": "Security",
+     "summary": "Checking a download, reporting a problem, what is stored.",
+     "item": "M1-07",
+     "written": false
+    },
+    {
+     "slug": "trademarks",
+     "title": "Trademark notes",
+     "summary": "Whose names are whose.",
+     "item": "M1-07",
+     "written": false
+    },
+    {
+     "slug": "how-it-is-built",
+     "title": "How this is built",
+     "summary": "By agents, in the open, from a public plan.",
+     "item": "M1-07",
+     "written": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+# Later
+
+Good ideas, designed, and **not to be built yet**. Each is hard to do well, and each was rated high effort. If your item touches one, leave a clean place for it and stop there.
+
+| Id | Idea | Why it waits | What this version does instead |
+|---|---|---|---|
+| L01 | Recipes that run, with undo | Undo has to be true. That needs scope checks, real tests and a signed recipe format | M5-04: cards explain, then place the line in the terminal |
+| L02 | Watch, by behaviour | Learning what is normal takes weeks of real data and a way to avoid false alarms | M7-06: says when a new device joins your own network |
+| L03 | The phone as the only screen | Needs a graphics session with no monitor, and a fast picture link. ExtraMonitor's engine is the likely start | Nothing |
+| L04 | Any phone keyboard, live in any app | KDE Connect's newer code has a direct text path. Kali's version does not yet | A2-02: finished text, sent whole |
+| L05 | A start menu that remembers | The menu runs before the disk is unlocked, so it has nowhere safe to write | M8-03: three choices every time |
+| L06 | A notebook that fills itself | Needs to read every command and result without catching passwords | M6-01: Slate, themed and ready |
+| L07 | Screenshots that hide secrets | Missing one secret is worse than not offering. Needs a tested set | M4-07: capture, record, read text |
+| L08 | Learning paths for every field | Each path is weeks of writing and checking | M5-05: web apps, all eight steps |
+| L09 | X-ray inside every real menu | Means changing other people's apps | M4-04: a panel beside the menu |
+| L10 | Browse the desk from the phone | Needs a file service on the desk that strangers can't reach | M7-03: files are sent, both ways |
+
+Want to start one? Don't. Ask the owner to move it into `docs/data/roadmap.json` first.
