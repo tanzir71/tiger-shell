@@ -8,6 +8,7 @@
 #     -v "${PWD}/tests:/src/tests:ro" -v "${PWD}/tests/session-qa.sh:/session.sh:ro" \
 #     -v "${PWD}/tests/desk-shots.sh:/panel.sh:ro" -v "${PWD}/tests/type-qa.sh:/integration.sh:ro" \
 #     tiger-qa:editors bash /panel.sh
+# Add -e TYPE_APPS="kate code" to try some of konsole, kate, firefox and code.
 set -u
 cd /src/desk
 function desk { python3 -Es -m tigershell.cli "$@"; }
@@ -16,6 +17,7 @@ LINES=("আমি আজ বাড়ি থেকে কাজ করছি, �
 OLD="Copied earlier: ক্ষমা 42"
 work=$(mktemp -d)
 checks=0
+function wanted { [[ " ${TYPE_APPS:-konsole kate firefox code} " == *" $1 "* ]]; }
 failures=0
 
 # On the stick systemd names the service to the portal (app-io.github.tanzir71.tigershell.service). This
@@ -108,21 +110,28 @@ function feed {
 }
 
 # Konsole: cat reads each paste as it arrives, without waiting for Enter.
-konsole --separate -e bash -c "stty -icanon -echo; exec cat > $work/konsole.txt" >/tmp/konsole.log 2>&1 &
-wait_for konsole && feed Konsole konsole "cat $work/konsole.txt"
+if wanted konsole; then
+    konsole --separate -e bash -c "stty -icanon -echo; exec cat > $work/konsole.txt" >/tmp/konsole.log 2>&1 &
+    wait_for konsole && feed Konsole konsole "cat $work/konsole.txt"
+fi
 
-# Kate saves through its own menu action over D-Bus before each read.
+# Kate saves through its own Save All action over D-Bus before each read. Save on its own belongs to the
+# editor view, which the main window does not publish.
 : > "$work/kate.txt"
-kate -n "$work/kate.txt" >/tmp/kate.log 2>&1 &
-kate=$!
+kate=0
 function kate_text {
-    local window
-    window=$(qdbus6 "org.kde.kate-$kate" 2>/dev/null | grep -m1 -E '/MainWindow_1$|/kate/.*MainWindow')
-    qdbus6 "org.kde.kate-$kate" "$window" org.kde.KMainWindow.activateAction file_save >/dev/null 2>&1
+    local name="org.kde.kate-$kate"
+    qdbus6 "$name" /kate/MainWindow_1/actions/file_save_all trigger >/dev/null 2>&1 \
+        || qdbus6 "$name" /kate/MainWindow_1 org.kde.KMainWindow.activateAction file_save_all >/dev/null 2>&1 \
+        || echo "Kate's Save All is not on D-Bus" >&2
     sleep .8
     cat "$work/kate.txt"
 }
-wait_for kate && feed Kate kate kate_text
+if wanted kate; then
+    kate -n "$work/kate.txt" >/tmp/kate.log 2>&1 &
+    kate=$!
+    wait_for kate && feed Kate kate kate_text
+fi
 
 # Firefox shows the text area's words in the window title.
 mkdir -p "$work/firefox"
@@ -133,12 +142,17 @@ printf '%s\n' 'user_pref("browser.shell.checkDefaultBrowser", false);' \
     'user_pref("toolkit.telemetry.reportingpolicy.firstRun", false);' > "$work/firefox/user.js"
 printf '%s' '<!doctype html><meta charset="utf-8"><title>-</title><textarea autofocus' \
     ' oninput="document.title = &quot;T:&quot; + this.value"></textarea>' > "$work/type.html"
-MOZ_ENABLE_WAYLAND=1 firefox --no-remote --profile "$work/firefox" "file://$work/type.html" >/tmp/firefox.log 2>&1 &
 function firefox_text { caption firefox | sed -e 's/^T://' -e 's/ [—-] [^—-]*$//'; }
-wait_for firefox && sleep 4 && feed Firefox firefox firefox_text
+if wanted firefox; then
+    MOZ_ENABLE_WAYLAND=1 firefox --no-remote --profile "$work/firefox" "file://$work/type.html" \
+        >/tmp/firefox.log 2>&1 &
+    wait_for firefox && sleep 4 && feed Firefox firefox firefox_text
+fi
 
 # VS Code saves by itself 200 ms after each change.
-if command -v code >/dev/null; then
+if ! wanted code; then
+    :
+elif command -v code >/dev/null; then
     mkdir -p "$work/code/User"
     printf '%s\n' '{"files.autoSave": "afterDelay", "files.autoSaveDelay": 200, "files.insertFinalNewline": false,' \
         '"workbench.startupEditor": "none", "security.workspace.trust.enabled": false,' \

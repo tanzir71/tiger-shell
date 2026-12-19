@@ -134,7 +134,7 @@ Nothing was tested on the way here. All of it happens now.
 | M9-01 The website, everywhere | Tested | Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali. |
 | M9-02 The desk on real Kali | Built | Tested on Kali with Plasma: install, every key and window, setup undo that brings back your colours and wallpaper, and a clean uninstall |
 | M9-03 Every theme, every screen | Built | Every desk window checked in all four themes at 1280 by 720, 1920 by 1080 and 150% text, and every screen compared with its picture. The launcher now shows its search results, Copy buttons and pasting finished words no longer time out, and the dock, popups, control centre, login and start menu sit closer to the pictures. What is left is listed in issues #24 to #31. |
-| M9-04 Bangla and English into every app | Planned |  |
+| M9-04 Bangla and English into every app | Building now | Typing test written (tests/type-qa.sh, tests/type-clip.py) and passing 24 of 24: Bangla, English and mixed lines into Konsole, Kate, Firefox and VS Code from desk type and from a Nabbit clip, old clipboard back each time. Results and how to run in tests/TYPING.md. Next: Slate and Ingle packages (being built with tools/slate and tools/ingle in tigershell-packages:all), add them to the test, then ship. |
 | M9-05 Phone and desk together | Planned |  |
 | M9-06 Memory and battery | Planned |  |
 | M9-07 Security review | Planned |  |
