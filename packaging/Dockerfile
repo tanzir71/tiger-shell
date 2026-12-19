@@ -18,6 +18,12 @@ ARG BUILD_UID=1000
 RUN useradd -m -u "$BUILD_UID" -s /bin/bash builder
 WORKDIR /home/builder
 
+FROM desk AS live
+RUN apt-get install -y --no-install-recommends live-build=1:20250814+kali4 debootstrap=1.0.145 \
+      kali-archive-keyring=2025.3 apt-utils wget xorriso grub2-common=2.14-5+kali1 \
+      rsync file bzip2 && test -x /usr/bin/grub-mkfont
+WORKDIR /build
+
 FROM desk AS all
 RUN apt-get install -y --no-install-recommends qt6-connectivity-dev python3.13-venv \
       cargo rustc nodejs libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev \

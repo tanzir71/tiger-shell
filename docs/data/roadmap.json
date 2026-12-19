@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T16:55Z",
+ "updated": "2026-12-19T16:58Z",
  "milestones": [
   {
    "id": "M0",
@@ -745,11 +745,11 @@
      "feature": [
       "toolbox"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Pin the Kali snapshot and add the live image recipe with every Kali tool. The ISO has not been built yet.",
+     "started": "2026-12-19T16:55Z",
+     "finished": "2026-12-19T16:58Z",
+     "by": "codex"
     },
     {
      "id": "M8-03",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T16:58Z",
+   "id": "M8-02",
+   "state": "done",
+   "text": "Pin the Kali snapshot and add the live image recipe with every Kali tool. The ISO has not been built yet.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T16:55Z",
    "id": "M8-01",

@@ -246,6 +246,10 @@ The Tiger build of `org.kde.kdeconnect.device.share` sends targeted signals `Fil
 
 `tiger-shell` is the metapackage. Its `/etc/skel/.config/autostart/io.github.tanzir71.tigershell.desktop` runs `/usr/lib/tigershell/first-login` once for new Plasma accounts. `desk setup` starts the packaged user services and enables them after installing the panels. `activation.json` in the state folder records the original enablement and running states and the two KWin switches for `desk setup --undo`. The learn package's practice services stay off until requested.
 
+## Live image
+
+`image/pin.toml` records the upstream revision, Kali mirror and signed snapshot digest, builder packages, required image versions and all 13 local packages. `TIGER_ARCHIVE_KEY` is the public fingerprint from the package build log. `bash image/build.sh` stages only the verified set under `image/work/live.*/kali-live/kali-config/variant-tiger/packages.chroot/`. `image/output/tiger-shell-VERSION-amd64.{iso,packages,size}` contains the image, the live filesystem's installed package list and the byte count.
+
 ## Watch
 
 `State("devices")` returns `network`, `token`, `mine`, `checks`, `checking`, `note`, `text` and `devices`. Watch shares the active connection permission with Recipes. Actions take the current token: `mark` with `mine`, `checks` with `enabled`, `save` with `mac` and `label`, `look` with `mac`. `ShowWindow("watch:TOKEN:MAC")` selects the name field. The private `devices.json` in the data folder keeps `address`, `maker`, local `name`, `first`, `last` and `label` per hardware address per NetworkManager profile. Temporary sessions use memory.

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+# Configure only the image. A package install on an existing desk leaves Plymouth alone.
+test -f /etc/skel/.config/autostart/io.github.tanzir71.tigershell.desktop
+test -x /usr/lib/tigershell/first-login
+test -f /usr/share/wayland-sessions/plasma.desktop
+test -f /etc/cryptsetup-initramfs/conf-hook
+plymouth-set-default-theme tiger-shell
+update-initramfs -u -k all
