@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make the stick | Tiger Shell</title>
+  <meta name="description" content="Check the file, copy it, start from it.">
+  <meta property="og:title" content="Make the stick">
+  <meta property="og:description" content="Check the file, copy it, start from it.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/make-the-stick/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="make-the-stick">
+        <h1>Make the stick</h1>
+        <p class="lead">Allow about twenty minutes once the image finishes downloading. Most of that time goes into writing the stick. The <a class="link" href="../../download/">download page</a> shows when the first image is available.</p>
+        <h2>What you need</h2>
+        <p>Use a 64-bit Intel or AMD PC with at least 8 GB of memory. Choose a USB stick with at least 32 GB. A 64 GB stick leaves more room for saved work. You can write the image on a Mac, but Apple silicon Macs cannot boot it.</p>
+        <aside class="note"><strong>Back up the stick first</strong>Writing the image erases the whole stick. Unplug other removable drives so you cannot pick one by mistake.</aside>
+        <h2>Three steps</h2>
+        <ol>
+          <li><strong>Check the file.</strong> Download the image, checksums and signature into one folder. Follow the <a class="link" href="../security/">signature and fingerprint checks</a>. Stop if either check fails.</li>
+          <li><strong>Write the image.</strong> Open Rufus or balenaEtcher on Windows, or balenaEtcher on a Mac. Select the image, then match the stick's name and capacity. Start writing. On Linux, the <a class="link" href="../../download/#main">download page</a> also gives a terminal command. Wait for writing to finish and eject the stick.</li>
+          <li><strong>Start from the stick.</strong> Plug it into the PC. Restart and tap the boot menu key as the maker's logo appears. Select the USB entry. Choose Leave no trace for a first look.</li>
+        </ol>
+        <h2>Which key opens the menu?</h2>
+        <p>Dell, Lenovo and Acer usually use F12. HP uses F9. Try F8 or Esc on Asus, and F11 on MSI. On some laptops you must also hold Fn.</p>
+        <h2>If the computer starts as usual</h2>
+        <p>Shut down fully. Connect the stick directly to another USB port and try again. If it still fails, confirm that USB boot is enabled. Check the manufacturer's instructions for your model.</p>
+        <p>Secure Boot may need to be off. On a managed computer, ask the administrator first. Keep your disk recovery key handy before changing firmware settings. Record the original settings and restore them after use.</p>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

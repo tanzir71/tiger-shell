@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:10Z",
+ "updated": "2026-12-19T14:12Z",
  "milestones": [
   {
    "id": "M0",
@@ -119,11 +119,11 @@
      "summary": "Make the stick, rules, security, trademark notes, how this is built.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Search the manual and read the first five guides, including how to make the stick",
+     "started": "2026-12-19T14:10Z",
+     "finished": "2026-12-19T14:12Z",
+     "by": "codex"
     },
     {
      "id": "M1-08",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:12Z",
+   "id": "M1-07",
+   "state": "done",
+   "text": "Search the manual and read the first five guides, including how to make the stick",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:10Z",
    "id": "M1-06",

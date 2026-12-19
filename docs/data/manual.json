@@ -11,7 +11,7 @@
      "title": "Make the stick",
      "summary": "Check the file, copy it, start from it.",
      "item": "M1-07",
-     "written": false
+     "written": true
     },
     {
      "slug": "first-ten-minutes",
@@ -242,28 +242,28 @@
      "title": "Only test what you may test",
      "summary": "Where the line is, and what to get in writing.",
      "item": "M1-07",
-     "written": false
+     "written": true
     },
     {
      "slug": "security",
      "title": "Security",
      "summary": "Checking a download, reporting a problem, what is stored.",
      "item": "M1-07",
-     "written": false
+     "written": true
     },
     {
      "slug": "trademarks",
      "title": "Trademark notes",
      "summary": "Whose names are whose.",
      "item": "M1-07",
-     "written": false
+     "written": true
     },
     {
      "slug": "how-it-is-built",
      "title": "How this is built",
      "summary": "By agents, in the open, from a public plan.",
      "item": "M1-07",
-     "written": false
+     "written": true
     }
    ]
   }

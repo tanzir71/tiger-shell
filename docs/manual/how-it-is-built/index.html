@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How this is built | Tiger Shell</title>
+  <meta name="description" content="By agents, in the open, from a public plan.">
+  <meta property="og:title" content="How this is built">
+  <meta property="og:description" content="By agents, in the open, from a public plan.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/how-it-is-built/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="how-it-is-built">
+        <h1>How this is built</h1>
+        <p class="lead">The owner designs the desk and decides what belongs in it. AI coding agents build it from a public plan, one item at a time.</p>
+        <h2>Start with the roadmap</h2>
+        <p>The <a class="link" href="../../roadmap/">roadmap</a> lists the desk and phone app separately. Each milestone groups related work. Open a milestone to see individual items and what each one should do.</p>
+        <p>A desk agent works through the website, desktop and USB image. A second agent can work on the Android app at the same time. Both use the same repository. They write to separate folders and keep separate progress records.</p>
+        <h2>How a change reaches you</h2>
+        <ol>
+          <li>An agent reads <a class="link" href="https://github.com/tanzir71/tiger-shell/blob/main/AGENTS.md">AGENTS.md</a>. The progress file points to the next brief, the agreed names and the screen design.</li>
+          <li>The agent builds the item and writes any manual page that belongs with it. It checks the files and makes sure the progress record matches the plan.</li>
+          <li>The agent commits the change directly to the main branch. The same push updates the roadmap. GitHub Pages publishes the website from the docs folder.</li>
+        </ol>
+        <p>If work stops partway through, the agent leaves a note in the repository. The next agent reads that note before continuing. A blocked item stays visible with a reason.</p>
+        <h2>What the labels mean</h2>
+        <p>Planned means the work is waiting. Building now means someone has started. Built means the code has landed. An item earns Tested only after the checks in the final milestone.</p>
+        <aside class="note"><strong>Check before relying on a feature</strong>A design can show more than the current build includes. Read the item's status and look for any parts marked for later.</aside>
+        <p>Read <a class="link" href="../../roadmap/#latest">Latest pushes</a> for short updates. The <a class="link" href="https://github.com/tanzir71/tiger-shell/commits/main/">commit log</a> shows the files behind every change.</p>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

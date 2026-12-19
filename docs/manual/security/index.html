@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security | Tiger Shell</title>
+  <meta name="description" content="Checking a download, reporting a problem, what is stored.">
+  <meta property="og:title" content="Security">
+  <meta property="og:description" content="Checking a download, reporting a problem, what is stored.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/security/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="security">
+        <h1>Security</h1>
+        <p class="lead">Check the release before you write a stick. If you find a problem that could put someone at risk, send it privately.</p>
+        <h2>Check a download</h2>
+        <p>The first release and its public signing key are still pending. When they are available, get the image, SHA256SUMS and SHA256SUMS.sig from <a class="link" href="../../download/">Download</a>. Keep all three files together with their original names.</p>
+        <ol>
+          <li>Import the project's public key into GnuPG. Confirm its full fingerprint through a trusted, independent source. A matching display name alone proves little.</li>
+          <li>Open a terminal in the download folder. Check the signature on the list of fingerprints. Look for a good signature from the expected key.</li>
+        </ol>
+        <pre class="command"><span>gpg</span> --verify SHA256SUMS.sig SHA256SUMS</pre>
+        <p>On Linux, compare the image with the signed list. Look for the exact image name followed by <code>OK</code>.</p>
+        <pre class="command"><span>sha256sum</span> -c SHA256SUMS</pre>
+        <p>On macOS use <code>shasum -a 256 -c SHA256SUMS</code>. On Windows, use PowerShell's <code>Get-FileHash</code> with the image filename. Compare the full SHA-256 result with the matching signed entry.</p>
+        <aside class="note"><strong>Stop if a check fails</strong>Keep the stick unplugged. Check the release version, key and filenames before downloading again.</aside>
+        <h2>Report a problem privately</h2>
+        <p>Sign in to GitHub and <a class="link" href="https://github.com/tanzir71/tiger-shell/security/advisories/new">open a private vulnerability report</a>. Include the version, affected feature and what you observed. Explain who could be affected. Remove passwords, keys and identifying details from any evidence. Keep the discussion in the private report.</p>
+        <h2>What stays on the stick</h2>
+        <p>My desk is designed to keep saved work, network settings and pairings in encrypted storage on the stick. Settings live in <code>~/.config/tigershell/</code>. Learning progress and other saved state live in <code>~/.local/share/tigershell/</code>. Temporary files use <code>$XDG_RUNTIME_DIR/tigershell/</code>.</p>
+        <p>Tiger Shell requires no project account and sends no analytics or automatic crash reports. Phone transfers stay between paired devices. Websites, updates and apps you open can still contact their own servers.</p>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>
