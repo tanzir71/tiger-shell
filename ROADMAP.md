@@ -135,7 +135,7 @@ Nothing was tested on the way here. All of it happens now.
 | M9-02 The desk on real Kali | Built | Tested on Kali with Plasma: install, every key and window, setup undo that brings back your colours and wallpaper, and a clean uninstall |
 | M9-03 Every theme, every screen | Built | Every desk window checked in all four themes at 1280 by 720, 1920 by 1080 and 150% text, and every screen compared with its picture. The launcher now shows its search results, Copy buttons and pasting finished words no longer time out, and the dock, popups, control centre, login and start menu sit closer to the pictures. What is left is listed in issues #24 to #31. |
 | M9-04 Bangla and English into every app | Built | Bangla, English and mixed lines now go into Konsole, Kate, Firefox and VS Code whole, from finished speech words and from a Nabbit clip, and the clipboard you had comes back each time. Launcher results also rank closer to the picture: nmap shows for what is on my network. Slate, Ingle, the phone and the microphone get checked on real hardware. |
-| M9-05 Phone and desk together | Planned |  |
+| M9-05 Phone and desk together | Paused | Needs hardware: two Android phones (one with our app, one with the official KDE Connect app), a laptop with Wi-Fi and Bluetooth running the stick, a 2 GB file, and a Wi-Fi network that keeps devices apart (a hotel or guest network). Unblock: run the brief's steps on that hardware. In a container only KDE Connect listens (TCP and UDP 1716, see tests/MEMORY.md and the M9-07 notes), and the desk's phone rules pass their tests. |
 | M9-06 Memory and battery | Planned |  |
 | M9-07 Security review | Planned |  |
 | M9-08 Three real computers | Planned |  |

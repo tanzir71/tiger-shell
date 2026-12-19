@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T23:22Z",
+ "updated": "2026-12-19T23:23Z",
  "milestones": [
   {
    "id": "M0",
@@ -890,8 +890,8 @@
       "arrivals",
       "connections"
      ],
-     "status": "todo",
-     "note": "",
+     "status": "blocked",
+     "note": "Needs hardware: two Android phones (one with our app, one with the official KDE Connect app), a laptop with Wi-Fi and Bluetooth running the stick, a 2 GB file, and a Wi-Fi network that keeps devices apart (a hotel or guest network). Unblock: run the brief's steps on that hardware. In a container only KDE Connect listens (TCP and UDP 1716, see tests/MEMORY.md and the M9-07 notes), and the desk's phone rules pass their tests.",
      "started": "",
      "finished": "",
      "by": ""
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T23:23Z",
+   "id": "M9-05",
+   "state": "blocked",
+   "text": "Needs hardware: two Android phones (one with our app, one with the official KDE Connect app), a laptop with Wi-Fi and Bluetooth running the stick, a 2 GB file, and a Wi-Fi network that keeps devices apart (a hotel or guest network). Unblock: run the brief's steps on that hardware. In a container only KDE Connect listens (TCP and UDP 1716, see tests/MEMORY.md and the M9-07 notes), and the desk's phone rules pass their tests.",
+   "by": ""
+  },
   {
    "at": "2026-12-19T23:22Z",
    "id": "M9-04",
@@ -1583,13 +1590,6 @@
    "id": "M3-01",
    "state": "done",
    "text": "Monsoon, Padma, Jonaki and Neel now share colours across Plasma, Konsole, GTK and Slate",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:29Z",
-   "id": "M2-06",
-   "state": "done",
-   "text": "Paste finished words into the active window and restore the previous clipboard",
    "by": "codex"
   }
  ]
