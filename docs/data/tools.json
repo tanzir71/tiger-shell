@@ -6950,13 +6950,18 @@
 "jobs": [
 "network"
 ],
-"does": "Security auditing and intrusion detection tools for Linux",
-"level": 0,
+"does": "Checks a Linux computer for unsafe settings and signs of intrusion.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "unhide",
+"why": "Focuses on hidden processes and network ports."
+}
+],
 "home": "http://savannah.nongnu.org/projects/tiger/",
-"plain": false
+"plain": true
 },
 {
 "id": "tlssled",
@@ -6965,13 +6970,18 @@
 "network",
 "web"
 ],
-"does": "Evaluates the security of a target SSL/TLS (HTTPS) server",
-"level": 0,
+"does": "Reports problems with the encryption settings of a secure website.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "ssldump",
+"why": "Shows which settings a particular connection used."
+}
+],
 "home": "http://www.taddong.com/en/lab.html",
-"plain": false
+"plain": true
 },
 {
 "id": "tnscmd10g",
@@ -6980,13 +6990,18 @@
 "database",
 "web"
 ],
-"does": "Tool to prod the oracle tnslsnr process",
-"level": 0,
+"does": "Checks how an Oracle database’s connection service responds to requests.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the exchange in a saved network recording."
+}
+],
 "home": "http://www.red-database-security.com/",
-"plain": false
+"plain": true
 },
 {
 "id": "truecrack",
@@ -6995,13 +7010,18 @@
 "recover",
 "passwords"
 ],
-"does": "Bruteforce password cracker for TrueCrypt volumes",
-"level": 0,
+"does": "Assesses passphrase risks in older TrueCrypt disk containers.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cryptsetup",
+"why": "Provides disk encryption support on Linux."
+}
+],
 "home": "https://github.com/lvaccaro/truecrack",
-"plain": false
+"plain": true
 },
 {
 "id": "tshark",
@@ -7033,13 +7053,18 @@
 "network",
 "passwords"
 ],
-"does": "Twitter words of interest",
+"does": "Helps other tools build word lists from public Twitter posts.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pipal",
+"why": "Summarizes patterns in an existing list."
+}
+],
 "home": "https://www.digininja.org/projects/twofi.php",
-"plain": false
+"plain": true
 },
 {
 "id": "ubertooth",
@@ -7047,13 +7072,18 @@
 "jobs": [
 "radio"
 ],
-"does": "2.4 GHz wireless development platform for Bluetooth experimentation",
-"level": 0,
+"does": "Lets you study Bluetooth radio activity using an Ubertooth receiver.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "bluez",
+"why": "Handles everyday Bluetooth pairing and connections."
+}
+],
 "home": "http://ubertooth.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "udptunnel",
@@ -7061,13 +7091,18 @@
 "jobs": [
 "after"
 ],
-"does": "Tunnel UDP packets over a TCP connection",
-"level": 0,
+"does": "Carries UDP messages inside a TCP connection.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Explains how the two kinds of network messages differ."
+}
+],
 "home": "http://www1.cs.columbia.edu/~lennox/udptunnel/",
-"plain": false
+"plain": true
 },
 {
 "id": "uhd-host",
@@ -7075,13 +7110,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Universal hardware driver for Ettus Research products - host apps",
+"does": "Helps radio applications connect to and manage Ettus USRP hardware.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "inspectrum",
+"why": "Shows radio recordings when no hardware is connected."
+}
+],
 "home": "https://www.ettus.com/sdr-software/uhd-usrp-hardware-driver/",
-"plain": false
+"plain": true
 },
 {
 "id": "uhd-images",
@@ -7089,13 +7129,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Various UHD Images",
+"does": "Supplies the device software other tools need to operate USRP radios.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "uhd-host",
+"why": "Provides the programs that communicate with the radio."
+}
+],
 "home": "https://www.ettus.com",
-"plain": false
+"plain": true
 },
 {
 "id": "undbx",
@@ -7103,13 +7148,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Tool to extract, recover and undelete e-mail messages from .dbx files",
-"level": 0,
+"does": "Extracts messages from old Outlook Express mailboxes, including some deleted mail.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pst-utils",
+"why": "Reads archives from Microsoft Outlook."
+}
+],
 "home": "https://github.com/ZungBang/undbx",
-"plain": false
+"plain": true
 },
 {
 "id": "unhide",
@@ -7117,13 +7167,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Forensic tool to find hidden processes and ports",
-"level": 0,
+"does": "Looks for hidden Linux processes and network ports missing from ordinary system lists.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "rkhunter",
+"why": "Also examines files and settings for signs of tampering."
+}
+],
 "home": "https://www.unhide-forensics.info",
-"plain": false
+"plain": true
 },
 {
 "id": "unicornscan",
@@ -7131,13 +7186,18 @@
 "jobs": [
 "network"
 ],
-"does": "Userland distributed TCP/IP stack",
-"level": 0,
+"does": "Studies how computers respond to different kinds of network messages.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Explains the individual replies in a recording."
+}
+],
 "home": "http://www.unicornscan.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "uniscan",
@@ -7145,13 +7205,18 @@
 "jobs": [
 "web"
 ],
-"does": "LFI, RFI, and RCE vulnerability scanner",
-"level": 0,
+"does": "Checks whether a website mishandles files or system commands.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Tracks the resulting findings and repairs."
+}
+],
 "home": "https://sourceforge.net/projects/uniscan/",
-"plain": false
+"plain": true
 },
 {
 "id": "unix-privesc-check",
@@ -7159,13 +7224,18 @@
 "jobs": [
 "weak"
 ],
-"does": "Script to check for simple privilege escalation vectors",
-"level": 0,
+"does": "Finds Unix settings that might give ordinary accounts extra privileges.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Also reviews software updates, logging and other security settings."
+}
+],
 "home": "https://pentestmonkey.net/tools/audit/unix-privesc-check",
-"plain": false
+"plain": true
 },
 {
 "id": "upx-ucl",
@@ -7173,13 +7243,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Efficient live-compressor for executables",
-"level": 0,
-"first": "",
+"does": "Shrinks supported programs while keeping them runnable.",
+"level": 2,
+"first": "upx --version",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "7zip",
+"why": "Packs several files together into an archive."
+}
+],
 "home": "https://upx.github.io/",
-"plain": false
+"plain": true
 },
 {
 "id": "veil",
@@ -7188,13 +7263,18 @@
 "after",
 "exploit"
 ],
-"does": "Generates payloads to bypass anti-virus solutions",
-"level": 0,
+"does": "Demonstrates the limits of antivirus detection in a security lab.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "clamav",
+"why": "Scans existing files for known threats."
+}
+],
 "home": "https://github.com/Veil-Framework/Veil",
-"plain": false
+"plain": true
 },
 {
 "id": "vinetto",
@@ -7202,13 +7282,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Forensics tool to examine Thumbs.db files",
-"level": 0,
+"does": "Recovers small picture previews stored in Windows thumbnail files.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "recoverjpeg",
+"why": "Searches storage for the original photos."
+}
+],
 "home": "https://github.com/AtesComp/Vinetto",
-"plain": false
+"plain": true
 },
 {
 "id": "voiphopper",
@@ -7217,13 +7302,18 @@
 "calls",
 "weak"
 ],
-"does": "Runs a VLAN hop security test",
-"level": 0,
+"does": "Checks whether a network keeps phone and computer traffic separate.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the network labels in an existing recording."
+}
+],
 "home": "https://sourceforge.net/projects/voiphopper",
-"plain": false
+"plain": true
 },
 {
 "id": "wafw00f",
@@ -7252,13 +7342,18 @@
 "network",
 "web"
 ],
-"does": "Web application vulnerability scanner",
-"level": 0,
+"does": "Checks web applications for common mistakes in how they handle input.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Groups reported issues and follows them through repair."
+}
+],
 "home": "https://wapiti.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "watobo",
@@ -7266,13 +7361,18 @@
 "jobs": [
 "web"
 ],
-"does": "Semi-automated web application scanner",
-"level": 0,
+"does": "Lets a reviewer inspect website requests alongside automated security checks.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dradis",
+"why": "Helps a team turn observations into a report."
+}
+],
 "home": "https://sourceforge.net/projects/watobo/",
-"plain": false
+"plain": true
 },
 {
 "id": "webacoo",
@@ -7281,13 +7381,18 @@
 "after",
 "web"
 ],
-"does": "Web backdoor cookie script kit",
-"level": 0,
+"does": "Demonstrates how website cookies can conceal unauthorized server access.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "clamav",
+"why": "Checks server files for known malicious code."
+}
+],
 "home": "https://github.com/anestisb/WeBaCoo",
-"plain": false
+"plain": true
 },
 {
 "id": "webscarab",
@@ -7295,13 +7400,18 @@
 "jobs": [
 "web"
 ],
-"does": "Web application review tool",
-"level": 0,
+"does": "Shows what a browser sends to a website and what comes back.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Also displays connections made by other applications."
+}
+],
 "home": "https://github.com/OWASP/OWASP-WebScarab",
-"plain": false
+"plain": true
 },
 {
 "id": "webshells",
@@ -7309,13 +7419,18 @@
 "jobs": [
 "web"
 ],
-"does": "Collection of webshells",
+"does": "Provides sample server scripts for studying signs of unauthorized website access.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "yara",
+"why": "Finds files matching patterns you describe."
+}
+],
 "home": "https://www.kali.org",
-"plain": false
+"plain": true
 },
 {
 "id": "weevely",
@@ -7324,13 +7439,18 @@
 "after",
 "web"
 ],
-"does": "Stealth tiny web shell",
-"level": 0,
+"does": "Demonstrates the risks of unauthorized remote control on a PHP website.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "clamav",
+"why": "Checks website files for known malware."
+}
+],
 "home": "https://github.com/epinna/weevely3/",
-"plain": false
+"plain": true
 },
 {
 "id": "wfuzz",
@@ -7377,13 +7497,18 @@
 "wifi",
 "traffic"
 ],
-"does": "Wi-Fi honeypot",
-"level": 0,
+"does": "Uses a decoy Wi-Fi network to observe connection attempts.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Shows your wireless adapter and its current connection."
+}
+],
 "home": "https://www.digininja.org/projects/wifi_honey.php",
-"plain": false
+"plain": true
 },
 {
 "id": "wifite",
@@ -7410,13 +7535,18 @@
 "jobs": [
 "after"
 ],
-"does": "Windows privilege escalation checking tool",
-"level": 0,
+"does": "Reports Windows permissions that could give someone more access than intended.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "reglookup",
+"why": "Displays settings from a saved registry file."
+}
+],
 "home": "https://pentestmonkey.net/tools/windows-privesc-check",
-"plain": false
+"plain": true
 },
 {
 "id": "winregfs",
@@ -7424,13 +7554,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Windows registry FUSE filesystem",
-"level": 0,
+"does": "Makes a Windows registry file browsable like a set of folders.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "reglookup",
+"why": "Prints the entries in a table."
+}
+],
 "home": "https://codeberg.org/jbruchon/winregfs",
-"plain": false
+"plain": true
 },
 {
 "id": "wireshark",
@@ -7461,13 +7596,18 @@
 "jobs": [
 "network"
 ],
-"does": "Web Inventory tool",
-"level": 0,
+"does": "Builds a visual inventory of websites by taking screenshots.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cutycapt",
+"why": "Saves an image of a single page."
+}
+],
 "home": "https://github.com/byt3bl33d3r/WitnessMe",
-"plain": false
+"plain": true
 },
 {
 "id": "wordlists",
@@ -7475,13 +7615,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Contains the rockyou wordlist",
+"does": "Supplies example word lists for other tools to read.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pipal",
+"why": "Summarizes patterns in a collection of words."
+}
+],
 "home": "https://www.kali.org",
-"plain": false
+"plain": true
 },
 {
 "id": "xmount",
@@ -7489,13 +7634,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Tool for crossmounting between disk image formats",
-"level": 0,
+"does": "Presents a disk copy in another format without converting the whole file first.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "ewf-tools",
+"why": "Reads and verifies copies in EWF format directly."
+}
+],
 "home": "https://www.sits.lu/xmount",
-"plain": false
+"plain": true
 },
 {
 "id": "xplico",
@@ -7503,13 +7653,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Network Forensic Analysis Tool (NFAT)",
-"level": 0,
+"does": "Reconstructs web pages and other activity from a saved network recording.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows individual messages and how they fit together."
+}
+],
 "home": "https://www.xplico.org",
-"plain": false
+"plain": true
 },
 {
 "id": "xsser",
@@ -7517,13 +7672,18 @@
 "jobs": [
 "web"
 ],
-"does": "XSS testing framework",
-"level": 0,
+"does": "Checks whether unsafe page input could run scripts in a visitor’s browser.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Helps document and track the fix."
+}
+],
 "home": "https://xsser.03c8.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "yara",
@@ -7550,13 +7710,18 @@
 "jobs": [
 "weak"
 ],
-"does": "Network vulnerabilities check software",
-"level": 0,
+"does": "Demonstrates security problems in the messages network switches use to coordinate.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Explains the switch messages in a recorded conversation."
+}
+],
 "home": "https://github.com/tomac/yersinia",
-"plain": false
+"plain": true
 },
 {
 "id": "zaproxy",
@@ -7584,13 +7749,18 @@
 "jobs": [
 "network"
 ],
-"does": "The Network Mapper Front End",
-"level": 0,
+"does": "Shows network maps and lets you compare saved Nmap results in a window.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "darkstat",
+"why": "Shows data usage by computer over time."
+}
+],
 "home": "https://nmap.org/",
-"plain": false
+"plain": true
 }
 ]
 }

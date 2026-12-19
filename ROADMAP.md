@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 32 of 65 built
+## The desk: 33 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -73,13 +73,13 @@ What you touch all day.
 | M4-07 Capture | Built | Capture a window, record an area or copy English and Bangla words from the screen |
 | M4-08 Connections that come back | Built | Choose which Wi-Fi networks and paired devices reconnect, check a new router and keep a hotspot as a spare |
 
-### M5 Learning (0 of 6)
+### M5 Learning (1 of 6)
 
 Find a tool, understand it, then use it without help.
 
 | Item | State | Note |
 |---|---|---|
-| M5-01 Plain words for every tool | Building now | 362 of 396 tools now have plain descriptions and comparisons. Continue at tiger in docs/data/tools.json. |
+| M5-01 Plain words for every tool | Built | Read what all 396 tools do in under 15 words each and compare them with related tools |
 | M5-02 The Toolbox app | Planned |  |
 | M5-03 Cheat-sheet that follows the terminal | Planned |  |
 | M5-04 Recipe cards | Planned |  |
