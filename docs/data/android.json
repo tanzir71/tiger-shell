@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:43Z",
+ "updated": "2026-12-19T15:48Z",
  "milestones": [
   {
    "id": "A1",
@@ -275,11 +275,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Settings screen with per-desk bidirectional switches, Forget desk, theme, trackpad tuning, language, and licences",
+     "started": "2026-12-19T15:44Z",
+     "finished": "2026-12-19T15:48Z",
+     "by": "gemini"
     },
     {
      "id": "A5-03",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:48Z",
+   "id": "A5-02",
+   "state": "done",
+   "text": "Settings screen with per-desk bidirectional switches, Forget desk, theme, trackpad tuning, language, and licences",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:43Z",
    "id": "A5-01",

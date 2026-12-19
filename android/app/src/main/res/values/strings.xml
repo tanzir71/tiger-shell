@@ -289,4 +289,32 @@
 
     <!-- Larger text (A5-01) -->
     <string name="text_scale_percent">%1$d%%</string>
+
+    <!-- Settings and paired desks (A5-02) -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_paired_desks_section">Paired desks</string>
+    <string name="settings_desk_offline">Not in reach right now</string>
+    <string name="settings_off_both_ways">Turning a switch off blocks it in both directions.</string>
+    <string name="settings_feat_trackpad">Trackpad and typing</string>
+    <string name="settings_feat_clipboard">Clipboard</string>
+    <string name="settings_feat_files">Files</string>
+    <string name="settings_feat_notices">Notices</string>
+    <string name="settings_feat_microphone">Microphone</string>
+    <string name="settings_forget_desk">Forget this desk</string>
+    <string name="settings_forget_confirm_body">Remove %1$s and its stored certificate from this phone? You will need to pair again to reconnect.</string>
+    <string name="settings_startup_section">Background</string>
+    <string name="settings_language_section">Language</string>
+    <string name="settings_lang_system">Phone language</string>
+    <string name="settings_lang_english">English</string>
+    <string name="settings_lang_bangla">বাংলা (Bangla)</string>
+    <string name="settings_about_section">About</string>
+    <string name="settings_licences_title">Licences</string>
+    <string name="settings_licences_sub">GPL-3.0-or-later · KDE Connect credit</string>
+    <string name="settings_version_detail">%1$s (build %2$d)</string>
+    <string name="licence_tiger_title">Tiger Shell for Android</string>
+    <string name="licence_tiger_body">Licensed under GPL-3.0-or-later. Talks only to your paired desk; no accounts, analytics, ads, or remote servers.</string>
+    <string name="licence_kde_title">KDE Connect</string>
+    <string name="licence_kde_body">Protocol v8 networking, TLS pairing, mDNS discovery, and Bluetooth RFCOMM link code adapted from KDE Connect Android (commit 14c24c5, Albert Vaca Cintora and KDE contributors), used under GPL-3.0.</string>
+    <string name="licence_other_title">Libraries and assets</string>
+    <string name="licence_other_body">BouncyCastle (MIT), Geist and Geist Mono fonts (SIL OFL 1.1), Phosphor UI icons (MIT), Jetpack Compose and AndroidX (Apache-2.0).</string>
 </resources>

@@ -10,12 +10,20 @@ import kotlinx.coroutines.delay
 
 /**
  * Sends touchpad, keyboard, and finished-text packets over a DeskConnection per PROTOCOL.md.
+ * Respects per-desk switches so off means off in both directions.
  */
 class DeskInputSender(
     private val connectionProvider: () -> DeskConnection?,
+    private val trackpadAndTypingAllowed: (String) -> Boolean = { true },
+    private val clipboardAllowed: (String) -> Boolean = { true },
 ) {
+    private fun allowedConnection(): DeskConnection? {
+        val conn = connectionProvider() ?: return null
+        return if (trackpadAndTypingAllowed(conn.deviceId)) conn else null
+    }
+
     fun move(dx: Float, dy: Float) {
-        val conn = connectionProvider() ?: return
+        val conn = allowedConnection() ?: return
         val np = NetworkPacket(PACKET_MOUSEPAD_REQUEST)
         np["dx"] = dx.toDouble()
         np["dy"] = dy.toDouble()
@@ -23,7 +31,7 @@ class DeskInputSender(
     }
 
     fun scroll(dx: Float, dy: Float) {
-        val conn = connectionProvider() ?: return
+        val conn = allowedConnection() ?: return
         val np = NetworkPacket(PACKET_MOUSEPAD_REQUEST)
         np["dx"] = dx.toDouble()
         np["dy"] = dy.toDouble()
@@ -39,7 +47,7 @@ class DeskInputSender(
     fun singleRelease() = sendFlag("singlerelease")
 
     private fun sendFlag(flag: String) {
-        val conn = connectionProvider() ?: return
+        val conn = allowedConnection() ?: return
         val np = NetworkPacket(PACKET_MOUSEPAD_REQUEST)
         np[flag] = true
         conn.send(np)
@@ -53,7 +61,7 @@ class DeskInputSender(
         shift: Boolean = false,
         superKey: Boolean = false,
     ) {
-        val conn = connectionProvider() ?: return
+        val conn = allowedConnection() ?: return
         val np = NetworkPacket(PACKET_MOUSEPAD_REQUEST)
         if (key != null) np["key"] = key
         if (specialKey != null) np["specialKey"] = specialKey
@@ -64,19 +72,12 @@ class DeskInputSender(
         conn.send(np)
     }
 
-    /**
-     * PROTOCOL.md "Finished text":
-     * 1. kdeconnect.clipboard with the text
-     * 2. wait 120 ms
-     * 3. kdeconnect.mousepad.request with key "v", ctrl: true (plus shift: true for terminal)
-     * Single Latin character goes directly as a key.
-     */
     suspend fun sendFinishedText(
         text: String,
         forTerminal: Boolean,
         pressEnter: Boolean,
     ): Boolean {
-        val conn = connectionProvider() ?: return false
+        val conn = allowedConnection() ?: return false
         if (text.isEmpty()) return false
 
         if (text.length == 1 && text[0].code in 0x20..0x7E) {
@@ -98,6 +99,7 @@ class DeskInputSender(
 
     fun sendClipboard(content: String) {
         val conn = connectionProvider() ?: return
+        if (!clipboardAllowed(conn.deviceId)) return
         val np = NetworkPacket(PACKET_CLIPBOARD)
         np["content"] = content
         conn.send(np)

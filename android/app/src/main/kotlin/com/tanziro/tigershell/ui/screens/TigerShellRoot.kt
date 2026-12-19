@@ -41,6 +41,7 @@ import com.tanziro.tigershell.R
 import com.tanziro.tigershell.desk.ArrivalEntry
 import com.tanziro.tigershell.desk.ArrivalKind
 import com.tanziro.tigershell.desk.DeskCommand
+import com.tanziro.tigershell.desk.DeskFeatureFlags
 import com.tanziro.tigershell.desk.DeskNotice
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.DeskTab
@@ -115,6 +116,8 @@ fun TigerShellRoot(
     onSetStartOnBoot: (Boolean) -> Unit = {},
     onOpenFindDesk: () -> Unit = {},
     onOpenSpeak: () -> Unit = {},
+    onOpenSettings: () -> Unit = {},
+    activeFeatures: DeskFeatureFlags = DeskFeatureFlags(),
     onSelectTheme: (ThemeSelection) -> Unit,
 ) {
     var currentTab by rememberSaveable { mutableStateOf(DeskTab.TRACKPAD) }
@@ -190,9 +193,10 @@ fun TigerShellRoot(
                     onUpdateSettings = onUpdateTrackpadSettings,
                     headerActionLabel = lockCommand?.name,
                     onHeaderAction = lockCommand?.let { cmd -> { onRunDeskCommand(cmd.key) } },
+                    enabledOverride = deskStatus.isConnected && activeFeatures.trackpadAndTyping,
                 )
                 DeskTab.TYPE -> TypeScreen(
-                    deskStatus = deskStatus,
+                    deskStatus = if (activeFeatures.trackpadAndTyping) deskStatus else deskStatus.copy(transport = TransportKind.NONE),
                     inputSender = inputSender,
                     terminalMode = terminalMode,
                     onSetTerminalMode = onSetTerminalMode,
@@ -203,7 +207,7 @@ fun TigerShellRoot(
                     onOpenVoice = onOpenSpeak,
                     keyStripContent = {
                         DeskKeyStrip(
-                            enabled = deskStatus.isConnected,
+                            enabled = deskStatus.isConnected && activeFeatures.trackpadAndTyping,
                             terminalMode = terminalMode,
                             sink = remember(inputSender) {
                                 object : DeskKeySink {
@@ -230,7 +234,7 @@ fun TigerShellRoot(
                     },
                 )
                 DeskTab.FILES -> FilesScreen(
-                    deskStatus = deskStatus,
+                    deskStatus = if (activeFeatures.files) deskStatus else deskStatus.copy(transport = TransportKind.NONE),
                     transfers = transfers,
                     onPickFiles = onPickFiles,
                     onCancelTransfer = onCancelTransfer,
@@ -238,7 +242,7 @@ fun TigerShellRoot(
                     onOpenReceivedFile = onOpenReceivedFile,
                     arrivalsContent = {
                         ArrivalsSection(
-                            deskConnected = deskStatus.isConnected,
+                            deskConnected = deskStatus.isConnected && activeFeatures.files,
                             arrivals = arrivals,
                             autoKeepKinds = autoKeepKinds,
                             onKeepOnDesk = onKeepArrivalOnDesk,
@@ -251,7 +255,7 @@ fun TigerShellRoot(
                 DeskTab.DESK -> DeskShell(
                     deskStatus = deskStatus,
                     themeSelection = themeSelection,
-                    deskNotices = deskNotices,
+                    deskNotices = if (activeFeatures.notices) deskNotices else emptyList(),
                     onDeskNoticeAction = onDeskNoticeAction,
                     onDeskNoticeDismiss = onDeskNoticeDismiss,
                     deskCommands = deskCommands,
@@ -267,6 +271,7 @@ fun TigerShellRoot(
                     startOnBoot = startOnBoot,
                     onSetStartOnBoot = onSetStartOnBoot,
                     onOpenFindDesk = onOpenFindDesk,
+                    onOpenSettings = onOpenSettings,
                     onSelectTheme = onSelectTheme,
                 )
             }
@@ -539,6 +544,7 @@ private fun DeskShell(
     startOnBoot: Boolean,
     onSetStartOnBoot: (Boolean) -> Unit,
     onOpenFindDesk: () -> Unit,
+    onOpenSettings: () -> Unit,
     onSelectTheme: (ThemeSelection) -> Unit,
 ) {
     val colours = TigerTheme.colours
@@ -560,11 +566,11 @@ private fun DeskShell(
             title = deskStatus.deskName ?: stringResource(R.string.desk_title),
             deskStatus = deskStatus,
             trailing = {
-                TigerIcon(
-                    resId = R.drawable.ic_tiger_shell,
-                    contentDescription = stringResource(R.string.app_name),
-                    size = 32.dp,
-                    tint = null,
+                TigerButton(
+                    text = stringResource(R.string.settings_title),
+                    onClick = onOpenSettings,
+                    style = TigerButtonStyle.Quiet,
+                    leadingIcon = R.drawable.ic_gear_six,
                 )
             },
         )

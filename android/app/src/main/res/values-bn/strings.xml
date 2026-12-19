@@ -289,4 +289,32 @@
 
     <!-- Larger text (A5-01) -->
     <string name="text_scale_percent">%1$d%%</string>
+
+    <!-- Settings and paired desks (A5-02) -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_paired_desks_section">যুক্ত থাকা ডেস্ক</string>
+    <string name="settings_desk_offline">এখন নাগালের বাইরে</string>
+    <string name="settings_off_both_ways">কোনো সুইচ বন্ধ করলে দুদিক থেকেই সেটি বন্ধ থাকবে।</string>
+    <string name="settings_feat_trackpad">ট্র্যাকপ্যাড ও লেখা</string>
+    <string name="settings_feat_clipboard">ক্লিপবোর্ড</string>
+    <string name="settings_feat_files">ফাইল</string>
+    <string name="settings_feat_notices">বার্তা ও বিজ্ঞপ্তি</string>
+    <string name="settings_feat_microphone">মাইক্রোফোন</string>
+    <string name="settings_forget_desk">এই ডেস্কটি মুছে ফেলুন</string>
+    <string name="settings_forget_confirm_body">এই ফোন থেকে %1$s এবং এর সনদ মুছে ফেলবেন? আবার যুক্ত হতে নতুন করে পেয়ার করতে হবে।</string>
+    <string name="settings_startup_section">ব্যাকগ্রাউন্ড</string>
+    <string name="settings_language_section">ভাষা</string>
+    <string name="settings_lang_system">ফোনের ভাষা</string>
+    <string name="settings_lang_english">English</string>
+    <string name="settings_lang_bangla">বাংলা</string>
+    <string name="settings_about_section">অ্যাপ সম্পর্কে</string>
+    <string name="settings_licences_title">লাইসেন্স</string>
+    <string name="settings_licences_sub">GPL-3.0-or-later · KDE Connect স্বীকৃতি</string>
+    <string name="settings_version_detail">%1$s (বিল্ড %2$d)</string>
+    <string name="licence_tiger_title">টাইগার শেল (অ্যান্ড্রয়েড)</string>
+    <string name="licence_tiger_body">GPL-3.0-or-later লাইসেন্সে প্রকাশিত। শুধু আপনার যুক্ত ডেস্কের সঙ্গেই কথা বলে; কোনো অ্যাকাউন্ট, ট্র্যাকিং বা বাইরের সার্ভার নেই।</string>
+    <string name="licence_kde_title">KDE Connect</string>
+    <string name="licence_kde_body">প্রোটোকল ৮ নেটওয়ার্কিং, টিএলএস পেয়ারিং, mDNS ও ব্লুটুথ RFCOMM অংশটি KDE Connect Android (কমিট 14c24c5, অ্যালবার্ট ভাকা সিন্তোরা ও KDE অবদানকারী) থেকে GPL-3.0-এর অধীনে নেওয়া হয়েছে।</string>
+    <string name="licence_other_title">লাইব্রেরি ও ফন্ট</string>
+    <string name="licence_other_body">BouncyCastle (MIT), Geist ও Geist Mono ফন্ট (SIL OFL 1.1), Phosphor আইকন (MIT), Jetpack Compose ও AndroidX (Apache-2.0)।</string>
 </resources>

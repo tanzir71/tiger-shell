@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tanziro.tigershell.desk.ArrivalKind
+import com.tanziro.tigershell.desk.DeskFeatureFlags
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.DeskTab
 import com.tanziro.tigershell.desk.ThemeSelection
@@ -48,6 +49,7 @@ import com.tanziro.tigershell.ui.kit.PinchTextScaleBox
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
 import com.tanziro.tigershell.ui.screens.FindDeskScreen
 import com.tanziro.tigershell.ui.screens.PlainBluetoothScreen
+import com.tanziro.tigershell.ui.screens.SettingsScreen
 import com.tanziro.tigershell.ui.screens.SpeakScreen
 import com.tanziro.tigershell.ui.screens.TigerShellRoot
 import com.tanziro.tigershell.ui.theme.TigerTheme
@@ -138,6 +140,7 @@ class MainActivity : AppCompatActivity() {
             val terminalMode by themeRepo.terminalMode.collectAsStateWithLifecycle(initialValue = false)
             val pinnedSnippets by themeRepo.pinnedSnippets.collectAsStateWithLifecycle(initialValue = emptyList())
             val autoKeepKinds by themeRepo.autoKeepKinds.collectAsStateWithLifecycle(initialValue = emptySet())
+            val deskFeaturesMap by themeRepo.deskFeaturesMap.collectAsStateWithLifecycle(initialValue = emptyMap())
             val transfers by fileManager.transfers.collectAsStateWithLifecycle()
             val arrivals by arrivalsManager.arrivals.collectAsStateWithLifecycle()
             val deskNotices by noticeManager.notices.collectAsStateWithLifecycle()
@@ -155,8 +158,12 @@ class MainActivity : AppCompatActivity() {
                     fileManager.sendUris(uris)
                 }
             }
-            val inputSender = remember(deskFinder) {
-                DeskInputSender { deskFinder.activeConnection() }
+            val inputSender = remember(deskFinder, themeRepo) {
+                DeskInputSender(
+                    connectionProvider = { deskFinder.activeConnection() },
+                    trackpadAndTypingAllowed = { id -> themeRepo.currentDeskFeatures(id).trackpadAndTyping },
+                    clipboardAllowed = { id -> themeRepo.currentDeskFeatures(id).clipboard },
+                )
             }
             val hidController = remember { BluetoothHidController(this@MainActivity) }
             val deskIsWifiOnly by deskFinder.deskIsWifiOnly.collectAsStateWithLifecycle()
@@ -201,6 +208,7 @@ class MainActivity : AppCompatActivity() {
             var showFindDesk by rememberSaveable { mutableStateOf(activeDesk == null) }
             var showPlainBluetooth by rememberSaveable { mutableStateOf(false) }
             var showSpeak by rememberSaveable { mutableStateOf(false) }
+            var showSettings by rememberSaveable { mutableStateOf(false) }
             var manuallyOpenedFindDesk by rememberSaveable { mutableStateOf(false) }
 
             LaunchedEffect(activeDesk?.deviceId) {
@@ -251,8 +259,46 @@ class MainActivity : AppCompatActivity() {
                 scope.launch { themeRepo.setTextScale(newScale) }
             }
 
+            val activeFeatures = activeDesk?.deviceId?.let { deskFeaturesMap[it] } ?: DeskFeatureFlags()
+
             TigerTheme(spec = themeSpec, textScale = textScale) {
-                if (showSpeak) {
+                if (showSettings) {
+                    PinchTextScaleBox(
+                        enabled = true,
+                        textScale = textScale,
+                        onScaleChange = updateTextScale,
+                    ) {
+                        SettingsScreen(
+                            pairedDesks = desks.filter { it.isPaired },
+                            deskFeaturesMap = deskFeaturesMap,
+                            onUpdateDeskFeatures = { id, flags ->
+                                scope.launch { themeRepo.setDeskFeatures(id, flags) }
+                            },
+                            onForgetDesk = { id ->
+                                deskFinder.forgetDesk(id)
+                                scope.launch { themeRepo.clearDeskFeatures(id) }
+                            },
+                            themeSelection = themeSelection,
+                            onSelectTheme = { selection ->
+                                scope.launch { themeRepo.setThemeSelection(selection) }
+                            },
+                            startOnBoot = startOnBoot,
+                            onSetStartOnBoot = { enabled ->
+                                scope.launch { themeRepo.setStartOnBoot(enabled) }
+                            },
+                            trackpadSettings = trackpadSettings,
+                            onUpdateTrackpadSettings = { updated ->
+                                scope.launch { themeRepo.setTrackpadSettings(updated) }
+                            },
+                            onOpenFindDesk = {
+                                manuallyOpenedFindDesk = true
+                                showFindDesk = true
+                                deskFinder.refresh()
+                            },
+                            onClose = { showSettings = false },
+                        )
+                    }
+                } else if (showSpeak) {
                     PinchTextScaleBox(
                         enabled = true,
                         textScale = textScale,
@@ -261,6 +307,7 @@ class MainActivity : AppCompatActivity() {
                         SpeakScreen(
                             deskStatus = deskStatus,
                             connectionProvider = { deskFinder.activeConnection() },
+                            micAllowedForDesk = activeFeatures.microphone,
                             onClose = { showSpeak = false },
                         )
                     }
@@ -407,6 +454,8 @@ class MainActivity : AppCompatActivity() {
                             deskFinder.refresh()
                         },
                         onOpenSpeak = { showSpeak = true },
+                        onOpenSettings = { showSettings = true },
+                        activeFeatures = activeFeatures,
                         onSelectTheme = { selection ->
                             scope.launch { themeRepo.setThemeSelection(selection) }
                         },

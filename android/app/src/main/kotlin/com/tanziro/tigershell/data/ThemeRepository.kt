@@ -13,14 +13,20 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.tanziro.tigershell.desk.ArrivalKind
+import com.tanziro.tigershell.desk.DeskFeatureFlags
 import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.ThemeTokenParser
 import com.tanziro.tigershell.desk.TigerTokenSet
 import com.tanziro.tigershell.desk.TrackpadSettings
 import com.tanziro.tigershell.service.BackgroundHelper
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import java.util.concurrent.ConcurrentHashMap
 
 private val Context.tigerPrefs: DataStore<Preferences> by preferencesDataStore(name = "tiger_settings")
 
@@ -36,7 +42,12 @@ class ThemeRepository(private val context: Context) {
         val TYPE_TERMINAL_MODE = booleanPreferencesKey("type_terminal_mode")
         val PINNED_SNIPPETS = stringPreferencesKey("pinned_snippets")
         val AUTO_KEEP_KINDS = stringPreferencesKey("auto_keep_kinds")
+        val DESK_FEATURES = stringPreferencesKey("desk_features")
     }
+
+    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val cachedFeatures = ConcurrentHashMap<String, DeskFeatureFlags>()
 
     val tokens: TigerTokenSet by lazy {
         val raw = runCatching {
@@ -73,7 +84,7 @@ class ThemeRepository(private val context: Context) {
 
     val pinnedSnippets: Flow<List<String>> = context.tigerPrefs.data.map { prefs ->
         val raw = prefs[Keys.PINNED_SNIPPETS] ?: return@map emptyList()
-        runCatching { Json.decodeFromString<List<String>>(raw) }.getOrDefault(emptyList())
+        runCatching { json.decodeFromString<List<String>>(raw) }.getOrDefault(emptyList())
     }
 
     val autoKeepKinds: Flow<Set<ArrivalKind>> = context.tigerPrefs.data.map { prefs ->
@@ -82,6 +93,23 @@ class ThemeRepository(private val context: Context) {
             ArrivalKind.entries.firstOrNull { it.name == token }
         }.toSet()
     }
+
+    val deskFeaturesMap: Flow<Map<String, DeskFeatureFlags>> = context.tigerPrefs.data.map { prefs ->
+        val raw = prefs[Keys.DESK_FEATURES] ?: return@map emptyMap()
+        runCatching { json.decodeFromString<Map<String, DeskFeatureFlags>>(raw) }.getOrDefault(emptyMap())
+    }
+
+    init {
+        scope.launch {
+            deskFeaturesMap.collect { map ->
+                cachedFeatures.clear()
+                cachedFeatures.putAll(map)
+            }
+        }
+    }
+
+    fun currentDeskFeatures(deviceId: String): DeskFeatureFlags =
+        cachedFeatures[deviceId] ?: DeskFeatureFlags()
 
     suspend fun setThemeSelection(selection: ThemeSelection) {
         context.tigerPrefs.edit { prefs ->
@@ -119,13 +147,35 @@ class ThemeRepository(private val context: Context) {
 
     suspend fun setPinnedSnippets(items: List<String>) {
         context.tigerPrefs.edit { prefs ->
-            prefs[Keys.PINNED_SNIPPETS] = Json.encodeToString(items)
+            prefs[Keys.PINNED_SNIPPETS] = json.encodeToString(items)
         }
     }
 
     suspend fun setAutoKeepKinds(kinds: Set<ArrivalKind>) {
         context.tigerPrefs.edit { prefs ->
             prefs[Keys.AUTO_KEEP_KINDS] = kinds.joinToString(",") { it.name }
+        }
+    }
+
+    suspend fun setDeskFeatures(deviceId: String, flags: DeskFeatureFlags) {
+        cachedFeatures[deviceId] = flags
+        context.tigerPrefs.edit { prefs ->
+            val current = prefs[Keys.DESK_FEATURES]?.let { raw ->
+                runCatching { json.decodeFromString<Map<String, DeskFeatureFlags>>(raw) }.getOrDefault(emptyMap())
+            } ?: emptyMap()
+            val updated = current.toMutableMap().apply { put(deviceId, flags) }
+            prefs[Keys.DESK_FEATURES] = json.encodeToString(updated)
+        }
+    }
+
+    suspend fun clearDeskFeatures(deviceId: String) {
+        cachedFeatures.remove(deviceId)
+        context.tigerPrefs.edit { prefs ->
+            val current = prefs[Keys.DESK_FEATURES]?.let { raw ->
+                runCatching { json.decodeFromString<Map<String, DeskFeatureFlags>>(raw) }.getOrDefault(emptyMap())
+            } ?: emptyMap()
+            val updated = current.toMutableMap().apply { remove(deviceId) }
+            prefs[Keys.DESK_FEATURES] = json.encodeToString(updated)
         }
     }
 }

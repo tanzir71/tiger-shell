@@ -35,9 +35,15 @@ class TigerShellApp : Application() {
         super.onCreate()
         themeRepository = ThemeRepository(this)
         deskFinder = DeskFinder(this)
-        fileTransferManager = FileTransferManager(this, deskFinder)
+        fileTransferManager = FileTransferManager(this, deskFinder).apply {
+            filesEnabledProvider = { deskId -> themeRepository.currentDeskFeatures(deskId).files }
+        }
         arrivalsManager = ArrivalsManager(this, deskFinder, fileTransferManager, themeRepository)
-        deskNoticeManager = DeskNoticeManager(this, deskFinder)
-        deskControlManager = DeskControlManager(this, deskFinder)
+        deskNoticeManager = DeskNoticeManager(this, deskFinder).apply {
+            noticesEnabledProvider = { deskId -> themeRepository.currentDeskFeatures(deskId).notices }
+        }
+        deskControlManager = DeskControlManager(this, deskFinder).apply {
+            clipboardEnabledProvider = { deskId -> themeRepository.currentDeskFeatures(deskId).clipboard }
+        }
     }
 }
