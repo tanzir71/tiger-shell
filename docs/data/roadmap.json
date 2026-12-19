@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:06Z",
+ "updated": "2026-12-19T14:07Z",
  "milestones": [
   {
    "id": "M0",
@@ -83,11 +83,11 @@
      "summary": "Reads the same file the builders work from.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Roadmap links open each milestone and highlight where you are",
+     "started": "2026-12-19T14:07Z",
+     "finished": "2026-12-19T14:07Z",
+     "by": "codex"
     },
     {
      "id": "M1-05",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:07Z",
+   "id": "M1-04",
+   "state": "done",
+   "text": "Roadmap links open each milestone and highlight where you are",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:06Z",
    "id": "M1-03",

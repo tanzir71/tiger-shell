@@ -1,0 +1,20 @@
+.headline .muted p + p { margin-top: 8px; }
+.contents { max-height: calc(100vh - 64px); overflow-y: auto; }
+.contents a[aria-current] { font-weight: 600; }
+.segments span { white-space: normal; text-wrap: balance; overflow-wrap: anywhere; }
+.mile .more { min-height: 40px; margin-block: 6px -8px; }
+.mile > header > .mono { flex-shrink: 0; }
+.now dt { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .headline h1 br, .legend .chip { display: none; }
+  .headline { gap: 24px; }
+  .headline > :first-child { gap: 14px; }
+  .now { padding: 16px 18px; }
+  .progress { padding-top: 40px; }
+  .segments { gap: 3px; }
+  .mile > header { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 12px; }
+  .mile > header > div { display: contents; }
+  .mile > header p { grid-area: 2 / 1 / auto / -1; }
+  .mile .state { flex-direction: row-reverse; }
+  .log .row { gap: 6px; }
+}

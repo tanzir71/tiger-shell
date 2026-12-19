@@ -26,7 +26,9 @@ function progress(t) {
   for (const m of t.milestones) {
     const i = el("i");
     i.style.setProperty("--built", `${(100 * count(m.items)) / m.items.length}%`);
-    bar.append(el("div", "", i, el("span", "", m.title)));
+    const label = el("span", "", m.id === "M7" ? "Phone link" : m.title);
+    label.title = m.title;
+    bar.append(el("div", "", i, label));
   }
   const s = el("section", "", el("header", "", el("h3", "", t.title), el("span", "mono", `${count(all)} of ${all.length}`)), bar);
   s.setAttribute("aria-label", `${t.title}, ${count(all)} of ${all.length} built`);
@@ -43,7 +45,8 @@ function itemRow(i) {
   return el("li", "row", words, el("span", "state", when ? t : null, chip(i.status)));
 }
 
-// Open the milestone being worked on, or the next one. Finished and far-off ones stay folded.
+const expand = new Map();
+// Open the milestone being worked on, or the next one. Direct links open their destination too.
 function milestone(m, n, all) {
   const built = count(m.items);
   const next = all.findIndex((x) => count(x.items) < x.items.length) === n;
@@ -53,9 +56,12 @@ function milestone(m, n, all) {
   const rows = el("ul", "rows", ...m.items.map(itemRow));
   const more = el("button", "more");
   more.type = "button";
+  rows.id = `${s.id}-items`;
+  more.setAttribute("aria-controls", rows.id);
   const set = (open) => { rows.hidden = !open; more.textContent = open ? "Show fewer" : `Show the ${m.items.length} items`; more.setAttribute("aria-expanded", open); };
+  expand.set(s.id, () => set(true));
   more.addEventListener("click", () => set(rows.hidden));
-  set(active);
+  set(active || location.hash === `#${s.id}`);
   s.append(rows, more);
   return s;
 }
@@ -65,11 +71,34 @@ function contents(tracks) {
   $("contents").replaceChildren(el("span", "kicker", "On this page"),
     ...tracks[0].milestones.map((m) => link(m.title, m.id.toLowerCase())),
     link(tracks[1].title, "phone-app"), link("Later", "later"), link("Latest pushes", "latest"));
-  const links = new Map([...$("contents").querySelectorAll("a")].map((a) => [a.hash.slice(1), a]));
-  const seen = new IntersectionObserver((es) => {
-    for (const e of es) if (e.isIntersecting) { links.forEach((a) => a.removeAttribute("aria-current")); links.get(e.target.id)?.setAttribute("aria-current", "true"); }
-  }, { rootMargin: "0px 0px -70% 0px" });
-  links.forEach((_, id) => { const t = $(id); if (t) seen.observe(t); });
+  const entries = [...$("contents").querySelectorAll("a")].map((a) => {
+    const id = a.hash.slice(1);
+    // A second click on the same fragment doesn't fire hashchange.
+    a.addEventListener("click", (event) => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey) expand.get(id)?.();
+    });
+    return { a, target: $(id) };
+  });
+  let current;
+  function mark() {
+    const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const nearTop = entries.filter(({ target }) => target.getBoundingClientRect().top <= 64);
+    const next = (atEnd ? entries.at(-1) : nearTop.at(-1) || entries[0]).a;
+    if (next === current) return;
+    current?.removeAttribute("aria-current");
+    current = next;
+    current.setAttribute("aria-current", "location");
+  }
+  window.addEventListener("scroll", mark, { passive: true });
+  new ResizeObserver(mark).observe(document.body);
+  function follow() {
+    const id = location.hash.slice(1);
+    expand.get(id)?.();
+    if (id) $(id)?.scrollIntoView({ behavior: "instant" });
+    mark();
+  }
+  window.addEventListener("hashchange", follow);
+  follow();
 }
 
 try {
@@ -91,7 +120,6 @@ try {
   }));
   $("no-log").hidden = log.length > 0;
   contents(tracks);
-  if (location.hash) $(location.hash.slice(1))?.scrollIntoView();
 } catch (e) {
   $("failed").hidden = false;
 }
