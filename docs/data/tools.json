@@ -4337,13 +4337,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Microsoft Windows password cracker using rainbow tables (cmdline)",
-"level": 0,
+"does": "Reports Windows password assessment results in the terminal.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pipal",
+"why": "Shows which patterns recur in an existing password list."
+}
+],
 "home": "https://ophcrack.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "oscanner",
@@ -4352,13 +4357,18 @@
 "database",
 "web"
 ],
-"does": "Oracle assessment framework",
-"level": 0,
+"does": "Brings several Oracle database security checks together in one report.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Tracks reported problems across databases and other systems."
+}
+],
 "home": "http://www.cqure.net/wp/tools/database/oscanner/",
-"plain": false
+"plain": true
 },
 {
 "id": "osrframework",
@@ -4366,13 +4376,18 @@
 "jobs": [
 "network"
 ],
-"does": "Open Sources Research Framework",
-"level": 0,
+"does": "Organizes public records about online names and accounts.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dradis",
+"why": "Lets several researchers write up their findings together."
+}
+],
 "home": "https://pypi.org/project/osrframework/",
-"plain": false
+"plain": true
 },
 {
 "id": "p0f",
@@ -4380,13 +4395,18 @@
 "jobs": [
 "network"
 ],
-"does": "Passive OS fingerprinting tool",
-"level": 0,
+"does": "Estimates which operating system sent the network messages you can see.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Explains the individual fields inside each message."
+}
+],
 "home": "https://lcamtuf.coredump.cx/p0f3/",
-"plain": false
+"plain": true
 },
 {
 "id": "pack",
@@ -4394,13 +4414,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Password analysis and cracking kit",
-"level": 0,
+"does": "Summarizes the patterns people use when choosing passwords.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pipal",
+"why": "Reports common words and other statistics in a password collection."
+}
+],
 "home": "https://github.com/Hydraze/pack",
-"plain": false
+"plain": true
 },
 {
 "id": "pack2",
@@ -4408,13 +4433,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Password analysis and cracking kit 2",
-"level": 0,
+"does": "Analyzes patterns in a collection of passwords.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Checks the password rules configured on a Linux system."
+}
+],
 "home": "https://github.com/hops/pack2",
-"plain": false
+"plain": true
 },
 {
 "id": "padbuster",
@@ -4422,13 +4452,18 @@
 "jobs": [
 "web"
 ],
-"does": "Script for performing Padding Oracle attacks",
-"level": 0,
+"does": "Demonstrates how error messages can reveal information about encrypted data.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Tracks reported security issues and the work to fix them."
+}
+],
 "home": "https://github.com/GDSSecurity/PadBuster",
-"plain": false
+"plain": true
 },
 {
 "id": "paros",
@@ -4436,13 +4471,18 @@
 "jobs": [
 "web"
 ],
-"does": "Web application proxy",
-"level": 0,
+"does": "Shows the requests and replies exchanged between a browser and a website.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Also shows traffic outside the browser."
+}
+],
 "home": "http://www.parosproxy.org/index.shtml",
-"plain": false
+"plain": true
 },
 {
 "id": "parted",
@@ -4450,13 +4490,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Disk partition manipulator",
-"level": 0,
-"first": "",
+"does": "Shows and changes how a disk is divided from the terminal.",
+"level": 3,
+"first": "parted --version",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "gparted",
+"why": "Displays the partitions as a picture you can edit."
+}
+],
 "home": "https://www.gnu.org/software/parted",
-"plain": false
+"plain": true
 },
 {
 "id": "pasco",
@@ -4464,13 +4509,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Internet Explorer cache forensic analysis tool",
-"level": 0,
+"does": "Reads records of visited pages from older Internet Explorer cache files.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "galleta",
+"why": "Reads that browser’s saved website cookies."
+}
+],
 "home": "https://sf.net/projects/odessa",
-"plain": false
+"plain": true
 },
 {
 "id": "passing-the-hash",
@@ -4478,13 +4528,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Patched tools to use password hashes as authentication input",
+"does": "Provides examples of risks from exposed Windows sign-in data.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "windows-privesc-check",
+"why": "Reviews Windows settings for excessive access."
+}
+],
 "home": "http://passing-the-hash.blogspot.fr",
-"plain": false
+"plain": true
 },
 {
 "id": "patator",
@@ -4493,13 +4548,18 @@
 "passwords",
 "web"
 ],
-"does": "Multi-purpose brute-forcer",
-"level": 0,
+"does": "Assesses how different services respond to repeated login attempts.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Reviews sign-in rules on a Linux computer."
+}
+],
 "home": "https://github.com/lanjelot/patator",
-"plain": false
+"plain": true
 },
 {
 "id": "pdf-parser",
@@ -4507,13 +4567,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Parses PDF files to identify fundamental elements",
-"level": 0,
+"does": "Shows the objects and data stored inside a PDF document.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pdfid",
+"why": "Gives a short overview of features that deserve attention."
+}
+],
 "home": "https://blog.didierstevens.com/programs/pdf-tools/",
-"plain": false
+"plain": true
 },
 {
 "id": "pdfcrack",
@@ -4521,13 +4586,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "PDF files password cracker",
-"level": 0,
+"does": "Assesses password protection on PDF documents.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pdfid",
+"why": "Reports whether a PDF uses encryption or contains scripts."
+}
+],
 "home": "http://pdfcrack.sf.net",
-"plain": false
+"plain": true
 },
 {
 "id": "pdfid",
@@ -4535,13 +4605,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Scans PDF files for certain PDF keywords",
-"level": 0,
-"first": "",
+"does": "Flags PDF features such as embedded scripts that deserve a closer look.",
+"level": 1,
+"first": "pdfid {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pdf-parser",
+"why": "Lets you inspect individual objects in the document."
+}
+],
 "home": "https://blog.didierstevens.com/programs/pdf-tools/",
-"plain": false
+"plain": true
 },
 {
 "id": "peass",
@@ -4549,13 +4624,18 @@
 "jobs": [
 "weak"
 ],
-"does": "Privilege Escalation Awesome Scripts SUITE",
-"level": 0,
+"does": "Reports settings that could give a local account more access than intended.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Reviews a wider range of Linux security settings."
+}
+],
 "home": "https://github.com/carlospolop/PEASS-ng",
-"plain": false
+"plain": true
 },
 {
 "id": "php",
@@ -4563,13 +4643,18 @@
 "jobs": [
 "web"
 ],
-"does": "Server-side, HTML-embedded scripting language (default)",
+"does": "Helps web tools run PHP scripts and build pages for a browser.",
 "level": 0,
-"first": "",
+"first": "php --version",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "apache2",
+"why": "Handles incoming web requests and serves the pages."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "php-mysql",
@@ -4577,13 +4662,18 @@
 "jobs": [
 "web"
 ],
-"does": "MySQL module for PHP [default]",
+"does": "Helps PHP applications read and write data on a MySQL server.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "default-mysql-server",
+"why": "Installs the database server itself."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "pipal",
@@ -4592,13 +4682,18 @@
 "passwords",
 "report"
 ],
-"does": "Statistical analysis on password dumps",
-"level": 0,
+"does": "Summarizes recurring words, lengths and other patterns in a password collection.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Checks the rules for new passwords on Linux."
+}
+],
 "home": "https://www.digininja.org/projects/pipal.php",
-"plain": false
+"plain": true
 },
 {
 "id": "pixiewps",
@@ -4606,13 +4701,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Offline WPS bruteforce tool",
-"level": 0,
+"does": "Highlights weaknesses in some routers’ WPS pairing systems.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Shows the wireless connection your own computer uses."
+}
+],
 "home": "https://github.com/wiire/pixiewps",
-"plain": false
+"plain": true
 },
 {
 "id": "plaso",
@@ -4620,13 +4720,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Super timeline all the things -- metapackage",
-"level": 0,
+"does": "Combines dates from files, browser records and logs into one timeline.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "grokevt",
+"why": "Reads older Windows event logs separately."
+}
+],
 "home": "https://github.com/log2timeline/plaso",
-"plain": false
+"plain": true
 },
 {
 "id": "polenum",
@@ -4635,13 +4740,18 @@
 "recover",
 "passwords"
 ],
-"does": "Extracts the password policy from a Windows system",
-"level": 0,
+"does": "Reports the password rules a Windows system makes available.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Reviews password settings locally on Linux."
+}
+],
 "home": "https://github.com/Wh1t3Fox/polenum/",
-"plain": false
+"plain": true
 },
 {
 "id": "powercat",
@@ -4649,13 +4759,18 @@
 "jobs": [
 "after"
 ],
-"does": "Netcat features all in powershell v2",
-"level": 0,
+"does": "Provides network connections from inside Windows PowerShell.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows what was exchanged in a recorded connection."
+}
+],
 "home": "https://github.com/besimorhino/powercat",
-"plain": false
+"plain": true
 },
 {
 "id": "powersploit",
@@ -4663,13 +4778,18 @@
 "jobs": [
 "after"
 ],
-"does": "PowerShell Post-Exploitation Framework",
+"does": "Provides PowerShell examples for studying the impact of unauthorized Windows access.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "windows-privesc-check",
+"why": "Reports Windows permission and configuration problems."
+}
+],
 "home": "https://github.com/PowerShellMafia/PowerSploit",
-"plain": false
+"plain": true
 },
 {
 "id": "protos-sip",
@@ -4678,13 +4798,18 @@
 "calls",
 "weak"
 ],
-"does": "SIP test suite",
-"level": 0,
+"does": "Checks how internet phone software handles unusual call setup messages.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the call setup messages from a recorded conversation."
+}
+],
 "home": "https://www.ee.oulu.fi/research/ouspg/PROTOS_Test-Suite_c07-sip",
-"plain": false
+"plain": true
 },
 {
 "id": "proxmark3",
@@ -4692,13 +4817,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Firmware, flasher, and client for the Proxmark3",
-"level": 0,
+"does": "Connects to a Proxmark3 reader to examine contactless cards and tags.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "rfdump",
+"why": "Displays tag data using supported RFID readers."
+}
+],
 "home": "https://github.com/RfidResearchGroup/proxmark3",
-"plain": false
+"plain": true
 },
 {
 "id": "proxychains4",
@@ -4707,13 +4837,18 @@
 "after",
 "web"
 ],
-"does": "Redirect connections through socks/http proxies (proxychains-ng)",
-"level": 0,
+"does": "Directs selected programs’ network connections through a proxy server.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "redsocks",
+"why": "Handles connections redirected by system network rules."
+}
+],
 "home": "https://github.com/rofl0r/proxychains-ng",
-"plain": false
+"plain": true
 },
 {
 "id": "proxytunnel",
@@ -4722,13 +4857,18 @@
 "after",
 "web"
 ],
-"does": "Help SSH and other protocols through HTTP(S) proxies",
-"level": 0,
+"does": "Connects applications through a web proxy that supports tunnels.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "stunnel4",
+"why": "Provides encryption for a service connection."
+}
+],
 "home": "https://proxytunnel.sourceforge.io/",
-"plain": false
+"plain": true
 },
 {
 "id": "pst-utils",
@@ -4736,13 +4876,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Tools for reading Microsoft Outlook PST files",
-"level": 0,
+"does": "Opens Outlook mail archives and exports the messages inside.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "undbx",
+"why": "Reads older Outlook Express mailboxes."
+}
+],
 "home": "https://www.five-ten-sg.com/libpst/",
-"plain": false
+"plain": true
 },
 {
 "id": "ptunnel",
@@ -4750,13 +4895,18 @@
 "jobs": [
 "after"
 ],
-"does": "Tunnel TCP connections over ICMP packets",
-"level": 0,
+"does": "Carries a connection inside messages normally used to check network reachability.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the messages in a recording for review."
+}
+],
 "home": "http://www.mit.edu/afs.new/sipb/user/golem/tmp/ptunnel-0.61.orig/web/",
-"plain": false
+"plain": true
 },
 {
 "id": "pwnat",
@@ -4764,13 +4914,18 @@
 "jobs": [
 "after"
 ],
-"does": "NAT to NAT client-server communication",
-"level": 0,
+"does": "Connects two computers behind routers that translate network addresses.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "miredo",
+"why": "Focuses on carrying IPv6 across an IPv4 network."
+}
+],
 "home": "https://samy.pl/pwnat/",
-"plain": false
+"plain": true
 },
 {
 "id": "python3-capstone",
@@ -4778,13 +4933,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Lightweight multi-architecture disassembly framework - Python bindings",
+"does": "Helps Python tools turn program bytes into readable processor instructions.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "rizin-cutter",
+"why": "Shows instructions and their connections in a window."
+}
+],
 "home": "https://www.capstone-engine.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "python3-dfdatetime",
@@ -4792,13 +4952,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Digital Forensics date and time library for Python 3",
+"does": "Helps investigation tools compare dates recorded in different formats.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "plaso",
+"why": "Combines those dates into a readable timeline."
+}
+],
 "home": "https://github.com/log2timeline/dfdatetime",
-"plain": false
+"plain": true
 },
 {
 "id": "python3-dfvfs",
@@ -4806,13 +4971,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Digital Forensics Virtual File System",
+"does": "Helps Python tools read files inside different kinds of disk copies.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "xmount",
+"why": "Makes a disk copy available to other applications."
+}
+],
 "home": "https://github.com/log2timeline/dfvfs",
-"plain": false
+"plain": true
 },
 {
 "id": "python3-dfwinreg",
@@ -4820,13 +4990,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Digital Forensics Windows Registry library for Python 3",
+"does": "Helps Python tools read settings from Windows registry files.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "reglookup",
+"why": "Prints settings directly in the terminal."
+}
+],
 "home": "https://github.com/log2timeline/dfwinreg",
-"plain": false
+"plain": true
 },
 {
 "id": "python3-distorm3",
@@ -4834,13 +5009,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Powerful disassembler library for x86/AMD64 binary streams (Python3 bindings)",
+"does": "Helps Python tools read instructions written for Intel and AMD processors.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "python3-capstone",
+"why": "Also works with other processor families."
+}
+],
 "home": "https://github.com/gdabah/distorm",
-"plain": false
+"plain": true
 },
 {
 "id": "qemu-system-x86",
@@ -4848,13 +5028,18 @@
 "jobs": [
 "programs"
 ],
-"does": "QEMU full system emulation binaries (x86)",
-"level": 0,
-"first": "",
+"does": "Runs a virtual PC with its own operating system in a window.",
+"level": 3,
+"first": "qemu-system-x86 --version",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "qemu-user",
+"why": "Runs an individual program built for another processor."
+}
+],
 "home": "http://www.qemu.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "qemu-user",
@@ -4862,13 +5047,18 @@
 "jobs": [
 "programs"
 ],
-"does": "QEMU user mode emulation (static binaries)",
+"does": "Helps Linux run individual programs built for other processors.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "qemu-system-x86",
+"why": "Starts a complete virtual PC."
+}
+],
 "home": "http://www.qemu.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "qsslcaudit",
@@ -4877,13 +5067,18 @@
 "network",
 "web"
 ],
-"does": "Test SSL/TLS clients how secure they are",
-"level": 0,
+"does": "Checks whether an app rejects unsafe certificates when making encrypted connections.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows how a recorded encrypted connection began."
+}
+],
 "home": "https://github.com/gremwell/qsslcaudit",
-"plain": false
+"plain": true
 },
 {
 "id": "radare2",
@@ -4911,13 +5106,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Rainbow table password cracker",
-"level": 0,
+"does": "Demonstrates why older ways of storing passwords are risky.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Reviews password settings on the installed system."
+}
+],
 "home": "https://project-rainbowcrack.com/index.htm",
-"plain": false
+"plain": true
 },
 {
 "id": "rarcrack",
@@ -4925,13 +5125,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Password cracker for rar archives",
-"level": 0,
+"does": "Assesses the password protection of compressed archives.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "7zip",
+"why": "Opens supported archives when you know the password."
+}
+],
 "home": "http://rarcrack.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "rcracki-mt",
@@ -4939,13 +5144,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Version of rcrack that supports hybrid and indexed tables",
-"level": 0,
+"does": "Demonstrates the risks of storing passwords with outdated protection.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pipal",
+"why": "Reports common patterns in an existing password collection."
+}
+],
 "home": "https://freerainbowtables.com/",
-"plain": false
+"plain": true
 },
 {
 "id": "readpe",
@@ -4953,13 +5163,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Command-line tools to manipulate Windows PE files",
-"level": 0,
-"first": "",
+"does": "Lists the sections and properties of a Windows program without running it.",
+"level": 2,
+"first": "readpe {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "rizin-cutter",
+"why": "Also shows the program’s instructions in a window."
+}
+],
 "home": "https://github.com/mentebinaria/readpe/wiki",
-"plain": false
+"plain": true
 },
 {
 "id": "reaver",
@@ -4967,13 +5182,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Brute force attack tool against Wi-Fi Protected Setup PIN number",
-"level": 0,
+"does": "Checks for security problems in Wi-Fi routers’ WPS pairing feature.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Shows the access point currently serving your computer."
+}
+],
 "home": "https://github.com/t6x/reaver-wps-fork-t6x",
-"plain": false
+"plain": true
 },
 {
 "id": "rebind",
@@ -4981,13 +5201,18 @@
 "jobs": [
 "traffic"
 ],
-"does": "DNS rebinding tool",
-"level": 0,
+"does": "Demonstrates why browsers must handle changing website addresses carefully.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dnswalk",
+"why": "Checks domain records for errors and inconsistencies."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "recon-ng",
@@ -5014,13 +5239,18 @@
 "jobs": [
 "report"
 ],
-"does": "Captures audio-video data of a Linux desktop session",
-"level": 0,
+"does": "Records the screen and sound during an X11 desktop session.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cutycapt",
+"why": "Saves a still picture of one web page."
+}
+],
 "home": "https://enselic.github.io/recordmydesktop/",
-"plain": false
+"plain": true
 },
 {
 "id": "recoverdm",
@@ -5028,13 +5258,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Recover files on disks with damaged sectors",
-"level": 0,
+"does": "Copies readable parts of files and disks despite damaged sections.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "recoverjpeg",
+"why": "Searches specifically for lost photos and videos."
+}
+],
 "home": "https://www.vanheusden.com/recoverdm",
-"plain": false
+"plain": true
 },
 {
 "id": "recoverjpeg",
@@ -5042,13 +5277,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Recover JFIF (JPEG) pictures and MOV movies",
-"level": 0,
+"does": "Looks for lost JPEG photographs and MOV movies on a disk.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "foremost",
+"why": "Also recognizes documents and several other kinds of files."
+}
+],
 "home": "https://www.rfc1149.net/devel/recoverjpeg",
-"plain": false
+"plain": true
 },
 {
 "id": "redfang",
@@ -5056,13 +5296,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Locates non-discoverable bluetooth devices",
-"level": 0,
+"does": "Studies the visibility of Bluetooth devices with discovery switched off.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "bluez",
+"why": "Shows devices already paired with your computer."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "redsocks",
@@ -5070,13 +5315,18 @@
 "jobs": [
 "web"
 ],
-"does": "Arbitrary TCP connection redirector to a SOCKS or HTTPS proxy server",
-"level": 0,
+"does": "Passes redirected network connections to a proxy server.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "stunnel4",
+"why": "Adds encryption to a service connection."
+}
+],
 "home": "http://darkk.net.ru/redsocks/",
-"plain": false
+"plain": true
 },
 {
 "id": "reglookup",
@@ -5084,13 +5334,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Utility to analysis for Windows NT-based registry",
-"level": 0,
-"first": "",
+"does": "Prints Windows registry settings from a saved file in a table.",
+"level": 2,
+"first": "reglookup {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "regripper",
+"why": "Groups related settings into investigation reports."
+}
+],
 "home": "https://web.archive.org/web/20240804024044/http://projects.sentinelchicken.org/reglookup/",
-"plain": false
+"plain": true
 },
 {
 "id": "regripper",
@@ -5099,13 +5354,18 @@
 "recover",
 "after"
 ],
-"does": "Perform forensic analysis of registry hives",
-"level": 0,
+"does": "Extracts useful records from Windows settings and organizes them into reports.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "reglookup",
+"why": "Displays individual registry entries as rows."
+}
+],
 "home": "https://github.com/keydet89/RegRipper3.0",
-"plain": false
+"plain": true
 },
 {
 "id": "rephrase",
@@ -5113,13 +5373,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Specialized passphrase recovery tool for GnuPG",
-"level": 0,
+"does": "Helps owners investigate a partially forgotten GnuPG passphrase.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "ccrypt",
+"why": "Provides independent protection for files using a new passphrase."
+}
+],
 "home": "https://www.roguedaemon.net/rephrase/",
-"plain": false
+"plain": true
 },
 {
 "id": "responder",
@@ -5127,13 +5392,18 @@
 "jobs": [
 "traffic"
 ],
-"does": "LLMNR/NBT-NS/mDNS Poisoner",
-"level": 0,
+"does": "Demonstrates the dangers of trusting false answers to local computer name lookups.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows requests and answers in a saved network recording."
+}
+],
 "home": "https://github.com/lgandx/Responder",
-"plain": false
+"plain": true
 },
 {
 "id": "rfcat",
@@ -5141,13 +5411,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Swiss army knife of sub-GHz radio",
-"level": 0,
+"does": "Lets you experiment with signals below one gigahertz using compatible radio hardware.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "inspectrum",
+"why": "Displays previously recorded signals without a radio attached."
+}
+],
 "home": "https://github.com/atlas0fd00m/rfcat",
-"plain": false
+"plain": true
 },
 {
 "id": "rfdump",
@@ -5155,13 +5430,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Tool to decode RFID tag data",
-"level": 0,
+"does": "Shows the information stored on a contactless RFID tag.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "proxmark3",
+"why": "Works specifically with Proxmark3 hardware."
+}
+],
 "home": "http://www.rfdump.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "rfkill",
@@ -5169,13 +5449,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Tool for enabling and disabling wireless devices",
-"level": 0,
-"first": "",
+"does": "Shows which wireless devices a physical switch or software setting has disabled.",
+"level": 1,
+"first": "rfkill list",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Reports detailed Wi-Fi capabilities and connection information."
+}
+],
 "home": "https://github.com/util-linux/util-linux",
-"plain": false
+"plain": true
 },
 {
 "id": "rifiuti",
@@ -5183,13 +5468,18 @@
 "jobs": [
 "recover"
 ],
-"does": "MS Windows recycle bin analysis tool",
-"level": 0,
+"does": "Lists original filenames and deletion dates from older Windows Recycle Bin records.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "rifiuti2",
+"why": "Also reads records from newer versions of Windows."
+}
+],
 "home": "https://sf.net/projects/odessa",
-"plain": false
+"plain": true
 },
 {
 "id": "rifiuti2",
@@ -5197,13 +5487,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Replacement for rifiuti, a MS Windows recycle bin analysis tool",
-"level": 0,
+"does": "Reads Recycle Bin records from both older and newer Windows versions.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "autopsy",
+"why": "Places deleted items alongside other evidence from the disk."
+}
+],
 "home": "https://abelcheung.github.io/rifiuti2",
-"plain": false
+"plain": true
 },
 {
 "id": "rizin",
@@ -5211,13 +5506,18 @@
 "jobs": [
 "programs"
 ],
-"does": "Reverse engineering framework and command-line toolset",
-"level": 0,
-"first": "",
+"does": "Lets you inspect program instructions, functions and data from the terminal.",
+"level": 3,
+"first": "rizin -v",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "rizin-cutter",
+"why": "Shows the same analysis in an interactive window."
+}
+],
 "home": "https://rizin.re/",
-"plain": false
+"plain": true
 },
 {
 "id": "rizin-cutter",
