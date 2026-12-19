@@ -7,6 +7,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasmoid
 import org.kde.plasma.components as PC
 import org.kde.plasma.workspace.dbus as DBus
+import org.kde.taskmanager as TaskManager
 import "../../../../tigershell" as Tiger
 
 PlasmoidItem {
@@ -33,6 +34,21 @@ PlasmoidItem {
         onTriggered: { attempts++; root.refresh() }
     }
     Component.onCompleted: refresh()
+    // The app in front is named in bold before its menus, by the name its dock tile has.
+    TaskManager.TasksModel {
+        id: tasks
+        groupMode: TaskManager.TasksModel.GroupDisabled
+    }
+    readonly property var names: ({"org.kde.dolphin": "Files", "org.kde.konsole": "Terminal",
+                                   "firefox-esr": "Browser", "org.keepassxc.KeePassXC": "Vault"})
+    readonly property string front: {
+        const index = tasks.activeTask
+        if (!index || !index.valid) return ""
+        const id = String(tasks.data(index, TaskManager.AbstractTasksModel.AppId) || "").replace(/\.desktop$/, "")
+        // Our own windows share one app, so their title is the name.
+        if (id === "io.github.tanzir71.tigershell.ui") return String(tasks.data(index, Qt.DisplayRole) || "")
+        return names[id] || String(tasks.data(index, TaskManager.AbstractTasksModel.AppName) || "")
+    }
     property string detail: ""
     property bool confirmOff: false
     property bool working: false
@@ -79,14 +95,30 @@ PlasmoidItem {
         })
     }
 
-    compactRepresentation: PC.ToolButton {
-        text: root.session || root.toolTipMainText
-        display: root.session ? QQC2.AbstractButton.TextBesideIcon : QQC2.AbstractButton.IconOnly
-        icon.name: "tiger-shell"
-        icon.width: 18
-        icon.height: 18
-        Layout.preferredWidth: root.session ? implicitWidth : 36
-        onClicked: root.expanded = !root.expanded
+    compactRepresentation: RowLayout {
+        spacing: 4
+        Layout.preferredWidth: implicitWidth
+        PC.ToolButton {
+            text: root.session || root.toolTipMainText
+            display: root.session ? QQC2.AbstractButton.TextBesideIcon : QQC2.AbstractButton.IconOnly
+            icon.name: "tiger-shell"
+            // The tiger is 16 pixel art. Any size but a multiple of 16 smears it.
+            icon.width: 16
+            icon.height: 16
+            Layout.preferredWidth: root.session ? implicitWidth : 36
+            onClicked: root.expanded = !root.expanded
+        }
+        PC.Label {
+            visible: root.front.length > 0
+            Layout.maximumWidth: 160
+            Layout.rightMargin: 4
+            text: root.front
+            textFormat: Text.PlainText
+            elide: Text.ElideRight
+            font.family: "Geist"
+            font.pixelSize: 13
+            font.weight: Font.DemiBold
+        }
     }
     fullRepresentation: ColumnLayout {
         spacing: 4

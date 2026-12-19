@@ -22,7 +22,8 @@
         bar.height = 34;
         bar.lengthMode = "fill";
         bar.floating = false;
-        bar.opacity = "opaque";
+        // The wallpaper shows through, as in the pictures, until a window touches the bar.
+        bar.opacity = "adaptive";
         bar.addWidget(prefix + "stick");
         bar.addWidget("org.kde.plasma.appmenu");
         bar.addWidget("org.kde.plasma.panelspacer");
@@ -49,14 +50,16 @@
         configure(bar.addWidget("org.kde.plasma.digitalclock"), {
             showDate: true, dateFormat: "custom", customDateFormat: "ddd d MMM ",
             dateDisplayFormat: 1, use24hFormat: 2, showSeconds: 0, showLocalTimezone: false,
-            autoFontAndSize: false, fontFamily: "Geist", fontSize: 10
+            // The clock's own default weight, 50, is on Qt 5's scale. Qt 6 draws that as Thin.
+            autoFontAndSize: false, fontFamily: "Geist", fontSize: 10, fontWeight: 400
         });
 
         dock.location = "bottom";
         dock.floating = true;
         dock.lengthMode = "fit";
         dock.alignment = "center";
-        dock.height = 64;
+        // DOCK in desk/themes/build.py explains 60 and the spacing below.
+        dock.height = 60;
         dock.hiding = "dodgewindows";
         const apps = ["org.kde.dolphin", "firefox-esr", "org.kde.konsole", prefix + "toolbox",
                       "org.wireshark.Wireshark", "kali-burpsuite", prefix + "watch",
@@ -65,7 +68,7 @@
             launchers: apps.map(function (id) { return "applications:" + id + ".desktop"; }),
             groupingStrategy: 0, groupPopups: false, groupedTaskVisualization: 3,
             showToolTips: true, tooltipControls: false, taskHoverEffect: false, maxStripes: 1,
-            highlightWindows: false, fill: false
+            highlightWindows: false, fill: false, iconSpacing: 0
         });
     } catch (error) {
         bar.remove();

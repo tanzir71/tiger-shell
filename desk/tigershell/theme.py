@@ -222,6 +222,7 @@ def _apply(action, choice, login):
             # Qt 6 reads a ten-field font string on the old weight scale, where 400 means Black.
             step(key, _config, "kdeglobals", ["General"], key,
                  f"{font},{choice/10:g},-1,5,400,0,0,0,0,0,0,0,0,0,0,1")
+        step("Open apps", appearance.tell_apps, icons=False)
         look["textSize"] = choice
     elif not isinstance(choice, str):
         raise ControlError("Use the name of a theme or picture.")
@@ -244,6 +245,7 @@ def _apply(action, choice, login):
                 step("Window buttons", _config, "kwinrc", ["org.kde.kdecoration2"], key, value)
             icons = "TigerShell-Light" if theme.light else "TigerShell"
             step("Icons", _config, "kdeglobals", ["Icons"], "Theme", icons)
+            step("Icons", appearance.tell_apps, fonts=False)
             step("Window manager", run, ["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
             step("New terminals", _config, "konsolerc", ["Desktop Entry"], "DefaultProfile", name + ".profile")
             step("Open terminals", _terminals, name)

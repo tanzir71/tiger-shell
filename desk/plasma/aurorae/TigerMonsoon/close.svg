@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="112" height="24">
-  <g id="active-center" transform="translate(0 0)"><rect width="28" height="24" rx="6" fill="none"/><path d="M10 8l8 8M18 8l-8 8" fill="none" stroke="#a9b7c6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g id="hover-center" transform="translate(28 0)"><rect width="28" height="24" rx="6" fill="#f08c84"/><path d="M10 8l8 8M18 8l-8 8" fill="none" stroke="#10171f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g id="pressed-center" transform="translate(56 0)"><rect width="28" height="24" rx="6" fill="#f0a39d"/><path d="M10 8l8 8M18 8l-8 8" fill="none" stroke="#10171f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g id="inactive-center" transform="translate(84 0)"><rect width="28" height="24" rx="6" fill="none"/><path d="M10 8l8 8M18 8l-8 8" fill="none" stroke="#8d9dae" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="active-center" transform="translate(0 0)"><rect width="28" height="24" rx="6" fill="none"/><path d="M10 8l8 8M18 8l-8 8" fill="none" stroke="#8d9dae" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="hover-center" transform="translate(28 0)"><rect width="28" height="24" rx="6" fill="#f08c84"/><path d="M10 8l8 8M18 8l-8 8" fill="none" stroke="#10171f" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="pressed-center" transform="translate(56 0)"><rect width="28" height="24" rx="6" fill="#f0a39d"/><path d="M10 8l8 8M18 8l-8 8" fill="none" stroke="#10171f" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="inactive-center" transform="translate(84 0)"><rect width="28" height="24" rx="6" fill="none"/><path d="M10 8l8 8M18 8l-8 8" fill="none" stroke="#8d9dae" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>

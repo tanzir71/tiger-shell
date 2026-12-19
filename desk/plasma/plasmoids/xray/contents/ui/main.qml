@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.components as PC
+import org.kde.kirigami as K
 import "../../../../tigershell" as Tiger
 
 PlasmoidItem {
@@ -30,18 +31,41 @@ PlasmoidItem {
             root.showing = result.enabled === true
         })
     }
+    // A chip, as in 1.1 and 1.2: a light fill when off, the accent with dark words when on.
     fullRepresentation: PC.ToolButton {
+        id: chip
         text: "X-ray"
-        icon.name: "help-contextual"
-        icon.width: 14
-        icon.height: 14
         font.family: "Geist"
-        font.pixelSize: Math.round(12 * desk.scale)
-        Layout.minimumWidth: implicitWidth + 8
-        Layout.preferredWidth: implicitWidth + 8
+        font.pixelSize: Math.round(13 * desk.scale)
+        font.weight: Font.Medium
+        leftPadding: 10
+        rightPadding: 10
+        Layout.minimumWidth: implicitWidth
+        Layout.preferredWidth: implicitWidth
+        Layout.preferredHeight: Math.round(24 * desk.scale)
         enabled: !root.waiting
-        checked: root.showing
         Accessible.name: root.toolTipSubText
+        background: Rectangle {
+            implicitHeight: Math.round(24 * desk.scale)
+            radius: 6
+            color: root.showing ? (chip.hovered ? Qt.lighter(desk.accent, 1.08) : desk.accent)
+                                : Qt.alpha(desk.ink, chip.hovered || chip.visualFocus ? .18 : .12)
+        }
+        contentItem: RowLayout {
+            spacing: 6
+            K.Icon {
+                source: desk.icon("scan")
+                isMask: true
+                color: root.showing ? desk.onAccent : desk.ink
+                Layout.preferredWidth: Math.round(14 * desk.scale)
+                Layout.preferredHeight: Math.round(14 * desk.scale)
+            }
+            PC.Label {
+                text: chip.text
+                font: chip.font
+                color: root.showing ? desk.onAccent : desk.ink
+            }
+        }
         onClicked: {
             root.waiting = true
             desk.call("Set", ["xray", root.showing ? "off" : "on"], function(result) {

@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T19:26Z",
+ "updated": "2026-12-19T20:14Z",
  "milestones": [
   {
    "id": "M0",
@@ -860,7 +860,7 @@
       "look"
      ],
      "status": "doing",
-     "note": "Plasma bar and dock can now be photographed: KWin --x11-display inside Xvfb, grab the X root. Fixed: widget D-Bus calls sent no arguments (#23), Kirigami colours black in hidden Desk.qml, X-ray missing from the bar, bar one theme behind (desktoptheme now before colours), Ingle package Section, tiger icon in both icon themes, keycaps and link buttons. Owner says the pictures look nothing like handover/design. Next: make the harness a faithful first login (defaults.sh before KWin, aurorae, app tiles), then close the real gaps to 1.1-desk.jpg.",
+     "note": "Desk chrome now close to 1.1/1.2: dock 60 high with 48 tiles 12 apart and 4 px dots (themes/build.py DOCK, tasks.svg), tile PNGs masked to corner 12 (no light corners), window frames rounded (side edges as wide as corners), thin title buttons, Files and Terminal without toolbars/scroll bar/status bar (window-state blobs in defaults.sh), apps get sidebar-coloured chrome and accent.soft selection, bold front-app name and black island in the bar, translucent bar with solid/ copy, X-ray chip and sidebar glyph. Pixel tiger drawn at 16. Next: check the latest Plasma shot, then work through the per-screen audit reports (Temp/opencode/audit/g1-g4.md) one by one.",
      "started": "2026-12-19T18:28Z",
      "finished": "",
      "by": "claude"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T20:14Z",
+   "id": "M9-03",
+   "state": "doing",
+   "text": "Desk chrome now close to 1.1/1.2: dock 60 high with 48 tiles 12 apart and 4 px dots (themes/build.py DOCK, tasks.svg), tile PNGs masked to corner 12 (no light corners), window frames rounded (side edges as wide as corners), thin title buttons, Files and Terminal without toolbars/scroll bar/status bar (window-state blobs in defaults.sh), apps get sidebar-coloured chrome and accent.soft selection, bold front-app name and black island in the bar, translucent bar with solid/ copy, X-ray chip and sidebar glyph. Pixel tiger drawn at 16. Next: check the latest Plasma shot, then work through the per-screen audit reports (Temp/opencode/audit/g1-g4.md) one by one.",
+   "by": "claude"
+  },
   {
    "at": "2026-12-19T19:26Z",
    "id": "M9-03",
@@ -1583,13 +1590,6 @@
    "id": "M1-06",
    "state": "done",
    "text": "Search 396 tools by job, with copyable examples for selected local tasks",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:08Z",
-   "id": "M1-05",
-   "state": "done",
-   "text": "The download page shows file status and how to make the USB stick",
    "by": "codex"
   }
  ]

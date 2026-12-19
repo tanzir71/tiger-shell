@@ -20,6 +20,8 @@ Item {
     readonly property color raised: Qt.tint(K.Theme.backgroundColor, Qt.alpha(ink, .055))
     readonly property color chosen: Qt.tint(K.Theme.backgroundColor, Qt.alpha(accent, .18))
     readonly property real scale: Math.max(1, K.Theme.defaultFont.pointSize / 10)
+    // The desk's own line icons, as desk/install.sh and the look package place them. Draw with isMask.
+    function icon(name: string): url { return "file:///usr/share/tigershell/icons/ui/" + name + ".svg" }
     signal changed(string area)
     signal showWindow(string name)
 

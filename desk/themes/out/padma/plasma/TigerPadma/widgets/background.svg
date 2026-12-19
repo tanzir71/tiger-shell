@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
-  <g fill="#f7f9f9">
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="40">
+  <g fill="#f7f9f9" transform="translate(0 0)">
     <rect id="center" x="12" y="12" width="16" height="16"/>
     <rect id="left" x="0" y="12" width="12" height="16"/>
     <rect id="top" x="12" y="0" width="16" height="12"/>

@@ -3,7 +3,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageDraw
 from PySide6.QtGui import QImage, QPainter
 from PySide6.QtSvg import QSvgRenderer
 
@@ -41,6 +41,20 @@ def glyph(source, colour):
     return Image.frombytes("RGBA", (256, 256), bytes(canvas.constBits()))
 
 
+def rounded(image):
+    """Keep only the tile: corner 12 at 44, as in 03-DESIGN.md, inset 1.5 of 256 so none of the
+    light background the tiles were painted on shows round the edge. Safe to run twice."""
+    scale, size = 4, image.width
+    big, inset = size * scale, 1.5 * size / 256 * scale
+    mask = Image.new("L", (big, big), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((inset, inset, big - inset - 1, big - inset - 1),
+                                           radius=12 / 44 * big - inset, fill=255)
+    mask = mask.resize((size, size), Image.Resampling.LANCZOS)
+    out = image.convert("RGBA")
+    out.putalpha(ImageChops.multiply(out.getchannel("A"), mask))
+    return out
+
+
 def brand(size):
     """The 16-pixel tiger from the website, scaled by whole pixels and centred so it stays sharp."""
     renderer = QSvgRenderer(str(HERE.parent.parent / "docs/assets/brand/tiger-shell.svg"))
@@ -69,7 +83,7 @@ def build(name, parent, colour):
     for tile, (small, aliases) in APPS.items():
         mark = glyph(small, colour)
         with Image.open(HERE / f"{tile}.png") as original:
-            image = original.convert("RGBA")
+            image = rounded(original)
         for size, folder in folders.items():
             source = mark if size <= 22 else image
             data = BytesIO()

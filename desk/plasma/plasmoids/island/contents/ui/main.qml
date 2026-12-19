@@ -118,12 +118,12 @@ PlasmoidItem {
         Layout.preferredHeight: 24
         Accessible.name: root.workspace + ", " + countLabel.text
         onClicked: root.expanded = !root.expanded
+        // Black in every theme, Padma too, as in 1.1 and 5.2 to 5.4. Its words stay light to match.
         background: Rectangle {
             height: 24
             anchors.verticalCenter: parent.verticalCenter
             radius: 12
-            color: island.visualFocus || island.hovered || root.expanded ? desk.chosen :
-                   desk.ink.hslLightness > .5 ? Qt.darker(desk.raised, 1.45) : desk.raised
+            color: island.visualFocus || island.hovered || root.expanded ? "#1d2126" : "#060708"
         }
         contentItem: RowLayout {
             id: line
@@ -132,13 +132,16 @@ PlasmoidItem {
                 Layout.maximumWidth: 140
                 text: root.workspace
                 textFormat: Text.PlainText
+                color: "#f4f7fa"
                 font.family: "Geist"
                 font.pixelSize: 12
+                font.weight: Font.Medium
                 elide: Text.ElideRight
             }
             PC.Label {
                 id: countLabel
                 text: root.total === 1 ? "1 clip" : root.total + " clips"
+                color: "#9aa3ad"
                 font.family: "Geist Mono"
                 font.pixelSize: 11
             }

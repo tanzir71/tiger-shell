@@ -146,11 +146,15 @@ PlasmoidItem {
     compactRepresentation: PC.ToolButton {
         text: root.toolTipMainText
         display: C.AbstractButton.IconOnly
-        icon.name: "configure"
-        icon.width: 16
-        icon.height: 16
         Layout.preferredWidth: 32
         onClicked: root.expanded = !root.expanded
+        contentItem: K.Icon {
+            source: desk.icon("sidebar-simple")
+            isMask: true
+            color: desk.ink
+            implicitWidth: 16
+            implicitHeight: 16
+        }
     }
     fullRepresentation: Flickable {
         id: view

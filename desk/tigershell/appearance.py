@@ -174,6 +174,19 @@ def remember(before):
         _file().unlink(missing_ok=True)
 
 
+def tell_apps(icons=True, fonts=True):
+    """Running apps switch icons and fonts only when told, as Plasma's own settings do. Otherwise at next login."""
+    signals = []
+    if icons:
+        signals += [("/KGlobalSettings", "org.kde.KGlobalSettings.notifyChange", "4", "0"),
+                    ("/KIconLoader", "org.kde.KIconLoader.iconChanged", "0")]
+    if fonts:
+        signals.append(("/KDEPlatformTheme", "org.kde.KDEPlatformTheme.refreshFonts"))
+    results = [run(["gdbus", "emit", "--session", "--object-path", path, "--signal", name, *args])
+               for path, name, *args in signals]
+    return next((result for result in results if not result.ok), results[-1] if results else None)
+
+
 def _write(spot, value):
     name, groups, key = spot
     argv = ["kwriteconfig6", "--notify", "--file", name]
@@ -234,6 +247,7 @@ def restore():
             failed.add(version)
             gtk[version] = how
     run(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
+    tell_apps()
     if kept or wallpaper or gtk:
         settings.write_private(_file(), json.dumps({"keys": kept, "wallpaper": wallpaper, "gtk": gtk}, indent=1)
                                + "\n")
@@ -249,6 +263,8 @@ def defaults():
     remember(before)
     if not result.ok:
         raise ControlError(result.message, 1)
+    # Plasma is already running at first login. Without this the dock keeps the old icons until the next login.
+    tell_apps()
 
 
 if __name__ == "__main__":
