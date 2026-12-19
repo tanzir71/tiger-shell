@@ -71,8 +71,8 @@
      "summary": "How it is built, what changes, questions, and a status on every part.",
      "effort": "S",
      "feature": [],
-     "status": "done",
-     "note": "Compare Tiger Shell with a Kali live stick and read the security answers",
+     "status": "tested",
+     "note": "Checked the comparison, inline links and closing buttons with keyboard navigation and axe.",
      "started": "2026-12-19T14:05Z",
      "finished": "2026-12-19T14:06Z",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:25Z",
+   "id": "M1-03",
+   "state": "tested",
+   "text": "Checked the comparison, inline links and closing buttons with keyboard navigation and axe.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:25Z",
    "id": "M1-02",
