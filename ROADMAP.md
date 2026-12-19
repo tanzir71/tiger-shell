@@ -79,7 +79,7 @@ Find a tool, understand it, then use it without help.
 
 | Item | State | Note |
 |---|---|---|
-| M5-01 Plain words for every tool | Building now | 182 of 396 tools now have plain descriptions and comparisons. Continue at hyperion in docs/data/tools.json. |
+| M5-01 Plain words for every tool | Building now | 242 of 396 tools now have plain descriptions and comparisons. Continue at ophcrack-cli in docs/data/tools.json. |
 | M5-02 The Toolbox app | Planned |  |
 | M5-03 Cheat-sheet that follows the terminal | Planned |  |
 | M5-04 Recipe cards | Planned |  |
@@ -154,7 +154,7 @@ Nothing was tested on the way here. All of it happens now.
 - **X-ray inside every real menu** (L09). Today it opens beside the menu. Inside it means changing other people's apps.
 - **Browse the desk from the phone** (L10). Today files are sent. Looking through folders needs a secure file service on the desk.
 
-## Phone app: 9 of 23 built
+## Phone app: 10 of 23 built
 
 ### A1 Pairing (5 of 5)
 
@@ -179,13 +179,13 @@ Control the desk from the sofa.
 | A2-03 Keys you don't have on a phone | Built | Extra key strip with sticky Ctrl, Alt, Shift, Super, arrows, F1-F12, and one-tap desk shortcuts |
 | A2-04 Works before the desk is awake | Built | Plain Bluetooth HID combo trackpad, keys, and hidden passphrase entry before the desk wakes |
 
-### A3 Files (0 of 3)
+### A3 Files (1 of 3)
 
 Send, receive, and keep a copy in both places.
 
 | Item | State | Note |
 |---|---|---|
-| A3-01 Send to the desk | Planned |  |
+| A3-01 Send to the desk | Built | Streaming file sends from picker and Android share sheet with cancelable progress notice |
 | A3-02 Receive from the desk | Planned |  |
 | A3-03 Arrivals | Planned |  |
 

@@ -2936,13 +2936,18 @@
 "jobs": [
 "after"
 ],
-"does": "Runtime encrypter for 32-bit portable executables",
-"level": 0,
+"does": "Wraps older Windows programs in an encrypted package.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "readpe",
+"why": "Shows the structure of a Windows program on disk."
+}
+],
 "home": "http://www.nullsecurity.net/tools/binary.html",
-"plain": false
+"plain": true
 },
 {
 "id": "iaxflood",
@@ -2951,13 +2956,18 @@
 "calls",
 "weak"
 ],
-"does": "VoIP flooder tool",
-"level": 0,
+"does": "Demonstrates how excessive traffic can disrupt IAX internet phone calls.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the timing of messages in a recorded call."
+}
+],
 "home": "http://www.hackingexposedvoip.com/sec_tools.html",
-"plain": false
+"plain": true
 },
 {
 "id": "ike-scan",
@@ -2965,13 +2975,18 @@
 "jobs": [
 "network"
 ],
-"does": "Discover and fingerprint IKE hosts (IPsec VPN Servers)",
-"level": 0,
+"does": "Identifies VPN services that use the IKE connection protocol.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Explains the messages from a recorded VPN connection."
+}
+],
 "home": "https://github.com/royhills/ike-scan",
-"plain": false
+"plain": true
 },
 {
 "id": "impacket-scripts",
@@ -2999,13 +3014,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Tool for visualising captured radio signals",
-"level": 0,
-"first": "",
+"does": "Draws a radio recording so you can see how frequencies change over time.",
+"level": 2,
+"first": "inspectrum",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "multimon-ng",
+"why": "Turns supported signals into readable messages."
+}
+],
 "home": "https://github.com/miek/inspectrum",
-"plain": false
+"plain": true
 },
 {
 "id": "intrace",
@@ -3013,13 +3033,18 @@
 "jobs": [
 "network"
 ],
-"does": "Traceroute-like application piggybacking on existing TCP connections",
-"level": 0,
+"does": "Shows the route taken by an existing internet connection.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "darkstat",
+"why": "Reports how much data passed between computers."
+}
+],
 "home": "https://github.com/robertswiecki/intrace",
-"plain": false
+"plain": true
 },
 {
 "id": "inviteflood",
@@ -3028,13 +3053,18 @@
 "calls",
 "weak"
 ],
-"does": "SIP/SDP INVITE message flooding over UDP/IP",
-"level": 0,
+"does": "Demonstrates how too many incoming requests can disrupt an internet phone service.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "sentrypeer",
+"why": "Records suspicious call requests sent to a decoy."
+}
+],
 "home": "http://www.hackingvoip.com/sec_tools.html",
-"plain": false
+"plain": true
 },
 {
 "id": "iodine",
@@ -3042,13 +3072,18 @@
 "jobs": [
 "after"
 ],
-"does": "Tool for tunneling IPv4 data through a DNS server",
-"level": 0,
+"does": "Carries internet traffic inside domain name lookups.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Lets you inspect recorded domain lookups."
+}
+],
 "home": "https://code.kryo.se/iodine",
-"plain": false
+"plain": true
 },
 {
 "id": "isr-evilgrade",
@@ -3056,13 +3091,18 @@
 "jobs": [
 "traffic"
 ],
-"does": "Evilgrade framework",
-"level": 0,
+"does": "Demonstrates why software needs to check that updates are genuine.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "hashdeep",
+"why": "Compares downloaded files against a trusted list of fingerprints."
+}
+],
 "home": "https://github.com/infobyte/evilgrade",
-"plain": false
+"plain": true
 },
 {
 "id": "iw",
@@ -3070,13 +3110,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Tool for configuring Linux wireless devices",
-"level": 0,
-"first": "",
+"does": "Shows your Wi-Fi adapters, their capabilities and current connections.",
+"level": 2,
+"first": "iw dev",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "rfkill",
+"why": "Shows whether a switch has disabled a wireless device."
+}
+],
 "home": "https://wireless.wiki.kernel.org/en/users/documentation/iw",
-"plain": false
+"plain": true
 },
 {
 "id": "jadx",
@@ -3105,13 +3150,18 @@
 "recover",
 "programs"
 ],
-"does": "Intercept Java applications locally",
-"level": 0,
+"does": "Shows how a running Java application calls its internal functions.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "jd-gui",
+"why": "Shows a readable version of Java code without running it."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "jboss-autopwn",
@@ -3119,13 +3169,18 @@
 "jobs": [
 "web"
 ],
-"does": "JBoss script for obtaining remote shell access",
-"level": 0,
+"does": "Demonstrates the risks of exposed administration features on older JBoss servers.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Helps track the issue and document its repair."
+}
+],
 "home": "https://github.com/SpiderLabs/jboss-autopwn",
-"plain": false
+"plain": true
 },
 {
 "id": "jd-gui",
@@ -3133,13 +3188,18 @@
 "jobs": [
 "programs"
 ],
-"does": "GUI Java .class decompiler",
-"level": 0,
-"first": "",
+"does": "Opens compiled Java files and shows a readable version of their code.",
+"level": 2,
+"first": "jd-gui",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "jadx",
+"why": "Also shows resources bundled with Android apps."
+}
+],
 "home": "http://jd.benow.ca/",
-"plain": false
+"plain": true
 },
 {
 "id": "john",
@@ -3166,13 +3226,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "GUI for John the Ripper",
-"level": 0,
+"does": "Presents John the Ripper password assessment results in a window.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pipal",
+"why": "Reports patterns across a collection of passwords."
+}
+],
 "home": "https://openwall.info/wiki/john/johnny",
-"plain": false
+"plain": true
 },
 {
 "id": "joomscan",
@@ -3180,13 +3245,18 @@
 "jobs": [
 "web"
 ],
-"does": "OWASP Joomla Vulnerability Scanner Project",
-"level": 0,
+"does": "Checks Joomla websites for known security problems.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Tracks reported problems across different kinds of sites."
+}
+],
 "home": "https://www.owasp.org/index.php/Category:OWASP_Joomla_Vulnerability_Scanner_Project",
-"plain": false
+"plain": true
 },
 {
 "id": "jsql-injection",
@@ -3195,13 +3265,18 @@
 "database",
 "web"
 ],
-"does": "Java tool for automatic database injection",
-"level": 0,
+"does": "Checks whether website input can change a database query.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "sqlitebrowser",
+"why": "Lets you examine queries and tables in a local database."
+}
+],
 "home": "https://github.com/ron190/jsql-injection",
-"plain": false
+"plain": true
 },
 {
 "id": "kali-autopilot",
@@ -3209,13 +3284,18 @@
 "jobs": [
 "network"
 ],
-"does": "Tool for automatic attack scripts in Kali",
-"level": 0,
+"does": "Organizes repeatable security demonstrations into scripts.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dradis",
+"why": "Organizes observations from a demonstration into a report."
+}
+],
 "home": "https://gitlab.com/kalilinux/packages/kali-autopilot",
-"plain": false
+"plain": true
 },
 {
 "id": "kalibrate-rtl",
@@ -3223,13 +3303,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Calculate local oscillator frequency offset using GSM base stations",
-"level": 0,
+"does": "Measures how far a radio receiver’s tuning drifts from a reference frequency.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "inspectrum",
+"why": "Shows how a recorded signal changes over time."
+}
+],
 "home": "https://github.com/steve-m/kalibrate-rtl",
-"plain": false
+"plain": true
 },
 {
 "id": "kismet",
@@ -3257,13 +3342,18 @@
 "after",
 "web"
 ],
-"does": "Collection of injectable web files",
+"does": "Provides sample server scripts for studying unauthorized access to websites.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "clamav",
+"why": "Checks files for recognized malicious content."
+}
+],
 "home": "https://sourceforge.net/projects/laudanum/",
-"plain": false
+"plain": true
 },
 {
 "id": "lbd",
@@ -3272,13 +3362,18 @@
 "network",
 "web"
 ],
-"does": "Load balancer detector",
-"level": 0,
+"does": "Checks whether several servers share the work of serving a website.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows where individual recorded connections went."
+}
+],
 "home": "http://ge.mine.nu/code/",
-"plain": false
+"plain": true
 },
 {
 "id": "legion",
@@ -3287,13 +3382,18 @@
 "network",
 "weak"
 ],
-"does": "Semi-automated network penetration testing tool",
-"level": 0,
+"does": "Organizes a network security assessment in a graphical workspace.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Collects the team’s findings and tracks fixes."
+}
+],
 "home": "https://github.com/Hackman238/legion",
-"plain": false
+"plain": true
 },
 {
 "id": "libfindrtp",
@@ -3301,13 +3401,18 @@
 "jobs": [
 "calls"
 ],
-"does": "Library required by multiple VoIP tools",
+"does": "Helps other phone tools recognize the network messages that carry calls.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows call messages in a window."
+}
+],
 "home": "http://www.hackingvoip.com/sec_tools.html",
-"plain": false
+"plain": true
 },
 {
 "id": "libhivex-bin",
@@ -3315,13 +3420,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Utilities for reading and writing Windows Registry hives",
-"level": 0,
+"does": "Opens Windows registry files so you can inspect or edit saved settings.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "reglookup",
+"why": "Prints registry values as rows for review."
+}
+],
 "home": "http://libguestfs.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "libimage-exiftool-perl",
@@ -3349,13 +3459,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Assembler/disassembler for Android's dex format",
+"does": "Helps other tools translate Android app instructions into text and back.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "jadx",
+"why": "Shows a higher level view resembling Java source code."
+}
+],
 "home": "https://github.com/JesusFreke/smali",
-"plain": false
+"plain": true
 },
 {
 "id": "lvm2",
@@ -3363,13 +3478,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Linux Logical Volume Manager",
+"does": "Helps Linux combine disk space and divide it into resizable volumes.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "gparted",
+"why": "Shows physical disk partitions in a window."
+}
+],
 "home": "https://sourceware.org/lvm2/",
-"plain": false
+"plain": true
 },
 {
 "id": "lynis",
@@ -3397,13 +3517,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Collects data about allocated files in mounted filesystems",
-"level": 0,
+"does": "Lists when files on an attached disk were changed or opened.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "plaso",
+"why": "Adds events from logs and other sources to the timeline."
+}
+],
 "home": "https://www.sleuthkit.org/mac-robber",
-"plain": false
+"plain": true
 },
 {
 "id": "macchanger",
@@ -3412,13 +3537,18 @@
 "wifi",
 "traffic"
 ],
-"does": "Utility for manipulating the MAC address of network interfaces",
-"level": 0,
+"does": "Shows or changes the hardware address a network adapter presents.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Also shows wireless settings and connection details."
+}
+],
 "home": "https://github.com/alobbs/macchanger",
-"plain": false
+"plain": true
 },
 {
 "id": "magicrescue",
@@ -3426,13 +3556,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Recover files by looking for magic bytes",
-"level": 0,
+"does": "Recovers files by recognizing their contents even when names are missing.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "testdisk",
+"why": "Looks for missing partitions and their original structure."
+}
+],
 "home": "https://github.com/jbj/magicrescue",
-"plain": false
+"plain": true
 },
 {
 "id": "maryam",
@@ -3440,13 +3575,18 @@
 "jobs": [
 "network"
 ],
-"does": "OWASP Maryam is a modular/optional open source framework bas",
-"level": 0,
+"does": "Collects and organizes research from publicly available sources.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dradis",
+"why": "Helps turn research notes into a shared report."
+}
+],
 "home": "https://github.com/saeeddhqan/Maryam",
-"plain": false
+"plain": true
 },
 {
 "id": "maskprocessor",
@@ -3454,13 +3594,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "High-performance word generator with a per-position configurable charset",
+"does": "Helps other tools generate text lists that follow a pattern.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pipal",
+"why": "Summarizes patterns already present in a list."
+}
+],
 "home": "https://github.com/hashcat/maskprocessor",
-"plain": false
+"plain": true
 },
 {
 "id": "masscan",
@@ -3488,13 +3633,18 @@
 "database",
 "recover"
 ],
-"does": "JET / MS Access database (MDB) tools",
-"level": 0,
-"first": "",
+"does": "Lists tables and exports data from Microsoft Access databases on Linux.",
+"level": 2,
+"first": "mdb-tables {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "sqlitebrowser",
+"why": "Opens SQLite databases in a window."
+}
+],
 "home": "https://github.com/mdbtools/mdbtools",
-"plain": false
+"plain": true
 },
 {
 "id": "mdk3",
@@ -3502,13 +3652,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Wireless attack tool for IEEE 802.11 networks",
-"level": 0,
+"does": "Demonstrates ways older Wi-Fi networks can lose service.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Reports the state of your wireless card."
+}
+],
 "home": "https://github.com/aircrack-ng/mdk3",
-"plain": false
+"plain": true
 },
 {
 "id": "mdk4",
@@ -3516,13 +3671,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Wireless attack tool for IEEE 802.11 networks",
-"level": 0,
+"does": "Simulates disruptions to check how a Wi-Fi network copes.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the timing and contents of recorded messages."
+}
+],
 "home": "https://github.com/aircrack-ng/mdk4",
-"plain": false
+"plain": true
 },
 {
 "id": "medusa",
@@ -3531,13 +3691,18 @@
 "passwords",
 "web"
 ],
-"does": "Fast, parallel, modular, login brute-forcer for network services",
-"level": 0,
+"does": "Checks how network services handle repeated login attempts.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Reviews the system’s local sign-in settings."
+}
+],
 "home": "http://foofus.net/?page_id=51",
-"plain": false
+"plain": true
 },
 {
 "id": "memdump",
@@ -3545,13 +3710,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Utility to dump memory contents to standard output",
-"level": 0,
+"does": "Makes a snapshot of computer memory for later investigation.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "guymager",
+"why": "Copies the contents of a storage device."
+}
+],
 "home": "http://www.porcupine.org/forensics/tct.html",
-"plain": false
+"plain": true
 },
 {
 "id": "metacam",
@@ -3559,13 +3729,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Extract EXIF information from digital camera files",
-"level": 0,
-"first": "",
+"does": "Shows the camera and settings used to take a photograph.",
+"level": 1,
+"first": "metacam {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "libimage-exiftool-perl",
+"why": "Also reads information stored in documents and video."
+}
+],
 "home": "http://www.cheeseplant.org/~daniel/pages/metacam.html",
-"plain": false
+"plain": true
 },
 {
 "id": "metagoofil",
@@ -3574,13 +3749,18 @@
 "network",
 "report"
 ],
-"does": "Tool designed for extracting metadata of public documents",
-"level": 0,
+"does": "Summarizes hidden details in documents published on a website.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "libimage-exiftool-perl",
+"why": "Shows the tags inside an individual local file."
+}
+],
 "home": "https://github.com/opsdisk/metagoofil",
-"plain": false
+"plain": true
 },
 {
 "id": "metasploit-framework",
@@ -3609,13 +3789,18 @@
 "passwords",
 "after"
 ],
-"does": "Uses admin rights on Windows to display passwords in plaintext",
-"level": 0,
+"does": "Demonstrates the risks of exposed Windows sign-in information.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "windows-privesc-check",
+"why": "Reviews Windows permissions and configuration problems."
+}
+],
 "home": "https://blog.gentilkiwi.com/mimikatz",
-"plain": false
+"plain": true
 },
 {
 "id": "minicom",
@@ -3623,13 +3808,18 @@
 "jobs": [
 "programs"
 ],
-"does": "Menu-driven serial communication program",
-"level": 0,
+"does": "Lets you exchange messages with a device over a serial cable.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cutecom",
+"why": "Offers a graphical terminal with visible connection settings."
+}
+],
 "home": "https://salsa.debian.org/minicom-team/minicom",
-"plain": false
+"plain": true
 },
 {
 "id": "miredo",
@@ -3637,13 +3827,18 @@
 "jobs": [
 "after"
 ],
-"does": "Teredo IPv6 tunneling through NATs",
-"level": 0,
+"does": "Carries newer IPv6 connections across older IPv4 networks using Teredo.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows how the network messages are wrapped."
+}
+],
 "home": "http://www.remlab.net/miredo/",
-"plain": false
+"plain": true
 },
 {
 "id": "missidentify",
@@ -3651,13 +3846,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Find win32 applications",
-"level": 0,
+"does": "Finds Windows programs even when their filenames suggest another file type.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "readpe",
+"why": "Shows the internal sections of one Windows program."
+}
+],
 "home": "https://missidentify.sf.net",
-"plain": false
+"plain": true
 },
 {
 "id": "mitmproxy",
@@ -3685,13 +3885,18 @@
 "jobs": [
 "exploit"
 ],
-"does": "MSFvenom Payload Creator (MSFPC)",
+"does": "Helps Metasploit prepare programs for security demonstrations.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "clamav",
+"why": "Checks existing files for signs of known malware."
+}
+],
 "home": "https://github.com/g0tmi1k/msfpc",
-"plain": false
+"plain": true
 },
 {
 "id": "multimon-ng",
@@ -3699,13 +3904,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Digital radio transmission decoder",
-"level": 0,
+"does": "Turns recordings of supported digital radio signals into readable messages.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "inspectrum",
+"why": "Displays the shape of the signal itself."
+}
+],
 "home": "https://github.com/EliasOenal/multimon-ng/",
-"plain": false
+"plain": true
 },
 {
 "id": "myrescue",
@@ -3713,13 +3923,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Rescue data from damaged disks",
-"level": 0,
+"does": "Copies as much data as possible from a failing disk.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "testdisk",
+"why": "Finds lost partitions in a readable disk copy."
+}
+],
 "home": "https://myrescue.sf.net",
-"plain": false
+"plain": true
 },
 {
 "id": "nasm",
@@ -3727,13 +3942,18 @@
 "jobs": [
 "recover"
 ],
-"does": "General-purpose x86 assembler",
+"does": "Helps other tools turn assembly instructions into code for PC processors.",
 "level": 0,
-"first": "",
+"first": "nasm -v",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "rizin",
+"why": "Reads the instructions already inside a program."
+}
+],
 "home": "https://www.nasm.us/",
-"plain": false
+"plain": true
 },
 {
 "id": "nasty",
@@ -3741,13 +3961,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Tool which helps you to recover your GPG passphrase",
-"level": 0,
+"does": "Helps people who have forgotten part of a GnuPG passphrase.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "ccrypt",
+"why": "Provides separate passphrase protection for individual files."
+}
+],
 "home": "https://github.com/folkertvanheusden/nasty",
-"plain": false
+"plain": true
 },
 {
 "id": "nbtscan",
@@ -3755,13 +3980,18 @@
 "jobs": [
 "network"
 ],
-"does": "Scan networks searching for NetBIOS information",
-"level": 0,
+"does": "Lists computer names shared by older Windows networking services.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the name announcements in a saved recording."
+}
+],
 "home": "https://github.com/resurrecting-open-source-projects/nbtscan",
-"plain": false
+"plain": true
 },
 {
 "id": "ncat",
@@ -3769,13 +3999,18 @@
 "jobs": [
 "network"
 ],
-"does": "NMAP netcat reimplementation",
-"level": 0,
+"does": "Lets two computers exchange data through a terminal connection.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows what each side of a recorded connection sent."
+}
+],
 "home": "https://nmap.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "ncat-w32",
@@ -3783,13 +4018,18 @@
 "jobs": [
 "after"
 ],
-"does": "Netcat for the 21st century",
+"does": "Provides a Windows version of Ncat for tools that exchange network data.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "ncat",
+"why": "Runs directly on the Linux desk."
+}
+],
 "home": "https://nmap.org/ncat/",
-"plain": false
+"plain": true
 },
 {
 "id": "ncrack",
@@ -3798,13 +4038,18 @@
 "passwords",
 "web"
 ],
-"does": "High-speed network authentication cracking tool",
-"level": 0,
+"does": "Assesses how well network sign-ins resist repeated password attempts.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Checks local account security settings on Linux."
+}
+],
 "home": "https://nmap.org/ncrack/",
-"plain": false
+"plain": true
 },
 {
 "id": "netdiscover",
@@ -3831,13 +4076,18 @@
 "jobs": [
 "after"
 ],
-"does": "Network Execution Tool",
-"level": 0,
+"does": "Combines security checks for computers and accounts on a shared network.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Combines the results of assessments and tracks repairs."
+}
+],
 "home": "https://github.com/Pennyw0rth/NetExec",
-"plain": false
+"plain": true
 },
 {
 "id": "netmask",
@@ -3845,13 +4095,18 @@
 "jobs": [
 "network"
 ],
-"does": "Helps determine network masks",
-"level": 0,
-"first": "",
+"does": "Shows which addresses belong to an IP network.",
+"level": 1,
+"first": "netmask {network}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Reports the wireless connection your computer is using."
+}
+],
 "home": "https://github.com/tlby/netmask",
-"plain": false
+"plain": true
 },
 {
 "id": "netsniff-ng",
@@ -3860,13 +4115,18 @@
 "recover",
 "traffic"
 ],
-"does": "Linux network packet sniffer toolkit",
-"level": 0,
+"does": "Records and displays network messages on busy Linux systems.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Lets you explore a recording in a window."
+}
+],
 "home": "http://netsniff-ng.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "nipper-ng",
@@ -3874,13 +4134,18 @@
 "jobs": [
 "network"
 ],
-"does": "Device security configuration review tool",
-"level": 0,
+"does": "Reviews saved router and firewall settings for security problems.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "fwbuilder",
+"why": "Helps you design and edit firewall rules."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "nishang",
@@ -3889,13 +4154,18 @@
 "after",
 "web"
 ],
-"does": "Collection of PowerShell scripts and payloads",
+"does": "Provides PowerShell scripts for demonstrating security risks on Windows.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "windows-privesc-check",
+"why": "Reviews configuration and permission problems."
+}
+],
 "home": "https://github.com/samratashok/nishang",
-"plain": false
+"plain": true
 },
 {
 "id": "nmap",
@@ -3949,13 +4219,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Cracks verification hashes of the Gauss Virus",
-"level": 0,
+"does": "Studies the checks built into a malware family called Gauss.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "yara",
+"why": "Identifies suspicious files using patterns from a rule."
+}
+],
 "home": "https://github.com/jsteube/oclGaussCrack",
-"plain": false
+"plain": true
 },
 {
 "id": "ohrwurm",
@@ -3964,13 +4239,18 @@
 "calls",
 "weak"
 ],
-"does": "RTP fuzzer",
-"level": 0,
+"does": "Checks how internet phone software handles damaged audio messages.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the audio messages in an existing recording."
+}
+],
 "home": "http://mazzoo.de/blog/2006/08/25#ohrwurm",
-"plain": false
+"plain": true
 },
 {
 "id": "ollydbg",
@@ -3980,13 +4260,18 @@
 "programs",
 "after"
 ],
-"does": "32-bit assembler level analysing debugger",
-"level": 0,
+"does": "Lets you pause older Windows programs and inspect their instructions.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "readpe",
+"why": "Shows the file structure without running the program."
+}
+],
 "home": "http://www.ollydbg.de/",
-"plain": false
+"plain": true
 },
 {
 "id": "onesixtyone",
@@ -3995,13 +4280,18 @@
 "network",
 "passwords"
 ],
-"does": "Fast and simple SNMP scanner",
-"level": 0,
+"does": "Checks how devices respond to SNMP management requests.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "nipper-ng",
+"why": "Examines saved network device settings offline."
+}
+],
 "home": "https://github.com/trailofbits/onesixtyone",
-"plain": false
+"plain": true
 },
 {
 "id": "openocd",
@@ -4009,13 +4299,18 @@
 "jobs": [
 "programs"
 ],
-"does": "Open on-chip JTAG/SWD debug solution for embedded target devices",
-"level": 0,
+"does": "Lets you pause and examine software running on a connected circuit board.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "gdb",
+"why": "Shows where a program stopped in its source code."
+}
+],
 "home": "http://openocd.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "ophcrack",
@@ -4023,13 +4318,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Microsoft Windows password cracker using rainbow tables (gui)",
-"level": 0,
+"does": "Presents a Windows password strength assessment in a window.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pipal",
+"why": "Summarizes patterns across an existing set of passwords."
+}
+],
 "home": "https://ophcrack.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "ophcrack-cli",
