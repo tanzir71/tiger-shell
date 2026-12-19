@@ -21,7 +21,7 @@ DOCS = os.path.join(ROOT, "docs")
 REPO = "https://github.com/tanzir71/tiger-shell"
 NAV = [("desk", "The desk", "#xray"), ("toolbox", "Toolbox", "toolbox/"), ("phone", "Phone", "#phone"),
        ("roadmap", "Roadmap", "roadmap/"), ("manual", "Manual", "manual/"), ("source", "Source", REPO)]
-FOOT = [("Roadmap", "roadmap/"), ("Download", "download/"), ("Manual", "manual/"), ("Source", REPO),
+FOOT = [("Roadmap", "roadmap/"), ("Download", "download/"), ("Manual", "manual/"), ("Source", REPO), ("Toolbox", "toolbox/"),
         ("Security", "manual/security/"), ("Trademark notes", "manual/trademarks/"), ("tanziro.com", "https://tanziro.com")]
 
 

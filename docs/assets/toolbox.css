@@ -3,7 +3,7 @@
 .search { margin-top: 12px; }
 .search input { height: 56px; font: var(--body); }
 .toolbox { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 60px; padding-block: 64px 100px; font: var(--small); }
-#jobs a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding: 6px 12px; color: var(--muted); border-radius: var(--r-row); }
+#jobs a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 6px 12px; color: var(--muted); border-radius: var(--r-row); }
 #jobs a:is(:hover, [aria-current]) { background: var(--card); color: var(--ink); }
 .results { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .results h2 { font: var(--h3); }

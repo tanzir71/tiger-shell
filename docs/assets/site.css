@@ -135,3 +135,26 @@ h3 { font: var(--h3); letter-spacing: var(--h3-track); }
   .road { grid-template-columns: 1fr; gap: 32px; padding-block: 40px 64px; } .contents { display: none; } .progress { padding-block: 36px 8px; gap: 24px; }
   .segments span { display: none; } .miles { gap: 44px; } .log .row { flex-direction: column; } .log .row > time { width: auto; }
 }
+
+/* Leave the text on its baseline while enlarging the area that takes a tap. */
+.brand, .nav .menu, .nav ul a, .footer li a, .log a, .story > a, .skip { min-height: 40px; }
+.nav ul a, .footer li a, .log a, .story > a { display: inline-flex; align-items: center; }
+.footer ul { gap: 0 20px; }
+.footer .wrap { gap: 28px 40px; }
+.nav .menu { height: 40px; }
+@media (max-width: 1100px) {
+  .nav ul { gap: 18px; }
+  .contents { gap: 0; }
+  .contents a { display: flex; align-items: center; min-height: 40px; }
+  p .link, li .link { display: inline-flex; align-items: center; min-height: 40px; max-width: 100%; }
+}
+@media (max-width: 860px) {
+  .nav ul { gap: 0; }
+  .nav ul a { width: 100%; }
+  .footer { padding-block: 32px 40px; }
+  .footer .wrap { gap: 14px; }
+  .footer .wrap > div { display: contents; }
+  .footer .brand { margin: 0; }
+  .footer p { order: 1; }
+  .footer ul { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 36px; }
+}

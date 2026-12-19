@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:12Z",
+ "updated": "2026-12-19T14:14Z",
  "milestones": [
   {
    "id": "M0",
@@ -131,11 +131,11 @@
      "summary": "Layouts for small screens.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Phone layouts bring the part of each screen you are reading about into view",
+     "started": "2026-12-19T14:12Z",
+     "finished": "2026-12-19T14:14Z",
+     "by": "codex"
     },
     {
      "id": "M1-09",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:14Z",
+   "id": "M1-08",
+   "state": "done",
+   "text": "Phone layouts bring the part of each screen you are reading about into view",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:12Z",
    "id": "M1-07",

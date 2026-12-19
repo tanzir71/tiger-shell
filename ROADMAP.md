@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 9 of 65 built
+## The desk: 10 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -15,7 +15,7 @@ A public home for the code, and an address for this page.
 | M0-01 The public repository | Built | The code has a public home |
 | M0-02 The website goes live | Built | Follow each push on the live roadmap |
 
-### M1 The website (7 of 9)
+### M1 The website (8 of 9)
 
 Landing page, this roadmap, downloads, manual and the tool finder.
 
@@ -28,7 +28,7 @@ Landing page, this roadmap, downloads, manual and the tool finder.
 | M1-05 Download page | Built | The download page shows file status and how to make the USB stick |
 | M1-06 Toolbox page | Built | Search 396 tools by job, with copyable examples for selected local tasks |
 | M1-07 Manual and the first pages | Built | Search the manual and read the first five guides, including how to make the stick |
-| M1-08 Every page on a phone | Planned |  |
+| M1-08 Every page on a phone | Built | Phone layouts bring the part of each screen you are reading about into view |
 | M1-09 Finishing touches | Planned |  |
 
 ### M2 The core (0 of 6)

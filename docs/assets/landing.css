@@ -8,6 +8,7 @@
 .verify code::before { content: "$ "; color: var(--on-dark-muted); }
 .verify span { color: var(--accent-light); }
 .verify b { color: var(--on-dark-muted); font-weight: 400; }
+picture { display: block; min-width: 0; }
 .screen { width: 100%; border-radius: var(--r-card); box-shadow: 0 24px 60px rgb(3 8 15 / .28); }
 .numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; padding-block: 72px; }
 .numbers dt { font: var(--h2); letter-spacing: var(--h2-track); }
@@ -72,6 +73,13 @@
   .numbers { grid-template-columns: 1fr 1fr; gap: 26px; padding-block: 46px 16px; }
 }
 @media (max-width: 760px) {
+  .opening h1 { text-wrap: wrap; }
+  .opening .headline > :first-child { gap: 16px; }
+  .opening .buttons { gap: 8px; }
+  .case .head > :first-child { gap: 12px; }
+  .case .three { gap: 24px; }
+  .case .three > * { gap: 6px; }
+  .case .kicker { font-size: 12px; }
   .layers li { grid-template-columns: 1fr; gap: 8px; padding: 18px; }
   .case table, .case tbody { display: block; }
   .case thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
@@ -88,4 +96,7 @@
   .numbers { grid-template-columns: 1fr; }
   .case .head { gap: 12px; margin-bottom: 24px; }
   .screen { box-shadow: none; }
+}
+@media (max-width: 759px) {
+  .screen { aspect-ratio: 346 / 330; }
 }
