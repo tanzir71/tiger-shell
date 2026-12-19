@@ -59,8 +59,8 @@
      "summary": "Reports, Ingle, phone, connections, arrivals, themes and loadouts.",
      "effort": "M",
      "feature": [],
-     "status": "done",
-     "note": "Explore reports, phone controls, connections, themes and saved setups",
+     "status": "tested",
+     "note": "Checked heading order, screenshots, links and narrow layouts across the feature sections.",
      "started": "2026-12-19T14:04Z",
      "finished": "2026-12-19T14:05Z",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:25Z",
+   "id": "M1-02",
+   "state": "tested",
+   "text": "Checked heading order, screenshots, links and narrow layouts across the feature sections.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:25Z",
    "id": "M1-01",
