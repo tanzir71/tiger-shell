@@ -366,11 +366,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
+     "status": "blocked",
+     "note": "Added explicit no-backup dataExtractionRules/backup_rules, audited 0 internet URLs and minimal emulator private storage (28 B settings + 1.4 KB identity); needs physical-device permission cycling, stolen-phone desk test and packet-capture check",
      "started": "",
      "finished": "",
-     "by": ""
+     "by": "gemini"
     }
    ]
   }
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T20:44Z",
+   "id": "A6-04",
+   "state": "blocked",
+   "text": "Added explicit no-backup dataExtractionRules/backup_rules, audited 0 internet URLs and minimal emulator private storage (28 B settings + 1.4 KB identity); needs physical-device permission cycling, stolen-phone desk test and packet-capture check",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T20:44Z",
    "id": "A6-03",

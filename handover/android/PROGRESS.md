@@ -67,7 +67,7 @@ Nothing was tested on the way here. All of it happens now.
 | A6-01 Three phones, two Android versions | Paused | Fixed all 6 lint API-level and TileService errors, verified emulator smoke test across all tabs, themes and Bangla, added :desk unit tests and CI lint+test; needs three physical phones (Android 9/10 and newest, two makers) paired with live Kali desk and plain KDE Connect |
 | A6-02 Every keyboard we promise | Paused | Verified Type screen layout, DeskKeyStrip, finished-text clipboard-paste protocol and Bangla rendering on emulator; needs physical-device testing with Gboard, SwiftKey and Ridmik into browser, notes and terminal |
 | A6-03 Large files and lost connections | Paused | Verified tiger-* wire protocol parity with desk tigerfiles.h/tigervoice.cpp, SHA-256 receipt rules and :desk unit tests; needs live 2 GB video, 200-photo batch, Wi-Fi-drop and full-storage tests with a paired desk |
-| A6-04 Permissions and privacy | Planned |  |
+| A6-04 Permissions and privacy | Paused | Added explicit no-backup dataExtractionRules/backup_rules, audited 0 internet URLs and minimal emulator private storage (28 B settings + 1.4 KB identity); needs physical-device permission cycling, stolen-phone desk test and packet-capture check |
 
 ### Later, phone app
 
