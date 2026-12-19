@@ -34,6 +34,25 @@
 .themes figcaption { margin-top: 12px; font: var(--small); color: var(--muted); }
 .story .command { min-width: 0; white-space: pre-wrap; }
 .story .command span { color: var(--accent-light); }
+.layers { display: grid; gap: 8px; }
+.layers li { display: grid; grid-template-columns: 220px 1fr auto; align-items: center; gap: 18px; padding: 27px 26px; font: var(--small); border-radius: var(--r-field); }
+.layers li:first-child { background: var(--accent); color: var(--on-dark); }
+.layers li:nth-child(2) { background: #152430; color: var(--on-dark); }
+.layers li:nth-child(3) { background: #d3d9de; }
+.layers li:last-child { background: #dde5e8; }
+.layers span { font: var(--code); }
+.case table { width: 100%; border-spacing: 0 8px; text-align: left; font: var(--small); }
+.case th, .case td { padding: 18px 24px; font-weight: 400; }
+.case thead th { font: var(--code); color: var(--dim); padding-block: 8px 12px; }
+.case tbody > tr > * { background: var(--page); }
+.case tbody th { width: 24%; border-radius: var(--r-row) 0 0 var(--r-row); }
+.case tbody td:first-of-type { width: 36%; color: var(--muted); }
+.case tbody td:last-child { border-radius: 0 var(--r-row) var(--r-row) 0; }
+.closing { background: var(--dark) url("img/kalo.webp") center / cover; position: relative; }
+.closing::before { content: ""; position: absolute; inset: 0; background: var(--dark); opacity: .45; }
+.closing .wrap { position: relative; display: grid; justify-items: center; text-align: center; gap: 28px; padding-block: 150px; }
+.closing .muted { max-width: 460px; }
+.closing .buttons { justify-content: center; }
 @media (min-width: 961px) {
   .case .section { padding-block: 110px; }
   .case .head { margin-bottom: 52px; }
@@ -53,6 +72,15 @@
   .numbers { grid-template-columns: 1fr 1fr; gap: 26px; padding-block: 46px 16px; }
 }
 @media (max-width: 760px) {
+  .layers li { grid-template-columns: 1fr; gap: 8px; padding: 18px; }
+  .case table, .case tbody { display: block; }
+  .case thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .case tbody tr { display: grid; gap: 12px; background: var(--page); border-radius: var(--r-row); padding: 18px; margin-top: 8px; }
+  .case tbody th, .case tbody td:first-of-type, .case tbody td:last-child { width: auto; padding: 0; }
+  .case tbody th { font: var(--h3); }
+  .case tbody td::before { display: block; content: "Kali live stick today"; color: var(--dim); font: var(--code); }
+  .case tbody td:last-child::before { content: "Tiger Shell"; }
+  .closing .wrap { padding-block: 80px; }
   .themes { grid-template-columns: minmax(0, 1fr); }
   .opening h1 br, .case h2 br, .verify { display: none; }
   .actions { gap: 12px; }

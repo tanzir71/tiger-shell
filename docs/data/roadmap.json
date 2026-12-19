@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:05Z",
+ "updated": "2026-12-19T14:06Z",
  "milestones": [
   {
    "id": "M0",
@@ -71,11 +71,11 @@
      "summary": "How it is built, what changes, questions, and a status on every part.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Compare Tiger Shell with a Kali live stick and read the security answers",
+     "started": "2026-12-19T14:05Z",
+     "finished": "2026-12-19T14:06Z",
+     "by": "codex"
     },
     {
      "id": "M1-04",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:06Z",
+   "id": "M1-03",
+   "state": "done",
+   "text": "Compare Tiger Shell with a Kali live stick and read the security answers",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:05Z",
    "id": "M1-02",
