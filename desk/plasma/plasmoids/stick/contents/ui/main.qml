@@ -94,6 +94,7 @@ PlasmoidItem {
             model: [
                 {label: "About this stick", control: "stick.space"},
                 {label: "Storage and copies", control: "stick.backup"},
+                {label: "Help", control: "desk.help"},
                 {label: "Settings", control: "desk.settings"},
                 {label: "Lock", control: "power.lock"},
                 {label: "Sleep", control: "power.sleep"},

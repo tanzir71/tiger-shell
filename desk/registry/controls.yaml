@@ -354,6 +354,14 @@
   explain: Asks Kali's servers what is newer. Installs nothing.
   touches: The list of packages
   admin: true
+- id: desk.help
+  title: Help
+  words: [manual, guide, offline, help]
+  kind: action
+  set: "xdg-open /usr/share/tigershell/docs/manual/index.html"
+  explain: Opens the manual on this stick. You can search it without a connection.
+  touches: Nothing
+  admin: false
 - id: desk.settings
   title: Settings
   words: [preferences, configure, system settings]

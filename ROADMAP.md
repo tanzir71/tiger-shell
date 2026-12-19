@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 54 of 65 built
+## The desk: 55 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -111,7 +111,7 @@ Pairing, files, the microphone and a word when something new appears.
 | M7-05 Quick commands | Built | Lock, change themes, arrange windows or ring the desk from your phone, and approve screenshot requests on the desk |
 | M7-06 A new device joined | Built | See new devices on a network you own, recognise private addresses and save a name for each device in Watch |
 
-### M8 The stick (5 of 7)
+### M8 The stick (6 of 7)
 
 Everything above, on one USB stick that starts any PC.
 
@@ -122,7 +122,7 @@ Everything above, on one USB stick that starts any PC.
 | M8-03 Three ways to start | Built | Choose My desk, Leave no trace or Touch nothing at startup and check the current mode beside the tiger. |
 | M8-04 Save your work, locked | Built | Review the boot stick before creating encrypted storage, see what fills it and save a locked copy on another drive. |
 | M8-05 Your first ten minutes | Built | Choose a keyboard and theme, set up saving, connect your phone and try a search in the five-step welcome guide. |
-| M8-06 The manual, offline | Planned |  |
+| M8-06 The manual, offline | Built | Open Help from the tiger menu to search and read all 32 manual pages without a connection. |
 | M8-07 Signed downloads | Planned |  |
 
 ### M9 Test and fix (0 of 9)

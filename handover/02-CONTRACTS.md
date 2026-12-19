@@ -248,6 +248,12 @@ The Tiger build of `org.kde.kdeconnect.device.share` sends targeted signals `Fil
 
 `tiger-shell` is the metapackage. Its `/etc/skel/.config/autostart/io.github.tanzir71.tigershell.desktop` runs `/usr/lib/tigershell/first-login` once for new Plasma accounts. `desk setup` starts the packaged user services and enables them after installing the panels. `activation.json` in the state folder records the original enablement and running states and the two KWin switches for `desk setup --undo`. The learn package's practice services stay off until requested.
 
+## Offline manual
+
+`desk.help` opens `/usr/share/tigershell/docs/manual/index.html` with `xdg-open` from the tiger menu. `desk/offline.py` stages the written chapters from `docs/data/manual.json` with local paths, chapter navigation, search and command copying. External addresses appear as text.
+
+The `desk` commands on manual pages follow the command table above. External examples are `ls`, `ls -a`, `pwd`, `exiv2 FILE` and `sha256sum -- FILE`. The release checks are `gpg --verify SHA256SUMS.sig SHA256SUMS`, `sha256sum -c SHA256SUMS` on Linux, `shasum -a 256 -c SHA256SUMS` on macOS or `Get-FileHash FILE` in PowerShell. The reader substitutes a local filename for `FILE`.
+
 ## Live image
 
 `desk stick` adds `folders` (up to six home folders with `name` and `bytes`) to the quick session state. `Act("stick", "usage", {})` counts those folders. `Act("stick", "setup", {})` opens `ShowWindow("stick:setup")` for local review. `desk stick setup` reviews the plan in a terminal. Neither accepts a target device, passphrase or confirmation over D-Bus.

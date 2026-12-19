@@ -17,6 +17,7 @@ tree() {
     cp -R -- "$src"/. "$dest"/
 }
 tree docs "$core$share/docs"
+python3 -I desk/offline.py "$core$share/docs"
 tree tldr "$learn$share/tldr"
 install -Dm0644 docs/assets/fonts/OFL-Geist.txt -t "$look/usr/share/doc/tiger-shell-look"
 install -Dm0644 desk/icons/ui/LICENSE-Phosphor.txt -t "$look/usr/share/doc/tiger-shell-look"

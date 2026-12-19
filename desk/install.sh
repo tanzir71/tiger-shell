@@ -77,6 +77,7 @@ for theme in TigerShell TigerShell-Light; do
     copy_tree "icons/$theme" "/usr/share/icons/$theme"
 done
 copy_tree ../docs "$share/docs"
+python3 -I offline.py "$share/docs"
 copy_tree plasma/kwin/front /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front
 copy_tree plasma/kwin/arrange /usr/share/kwin/scripts/io.github.tanzir71.tigershell.arrange
 copy_tree plasma/aurorae /usr/share/aurorae/themes

@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T17:08Z",
+ "updated": "2026-12-19T17:10Z",
  "milestones": [
   {
    "id": "M0",
@@ -798,11 +798,11 @@
      "summary": "Every page ships on the stick.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Open Help from the tiger menu to search and read all 32 manual pages without a connection.",
+     "started": "2026-12-19T17:08Z",
+     "finished": "2026-12-19T17:10Z",
+     "by": "codex"
     },
     {
      "id": "M8-07",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:10Z",
+   "id": "M8-06",
+   "state": "done",
+   "text": "Open Help from the tiger menu to search and read all 32 manual pages without a connection.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:08Z",
    "id": "M8-05",

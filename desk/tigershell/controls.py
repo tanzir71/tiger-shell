@@ -232,7 +232,7 @@ class Controls:
             argv = arguments(item[field], params)
         except ValueError as error:
             raise ControlError(str(error)) from error
-        if item["id"] == "desk.settings":
+        if item["id"] in ("desk.settings", "desk.help"):
             result = launch(argv)
         elif argv[0] == "desk":
             if self.internal is None:
@@ -314,9 +314,11 @@ class Controls:
             adapters = cards(self.get("wifi.cards")["text"])
             if not any(a["name"] == context["card"] and a["listening"] for a in adapters):
                 raise ControlError("Select a Wi-Fi card that is currently listening.")
-        if key == "desk.settings":
+        if key in ("desk.settings", "desk.help"):
+            if key == "desk.help" and not (paths.SHARE / "docs/manual/index.html").is_file():
+                raise ControlError("Install the Tiger Shell core package to read the offline manual.", 4)
             self._execute(item, "set", {})
-            return {"ok": True, "message": "Opened Settings", "undo": ""}
+            return {"ok": True, "message": "Opened " + item["title"], "undo": ""}
         converted = _argument(item, value)
         with _history() as history:
             if action:
