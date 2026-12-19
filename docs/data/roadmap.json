@@ -95,8 +95,8 @@
      "summary": "Says plainly that nothing is out yet, then becomes the download.",
      "effort": "S",
      "feature": [],
-     "status": "done",
-     "note": "The download page shows file status and how to make the USB stick",
+     "status": "tested",
+     "note": "Checked all four desktop and phone release combinations using local sample data.",
      "started": "2026-12-19T14:08Z",
      "finished": "2026-12-19T14:08Z",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:25Z",
+   "id": "M1-05",
+   "state": "tested",
+   "text": "Checked all four desktop and phone release combinations using local sample data.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:25Z",
    "id": "M1-04",
