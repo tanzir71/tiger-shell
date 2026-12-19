@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 48 of 65 built
+## The desk: 49 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -98,7 +98,7 @@ Notes, client workspaces, speech, and your setup in one file.
 | M6-04 Hold a key and talk | Built | Hold Meta+H to speak in Bangla or English, release to write, or press Escape to discard the recording |
 | M6-05 Loadouts | Built | Save your desk in one readable loadout, review each change in Appearance or Terminal and undo the whole set together |
 
-### M7 The phone, from the desk (5 of 6)
+### M7 The phone, from the desk (6 of 6)
 
 Pairing, files, the microphone and a word when something new appears.
 
@@ -109,7 +109,7 @@ Pairing, files, the microphone and a word when something new appears.
 | M7-03 Arrivals | Built | Review arrivals on both devices, set copy rules and check the receipt from your phone before moving a file to the bin |
 | M7-04 The phone as a microphone | Built | Dictate from a paired phone with SayDraft, cancel with Escape and keep recordings out of Downloads |
 | M7-05 Quick commands | Built | Lock, change themes, arrange windows or ring the desk from your phone, and approve screenshot requests on the desk |
-| M7-06 A new device joined | Planned |  |
+| M7-06 A new device joined | Built | See new devices on a network you own, recognise private addresses and save a name for each device in Watch |
 
 ### M8 The stick (0 of 7)
 

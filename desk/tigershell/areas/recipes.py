@@ -30,6 +30,21 @@ def marked():
     return bool(_scope["mine"] and not _dirty.is_set() and bus and bus.connected)
 
 
+def _watch_changed():
+    if "devices" in _host.areas.modules:
+        _host.areas.modules["devices"].network_changed()
+
+
+async def connection():
+    """Give Watch a fresh connection identity. Never carry permission to a new link."""
+    async with _lock:
+        await _refresh()
+        if not _identity or not marked():
+            return {**_scope, "mine": False}
+        return {**_scope, "owner": _identity[0], "active": _identity[1], "uuid": _identity[2],
+                "router": _identity[3]}
+
+
 async def _current():
     bus = networks.system_bus()
     if not bus or not bus.connected:
@@ -69,6 +84,7 @@ async def _refresh():
                   "name": identity[-1] if identity else "", "interface": identity[-2] if identity else ""}
         _host.Changed("recipes")
         _host.Changed("find")
+        _watch_changed()
 
 
 def _visible(card):
@@ -99,6 +115,7 @@ async def act(action, args):
             _scope["mine"] = args["mine"]
             _host.Changed("find")
             _host.Changed("recipes")
+            _watch_changed()
             return {"ok": True, "message": "Saved", **await _snapshot()}
         key = args.get("id")
         cards = await asyncio.to_thread(recipes.cards)
@@ -106,6 +123,8 @@ async def act(action, args):
         if not card or not _visible(card):
             raise ControlError("This card is unavailable. Check your current network in Toolbox.")
         if action == "open":
+            if "token" in args and args["token"] != _scope["token"]:
+                raise ControlError("The connection changed. Check the current network first.")
             _host.ShowWindow("recipe:" + key)
             return {"ok": True, "message": "Opened in Toolbox"}
         if action not in ("preview", "put", "copy"):

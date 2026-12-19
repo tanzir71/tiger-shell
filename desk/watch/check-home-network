@@ -1,0 +1,101 @@
+#!/usr/bin/python3 -I
+"""One approved count on the current private home LAN. No target, option or command arguments."""
+import asyncio
+import ipaddress
+import json
+import os
+import re
+import sys
+
+from dbus_fast import BusType, Message, MessageType
+from dbus_fast.aio import MessageBus
+
+
+async def current(request):
+    bus = await MessageBus(bus_type=BusType.SYSTEM).connect()
+    try:
+        reply = await bus.call(Message(destination="org.freedesktop.DBus", path="/org/freedesktop/DBus",
+                                       interface="org.freedesktop.DBus", member="GetNameOwner", signature="s",
+                                       body=["org.freedesktop.NetworkManager"]))
+        if reply.message_type != MessageType.METHOD_RETURN or reply.body != [request.get("owner")]:
+            return None
+        reply = await bus.call(Message(destination=reply.body[0], path="/org/freedesktop",
+                                       interface="org.freedesktop.DBus.ObjectManager", member="GetManagedObjects"))
+        if reply.message_type != MessageType.METHOD_RETURN:
+            return None
+        objects = reply.body[0]
+    finally:
+        bus.disconnect()
+    nm = "org.freedesktop.NetworkManager."
+    active = [(path, obj[nm + "Connection.Active"]) for path, obj in objects.items()
+              if nm + "Connection.Active" in obj and obj[nm + "Connection.Active"]["State"].value == 2
+              and obj[nm + "Connection.Active"]["Type"].value in ("802-3-ethernet", "802-11-wireless")]
+    if len(active) != 1:
+        return None
+    path, profile = active[0]
+    if path != request.get("active") or profile["Uuid"].value != request.get("uuid"):
+        return None
+    device_path, = profile["Devices"].value
+    device = objects[device_path]
+    name = device[nm + "Device"]["Interface"].value
+    if name != request.get("interface") or not re.fullmatch("[a-zA-Z0-9][a-zA-Z0-9_.-]{0,14}", name):
+        return None
+    if profile["Type"].value == "802-11-wireless":
+        router = device[nm + "Device.Wireless"]["ActiveAccessPoint"].value
+        if router == "/" or router != request.get("router"):
+            return None
+    addresses = objects[profile["Ip4Config"].value][nm + "IP4Config"]["AddressData"].value
+    item, = addresses
+    link = ipaddress.IPv4Interface((item["address"].value, item["prefix"].value))
+    if not 24 <= link.network.prefixlen <= 30 or not any(link.network.subnet_of(ipaddress.ip_network(net))
+            for net in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")):
+        return None
+    return name, link
+
+
+async def main():
+    if len(sys.argv) != 1 or os.geteuid() != 0 or not os.environ.get("PKEXEC_UID"):
+        return 3
+    os.chdir("/")
+    os.environ.clear()
+    os.environ.update(PATH="/usr/sbin:/usr/bin", LC_ALL="C")
+    reader = asyncio.StreamReader(limit=1024)
+    await asyncio.get_running_loop().connect_read_pipe(lambda: asyncio.StreamReaderProtocol(reader), sys.stdin.buffer)
+    print("ready", flush=True)
+    request = json.loads(await asyncio.wait_for(reader.readline(), 10))
+    scope = await asyncio.wait_for(current(request), 5)
+    if not scope or reader.at_eof():
+        return 4
+    name, link = scope
+    child = await asyncio.create_subprocess_exec("/usr/sbin/arp-scan", "--localnet", "--plain", "--quiet",
+        "--interface=" + name, stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.DEVNULL)
+    output = asyncio.create_task(child.communicate())
+    closed = asyncio.create_task(reader.read(1))
+    try:
+        async with asyncio.timeout(15):
+            while not output.done():
+                await asyncio.wait((output, closed), timeout=.5, return_when=asyncio.FIRST_COMPLETED)
+                if closed.done() or await current(request) != scope:
+                    return 4
+            if child.returncode:
+                return 4
+            for line in output.result()[0].decode("ascii", "ignore").splitlines()[:512]:
+                fields = line.split()
+                if len(fields) >= 2 and re.fullmatch(r"([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}", fields[1]):
+                    address = ipaddress.IPv4Address(fields[0])
+                    if address in link.network and address != link.ip:
+                        print(address, fields[1])
+            return 0
+    finally:
+        closed.cancel()
+        if child.returncode is None:
+            child.kill()
+        await asyncio.gather(output, closed, return_exceptions=True)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(asyncio.run(main()))
+    except Exception:
+        sys.exit(4)

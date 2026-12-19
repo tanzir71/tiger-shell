@@ -1,0 +1,349 @@
+"""Watch the local neighbour table during one explicitly approved connection."""
+import asyncio
+from contextlib import suppress
+import csv
+from datetime import datetime
+from html import escape
+from ipaddress import ip_address
+import json
+from pathlib import Path
+import re
+from socket import if_nametoindex
+import time
+
+from .. import paths, settings
+from ..connections import _mac
+from ..controls import ControlError
+from ..portal import _call, require_unlocked
+from ..run import arguments, run, session
+from . import networks, recipes
+
+_FILE = paths.STATE / "devices.json"
+_PRIVATE = "This may be a phone you know, using a private address."
+_dirty = asyncio.Event()
+_lock = asyncio.Lock()
+_updates = asyncio.Lock()
+_records = {}
+_notices = {}
+_vendors = None
+_monitor = _checks = None
+_scope = {"mine": False, "token": "", "name": "", "interface": ""}
+_note = ""
+_running = False
+_recent = {}
+
+
+def bind(host):
+    global _host
+    _host = host
+
+
+def network_changed():
+    _dirty.set()
+
+
+def _clean(value, limit=80):
+    return "".join(c for c in str(value) if c.isprintable()).strip()[:limit]
+
+
+def _manufacturers():
+    for folder in ("/var/lib/ieee-data", "/usr/share/ieee-data"):
+        try:
+            with (Path(folder) / "oui.csv").open(encoding="utf-8-sig", errors="replace", newline="") as f:
+                return {row[1].upper(): _clean(row[2]) for row in csv.reader(f) if len(row) >= 3 and len(row[1]) == 6}
+        except (OSError, csv.Error):
+            continue
+    return {}
+
+
+def _load():
+    if networks._temporary() or not _FILE.is_file():
+        return {}
+    data = json.loads(_FILE.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError
+    for rows in data.values():
+        if not isinstance(rows, dict):
+            raise ValueError
+        for mac, row in rows.items():
+            if not _mac(mac) or not isinstance(row, dict) or not all(isinstance(row.get(field), str)
+                    for field in ("address", "maker", "name", "first", "last", "label")):
+                raise ValueError
+    return data
+
+
+def _save():
+    if not networks._temporary():
+        settings.write_private(_FILE, json.dumps(_records, ensure_ascii=False, indent=2) + "\n")
+    _host.Changed("devices")
+
+
+def _valid(token):
+    return bool(token and token == _scope["token"] and _scope["mine"] and recipes.marked() and not _dirty.is_set())
+
+
+def _parse(line, interface, check=False):
+    words = line.split()
+    if not words or words[0] == "Deleted" or set(words) & {"FAILED", "INCOMPLETE", "NOARP", "PERMANENT"}:
+        return None
+    try:
+        address = ip_address(words[0])
+        if address.is_multicast or address.is_unspecified or address.is_loopback:
+            return None
+        if "dev" in words and words[words.index("dev") + 1] != interface:
+            return None
+        mac = _mac(words[1] if check else words[words.index("lladdr") + 1])
+        if not mac or mac == "00:00:00:00:00:00" or int(mac[:2], 16) & 1:
+            return None
+        return mac, str(address)
+    except (IndexError, ValueError):
+        return None
+
+
+async def _name(address, interface):
+    # Ask Avahi only on this interface, using multicast DNS. Never use an internet resolver.
+    try:
+        family = 1 if ":" in address else 0
+        result = await asyncio.wait_for(_call(networks.system_bus(), "org.freedesktop.Avahi", "/",
+            "org.freedesktop.Avahi.Server", "ResolveAddress", "iisu",
+            [if_nametoindex(interface), family, address, 2]), 1.5)
+        return _clean(result[3]).removesuffix(".local")
+    except (ControlError, TimeoutError, OSError, ValueError, IndexError, AttributeError):
+        return ""
+
+
+def _rows():
+    return _records.setdefault(_scope["uuid"], {})
+
+
+async def _seen(token, line, check=False, baseline=False):
+    # The monitor and the optional check can report the same new address together.
+    async with _updates:
+        await _update(token, line, check, baseline)
+
+
+async def _update(token, line, check, baseline):
+    found = _parse(line, _scope["interface"], check)
+    if not found or not _valid(token):
+        return
+    mac, address = found
+    now = time.monotonic()
+    if now - _recent.get((mac, address), -60) < 30 and not check:
+        return
+    _recent[mac, address] = now
+    if len(_recent) > 1024:
+        del _recent[next(iter(_recent))]
+    current = _rows().get(mac)
+    new = current is None
+    private = bool(int(mac[:2], 16) & 2)
+    stamp = datetime.now().astimezone().isoformat(timespec="seconds")
+    if new:
+        if len(_rows()) >= 1024:
+            return
+        maker = "" if private else _vendors.get(mac.replace(":", "")[:6], "")
+        current = {"first": stamp, "maker": maker, "name": "", "label": ""}
+    name = current["name"]
+    if not name and not baseline:
+        name = await _name(address, _scope["interface"])
+    if not _valid(token):
+        return
+    current.update(address=address, last=stamp, name=name)
+    _rows()[mac] = current
+    if not baseline:
+        _save()
+    if not new or baseline:
+        return
+    label = current["name"] or current["maker"]
+    line = f"{label}, {address}." if label else f"{address}."
+    buttons = [{"id": "name", "title": "I know it"}, {"id": "look", "title": "Look closer"},
+               {"id": "skip", "title": "Not now"}]
+    key = await _host.notice("devices", "A new device joined " + _clean(_scope["name"]),
+                             escape(line + (" " + _PRIVATE if private else "")), buttons)
+    while len(_notices) >= 128:
+        del _notices[next(iter(_notices))]
+    _notices[key] = (token, mac)
+
+
+def _command(name, **context):
+    item = _host.controls.entry("watch." + name)
+    return arguments(item["set"], context)
+
+
+async def _stop(process):
+    if process.stdin:
+        process.stdin.close()
+    if process.returncode is None:
+        with suppress(ProcessLookupError, PermissionError):
+            process.terminate()
+    with suppress(TimeoutError):
+        await asyncio.wait_for(process.wait(), 3)
+
+
+async def _listen(token):
+    global _note
+    interface = _scope["interface"]
+    process = None
+    try:
+        process = await session(_command("monitor", card=interface))
+        initial = await asyncio.to_thread(run, _command("neighbours", card=interface))
+        if initial.ok and _valid(token):
+            for line in initial.output.splitlines():
+                await _seen(token, line, baseline=True)
+            _save()
+        while line := await process.stdout.readline():
+            if _valid(token):
+                await _seen(token, line.decode("utf-8", "replace"))
+        raise OSError
+    except (OSError, ValueError, ControlError):
+        if _valid(token):
+            _note = "Could not read the local address records. Check the connection and iproute2."
+            _host.Changed("devices")
+    finally:
+        if process:
+            await _stop(process)
+
+
+async def _check(token):
+    global _running
+    await require_unlocked(_host.bus)
+    process = await session(_command("check"))
+    _running = True
+    _host.Changed("devices")
+    try:
+        if await asyncio.wait_for(process.stdout.readline(), 90) != b"ready\n":
+            raise ControlError("Administrator approval was cancelled or unavailable.", 3)
+        current = await recipes.connection()
+        await require_unlocked(_host.bus)
+        if not _valid(token) or current != _scope:
+            raise ControlError("The connection changed. The check stopped.", 1)
+        fields = {k: current[k] for k in ("owner", "active", "uuid", "interface", "router")}
+        process.stdin.write((json.dumps(fields) + "\n").encode())
+        await process.stdin.drain()
+        async with asyncio.timeout(25):
+            output = await process.stdout.read()
+            if len(output) > 32768 or await process.wait():
+                raise ControlError("Use one private home connection with at most 256 addresses.", 4)
+        if await recipes.connection() == _scope:
+            for line in output.decode("ascii").splitlines():
+                await _seen(token, line, check=True)
+    finally:
+        _running = False
+        await _stop(process)
+        _host.Changed("devices")
+
+
+async def _repeat(token):
+    global _checks, _note
+    try:
+        while _valid(token):
+            await _check(token)
+            await asyncio.sleep(600)
+    except (OSError, TimeoutError, ValueError, ControlError) as error:
+        _note = str(error) if isinstance(error, ControlError) else "Could not finish the home network check."
+    finally:
+        _checks = None
+        _host.Changed("devices")
+
+
+async def _sync():
+    global _scope, _monitor, _checks, _note, _vendors
+    async with _lock:
+        scope = await recipes.connection()
+        if scope == _scope:
+            return
+        for task in (_monitor, _checks):
+            if task:
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+        _monitor = _checks = None
+        _recent.clear()
+        _notices.clear()
+        _scope = scope
+        _note = ""
+        if scope["mine"] and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,14}", scope["interface"]):
+            if _vendors is None:
+                _vendors = await asyncio.to_thread(_manufacturers)
+            _monitor = asyncio.create_task(_listen(scope["token"]))
+        _host.Changed("devices")
+
+
+async def state():
+    await _sync()
+    allowed = _valid(_scope["token"])
+    rows = []
+    if allowed:
+        for mac, row in _rows().items():
+            private = bool(int(mac[:2], 16) & 2)
+            rows.append({**row, "mac": mac, "private": private, "hint": _PRIVATE if private else "",
+                         "title": row["label"] or row["name"] or row["maker"] or "Device"})
+    rows.sort(key=lambda r: r["last"], reverse=True)
+    text = "\n".join(f"{r['title']} · {r['address']} · {r['mac']} · {r['last']}" for r in rows)
+    return {"network": _clean(_scope["name"]), "token": _scope["token"], "mine": allowed,
+            "devices": rows, "checks": bool(_checks), "checking": _running, "note": _note,
+            "text": text or ("No devices seen yet." if allowed else "Choose your own network in Watch first.")}
+
+
+async def act(action, args):
+    global _checks, _note
+    await require_unlocked(_host.bus)
+    await _sync()
+    key = args.get("id")
+    token, mac = args.get("token"), args.get("mac")
+    if action == "notice":
+        token, mac = _notices.pop(key, ("", "")) if isinstance(key, str) else ("", "")
+        action = args.get("action")
+        if action == "skip":
+            return {"ok": True, "message": "Dismissed"}
+        if action not in ("name", "look"):
+            raise ControlError("Choose a Watch notice.")
+    if action == "mark":
+        await _host.areas.call("recipes", "mark", {"token": token, "mine": args.get("mine")})
+        await _sync()
+        return {"ok": True, "message": "Saved"}
+    if not _valid(token):
+        raise ControlError("Check the connection and mark the network as yours first.")
+    if action == "checks" and type(args.get("enabled")) is bool:
+        _note = ""
+        if args["enabled"] and not _checks:
+            _checks = asyncio.create_task(_repeat(token))
+        elif not args["enabled"] and _checks:
+            _checks.cancel()
+            await asyncio.gather(_checks, return_exceptions=True)
+            _checks = None
+        return {"ok": True, "message": "Saved"}
+    if not isinstance(mac, str) or mac not in _rows():
+        raise ControlError("Choose a device on the current network.")
+    if action == "look":
+        return await _host.areas.call("recipes", "open", {"id": "who-is-using-my-wifi", "token": token})
+    if action == "name":
+        _host.ShowWindow("watch:" + token + ":" + mac)
+        return {"ok": True, "message": "Choose a name"}
+    label = args.get("label")
+    if action != "save" or not isinstance(label, str) or not label.strip() or label != _clean(label, 60):
+        raise ControlError("Use a name of 1 to 60 characters.")
+    previous = _rows()[mac]["label"]
+    _rows()[mac]["label"] = label
+    try:
+        _save()
+    except OSError as error:
+        _rows()[mac]["label"] = previous
+        raise ControlError("Could not save that name. Check your storage.", 1) from error
+    return {"ok": True, "message": "Saved"}
+
+
+async def watch():
+    global _records
+    _records = _load()
+    network_changed()
+    try:
+        while True:
+            _dirty.clear()
+            await _sync()
+            with suppress(TimeoutError):
+                await asyncio.wait_for(_dirty.wait(), 10)
+    finally:
+        for task in (_monitor, _checks):
+            if task:
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+        _notices.clear()

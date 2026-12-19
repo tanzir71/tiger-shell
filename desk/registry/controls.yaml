@@ -260,6 +260,30 @@
   explain: Moves the local copy to the bin after the phone confirms a matching fingerprint.
   touches: One local file
   admin: false
+- id: watch.neighbours
+  title: Known devices
+  words: [devices, nearby, watch]
+  kind: action
+  set: "/usr/bin/ip neigh show dev {card}"
+  explain: Reads addresses the desk already knows on your chosen connection.
+  touches: Local address records
+  admin: false
+- id: watch.monitor
+  title: Watch for new devices
+  words: [devices, nearby]
+  kind: action
+  set: "/usr/bin/ip monitor neigh dev {card}"
+  explain: Listens for local address changes on the connection you marked as yours.
+  touches: Local address records
+  admin: false
+- id: watch.check
+  title: Check my home network
+  words: [devices, watch]
+  kind: action
+  set: "pkexec --disable-internal-agent /usr/lib/tigershell/check-home-network"
+  explain: Asks which devices are present on this small private network, with administrator approval.
+  touches: Your current local network
+  admin: true
 - id: networks.panel
   title: Connections
   words: [networks, hotspot, bluetooth, reconnect]

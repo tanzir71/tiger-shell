@@ -240,6 +240,12 @@ Only a paired phone with the `commands` permission can use the list. `lock` uses
 
 The Tiger build of `org.kde.kdeconnect.device.share` sends targeted signals `FileArrived(s)` for completed local paths and `TigerMessage(say)` for bounded in-memory JSON files. `sendTigerMessage(say)` sends the same format. Unknown versions are ignored. A phone's `want` is accepted only for a file explicitly offered to it within five minutes. Rules never delete. The Phone window links to Arrivals, and `ShowWindow("arrivals:ID")` selects an entry.
 
+## Watch
+
+`State("devices")` returns `network`, `token`, `mine`, `checks`, `checking`, `note`, `text` and `devices`. Watch shares the active connection permission with Recipes. Actions take the current token: `mark` with `mine`, `checks` with `enabled`, `save` with `mac` and `label`, `look` with `mac`. `ShowWindow("watch:TOKEN:MAC")` selects the name field. The private `devices.json` in the data folder keeps `address`, `maker`, local `name`, `first`, `last` and `label` per hardware address per NetworkManager profile. Temporary sessions use memory.
+
+The service supplies the interface for `watch.neighbours` and `watch.monitor`. `watch.check` uses `/usr/lib/tigershell/check-home-network` through pkexec. Each approval covers one check on the same active NetworkManager connection, one private IPv4 subnet of 4 to 256 addresses. The helper accepts no command arguments. It requires a fresh connection identity after authentication, stops on a change or a closed pipe, and returns only address pairs. Watch never retains permission for a later connection.
+
 ## Loadout: one TOML file
 
 ```toml

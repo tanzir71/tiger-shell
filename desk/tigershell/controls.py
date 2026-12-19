@@ -27,6 +27,7 @@ _SLOT = re.compile(r"\{([a-z]+)\}")
 _CONTEXT = {"network", "vpn", "card"}
 _CAPTURES = {"capture.area", "capture.window", "capture.screen", "capture.record", "capture.text"}
 _ARRIVALS = {"arrivals.scan", "arrivals.open", "arrivals.trash"}
+_WATCH = {"watch.neighbours", "watch.monitor", "watch.check"}
 _COMMON = {"id", "title", "words", "kind", "set", "undo", "explain", "touches", "admin"}
 _KINDS = {
     "switch": {"get", "values", "on_value"},
@@ -271,6 +272,8 @@ class Controls:
         item = self.entry(key)
         if key in _ARRIVALS:
             raise ControlError("Choose a file in Arrivals first.")
+        if key in _WATCH:
+            raise ControlError("Choose a network you own in Watch first.")
         if key in _CAPTURES:
             if value or context:
                 raise ControlError("Capture chooses a filename for you.")

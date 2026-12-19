@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When a new device joins | Tiger Shell</title>
+  <meta name="description" content="Choose a network you own, recognise a device and give it a name in Watch.">
+  <meta property="og:title" content="When a new device joins">
+  <meta property="og:description" content="Choose a network you own, recognise a device and give it a name in Watch.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/new-devices/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="new-devices">
+        <h1>When a new device joins</h1>
+        <p class="lead">Watch tells you when your desk sees a new hardware address on a network you own. It might be a new device, or a phone you already know.</p>
+        <h2>Choose your network</h2>
+        <p>Open <strong>Watch</strong> on the dock. Read the connection name. Turn on the switch only if you own this network or have written permission. Watch shares this choice with the recipe cards in Toolbox. When the connection changes, check the name again.</p>
+        <p>The first list comes from addresses the desk already knows. Watch listens for changes to that list and looks up names on your local network. Devices that stay quiet may be missing. The router’s device list can help you check.</p>
+        <h2>Read a notice</h2>
+        <p>A notice might say “A new device joined Home: Raspberry Pi, 192.168.1.44.” Choose one of three actions:</p>
+        <ul>
+          <li><strong>I know it</strong> opens the device. Give it a name such as “Kitchen speaker” and choose <strong>Save</strong>. The name stays on this desk.</li>
+          <li><strong>Look closer</strong> opens a recipe card for reading the local address list. Compare the hardware address with the one in your device’s network settings.</li>
+          <li><strong>Not now</strong> closes the notice. You can return to the entry in Watch.</li>
+        </ul>
+        <aside class="note"><strong>Private addresses</strong>Phones can change their hardware address for privacy. Watch points out addresses that may work this way. The maker and network name are clues. Check the address on the phone before naming it.</aside>
+        <h2>Check a small home network</h2>
+        <p>For a fuller list, turn on <strong>Check my home network every 10 minutes</strong>. The desk asks devices on the current private network to reply. This optional check needs administrator approval and works on one home connection with up to 256 IPv4 addresses. Cancelling approval stops the repeated checks.</p>
+        <p>Turn off the second switch to return to the local list. Turn off the first to stop Watch. In Terminal, <code>desk devices</code> shows the list for the current approved connection.</p>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>
