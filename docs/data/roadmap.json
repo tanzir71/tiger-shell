@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:36Z",
+ "updated": "2026-12-19T14:38Z",
  "milestones": [
   {
    "id": "M0",
@@ -279,11 +279,11 @@
      "feature": [
       "look"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "All four themes now have rounded title bars and window buttons on the right",
+     "started": "2026-12-19T14:37Z",
+     "finished": "2026-12-19T14:38Z",
+     "by": "codex"
     },
     {
      "id": "M3-04",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:38Z",
+   "id": "M3-03",
+   "state": "done",
+   "text": "All four themes now have rounded title bars and window buttons on the right",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:36Z",
    "id": "M3-02",

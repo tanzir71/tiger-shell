@@ -34,6 +34,7 @@ rm -f -- /usr/lib/systemd/user/app-io.github.tanzir71.tigershell{,.ui}.service
 rm -f -- /usr/share/zsh/vendor-completions/_desk
 rm -f -- /etc/zsh/zshrc.d/tiger.zsh
 rm -rf -- /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front
+rm -rf -- /usr/share/aurorae/themes/Tiger{Monsoon,Padma,Jonaki,Neel}
 rm -rf -- /usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.{stick,island,xray,control}
 rm -rf -- /usr/share/fonts/truetype/tigershell
 rm -f -- /usr/share/applications/io.github.tanzir71.tigershell.{toolbox,watch,ingle,slate,vault,phone}.desktop

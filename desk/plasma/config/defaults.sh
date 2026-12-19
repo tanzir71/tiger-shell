@@ -13,6 +13,13 @@ for key in font menuFont toolBarFont smallestReadableFont; do
 done
 write kdeglobals General fixed 'Geist Mono,10,-1,5,400,0,0,0,0,0'
 write kdeglobals WM activeFont 'Geist,10,-1,5,500,0,0,0,0,0'
+decoration=org.kde.kdecoration2
+write kwinrc "$decoration" library org.kde.kwin.aurorae.v2
+write kwinrc "$decoration" theme __aurorae__svg__TigerMonsoon
+write kwinrc "$decoration" ButtonsOnLeft ''
+write kwinrc "$decoration" ButtonsOnRight IAX
+write kwinrc "$decoration" BorderSizeAuto false
+write kwinrc "$decoration" BorderSize None
 for effect in blur contrast wobblywindows; do
     write kwinrc Plugins "${effect}Enabled" false
 done

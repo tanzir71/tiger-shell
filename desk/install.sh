@@ -40,7 +40,7 @@ if ! /usr/bin/python3 -c 'import sys; sys.exit(sys.version_info < (3, 13))'; the
 fi
 apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-tomlkit python3-watchdog python3-pyudev \
     zsh konsole wl-clipboard xdg-desktop-portal-kde libkf6config-bin systemsettings kdialog \
-    appmenu-gtk3-module qml6-module-org-kde-plasma-workspace keepassxc fonts-noto-core
+    appmenu-gtk3-module qml6-module-org-kde-plasma-workspace keepassxc fonts-noto-core kwin-style-aurorae
 
 install -d "$lib" "$share" "$units"
 install -m 0644 /dev/null "$lib/.checkout-install"
@@ -55,6 +55,7 @@ for folder in tigershell ui; do copy_tree "$folder" "$lib/$folder"; done
 for folder in registry themes wallpapers icons fonts plasma shell; do copy_tree "$folder" "$share/$folder"; done
 copy_tree ../docs "$share/docs"
 copy_tree plasma/kwin/front /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front
+copy_tree plasma/aurorae /usr/share/aurorae/themes
 for widget in plasma/plasmoids/*; do
     copy_tree "$widget" "/usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.${widget##*/}"
 done
