@@ -15,9 +15,10 @@
   <meta name="theme-color" content="#0a0f14">
   <link rel="stylesheet" href="./assets/tokens.css">
   <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/landing.css">
 </head>
 <body>
-  <header class="header dark">
+  <header class="header dark opening">
   <!-- nav:home -->
   <a class="skip" href="#main">Skip to the page</a>
   <nav class="nav wrap" aria-label="Site">
@@ -37,14 +38,118 @@
   <!-- /nav -->
     <div class="wrap headline">
       <div>
-        <h1>A security desk<br>you carry in your pocket</h1>
+        <h1>A security desk <br>you carry in your pocket</h1>
         <p class="muted">All of Kali's tools, on a desktop that explains itself. Plug a USB stick into any computer, do the work, and leave with everything saved or with no trace.</p>
-        <p class="buttons"><a class="button main" data-release href="roadmap/">See the roadmap</a></p>
-        <p class="small muted">In development. This page is the first thing being built.</p>
+      </div>
+      <div class="actions">
+        <div class="verify">
+          <p class="small muted">Don't take our word for it</p>
+          <code><span>gpg</span> <b>--verify</b> SHA256SUMS.sig</code>
+          <code><span>sha256sum</span> <b>-c</b> SHA256SUMS</code>
+        </div>
+        <p class="buttons"><a class="button main" data-release href="roadmap/">See the roadmap</a><a class="button quiet" href="#xray">Read the case file</a></p>
+        <p class="small muted">In development. Every part below says whether it is built yet.</p>
       </div>
     </div>
+    <div class="wrap">
+      <img class="screen" src="assets/img/desk/1.1-desk.webp" srcset="assets/img/desk/1.1-desk@1000.webp 1000w, assets/img/desk/1.1-desk.webp 2000w" sizes="(max-width: 1280px) 92vw, 1200px" width="2000" height="1250" fetchpriority="high" alt="The Monsoon desktop with a terminal, a Saturday network check and a notice above the dock.">
+    </div>
   </header>
-  <main id="main">
+  <main class="case" id="main">
+    <dl class="wrap numbers">
+      <div><dt>600+</dt><dd>Kali tools, all on the stick. Nothing to download when you are on site.</dd></div>
+      <div><dt>11.5 GB</dt><dd>is the room they take, compressed. A 32 GB stick leaves space for your work.</dd></div>
+      <div><dt>72,000+</dt><dd>packages from Kali still one search away. Nothing is taken from you.</dd></div>
+      <div><dt>1 file</dt><dd>holds your whole setup, readable by you, ready for the next stick.</dd></div>
+    </dl>
+
+    <section id="xray"><div class="wrap section">
+      <div class="head">
+        <div>
+          <p class="kicker"><span>01&ensp; X-ray</span><span data-feature="xray"></span></p>
+          <h2>Every menu shows the command behind it</h2>
+        </div>
+        <p>Graphical tools ask for trust and hide their work. This one shows it, in place, in the same menu you were already using.</p>
+      </div>
+      <img class="screen" src="assets/img/desk/1.2-x-ray.webp" srcset="assets/img/desk/1.2-x-ray@1000.webp 1000w, assets/img/desk/1.2-x-ray.webp 2000w" sizes="(max-width: 1280px) 92vw, 1200px" width="2000" height="1250" loading="lazy" alt="X-ray shows the command for checking a file's fingerprint beside the Files menu.">
+      <div class="three">
+        <div><h3>The problem</h3><p>Click a button in most security tools and you can't say what ran. That is no use in a report, and no way to learn.</p></div>
+        <div><h3>What it does</h3><p>Turn on X-ray and every menu item shows its command, with one line on what it reads, changes or needs. Copy it, or send it to the terminal.</p></div>
+        <div><h3>Under the hood</h3><p>Label, command and undo live in one list. The menu, the launcher and the recipes all read from it, so the command you see is the one that runs.</p></div>
+      </div>
+    </div></section>
+
+    <section class="white" id="toolbox"><div class="wrap section">
+      <div class="head">
+        <div>
+          <p class="kicker"><span>02&ensp; Toolbox</span><span data-feature="toolbox"></span></p>
+          <h2>Every Kali tool is here, <br>and it teaches you to use them</h2>
+        </div>
+        <p>All six hundred, from the start. Ask in plain words, compare the tools that do the job, and learn one at a time.</p>
+      </div>
+      <div class="side">
+        <img class="screen" src="assets/img/desk/2.1-toolbox.webp" srcset="assets/img/desk/2.1-toolbox@1000.webp 1000w, assets/img/desk/2.1-toolbox.webp 2000w" sizes="(max-width: 960px) 92vw, (max-width: 1440px) 56vw, 776px" width="2000" height="1250" loading="lazy" alt="Toolbox lists choices for a job, highlights a starting tool and explains it on the right.">
+        <div class="story">
+          <div><h3>The problem</h3><p>Kali sorts its tools by stage of attack. You need to know the craft before you can find the tool.</p></div>
+          <div><h3>What it does</h3><p>Say what you want to do. It shows which tools do it, how they differ, and which one to start with.</p></div>
+          <dl class="storage">
+            <div><dt>On the stick, compressed</dt><dd>11.5 GB</dd></div>
+            <div><dt>The same tools on a hard drive</dt><dd>33 GB</dd></div>
+          </dl>
+          <a class="link" href="toolbox/">Find a tool now</a>
+        </div>
+      </div>
+      <div class="side right">
+        <img class="screen" src="assets/img/desk/2.7-learning-path.webp" srcset="assets/img/desk/2.7-learning-path@1000.webp 1000w, assets/img/desk/2.7-learning-path.webp 2000w" sizes="(max-width: 960px) 92vw, (max-width: 1440px) 56vw, 776px" width="2000" height="1250" loading="lazy" alt="A learning path shows the current lesson, the steps already completed and a practice exercise.">
+        <div class="story">
+          <div><h3>The help fades as you learn</h3><p>First the command is written for you. Then you fill the gaps. Then you write it, and it is checked before it runs.</p></div>
+          <div><h3>Practise where it is safe</h3><p>Practice sites come on the stick, broken on purpose and shut off from your network.</p></div>
+          <div><h3>Nothing is locked</h3><p>Levels only sort the list. If you already know the tool, go straight to the command.</p></div>
+        </div>
+      </div>
+      <div class="side">
+        <img class="screen" src="assets/img/desk/2.2-recipe.webp" srcset="assets/img/desk/2.2-recipe@1000.webp 1000w, assets/img/desk/2.2-recipe.webp 2000w" sizes="(max-width: 960px) 92vw, (max-width: 1440px) 56vw, 776px" width="2000" height="1250" loading="lazy" alt="A recipe breaks down a command and explains what each part means.">
+        <div class="story">
+          <div><h3>Recipes explain before they run</h3><p>Every flag in plain words. Every value you can change, marked. What it touches, how long it takes, and how to undo it.</p></div>
+          <div><h3>Scope is checked first</h3><p>A recipe only runs on networks and devices you have marked as yours. It prevents mistakes. It doesn't replace permission.</p></div>
+          <div><h3>Under the hood</h3><p>Recipes are small text files you can read, signed before they reach you, and never run by opening them.</p></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section id="watch"><div class="wrap section">
+      <div class="head">
+        <div>
+          <p class="kicker"><span>03&ensp; Watch</span><span data-feature="watch"></span></p>
+          <h2>It notices behaviour, then helps you decide</h2>
+        </div>
+        <p>Names can be faked. Habits are harder. Watch looks at how a device or a keyboard behaves, tells you what changed, and waits for your call.</p>
+      </div>
+      <img class="screen" src="assets/img/desk/3.2-flag-to-decision.webp" srcset="assets/img/desk/3.2-flag-to-decision@1000.webp 1000w, assets/img/desk/3.2-flag-to-decision.webp 2000w" sizes="(max-width: 1280px) 92vw, 1200px" width="2000" height="1250" loading="lazy" alt="Watch lays out a change in device activity, possible explanations and the choices available.">
+      <div class="three">
+        <div><h3>The problem</h3><p>Alerts arrive without a reason, so people learn to close them. A blocked address with no context is how you cut off your own printer.</p></div>
+        <div><h3>What it does</h3><p>Four steps: what changed, how sure, what it is part of, decide. It always shows the innocent explanation, and what your action will affect.</p></div>
+        <div><h3>Under the hood</h3><p>Sensors run on the stick and send nothing out. Each rule starts by asking only. Every decision is logged with its reason and can be undone.</p></div>
+      </div>
+    </div></section>
+
+    <section class="white" id="shortcut"><div class="wrap section">
+      <div class="head">
+        <div>
+          <p class="kicker"><span>04&ensp; Shortcut</span><span data-feature="shortcut"></span></p>
+          <h2>Forgot the flag? It's already on screen</h2>
+        </div>
+        <p>Type a tool's name and its cheat-sheet rises from the bottom edge. No new tab, no search, no lost train of thought.</p>
+      </div>
+      <div class="side right">
+        <img class="screen" src="assets/img/desk/2.3-cheat-sheet.webp" srcset="assets/img/desk/2.3-cheat-sheet@1000.webp 1000w, assets/img/desk/2.3-cheat-sheet.webp 2000w" sizes="(max-width: 960px) 92vw, (max-width: 1440px) 56vw, 776px" width="2000" height="1250" loading="lazy" alt="A list of shortcuts and flags sits directly below the terminal.">
+        <div class="story">
+          <div><h3>The problem</h3><p>Everyone forgets syntax. The usual fix is a browser tab, an advert, and a command copied from a stranger.</p></div>
+          <div><h3>What it does</h3><p>Keys and commands for whatever is in front of you. Enter puts the line in the terminal and never presses run.</p></div>
+          <div><h3>Under the hood</h3><p>Community cheat-sheets that work offline, then the manual already on your stick, so the text matches your version.</p></div>
+        </div>
+      </div>
+    </div></section>
   </main>
   <!-- footer -->
   <footer class="footer dark"><div class="wrap">

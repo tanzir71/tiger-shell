@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:02Z",
+ "updated": "2026-12-19T14:04Z",
  "milestones": [
   {
    "id": "M0",
@@ -47,11 +47,11 @@
      "summary": "The opening, the numbers, and the first four parts of the desk.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "See the desk, X-ray, Toolbox, Watch and Shortcut on the home page",
+     "started": "2026-12-19T14:03Z",
+     "finished": "2026-12-19T14:04Z",
+     "by": "codex"
     },
     {
      "id": "M1-02",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:04Z",
+   "id": "M1-01",
+   "state": "done",
+   "text": "See the desk, X-ray, Toolbox, Watch and Shortcut on the home page",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:02Z",
    "id": "M0-02",
