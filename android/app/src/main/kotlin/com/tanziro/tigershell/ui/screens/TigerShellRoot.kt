@@ -40,6 +40,7 @@ import com.tanziro.tigershell.BuildConfig
 import com.tanziro.tigershell.R
 import com.tanziro.tigershell.desk.ArrivalEntry
 import com.tanziro.tigershell.desk.ArrivalKind
+import com.tanziro.tigershell.desk.DeskNotice
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.DeskTab
 import com.tanziro.tigershell.desk.FileTransferItem
@@ -80,6 +81,9 @@ fun TigerShellRoot(
     onFetchArrivalFromDesk: (String) -> Unit = {},
     onAlwaysKeepKind: (ArrivalKind, String) -> Unit = { _, _ -> },
     onToggleAutoKeepKind: (ArrivalKind) -> Unit = {},
+    deskNotices: List<DeskNotice> = emptyList(),
+    onDeskNoticeAction: (String, String) -> Unit = { _, _ -> },
+    onDeskNoticeDismiss: (String) -> Unit = {},
     trackpadSettings: TrackpadSettings = TrackpadSettings(),
     inputSender: DeskInputSender? = null,
     onUpdateTrackpadSettings: (TrackpadSettings) -> Unit = {},
@@ -231,6 +235,9 @@ fun TigerShellRoot(
                 DeskTab.DESK -> DeskShell(
                     deskStatus = deskStatus,
                     themeSelection = themeSelection,
+                    deskNotices = deskNotices,
+                    onDeskNoticeAction = onDeskNoticeAction,
+                    onDeskNoticeDismiss = onDeskNoticeDismiss,
                     needsLocalNetworkPermission = needsLocalNetworkPermission,
                     onRequestLocalNetworkPermission = onRequestLocalNetworkPermission,
                     needsBluetoothPermission = needsBluetoothPermission,
@@ -474,6 +481,9 @@ private fun FilesShell(deskStatus: DeskStatus) {
 private fun DeskShell(
     deskStatus: DeskStatus,
     themeSelection: ThemeSelection,
+    deskNotices: List<DeskNotice>,
+    onDeskNoticeAction: (String, String) -> Unit,
+    onDeskNoticeDismiss: (String) -> Unit,
     needsLocalNetworkPermission: Boolean,
     onRequestLocalNetworkPermission: () -> Unit,
     needsBluetoothPermission: Boolean,
@@ -597,6 +607,54 @@ private fun DeskShell(
                         )
                     },
                 )
+            }
+
+            if (deskNotices.isNotEmpty()) {
+                BasicText(
+                    text = stringResource(R.string.notices_section_title),
+                    style = TigerTheme.type.label.copy(color = colours.textTertiary),
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+                for (notice in deskNotices) {
+                    TigerTile(modifier = Modifier.fillMaxWidth()) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            BasicText(
+                                text = notice.title.ifBlank { notice.appName },
+                                style = TigerTheme.type.section.copy(color = colours.textPrimary),
+                                modifier = Modifier.weight(1f),
+                            )
+                            TigerButton(
+                                text = stringResource(R.string.notices_dismiss),
+                                onClick = { onDeskNoticeDismiss(notice.id) },
+                                style = TigerButtonStyle.Quiet,
+                            )
+                        }
+                        if (notice.text.isNotBlank()) {
+                            Spacer(Modifier.height(6.dp))
+                            BasicText(
+                                text = notice.text,
+                                style = TigerTheme.type.body.copy(color = colours.textSecondary),
+                            )
+                        }
+                        if (notice.actions.isNotEmpty()) {
+                            Spacer(Modifier.height(10.dp))
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                notice.actions.forEachIndexed { idx, actionName ->
+                                    TigerButton(
+                                        text = actionName,
+                                        onClick = { onDeskNoticeAction(notice.id, actionName) },
+                                        style = if (idx == 0) TigerButtonStyle.Primary else TigerButtonStyle.Quiet,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             }
 
             BasicText(

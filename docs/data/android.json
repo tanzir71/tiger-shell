@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:33Z",
+ "updated": "2026-12-19T15:35Z",
  "milestones": [
   {
    "id": "A1",
@@ -226,11 +226,11 @@
       "phone",
       "watch"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Desk notifications in one channel with action buttons and two-way dismiss sync",
+     "started": "2026-12-19T15:33Z",
+     "finished": "2026-12-19T15:35Z",
+     "by": "gemini"
     },
     {
      "id": "A4-03",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:35Z",
+   "id": "A4-02",
+   "state": "done",
+   "text": "Desk notifications in one channel with action buttons and two-way dismiss sync",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:33Z",
    "id": "A4-01",

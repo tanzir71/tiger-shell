@@ -115,6 +115,7 @@ class MainActivity : AppCompatActivity() {
         val deskFinder = app.deskFinder
         val fileManager = app.fileTransferManager
         val arrivalsManager = app.arrivalsManager
+        val noticeManager = app.deskNoticeManager
         handleShareIntent(intent)
 
         setContent {
@@ -132,6 +133,7 @@ class MainActivity : AppCompatActivity() {
             val autoKeepKinds by themeRepo.autoKeepKinds.collectAsStateWithLifecycle(initialValue = emptySet())
             val transfers by fileManager.transfers.collectAsStateWithLifecycle()
             val arrivals by arrivalsManager.arrivals.collectAsStateWithLifecycle()
+            val deskNotices by noticeManager.notices.collectAsStateWithLifecycle()
             var recentSent by remember { mutableStateOf<List<String>>(emptyList()) }
             val desks by deskFinder.desks.collectAsStateWithLifecycle()
 
@@ -315,6 +317,9 @@ class MainActivity : AppCompatActivity() {
                         onFetchArrivalFromDesk = { id -> arrivalsManager.fetchFromDesk(id) },
                         onAlwaysKeepKind = { kind, id -> arrivalsManager.enableAutoKeepForKind(kind, id) },
                         onToggleAutoKeepKind = { kind -> arrivalsManager.toggleAutoKeepKind(kind) },
+                        deskNotices = deskNotices,
+                        onDeskNoticeAction = { id, action -> noticeManager.triggerAction(id, action) },
+                        onDeskNoticeDismiss = { id -> noticeManager.dismissNotice(id) },
                         trackpadSettings = trackpadSettings,
                         inputSender = inputSender,
                         onUpdateTrackpadSettings = { updated ->

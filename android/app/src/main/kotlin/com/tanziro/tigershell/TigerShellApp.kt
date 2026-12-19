@@ -9,6 +9,7 @@ import com.tanziro.tigershell.data.ThemeRepository
 import com.tanziro.tigershell.files.ArrivalsManager
 import com.tanziro.tigershell.files.FileTransferManager
 import com.tanziro.tigershell.link.DeskFinder
+import com.tanziro.tigershell.notices.DeskNoticeManager
 
 class TigerShellApp : Application() {
     lateinit var themeRepository: ThemeRepository
@@ -23,11 +24,15 @@ class TigerShellApp : Application() {
     lateinit var arrivalsManager: ArrivalsManager
         private set
 
+    lateinit var deskNoticeManager: DeskNoticeManager
+        private set
+
     override fun onCreate() {
         super.onCreate()
         themeRepository = ThemeRepository(this)
         deskFinder = DeskFinder(this)
         fileTransferManager = FileTransferManager(this, deskFinder)
         arrivalsManager = ArrivalsManager(this, deskFinder, fileTransferManager, themeRepository)
+        deskNoticeManager = DeskNoticeManager(this, deskFinder)
     }
 }

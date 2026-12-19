@@ -265,4 +265,10 @@
     <string name="speak_mic_disabled_body">Turn on Microphone for this desk in Settings to speak into it.</string>
     <string name="perm_mic_title">Allow microphone</string>
     <string name="perm_mic_reason">Tiger Shell uses the microphone only while you hold the talk button.</string>
+
+    <!-- Notices from the desk (A4-02) -->
+    <string name="notices_channel_name">Desk notices</string>
+    <string name="notices_channel_desc">Notifications forwarded from your paired desk</string>
+    <string name="notices_section_title">From your desk</string>
+    <string name="notices_dismiss">Dismiss</string>
 </resources>

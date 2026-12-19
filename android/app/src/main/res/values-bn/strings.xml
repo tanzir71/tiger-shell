@@ -265,4 +265,10 @@
     <string name="speak_mic_disabled_body">কথা পাঠাতে সেটিংস থেকে এই ডেস্কের মাইক্রোফোন চালু করুন।</string>
     <string name="perm_mic_title">মাইক্রোফোন অনুমতি</string>
     <string name="perm_mic_reason">টাইগার শেল শুধু আপনি বোতাম চেপে ধরে থাকলেই মাইক্রোফোন ব্যবহার করে।</string>
+
+    <!-- Notices from the desk (A4-02) -->
+    <string name="notices_channel_name">ডেস্কের বার্তা</string>
+    <string name="notices_channel_desc">যুক্ত ডেস্ক থেকে আসা বিজ্ঞপ্তি</string>
+    <string name="notices_section_title">ডেস্ক থেকে এসেছে</string>
+    <string name="notices_dismiss">বাদ দিন</string>
 </resources>
