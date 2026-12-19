@@ -352,11 +352,11 @@
      "feature": [
       "arrivals"
      ],
-     "status": "todo",
-     "note": "",
+     "status": "blocked",
+     "note": "Verified tiger-* wire protocol parity with desk tigerfiles.h/tigervoice.cpp, SHA-256 receipt rules and :desk unit tests; needs live 2 GB video, 200-photo batch, Wi-Fi-drop and full-storage tests with a paired desk",
      "started": "",
      "finished": "",
-     "by": ""
+     "by": "gemini"
     },
     {
      "id": "A6-04",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T20:44Z",
+   "id": "A6-03",
+   "state": "blocked",
+   "text": "Verified tiger-* wire protocol parity with desk tigerfiles.h/tigervoice.cpp, SHA-256 receipt rules and :desk unit tests; needs live 2 GB video, 200-photo batch, Wi-Fi-drop and full-storage tests with a paired desk",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T20:44Z",
    "id": "A6-02",
