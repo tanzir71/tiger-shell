@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ingle
+Comment=Keep a workspace for each client
+Icon=tiger-ingle
+Exec=desk app ingle
+Terminal=false
+Categories=Office;

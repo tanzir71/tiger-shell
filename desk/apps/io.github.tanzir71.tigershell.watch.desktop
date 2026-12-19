@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Watch
+Comment=See new devices on your network
+Icon=tiger-watch
+Exec=desk app watch
+Terminal=false
+Categories=Network;

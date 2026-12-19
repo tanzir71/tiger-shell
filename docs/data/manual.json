@@ -46,7 +46,7 @@
      "title": "The bar and the dock",
      "summary": "What every item is for.",
      "item": "M3-02",
-     "written": false
+     "written": true
     },
     {
      "slug": "launcher",

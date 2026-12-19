@@ -39,7 +39,8 @@ if ! /usr/bin/python3 -c 'import sys; sys.exit(sys.version_info < (3, 13))'; the
     exit 4
 fi
 apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-tomlkit python3-watchdog python3-pyudev \
-    zsh konsole wl-clipboard xdg-desktop-portal-kde
+    zsh konsole wl-clipboard xdg-desktop-portal-kde libkf6config-bin systemsettings kdialog \
+    appmenu-gtk3-module qml6-module-org-kde-plasma-workspace keepassxc fonts-noto-core
 
 install -d "$lib" "$share" "$units"
 install -m 0644 /dev/null "$lib/.checkout-install"
@@ -54,6 +55,29 @@ for folder in tigershell ui; do copy_tree "$folder" "$lib/$folder"; done
 for folder in registry themes wallpapers icons fonts plasma shell; do copy_tree "$folder" "$share/$folder"; done
 copy_tree ../docs "$share/docs"
 copy_tree plasma/kwin/front /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front
+for widget in plasma/plasmoids/*; do
+    copy_tree "$widget" "/usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.${widget##*/}"
+done
+install -D -m 0644 apps/*.desktop -t /usr/share/applications
+install -D -m 0644 fonts/*.ttf -t /usr/share/fonts/truetype/tigershell
+install -D -m 0644 ../docs/assets/brand/tiger-shell.svg /usr/share/icons/hicolor/scalable/apps/tiger-shell.svg
+for app in toolbox watch ingle slate phone; do
+    install -D -m 0644 "icons/$app.png" "/usr/share/icons/hicolor/256x256/apps/tiger-$app.png"
+done
+install -D -m 0644 plasma/config/tiger-shell.sh /etc/xdg/plasma-workspace/env/tiger-shell.sh
+for file in kdeglobals kwinrc; do
+    if [[ ! -e $lib/skel/$file && ! -e $lib/skel/$file.absent ]]; then
+        if [[ -f /etc/skel/.config/$file ]]; then
+            install -D -m 0600 "/etc/skel/.config/$file" "$lib/skel/$file"
+        else
+            install -D -m 0600 /dev/null "$lib/skel/$file.absent"
+        fi
+    fi
+done
+/bin/bash plasma/config/defaults.sh
+for file in kdeglobals kwinrc; do
+    install -m 0600 "/etc/skel/.config/$file" "$lib/skel/$file.installed"
+done
 install -m 0644 units/*.service "$units/"
 install -m 0755 uninstall.sh "$lib/uninstall.sh"
 cat > "$lib/desk" <<'PY'
@@ -84,5 +108,5 @@ if ! grep -Eq '^[[:space:]]*[^#[:space:]].*zshrc\.d/' /etc/zsh/zshrc; then
 fi
 echo 'Installed. Sign out and back in for the active window script.'
 echo 'To start the service at login, run: systemctl --user enable --now app-io.github.tanzir71.tigershell.service'
-echo 'When the desktop layout is available, run: desk setup'
+echo 'To replace your panels with the Tiger Shell bar and dock, run: desk setup'
 echo "To return to stock Kali, run: $lib/uninstall.sh"

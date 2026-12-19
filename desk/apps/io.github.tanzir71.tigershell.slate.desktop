@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Slate
+Comment=Write and organise notes
+Icon=tiger-slate
+Exec=desk app slate
+Terminal=false
+Categories=Office;

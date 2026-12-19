@@ -12,7 +12,7 @@ from .run import Result
 BUS = "io.github.tanzir71.TigerShell"
 OBJECT = "/io/github/tanzir71/TigerShell"
 INTERFACE = BUS + ".Desk"
-WINDOWS = {"launcher": 4, "toolbox": 5, "cheats": 5, "control": 4, "capture": 4,
+WINDOWS = {"launcher": 4, "toolbox": 5, "cheats": 5, "control": 4, "capture": 4, "watch": 7,
            "phone": 7, "connections": 4, "look": 4, "arrivals": 7}
 HELP = """desk — control Tiger Shell from the terminal
   list [words]                 Find a setting
@@ -29,6 +29,7 @@ HELP = """desk — control Tiger Shell from the terminal
   loadout save|check|use FILE   Save, review or apply a setup
   stick [setup]                Check space or set up saving
   setup [--undo]               Use Tiger Shell or return to stock Kali
+  app NAME                     Open a pinned Tiger Shell app
   ui toggle WINDOW             Open or close a panel
   xray on|off                  Show or hide commands
 Add --json for data. Press Tab in zsh to see choices."""
@@ -106,6 +107,8 @@ def local(request: Request, controls: Controls | None = None):
         return put(request.args[0])
     if request.method == "Type":
         raise ControlError("Paste needs the running desktop service. Sign in to Plasma.", 4)
+    if request.method == "Act" and request.args[0] == "setup":
+        raise ControlError("Start the Tiger Shell service in Plasma before changing panels.", 4)
     if request.method not in ("List", "Get", "Set", "Undo", "Why"):
         unavailable(request)
     controls = controls or Controls(internal)
@@ -185,6 +188,11 @@ def main(argv=None) -> int:
         print(encode({"help": HELP}) if as_json else HELP)
         return 0
     try:
+        if words[0] == "app" and len(words) == 2:
+            from .dock import open_app
+            data = open_app(words[1])
+            print(encode(data) if as_json else data["message"])
+            return 0
         request = parse(words)
         data = asyncio.run(invoke(request))
         if isinstance(data, dict) and data.get("ok") is False:

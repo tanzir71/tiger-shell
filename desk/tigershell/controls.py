@@ -13,7 +13,7 @@ import threading
 import yaml
 
 from . import paths, settings
-from .run import Result, arguments, run
+from .run import Result, arguments, launch, run
 
 
 class ControlError(Exception):
@@ -221,7 +221,9 @@ class Controls:
             argv = arguments(item[field], params)
         except ValueError as error:
             raise ControlError(str(error)) from error
-        if argv[0] == "desk":
+        if item["id"] == "desk.settings":
+            result = launch(argv)
+        elif argv[0] == "desk":
             if self.internal is None:
                 raise ControlError("This control needs the desktop service. Sign in to Plasma.", 4)
             result = self.internal(argv[1:])
@@ -283,6 +285,9 @@ class Controls:
             raise ControlError("Select " + (", ".join(sorted(slots)) or "only the requested setting") + ".")
         if key in ("power.battery", "stick.space"):
             return {"ok": True, "message": self.get(key)["text"], "undo": ""}
+        if key == "desk.settings":
+            self._execute(item, "set", {})
+            return {"ok": True, "message": "Opened Settings", "undo": ""}
         converted = _argument(item, value)
         with _history() as history:
             if action:

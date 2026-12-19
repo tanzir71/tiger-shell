@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Phone
+Comment=Pair a phone or send files
+Icon=tiger-phone
+Exec=desk app phone
+Terminal=false
+Categories=Network;

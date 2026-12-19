@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Toolbox
+Comment=Find a tool by the job you want to do
+Icon=tiger-toolbox
+Exec=desk app toolbox
+Terminal=false
+Categories=Utility;

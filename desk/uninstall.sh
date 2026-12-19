@@ -34,4 +34,19 @@ rm -f -- /usr/lib/systemd/user/app-io.github.tanzir71.tigershell{,.ui}.service
 rm -f -- /usr/share/zsh/vendor-completions/_desk
 rm -f -- /etc/zsh/zshrc.d/tiger.zsh
 rm -rf -- /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front
+rm -rf -- /usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.{stick,island,xray,control}
+rm -rf -- /usr/share/fonts/truetype/tigershell
+rm -f -- /usr/share/applications/io.github.tanzir71.tigershell.{toolbox,watch,ingle,slate,vault,phone}.desktop
+rm -f -- /usr/share/icons/hicolor/scalable/apps/tiger-shell.svg
+rm -f -- /usr/share/icons/hicolor/256x256/apps/tiger-{toolbox,watch,ingle,slate,phone}.png
+rm -f -- /etc/xdg/plasma-workspace/env/tiger-shell.sh
+for file in kdeglobals kwinrc; do
+    if cmp -s "/etc/skel/.config/$file" "$lib/skel/$file.installed"; then
+        if [[ -e $lib/skel/$file.absent ]]; then
+            rm -f -- "/etc/skel/.config/$file"
+        else
+            install -m 0644 "$lib/skel/$file" "/etc/skel/.config/$file"
+        fi
+    fi
+done
 rm -rf -- /usr/share/tigershell "$lib"

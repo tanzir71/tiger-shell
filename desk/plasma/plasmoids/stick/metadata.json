@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "io.github.tanzir71.tigershell.stick",
+    "Name": "Tiger Shell",
+    "Description": "See this stick, open Settings or end the session.",
+    "Icon": "tiger-shell",
+    "Version": "1.0",
+    "License": "GPL-3.0-or-later",
+    "Category": "System"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

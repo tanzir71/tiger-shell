@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Vault
+Comment=Keep passwords in KeePassXC
+Icon=keepassxc
+Exec=desk app vault
+StartupWMClass=keepassxc
+Terminal=false
+Categories=Utility;Security;

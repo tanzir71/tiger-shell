@@ -62,11 +62,14 @@ desk arrivals | desk networks | desk devices
 desk loadout show | save FILE | check FILE | use FILE
 desk stick | desk stick setup
 desk setup [--undo]            turn the desk on for this user, or go back to stock Kali
-desk ui toggle launcher|toolbox|cheats|control|capture|phone|connections|look|arrivals
+desk app toolbox|watch|ingle|slate|vault|phone
+desk ui toggle launcher|toolbox|cheats|control|capture|phone|connections|look|arrivals|watch
 desk xray on|off
 ```
 
 Every command takes `--json`. Output for people by default. Exit codes: 0 done, 1 could not, 2 wrong use, 3 needs admin, 4 not available here. Errors say what happened and what to do next.
+
+`desk setup` saves the existing Plasma panels in `panels.json` in the state folder. `desk setup --undo` restores them. `desk.settings` opens Plasma settings. Dock launchers are `io.github.tanzir71.tigershell.<app>.desktop`. `desk app` opens the installed app, or a short description and a link to its milestone.
 
 ## The service, over D-Bus
 

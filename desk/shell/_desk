@@ -8,7 +8,7 @@ desk_cmds=(
   'theme:Choose a theme' 'wallpaper:Choose a wallpaper' 'phone:Manage a phone'
   'arrivals:Show shared files' 'networks:Show connections' 'devices:Show devices'
   'loadout:Manage a saved setup' 'stick:Check space or set up saving'
-  'setup:Apply or remove Tiger Shell' 'ui:Show or hide a panel' 'xray:Show commands'
+  'setup:Apply or remove Tiger Shell' 'ui:Show or hide a panel' 'xray:Show commands' 'app:Open a dock app'
 )
 if [[ $PREFIX == -* ]]; then
   _values 'option' '--json' '--help' '--terminal' '--undo'
@@ -32,6 +32,7 @@ case $words[2] in
       esac
     fi ;;
   xray) _values 'switch' on off ;;
+  app) _values 'app' toolbox watch ingle slate vault phone ;;
   theme) _values 'theme' monsoon padma jonaki neel ;;
   wallpaper) _values 'wallpaper' mine monsoon padma jonaki neel sundar kalo kash shimul ;;
   phone)
@@ -53,6 +54,6 @@ case $words[2] in
     if (( CURRENT == 3 )); then
       _values 'action' toggle
     else
-      _values 'window' launcher toolbox cheats control capture phone connections look arrivals
+      _values 'window' launcher toolbox cheats control capture phone connections look arrivals watch
     fi ;;
 esac

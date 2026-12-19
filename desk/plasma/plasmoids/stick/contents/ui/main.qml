@@ -1,0 +1,111 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls as QQC2
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
+import org.kde.plasma.components as PC
+import org.kde.plasma.workspace.dbus as DBus
+
+PlasmoidItem {
+    id: root
+    preferredRepresentation: compactRepresentation
+    toolTipMainText: "Tiger Shell"
+    toolTipSubText: "About this stick, settings and power"
+    property string detail: ""
+    property bool confirmOff: false
+    property bool working: false
+    property int request: 0
+    onExpandedChanged: {
+        if (!expanded) {
+            request++
+            working = confirmOff = false
+            detail = ""
+        }
+    }
+
+    function choose(control: string) {
+        if (working) return
+        if (control === "power.off" && !confirmOff) {
+            confirmOff = true
+            detail = "Save your open files first. Press Shut down, then wait for the computer to turn off before removing the stick."
+            return
+        }
+        confirmOff = false
+        const about = control === "stick.space"
+        const ticket = ++request
+        const intro = about ? "Tiger Shell on Kali Linux\n" : ""
+        detail = intro
+        working = true
+        DBus.SessionBus.asyncCall({
+            service: "io.github.tanzir71.TigerShell",
+            path: "/io/github/tanzir71/TigerShell",
+            iface: "io.github.tanzir71.TigerShell.Desk",
+            member: about ? "Get" : "Set",
+            signature: about ? "s" : "ss",
+            arguments: about ? [control] : [control, ""]
+        }, function(reply) {
+            if (ticket !== root.request) return
+            root.working = false
+            const data = JSON.parse(reply.value)
+            if (about || !data.ok) root.detail = intro + (data.text || data.message)
+            else root.expanded = false
+        }, function(reply) {
+            if (ticket !== root.request) return
+            root.working = false
+            root.detail = intro + (reply.error.name.endsWith(".Unavailable") && about
+                ? "Space details come with the stick tools in M8."
+                : reply.error.message || "Start the Tiger Shell service and try again.")
+        })
+    }
+
+    compactRepresentation: PC.ToolButton {
+        text: root.toolTipMainText
+        display: QQC2.AbstractButton.IconOnly
+        icon.name: "tiger-shell"
+        icon.width: 18
+        icon.height: 18
+        Layout.preferredWidth: 36
+        onClicked: root.expanded = !root.expanded
+    }
+    fullRepresentation: ColumnLayout {
+        spacing: 4
+        Layout.preferredWidth: Math.max(208, 16 * Kirigami.Theme.defaultFont.pointSize)
+        Layout.preferredHeight: implicitHeight
+        Repeater {
+            model: [
+                {label: "About this stick", control: "stick.space"},
+                {label: "Settings", control: "desk.settings"},
+                {label: "Lock", control: "power.lock"},
+                {label: "Sleep", control: "power.sleep"},
+                {label: "Save and eject", control: "power.off"}
+            ]
+            delegate: PC.Button {
+                id: row
+                required property var modelData
+                readonly property bool danger: root.confirmOff && modelData.control === "power.off"
+                Layout.fillWidth: true
+                Layout.preferredHeight: Math.max(26, contentItem.implicitHeight + 6)
+                leftPadding: 8
+                flat: true
+                enabled: !root.working
+                text: danger ? "Shut down" : modelData.label
+                contentItem: PC.Label {
+                    text: row.text
+                    color: row.danger ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.textColor
+                    verticalAlignment: Text.AlignVCenter
+                }
+                onClicked: root.choose(modelData.control)
+            }
+        }
+        PC.Label {
+            Layout.fillWidth: true
+            padding: 8
+            visible: root.detail.length > 0
+            text: root.detail
+            textFormat: Text.PlainText
+            wrapMode: Text.Wrap
+        }
+    }
+}

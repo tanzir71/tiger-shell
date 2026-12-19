@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The bar and the dock | Tiger Shell</title>
+  <meta name="description" content="Find app menus, see your connections and open the eleven apps pinned to the dock.">
+  <meta property="og:title" content="The bar and the dock">
+  <meta property="og:description" content="Find app menus, see your connections and open the eleven apps pinned to the dock.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/bar-and-dock/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="bar-and-dock">
+        <h1>The bar and the dock</h1>
+        <p class="lead">Look up for menus and down for apps. The bar stays in place. The dock moves aside when a window needs the space.</p>
+        <h2>Start at the tiger</h2>
+        <p>Click the tiger at the top left. About this stick shows information about your desk. Settings opens Plasma’s settings for your account.</p>
+        <p>Choose Lock when you step away. Choose Sleep to pause with your windows open. Both leave the stick in use.</p>
+        <aside class="note"><strong>Before you unplug</strong>Save your files somewhere you can open them again. Choose Save and eject, then Shut down. Wait until the computer turns off. Shutting down cannot keep files from a temporary session.</aside>
+        <h2>Find a menu</h2>
+        <p>Click a window. Its menus appear beside the tiger if the app shares them. Otherwise, look inside the window. On the right, check your network, Bluetooth and battery. Click the clock for a calendar.</p>
+        <h2>Open an app</h2>
+        <p>Move the pointer to the bottom edge to bring the dock back. Pause over an icon for its name. The pinned apps appear in this order:</p>
+        <ul>
+          <li>Files opens folders. Browser opens the web. Terminal gives you a prompt.</li>
+          <li>Toolbox helps you choose a tool. Wireshark reads network traffic. Burp Suite helps you inspect web requests.</li>
+          <li>Watch lists new devices on your network. Ingle keeps client workspaces separate. Slate holds notes.</li>
+          <li>Vault opens KeePassXC for passwords. Phone connects your handset.</li>
+        </ul>
+        <p>Apps still being built show a description and a link to the <a class="link" href="../../roadmap/">roadmap</a>.</p>
+        <h2>Restore your old panels</h2>
+        <p>On an existing Kali desktop, <code>desk setup</code> saves your panels before replacing them. To return to those panels, open Terminal and run:</p>
+        <pre class="command"><span>desk</span> setup --undo</pre>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

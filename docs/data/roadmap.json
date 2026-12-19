@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:32Z",
+ "updated": "2026-12-19T14:36Z",
  "milestones": [
   {
    "id": "M0",
@@ -265,11 +265,11 @@
      "feature": [
       "look"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "The bar puts menus at the top and the dock keeps eleven apps within reach",
+     "started": "2026-12-19T14:33Z",
+     "finished": "2026-12-19T14:36Z",
+     "by": "codex"
     },
     {
      "id": "M3-03",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:36Z",
+   "id": "M3-02",
+   "state": "done",
+   "text": "The bar puts menus at the top and the dock keeps eleven apps within reach",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:32Z",
    "id": "M3-01",

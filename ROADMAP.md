@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 18 of 65 built
+## The desk: 19 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -44,14 +44,14 @@ The parts under the desk that everything else uses.
 | M2-05 Commands land in the terminal, never run | Built | Place a line at an idle terminal prompt and read it before pressing Enter |
 | M2-06 Finished text into any app | Built | Paste finished words into the active window and restore the previous clipboard |
 
-### M3 The look (1 of 7)
+### M3 The look (2 of 7)
 
 Four themes, the bar, the dock, window buttons, login and wallpaper.
 
 | Item | State | Note |
 |---|---|---|
 | M3-01 Four themes from one colour file | Built | Monsoon, Padma, Jonaki and Neel now share colours across Plasma, Konsole, GTK and Slate |
-| M3-02 Top bar and dock | Planned |  |
+| M3-02 Top bar and dock | Built | The bar puts menus at the top and the dock keeps eleven apps within reach |
 | M3-03 Window buttons and corners | Planned |  |
 | M3-04 App icons | Planned |  |
 | M3-05 Login, lock and start-up screens | Planned |  |

@@ -211,6 +211,14 @@
   explain: Asks Kali's servers what is newer. Installs nothing.
   touches: The list of packages
   admin: true
+- id: desk.settings
+  title: Settings
+  words: [preferences, configure, system settings]
+  kind: action
+  set: "systemsettings"
+  explain: Opens Plasma settings for your account.
+  touches: Nothing until you make a change
+  admin: false
 - id: power.lock
   title: Lock
   words: [lock screen, away]
