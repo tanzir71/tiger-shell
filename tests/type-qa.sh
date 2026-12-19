@@ -1,14 +1,15 @@
 #!/bin/bash
 # M9-04 inside the disposable session that tests/desk-shots.sh starts. A Bangla sentence, an English one and
-# a line with both go into Konsole, Kate, Firefox and VS Code the way the desk sends finished words: `desk
-# type` (what speech and the phone use) and Nabbit's Paste on a clip. Both put the words on the clipboard,
-# press paste and put the old clipboard back. Each app's text is read back and compared, and the clipboard
-# must hold what it held before. Run from tiger-shell; tiger-qa:editors is the image with VS Code:
+# a line with both go into Konsole, Kate, Firefox, VS Code, Slate and Ingle the way the desk sends finished
+# words: `desk type` (what speech uses, from the laptop's microphone or the phone's) and Nabbit's Paste on a
+# clip. Both put the words on the clipboard, press paste and put the old clipboard back. Each app's text is
+# read back and compared, and the clipboard must hold what it held before. Run from tiger-shell;
+# tiger-qa:editors is the image with VS Code, tiger-qa:typing adds Slate and Ingle (tests/TYPING.md):
 #   docker run --rm --network none --shm-size=1g -v "${PWD}/desk:/src/desk:ro" -v "${PWD}/docs:/src/docs:ro" \
 #     -v "${PWD}/tests:/src/tests:ro" -v "${PWD}/tests/session-qa.sh:/session.sh:ro" \
 #     -v "${PWD}/tests/desk-shots.sh:/panel.sh:ro" -v "${PWD}/tests/type-qa.sh:/integration.sh:ro" \
 #     tiger-qa:editors bash /panel.sh
-# Add -e TYPE_APPS="kate code" to try some of konsole, kate, firefox and code.
+# Add -e TYPE_APPS="kate code" to try some of konsole, kate, firefox, code, slate and ingle.
 set -u
 cd /src/desk
 function desk { python3 -Es -m tigershell.cli "$@"; }
@@ -17,7 +18,7 @@ LINES=("আমি আজ বাড়ি থেকে কাজ করছি, �
 OLD="Copied earlier: ক্ষমা 42"
 work=$(mktemp -d)
 checks=0
-function wanted { [[ " ${TYPE_APPS:-konsole kate firefox code} " == *" $1 "* ]]; }
+function wanted { [[ " ${TYPE_APPS:-konsole kate firefox code slate ingle} " == *" $1 "* ]]; }
 failures=0
 
 # On the stick systemd names the service to the portal (app-io.github.tanzir71.tigershell.service). This
@@ -164,6 +165,54 @@ elif command -v code >/dev/null; then
     wait_for code && sleep 5 && feed "VS Code" code "cat $work/code.txt"
 else
     echo 'VS Code is not in this image: use tiger-qa:editors'
+fi
+
+# Slate saves the sheet it has open to its file. WebKit's sandbox cannot start inside this container.
+if ! wanted slate; then
+    :
+elif command -v slate >/dev/null; then
+    mkdir -p "$HOME/Notes"
+    : > "$HOME/Notes/Typing.md"
+    WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 WEBKIT_DISABLE_DMABUF_RENDERER=1 slate "$HOME/Notes/Typing.md" \
+        >/tmp/slate.log 2>&1 &
+    function slate_text { sleep 1.5; cat "$HOME/Notes/Typing.md"; }
+    wait_for slate && sleep 8 && feed Slate slate slate_text
+else
+    echo 'Slate is not in this image: install its package from tools/slate'
+fi
+
+# Ingle is a browser whose words stay inside its pages, so the test pastes into the field it focuses and saves
+# a picture of the screen after each line for a person to read (/out/ingle-*.png). The clipboard is checked.
+# Pictures need the X display the session uses with -e PLASMA_SHOTS=none and -v somewhere:/out.
+if ! wanted ingle; then
+    :
+elif command -v ingle >/dev/null; then
+    WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 WEBKIT_DISABLE_DMABUF_RENDERER=1 ingle >/tmp/ingle.log 2>&1 &
+    if wait_for ingle; then
+        sleep 10
+        raise ingle
+        # Ingle starts on its first-run page with no field focused. Click its address field, as a person would
+        # (centre of the field on the 1280x720 screen).
+        DISPLAY=:99 xdotool mousemove 600 352 click 1 2>/dev/null ||
+            echo 'The click needs the X display: add -e PLASMA_SHOTS=none'
+        sleep 2
+        python3 -Es /src/tests/workspace-shot.py /out/ingle-before.png
+        n=0
+        for line in "${LINES[@]}"; do
+            n=$((n + 1))
+            # One line at a time in an empty field, so each picture shows a whole line.
+            DISPLAY=:99 xdotool key ctrl+a BackSpace 2>/dev/null
+            printf '%s' "$OLD" | wl-copy
+            sleep .6
+            answer=$(desk type "$line" 2>&1)
+            sleep 1.5
+            report "Ingle, type (read /out/ingle-$n.png): ${line:0:28}" "$OLD" "$OLD" "$(wl-paste -n 2>/dev/null)" \
+                "$answer"
+            python3 -Es /src/tests/workspace-shot.py "/out/ingle-$n.png"
+        done
+    fi
+else
+    echo 'Ingle is not in this image: install its package from tools/ingle'
 fi
 
 echo "M9-04: $checks checks, $failures failed"

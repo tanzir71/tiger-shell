@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T23:23Z",
+ "updated": "2026-12-19T23:35Z",
  "milestones": [
   {
    "id": "M0",
@@ -914,11 +914,11 @@
      "summary": "Who can call what, what is stored, what listens.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
+     "status": "doing",
+     "note": "Security review started: only KDE Connect listens (TCP and UDP 1716) and no Tiger Shell file is readable by others in a test session. Code review of Type, Put, Set, the admin helpers, the phone and the two private start modes in progress. Also in this save, an M9-04 follow-up: Slate and Ingle now pass the typing test (tests/TYPING.md, tests/type-qa.sh, tests/workspace-shot.py). Next: write tests/SECURITY.md from the review.",
+     "started": "2026-12-19T23:23Z",
      "finished": "",
-     "by": ""
+     "by": "claude"
     },
     {
      "id": "M9-08",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T23:35Z",
+   "id": "M9-07",
+   "state": "doing",
+   "text": "Security review started: only KDE Connect listens (TCP and UDP 1716) and no Tiger Shell file is readable by others in a test session. Code review of Type, Put, Set, the admin helpers, the phone and the two private start modes in progress. Also in this save, an M9-04 follow-up: Slate and Ingle now pass the typing test (tests/TYPING.md, tests/type-qa.sh, tests/workspace-shot.py). Next: write tests/SECURITY.md from the review.",
+   "by": "claude"
+  },
   {
    "at": "2026-12-19T23:23Z",
    "id": "M9-06",
@@ -1583,13 +1590,6 @@
    "id": "M3-03",
    "state": "done",
    "text": "All four themes now have rounded title bars and window buttons on the right",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:36Z",
-   "id": "M3-02",
-   "state": "done",
-   "text": "The bar puts menus at the top and the dock keeps eleven apps within reach",
    "by": "codex"
   }
  ]
