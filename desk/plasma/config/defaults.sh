@@ -9,11 +9,12 @@ write() {
 write kdeglobals KDE AnimationDurationFactor 0
 write kdeglobals KDE SingleClick false
 write kdeglobals Icons Theme TigerShell
+# Qt 6 font strings. With only ten fields, Qt reads 400 on the old weight scale as Black.
 for key in font menuFont toolBarFont smallestReadableFont; do
-    write kdeglobals General "$key" 'Geist,10,-1,5,400,0,0,0,0,0'
+    write kdeglobals General "$key" 'Geist,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
 done
-write kdeglobals General fixed 'Geist Mono,10,-1,5,400,0,0,0,0,0'
-write kdeglobals WM activeFont 'Geist,10,-1,5,500,0,0,0,0,0'
+write kdeglobals General fixed 'Geist Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+write kdeglobals WM activeFont 'Geist,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1'
 decoration=org.kde.kdecoration2
 write kwinrc "$decoration" library org.kde.kwin.aurorae.v2
 write kwinrc "$decoration" theme __aurorae__svg__TigerMonsoon

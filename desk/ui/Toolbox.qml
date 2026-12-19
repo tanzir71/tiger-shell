@@ -228,7 +228,7 @@ Kit.Window {
             color: Kit.Theme.surfaceSidebar
             visible: root.showMenu
             Layout.fillHeight: true
-            Layout.preferredWidth: root.compact ? root.width : Math.round(218 * Kit.Theme.scale)
+            Layout.preferredWidth: root.compact ? root.width : Math.round(240 * Kit.Theme.scale)
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 10

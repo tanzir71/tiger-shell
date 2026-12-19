@@ -6,10 +6,8 @@ import sys
 from . import paths
 
 
-def main():
-    if not os.environ.get("DBUS_SESSION_BUS_ADDRESS") or not os.environ.get("WAYLAND_DISPLAY"):
-        print("Tiger Shell windows need a Plasma Wayland session.", file=sys.stderr)
-        return 4
+def start():
+    """Create the application and load every window. Returns the application and engine, or None."""
     from PySide6.QtCore import QUrl
     from PySide6.QtGui import QGuiApplication, QImage, QPainter, QFontDatabase
     from PySide6.QtQml import QQmlApplicationEngine
@@ -53,11 +51,20 @@ def main():
     storage = StickStorage(app)
     engine.rootContext().setContextProperty("stickStorage", storage)
     app.aboutToQuit.connect(storage.dismiss)
-    engine.addImageProvider("tiger", Icons())
+    icons = Icons()
+    engine.addImageProvider("tiger", icons)
+    # Python owns these objects. Keep them for as long as the engine exists.
+    engine.keep = (bus, storage, icons)
     engine.load(QUrl.fromLocalFile(str(paths.UI / "main.qml")))
-    if not engine.rootObjects():
-        return 1
-    return app.exec()
+    return (app, engine) if engine.rootObjects() else None
+
+
+def main():
+    if not os.environ.get("DBUS_SESSION_BUS_ADDRESS") or not os.environ.get("WAYLAND_DISPLAY"):
+        print("Tiger Shell windows need a Plasma Wayland session.", file=sys.stderr)
+        return 4
+    created = start()
+    return created[0].exec() if created else 1
 
 
 if __name__ == "__main__":

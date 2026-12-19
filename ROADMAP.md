@@ -133,7 +133,7 @@ Nothing was tested on the way here. All of it happens now.
 |---|---|---|
 | M9-01 The website, everywhere | Tested | Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali. |
 | M9-02 The desk on real Kali | Built | Tested on Kali with Plasma: install, every key and window, setup undo that brings back your colours and wallpaper, and a clean uninstall |
-| M9-03 Every theme, every screen | Planned |  |
+| M9-03 Every theme, every screen | Building now | Window matrix harness (tests/theme-windows.py) opens 12 windows in 4 themes at 1280x720 and 1920x1080, 100 and 150 percent. Fixed Black-weight fonts (#22), cut Toolbox job names, blank previews without shaders. 133 tests pass. Next: read the rerun, compare with handover/design pictures. |
 | M9-04 Bangla and English into every app | Planned |  |
 | M9-05 Phone and desk together | Planned |  |
 | M9-06 Memory and battery | Planned |  |

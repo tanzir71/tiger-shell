@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T18:27Z",
+ "updated": "2026-12-19T18:49Z",
  "milestones": [
   {
    "id": "M0",
@@ -859,11 +859,11 @@
      "feature": [
       "look"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
+     "status": "doing",
+     "note": "Window matrix harness (tests/theme-windows.py) opens 12 windows in 4 themes at 1280x720 and 1920x1080, 100 and 150 percent. Fixed Black-weight fonts (#22), cut Toolbox job names, blank previews without shaders. 133 tests pass. Next: read the rerun, compare with handover/design pictures.",
+     "started": "2026-12-19T18:28Z",
      "finished": "",
-     "by": ""
+     "by": "claude"
     },
     {
      "id": "M9-04",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T18:49Z",
+   "id": "M9-03",
+   "state": "doing",
+   "text": "Window matrix harness (tests/theme-windows.py) opens 12 windows in 4 themes at 1280x720 and 1920x1080, 100 and 150 percent. Fixed Black-weight fonts (#22), cut Toolbox job names, blank previews without shaders. 133 tests pass. Next: read the rerun, compare with handover/design pictures.",
+   "by": "claude"
+  },
   {
    "at": "2026-12-19T18:27Z",
    "id": "M9-02",
@@ -1583,13 +1590,6 @@
    "id": "M1-04",
    "state": "done",
    "text": "Roadmap links open each milestone and highlight where you are",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:06Z",
-   "id": "M1-03",
-   "state": "done",
-   "text": "Compare Tiger Shell with a Kali live stick and read the security answers",
    "by": "codex"
   }
  ]

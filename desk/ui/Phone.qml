@@ -158,11 +158,13 @@ Kit.Window {
                     color: Kit.Theme.surfaceRaised
                     radius: 16
                     Image {
+                        id: wallpaper
                         anchors.fill: parent
                         source: root.info.picture
                         sourceSize.width: 480
                         fillMode: Image.PreserveAspectCrop
-                        layer.enabled: true
+                        // The software renderer has no shaders. Show the picture with square corners there.
+                        layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
                         layer.effect: MultiEffect { maskEnabled: true; maskSource: shape }
                     }
                     Rectangle {
@@ -180,8 +182,9 @@ Kit.Window {
                         font.family: Kit.Theme.family
                         font.pixelSize: 20
                         font.weight: Font.DemiBold
-                        color: "white"
-                        style: Text.Raised
+                        // White suits the phone's picture. Without one, the clock sits on the theme's surface.
+                        color: wallpaper.status === Image.Ready ? "white" : Kit.Theme.textPrimary
+                        style: wallpaper.status === Image.Ready ? Text.Raised : Text.Normal
                         styleColor: "black"
                         Timer { interval: 10000; running: root.visible; repeat: true; onTriggered: parent.time = new Date() }
                     }

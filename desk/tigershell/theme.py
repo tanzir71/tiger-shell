@@ -219,7 +219,9 @@ def _apply(action, choice, login):
             raise ControlError("Choose 100, 110, 125 or 150 percent.")
         for key in ("font", "menuFont", "toolBarFont", "fixed"):
             font = "Geist Mono" if key == "fixed" else "Geist"
-            step(key, _config, "kdeglobals", ["General"], key, f"{font},{choice/10:g},-1,5,400,0,0,0,0,0")
+            # Qt 6 reads a ten-field font string on the old weight scale, where 400 means Black.
+            step(key, _config, "kdeglobals", ["General"], key,
+                 f"{font},{choice/10:g},-1,5,400,0,0,0,0,0,0,0,0,0,0,1")
         look["textSize"] = choice
     elif not isinstance(choice, str):
         raise ControlError("Use the name of a theme or picture.")

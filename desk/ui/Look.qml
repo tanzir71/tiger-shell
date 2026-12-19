@@ -98,7 +98,8 @@ Kit.Window {
                 asynchronous: true
                 fillMode: Image.PreserveAspectCrop
                 retainWhileLoading: true
-                layer.enabled: true
+                // The software renderer has no shaders. Show the picture with square corners there.
+                layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
                 layer.effect: MultiEffect {
                     maskEnabled: true
                     maskSource: cutout

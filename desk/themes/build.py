@@ -140,7 +140,7 @@ def konsole(out, name, c, mono):
     write(out / f"{name}.colorscheme", ini(sections))
     write(out / f"{name}.profile", ini({
         "General": {"Name": name, "Parent": "FALLBACK/", "Command": "/usr/bin/zsh"},
-        "Appearance": {"ColorScheme": name, "Font": f"{mono},11,-1,5,400,0,0,0,0,0"},
+        "Appearance": {"ColorScheme": name, "Font": f"{mono},11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"},
     }))
 
 

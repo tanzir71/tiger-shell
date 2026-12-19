@@ -94,12 +94,12 @@ def test_restores_only_untouched_settings(home):
 
 def test_values_from_the_desk_are_not_restored(home):
     write("kdeglobals", ["Icons"], "Theme", "TigerShell")
-    write("kdeglobals", ["General"], "font", "Geist,10,-1,5,400,0,0,0,0,0")
+    write("kdeglobals", ["General"], "font", "Geist,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1")
     write("kwinrc", ["org.kde.kdecoration2"], "library", "org.kde.kwin.aurorae.v2")
     write("kwinrc", ["org.kde.kdecoration2"], "theme", "__aurorae__svg__TigerMonsoon")
     before = appearance.snapshot()
     write("kdeglobals", ["Icons"], "Theme", "TigerShell-Light")
-    write("kdeglobals", ["General"], "font", "Geist,12.5,-1,5,400,0,0,0,0,0")
+    write("kdeglobals", ["General"], "font", "Geist,12.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1")
     write("kwinrc", ["org.kde.kdecoration2"], "theme", "__aurorae__svg__TigerPadma")
     appearance.remember(before)
     assert appearance.restore() == []
