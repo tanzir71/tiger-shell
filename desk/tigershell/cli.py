@@ -32,7 +32,7 @@ HELP = """desk — control Tiger Shell from the terminal
   setup [--undo]               Use Tiger Shell or return to stock Kali
   app NAME                     Open a pinned Tiger Shell app
   ui toggle WINDOW             Open or close a panel
-  xray on|off                  Show or hide commands
+  xray [on|off]                Read the switch, show or hide commands
 Add --json for data. Press Tab in zsh to see choices."""
 
 
@@ -119,6 +119,8 @@ def local(request: Request, controls: Controls | None = None):
         return vpn()
     if request.method == "Type":
         raise ControlError("Paste needs the running desktop service. Sign in to Plasma.", 4)
+    if request.method == "Act" and request.args[0] == "xray":
+        raise ControlError("X-ray needs the running desktop service. Sign in to Plasma.", 4)
     if request.method == "Act" and request.args[0] == "setup":
         raise ControlError("Start the Tiger Shell service in Plasma before changing panels.", 4)
     if request.method == "Act" and request.args[0] == "look":

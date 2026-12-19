@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X-ray | Tiger Shell</title>
+  <meta name="description" content="See the command behind a menu or a control, read what changes and put a line in Terminal.">
+  <meta property="og:title" content="X-ray">
+  <meta property="og:description" content="See the command behind a menu or a control, read what changes and put a line in Terminal.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/x-ray/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="x-ray">
+        <h1>X-ray</h1>
+        <p class="lead">Open Files and select X-ray in the top bar. The left side lists things you can do. On the right you’ll see how to do each one in Terminal.</p>
+        <h2>Read a command</h2>
+        <p>Choose <strong>Check fingerprint</strong>. The line at the bottom explains what the command reads and whether it changes anything. You can also move through the list with the arrow keys.</p>
+        <pre class="command"><span>sha256sum</span> -- FILE</pre>
+        <p>This prints a code for the file. Compare it with the SHA256 published by the person who supplied the file. A match means you have the same bytes.</p>
+        <h2>Fill in a name</h2>
+        <ol>
+          <li>Choose <strong>Put in Terminal</strong>. The line waits at the prompt.</li>
+          <li>Remove <code>FILE</code>. Drag the file from Files to Terminal and choose to paste its location. Check the path, including any spaces.</li>
+          <li>Read the finished line. Press Enter to run it or Ctrl and U to clear it.</li>
+        </ol>
+        <p>When Files shows a full local path in its title, X-ray can fill in the folder. A short title leaves <code>FOLDER</code> for you to replace. X-ray never guesses which file you selected.</p>
+        <h2>Copy a line for later</h2>
+        <p>Select <strong>Copy</strong> to put the line on the clipboard. You can paste it into a note. Check for your home folder or a private filename before sharing it.</p>
+        <h2>Follow another app</h2>
+        <p>Switch to Terminal, Firefox, Ark, Gwenview, Okular, Kate, Spectacle or Wireshark. The panel follows the app in front. Other apps show commands for the desk.</p>
+        <p>With X-ray on, press and hold a button in <a href="../control-centre/">Control centre</a> to see its command. Select X-ray again to turn it off, or press Escape in the panel.</p>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:00Z",
+ "updated": "2026-12-19T15:03Z",
  "milestones": [
   {
    "id": "M0",
@@ -396,11 +396,11 @@
      "feature": [
       "xray"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Read 103 commands for nine apps and the desk, then copy a line or place it in Terminal",
+     "started": "2026-12-19T15:00Z",
+     "finished": "2026-12-19T15:03Z",
+     "by": "codex"
     },
     {
      "id": "M4-05",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:03Z",
+   "id": "M4-04",
+   "state": "done",
+   "text": "Read 103 commands for nine apps and the desk, then copy a line or place it in Terminal",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T15:00Z",
    "id": "M4-03",

@@ -74,12 +74,14 @@ def _changed(directory: Path, event: threading.Event):
 
 def _select(folder, front_pid, event):
     shells = _shells(folder)
-    if shells:
+    if shells and (not front_pid or any(shell.parent == front_pid for shell in shells)):
         for shell in shells:
             if (not front_pid or shell.parent == front_pid) and shell.idle():
                 return shell
         raise ControlError("Focus an empty terminal prompt. Wait for the current program to finish.", 1)
 
+    # A panel over a non-terminal app needs a visible prompt of its own.
+    existing = {s.pid for s in shells}
     result = launch(["konsole", "--separate", "-e", "zsh", "-i"])
     if not result.ok:
         raise ControlError(result.message, result.code)
@@ -87,7 +89,7 @@ def _select(folder, front_pid, event):
     while True:
         event.clear()
         for shell in _shells(folder):
-            if shell.idle():
+            if shell.pid not in existing and shell.idle():
                 return shell
         if not event.wait(max(0, deadline - monotonic())):
             raise ControlError("Konsole did not open a prompt in three seconds. Check the zsh setup.", 4)

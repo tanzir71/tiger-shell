@@ -8,5 +8,15 @@ function report(window) {
              "io.github.tanzir71.TigerShell.Desk", "Act", "front", "changed",
              JSON.stringify(info));
 }
-workspace.windowActivated.connect(report);
-report(workspace.activeWindow);
+let active = null;
+function titleChanged() {
+    if (active === workspace.activeWindow) report(active);
+}
+function changed(window) {
+    if (active && active.captionChanged) active.captionChanged.disconnect(titleChanged);
+    active = window;
+    if (active && active.captionChanged) active.captionChanged.connect(titleChanged);
+    report(active);
+}
+workspace.windowActivated.connect(changed);
+changed(workspace.activeWindow);

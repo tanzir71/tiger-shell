@@ -1,0 +1,10 @@
+- {title: New window, command: konsole, explain: Opens a new terminal window., reads: Default profile, changes: A new window}
+- {title: New tab, command: konsole --new-tab, explain: Adds a tab to a running Konsole window., reads: Default profile, changes: Terminal tabs}
+- {title: Full screen, command: konsole --fullscreen, explain: Starts a full screen terminal., reads: Window settings, changes: A new window}
+- {title: Show menu bar, command: konsole --show-menubar, explain: Opens a window with the menu bar visible., reads: Window settings, changes: A new window}
+- {title: Hide menu bar, command: konsole --hide-menubar, explain: Opens a window without the menu bar., reads: Window settings, changes: A new window}
+- {title: Show tab bar, command: konsole --show-tabbar, explain: Shows the tabs in a new terminal., reads: Window settings, changes: A new window}
+- {title: Profiles, command: konsole --list-profiles, explain: Lists the profiles you can choose from., reads: Terminal profiles, changes: Nothing}
+- {title: Current folder, command: pwd, explain: Prints the path of the current folder., reads: Shell location, changes: Nothing}
+- {title: Go home, command: cd ~, explain: Changes the current terminal folder to your home., reads: Home path, changes: Working folder}
+- {title: Clear screen, command: clear, explain: Clears the display and may also clear scrollback., reads: Terminal settings, changes: Terminal display}

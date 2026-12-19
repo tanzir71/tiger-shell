@@ -1,0 +1,10 @@
+- {title: New window, command: firefox-esr -new-window about:blank, explain: Opens an empty browser window., reads: Browser profile, changes: A new window}
+- {title: New tab, command: firefox-esr -new-tab about:newtab, explain: Opens the new tab page., reads: Browser preferences, changes: A new tab}
+- {title: Settings, command: firefox-esr about:preferences, explain: Opens the settings page for this profile., reads: Browser preferences, changes: A browser tab}
+- {title: Add-ons and themes, command: firefox-esr about:addons, explain: Shows extensions and themes., reads: Installed add-ons, changes: A browser tab}
+- {title: Downloads, command: firefox-esr about:downloads, explain: Shows the list of downloads in this profile., reads: Download history, changes: A browser tab}
+- {title: Troubleshooting information, command: firefox-esr about:support, explain: Shows local browser details. Review them before sharing., reads: Browser settings, changes: A browser tab}
+- {title: Profiles, command: firefox-esr about:profiles, explain: Lists the profiles on this computer., reads: Profile list, changes: A browser tab}
+- {title: Task manager, command: firefox-esr about:processes, explain: Shows memory and processor use by tab., reads: Browser processes, changes: A browser tab}
+- {title: Open a local page, command: "firefox-esr {file}", explain: Use a trusted HTML file. A page can load online content., reads: Local page, changes: Browser history}
+- {title: Version, command: firefox-esr -version, explain: Prints the installed Firefox version., reads: Installed browser, changes: Nothing}

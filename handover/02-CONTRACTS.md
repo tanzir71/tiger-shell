@@ -76,7 +76,7 @@ desk stick | desk stick setup
 desk setup [--undo]            turn the desk on for this user, or go back to stock Kali
 desk app toolbox|watch|ingle|slate|vault|phone
 desk ui toggle launcher|toolbox|cheats|control|capture|phone|connections|look|arrivals|watch|stick
-desk xray on|off
+desk xray [on|off]
 ```
 
 Every command takes `--json`. Output for people by default. Exit codes: 0 done, 1 could not, 2 wrong use, 3 needs admin, 4 not available here. Errors say what happened and what to do next.
@@ -117,6 +117,8 @@ Each installed module under `tigershell.areas` exports `state()`, `act(action, a
 `State("panel")` gives `controls` keyed by id, `cards` (name, listening, text), `stick`, `canBackup` and `xray`. `wifi.cards` reads local adapter status. `Set("wifi.normal", card)` restores a named listening adapter. `stick.backup` opens the stick window when installed. `State("stick")` gives `live`, `saved`, byte counts `used`, `total`, `free`, and `label`, `usage`, `text`. `Act("networks", "vpn", {})` gives the selected profile's `uuid`, `active` and `name`. Plasma widgets share the session bridge in `plasma/tigershell/Desk.qml`.
 
 The Qt host creates each window once in `desk/ui/main.qml`. In a window use `import "kit" as Kit`, `Kit.Theme.call(method, args, callback)` or `Kit.Theme.act(area, action, args, callback)`. The `desk` context object exposes `changed(area)`, `showWindow(name)`, `notice(record)` and `copy(text)`. `Kit.Icon` takes a `name` from `icons/ui/` without its suffix. `Kit.Command` takes a `line` and only copies it.
+
+`State("xray")` returns `enabled`, `text` (`on` or `off`), `app` and `rows` (title, command, explain, reads, changes). `Act("xray", "show", {})` reads the session switch. Use `Set("xray", "on" | "off")` for a change with undo. `Xray.qml` follows `Changed("xray")` and `Changed("front")`. The files in `registry/xray/` are previews only. `{file}` becomes `FILE`; `{folder}` becomes a shell-quoted local path when Dolphin shows it, or `FOLDER`.
 
 `await host.notice(area, title, text, actions)` returns a notice id. `Notice` carries `{id, area, title, text, actions: [{id, title}]}`. Either notification surface can answer once with `Act("notice", id, {"action": choice})`. The originating area receives `act("notice", {"id": id, "action": choice})`.
 

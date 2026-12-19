@@ -1,0 +1,10 @@
+- {title: Open document, command: "okular {file}", explain: Shows the document in Okular., reads: Document, changes: A viewer window}
+- {title: Properties, command: "pdfinfo {file}", explain: Lists the page count and document details., reads: PDF details, changes: Nothing}
+- {title: Page sizes, command: "pdfinfo -box {file}", explain: Shows the page boundaries used for printing and cropping., reads: PDF page data, changes: Nothing}
+- {title: Fonts, command: "pdffonts {file}", explain: Lists the fonts and whether the document includes them., reads: PDF font data, changes: Nothing}
+- {title: Pictures, command: "pdfimages -list {file}", explain: Lists pictures without extracting them., reads: PDF images, changes: Nothing}
+- {title: Attachments, command: "pdfdetach -list {file}", explain: Lists the names of attached files., reads: PDF attachment list, changes: Nothing}
+- {title: Read text, command: "pdftotext {file} -", explain: Prints selectable text in the terminal., reads: PDF pages, changes: Nothing}
+- {title: First page text, command: "pdftotext -f 1 -l 1 {file} -", explain: Prints only the first page., reads: First PDF page, changes: Nothing}
+- {title: Keep text columns, command: "pdftotext -layout {file} -", explain: Prints text with spaces to preserve the page layout., reads: PDF pages, changes: Nothing}
+- {title: Check fingerprint, command: "sha256sum -- {file}", explain: Compare the code with another copy of the document., reads: Whole file, changes: Nothing}

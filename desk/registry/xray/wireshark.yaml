@@ -1,0 +1,10 @@
+- {title: Open saved capture, command: "wireshark -r {file}", explain: Opens a capture file you already have., reads: Saved capture, changes: A new window}
+- {title: File summary, command: "capinfos {file}", explain: Shows a summary of the saved file., reads: Saved capture, changes: Nothing}
+- {title: File format, command: "capinfos -t {file}", explain: Identifies the format used to save the capture., reads: Saved capture, changes: Nothing}
+- {title: Count packets, command: "capinfos -c {file}", explain: Counts the records in the file., reads: Saved capture, changes: Nothing}
+- {title: File size, command: "capinfos -s {file}", explain: Shows the size in bytes including file headers., reads: Saved capture, changes: Nothing}
+- {title: Total packet size, command: "capinfos -d {file}", explain: Adds the recorded packet lengths., reads: Saved capture, changes: Nothing}
+- {title: Start time, command: "capinfos -a {file}", explain: Shows the earliest packet time., reads: Saved capture, changes: Nothing}
+- {title: End time, command: "capinfos -e {file}", explain: Shows the latest packet time., reads: Saved capture, changes: Nothing}
+- {title: Duration, command: "capinfos -u {file}", explain: Shows the time between the earliest and latest packets., reads: Saved capture, changes: Nothing}
+- {title: Check fingerprint, command: "capinfos -H {file}", explain: Prints file fingerprints to compare with a saved copy., reads: Whole file, changes: Nothing}

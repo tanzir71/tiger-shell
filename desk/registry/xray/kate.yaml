@@ -1,0 +1,10 @@
+- {title: Open file, command: "kate {file}", explain: Opens the file for editing., reads: Text file, changes: An editor tab}
+- {title: New window, command: "kate --new {file}", explain: Starts a separate editor for the file., reads: Text file, changes: A new window}
+- {title: Go to line, command: "kate --line 10 {file}", explain: Replace 10 with the line you want to read., reads: Text file, changes: Cursor position}
+- {title: Count lines, command: "wc -l -- {file}", explain: Counts newline characters in the file., reads: Text file, changes: Nothing}
+- {title: Count words, command: "wc -w -- {file}", explain: Counts words separated by spaces or line breaks., reads: Text file, changes: Nothing}
+- {title: Count characters, command: "wc -m -- {file}", explain: Counts characters including spaces and line breaks., reads: Text file, changes: Nothing}
+- {title: First lines, command: "head -- {file}", explain: Shows the first ten lines., reads: Start of file, changes: Nothing}
+- {title: Last lines, command: "tail -- {file}", explain: Shows the last ten lines., reads: End of file, changes: Nothing}
+- {title: Show line numbers, command: "nl -ba -- {file}", explain: Prints each line with its number including blank lines., reads: Text file, changes: Nothing}
+- {title: Text encoding, command: "file --mime-encoding -- {file}", explain: Estimates the character encoding from the contents., reads: File contents, changes: Nothing}

@@ -1,0 +1,12 @@
+- {title: Find a setting, command: desk list, explain: Lists the controls and their names., reads: Controls list, changes: Nothing}
+- {title: Check Wi-Fi, command: desk get wifi, explain: Shows whether the wireless radio is on., reads: Wi-Fi status, changes: Nothing}
+- {title: Bluetooth, command: desk get bluetooth, explain: Checks the Bluetooth radio., reads: Bluetooth status, changes: Nothing}
+- {title: Mute microphone, command: desk set sound.mic off, explain: Mutes the default input. Check separate headsets too., reads: Microphone status, changes: Default microphone}
+- {title: Check volume, command: desk get sound.volume, explain: Shows the current speaker volume., reads: Speaker volume, changes: Nothing}
+- {title: Set brightness, command: desk set screen.brightness 60, explain: Sets a supported display to 60 percent., reads: Screen brightness, changes: Display brightness}
+- {title: Battery, command: desk get power.battery, explain: Shows the remaining charge where available., reads: Battery status, changes: Nothing}
+- {title: Storage, command: desk stick, explain: Checks saving and free space., reads: Drive usage, changes: Nothing}
+- {title: Current theme, command: desk theme, explain: Prints the name of the active theme., reads: Appearance settings, changes: Nothing}
+- {title: Control centre, command: desk ui toggle control, explain: Opens or closes the panel beside the clock., reads: Device status, changes: Panel visibility}
+- {title: Explain Sleep, command: desk why power.sleep, explain: Shows what Sleep will do without putting the computer to sleep., reads: Controls list, changes: Nothing}
+- {title: Turn off X-ray, command: desk xray off, explain: Hides the panel and turns off command hints., reads: X-ray setting, changes: X-ray}

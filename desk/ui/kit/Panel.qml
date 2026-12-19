@@ -8,6 +8,7 @@ Windows.Window {
     property bool escapeCloses: true
     property int edge: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorRight
     property int gap: 8
+    property int leftGap: 0
     color: "transparent"
     visible: false
     width: 372
@@ -17,6 +18,7 @@ Windows.Window {
     LayerShell.Window.anchors: edge
     LayerShell.Window.layer: LayerShell.Window.LayerTop
     LayerShell.Window.margins.top: gap
+    LayerShell.Window.margins.left: leftGap
     LayerShell.Window.margins.right: 10
     LayerShell.Window.exclusionZone: 0
     LayerShell.Window.activateOnShow: interactive

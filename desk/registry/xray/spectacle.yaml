@@ -1,0 +1,10 @@
+- {title: Open Capture, command: spectacle -l, explain: Opens Spectacle without taking a picture., reads: Capture preferences, changes: A new window}
+- {title: Select an area, command: spectacle -r, explain: Drag over the part of the screen you need., reads: Selected area, changes: Screenshot}
+- {title: Active window, command: spectacle -a, explain: Captures the window in front when the command runs., reads: Active window, changes: Screenshot}
+- {title: Window under pointer, command: spectacle -u, explain: Captures the window under the pointer., reads: Window contents, changes: Screenshot}
+- {title: Current screen, command: spectacle -m, explain: Captures the screen with the pointer., reads: Current screen, changes: Screenshot}
+- {title: All screens, command: spectacle -f, explain: Captures all screens together. Check for private information first., reads: All screens, changes: Screenshot}
+- {title: Include pointer, command: spectacle -p -m, explain: Includes the pointer in a picture of this screen., reads: Current screen, changes: Screenshot}
+- {title: Wait three seconds, command: spectacle -d 3000 -a, explain: Gives you time to switch windows first., reads: Active window, changes: Screenshot}
+- {title: Copy an area, command: spectacle -b -r -c, explain: Puts a picture of the area on the clipboard., reads: Selected area, changes: Clipboard}
+- {title: Edit a picture, command: "spectacle -E {file}", explain: Opens a saved picture for annotation., reads: Picture, changes: Editor window}

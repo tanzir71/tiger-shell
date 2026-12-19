@@ -1,0 +1,10 @@
+- {title: Open picture, command: "gwenview {file}", explain: Opens the picture in the image viewer., reads: Picture, changes: A viewer window}
+- {title: Picture details, command: "exiftool {file}", explain: Lists the details saved inside a picture. Review before sharing., reads: Picture metadata, changes: Nothing}
+- {title: Dimensions, command: "exiftool -ImageSize {file}", explain: Shows width and height in pixels., reads: Picture metadata, changes: Nothing}
+- {title: Orientation, command: "exiftool -Orientation {file}", explain: Shows how the viewer should rotate the image., reads: Picture metadata, changes: Nothing}
+- {title: Camera, command: "exiftool -Make -Model {file}", explain: Shows the camera brand and model if recorded., reads: Picture metadata, changes: Nothing}
+- {title: Date taken, command: "exiftool -DateTimeOriginal {file}", explain: Shows the time recorded by the camera., reads: Picture metadata, changes: Nothing}
+- {title: Exposure, command: "exiftool -ExposureTime -ISO {file}", explain: Shows shutter time and sensitivity if present., reads: Picture metadata, changes: Nothing}
+- {title: Colour space, command: "exiftool -ColorSpace {file}", explain: Looks for the colour space tag., reads: Picture metadata, changes: Nothing}
+- {title: File format, command: "file --mime-type -- {file}", explain: Checks the image format using the file contents., reads: File header, changes: Nothing}
+- {title: File size, command: "exiftool -FileSize {file}", explain: Prints the size of the picture file., reads: File details, changes: Nothing}

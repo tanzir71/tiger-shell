@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "io.github.tanzir71.tigershell.xray",
+    "Name": "X-ray",
+    "Description": "Learn the commands for the app in front.",
+    "Icon": "help-contextual",
+    "Version": "1.0",
+    "License": "GPL-3.0-or-later",
+    "Category": "System"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

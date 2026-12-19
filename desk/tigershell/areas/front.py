@@ -32,6 +32,8 @@ def act(action, args):
         raise ControlError("Expected a window name, title and process number.")
     window = {"resourceClass": name[:256], "title": title[:512], "pid": pid}
     if not _recent or window != _recent[0]:
+        if _recent and _recent[0]["pid"] == pid and _recent[0]["resourceClass"] == name:
+            _recent.popleft()
         _recent.appendleft(window)
         _activation.set()
     return {"ok": True, "message": "Updated"}

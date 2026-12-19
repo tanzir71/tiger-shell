@@ -1,0 +1,10 @@
+- {title: Open archive, command: "ark {file}", explain: Opens the archive in Ark., reads: Archive directory, changes: A new window}
+- {title: Identify format, command: "file -- {file}", explain: Checks the file header to identify the archive., reads: File header, changes: Nothing}
+- {title: List ZIP files, command: "unzip -l {file}", explain: Lists names and sizes without extracting., reads: ZIP directory, changes: Nothing}
+- {title: Names in a ZIP, command: "unzip -Z1 {file}", explain: Prints one file name per line., reads: ZIP directory, changes: Nothing}
+- {title: Test ZIP, command: "unzip -t {file}", explain: Checks compressed data in memory for damage., reads: ZIP data, changes: Nothing}
+- {title: List tar files, command: "tar -tf {file}", explain: Shows names stored in a tar archive., reads: Tar archive, changes: Nothing}
+- {title: Tar file details, command: "tar -tvf {file}", explain: Adds file sizes and permissions to the list., reads: Tar archive, changes: Nothing}
+- {title: Test gzip, command: "gzip -t -- {file}", explain: Checks a gzip stream for errors without saving a copy., reads: Gzip file, changes: Nothing}
+- {title: Test xz, command: "xz -t -- {file}", explain: Checks a compressed xz file for damage., reads: XZ file, changes: Nothing}
+- {title: Compressed size, command: "du -h -- {file}", explain: Shows the space the archive takes up on disk., reads: File details, changes: Nothing}
