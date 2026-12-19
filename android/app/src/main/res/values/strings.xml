@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tiger Shell</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_trackpad">Trackpad</string>
+    <string name="nav_type">Type</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_desk">Desk</string>
+
+    <!-- Common -->
+    <string name="status_no_desk">No desk connected</string>
+    <string name="status_connected_wifi">Over Wi-Fi</string>
+    <string name="status_connected_bluetooth">Over Bluetooth</string>
+    <string name="status_connected_both">Wi-Fi and Bluetooth</string>
+    <string name="action_close">Close</string>
+    <string name="action_done">Done</string>
+
+    <!-- Themes -->
+    <string name="theme_section_title">Theme</string>
+    <string name="theme_follow_desk">Same as the desk</string>
+    <string name="theme_follow_desk_sub">Matches whichever theme is active on the desk</string>
+    <string name="theme_monsoon">Monsoon</string>
+    <string name="theme_monsoon_line">Rain on a tin roof</string>
+    <string name="theme_padma">Padma</string>
+    <string name="theme_padma_line">The river at first light</string>
+    <string name="theme_jonaki">Jonaki</string>
+    <string name="theme_jonaki_line">Fireflies over a dark river</string>
+    <string name="theme_neel">Neel</string>
+    <string name="theme_neel_line">Bengal indigo</string>
+
+    <!-- Initial screen copy -->
+    <string name="trackpad_title">Trackpad</string>
+    <string name="trackpad_hint">Move, tap to click, scroll with two fingers</string>
+    <string name="trackpad_click">Click</string>
+    <string name="trackpad_right_click">Right click</string>
+    <string name="trackpad_not_connected">Pair a desk to use the trackpad</string>
+    <string name="key_esc">Esc</string>
+    <string name="key_tab">Tab</string>
+    <string name="key_ctrl">Ctrl</string>
+    <string name="key_alt">Alt</string>
+    <string name="key_super">Super</string>
+
+    <string name="type_title">Type</string>
+    <string name="type_placeholder">Write with your own keyboard, then send to the desk</string>
+    <string name="type_send">Send</string>
+    <string name="type_not_connected">Pair a desk to send text</string>
+
+    <string name="files_title">Files</string>
+    <string name="files_send_button">Send a file</string>
+    <string name="files_empty_title">Nothing moved yet</string>
+    <string name="files_empty_body">Files sent between this phone and your desk show up here.</string>
+
+    <string name="desk_title">My desk</string>
+    <string name="desk_pair_notice_title">No desk paired yet</string>
+    <string name="desk_pair_notice_body">Pair this phone with your Kali desk to share the trackpad, typing, files and voice.</string>
+    <string name="desk_status_section">Status</string>
+    <string name="desk_connection_label">Connection</string>
+    <string name="desk_connection_waiting">Waiting for pairing</string>
+    <string name="desk_theme_label">Active look</string>
+    <string name="desk_version_label">App version</string>
+</resources>

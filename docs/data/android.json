@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "",
+ "updated": "2026-12-19T14:40Z",
  "milestones": [
   {
    "id": "A1",
@@ -18,11 +18,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "The app opens in four themes with our own UI kit and bottom bar",
+     "started": "2026-12-19T14:16Z",
+     "finished": "2026-12-19T14:40Z",
+     "by": "gemini"
     },
     {
      "id": "A1-02",
@@ -401,5 +401,13 @@
    ]
   }
  ],
- "log": []
+ "log": [
+  {
+   "at": "2026-12-19T14:40Z",
+   "id": "A1-01",
+   "state": "done",
+   "text": "The app opens in four themes with our own UI kit and bottom bar",
+   "by": "gemini"
+  }
+ ]
 }

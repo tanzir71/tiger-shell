@@ -1,0 +1,441 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2026 Tiger Shell contributors
+ */
+package com.tanziro.tigershell.ui.screens
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.tanziro.tigershell.BuildConfig
+import com.tanziro.tigershell.R
+import com.tanziro.tigershell.desk.DeskStatus
+import com.tanziro.tigershell.desk.DeskTab
+import com.tanziro.tigershell.desk.ThemeSelection
+import com.tanziro.tigershell.desk.TigerThemeId
+import com.tanziro.tigershell.desk.TransportKind
+import com.tanziro.tigershell.ui.kit.TigerBottomBar
+import com.tanziro.tigershell.ui.kit.TigerButton
+import com.tanziro.tigershell.ui.kit.TigerButtonStyle
+import com.tanziro.tigershell.ui.kit.TigerField
+import com.tanziro.tigershell.ui.kit.TigerIcon
+import com.tanziro.tigershell.ui.kit.TigerKey
+import com.tanziro.tigershell.ui.kit.TigerNotice
+import com.tanziro.tigershell.ui.kit.TigerNoticeTone
+import com.tanziro.tigershell.ui.kit.TigerRow
+import com.tanziro.tigershell.ui.kit.TigerTile
+import com.tanziro.tigershell.ui.theme.TigerTheme
+
+@Composable
+fun TigerShellRoot(
+    deskStatus: DeskStatus,
+    themeSelection: ThemeSelection,
+    onSelectTheme: (ThemeSelection) -> Unit,
+) {
+    var currentTab by rememberSaveable { mutableStateOf(DeskTab.DESK) }
+    val colours = TigerTheme.colours
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colours.surfaceWindow)
+            .windowInsetsPadding(WindowInsets.statusBars),
+    ) {
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+        ) {
+            when (currentTab) {
+                DeskTab.TRACKPAD -> TrackpadShell(deskStatus = deskStatus)
+                DeskTab.TYPE -> TypeShell(deskStatus = deskStatus)
+                DeskTab.FILES -> FilesShell(deskStatus = deskStatus)
+                DeskTab.DESK -> DeskShell(
+                    deskStatus = deskStatus,
+                    themeSelection = themeSelection,
+                    onSelectTheme = onSelectTheme,
+                )
+            }
+        }
+        TigerBottomBar(
+            current = currentTab,
+            onSelect = { currentTab = it },
+        )
+    }
+}
+
+@Composable
+fun ScreenHeader(
+    title: String,
+    deskStatus: DeskStatus,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    val colours = TigerTheme.colours
+    val statusText = when (deskStatus.transport) {
+        TransportKind.WIFI -> stringResource(R.string.status_connected_wifi)
+        TransportKind.BLUETOOTH -> stringResource(R.string.status_connected_bluetooth)
+        TransportKind.BOTH -> stringResource(R.string.status_connected_both)
+        TransportKind.NONE -> stringResource(R.string.status_no_desk)
+    }
+    val dotColour = if (deskStatus.isConnected) colours.stateOk else colours.textTertiary
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            BasicText(
+                text = title,
+                style = TigerTheme.type.title.copy(color = colours.textPrimary),
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(7.dp)
+                        .clip(CircleShape)
+                        .background(dotColour),
+                )
+                BasicText(
+                    text = statusText,
+                    style = TigerTheme.type.body.copy(color = colours.textSecondary),
+                )
+            }
+        }
+        if (trailing != null) {
+            trailing()
+        }
+    }
+}
+
+@Composable
+private fun TrackpadShell(deskStatus: DeskStatus) {
+    val colours = TigerTheme.colours
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(bottom = 12.dp),
+    ) {
+        ScreenHeader(
+            title = deskStatus.deskName ?: stringResource(R.string.trackpad_title),
+            deskStatus = deskStatus,
+        )
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .clip(TigerTheme.shapes.card)
+                .background(colours.surfaceRaised),
+        ) {
+            val dotColour = colours.lineHairline
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val step = 22.dp.toPx()
+                var x = step
+                while (x < size.width - step / 2f) {
+                    var y = step
+                    while (y < size.height - step / 2f) {
+                        drawCircle(color = dotColour, radius = 1.5.dp.toPx(), center = Offset(x, y))
+                        y += step
+                    }
+                    x += step
+                }
+            }
+            BasicText(
+                text = if (deskStatus.isConnected) {
+                    stringResource(R.string.trackpad_hint)
+                } else {
+                    stringResource(R.string.trackpad_not_connected)
+                },
+                style = TigerTheme.type.body.copy(color = colours.textSecondary),
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(16.dp),
+            )
+        }
+        Spacer(Modifier.height(10.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            TigerButton(
+                text = stringResource(R.string.trackpad_click),
+                onClick = {},
+                style = TigerButtonStyle.Quiet,
+                enabled = deskStatus.isConnected,
+                modifier = Modifier.weight(1f),
+            )
+            TigerButton(
+                text = stringResource(R.string.trackpad_right_click),
+                onClick = {},
+                style = TigerButtonStyle.Quiet,
+                enabled = deskStatus.isConnected,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            val quickKeys = listOf(
+                R.string.key_esc,
+                R.string.key_tab,
+                R.string.key_ctrl,
+                R.string.key_alt,
+                R.string.key_super,
+            )
+            for (labelRes in quickKeys) {
+                TigerKey(
+                    label = stringResource(labelRes),
+                    onClick = {},
+                    enabled = deskStatus.isConnected,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TypeShell(deskStatus: DeskStatus) {
+    var draft by remember { mutableStateOf("") }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(bottom = 12.dp),
+    ) {
+        ScreenHeader(
+            title = stringResource(R.string.type_title),
+            deskStatus = deskStatus,
+        )
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            TigerField(
+                value = draft,
+                onValueChange = { draft = it },
+                placeholder = stringResource(R.string.type_placeholder),
+                minLines = 6,
+                modifier = Modifier.weight(1f),
+            )
+            if (!deskStatus.isConnected) {
+                TigerNotice(
+                    title = stringResource(R.string.type_not_connected),
+                    tone = TigerNoticeTone.Neutral,
+                )
+            }
+            TigerButton(
+                text = stringResource(R.string.type_send),
+                onClick = {},
+                enabled = deskStatus.isConnected && draft.isNotEmpty(),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun FilesShell(deskStatus: DeskStatus) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(bottom = 12.dp),
+    ) {
+        ScreenHeader(
+            title = stringResource(R.string.files_title),
+            deskStatus = deskStatus,
+        )
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
+        ) {
+            TigerNotice(
+                title = stringResource(R.string.files_empty_title),
+                body = stringResource(R.string.files_empty_body),
+                tone = TigerNoticeTone.Neutral,
+            )
+            TigerButton(
+                text = stringResource(R.string.files_send_button),
+                onClick = {},
+                leadingIcon = R.drawable.ic_plus,
+                enabled = deskStatus.isConnected,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DeskShell(
+    deskStatus: DeskStatus,
+    themeSelection: ThemeSelection,
+    onSelectTheme: (ThemeSelection) -> Unit,
+) {
+    val colours = TigerTheme.colours
+    val activeThemeId = TigerTheme.themeId
+    val activeThemeLabel = when (activeThemeId) {
+        TigerThemeId.MONSOON -> stringResource(R.string.theme_monsoon)
+        TigerThemeId.PADMA -> stringResource(R.string.theme_padma)
+        TigerThemeId.JONAKI -> stringResource(R.string.theme_jonaki)
+        TigerThemeId.NEEL -> stringResource(R.string.theme_neel)
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(bottom = 16.dp),
+    ) {
+        ScreenHeader(
+            title = deskStatus.deskName ?: stringResource(R.string.desk_title),
+            deskStatus = deskStatus,
+            trailing = {
+                TigerIcon(
+                    resId = R.drawable.ic_tiger_shell,
+                    contentDescription = stringResource(R.string.app_name),
+                    size = 32.dp,
+                    tint = null,
+                )
+            },
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (!deskStatus.isConnected) {
+                TigerNotice(
+                    title = stringResource(R.string.desk_pair_notice_title),
+                    body = stringResource(R.string.desk_pair_notice_body),
+                    tone = TigerNoticeTone.Neutral,
+                )
+            }
+
+            BasicText(
+                text = stringResource(R.string.desk_status_section),
+                style = TigerTheme.type.label.copy(color = colours.textTertiary),
+                modifier = Modifier.padding(top = 4.dp),
+            )
+            TigerTile(modifier = Modifier.fillMaxWidth()) {
+                StatusLine(
+                    label = stringResource(R.string.desk_connection_label),
+                    value = stringResource(R.string.desk_connection_waiting),
+                )
+                Spacer(Modifier.height(10.dp))
+                StatusLine(
+                    label = stringResource(R.string.desk_theme_label),
+                    value = activeThemeLabel,
+                )
+                Spacer(Modifier.height(10.dp))
+                StatusLine(
+                    label = stringResource(R.string.desk_version_label),
+                    value = BuildConfig.VERSION_NAME,
+                )
+            }
+
+            BasicText(
+                text = stringResource(R.string.theme_section_title),
+                style = TigerTheme.type.label.copy(color = colours.textTertiary),
+                modifier = Modifier.padding(top = 4.dp),
+            )
+
+            val themeOptions = listOf(
+                Triple(
+                    ThemeSelection.FOLLOW_DESK,
+                    R.string.theme_follow_desk,
+                    R.string.theme_follow_desk_sub,
+                ),
+                Triple(ThemeSelection.MONSOON, R.string.theme_monsoon, R.string.theme_monsoon_line),
+                Triple(ThemeSelection.PADMA, R.string.theme_padma, R.string.theme_padma_line),
+                Triple(ThemeSelection.JONAKI, R.string.theme_jonaki, R.string.theme_jonaki_line),
+                Triple(ThemeSelection.NEEL, R.string.theme_neel, R.string.theme_neel_line),
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                for ((selection, titleRes, subRes) in themeOptions) {
+                    val isSelected = themeSelection == selection
+                    TigerRow(
+                        title = stringResource(titleRes),
+                        subtitle = stringResource(subRes),
+                        leadingIcon = R.drawable.ic_palette,
+                        selected = isSelected,
+                        onClick = { onSelectTheme(selection) },
+                        trailing = {
+                            if (isSelected) {
+                                TigerIcon(
+                                    resId = R.drawable.ic_check,
+                                    size = 18.dp,
+                                    tint = colours.accentBase,
+                                )
+                            }
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatusLine(label: String, value: String) {
+    val colours = TigerTheme.colours
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BasicText(
+            text = label,
+            style = TigerTheme.type.body.copy(color = colours.textSecondary),
+        )
+        BasicText(
+            text = value,
+            style = TigerTheme.type.bodyMedium.copy(color = colours.textPrimary),
+        )
+    }
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">টাইগার শেল</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_trackpad">ট্র্যাকপ্যাড</string>
+    <string name="nav_type">লিখুন</string>
+    <string name="nav_files">ফাইল</string>
+    <string name="nav_desk">ডেস্ক</string>
+
+    <!-- Common -->
+    <string name="status_no_desk">কোনো ডেস্ক যুক্ত নেই</string>
+    <string name="status_connected_wifi">ওয়াই-ফাইয়ে যুক্ত</string>
+    <string name="status_connected_bluetooth">ব্লুটুথে যুক্ত</string>
+    <string name="status_connected_both">ওয়াই-ফাই ও ব্লুটুথে যুক্ত</string>
+    <string name="action_close">বন্ধ করুন</string>
+    <string name="action_done">ঠিক আছে</string>
+
+    <!-- Themes -->
+    <string name="theme_section_title">থিম</string>
+    <string name="theme_follow_desk">ডেস্কের মতোই</string>
+    <string name="theme_follow_desk_sub">ডেস্কে যে থিম চালু থাকবে, ফোনেও তাই দেখাবে</string>
+    <string name="theme_monsoon">বর্ষা</string>
+    <string name="theme_monsoon_line">টিনের চালে বৃষ্টি</string>
+    <string name="theme_padma">পদ্মা</string>
+    <string name="theme_padma_line">ভোরের আলোয় নদী</string>
+    <string name="theme_jonaki">জোনাকি</string>
+    <string name="theme_jonaki_line">অন্ধকার নদীর ওপর আলো</string>
+    <string name="theme_neel">নীল</string>
+    <string name="theme_neel_line">বাংলার গাঢ় নীল</string>
+
+    <!-- Initial screen copy -->
+    <string name="trackpad_title">ট্র্যাকপ্যাড</string>
+    <string name="trackpad_hint">আঙুল সরান, ট্যাপ করে ক্লিক করুন, দুই আঙুলে স্ক্রল করুন</string>
+    <string name="trackpad_click">ক্লিক</string>
+    <string name="trackpad_right_click">রাইট ক্লিক</string>
+    <string name="trackpad_not_connected">ট্র্যাকপ্যাড চালাতে আগে একটি ডেস্ক যুক্ত করুন</string>
+    <string name="key_esc">Esc</string>
+    <string name="key_tab">Tab</string>
+    <string name="key_ctrl">Ctrl</string>
+    <string name="key_alt">Alt</string>
+    <string name="key_super">Super</string>
+
+    <string name="type_title">লিখুন</string>
+    <string name="type_placeholder">নিজের কিবোর্ডে লিখুন, তারপর ডেস্কে পাঠান</string>
+    <string name="type_send">পাঠান</string>
+    <string name="type_not_connected">লেখা পাঠাতে আগে একটি ডেস্ক যুক্ত করুন</string>
+
+    <string name="files_title">ফাইল</string>
+    <string name="files_send_button">ফাইল পাঠান</string>
+    <string name="files_empty_title">এখনো কোনো ফাইল দেওয়া-নেওয়া হয়নি</string>
+    <string name="files_empty_body">ফোন আর ডেস্কের মধ্যে যেসব ফাইল যাবে-আসবে, সেগুলো এখানে দেখাবে।</string>
+
+    <string name="desk_title">আমার ডেস্ক</string>
+    <string name="desk_pair_notice_title">এখনো কোনো ডেস্ক যুক্ত হয়নি</string>
+    <string name="desk_pair_notice_body">ট্র্যাকপ্যাড, লেখা, ফাইল আর কথা ডেস্কে পাঠাতে ফোনটি যুক্ত করুন।</string>
+    <string name="desk_status_section">অবস্থা</string>
+    <string name="desk_connection_label">সংযোগ</string>
+    <string name="desk_connection_waiting">যুক্ত হওয়ার অপেক্ষায়</string>
+    <string name="desk_theme_label">চলতি থিম</string>
+    <string name="desk_version_label">অ্যাপ সংস্করণ</string>
+</resources>

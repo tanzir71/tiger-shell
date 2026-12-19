@@ -2,15 +2,15 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 0 of 23 built
+## Phone app: 1 of 23 built
 
-### A1 Pairing (0 of 5)
+### A1 Pairing (1 of 5)
 
 Find the desk, check the code, stay connected.
 
 | Item | State | Note |
 |---|---|---|
-| A1-01 The app and its look | Planned |  |
+| A1-01 The app and its look | Built | The app opens in four themes with our own UI kit and bottom bar |
 | A1-02 Link over Wi-Fi | Planned |  |
 | A1-03 Find my desk | Planned |  |
 | A1-04 Link over Bluetooth | Planned |  |
