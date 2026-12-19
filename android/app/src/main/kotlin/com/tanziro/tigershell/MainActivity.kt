@@ -17,12 +17,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.TransportKind
 import com.tanziro.tigershell.link.LocalNetworkPermission
+import com.tanziro.tigershell.link.kde.PairingHandler
+import com.tanziro.tigershell.ui.screens.FindDeskScreen
 import com.tanziro.tigershell.ui.screens.TigerShellRoot
 import com.tanziro.tigershell.ui.theme.TigerTheme
 import kotlinx.coroutines.launch
@@ -62,6 +65,16 @@ class MainActivity : AppCompatActivity() {
             }
 
             val activeDesk = desks.firstOrNull { it.isPaired && it.isReachable }
+            // Opening the app with a paired desk in reach skips Find my desk
+            var showFindDesk by rememberSaveable { mutableStateOf(activeDesk == null) }
+            var manuallyOpenedFindDesk by rememberSaveable { mutableStateOf(false) }
+
+            LaunchedEffect(activeDesk?.deviceId) {
+                if (activeDesk != null && !manuallyOpenedFindDesk) {
+                    showFindDesk = false
+                }
+            }
+
             val deskStatus = DeskStatus(
                 deskId = activeDesk?.deviceId,
                 deskName = activeDesk?.name,
@@ -79,20 +92,63 @@ class MainActivity : AppCompatActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
 
+            val needsLocalNet = LocalNetworkPermission.isRequired() && !hasLocalNet
+            val requestLocalNet: () -> Unit = {
+                if (LocalNetworkPermission.isRequired()) {
+                    localNetLauncher.launch(LocalNetworkPermission.permissionName())
+                }
+            }
+
             TigerTheme(spec = themeSpec, textScale = textScale) {
-                TigerShellRoot(
-                    deskStatus = deskStatus,
-                    themeSelection = themeSelection,
-                    needsLocalNetworkPermission = LocalNetworkPermission.isRequired() && !hasLocalNet,
-                    onRequestLocalNetworkPermission = {
-                        if (LocalNetworkPermission.isRequired()) {
-                            localNetLauncher.launch(LocalNetworkPermission.permissionName())
-                        }
-                    },
-                    onSelectTheme = { selection ->
-                        scope.launch { themeRepo.setThemeSelection(selection) }
-                    },
-                )
+                if (showFindDesk) {
+                    FindDeskScreen(
+                        desks = desks,
+                        needsLocalNetworkPermission = needsLocalNet,
+                        onRequestLocalNetworkPermission = requestLocalNet,
+                        onRefresh = { deskFinder.refresh() },
+                        onSelectDesk = { desk ->
+                            val conn = deskFinder.connectionFor(desk.deviceId) ?: return@FindDeskScreen
+                            if (desk.isPaired) {
+                                deskFinder.selectDesk(desk.deviceId)
+                                manuallyOpenedFindDesk = false
+                                showFindDesk = false
+                            } else if (desk.pairState == PairingHandler.PairState.NotPaired) {
+                                conn.requestPairing()
+                            }
+                        },
+                        onConfirmMatch = { desk ->
+                            val conn = deskFinder.connectionFor(desk.deviceId) ?: return@FindDeskScreen
+                            if (desk.pairState == PairingHandler.PairState.RequestedByPeer) {
+                                conn.acceptPairing()
+                            }
+                        },
+                        onRejectMatch = { desk ->
+                            deskFinder.connectionFor(desk.deviceId)?.cancelPairing()
+                        },
+                        onConnectAddress = { host ->
+                            deskFinder.connectByAddress(host)
+                        },
+                        onDismiss = {
+                            manuallyOpenedFindDesk = false
+                            showFindDesk = false
+                        },
+                    )
+                } else {
+                    TigerShellRoot(
+                        deskStatus = deskStatus,
+                        themeSelection = themeSelection,
+                        needsLocalNetworkPermission = needsLocalNet,
+                        onRequestLocalNetworkPermission = requestLocalNet,
+                        onOpenFindDesk = {
+                            manuallyOpenedFindDesk = true
+                            showFindDesk = true
+                            deskFinder.refresh()
+                        },
+                        onSelectTheme = { selection ->
+                            scope.launch { themeRepo.setThemeSelection(selection) }
+                        },
+                    )
+                }
             }
         }
     }

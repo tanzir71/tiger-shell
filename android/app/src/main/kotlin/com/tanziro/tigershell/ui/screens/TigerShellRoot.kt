@@ -60,9 +60,10 @@ fun TigerShellRoot(
     themeSelection: ThemeSelection,
     needsLocalNetworkPermission: Boolean = false,
     onRequestLocalNetworkPermission: () -> Unit = {},
+    onOpenFindDesk: () -> Unit = {},
     onSelectTheme: (ThemeSelection) -> Unit,
 ) {
-    var currentTab by rememberSaveable { mutableStateOf(DeskTab.DESK) }
+    var currentTab by rememberSaveable { mutableStateOf(DeskTab.TRACKPAD) }
     val colours = TigerTheme.colours
 
     Column(
@@ -85,6 +86,7 @@ fun TigerShellRoot(
                     themeSelection = themeSelection,
                     needsLocalNetworkPermission = needsLocalNetworkPermission,
                     onRequestLocalNetworkPermission = onRequestLocalNetworkPermission,
+                    onOpenFindDesk = onOpenFindDesk,
                     onSelectTheme = onSelectTheme,
                 )
             }
@@ -320,6 +322,7 @@ private fun DeskShell(
     themeSelection: ThemeSelection,
     needsLocalNetworkPermission: Boolean,
     onRequestLocalNetworkPermission: () -> Unit,
+    onOpenFindDesk: () -> Unit,
     onSelectTheme: (ThemeSelection) -> Unit,
 ) {
     val colours = TigerTheme.colours
@@ -375,6 +378,26 @@ private fun DeskShell(
                     title = stringResource(R.string.desk_pair_notice_title),
                     body = stringResource(R.string.desk_pair_notice_body),
                     tone = TigerNoticeTone.Neutral,
+                    actions = {
+                        TigerButton(
+                            text = stringResource(R.string.desk_find_action),
+                            onClick = onOpenFindDesk,
+                            style = TigerButtonStyle.Primary,
+                        )
+                    },
+                )
+            } else {
+                TigerRow(
+                    title = stringResource(R.string.desk_find_action),
+                    leadingIcon = R.drawable.ic_magnifying_glass,
+                    onClick = onOpenFindDesk,
+                    trailing = {
+                        TigerIcon(
+                            resId = R.drawable.ic_caret_right,
+                            size = 18.dp,
+                            tint = colours.textTertiary,
+                        )
+                    },
                 )
             }
 

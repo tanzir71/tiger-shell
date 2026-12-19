@@ -2,9 +2,9 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 2 of 23 built
+## Phone app: 3 of 23 built
 
-### A1 Pairing (2 of 5)
+### A1 Pairing (3 of 5)
 
 Find the desk, check the code, stay connected.
 
@@ -12,7 +12,7 @@ Find the desk, check the code, stay connected.
 |---|---|---|
 | A1-01 The app and its look | Built | The app opens in four themes with our own UI kit and bottom bar |
 | A1-02 Link over Wi-Fi | Built | Encrypted Wi-Fi discovery, TLS handshake, pairing, and file streaming in :link |
-| A1-03 Find my desk | Planned |  |
+| A1-03 Find my desk | Built | Find my desk screen with pairing code check, refusal guidance, and manual address fallback |
 | A1-04 Link over Bluetooth | Planned |  |
 | A1-05 Stay connected | Planned |  |
 

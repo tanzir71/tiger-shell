@@ -62,4 +62,47 @@
     <string name="perm_local_network_title">Allow local network</string>
     <string name="perm_local_network_reason">Tiger Shell needs local network access to find and talk to your desk on Wi-Fi.</string>
     <string name="perm_allow">Allow</string>
+
+    <!-- Find my desk (A1-03) -->
+    <string name="find_desk_title">Find my desk</string>
+    <string name="find_desk_looking">Looking on Wi-Fi</string>
+    <string name="find_desk_looking_both">Looking on Bluetooth and Wi-Fi</string>
+    <string name="find_desk_refresh">Look again</string>
+    <string name="find_desk_nearby_section">Desks in reach</string>
+    <string name="find_desk_nearby_unpaired">Nearby, not paired yet</string>
+    <string name="find_desk_paired_reachable">Paired and ready</string>
+    <string name="find_desk_waiting_peer">Waiting for the desk</string>
+    <string name="find_desk_incoming_request">This desk wants to pair</string>
+    <string name="find_desk_code_prompt">The desk must show the same</string>
+    <string name="find_desk_they_match">They match</string>
+    <string name="find_desk_they_dont">They don\'t</string>
+    <string name="find_desk_confirmed_waiting">Confirmed. Waiting for the desk to accept.</string>
+    <string name="find_desk_refused_user_title">Pairing stopped</string>
+    <string name="find_desk_refused_user_body">A different code can mean you reached another computer, or someone else is between your phone and the desk. Check the desk name and try again.</string>
+    <string name="find_desk_refused_peer_title">The desk refused pairing</string>
+    <string name="find_desk_refused_peer_body">Make sure you are pairing with your own desk, then try again.</string>
+    <string name="find_desk_refused_clock_title">Clocks do not match</string>
+    <string name="find_desk_refused_clock_body">Your phone and desk clocks are more than 30 minutes apart. Set the time on both and try again.</string>
+    <string name="find_desk_refused_timeout_title">No answer from the desk</string>
+    <string name="find_desk_refused_timeout_body">The desk did not answer within 30 seconds. Wake it up and try again.</string>
+    <string name="find_desk_refused_unreachable_title">Desk out of reach</string>
+    <string name="find_desk_refused_unreachable_body">The link dropped before pairing finished. Check Wi-Fi and try again.</string>
+    <string name="find_desk_nothing_title">No desk found yet</string>
+    <string name="find_desk_try_wifi_title">Same Wi-Fi</string>
+    <string name="find_desk_try_wifi_body">Connect this phone and your desk to the same Wi-Fi network.</string>
+    <string name="find_desk_try_hotspot_title">Phone\'s hotspot</string>
+    <string name="find_desk_try_hotspot_body">Turn on your mobile hotspot and join it from the desk.</string>
+    <string name="find_desk_try_bt_title">Bluetooth</string>
+    <string name="find_desk_try_bt_body">Use Bluetooth when there is no shared Wi-Fi network.</string>
+    <string name="find_desk_address_section">Enter an address</string>
+    <string name="find_desk_address_hint">192.168.1.60</string>
+    <string name="find_desk_connect">Connect</string>
+    <string name="find_desk_address_sent">Sent hello to %1$s</string>
+    <string name="find_desk_open_app">Continue without a desk</string>
+    <string name="desk_find_action">Find my desk</string>
+    <string name="device_type_desktop">Desktop</string>
+    <string name="device_type_laptop">Laptop</string>
+    <string name="device_type_phone">Phone</string>
+    <string name="device_type_tablet">Tablet</string>
+    <string name="device_type_tv">TV</string>
 </resources>

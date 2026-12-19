@@ -62,4 +62,47 @@
     <string name="perm_local_network_title">লোকাল নেটওয়ার্ক অনুমতি</string>
     <string name="perm_local_network_reason">ওয়াই-ফাইয়ে আপনার ডেস্ক খুঁজে পেতে ও কথা বলতে লোকাল নেটওয়ার্ক অনুমতি দরকার।</string>
     <string name="perm_allow">অনুমতি দিন</string>
+
+    <!-- Find my desk (A1-03) -->
+    <string name="find_desk_title">ডেস্ক খুঁজুন</string>
+    <string name="find_desk_looking">ওয়াই-ফাইয়ে খোঁজা হচ্ছে</string>
+    <string name="find_desk_looking_both">ব্লুটুথ আর ওয়াই-ফাইয়ে খোঁজা হচ্ছে</string>
+    <string name="find_desk_refresh">আবার খুঁজুন</string>
+    <string name="find_desk_nearby_section">কাছাকাছি থাকা ডেস্ক</string>
+    <string name="find_desk_nearby_unpaired">কাছেই আছে, এখনো যুক্ত হয়নি</string>
+    <string name="find_desk_paired_reachable">যুক্ত আছে ও প্রস্তুত</string>
+    <string name="find_desk_waiting_peer">ডেস্কের উত্তরের অপেক্ষায়</string>
+    <string name="find_desk_incoming_request">এই ডেস্কটি যুক্ত হতে চায়</string>
+    <string name="find_desk_code_prompt">ডেস্কেও ঠিক এই কোডটিই দেখাতে হবে</string>
+    <string name="find_desk_they_match">একই কোড</string>
+    <string name="find_desk_they_dont">মিলছে না</string>
+    <string name="find_desk_confirmed_waiting">নিশ্চিত করা হয়েছে। ডেস্ক থেকে গ্রহণ করার অপেক্ষায়।</string>
+    <string name="find_desk_refused_user_title">যুক্ত করা বাতিল হয়েছে</string>
+    <string name="find_desk_refused_user_body">কোড আলাদা হলে বুঝতে হবে অন্য কোনো কম্পিউটারে সংযোগ গেছে, অথবা মাঝখানে কেউ আছে। ডেস্কের নাম দেখে আবার চেষ্টা করুন।</string>
+    <string name="find_desk_refused_peer_title">ডেস্ক সংযোগ নেয়নি</string>
+    <string name="find_desk_refused_peer_body">নিজের ডেস্কই বেছে নিয়েছেন কি না দেখে আবার চেষ্টা করুন।</string>
+    <string name="find_desk_refused_clock_title">ঘড়ির সময় মিলছে না</string>
+    <string name="find_desk_refused_clock_body">ফোন আর ডেস্কের সময়ের ব্যবধান ৩০ মিনিটের বেশি। দুটোর সময় ঠিক করে আবার চেষ্টা করুন।</string>
+    <string name="find_desk_refused_timeout_title">ডেস্ক থেকে সাড়া আসেনি</string>
+    <string name="find_desk_refused_timeout_body">৩০ সেকেন্ডের মধ্যে ডেস্ক উত্তর দেয়নি। ডেস্ক জাগিয়ে আবার চেষ্টা করুন।</string>
+    <string name="find_desk_refused_unreachable_title">ডেস্ক নাগালের বাইরে</string>
+    <string name="find_desk_refused_unreachable_body">যুক্ত হওয়ার আগেই সংযোগ বিচ্ছিন্ন হয়েছে। ওয়াই-ফাই দেখে আবার চেষ্টা করুন।</string>
+    <string name="find_desk_nothing_title">এখনো কোনো ডেস্ক পাওয়া যায়নি</string>
+    <string name="find_desk_try_wifi_title">একই ওয়াই-ফাই</string>
+    <string name="find_desk_try_wifi_body">ফোন আর ডেস্ক দুটোকেই একই ওয়াই-ফাই নেটওয়ার্কে যুক্ত করুন।</string>
+    <string name="find_desk_try_hotspot_title">ফোনের হটস্পট</string>
+    <string name="find_desk_try_hotspot_body">ফোনের হটস্পট চালু করে ডেস্কটি তাতে যুক্ত করুন।</string>
+    <string name="find_desk_try_bt_title">ব্লুটুথ</string>
+    <string name="find_desk_try_bt_body">একই ওয়াই-ফাই না থাকলে ব্লুটুথ দিয়ে যুক্ত করুন।</string>
+    <string name="find_desk_address_section">ঠিকানা লিখুন</string>
+    <string name="find_desk_address_hint">192.168.1.60</string>
+    <string name="find_desk_connect">যুক্ত করুন</string>
+    <string name="find_desk_address_sent">%1$s ঠিকানায় বার্তা পাঠানো হয়েছে</string>
+    <string name="find_desk_open_app">ডেস্ক ছাড়াই এগিয়ে যান</string>
+    <string name="desk_find_action">ডেস্ক খুঁজুন</string>
+    <string name="device_type_desktop">ডেস্কটপ</string>
+    <string name="device_type_laptop">ল্যাপটপ</string>
+    <string name="device_type_phone">ফোন</string>
+    <string name="device_type_tablet">ট্যাবলেট</string>
+    <string name="device_type_tv">টিভি</string>
 </resources>
