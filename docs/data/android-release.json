@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "available": false,
- "version": "",
- "date": "",
- "size": "About 6 MB",
- "url": "",
- "sha256": "",
- "notes": "Signed, shrunk release APK is built automatically by .github/workflows/android-release.yml on an android-v* tag."
+ "available": true,
+ "version": "0.1.0",
+ "date": "2026-12-19",
+ "size": "5.8 MB",
+ "url": "https://github.com/tanzir71/tiger-shell/releases/download/android-v0.1.0/tiger-shell-0.1.0-unsigned.apk",
+ "sha256": "8b2e7a4d771694c60b1430ea3d2eeefff2d777b8e76ea95494b621965f97eaac",
+ "notes": "Unsigned, shrunk Android release APK (Android 9 or newer). Sign with apksigner before installing on a device."
 }
