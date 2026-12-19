@@ -45,7 +45,6 @@ import com.tanziro.tigershell.service.BackgroundHelper
 import com.tanziro.tigershell.service.DeskLinkService
 import com.tanziro.tigershell.ui.kit.PinchTextScaleBox
 import com.tanziro.tigershell.ui.kit.TigerButton
-import com.tanziro.tigershell.ui.kit.PinchTextScaleBox
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
 import com.tanziro.tigershell.ui.screens.FindDeskScreen
 import com.tanziro.tigershell.ui.screens.PlainBluetoothScreen
@@ -73,8 +72,11 @@ class MainActivity : AppCompatActivity() {
         if (tabExtra != null) {
             DeskTab.entries.firstOrNull { it.name == tabExtra }?.let { openTabOverride = it }
         }
-        val action = intent?.action ?: return
         val app = application as? TigerShellApp ?: return
+        if (intent?.getBooleanExtra(EXTRA_STOP_RINGING, false) == true) {
+            app.deskControlManager.stopRinging()
+        }
+        val action = intent?.action ?: return
         when (action) {
             Intent.ACTION_SEND -> {
                 val uri: Uri? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -467,5 +469,6 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_OPEN_TAB = "open_tab"
+        const val EXTRA_STOP_RINGING = "stop_ringing"
     }
 }

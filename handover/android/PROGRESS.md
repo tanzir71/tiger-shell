@@ -64,7 +64,7 @@ Nothing was tested on the way here. All of it happens now.
 
 | Item | State | Note |
 |---|---|---|
-| A6-01 Three phones, two Android versions | Planned |  |
+| A6-01 Three phones, two Android versions | Paused | Fixed all 6 lint API-level and TileService errors, verified emulator smoke test across all tabs, themes and Bangla, added :desk unit tests and CI lint+test; needs three physical phones (Android 9/10 and newest, two makers) paired with live Kali desk and plain KDE Connect |
 | A6-02 Every keyboard we promise | Planned |  |
 | A6-03 Large files and lost connections | Planned |  |
 | A6-04 Permissions and privacy | Planned |  |

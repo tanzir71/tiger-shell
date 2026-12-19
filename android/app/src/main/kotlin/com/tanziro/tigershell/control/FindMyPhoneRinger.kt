@@ -151,6 +151,7 @@ class FindMyPhoneRinger(private val context: Context) {
             NOTIFICATION_ID + 1,
             Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                putExtra(MainActivity.EXTRA_STOP_RINGING, true)
             },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
@@ -161,7 +162,7 @@ class FindMyPhoneRinger(private val context: Context) {
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setOngoing(true)
-            .setContentIntent(stopPending)
+            .setContentIntent(openPending)
             .setFullScreenIntent(openPending, true)
             .addAction(0, context.getString(R.string.ring_phone_stop), stopPending)
             .build()

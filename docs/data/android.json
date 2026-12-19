@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T16:02Z",
+ "updated": "2026-12-19T20:44Z",
  "milestones": [
   {
    "id": "A1",
@@ -324,11 +324,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
+     "status": "blocked",
+     "note": "Fixed all 6 lint API-level and TileService errors, verified emulator smoke test across all tabs, themes and Bangla, added :desk unit tests and CI lint+test; needs three physical phones (Android 9/10 and newest, two makers) paired with live Kali desk and plain KDE Connect",
      "started": "",
      "finished": "",
-     "by": ""
+     "by": "gemini"
     },
     {
      "id": "A6-02",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T20:44Z",
+   "id": "A6-01",
+   "state": "blocked",
+   "text": "Fixed all 6 lint API-level and TileService errors, verified emulator smoke test across all tabs, themes and Bangla, added :desk unit tests and CI lint+test; needs three physical phones (Android 9/10 and newest, two makers) paired with live Kali desk and plain KDE Connect",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T16:02Z",
    "id": "A5-04",

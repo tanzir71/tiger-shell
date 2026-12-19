@@ -14,6 +14,7 @@ import com.tanziro.tigershell.TigerShellApp
 @RequiresApi(Build.VERSION_CODES.S)
 class DeskCompanionService : CompanionDeviceService() {
 
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onDeviceAppeared(associationInfo: AssociationInfo) {
         Log.i(TAG, "Companion desk appeared: ${associationInfo.displayName}")
         val app = application as? TigerShellApp
@@ -29,6 +30,7 @@ class DeskCompanionService : CompanionDeviceService() {
         DeskLinkService.start(this)
     }
 
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onDeviceDisappeared(associationInfo: AssociationInfo) {
         Log.i(TAG, "Companion desk disappeared: ${associationInfo.displayName}")
         (application as? TigerShellApp)?.deskFinder?.refresh()
