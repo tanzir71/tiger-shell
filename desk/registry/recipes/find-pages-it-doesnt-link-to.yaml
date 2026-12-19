@@ -1,0 +1,17 @@
+id: find-pages-it-doesnt-link-to
+title: Find pages it doesn’t link to
+group: Websites
+asks: List the HTML pages in your local Git project. Compare the list with your navigation and sitemap to spot pages readers might miss.
+needs: {folder: Full path to your local website repository}
+command: git -C {folder} ls-files -- '*.html'
+parts:
+  - [git, Read your project’s version history and file list.]
+  - ["-C {folder}", Work in your website folder.]
+  - [ls-files, Show the files Git tracks.]
+  - ["-- '*.html'", Include only HTML pages. Generated routes may be missing.]
+touches: Your local website repository
+changes: Nothing
+time: A moment
+admin: false
+mine_only: false
+next: [what-is-this-site-built-with]

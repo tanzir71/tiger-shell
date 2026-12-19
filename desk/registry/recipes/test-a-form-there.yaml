@@ -1,0 +1,15 @@
+id: test-a-form-there
+title: Test a form there
+group: Practice
+asks: Open a form on the practice site. Leave a required field empty and submit. Look for a useful error beside the field. Try again with sample data.
+needs: {}
+command: xdg-open http://127.0.0.1:42001
+parts:
+  - [xdg-open, Open the address in your usual browser.]
+  - ["http://127.0.0.1:42001", Stay on this computer. Use made-up details in the practice form.]
+touches: The local practice site
+changes: Opens a browser tab
+time: A few minutes
+admin: false
+mine_only: false
+next: [stop-the-practice-site]

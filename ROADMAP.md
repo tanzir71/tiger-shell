@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 35 of 65 built
+## The desk: 36 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -73,7 +73,7 @@ What you touch all day.
 | M4-07 Capture | Built | Capture a window, record an area or copy English and Bangla words from the screen |
 | M4-08 Connections that come back | Built | Choose which Wi-Fi networks and paired devices reconnect, check a new router and keep a hotspot as a spare |
 
-### M5 Learning (3 of 6)
+### M5 Learning (4 of 6)
 
 Find a tool, understand it, then use it without help.
 
@@ -82,7 +82,7 @@ Find a tool, understand it, then use it without help.
 | M5-01 Plain words for every tool | Built | Read what all 396 tools do in under 15 words each and compare them with related tools |
 | M5-02 The Toolbox app | Built | Search 396 tools offline, compare their uses and send one of 42 explained examples to Terminal for editing |
 | M5-03 Cheat-sheet that follows the terminal | Built | See 133 shortcuts across nine lists, read offline examples for 63 commands and save your own lines |
-| M5-04 Recipe cards | Planned |  |
+| M5-04 Recipe cards | Built | Read 24 recipe cards, check what each command changes and place the line in Terminal for review |
 | M5-05 The first learning path | Planned |  |
 | M5-06 Practice sites on the stick | Planned |  |
 
@@ -154,7 +154,7 @@ Nothing was tested on the way here. All of it happens now.
 - **X-ray inside every real menu** (L09). Today it opens beside the menu. Inside it means changing other people's apps.
 - **Browse the desk from the phone** (L10). Today files are sent. Looking through folders needs a secure file service on the desk.
 
-## Phone app: 13 of 23 built
+## Phone app: 15 of 23 built
 
 ### A1 Pairing (5 of 5)
 
@@ -189,15 +189,15 @@ Send, receive, and keep a copy in both places.
 | A3-02 Receive from the desk | Built | Receive files into Downloads/Tiger Shell via MediaStore pending writes, SHA-256 receipts, and Open/Share/Delete notices |
 | A3-03 Arrivals | Built | Arrivals watcher with MediaStore detection, tiger-arrived/want flow, SHA-256 verified marks, and copy-only rules |
 
-### A4 Speaking and answering (1 of 3)
+### A4 Speaking and answering (3 of 3)
 
 Talk to the desk, and hear from it.
 
 | Item | State | Note |
 |---|---|---|
 | A4-01 Hold to talk | Built | Hold-to-talk Opus OGG voice recording with slide-to-cancel, waveform, microphone FGS, and desk confirmation |
-| A4-02 Notices from the desk | Planned |  |
-| A4-03 Quick commands | Planned |  |
+| A4-02 Notices from the desk | Built | Desk notifications in one channel with action buttons and two-way dismiss sync |
+| A4-03 Quick commands | Built | Desk battery, quick commands by name only, Trackpad Quick Settings tile, and full-volume Ring my phone |
 
 ### A5 Finish (0 of 4)
 

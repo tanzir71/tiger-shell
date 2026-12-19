@@ -16,7 +16,7 @@ DEVICE = BLUEZ + ".Device1"
 _WIFI = "802-11-wireless"
 
 
-def _values(props):
+def properties(props):
     return {key: v.value for key, v in props.items()}
 
 
@@ -41,7 +41,7 @@ async def _profile(bus, path, active, nearby):
         settings, = await _call(bus, NM, path, PROFILE, "GetSettings")
     except ControlError:
         return None  # A private profile or one that was just removed.
-    base = _values(settings.get("connection", {}))
+    base = properties(settings.get("connection", {}))
     kind = base.get("type")
     if kind not in (_WIFI, "vpn", "wireguard"):
         return None
@@ -53,7 +53,7 @@ async def _profile(bus, path, active, nearby):
             "last": last_used(base.get("timestamp"))}
     if kind != _WIFI:
         return info
-    radio = _values(settings.get(_WIFI, {}))
+    radio = properties(settings.get(_WIFI, {}))
     ssid = bytes(radio.get("ssid", b""))
     if not ssid or radio.get("mode", "infrastructure") != "infrastructure":
         return None
@@ -70,7 +70,7 @@ async def profiles(bus, temporary=False):
     # Use only NetworkManager's existing list. No requests for a wireless scan.
     for path, interfaces in objects.items():
         if NM + ".AccessPoint" in interfaces:
-            ap = _values(interfaces[NM + ".AccessPoint"])
+            ap = properties(interfaces[NM + ".AccessPoint"])
             mac = _mac(ap.get("HwAddress"))
             if mac:
                 addresses[path] = mac
@@ -78,20 +78,20 @@ async def profiles(bus, temporary=False):
     for interfaces in objects.values():
         if NM + ".Connection.Active" not in interfaces:
             continue
-        status = _values(interfaces[NM + ".Connection.Active"])
+        status = properties(interfaces[NM + ".Connection.Active"])
         if status.get("State") != 2:  # NM_ACTIVE_CONNECTION_STATE_ACTIVATED
             continue
         access = status.get("SpecificObject")
         for dev in status.get("Devices", []):
             wifi = objects.get(dev, {}).get(NM + ".Device.Wireless")
             if wifi:
-                access = _values(wifi).get("ActiveAccessPoint", access)
+                access = properties(wifi).get("ActiveAccessPoint", access)
         active[status.get("Uuid")] = addresses.get(access, "")
     rows = []
     for path, interfaces in objects.items():
         if PROFILE not in interfaces:
             continue
-        flags = _values(interfaces[PROFILE])
+        flags = properties(interfaces[PROFILE])
         if flags.get("Flags", 0) & 6 or not temporary and (flags.get("Unsaved") or flags.get("Flags", 0) & 1):
             continue  # Never promote an in-memory, generated or volatile connection to disk.
         item = await _profile(bus, path, active, nearby)
@@ -106,10 +106,10 @@ async def bluetooth(bus):
     for path, interfaces in objects.items():
         if DEVICE not in interfaces:
             continue
-        device = _values(interfaces[DEVICE])
+        device = properties(interfaces[DEVICE])
         if not device.get("Paired") or device.get("Blocked"):
             continue
-        host = _values(objects.get(device.get("Adapter"), {}).get(BLUEZ + ".Adapter1", {}))
+        host = properties(objects.get(device.get("Adapter"), {}).get(BLUEZ + ".Adapter1", {}))
         adapter, remote = _mac(host.get("Address")), _mac(device.get("Address"))
         if not adapter or not remote:
             continue

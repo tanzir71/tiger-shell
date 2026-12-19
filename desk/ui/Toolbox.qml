@@ -16,6 +16,7 @@ Kit.Window {
     readonly property bool compact: width < 940 * Kit.Theme.scale
     readonly property bool narrow: width < 720 * Kit.Theme.scale
     property bool menuOpen: false
+    property string page: "catalogue"
     property bool detailOpen: false
     property bool learning: true
     property bool review: false
@@ -60,9 +61,19 @@ Kit.Window {
         })
     }
     function openLesson(id) {
+        page = "catalogue"
         pending = id
         if (visible) refresh()
         else show()
+        raise()
+        requestActivate()
+    }
+    function openRecipe(id) {
+        menuOpen = false
+        pending = ""
+        page = "recipes"
+        if (!visible) show()
+        recipes.openCard(id)
         raise()
         requestActivate()
     }
@@ -85,6 +96,7 @@ Kit.Window {
         else results.positionViewAtBeginning()
     }
     function browse(id, learn) {
+        page = "catalogue"
         learning = learn
         review = detailOpen = menuOpen = false
         job = id
@@ -128,7 +140,7 @@ Kit.Window {
     }
     onVisibleChanged: if (visible) {
         refresh()
-        query.forceActiveFocus()
+        if (page === "catalogue") query.forceActiveFocus()
     }
     onCompactChanged: menuOpen = false
     onSelectedChanged: if (selected) review = false
@@ -136,7 +148,8 @@ Kit.Window {
         sequence: "Escape"
         enabled: root.visible
         onActivated: {
-            if (root.menuOpen) root.menuOpen = false
+            if (root.page === "recipes") recipes.back()
+            else if (root.menuOpen) root.menuOpen = false
             else if (root.review) root.review = false
             else if (root.narrow && root.detailOpen) root.detailOpen = false
             else if (query.text) root.browse(root.job, false)
@@ -147,6 +160,7 @@ Kit.Window {
         sequence: "Ctrl+F"
         enabled: root.visible
         onActivated: {
+            root.page = "catalogue"
             root.learning = root.detailOpen = root.menuOpen = root.review = false
             query.forceActiveFocus()
             query.selectAll()
@@ -179,7 +193,15 @@ Kit.Window {
             }
         }
     }
+    Recipes {
+        id: recipes
+        anchors.fill: parent
+        visible: root.page === "recipes"
+        active: root.visible && visible
+        onLeave: root.browse("", true)
+    }
     RowLayout {
+        visible: root.page === "catalogue"
         anchors.fill: parent
         spacing: 0
         Rectangle {
@@ -206,6 +228,13 @@ Kit.Window {
                     implicitHeight: Kit.Theme.rowHeight + 4
                     selected: !root.learning && !root.job
                     onClicked: root.browse("", false)
+                }
+                Kit.Row {
+                    Layout.fillWidth: true
+                    text: "Recipe cards"
+                    glyph: "cards-three"
+                    implicitHeight: Kit.Theme.rowHeight + 4
+                    onClicked: root.openRecipe("")
                 }
                 Words {
                     text: "By job"

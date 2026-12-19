@@ -1,0 +1,18 @@
+id: what-is-listening
+title: What is listening?
+group: This computer
+asks: See which local programs are waiting for connections. Addresses starting with 127 and the address ::1 are local to this computer.
+needs: {}
+command: ss -lntup
+parts:
+  - [ss, Read connection information from Linux.]
+  - ["-l", Show listening sockets.]
+  - ["-n", Leave addresses and ports as numbers.]
+  - ["-t and -u", Include TCP and UDP.]
+  - ["-p", Show program names when your account has permission.]
+touches: Local network sockets
+changes: Nothing
+time: A moment
+admin: false
+mine_only: false
+next: [who-is-this-computer-talking-to]

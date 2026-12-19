@@ -3,7 +3,7 @@
 - {say: is this download safe, bn: ফাইলটি কি নিরাপদ, to: "recipe:is-this-download-genuine", fallback: "tool:clamav"}
 - {say: who is using my wifi, bn: আমার ওয়াইফাই কে ব্যবহার করছে, to: "recipe:who-is-using-my-wifi", fallback: "control:wifi"}
 - {say: turn off the mic, bn: মাইক বন্ধ করো, to: "control:sound.mic", value: "off"}
-- {say: find hidden pages, to: "app:org.kde.dolphin"}
+- {say: find hidden pages, to: "recipe:find-pages-it-doesnt-link-to", fallback: "app:org.kde.dolphin"}
 - {say: recover deleted photos, bn: মুছে ফেলা ছবি ফেরত আনো, to: "tool:foremost"}
 - {say: open my files, bn: আমার ফাইল দেখাও, to: "app:org.kde.dolphin"}
 - {say: open the browser, bn: ব্রাউজার খোলো, to: "app:firefox-esr"}

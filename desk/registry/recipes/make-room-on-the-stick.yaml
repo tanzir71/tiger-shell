@@ -1,0 +1,17 @@
+id: make-room-on-the-stick
+title: Make room on the stick
+group: This computer
+asks: Find the largest folders in your home directory. Review them in Files before deciding what to move to another drive.
+needs: {}
+command: du -h --max-depth=1 ~
+parts:
+  - [du, Add up space used by files in each folder.]
+  - ["-h", Show familiar units such as megabytes and gigabytes.]
+  - ["--max-depth=1", List only the first level of folders.]
+  - ["~", Start at your home folder.]
+touches: Home folder
+changes: Nothing
+time: Depends on the number of files
+admin: false
+mine_only: false
+next: [copy-a-drive-exactly]

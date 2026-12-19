@@ -1,0 +1,15 @@
+id: strip-hidden-details
+title: Strip hidden details
+group: Files and evidence
+asks: Make a cleaned copy of a supported file. Inspect it before sharing. Anything visible in the picture or document can still identify you.
+needs: {file: Full path to the file}
+command: mat2 {file}
+parts:
+  - [mat2, Remove supported metadata and write a separate file with cleaned in its name.]
+  - ["{file}", Keep the original where it is.]
+touches: File and containing folder
+changes: Writes a cleaned copy beside the original
+time: Depends on file size
+admin: false
+mine_only: false
+next: [what-does-this-photo-say-about-me]

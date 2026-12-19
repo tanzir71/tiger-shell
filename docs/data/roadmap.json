@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:42Z",
+ "updated": "2026-12-19T15:48Z",
  "milestones": [
   {
    "id": "M0",
@@ -513,11 +513,11 @@
      "feature": [
       "toolbox"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Read 24 recipe cards, check what each command changes and place the line in Terminal for review",
+     "started": "2026-12-19T15:43Z",
+     "finished": "2026-12-19T15:48Z",
+     "by": "codex"
     },
     {
      "id": "M5-05",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:48Z",
+   "id": "M5-04",
+   "state": "done",
+   "text": "Read 24 recipe cards, check what each command changes and place the line in Terminal for review",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T15:42Z",
    "id": "M5-03",

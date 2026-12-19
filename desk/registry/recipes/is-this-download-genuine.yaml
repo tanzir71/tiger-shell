@@ -1,0 +1,16 @@
+id: is-this-download-genuine
+title: Is this download genuine?
+group: Files and evidence
+asks: Compare the full fingerprint with the SHA-256 value published by a source you trust. A match says the files are identical.
+needs: {file: Full path to the download}
+command: sha256sum -- {file}
+parts:
+  - [sha256sum, Read the file and print its SHA-256 fingerprint.]
+  - ["--", Treat the next word as a filename.]
+  - ["{file}", Use the download you want to check.]
+touches: One local file
+changes: Nothing
+time: Depends on file size
+admin: false
+mine_only: false
+next: [what-is-inside-this-file]

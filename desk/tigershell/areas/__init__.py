@@ -11,7 +11,7 @@ log = logging.getLogger(__name__)
 MILESTONES = {
     "front": 2, "terminal": 2, "typing": 2, "look": 3, "setup": 3,
     "find": 4, "panel": 4, "xray": 4, "clips": 4, "capture": 4, "networks": 4,
-    "tools": 5, "cheats": 5, "practice": 5, "loadout": 6, "speech": 6,
+    "tools": 5, "cheats": 5, "recipes": 5, "practice": 5, "loadout": 6, "speech": 6,
     "phone": 7, "arrivals": 7, "devices": 7, "stick": 8,
 }
 
@@ -70,7 +70,7 @@ class Areas:
             value = module.state() if action is None else module.act(action, args or {})
             if inspect.isawaitable(value):
                 value = await value
-            if action is not None and name not in ("find", "tools") and (name, action) not in {
+            if action is not None and name not in ("find", "tools", "recipes") and (name, action) not in {
                     ("networks", "vpn"), ("xray", "show"), ("cheats", "mine")}:
                 self.host.Changed(name)
             return value

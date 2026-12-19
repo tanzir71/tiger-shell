@@ -1,0 +1,17 @@
+id: is-anyone-hidden-in-here
+title: Is anyone hidden in here?
+group: This computer
+asks: Look for signs of hidden software. Check a warning with a trusted administrator before removing anything. A clean result cannot rule out every threat.
+needs: {}
+command: sudo rkhunter --check --sk
+parts:
+  - [sudo, Request permission to read protected system files.]
+  - [rkhunter, Check files and settings for signs of tampering.]
+  - ["--check", Perform the local checks.]
+  - ["--sk", Continue between groups of checks without waiting for a key.]
+touches: System files and settings
+changes: Writes a local report
+time: Several minutes
+admin: true
+mine_only: false
+next: [what-starts-by-itself, what-is-listening]

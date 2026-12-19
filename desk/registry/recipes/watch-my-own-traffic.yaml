@@ -1,0 +1,16 @@
+id: watch-my-own-traffic
+title: Watch my own traffic
+group: On my network
+asks: See how much data your computer sends and receives. Press Ctrl and C to stop watching.
+needs: {interface: Your active network connection}
+command: watch -n 2 ip -s link show dev {interface}
+parts:
+  - [watch -n 2, Refresh the display every two seconds.]
+  - [ip -s link show, Read the totals for incoming and outgoing data.]
+  - ["dev {interface}", Show this connection only.]
+touches: Local byte and packet counts
+changes: Nothing
+time: Until you stop
+admin: false
+mine_only: true
+next: [who-is-this-computer-talking-to]

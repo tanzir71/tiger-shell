@@ -30,6 +30,10 @@ def bind(host):
     _host = host
 
 
+def system_bus():
+    return _bus
+
+
 def _temporary():
     session = stick.state()
     return session["live"] and not session["saved"]
@@ -338,8 +342,12 @@ async def watch():
         _dirty.set()
         while True:
             await _dirty.wait()
+            if "recipes" in _host.areas.modules:
+                _host.areas.modules["recipes"].network_changed()
             await asyncio.sleep(.35)  # Group the signals from one profile save.
             _dirty.clear()
+            if "recipes" in _host.areas.modules:
+                _host.areas.modules["recipes"].network_changed()
             async with _lock:
                 try:
                     await _refresh()
@@ -348,3 +356,6 @@ async def watch():
             _host.Changed("networks")
     finally:
         _bus.disconnect()
+        _bus = None
+        if "recipes" in _host.areas.modules:
+            _host.areas.modules["recipes"].network_changed()

@@ -1,0 +1,16 @@
+id: see-what-a-device-offers
+title: See what a device offers
+group: On my network
+asks: On the Linux device you administer, list its running services. A running service may be local to the device.
+needs: {}
+command: systemctl list-units --type=service --state=running
+parts:
+  - [systemctl list-units, List the parts of this system that Linux manages.]
+  - ["--type=service", Show services only.]
+  - ["--state=running", Leave out services that are stopped.]
+touches: Services on this computer
+changes: Nothing
+time: A moment
+admin: false
+mine_only: true
+next: [what-is-listening]

@@ -17,6 +17,7 @@ QtObject {
         target: desk
         function onShowWindow(name) {
             if (name.startsWith("toolbox:")) host.toolbox.openLesson(name.slice(8))
+            else if (name.startsWith("recipe:")) host.toolbox.openRecipe(name.slice(7))
             else if (Object.hasOwnProperty.call(host.windows, name)) host.windows[name].toggle()
         }
     }

@@ -1,0 +1,140 @@
+"""Scope recipe visibility to one active NetworkManager connection."""
+import asyncio
+from uuid import uuid4
+
+from .. import connections as net, recipes
+from ..cli import Request
+from ..controls import ControlError
+from ..portal import _call, require_unlocked
+from ..run import run
+from . import networks
+
+_host = None
+_lock = asyncio.Lock()
+_identity = None
+_scope = {"token": "", "name": "", "interface": "", "mine": False}
+_dirty = asyncio.Event()
+
+
+def bind(host):
+    global _host
+    _host = host
+
+
+def network_changed():
+    _dirty.set()
+
+
+def marked():
+    bus = networks.system_bus()
+    return bool(_scope["mine"] and not _dirty.is_set() and bus and bus.connected)
+
+
+async def _current():
+    bus = networks.system_bus()
+    if not bus or not bus.connected:
+        return None
+    owner, = await _call(bus, "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+                         "GetNameOwner", "s", [net.NM])
+    objects, = await _call(bus, owner, "/org/freedesktop", net.MANAGER, "GetManagedObjects")
+    candidates = []
+    for path, obj in objects.items():
+        active = net.properties(obj.get(net.NM + ".Connection.Active", {}))
+        if active.get("State") != 2 or active.get("Type") not in ("802-11-wireless", "802-3-ethernet"):
+            continue
+        if len(active.get("Devices", [])) != 1:
+            return None
+        device = objects.get(active["Devices"][0], {})
+        name = net.properties(device.get(net.NM + ".Device", {})).get("Interface")
+        router = ""
+        if active["Type"] == "802-11-wireless":
+            router = net.properties(device.get(net.NM + ".Device.Wireless", {})).get("ActiveAccessPoint")
+            if not router or router == "/":
+                return None
+        if not name or not active.get("Uuid") or not active.get("Id"):
+            return None
+        candidates.append((owner, path, active["Uuid"], router, name, active["Id"]))
+    return candidates[0] if len(candidates) == 1 else None
+
+
+async def _refresh():
+    global _identity, _scope
+    try:
+        identity = await _current()
+    except (ControlError, OSError, TimeoutError, KeyError, TypeError, ValueError):
+        identity = None
+    if identity != _identity:
+        _identity = identity
+        _scope = {"token": uuid4().hex if identity else "", "mine": False,
+                  "name": identity[-1] if identity else "", "interface": identity[-2] if identity else ""}
+        _host.Changed("recipes")
+        _host.Changed("find")
+
+
+def _visible(card):
+    return not card["mine_only"] or _scope["mine"]
+
+
+async def _snapshot():
+    cards = await asyncio.to_thread(recipes.cards)
+    return {"network": dict(_scope), "groups": recipes.GROUPS, "practice": "practice" in _host.areas.modules,
+            "cards": [{**c, "next": [k for k in c["next"] if _visible(cards[k])]}
+                      for c in cards.values() if _visible(c)]}
+
+
+async def state():
+    async with _lock:
+        await _refresh()
+        return await _snapshot()
+
+
+async def act(action, args):
+    async with _lock:
+        if action in ("mark", "put", "copy"):
+            await require_unlocked(_host.bus)
+        await _refresh()
+        if action == "mark":
+            if not _scope["token"] or args.get("token") != _scope["token"] or type(args.get("mine")) is not bool:
+                raise ControlError("The connection changed. Check its name before marking it.")
+            _scope["mine"] = args["mine"]
+            _host.Changed("find")
+            _host.Changed("recipes")
+            return {"ok": True, "message": "Saved", **await _snapshot()}
+        key = args.get("id")
+        cards = await asyncio.to_thread(recipes.cards)
+        card = cards.get(key) if isinstance(key, str) else None
+        if not card or not _visible(card):
+            raise ControlError("This card is unavailable. Check your current network in Toolbox.")
+        if action == "open":
+            _host.ShowWindow("recipe:" + key)
+            return {"ok": True, "message": "Opened in Toolbox"}
+        if action not in ("preview", "put", "copy"):
+            raise ControlError("Choose a preview, Copy or Put in Terminal.")
+        if card["mine_only"] and args.get("token") != _scope["token"]:
+            raise ControlError("The connection changed. Review the network first.")
+        if card["group"] == "Practice" and "practice" not in _host.areas.modules:
+            raise ControlError("Install the local practice service before using these cards.", 4)
+        line = recipes.prepare(card, args.get("value", ""), _scope["interface"])
+        if action == "preview":
+            return {"ok": True, "line": line}
+        if args.get("line") != line:
+            raise ControlError("The line changed. Read the preview again.")
+        if card["mine_only"] and _dirty.is_set():
+            await _refresh()
+            if args.get("token") != _scope["token"] or not _scope["mine"]:
+                raise ControlError("The connection changed. Review the network first.")
+        if action == "copy":
+            result = await asyncio.to_thread(run, ["wl-copy"], stdin=line.encode())
+            if not result.ok:
+                raise ControlError("Could not copy the line. Check the clipboard.", 1)
+            return {"ok": True, "message": "Copied"}
+        return await _host.dispatch(Request("Put", (line,), 2))
+
+
+async def watch():
+    _dirty.set()
+    while True:
+        await _dirty.wait()
+        async with _lock:
+            _dirty.clear()
+            await _refresh()

@@ -1,0 +1,17 @@
+id: is-my-routers-page-safe
+title: Is my router’s page safe?
+group: On my network
+asks: Review a certificate exported from your router’s page. Check the name and dates. Never ignore a browser warning on the strength of this check alone.
+needs: {file: Full path to the exported PEM certificate}
+command: openssl x509 -in {file} -noout -subject -issuer -dates
+parts:
+  - [openssl x509, Read a certificate.]
+  - ["-in {file}", Use the local copy from your browser.]
+  - ["-noout", Leave out the encoded certificate.]
+  - ["-subject -issuer -dates", Show the owner and issuer along with the dates of validity.]
+touches: Local certificate file
+changes: Nothing
+time: A moment
+admin: false
+mine_only: true
+next: [check-my-wifi-password]

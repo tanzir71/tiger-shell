@@ -83,11 +83,14 @@ async def watch():
 async def act(action, args):
     index = _index or await _load()
     if action == "search":
-        return index.search(args.get("query"))
+        recipes = _host.areas.modules.get("recipes")
+        return index.search(args.get("query"), mine=bool(recipes and recipes.marked()))
     if action != "open":
         raise ControlError("Choose a search result first.")
     choice = args.get("action")
     item = index.resolve(args.get("id"), choice)
+    if choice == "card":
+        return await _host.areas.call("recipes", "open", {"id": item.id.removeprefix("recipe:")})
     if choice == "learn":
         _host.ShowWindow("toolbox:" + item.id.removeprefix("tool:"))
         return {"ok": True, "message": "Opened in Toolbox"}

@@ -51,6 +51,7 @@ class Entry:
     admin: bool = False
     path: Path | None = None
     window: str = ""
+    mine_only: bool = False
 
     def public(self, score):
         actions = []
@@ -63,6 +64,8 @@ class Entry:
         if self.kind == "Tool":
             actions.append({"id": "learn", "title": "Learn it"})
         actions.append({"id": "copy", "title": "Copy command" if self.command else "Copy name"})
+        if self.kind == "Recipe":
+            actions = [{"id": "card", "title": "Open recipe"}]
         return {"id": self.id, "kind": self.kind, "title": self.title, "text": self.text,
                 "icon": self.icon, "score": score, "actions": actions,
                 "preview": {"command": self.command, "explain": self.explain,
@@ -135,13 +138,11 @@ def _catalogue():
                     "Selected files" if "FILE" in line or "FOLDER" in line else "",
                     "Creates a folder of recovered copies" if key == "foremost" else "Nothing",
                     admin=line.startswith("sudo "))
-    for file in sorted((paths.REGISTRY / "recipes").glob("*.yaml")):
-        recipe = yaml.safe_load(file.read_text(encoding="utf-8"))
-        if recipe.get("mine_only"):
-            continue  # A network-specific card requires the ownership check in the recipe area.
+    from .recipes import cards
+    for recipe in cards().values():
         yield Entry("recipe:" + recipe["id"], "Recipe", recipe["title"], recipe["asks"], "cards-three",
-                    recipe["group"], explain=[], reads=recipe["touches"], changes=recipe["changes"],
-                    time=recipe["time"], admin=recipe["admin"])
+                    recipe["group"], explain=recipe["parts"], reads=recipe["touches"], changes=recipe["changes"],
+                    time=recipe["time"], admin=recipe["admin"], mine_only=recipe["mine_only"])
     for file in sorted((paths.REGISTRY / "keys").glob("*.yaml")):
         for index, row in enumerate(yaml.safe_load(file.read_text(encoding="utf-8")) or []):
             if not isinstance(row, dict) or not row.get("title"):
@@ -176,6 +177,7 @@ class Index:
         self.tokens = defaultdict(set)
         self.grams = defaultdict(set)
         self.phrases = defaultdict(set)
+        self.fallbacks = {}
         for source in (_desktop_files(), _notes(), _catalogue()):
             for item in source:
                 self._add(item)
@@ -191,6 +193,8 @@ class Index:
             if target not in self.entries:
                 target = row.get("fallback")
             if target in self.entries:
+                if self.entries[target].mine_only and row.get("fallback") in self.entries:
+                    self.fallbacks[target] = row["fallback"]
                 for key in ("say", "bn"):
                     if key in row:
                         self.phrases[normal(row[key])].add(target)
@@ -205,7 +209,7 @@ class Index:
         for gram in _grams(name):
             self.grams[gram].add(item.id)
 
-    def search(self, query):
+    def search(self, query, *, mine=False):
         if not isinstance(query, str) or len(query) > 256:
             raise ControlError("Use a search of up to 256 characters.")
         key = normal(query)
@@ -218,7 +222,9 @@ class Index:
             scores.update(dict.fromkeys(matches, .7))
         for phrase, targets in self.phrases.items():
             if " " + phrase + " " in " " + key + " ":
-                scores.update(dict.fromkeys(targets, .85))
+                for target in targets:
+                    id = target if mine else self.fallbacks.get(target, target)
+                    scores[id] = .85
         for id, name in self.names.items():
             if name.startswith(key):
                 scores[id] = 1.0 if name == key else .9
@@ -228,6 +234,8 @@ class Index:
                 name = self.names[id]
                 if abs(len(name) - len(key)) <= 3 and SequenceMatcher(None, key, name).ratio() >= .72:
                     scores[id] = .4
+        if not mine:
+            scores = {id: score for id, score in scores.items() if not self.entries[id].mine_only}
         if not scores:
             return []
         order = lambda id: (-scores[id], KINDS.index(self.entries[id].kind), self.names[id], id)

@@ -1,0 +1,15 @@
+id: copy-a-drive-exactly
+title: Copy a drive exactly
+group: Files and evidence
+asks: Open Guymager. Identify the source by size and serial number. Choose Acquire image, use a different drive for the image and enable verification.
+needs: {}
+command: sudo guymager
+parts:
+  - [sudo, Ask for permission to read a whole device.]
+  - [guymager, Open the disk imaging window. Check the destination has room for the full drive.]
+touches: Storage devices on this computer
+changes: Creates an image only after you confirm in Guymager
+time: Minutes to hours
+admin: true
+mine_only: false
+next: [is-this-download-genuine, bring-back-deleted-files]

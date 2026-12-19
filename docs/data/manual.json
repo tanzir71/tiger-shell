@@ -109,7 +109,7 @@
      "title": "Read a recipe card",
      "summary": "What each part of a command means.",
      "item": "M5-04",
-     "written": false
+     "written": true
     },
     {
      "slug": "cheat-sheet",

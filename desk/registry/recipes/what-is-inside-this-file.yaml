@@ -1,0 +1,16 @@
+id: what-is-inside-this-file
+title: What is inside this file?
+group: Files and evidence
+asks: Check whether a file’s contents match its extension before you decide how to open it.
+needs: {file: Full path to the file}
+command: file -- {file}
+parts:
+  - [file, Recognize the format from patterns in the data.]
+  - ["--", Treat the next word as a filename.]
+  - ["{file}", Read this file without launching it.]
+touches: One local file
+changes: Nothing
+time: A moment
+admin: false
+mine_only: false
+next: [is-this-download-genuine]

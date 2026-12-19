@@ -1,0 +1,16 @@
+id: what-is-this-site-built-with
+title: What is this site built with?
+group: Websites
+asks: Read the package list in your website project. Files such as package.json or requirements.txt list the frameworks and libraries the project uses.
+needs: {file: Full path to the project’s package list}
+command: head -n 80 -- {file}
+parts:
+  - [head, Read the beginning of a text file.]
+  - ["-n 80", Show up to eighty lines.]
+  - ["-- {file}", Read the local file you chose.]
+touches: Your local project
+changes: Nothing
+time: A moment
+admin: false
+mine_only: false
+next: [find-pages-it-doesnt-link-to]

@@ -1,0 +1,17 @@
+id: is-its-encryption-current
+title: Is its encryption current?
+group: Websites
+asks: Check the expiry date of your website’s saved certificate. This tells you when to renew it. Review allowed TLS versions separately in your hosting settings.
+needs: {file: Full path to your PEM certificate}
+command: openssl x509 -in {file} -noout -dates -checkend 2592000
+parts:
+  - [openssl x509, Read a certificate.]
+  - ["-in {file}", Use the local copy of the site certificate.]
+  - ["-noout -dates", Print the dates without the encoded certificate.]
+  - ["-checkend 2592000", Check whether the certificate expires in the next thirty days.]
+touches: Local certificate file
+changes: Nothing
+time: A moment
+admin: false
+mine_only: false
+next: [what-is-this-site-built-with]

@@ -1,0 +1,16 @@
+id: who-is-this-computer-talking-to
+title: Who is this computer talking to?
+group: This computer
+asks: Read the peer address column to see the other end of each open TCP connection. A single address can serve many websites.
+needs: {}
+command: ss -ntp state established
+parts:
+  - [ss, Read connection information on this computer.]
+  - ["-ntp", Show TCP addresses as numbers and program names where available.]
+  - [state established, Limit the list to open connections.]
+touches: Local TCP connections
+changes: Nothing
+time: A moment
+admin: false
+mine_only: false
+next: [what-is-listening]

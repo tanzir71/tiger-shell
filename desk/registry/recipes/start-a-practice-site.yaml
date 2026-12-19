@@ -1,0 +1,15 @@
+id: start-a-practice-site
+title: Start a practice site
+group: Practice
+asks: Start the local practice site on this computer. Wait for the desk to confirm that it is ready before opening it.
+needs: {}
+command: desk set practice.start
+parts:
+  - [desk set, Ask the desk to change a setting.]
+  - [practice.start, Start the local practice service.]
+touches: This computer
+changes: Starts the practice site
+time: A few seconds
+admin: true
+mine_only: false
+next: [test-a-form-there, stop-the-practice-site]

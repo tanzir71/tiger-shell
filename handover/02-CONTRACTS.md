@@ -173,11 +173,11 @@ The KWin script `io.github.tanzir71.tigershell.front` sends `Act("front", "chang
 id: map-my-network
 title: Map my network
 group: On my network
-asks: Asks every address on your network if anyone is home, then lists who answers.
-needs: {network: "the network you are on"}
-command: "nmap -sn {network}"
-parts: [["nmap", "The tool that asks"], ["-sn", "Only look. Don't test any doors"], ["{network}", "Every address on your network"]]
-touches: Your network
+asks: Read this computer’s routes.
+needs: {interface: Your active network connection}
+command: "ip route show dev {interface}"
+parts: [["ip", "Read network settings"], ["route show", "List the routes"], ["dev {interface}", "Use this connection"]]
+touches: Local routing table
 changes: Nothing
 time: About 3 s
 admin: false
@@ -185,7 +185,9 @@ mine_only: true        # shown only for networks marked as yours
 next: [see-what-a-device-offers]
 ```
 
-Cards explain and place the line. They have no Run button in this version.
+Cards explain and place the line. They have no Run button in this version. `needs` is empty or has one key: `file` or `folder` (absolute path), `card` (adapter name), or `interface` (from NetworkManager). `State("recipes")` gives `network` (`token`, `name`, `interface`, `mine`), `groups`, `cards` and `practice`. Only one active wired or Wi-Fi connection can be marked. Its token expires when the connection, access point or desk session changes.
+
+`Act("recipes", "mark", {token, mine})` sets permission for the displayed connection. `open` takes `id` and emits `ShowWindow("recipe:ID")`, also used by the launcher action `card`. `preview` takes `id`, `value` and `token` and returns `line`. `copy` and `put` take the same fields and `line`, which must match the recalculated preview. Network cards and links to them are filtered before leaving the service.
 
 ## Learning path: `desk/registry/paths/*.yaml`
 
