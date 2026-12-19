@@ -21,7 +21,7 @@ Landing page, this roadmap, downloads, manual and the tool finder.
 
 | Item | State | Note |
 |---|---|---|
-| M1-01 Landing page, first half | Built | See the desk, X-ray, Toolbox, Watch and Shortcut on the home page |
+| M1-01 Landing page, first half | Tested | The opening reached first contentful paint in 0.68 to 1.09 seconds on a simulated slow phone. |
 | M1-02 Landing page, second half | Built | Explore reports, phone controls, connections, themes and saved setups |
 | M1-03 Landing page, the rest | Built | Compare Tiger Shell with a Kali live stick and read the security answers |
 | M1-04 Roadmap page | Built | Roadmap links open each milestone and highlight where you are |

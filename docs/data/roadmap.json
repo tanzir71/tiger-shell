@@ -47,8 +47,8 @@
      "summary": "The opening, the numbers, and the first four parts of the desk.",
      "effort": "M",
      "feature": [],
-     "status": "done",
-     "note": "See the desk, X-ray, Toolbox, Watch and Shortcut on the home page",
+     "status": "tested",
+     "note": "The opening reached first contentful paint in 0.68 to 1.09 seconds on a simulated slow phone.",
      "started": "2026-12-19T14:03Z",
      "finished": "2026-12-19T14:04Z",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:25Z",
+   "id": "M1-01",
+   "state": "tested",
+   "text": "The opening reached first contentful paint in 0.68 to 1.09 seconds on a simulated slow phone.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:25Z",
    "id": "M9-01",
