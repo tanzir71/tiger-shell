@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:05Z",
+ "updated": "2026-12-19T15:08Z",
  "milestones": [
   {
    "id": "A1",
@@ -98,11 +98,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Multi-touch trackpad with acceleration, 60 Hz batching, scroll inertia, right scroll strip, and settings",
+     "started": "2026-12-19T15:05Z",
+     "finished": "2026-12-19T15:08Z",
+     "by": "gemini"
     },
     {
      "id": "A2-02",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:08Z",
+   "id": "A2-01",
+   "state": "done",
+   "text": "Multi-touch trackpad with acceleration, 60 Hz batching, scroll inertia, right scroll strip, and settings",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:05Z",
    "id": "A1-05",

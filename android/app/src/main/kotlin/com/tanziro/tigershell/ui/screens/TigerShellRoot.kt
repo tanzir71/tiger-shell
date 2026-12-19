@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,7 +42,9 @@ import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.DeskTab
 import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.TigerThemeId
+import com.tanziro.tigershell.desk.TrackpadSettings
 import com.tanziro.tigershell.desk.TransportKind
+import com.tanziro.tigershell.link.DeskInputSender
 import com.tanziro.tigershell.ui.kit.TigerBottomBar
 import com.tanziro.tigershell.ui.kit.TigerButton
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
@@ -59,6 +62,10 @@ import com.tanziro.tigershell.ui.theme.TigerTheme
 fun TigerShellRoot(
     deskStatus: DeskStatus,
     themeSelection: ThemeSelection,
+    trackpadSettings: TrackpadSettings = TrackpadSettings(),
+    inputSender: DeskInputSender? = null,
+    onUpdateTrackpadSettings: (TrackpadSettings) -> Unit = {},
+    onRegisterVolumeClick: (Boolean) -> Unit = {},
     needsLocalNetworkPermission: Boolean = false,
     onRequestLocalNetworkPermission: () -> Unit = {},
     needsBluetoothPermission: Boolean = false,
@@ -74,6 +81,46 @@ fun TigerShellRoot(
     var currentTab by rememberSaveable { mutableStateOf(DeskTab.TRACKPAD) }
     val colours = TigerTheme.colours
 
+    LaunchedEffect(currentTab, trackpadSettings.volumeKeysClick, deskStatus.isConnected) {
+        onRegisterVolumeClick(currentTab == DeskTab.TRACKPAD)
+    }
+
+    val trackpadSink = remember(inputSender) {
+        object : TrackpadSink {
+            override fun onMove(dx: Float, dy: Float) {
+                inputSender?.move(dx, dy)
+            }
+
+            override fun onScroll(dx: Float, dy: Float) {
+                inputSender?.scroll(dx, dy)
+            }
+
+            override fun onClick() {
+                inputSender?.singleClick()
+            }
+
+            override fun onRightClick() {
+                inputSender?.rightClick()
+            }
+
+            override fun onMiddleClick() {
+                inputSender?.middleClick()
+            }
+
+            override fun onDragStart() {
+                inputSender?.singleHold()
+            }
+
+            override fun onDragEnd() {
+                inputSender?.singleRelease()
+            }
+
+            override fun onQuickKey(specialKey: Int?, ctrl: Boolean, alt: Boolean, superKey: Boolean) {
+                inputSender?.sendKey(specialKey = specialKey, ctrl = ctrl, alt = alt, superKey = superKey)
+            }
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -86,7 +133,12 @@ fun TigerShellRoot(
                 .fillMaxWidth(),
         ) {
             when (currentTab) {
-                DeskTab.TRACKPAD -> TrackpadShell(deskStatus = deskStatus)
+                DeskTab.TRACKPAD -> TrackpadScreen(
+                    deskStatus = deskStatus,
+                    settings = trackpadSettings,
+                    sink = trackpadSink,
+                    onUpdateSettings = onUpdateTrackpadSettings,
+                )
                 DeskTab.TYPE -> TypeShell(deskStatus = deskStatus)
                 DeskTab.FILES -> FilesShell(deskStatus = deskStatus)
                 DeskTab.DESK -> DeskShell(

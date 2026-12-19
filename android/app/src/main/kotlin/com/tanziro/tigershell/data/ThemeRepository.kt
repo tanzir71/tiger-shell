@@ -15,6 +15,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.ThemeTokenParser
 import com.tanziro.tigershell.desk.TigerTokenSet
+import com.tanziro.tigershell.desk.TrackpadSettings
 import com.tanziro.tigershell.service.BackgroundHelper
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -26,6 +27,10 @@ class ThemeRepository(private val context: Context) {
         val THEME_SELECTION = stringPreferencesKey("theme_selection")
         val TEXT_SCALE = floatPreferencesKey("text_scale")
         val START_ON_BOOT = booleanPreferencesKey("start_on_boot")
+        val TRACKPAD_SPEED = floatPreferencesKey("trackpad_speed")
+        val TRACKPAD_NATURAL_SCROLL = booleanPreferencesKey("trackpad_natural_scroll")
+        val TRACKPAD_TAP_CLICK = booleanPreferencesKey("trackpad_tap_click")
+        val TRACKPAD_VOLUME_CLICK = booleanPreferencesKey("trackpad_volume_click")
     }
 
     val tokens: TigerTokenSet by lazy {
@@ -48,6 +53,15 @@ class ThemeRepository(private val context: Context) {
         prefs[Keys.START_ON_BOOT] ?: false
     }
 
+    val trackpadSettings: Flow<TrackpadSettings> = context.tigerPrefs.data.map { prefs ->
+        TrackpadSettings(
+            speed = (prefs[Keys.TRACKPAD_SPEED] ?: 1.0f).coerceIn(0.4f, 2.5f),
+            naturalScroll = prefs[Keys.TRACKPAD_NATURAL_SCROLL] ?: true,
+            tapToClick = prefs[Keys.TRACKPAD_TAP_CLICK] ?: true,
+            volumeKeysClick = prefs[Keys.TRACKPAD_VOLUME_CLICK] ?: false,
+        )
+    }
+
     suspend fun setThemeSelection(selection: ThemeSelection) {
         context.tigerPrefs.edit { prefs ->
             prefs[Keys.THEME_SELECTION] = selection.name
@@ -64,6 +78,15 @@ class ThemeRepository(private val context: Context) {
         BackgroundHelper.setStartOnBootEnabled(context, enabled)
         context.tigerPrefs.edit { prefs ->
             prefs[Keys.START_ON_BOOT] = enabled
+        }
+    }
+
+    suspend fun setTrackpadSettings(settings: TrackpadSettings) {
+        context.tigerPrefs.edit { prefs ->
+            prefs[Keys.TRACKPAD_SPEED] = settings.speed.coerceIn(0.4f, 2.5f)
+            prefs[Keys.TRACKPAD_NATURAL_SCROLL] = settings.naturalScroll
+            prefs[Keys.TRACKPAD_TAP_CLICK] = settings.tapToClick
+            prefs[Keys.TRACKPAD_VOLUME_CLICK] = settings.volumeKeysClick
         }
     }
 }

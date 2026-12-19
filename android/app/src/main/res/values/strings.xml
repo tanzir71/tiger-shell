@@ -123,4 +123,19 @@
     <string name="bg_open_settings">Open battery settings</string>
     <string name="setting_start_on_boot">Start after restart</string>
     <string name="setting_start_on_boot_sub">Reconnect when this phone turns back on</string>
+
+    <!-- Trackpad (A2-01) -->
+    <string name="trackpad_settings_btn">Tune</string>
+    <string name="trackpad_settings_title">Trackpad</string>
+    <string name="trackpad_speed_label">Pointer speed</string>
+    <string name="trackpad_speed_slow">Slow</string>
+    <string name="trackpad_speed_normal">Normal</string>
+    <string name="trackpad_speed_fast">Fast</string>
+    <string name="trackpad_speed_faster">Faster</string>
+    <string name="trackpad_natural_scroll">Natural scroll</string>
+    <string name="trackpad_natural_scroll_sub">Content moves the same way as your fingers</string>
+    <string name="trackpad_tap_click">Tap to click</string>
+    <string name="trackpad_tap_click_sub">Tap with one finger to click, tap-hold to drag</string>
+    <string name="trackpad_volume_click">Volume keys click</string>
+    <string name="trackpad_volume_click_sub">Volume up clicks, volume down right-clicks</string>
 </resources>

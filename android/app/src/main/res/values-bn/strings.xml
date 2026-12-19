@@ -123,4 +123,19 @@
     <string name="bg_open_settings">ব্যাটারি সেটিংস খুলুন</string>
     <string name="setting_start_on_boot">রিস্টার্টের পর চালু করুন</string>
     <string name="setting_start_on_boot_sub">ফোন আবার চালু হলে নিজেই যুক্ত হবে</string>
+
+    <!-- Trackpad (A2-01) -->
+    <string name="trackpad_settings_btn">সাজান</string>
+    <string name="trackpad_settings_title">ট্র্যাকপ্যাড</string>
+    <string name="trackpad_speed_label">কার্সারের গতি</string>
+    <string name="trackpad_speed_slow">ধীর</string>
+    <string name="trackpad_speed_normal">স্বাভাবিক</string>
+    <string name="trackpad_speed_fast">দ্রুত</string>
+    <string name="trackpad_speed_faster">আরও দ্রুত</string>
+    <string name="trackpad_natural_scroll">স্বাভাবিক স্ক্রল</string>
+    <string name="trackpad_natural_scroll_sub">আঙুল যেদিকে সরবে, পর্দাও সেদিকে যাবে</string>
+    <string name="trackpad_tap_click">ট্যাপ করে ক্লিক</string>
+    <string name="trackpad_tap_click_sub">এক আঙুলে ট্যাপে ক্লিক, ট্যাপ করে ধরে টানলে ড্র্যাগ</string>
+    <string name="trackpad_volume_click">ভলিউম বাটনে ক্লিক</string>
+    <string name="trackpad_volume_click_sub">ভলিউম আপ ক্লিক, ভলিউম ডাউন রাইট-ক্লিক</string>
 </resources>

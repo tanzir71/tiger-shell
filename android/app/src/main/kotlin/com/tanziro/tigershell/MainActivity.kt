@@ -6,6 +6,7 @@ package com.tanziro.tigershell
 
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -21,9 +22,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tanziro.tigershell.desk.DeskStatus
+import com.tanziro.tigershell.desk.DeskTab
 import com.tanziro.tigershell.desk.ThemeSelection
+import com.tanziro.tigershell.desk.TrackpadSettings
 import com.tanziro.tigershell.desk.TransportKind
 import com.tanziro.tigershell.link.BluetoothPermissions
+import com.tanziro.tigershell.link.DeskInputSender
 import com.tanziro.tigershell.link.LocalNetworkPermission
 import com.tanziro.tigershell.link.kde.PairingHandler
 import com.tanziro.tigershell.service.BackgroundHelper
@@ -34,6 +38,18 @@ import com.tanziro.tigershell.ui.theme.TigerTheme
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
+    @Volatile
+    private var volumeClickHandler: ((Boolean) -> Boolean)? = null
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        val handler = volumeClickHandler
+        if (handler != null) {
+            if (keyCode == KeyEvent.KEYCODE_VOLUME_UP && handler(true)) return true
+            if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN && handler(false)) return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -49,7 +65,13 @@ class MainActivity : AppCompatActivity() {
             )
             val textScale by themeRepo.textScale.collectAsStateWithLifecycle(initialValue = 1f)
             val startOnBoot by themeRepo.startOnBoot.collectAsStateWithLifecycle(initialValue = false)
+            val trackpadSettings by themeRepo.trackpadSettings.collectAsStateWithLifecycle(
+                initialValue = TrackpadSettings(),
+            )
             val desks by deskFinder.desks.collectAsStateWithLifecycle()
+            val inputSender = remember(deskFinder) {
+                DeskInputSender { deskFinder.activeConnection() }
+            }
             val deskIsWifiOnly by deskFinder.deskIsWifiOnly.collectAsStateWithLifecycle()
             val scope = rememberCoroutineScope()
 
@@ -167,6 +189,25 @@ class MainActivity : AppCompatActivity() {
                     TigerShellRoot(
                         deskStatus = deskStatus,
                         themeSelection = themeSelection,
+                        trackpadSettings = trackpadSettings,
+                        inputSender = inputSender,
+                        onUpdateTrackpadSettings = { updated ->
+                            scope.launch { themeRepo.setTrackpadSettings(updated) }
+                        },
+                        onRegisterVolumeClick = { active ->
+                            volumeClickHandler = if (active && trackpadSettings.volumeKeysClick) {
+                                { isUp ->
+                                    if (deskStatus.isConnected) {
+                                        if (isUp) inputSender.singleClick() else inputSender.rightClick()
+                                        true
+                                    } else {
+                                        false
+                                    }
+                                }
+                            } else {
+                                null
+                            }
+                        },
                         needsLocalNetworkPermission = needsLocalNet,
                         onRequestLocalNetworkPermission = requestLocalNet,
                         needsBluetoothPermission = needsBluetooth,

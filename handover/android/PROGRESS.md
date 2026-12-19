@@ -2,7 +2,7 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 5 of 23 built
+## Phone app: 6 of 23 built
 
 ### A1 Pairing (5 of 5)
 
@@ -16,13 +16,13 @@ Find the desk, check the code, stay connected.
 | A1-04 Link over Bluetooth | Built | Bluetooth RFCOMM link with automatic Wi-Fi priority, 5-second packet queue, and 20 MB Wi-Fi threshold |
 | A1-05 Stay connected | Built | Foreground connectedDevice service with 10-minute idle stop, companion presence, opt-in boot start, and battery guidance |
 
-### A2 Trackpad and typing (0 of 4)
+### A2 Trackpad and typing (1 of 4)
 
 Control the desk from the sofa.
 
 | Item | State | Note |
 |---|---|---|
-| A2-01 Trackpad | Planned |  |
+| A2-01 Trackpad | Built | Multi-touch trackpad with acceleration, 60 Hz batching, scroll inertia, right scroll strip, and settings |
 | A2-02 Type a finished sentence | Planned |  |
 | A2-03 Keys you don't have on a phone | Planned |  |
 | A2-04 Works before the desk is awake | Planned |  |
