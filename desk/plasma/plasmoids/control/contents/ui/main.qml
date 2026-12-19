@@ -30,7 +30,7 @@ PlasmoidItem {
     onExpandedChanged: {
         message = ""
         confirmOff = false
-        if (expanded) refresh()
+        if (root.expanded) refresh()
     }
     function refresh() {
         if (!expanded) return

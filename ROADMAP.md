@@ -132,7 +132,7 @@ Nothing was tested on the way here. All of it happens now.
 | Item | State | Note |
 |---|---|---|
 | M9-01 The website, everywhere | Tested | Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali. |
-| M9-02 The desk on real Kali | Building now | Kali restored the original panels and assigned all six Tiger Shell keys. 62 tests cover storage, phones, Zsh and loadouts. Next: check login, the app menus and uninstall in the VM. |
+| M9-02 The desk on real Kali | Building now | Dolphin is now required, widget warnings are gone and setup waits longer for a busy Plasma. 109 tests pass, including every control's undo. Next: theme restore on uninstall (#20) and the VM undo failure (#19). |
 | M9-03 Every theme, every screen | Planned |  |
 | M9-04 Bangla and English into every app | Planned |  |
 | M9-05 Phone and desk together | Planned |  |

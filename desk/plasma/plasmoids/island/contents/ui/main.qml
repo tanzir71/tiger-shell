@@ -107,7 +107,7 @@ PlasmoidItem {
         selected = ""
         query = ""
         rows = []
-        if (expanded) {
+        if (root.expanded) {
             refresh()
             Qt.callLater(root.focusSearch)
         }

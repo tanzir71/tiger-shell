@@ -170,7 +170,7 @@ async def invoke(request: Request):
         msg = Message(destination=BUS, path=OBJECT, interface=INTERFACE, member=request.method,
                       signature=signature, body=list(request.args), flags=MessageFlag.NO_AUTOSTART)
         try:
-            long_request = (request.method == "Act" and request.args[0] in ("look", "practice", "loadout") or
+            long_request = (request.method == "Act" and request.args[0] in ("look", "practice", "loadout", "setup") or
                             request.method in ("Undo", "Set") and
                             (not request.args or request.args[0].startswith(("look.", "practice."))))
             reply = await asyncio.wait_for(bus.call(msg), 240 if long_request else 30)

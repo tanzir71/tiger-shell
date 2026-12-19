@@ -38,7 +38,7 @@ PlasmoidItem {
     property bool working: false
     property int request: 0
     onExpandedChanged: {
-        if (!expanded) {
+        if (!root.expanded) {
             request++
             working = confirmOff = false
             detail = ""

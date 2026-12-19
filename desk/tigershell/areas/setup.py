@@ -29,11 +29,11 @@ def state():
     return {"installed": _backup.exists()}
 
 
-async def _plasma(method, script=None):
+async def _plasma(method, script=None, *, timeout=15):
     msg = Message(destination="org.kde.plasmashell", path="/PlasmaShell",
                   interface="org.kde.PlasmaShell", member=method,
                   signature="" if script is None else "s", body=[] if script is None else [script])
-    reply = await asyncio.wait_for(_bus.call(msg), 15)
+    reply = await asyncio.wait_for(_bus.call(msg), timeout)
     if reply.message_type == MessageType.ERROR:
         raise ControlError(reply.body[0] if reply.body else "Check that Plasma is running.", 4)
     return reply.body[0]
@@ -78,14 +78,14 @@ async def act(action, args):
             if action == "apply":
                 script = _layout.read_text(encoding="utf-8")
                 if not _backup.exists():
-                    data = bytes(await _plasma("dumpCurrentLayoutJS")).decode("utf-8")
+                    data = bytes(await _plasma("dumpCurrentLayoutJS", timeout=60)).decode("utf-8")
                     # Parse only the serialized object. Never save or execute code from the dump.
                     layout, _ = json.JSONDecoder().raw_decode(data[data.index("{"):])
                     panels = layout["panels"]
                     if str(layout["serializationFormatVersion"]) != "1" or not isinstance(panels, list):
                         raise ValueError("Unknown Plasma layout")
                     settings.write_private(_backup, json.dumps(panels) + "\n")
-                await _plasma("evaluateScript", script)
+                await _plasma("evaluateScript", script, timeout=90)
                 pending = await shortcuts.apply(_bus)
                 message = "Bar and dock installed. Use desk setup --undo to restore panels and shortcuts."
                 if pending:
@@ -102,10 +102,15 @@ async def act(action, args):
             script = ("(function(){const previous = panels();"
                       "getApiVersion(1).loadSerializedLayout(JSON.parse(" + json.dumps(data) + "));"
                       "previous.forEach(function(panel){panel.remove();});})();")
-            await _plasma("evaluateScript", script)
+            await _plasma("evaluateScript", script, timeout=90)
             _backup.unlink()
             return {"ok": True, "message": "Restored your Plasma panels and shortcuts."}
+        except TimeoutError as error:
+            logging.warning("Timed out waiting for Plasma during setup %s", action)
+            raise ControlError("Plasma is still busy. Wait for the panels to settle, then run desk setup --undo "
+                               "to restore your saved layout.", 1) from error
         except (ValueError, KeyError, TypeError, OSError, ImportError) as error:
+            logging.warning("Setup %s failed: %s", action, type(error).__name__)
             raise ControlError("Could not change the panels or shortcuts. Check your Plasma session and backups.", 1) from error
 
 
