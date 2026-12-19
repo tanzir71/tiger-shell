@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:22Z",
+ "updated": "2026-12-19T14:23Z",
  "milestones": [
   {
    "id": "M0",
@@ -200,11 +200,11 @@
      "summary": "Answers the desk and keeps track of what changes.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "The session service connects desk commands, change notices and notification buttons",
+     "started": "2026-12-19T14:22Z",
+     "finished": "2026-12-19T14:23Z",
+     "by": "codex"
     },
     {
      "id": "M2-05",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:23Z",
+   "id": "M2-04",
+   "state": "done",
+   "text": "The session service connects desk commands, change notices and notification buttons",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:22Z",
    "id": "M2-03",

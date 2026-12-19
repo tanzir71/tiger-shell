@@ -95,6 +95,10 @@ The service only listens on the session bus. It has no network port of its own.
 
 The command uses `Act` for `look` (`theme`, `wallpaper`, optional `id`), `phone` (action as written, `files` for send), `loadout` (`file` where needed), `setup` (`apply`, `undo`), `networks` (`vpn`), `stick` (`setup`), `tools` (`show`, `name`) and `xray` (`show`, `on`, `off`). File paths are absolute. Errors under `io.github.tanzir71.TigerShell.Error` end in `Failed`, `Usage`, `Admin` or `Unavailable`, matching exit codes 1 to 4.
 
+Each installed module under `tigershell.areas` exports `state()`, `act(action, args)` and `async watch()`. Optional `bind(host)` receives the service before watches start. State and actions return JSON-compatible data and may be async. Raise `ControlError` for a normal refusal. An unexpected failure disables that area. `State("controls")` gives the registry; `Changed("controls")` follows a set or undo.
+
+`await host.notice(area, title, text, actions)` returns a notice id. `Notice` carries `{id, area, title, text, actions: [{id, title}]}`. Either notification surface can answer once with `Act("notice", id, {"action": choice})`. The originating area receives `act("notice", {"id": id, "action": choice})`.
+
 ## Search results
 
 ```json

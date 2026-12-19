@@ -1,0 +1,240 @@
+"""Tiger Shell's session-only D-Bus interface and notification bridge."""
+import asyncio
+import json
+import logging
+from uuid import uuid4
+
+from dbus_fast import DBusError
+from dbus_fast.service import ServiceInterface, method, signal
+
+from .areas import Areas
+from .cli import BUS, INTERFACE, WINDOWS, Request, describe, encode, local, parse
+from .controls import ControlError, Controls
+from .run import Result
+
+log = logging.getLogger(__name__)
+_ERRORS = {1: "Failed", 2: "Usage", 3: "Admin", 4: "Unavailable"}
+_NOTIFICATIONS = "org.freedesktop.Notifications"
+
+
+def _error(error):
+    return DBusError(f"{BUS}.Error.{_ERRORS.get(error.code, 'Failed')}", str(error))
+
+
+class Desk(ServiceInterface):
+    def __init__(self, bus):
+        super().__init__(INTERFACE)
+        self.bus = bus
+        self.loop = asyncio.get_running_loop()
+        self.areas = Areas(self)
+        self.controls = Controls(self._internal)
+        self.control_lock = asyncio.Lock()
+        self.notifications = None
+        self.notice_actions = {}
+        self.notification_ids = {}
+        self.pending = set()
+
+    async def close(self):
+        await self.areas.close()
+        for task in self.pending:
+            task.cancel()
+        await asyncio.gather(*self.pending, return_exceptions=True)
+        self._forget_notifications()
+
+    def _internal(self, words):
+        """Called only by a control worker. Route desk commands back to this loop."""
+        request = parse([word for word in words if word != "--json"])
+        if request.method in ("List", "Get", "Set", "Undo", "Why"):
+            raise ControlError("A control cannot call another control.", 1)
+        future = asyncio.run_coroutine_threadsafe(self.dispatch(request), self.loop)
+        try:
+            data = future.result(timeout=20)
+        except TimeoutError as error:
+            future.cancel()
+            raise ControlError("The desktop did not answer in time.", 1) from error
+        if isinstance(data, dict) and data.get("ok") is False:
+            return Result(data.get("code", 1), "", data["message"])
+        text = encode(data) if "--json" in words else describe(request, data)
+        return Result(0, text, "Done")
+
+    async def dispatch(self, request):
+        args = request.args
+        match request.method:
+            case "List" | "Get" | "Set" | "Undo" | "Why":
+                async with self.control_lock:
+                    data = await asyncio.to_thread(local, request, self.controls)
+                if request.method in ("Set", "Undo"):
+                    self.Changed("controls")
+                return data
+            case "State":
+                if args[0] == "controls":
+                    return self.controls.list()
+                return await self.areas.call(args[0])
+            case "Act":
+                area, action, raw = args
+                try:
+                    params = json.loads(raw)
+                except ValueError as error:
+                    raise ControlError("Supply valid JSON for the action.") from error
+                if not isinstance(params, dict):
+                    raise ControlError("Supply an object for the action.")
+                return await self.act(area, action, params)
+            case "Find":
+                return await self.areas.call("find", "search", {"query": args[0]})
+            case "Open":
+                return await self.areas.call("find", "open", {"id": args[0], "action": args[1]})
+            case "Put":
+                return await self.areas.call("terminal", "put", {"line": args[0]})
+            case "Type":
+                return await self.areas.call("typing", "type", {"text": args[0], "terminal": args[1]})
+            case "Toggle":
+                window = args[0]
+                if window not in WINDOWS:
+                    raise ControlError("Unknown window. Use desk ui toggle and a window name.")
+                from .paths import UI
+                if not (UI / "main.qml").is_file():
+                    raise ControlError(f"This comes with M{WINDOWS[window]}.", 4)
+                self.ShowWindow(window)
+                return {"ok": True, "message": "Done"}
+            case _:
+                raise ControlError("Unknown desktop request.")
+
+    async def act(self, area, action, params):
+        if area == "notice":
+            choice = params.get("action")
+            record = self.notice_actions.get(action)
+            if not record or not isinstance(choice, str) or choice not in record[1]:
+                raise ControlError("That notification action is no longer available.")
+            self._discard(action)
+            return await self.areas.call(record[0], "notice", {"id": action, "action": choice})
+        return await self.areas.call(area, action, params)
+
+    async def _reply(self, member, *args):
+        try:
+            return encode(await self.dispatch(Request(member, args, 2)))
+        except ControlError as error:
+            raise _error(error) from error
+        except Exception as error:
+            log.exception("Failed to answer %s", member)
+            raise DBusError(f"{BUS}.Error.Failed", "The request failed. Check the desktop service log.") from error
+
+    @method()
+    async def List(self, words: "s") -> "s":
+        return await self._reply("List", words)
+
+    @method()
+    async def Get(self, id: "s") -> "s":
+        return await self._reply("Get", id)
+
+    @method()
+    async def Set(self, id: "s", value: "s") -> "s":
+        return await self._reply("Set", id, value)
+
+    @method()
+    async def Undo(self) -> "s":
+        return await self._reply("Undo")
+
+    @method()
+    async def Why(self, id: "s") -> "s":
+        return await self._reply("Why", id)
+
+    @method()
+    async def Find(self, query: "s") -> "s":
+        return await self._reply("Find", query)
+
+    @method()
+    async def Open(self, id: "s", action: "s") -> "s":
+        return await self._reply("Open", id, action)
+
+    @method()
+    async def Put(self, line: "s") -> "s":
+        return await self._reply("Put", line)
+
+    @method()
+    async def Type(self, text: "s", terminal: "b") -> "s":
+        return await self._reply("Type", text, terminal)
+
+    @method()
+    async def State(self, area: "s") -> "s":
+        return await self._reply("State", area)
+
+    @method()
+    async def Act(self, area: "s", action: "s", args: "s") -> "s":
+        return await self._reply("Act", area, action, args)
+
+    @method()
+    async def Toggle(self, window: "s"):
+        await self._reply("Toggle", window)
+
+    @signal()
+    def Changed(self, area) -> "s":
+        return area
+
+    @signal()
+    def Notice(self, payload) -> "s":
+        return payload
+
+    @signal()
+    def ShowWindow(self, window) -> "s":
+        return window
+
+    def _discard(self, key):
+        self.notice_actions.pop(key, None)
+        for number, owner in list(self.notification_ids.items()):
+            if owner == key:
+                del self.notification_ids[number]
+
+    def _closed(self, number, reason):
+        key = self.notification_ids.pop(number, None)
+        if key:
+            self._discard(key)
+
+    def _clicked(self, number, action):
+        key = self.notification_ids.get(number)
+        if not key or action not in self.notice_actions[key][1]:
+            return
+        # A close signal often follows the click in the same event-loop turn.
+        self.notification_ids.pop(number)
+        task = self.loop.create_task(self._respond(key, action))
+        self.pending.add(task)
+        task.add_done_callback(self.pending.discard)
+
+    async def _respond(self, key, action):
+        try:
+            await self.act("notice", key, {"action": action})
+        except ControlError as error:
+            log.warning("Notification action failed: %s", error)
+
+    def _forget_notifications(self):
+        if self.notifications:
+            self.notifications.off_action_invoked(self._clicked)
+            self.notifications.off_notification_closed(self._closed)
+            self.notifications = None
+
+    async def notice(self, area, title, text, actions=()):
+        """Send one notice through both channels, sharing single-use action identifiers."""
+        key = uuid4().hex
+        buttons = [{"id": a["id"], "title": a["title"]} for a in actions]
+        if buttons:
+            while len(self.notice_actions) >= 128:
+                self._discard(next(iter(self.notice_actions)))
+            self.notice_actions[key] = (area, {button["id"] for button in buttons})
+        self.Notice(encode(dict(id=key, area=area, title=title, text=text, actions=buttons)))
+        try:
+            async with asyncio.timeout(5):
+                if self.notifications is None:
+                    path = "/org/freedesktop/Notifications"
+                    info = await self.bus.introspect(_NOTIFICATIONS, path)
+                    if self.notifications is None:
+                        proxy = self.bus.get_proxy_object(_NOTIFICATIONS, path, info)
+                        self.notifications = proxy.get_interface(_NOTIFICATIONS)
+                        self.notifications.on_action_invoked(self._clicked)
+                        self.notifications.on_notification_closed(self._closed)
+                flat = [field for button in buttons for field in (button["id"], button["title"])]
+                number = await self.notifications.call_notify("Tiger Shell", 0, "", title, text, flat, {}, -1)
+                if key in self.notice_actions:
+                    self.notification_ids[number] = key
+        except Exception:
+            self._forget_notifications()
+            log.warning("Plasma notifications are unavailable", exc_info=True)
+        return key
