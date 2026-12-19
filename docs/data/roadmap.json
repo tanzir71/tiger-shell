@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:15Z",
+ "updated": "2026-12-19T15:20Z",
  "milestones": [
   {
    "id": "M0",
@@ -450,11 +450,11 @@
      "feature": [
       "connections"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Choose which Wi-Fi networks and paired devices reconnect, check a new router and keep a hotspot as a spare",
+     "started": "2026-12-19T15:16Z",
+     "finished": "2026-12-19T15:20Z",
+     "by": "codex"
     }
    ]
   },
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:20Z",
+   "id": "M4-08",
+   "state": "done",
+   "text": "Choose which Wi-Fi networks and paired devices reconnect, check a new router and keep a hotspot as a spare",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T15:15Z",
    "id": "M4-07",

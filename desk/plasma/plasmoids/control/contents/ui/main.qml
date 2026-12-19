@@ -79,7 +79,7 @@ PlasmoidItem {
         desk.call("Set", [key, value], function(data) {
             root.writing = false
             root.message = data.message
-            if (data.ok && (key.startsWith("power.") || key === "stick.backup")) root.expanded = false
+            if (data.ok && (key.startsWith("power.") || key === "stick.backup" || key === "networks.panel")) root.expanded = false
             else root.refresh()
         })
     }
@@ -223,10 +223,13 @@ PlasmoidItem {
                 }
             }
             Group {
-                Label {
-                    Layout.fillWidth: true
-                    text: root.panel.controls["wifi.cards"]?.title || "Wi-Fi cards"
-                    TapHandler { onLongPressed: if (root.panel.xray) root.showCommand("wifi.cards", "") }
+                RowLayout {
+                    Label {
+                        Layout.fillWidth: true
+                        text: root.panel.controls["wifi.cards"]?.title || "Wi-Fi cards"
+                        TapHandler { onLongPressed: if (root.panel.xray) root.showCommand("wifi.cards", "") }
+                    }
+                    Control { key: "networks.panel" }
                 }
                 Label {
                     Layout.fillWidth: true

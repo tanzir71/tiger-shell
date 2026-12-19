@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 31 of 65 built
+## The desk: 32 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -58,7 +58,7 @@ Four themes, the bar, the dock, window buttons, login and wallpaper.
 | M3-06 A wallpaper from your own stick | Built | Weave a wallpaper from this stick and keep it at the size of your screen |
 | M3-07 One switch repaints everything | Built | Change the whole desk with one command and choose separately whether to update the login screen |
 
-### M4 Every day (7 of 8)
+### M4 Every day (8 of 8)
 
 What you touch all day.
 
@@ -71,7 +71,7 @@ What you touch all day.
 | M4-05 Clipboard in the bar | Built | Search, pin and paste text from the clipboard on each workspace |
 | M4-06 One key arranges the windows | Built | Arrange windows with Meta and Enter, press again to put them back, and find all twelve shortcuts in the manual |
 | M4-07 Capture | Built | Capture a window, record an area or copy English and Bangla words from the screen |
-| M4-08 Connections that come back | Planned |  |
+| M4-08 Connections that come back | Built | Choose which Wi-Fi networks and paired devices reconnect, check a new router and keep a hotspot as a spare |
 
 ### M5 Learning (0 of 6)
 
@@ -154,7 +154,7 @@ Nothing was tested on the way here. All of it happens now.
 - **X-ray inside every real menu** (L09). Today it opens beside the menu. Inside it means changing other people's apps.
 - **Browse the desk from the phone** (L10). Today files are sent. Looking through folders needs a secure file service on the desk.
 
-## Phone app: 6 of 23 built
+## Phone app: 7 of 23 built
 
 ### A1 Pairing (5 of 5)
 
@@ -168,14 +168,14 @@ Find the desk, check the code, stay connected.
 | A1-04 Link over Bluetooth | Built | Bluetooth RFCOMM link with automatic Wi-Fi priority, 5-second packet queue, and 20 MB Wi-Fi threshold |
 | A1-05 Stay connected | Built | Foreground connectedDevice service with 10-minute idle stop, companion presence, opt-in boot start, and battery guidance |
 
-### A2 Trackpad and typing (1 of 4)
+### A2 Trackpad and typing (2 of 4)
 
 Control the desk from the sofa.
 
 | Item | State | Note |
 |---|---|---|
 | A2-01 Trackpad | Built | Multi-touch trackpad with acceleration, 60 Hz batching, scroll inertia, right scroll strip, and settings |
-| A2-02 Type a finished sentence | Planned |  |
+| A2-02 Type a finished sentence | Built | Finished-text typing with native keyboard, Terminal switch, Undo, and in-memory history with pinning |
 | A2-03 Keys you don't have on a phone | Planned |  |
 | A2-04 Works before the desk is awake | Planned |  |
 

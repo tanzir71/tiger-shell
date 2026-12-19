@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQml as Qml
 import QtQuick.Layouts
 import QtQuick.Controls.Basic as C
 import org.kde.layershell 1.0 as LayerShell
@@ -47,7 +48,7 @@ Kit.Panel {
         })
     }
     Component.onCompleted: refresh()
-    Connections {
+    Qml.Connections {
         target: desk
         function onChanged(area) {
             if (area === "xray" || (root.visible && area === "front")) root.refresh()

@@ -1,9 +1,55 @@
-"""Resolve a saved VPN for the panel without reading any connection secrets."""
+"""Bind automatic Wi-Fi connections to previously approved routers."""
 import asyncio
+from copy import deepcopy
+import html
+import json
+from time import time
 
-from .. import settings
+from dbus_fast import BusType, Message, MessageType
+from dbus_fast.aio import MessageBus
+
+from .. import connections as net, paths, settings
 from ..controls import ControlError
+from ..portal import _call, require_unlocked
 from ..run import run
+from . import stick
+
+_FILE = paths.STATE / "networks.json"
+_host = _bus = _prefs = _previous = None
+_lock = asyncio.Lock()
+_dirty = asyncio.Event()
+_asked = set()
+_attempted = set()
+_connected = set()
+_notices = {}
+_snapshot = None
+
+
+def bind(host):
+    global _host
+    _host = host
+
+
+def _temporary():
+    session = stick.state()
+    return session["live"] and not session["saved"]
+
+
+def _load():
+    if _temporary() or not _FILE.is_file():
+        return {"wifi": {}, "devices": {}}
+    data = json.loads(_FILE.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not all(isinstance(data.get(key), dict) for key in ("wifi", "devices")):
+        raise ValueError("Check networks.json.")
+    return data
+
+
+def _save(data):
+    global _prefs
+    if data != _prefs:
+        if not _temporary():
+            settings.write_private(_FILE, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+        _prefs = data
 
 
 def vpn():
@@ -21,23 +67,284 @@ def vpn():
     active = [p for p in profiles if p["active"]]
     if len(active) == 1:
         return active[0]
-    selected = settings.read().get("networks", {}).get("vpn")
+    selected = (_prefs if _prefs is not None else _load()).get("vpn")
     for profile in profiles:
         if profile["uuid"] == selected:
             return profile
     raise ControlError("Choose a VPN in Connections first." if profiles else "Save a VPN in NetworkManager first.", 4)
 
 
+def _new(profile):
+    router = profile["current"] or profile["pinned"]
+    return {"routers": [router] if router else [], "auto": profile["auto"],
+            "ssid": profile["ssid"].hex(), "priority": profile["priority"]}
+
+
+def _best(profile, record):
+    known = record["routers"]
+    if profile["current"] in known:
+        return profile["current"]
+    available = [addr for addr in known if addr in profile["nearby"]]
+    if available:
+        return max(available, key=profile["nearby"].get)
+    return known[-1] if known else ""
+
+
+def _unknown(profile, record):
+    if profile["active"] or any(r in profile["nearby"] for r in record["routers"]):
+        return ""
+    return max(profile["nearby"], key=profile["nearby"].get, default="")
+
+
+async def _apply(profile, record, spare):
+    router = _best(profile, record)
+    priority = -999 if spare else record["priority"]
+    await net.modify(profile, router, bool(router and record["auto"]), priority, temporary=_temporary())
+
+
+async def _warn(profile, router):
+    pair = (profile["id"], router)
+    if pair in _asked:
+        return
+    _asked.add(pair)
+    text = f"{html.escape(profile['name'])} is using a different router ({router}). Connect only if you recognize it."
+    key = await _host.notice("networks", "Same Wi-Fi name, different router", text,
+                             [{"id": "connect", "title": "Connect"}, {"id": "skip", "title": "Not now"}])
+    while len(_notices) >= 64:
+        _notices.pop(next(iter(_notices)))
+    _notices[key] = pair
+
+
+async def _load_live():
+    global _prefs
+    if not _bus or not _bus.connected:
+        raise ControlError("Wait for the desktop connection service to start.", 4)
+    if _prefs is None:
+        _prefs = _load()
+    errors = []
+    available = True
+    try:
+        profiles = await net.profiles(_bus, _temporary())
+    except (ControlError, TimeoutError):
+        profiles = []
+        available = False
+        errors.append("Open NetworkManager to check Wi-Fi.")
+    try:
+        devices = await net.bluetooth(_bus)
+    except (ControlError, TimeoutError):
+        devices = []
+        errors.append("Bluetooth is unavailable.")
+    return profiles, devices, errors, available
+
+
+async def _refresh():
+    global _previous, _snapshot
+    profiles, devices, errors, available = await _load_live()
+    session = stick.state()
+    temporary = session["live"] and not session["saved"]
+    data = deepcopy(_prefs)
+    wifi, vpns, paired = [], [], []
+    visible = set()
+    seen = set(_previous or ())
+    for profile in profiles:
+        uid = profile["id"]
+        if profile["kind"] == "vpn":
+            vpns.append({"id": uid, "name": profile["name"], "active": profile["active"],
+                         "selected": data.get("vpn") == uid})
+            continue
+        seen.add(uid)
+        record = data["wifi"].get(uid)
+        if record and record["ssid"] != profile["ssid"].hex():
+            del data["wifi"][uid]
+            if data.get("spare") == uid:
+                del data["spare"]
+            record = None
+        # Existing installed-system profiles stay under Plasma until explicitly adopted.
+        if not record and (session["live"] or _previous is not None and uid not in _previous):
+            record = _new(profile)
+            data["wifi"][uid] = record
+        spare = uid == data.get("spare")
+        unknown = ""
+        problem = ""
+        if record:
+            try:
+                if not record["routers"] and profile["current"]:
+                    # A newly saved profile can appear before the first join completes.
+                    record["routers"].append(profile["current"])
+                await _apply(profile, record, spare)
+                unknown = _unknown(profile, record)
+                if unknown:
+                    visible.add((uid, unknown))
+                    if record["auto"]:
+                        await _warn(profile, unknown)
+            except ControlError as error:
+                problem = str(error)
+        wifi.append({"id": uid, "name": profile["name"], "active": profile["active"],
+                     "last": profile["last"], "managed": bool(record), "unknown": unknown,
+                     "auto": bool(record and record["auto"]), "spare": spare,
+                     "inRange": bool(profile["nearby"]), "error": problem})
+    if available:
+        # A profile can disappear briefly while NetworkManager restarts or
+        # permissions change. Its return is not consent to manage it.
+        _previous = seen
+        _asked.intersection_update(visible)
+    powered = set()
+    for device in devices:
+        uid = device["id"]
+        prefs = data["devices"].setdefault(uid, {"auto": False, "last": 0})
+        if device["powered"]:
+            powered.add(uid)
+        if device["active"]:
+            if uid not in _connected:
+                prefs["last"] = int(time())
+            _attempted.add(uid)
+        elif device["powered"] and prefs["auto"] and uid not in _attempted:
+            _attempted.add(uid)
+            try:
+                await _call(_bus, net.BLUEZ, device["path"], net.DEVICE, "Connect")
+            except (ControlError, TimeoutError):
+                errors.append("Check that the paired device is awake and nearby.")
+        paired.append({"id": uid, "kind": device["kind"], "name": device["name"],
+                       "active": device["active"], "auto": prefs["auto"], "last": net.last_used(prefs["last"])})
+    _attempted.intersection_update(powered)
+    _connected.clear()
+    _connected.update(d["id"] for d in devices if d["active"])
+    _save(data)
+    summary = [f"{row['name']}: {'Connected' if row['active'] else row['last']}" for row in wifi + paired]
+    _snapshot = {"wifi": wifi, "devices": paired, "vpns": vpns, "temporary": temporary,
+                 "errors": errors, "text": "\n".join(summary + errors) or "No saved connections."}
+    return _snapshot
+
+
 async def state():
-    return {"vpn": await asyncio.to_thread(vpn)}
+    async with _lock:
+        try:
+            return _snapshot or await _refresh()
+        except (KeyError, TypeError, OSError, ValueError) as error:
+            raise ControlError("Check networks.json and your desktop permissions.", 1) from error
+
+
+async def _change(action, args):
+    if action == "notice":
+        key = args.get("id")
+        pair = _notices.pop(key, None) if isinstance(key, str) else None
+        if not pair or args.get("action") not in ("connect", "skip"):
+            raise ControlError("This router notice has expired.")
+        if args["action"] == "skip":
+            return
+        action, args = "connect", {"id": pair[0], "router": pair[1]}
+    uid = args.get("id")
+    if not isinstance(uid, str):
+        raise ControlError("Choose a saved connection.")
+    await require_unlocked(_host.bus)
+    profiles, devices, _, _ = await _load_live()
+    data = deepcopy(_prefs)
+    value = args.get("enabled")
+    if action in {"auto", "bluetooth", "spare"} and type(value) is not bool:
+        raise ControlError("Choose on or off.")
+    if action == "bluetooth":
+        if not any(d["id"] == uid for d in devices):
+            raise ControlError("Pair the device with this computer first.")
+        prefs = data["devices"].setdefault(uid, {"last": 0})
+        prefs["auto"] = value
+        _attempted.discard(uid)
+        _save(data)
+        return
+    profile = next((p for p in profiles if p["id"] == uid), None)
+    if not profile:
+        raise ControlError("Check the saved connections in Plasma.")
+    if action == "selectVpn" and profile["kind"] == "vpn":
+        data["vpn"] = uid
+        _save(data)
+        return
+    if profile["kind"] != "wifi":
+        raise ControlError("Choose a saved Wi-Fi network.")
+    record = data["wifi"].setdefault(uid, _new(profile))
+    if record["ssid"] != profile["ssid"].hex():
+        raise ControlError("The network changed. Reopen Connections.")
+    if action == "connect":
+        router = args.get("router")
+        if not router or router != _unknown(profile, record):
+            raise ControlError("The router changed. Check the network name and address again.")
+        previous = profile["pinned"], profile["auto"], profile["priority"]
+        await net.modify(profile, router, False, profile["priority"], temporary=_temporary())
+        try:
+            await net.connect(profile, router)
+        except ControlError:
+            await net.modify(profile, *previous, temporary=_temporary())
+            raise
+        record["routers"].append(router)
+        profile["current"] = router
+    elif action == "auto":
+        record["auto"] = value
+        if not value and data.get("spare") == uid:
+            del data["spare"]
+    elif action == "spare":
+        old = data.get("spare")
+        if value:
+            if old and old != uid:
+                prior = next((p for p in profiles if p["id"] == old), None)
+                if prior and old in data["wifi"]:
+                    await _apply(prior, data["wifi"][old], False)
+            data["spare"] = uid
+            record["auto"] = True
+        elif uid == old:
+            del data["spare"]
+    else:
+        raise ControlError("Choose a connection action.")
+    await _apply(profile, record, uid == data.get("spare"))
+    _save(data)
 
 
 async def act(action, args):
-    if action != "vpn" or args:
-        raise ControlError("Choose a saved VPN.")
-    return await asyncio.to_thread(vpn)
+    async with _lock:
+        try:
+            if action == "vpn" and not args:
+                return await asyncio.to_thread(vpn)
+            await _change(action, args)
+            await _refresh()
+            return {"ok": True, "message": "Saved"}
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            raise ControlError("Check the connection and your desktop permissions.", 1) from error
+        except ControlError as error:
+            if action == "notice":
+                await _host.notice("networks", "Could not connect", str(error))
+            raise
 
 
 async def watch():
-    # The panel asks for the current profile when it opens.
-    await asyncio.Future()
+    global _bus
+    _bus = await MessageBus(bus_type=BusType.SYSTEM).connect()
+
+    def changed(message):
+        if message.message_type != MessageType.SIGNAL:
+            return
+        if message.member in {"InterfacesAdded", "InterfacesRemoved", "Updated", "StateChanged",
+                              "AccessPointAdded", "AccessPointRemoved", "NameOwnerChanged"}:
+            _dirty.set()
+        elif message.member == "PropertiesChanged" and len(message.body) == 3:
+            keys = {"Connected", "Paired", "Powered", "Blocked", "ActiveAccessPoint", "ActiveConnections",
+                    "Ssid", "HwAddress", "Unsaved", "Flags", "Alias"}
+            if keys.intersection(message.body[1]):
+                _dirty.set()
+
+    _bus.add_message_handler(changed)
+    try:
+        for name in (net.NM, net.BLUEZ):
+            for rule in (f"type='signal',sender='{name}'",
+                         f"type='signal',interface='org.freedesktop.DBus',member='NameOwnerChanged',arg0='{name}'"):
+                await _bus.call(Message(destination="org.freedesktop.DBus", path="/org/freedesktop/DBus",
+                                        interface="org.freedesktop.DBus", member="AddMatch", signature="s", body=[rule]))
+        _dirty.set()
+        while True:
+            await _dirty.wait()
+            await asyncio.sleep(.35)  # Group the signals from one profile save.
+            _dirty.clear()
+            async with _lock:
+                try:
+                    await _refresh()
+                except (ControlError, OSError, ValueError, KeyError, TypeError):
+                    continue
+            _host.Changed("networks")
+    finally:
+        _bus.disconnect()

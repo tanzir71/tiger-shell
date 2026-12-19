@@ -86,6 +86,8 @@ Every command takes `--json`. Output for people by default. Exit codes: 0 done, 
 
 The KWin script `io.github.tanzir71.tigershell.arrange` registers `Tiger Shell Arrange` on `Meta+Return` (Enter). Its snapshots stay in memory, one per output, desktop and activity. `plasma/config/shortcuts.json` maps each key to its KGlobalAccel component and action. `desk setup` and the first login marked by `shortcuts-first-login` under the configuration folder apply those bindings. `shortcuts.json` under the state folder remembers displaced keys for `desk setup --undo`.
 
+`networks.panel` opens Connections. `State("networks")` returns `wifi`, `devices`, `vpns`, `temporary`, `errors` and `text`. `Act("networks", action, args)` accepts `auto`, `spare` and `bluetooth` with `id` and boolean `enabled`, `connect` with `id` and the displayed `router`, and `selectVpn` with `id`. The state file `networks.json` remembers router addresses and preferences by connection UUID, and Bluetooth reconnect choices by adapter/device pair. Passwords and pairing keys stay with NetworkManager and BlueZ. A temporary live session keeps desk choices in memory.
+
 ## The service, over D-Bus
 
 Interface `io.github.tanzir71.TigerShell.Desk`. Anything richer than a word is a JSON string, so QML stays simple.

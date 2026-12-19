@@ -10,7 +10,7 @@ from . import stick
 _host = None
 _TILES = ("wifi", "bluetooth", "vpn", "sound.mic")
 _RANGES = ("screen.brightness", "sound.volume")
-_BUTTONS = ("wifi.normal", "stick.space", "stick.backup", "power.lock", "power.sleep", "power.off")
+_BUTTONS = ("wifi.normal", "networks.panel", "stick.space", "stick.backup", "power.lock", "power.sleep", "power.off")
 
 
 def bind(host):

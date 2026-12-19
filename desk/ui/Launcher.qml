@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQml as Qml
 import QtQuick.Controls.Basic as C
 import QtQuick.Layouts
 import org.kde.layershell 1.0 as LayerShell
@@ -72,7 +73,7 @@ Kit.Panel {
         if (button) button.forceActiveFocus(Qt.TabFocusReason)
         else query.forceActiveFocus(Qt.TabFocusReason)
     }
-    Connections {
+    Qml.Connections {
         target: desk
         function onChanged(area) {
             if (root.visible && area === "find") root.search()

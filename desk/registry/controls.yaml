@@ -204,6 +204,14 @@
   explain: Rings a paired phone at full volume, even when it is silent.
   touches: Your phone
   admin: false
+- id: networks.panel
+  title: Connections
+  words: [networks, hotspot, bluetooth, reconnect]
+  kind: action
+  set: "desk ui toggle connections"
+  explain: Choose which saved networks and devices come back by themselves.
+  touches: Nothing until you choose a connection
+  admin: false
 - id: networks.forget
   title: Forget this network
   words: [remove wifi, delete password]

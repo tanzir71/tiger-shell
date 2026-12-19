@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQml as Qml
 import QtQuick.Layouts
 import org.kde.layershell 1.0 as LayerShell
 import "kit" as Kit
@@ -60,7 +61,7 @@ Kit.Panel {
     }
     Component.onCompleted: refresh()
     onVisibleChanged: if (visible) refresh()
-    Connections {
+    Qml.Connections {
         target: desk
         function onChanged(area) {
             if (area === "capture" && root.visible) root.refresh()

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQml as Qml
 import QtQuick.Effects
 import QtQuick.Controls.Basic as Controls
 import QtQuick.Layouts
@@ -43,7 +44,7 @@ Kit.Window {
         })
     }
     onVisibleChanged: if (visible) refresh()
-    Connections {
+    Qml.Connections {
         target: desk
         function onChanged(area) {
             if (area === "look" && root.visible) root.refresh()
