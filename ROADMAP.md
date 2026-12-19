@@ -38,7 +38,7 @@ The parts under the desk that everything else uses.
 | Item | State | Note |
 |---|---|---|
 | M2-01 Project layout and installer | Tested | Installed and removed on a systemd Kali guest; system files gone after uninstall |
-| M2-02 One list of settings and commands | Built | Desktop controls share one list, with undo, battery status, quiet mode and night light |
+| M2-02 One list of settings and commands | Tested | Every control dispatched with undo; Wi-Fi-free switches toggled and restored in Plasma 6.7.4 |
 | M2-03 The desk command | Built | Use desk to find, explain and change settings from the terminal |
 | M2-04 The background service | Built | The session service connects desk commands, change notices and notification buttons |
 | M2-05 Commands land in the terminal, never run | Built | Place a line at an idle terminal prompt and read it before pressing Enter |

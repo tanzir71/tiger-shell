@@ -176,8 +176,8 @@
      "feature": [
       "xray"
      ],
-     "status": "done",
-     "note": "Desktop controls share one list, with undo, battery status, quiet mode and night light",
+     "status": "tested",
+     "note": "Every control dispatched with undo; Wi-Fi-free switches toggled and restored in Plasma 6.7.4",
      "started": "2026-12-19T14:19Z",
      "finished": "2026-12-19T14:20Z",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T18:27Z",
+   "id": "M2-02",
+   "state": "tested",
+   "text": "Every control dispatched with undo; Wi-Fi-free switches toggled and restored in Plasma 6.7.4",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T18:27Z",
    "id": "M2-01",
