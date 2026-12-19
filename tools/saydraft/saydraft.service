@@ -1,0 +1,19 @@
+[Unit]
+Description=Recognise speech on this computer
+Requires=saydraft.socket
+After=saydraft.socket
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/saydraft/worker
+StandardInput=socket
+StandardOutput=null
+StandardError=journal
+UMask=0077
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+LimitCORE=0
+Environment=HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 DO_NOT_TRACK=1
+TimeoutStopSec=5

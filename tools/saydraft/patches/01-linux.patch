@@ -1,0 +1,23 @@
+diff --git a/saydraft/main.py b/saydraft/main.py
+--- a/saydraft/main.py
++++ b/saydraft/main.py
+@@ -7,4 +7,9 @@
+     """Run Saydraft."""
+     import sys
+-
++    if sys.platform == "linux":
++        # Select the entire platform adapter before importing Windows startup,
++        # UI Automation, keyboard hooks, meeting capture or firewall helpers.
++        from .linux import main as desktop_main
++        return desktop_main(sys.argv[1:])
++
+     # Explicit support diagnostic bypasses migration, singleton, audio, hooks,
+diff --git a/requirements.txt b/requirements.txt
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -10,3 +10,4 @@
+ Metaphone==0.6
+ comtypes==1.4.16; sys_platform == "win32"
+-pyinstaller==6.22.3
++pyinstaller==6.22.3; sys_platform == "win32"
++dbus-fast==5.2.0; sys_platform == "linux"

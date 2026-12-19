@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /opt/saydraft/bin/python3 -I -B -m saydraft "$@"

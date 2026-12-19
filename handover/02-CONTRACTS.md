@@ -210,6 +210,10 @@ The learn package installs `desk/practice/practice-session` as `/usr/lib/tigersh
 
 `ingle` opens `com.tanziro.ingle`. Each open page has an in-memory background timer. The selected page, visible page and apps with `keep_awake` are exempt. After 600 seconds Ingle uses its usual sleep action. Selecting a sleeping app wakes it.
 
+`saydraft type FILE` checks `State("front")` before and after recognition and sends the result to `Type`. Only mono, signed 16-bit, 16 kHz WAV up to 120 seconds is supported. Linux uses the desk for keys and recording. Meeting capture is off. `/opt/saydraft` is a Python 3.13 virtual environment. The command starts `saydraft.socket` on demand. Its private `%t/saydraft.sock` accepts audio bytes until EOF and returns UTF-8 JSON with `text` or `error`. The `saydraft.service` worker has no IP access, keeps the model warm for two idle minutes and never writes recordings or transcripts.
+
+`tools/saydraft/model.sh small` builds the image's `saydraft-model-small` (multilingual Whisper Base). Optional `medium` and `large` packages use Whisper Small and Medium. Each installs in `/usr/share/saydraft/models/SIZE`. Only the package builder downloads weights, verifying all four files. The worker chooses the largest installed size at startup.
+
 ## Loadout: one TOML file
 
 ```toml

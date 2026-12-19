@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T16:14Z",
+ "updated": "2026-12-19T16:18Z",
  "milestones": [
   {
    "id": "M0",
@@ -590,11 +590,11 @@
      "feature": [
       "reports"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Package SayDraft for offline Bangla and English speech with a local model and an isolated Linux worker",
+     "started": "2026-12-19T16:14Z",
+     "finished": "2026-12-19T16:18Z",
+     "by": "codex"
     },
     {
      "id": "M6-04",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T16:18Z",
+   "id": "M6-03",
+   "state": "done",
+   "text": "Package SayDraft for offline Bangla and English speech with a local model and an isolated Linux worker",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T16:14Z",
    "id": "M6-02",
