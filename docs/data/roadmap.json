@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:14Z",
+ "updated": "2026-12-19T14:17Z",
  "milestones": [
   {
    "id": "M0",
@@ -143,11 +143,11 @@
      "summary": "Share image, icons, a page for wrong addresses, a site map.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Shared links now show a desk preview and broken links lead back to the site",
+     "started": "2026-12-19T14:15Z",
+     "finished": "2026-12-19T14:17Z",
+     "by": "codex"
     }
    ]
   },
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:17Z",
+   "id": "M1-09",
+   "state": "done",
+   "text": "Shared links now show a desk preview and broken links lead back to the site",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:14Z",
    "id": "M1-08",

@@ -139,7 +139,9 @@ h3 { font: var(--h3); letter-spacing: var(--h3-track); }
 /* Leave the text on its baseline while enlarging the area that takes a tap. */
 .brand, .nav .menu, .nav ul a, .footer li a, .log a, .story > a, .skip { min-height: 40px; }
 .nav ul a, .footer li a, .log a, .story > a { display: inline-flex; align-items: center; }
-.footer ul { gap: 0 20px; }
+.footer ul { gap: 0 16px; }
+.footer .wrap > div { flex: 1 1 440px; }
+.footer .wrap ul { flex: 0 1 auto; }
 .footer .wrap { gap: 28px 40px; }
 .nav .menu { height: 40px; }
 @media (max-width: 1100px) {
@@ -147,6 +149,9 @@ h3 { font: var(--h3); letter-spacing: var(--h3-track); }
   .contents { gap: 0; }
   .contents a { display: flex; align-items: center; min-height: 40px; }
   p .link, li .link { display: inline-flex; align-items: center; min-height: 40px; max-width: 100%; }
+}
+@media (max-width: 960px) {
+  .footer .wrap > div { flex: none; }
 }
 @media (max-width: 860px) {
   .nav ul { gap: 0; }

@@ -100,8 +100,28 @@ def page(where, title, summary):
     stamp()
 
 
+class SiteHandler(http.server.SimpleHTTPRequestHandler):
+    """Serve both local links and the project paths used on the GitHub Pages error page."""
+    def translate_path(self, path):
+        if path.startswith("/tiger-shell/"):
+            path = path[len("/tiger-shell"):]
+        return super().translate_path(path)
+
+    def send_error(self, code, message=None, explain=None):
+        if code != 404:
+            return super().send_error(code, message, explain)
+        with open(os.path.join(DOCS, "404.html"), "rb") as f:
+            body = f.read()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+
 def serve():
-    h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=DOCS)
+    h = functools.partial(SiteHandler, directory=DOCS)
     print("http://localhost:4173  (Ctrl C to stop)")
     http.server.ThreadingHTTPServer(("127.0.0.1", 4173), h).serve_forever()
 
