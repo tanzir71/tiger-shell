@@ -88,10 +88,16 @@ def test_shell_hook_keeps_later_edits(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("line", ["", " ", "one\ntwo", "one\rtwo", "a\u2028b", "a\u2029b",
-                                  "a\0b", "a\033b", "a\tb", "a\ud800b"])
+                                  "a\0b", "a\033b", "a\tb", "a\ud800b", "ls \u202e#gpj.txt",
+                                  "echo \u2066safe\u2069", "a\u200fb", "a\u061cb", "x" * 4097])
 def test_terminal_rejects_controls(line):
     with pytest.raises(ControlError, match="one line"):
         terminal.put(line)
+
+
+def test_terminal_keeps_bangla_joiners():
+    """Bangla needs the zero-width joiner and non-joiner to write some conjuncts."""
+    assert not {"\u200c", "\u200d"} & terminal.BIDI
 
 
 def test_session_client_without_service():
@@ -204,8 +210,39 @@ def test_review_and_grouped_undo(tmp_path, engine):
     {"dock": {"apps": ["files", "files"]}}, {"controls": {"sound.volume": "-50"}},
     {"arrivals": {"rules": [{"when": "a file", "lands": "phone", "do": "delete"}]}},
     {"arrivals": {"rules": [{"when": "a file", "lands": "phone", "do": "ask me"}] * 2}},
+    {"look": {"theme": "../../etc/passwd"}}, {"look": {"wallpaper": "/home/someone/picture.png"}},
+    {"learned": {"../../progress": 1}}, {"keys": {"launcher": "Meta+Space; rm -rf ~"}},
+    {"controls": {"wifi": True}}, {"dock": {"apps": "files"}}, {"tiger_shell": True}, {"tiger_shell": 2},
 ])
 def test_loadout_boundaries(engine, bad):
     from tigershell.loadout import validate
     with pytest.raises(ControlError):
         validate({"tiger_shell": 1, **bad}, engine.controls)
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux file flags")
+def test_loadout_files(tmp_path, engine):
+    """A loadout from someone else is read only if it is a small ordinary file, and saving never replaces one."""
+    from tigershell import loadout
+    good = tmp_path / "good.toml"
+    good.write_text("tiger_shell = 1\n")
+    link = tmp_path / "link.toml"
+    link.symlink_to(good)
+    with pytest.raises(OSError):
+        loadout._read(link)
+    pipe = tmp_path / "pipe.toml"
+    os.mkfifo(pipe)
+    with pytest.raises(ControlError, match="ordinary file"):
+        loadout._read(pipe)
+    big = tmp_path / "big.toml"
+    big.write_text("tiger_shell = 1\n" + "#" * loadout.LIMIT)
+    with pytest.raises(ControlError, match="64 KiB"):
+        loadout._read(big)
+    with pytest.raises(ControlError, match="already exists"):
+        loadout._write(good, "tiger_shell = 1\n")
+    with pytest.raises(ControlError, match="already exists"):
+        loadout._write(link, "tiger_shell = 1\n")
+    assert good.read_text() == "tiger_shell = 1\n"
+    fresh = tmp_path / "fresh.toml"
+    loadout._write(fresh, "tiger_shell = 1\n")
+    assert fresh.stat().st_mode & 0o777 == 0o600

@@ -11,6 +11,7 @@ from .areas import front
 from .controls import ControlError
 from .portal import Keyboard, require_unlocked
 from .run import run
+from .terminal import BIDI
 
 TERMINALS = {"konsole", "org.kde.konsole", "kitty", "alacritty", "xterm", "qterminal"}
 _PRIVATE = {"x-kde-passwordmanagerhint", "application/x-kde-passwordmanagerhint",
@@ -92,7 +93,7 @@ class Typing:
         if not target["pid"] or not target["resourceClass"]:
             raise ControlError("Focus a window first. Check that the Tiger Shell window script is enabled.", 4)
         terminal = terminal or target["resourceClass"].casefold() in TERMINALS
-        if terminal and any(unicodedata.category(c) in ("Cc", "Zl", "Zp") for c in text):
+        if terminal and any(unicodedata.category(c) in ("Cc", "Zl", "Zp") or c in BIDI for c in text):
             raise ControlError("Send one line without control characters to a terminal.")
         await keyboard.start()
         await require_unlocked(keyboard.bus)

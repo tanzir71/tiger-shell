@@ -72,7 +72,7 @@ def run(args: Sequence[str], *, timeout: float = 10, stdin: bytes = b"",
     detail = (process.stderr or b"").decode("utf-8", "replace").strip()
     if process.returncode == 0:
         return Result(0, output, "Done")
-    if argv[0] == "pkexec" and process.returncode in (126, 127):
+    if argv[0] in ("pkexec", "/usr/bin/pkexec") and process.returncode in (126, 127):
         return Result(3, output, "Administrator approval was cancelled or refused.")
     return Result(process.returncode, output, detail or f"{argv[0]} could not finish. Check its settings.")
 

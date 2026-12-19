@@ -52,7 +52,7 @@ def test_dispatch(registry, key):
         if key == "networks.forget":
             assert controls.run.call_args.args[0][-1] == value
         if entry["admin"] and controls.run.called:
-            assert controls.run.call_args.args[0][0] == "pkexec"
+            assert controls.run.call_args.args[0][0] == "/usr/bin/pkexec"
         return
 
     context = {"network": "Home connection"} if key == "networks.address" else {}

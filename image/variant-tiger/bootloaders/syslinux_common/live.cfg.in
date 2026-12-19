@@ -14,7 +14,7 @@ Nothing is saved. Good for a borrowed computer.
         endtext
         linux @LINUX@
         initrd @INITRD@
-        append @APPEND_LIVE@
+        append @APPEND_LIVE@ systemd.swap=no
 label tiger-forensic
         menu label Touch nothing
         text help

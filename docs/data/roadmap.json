@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T23:35Z",
+ "updated": "2026-12-19T23:50Z",
  "milestones": [
   {
    "id": "M0",
@@ -914,10 +914,10 @@
      "summary": "Who can call what, what is stored, what listens.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "Security review started: only KDE Connect listens (TCP and UDP 1716) and no Tiger Shell file is readable by others in a test session. Code review of Type, Put, Set, the admin helpers, the phone and the two private start modes in progress. Also in this save, an M9-04 follow-up: Slate and Ingle now pass the typing test (tests/TYPING.md, tests/type-qa.sh, tests/workspace-shot.py). Next: write tests/SECURITY.md from the review.",
+     "status": "done",
+     "note": "Security review done. Commands placed in Terminal can no longer hide what they do behind invisible direction marks, admin prompts always come from the real pkexec, and the desk notices when another program takes its name. Leave no trace no longer swaps onto the computer's disk. The phone's defaults, DVWA's network and the admin prompts are open as issues 32 to 36.",
      "started": "2026-12-19T23:23Z",
-     "finished": "",
+     "finished": "2026-12-19T23:50Z",
      "by": "claude"
     },
     {
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T23:50Z",
+   "id": "M9-07",
+   "state": "done",
+   "text": "Security review done. Commands placed in Terminal can no longer hide what they do behind invisible direction marks, admin prompts always come from the real pkexec, and the desk notices when another program takes its name. Leave no trace no longer swaps onto the computer's disk. The phone's defaults, DVWA's network and the admin prompts are open as issues 32 to 36.",
+   "by": "claude"
+  },
   {
    "at": "2026-12-19T23:35Z",
    "id": "M9-07",
@@ -1583,13 +1590,6 @@
    "id": "M3-04",
    "state": "done",
    "text": "Dock apps now have matching tiles and clear small icons in light and dark themes",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:38Z",
-   "id": "M3-03",
-   "state": "done",
-   "text": "All four themes now have rounded title bars and window buttons on the right",
    "by": "codex"
   }
  ]

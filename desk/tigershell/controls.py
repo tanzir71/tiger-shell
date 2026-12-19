@@ -245,7 +245,7 @@ class Controls:
                 program = shutil.which(argv[0], path="/usr/sbin:/usr/bin:/sbin:/bin")
                 if not program:
                     raise ControlError(f"{argv[0]} is not available here. Check the installed packages.", 4)
-                argv = ["pkexec", program, *argv[1:]]
+                argv = ["/usr/bin/pkexec", program, *argv[1:]]
             result = run(argv, env={"LC_ALL": "C"})
         if not result.ok:
             code = result.code if result.code in (3, 4) else 1

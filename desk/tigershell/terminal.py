@@ -12,6 +12,10 @@ from . import paths, settings
 from .controls import ControlError
 from .run import launch
 
+# Marks that reorder text, so a line could show one command and hold another. Bangla's joiners stay allowed.
+BIDI = frozenset("\u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069")
+LONGEST = 4096
+
 
 @dataclass(frozen=True)
 class Shell:
@@ -97,8 +101,10 @@ def _select(folder, front_pid, event):
 
 def put(line: str, front_pid: int = 0) -> dict:
     if not isinstance(line, str) or not line.strip() or any(
-            unicodedata.category(c) in {"Cc", "Cs", "Zl", "Zp"} for c in line):
+            unicodedata.category(c) in {"Cc", "Cs", "Zl", "Zp"} or c in BIDI for c in line):
         raise ControlError("Supply one line without control characters or line breaks.")
+    if len(line) > LONGEST:
+        raise ControlError(f"Supply one line of at most {LONGEST} characters.")
     if not hasattr(os, "pidfd_open") or not hasattr(signal, "pidfd_send_signal"):
         raise ControlError("This needs a Linux desktop with a running zsh prompt.", 4)
     import fcntl

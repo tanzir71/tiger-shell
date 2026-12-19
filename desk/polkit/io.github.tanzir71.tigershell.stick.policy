@@ -4,7 +4,7 @@
 <policyconfig>
   <action id="io.github.tanzir71.tigershell.stick">
     <description>Set up or copy encrypted space on this boot stick</description>
-    <message>Administrator approval is needed to inspect this stick and prepare a storage plan.</message>
+    <message>Administrator approval is needed to set up the encrypted space on this boot stick, or to copy it.</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>no</allow_inactive>

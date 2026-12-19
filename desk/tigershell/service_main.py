@@ -21,8 +21,9 @@ async def serve() -> int:
         bus.export(OBJECT, desk)
         owner = await bus.request_name(BUS, NameFlag.DO_NOT_QUEUE)
         if owner != RequestNameReply.PRIMARY_OWNER:
-            logging.info("The desk is already running.")
-            return 0
+            # Fail, so systemd tries again: another program holding the name would receive every desk request.
+            logging.error("Another program holds %s. Trying again shortly.", BUS)
+            return 1
         await desk.areas.start()
         disconnect = asyncio.create_task(bus.wait_for_disconnect())
         stop = asyncio.create_task(stopped.wait())

@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 61 of 65 built
+## The desk: 62 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -125,7 +125,7 @@ Everything above, on one USB stick that starts any PC.
 | M8-06 The manual, offline | Built | Open Help from the tiger menu to search and read all 32 manual pages without a connection. |
 | M8-07 Signed downloads | Built | Prepare signed downloads and a torrent, then show the release only after every public file has been verified. No image is out yet. |
 
-### M9 Test and fix (5 of 9)
+### M9 Test and fix (6 of 9)
 
 Nothing was tested on the way here. All of it happens now.
 
@@ -137,7 +137,7 @@ Nothing was tested on the way here. All of it happens now.
 | M9-04 Bangla and English into every app | Built | Bangla, English and mixed lines now go into Konsole, Kate, Firefox and VS Code whole, from finished speech words and from a Nabbit clip, and the clipboard you had comes back each time. Launcher results also rank closer to the picture: nmap shows for what is on my network. Slate, Ingle, the phone and the microphone get checked on real hardware. |
 | M9-05 Phone and desk together | Paused | Needs hardware: two Android phones (one with our app, one with the official KDE Connect app), a laptop with Wi-Fi and Bluetooth running the stick, a 2 GB file, and a Wi-Fi network that keeps devices apart (a hotel or guest network). Unblock: run the brief's steps on that hardware. In a container only KDE Connect listens (TCP and UDP 1716, see tests/MEMORY.md and the M9-07 notes), and the desk's phone rules pass their tests. |
 | M9-06 Memory and battery | Built | Measured the desk at rest: the service holds 43 MB and the window host 111 MB after every window has been opened, both inside their limits, and neither does anything while you are idle. A full day on a 4 GB laptop and the start-up time from USB sticks are measured on real hardware; tests/MEMORY.md says how. |
-| M9-07 Security review | Building now | Security review started: only KDE Connect listens (TCP and UDP 1716) and no Tiger Shell file is readable by others in a test session. Code review of Type, Put, Set, the admin helpers, the phone and the two private start modes in progress. Also in this save, an M9-04 follow-up: Slate and Ingle now pass the typing test (tests/TYPING.md, tests/type-qa.sh, tests/workspace-shot.py). Next: write tests/SECURITY.md from the review. |
+| M9-07 Security review | Built | Security review done. Commands placed in Terminal can no longer hide what they do behind invisible direction marks, admin prompts always come from the real pkexec, and the desk notices when another program takes its name. Leave no trace no longer swaps onto the computer's disk. The phone's defaults, DVWA's network and the admin prompts are open as issues 32 to 36. |
 | M9-08 Three real computers | Planned |  |
 | M9-09 The first build | Planned |  |
 

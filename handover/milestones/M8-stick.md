@@ -29,8 +29,8 @@ Files: `image/variant-tiger/bootloaders/grub-pc/{grub.cfg,theme/}`, `image/varia
 | Name | Line under it | Boot options |
 |---|---|---|
 | My desk | Opens your saved work. Asks for your passphrase | `persistent=cryptsetup persistence-encryption=luks persistence` |
-| Leave no trace | Nothing is saved. Good for a borrowed computer | none |
-| Touch nothing | Never opens this computer's own drives | `noswap noautomount` |
+| Leave no trace | Nothing is saved. Good for a borrowed computer | `systemd.swap=no` (M9-07: never swap onto the computer's disk) |
+| Touch nothing | Never opens this computer's own drives | `noswap noautomount systemd.swap=no` |
 
 Keep Kali's `@KERNEL_LIVE@`, `@APPEND_LIVE@` and `@INITRD_LIVE@` marks. Ten seconds, first entry chosen. Our dark colour, Geist turned into a GRUB font with `grub-mkfont`, the tiger above. Remove the beep. Kali's other entries go under **More**. The bar says which of the three you are in. Manual page: `three-ways-to-start`.
 

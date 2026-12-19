@@ -327,7 +327,7 @@
   kind: action
   set: "desk practice stop dvwa"
   undo: "desk practice start dvwa"
-  explain: Shuts the practice site down.
+  explain: Shuts the practice site down. The database and PHP services it started keep running until you restart, and only this computer can reach them.
   touches: This computer
   admin: true
 - id: stick.space
