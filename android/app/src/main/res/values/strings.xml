@@ -196,4 +196,19 @@
     <string name="hid_open_bt_settings">Bluetooth settings</string>
     <string name="hid_tap_to_connect">Tap to connect as keyboard</string>
     <string name="hid_passphrase_hint">Passphrase (hidden, sent key by key)</string>
+
+    <!-- Files (A3-01) -->
+    <string name="action_cancel">Cancel</string>
+    <string name="files_channel_name">File transfers</string>
+    <string name="files_channel_desc">Shows progress while files move between phone and desk</string>
+    <string name="files_notif_sending">Sending %1$s</string>
+    <string name="files_moving_section">Moving now</string>
+    <string name="files_history_section">Sent and received</string>
+    <string name="files_waiting_wifi">Waiting for Wi-Fi</string>
+    <string name="files_send_bt_anyway">Send over Bluetooth anyway</string>
+    <string name="files_dir_sent">Sent to desk</string>
+    <string name="files_dir_received">Received from desk</string>
+    <string name="files_status_canceled">Canceled</string>
+    <string name="files_status_failed">Did not finish</string>
+    <string name="files_on_both">On both</string>
 </resources>

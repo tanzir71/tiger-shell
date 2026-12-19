@@ -196,4 +196,19 @@
     <string name="hid_open_bt_settings">ব্লুটুথ সেটিংস</string>
     <string name="hid_tap_to_connect">কিবোর্ড হিসেবে যুক্ত করতে ট্যাপ করুন</string>
     <string name="hid_passphrase_hint">পাসফ্রেজ (লুকানো থাকবে, অক্ষর ধরে যাবে)</string>
+
+    <!-- Files (A3-01) -->
+    <string name="action_cancel">বাতিল</string>
+    <string name="files_channel_name">ফাইল আদান-প্রদান</string>
+    <string name="files_channel_desc">ফোন আর ডেস্কের মধ্যে ফাইল যাওয়া-আসার অগ্রগতি দেখায়</string>
+    <string name="files_notif_sending">পাঠানো হচ্ছে %1$s</string>
+    <string name="files_moving_section">এখন চলছে</string>
+    <string name="files_history_section">পাঠানো ও পাওয়া ফাইল</string>
+    <string name="files_waiting_wifi">ওয়াই-ফাইয়ের অপেক্ষায়</string>
+    <string name="files_send_bt_anyway">তবু ব্লুটুথে পাঠান</string>
+    <string name="files_dir_sent">ডেস্কে পাঠানো</string>
+    <string name="files_dir_received">ডেস্ক থেকে পাওয়া</string>
+    <string name="files_status_canceled">বাতিল করা হয়েছে</string>
+    <string name="files_status_failed">সম্পূর্ণ হয়নি</string>
+    <string name="files_on_both">দুই জায়গাতেই</string>
 </resources>

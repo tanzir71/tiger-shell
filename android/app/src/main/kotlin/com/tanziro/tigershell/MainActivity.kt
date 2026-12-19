@@ -4,7 +4,10 @@
  */
 package com.tanziro.tigershell
 
+import android.content.Intent
 import android.graphics.Color as AndroidColor
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
 import androidx.activity.SystemBarStyle
@@ -49,6 +52,48 @@ class MainActivity : AppCompatActivity() {
     @Volatile
     private var volumeClickHandler: ((Boolean) -> Boolean)? = null
 
+    private var openTabOverride by mutableStateOf<DeskTab?>(null)
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleShareIntent(intent)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun handleShareIntent(intent: Intent?) {
+        val action = intent?.action ?: return
+        val app = application as? TigerShellApp ?: return
+        when (action) {
+            Intent.ACTION_SEND -> {
+                val uri: Uri? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                } else {
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM)
+                }
+                val text = intent.getStringExtra(Intent.EXTRA_TEXT)
+                if (uri != null) {
+                    app.fileTransferManager.sendUris(listOf(uri))
+                    openTabOverride = DeskTab.FILES
+                } else if (!text.isNullOrBlank()) {
+                    app.fileTransferManager.sendSharedTextOrUrl(text)
+                    openTabOverride = DeskTab.FILES
+                }
+            }
+            Intent.ACTION_SEND_MULTIPLE -> {
+                val uris: ArrayList<Uri>? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                } else {
+                    intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM)
+                }
+                if (!uris.isNullOrEmpty()) {
+                    app.fileTransferManager.sendUris(uris)
+                    openTabOverride = DeskTab.FILES
+                }
+            }
+        }
+    }
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
         val handler = volumeClickHandler
         if (handler != null) {
@@ -65,6 +110,8 @@ class MainActivity : AppCompatActivity() {
         val app = application as TigerShellApp
         val themeRepo = app.themeRepository
         val deskFinder = app.deskFinder
+        val fileManager = app.fileTransferManager
+        handleShareIntent(intent)
 
         setContent {
             val tokens = remember { themeRepo.tokens }
@@ -78,8 +125,17 @@ class MainActivity : AppCompatActivity() {
             )
             val terminalMode by themeRepo.terminalMode.collectAsStateWithLifecycle(initialValue = false)
             val pinnedSnippets by themeRepo.pinnedSnippets.collectAsStateWithLifecycle(initialValue = emptyList())
+            val transfers by fileManager.transfers.collectAsStateWithLifecycle()
             var recentSent by remember { mutableStateOf<List<String>>(emptyList()) }
             val desks by deskFinder.desks.collectAsStateWithLifecycle()
+
+            val filePickerLauncher = rememberLauncherForActivityResult(
+                contract = ActivityResultContracts.OpenMultipleDocuments(),
+            ) { uris ->
+                if (uris.isNotEmpty()) {
+                    fileManager.sendUris(uris)
+                }
+            }
             val inputSender = remember(deskFinder) {
                 DeskInputSender { deskFinder.activeConnection() }
             }
@@ -225,6 +281,12 @@ class MainActivity : AppCompatActivity() {
                     TigerShellRoot(
                         deskStatus = deskStatus,
                         themeSelection = themeSelection,
+                        requestedTab = openTabOverride,
+                        onClearRequestedTab = { openTabOverride = null },
+                        transfers = transfers,
+                        onPickFiles = { filePickerLauncher.launch(arrayOf("*/*")) },
+                        onCancelTransfer = { id -> fileManager.cancelTransfer(id) },
+                        onSendOverBluetoothAnyway = { id -> fileManager.sendWaitingOverBluetooth(id) },
                         trackpadSettings = trackpadSettings,
                         inputSender = inputSender,
                         onUpdateTrackpadSettings = { updated ->

@@ -40,6 +40,7 @@ import com.tanziro.tigershell.BuildConfig
 import com.tanziro.tigershell.R
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.DeskTab
+import com.tanziro.tigershell.desk.FileTransferItem
 import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.TigerThemeId
 import com.tanziro.tigershell.desk.TrackpadSettings
@@ -64,6 +65,12 @@ import com.tanziro.tigershell.ui.theme.TigerTheme
 fun TigerShellRoot(
     deskStatus: DeskStatus,
     themeSelection: ThemeSelection,
+    requestedTab: DeskTab? = null,
+    onClearRequestedTab: () -> Unit = {},
+    transfers: List<FileTransferItem> = emptyList(),
+    onPickFiles: () -> Unit = {},
+    onCancelTransfer: (String) -> Unit = {},
+    onSendOverBluetoothAnyway: (String) -> Unit = {},
     trackpadSettings: TrackpadSettings = TrackpadSettings(),
     inputSender: DeskInputSender? = null,
     onUpdateTrackpadSettings: (TrackpadSettings) -> Unit = {},
@@ -88,6 +95,13 @@ fun TigerShellRoot(
 ) {
     var currentTab by rememberSaveable { mutableStateOf(DeskTab.TRACKPAD) }
     val colours = TigerTheme.colours
+
+    LaunchedEffect(requestedTab) {
+        if (requestedTab != null) {
+            currentTab = requestedTab
+            onClearRequestedTab()
+        }
+    }
 
     LaunchedEffect(currentTab, trackpadSettings.volumeKeysClick, deskStatus.isConnected) {
         onRegisterVolumeClick(currentTab == DeskTab.TRACKPAD)
@@ -184,7 +198,13 @@ fun TigerShellRoot(
                         )
                     },
                 )
-                DeskTab.FILES -> FilesShell(deskStatus = deskStatus)
+                DeskTab.FILES -> FilesScreen(
+                    deskStatus = deskStatus,
+                    transfers = transfers,
+                    onPickFiles = onPickFiles,
+                    onCancelTransfer = onCancelTransfer,
+                    onSendOverBluetoothAnyway = onSendOverBluetoothAnyway,
+                )
                 DeskTab.DESK -> DeskShell(
                     deskStatus = deskStatus,
                     themeSelection = themeSelection,

@@ -6,6 +6,7 @@ package com.tanziro.tigershell
 
 import android.app.Application
 import com.tanziro.tigershell.data.ThemeRepository
+import com.tanziro.tigershell.files.FileTransferManager
 import com.tanziro.tigershell.link.DeskFinder
 
 class TigerShellApp : Application() {
@@ -15,9 +16,13 @@ class TigerShellApp : Application() {
     lateinit var deskFinder: DeskFinder
         private set
 
+    lateinit var fileTransferManager: FileTransferManager
+        private set
+
     override fun onCreate() {
         super.onCreate()
         themeRepository = ThemeRepository(this)
         deskFinder = DeskFinder(this)
+        fileTransferManager = FileTransferManager(this, deskFinder)
     }
 }

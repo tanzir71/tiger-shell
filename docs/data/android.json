@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:20Z",
+ "updated": "2026-12-19T15:23Z",
  "milestones": [
   {
    "id": "A1",
@@ -161,11 +161,11 @@
      "feature": [
       "arrivals"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Streaming file sends from picker and Android share sheet with cancelable progress notice",
+     "started": "2026-12-19T15:20Z",
+     "finished": "2026-12-19T15:23Z",
+     "by": "gemini"
     },
     {
      "id": "A3-02",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:23Z",
+   "id": "A3-01",
+   "state": "done",
+   "text": "Streaming file sends from picker and Android share sheet with cancelable progress notice",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:20Z",
    "id": "A2-04",
