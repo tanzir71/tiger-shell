@@ -11,6 +11,7 @@ from .areas import Areas
 from .cli import BUS, INTERFACE, WINDOWS, Request, describe, encode, local, parse
 from .controls import ControlError, Controls
 from .run import Result
+from .typing import Typing
 
 log = logging.getLogger(__name__)
 _ERRORS = {1: "Failed", 2: "Usage", 3: "Admin", 4: "Unavailable"}
@@ -29,12 +30,14 @@ class Desk(ServiceInterface):
         self.areas = Areas(self)
         self.controls = Controls(self._internal)
         self.control_lock = asyncio.Lock()
+        self.typing = Typing(bus)
         self.notifications = None
         self.notice_actions = {}
         self.notification_ids = {}
         self.pending = set()
 
     async def close(self):
+        await self.typing.close()
         await self.areas.close()
         for task in self.pending:
             task.cancel()
@@ -88,7 +91,7 @@ class Desk(ServiceInterface):
                 front = await self.areas.call("front") if "front" in self.areas.modules else {}
                 return await asyncio.to_thread(put, args[0], front.get("pid", 0))
             case "Type":
-                return await self.areas.call("typing", "type", {"text": args[0], "terminal": args[1]})
+                return await self.typing.send(args[0], args[1])
             case "Toggle":
                 window = args[0]
                 if window not in WINDOWS:

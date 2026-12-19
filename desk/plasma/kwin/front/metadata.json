@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "io.github.tanzir71.tigershell.front",
+    "Name": "Tiger Shell active window",
+    "Description": "Tell the local desk which window receives pasted text.",
+    "Version": "1.0",
+    "License": "GPL-3.0-or-later",
+    "EnabledByDefault": true
+  },
+  "KPackageStructure": "KWin/Script",
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js"
+}

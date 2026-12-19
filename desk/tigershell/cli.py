@@ -104,6 +104,8 @@ def local(request: Request, controls: Controls | None = None):
     if request.method == "Put":
         from .terminal import put
         return put(request.args[0])
+    if request.method == "Type":
+        raise ControlError("Paste needs the running desktop service. Sign in to Plasma.", 4)
     if request.method not in ("List", "Get", "Set", "Undo", "Why"):
         unavailable(request)
     controls = controls or Controls(internal)

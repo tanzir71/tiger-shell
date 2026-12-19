@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Type in Bangla | Tiger Shell</title>
+  <meta name="description" content="Use your desktop or phone keyboard to send finished Bangla words into the active window.">
+  <meta property="og:title" content="Type in Bangla">
+  <meta property="og:description" content="Use your desktop or phone keyboard to send finished Bangla words into the active window.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/type-in-bangla/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="type-in-bangla">
+        <h1>Type in Bangla</h1>
+        <p class="lead">A Bangla word can take several keystrokes to form. Tiger Shell pastes the finished text into the active window. That keeps joined letters, vowel signs and corrections together.</p>
+        <h2>On the desk</h2>
+        <ol>
+          <li>Open your input method settings. With Fcitx 5 and the m17n layouts installed, add Bangla Probhat or Khipro. Use the input switch shown in your settings.</li>
+          <li>Open a text editor. Type <span lang="bn">বাংলা</span> and check that the vowel signs appear in the right places. Choose a font with Bangla letters if you see empty boxes.</li>
+          <li>Switch back to your usual layout when you want to type in English.</li>
+        </ol>
+        <h2>From the phone</h2>
+        <p>Check the <a class="link" href="../../roadmap/#phone-app">phone roadmap</a> for availability. Once paired, select a text field on the desk. Open typing on the phone and use your usual keyboard. Finish composing the word before sending it. A phonetic keyboard can finish its conversion on the phone.</p>
+        <h2>How paste works</h2>
+        <p>The desktop service asks Plasma for keyboard and clipboard access. You can choose whether Plasma remembers permission for each app during installation. You can also leave that choice for the session prompt.</p>
+        <p>The desk uses Ctrl+V in most apps and Ctrl+Shift+V in terminals. It restores the previous clipboard after one second. If you copy something else in that second, your new copy takes priority.</p>
+        <aside class="note"><strong>Keep secrets out of the clipboard</strong>If a password manager has marked the current copy as private, the desk refuses the paste. Clear that copy first. Avoid sending passwords through this feature.</aside>
+        <h2>If nothing appears</h2>
+        <p>Unlock the computer, check the active window and leave it selected. If a permission prompt moved focus, return to the field and try again. Check that the Tiger Shell active window script is enabled in Plasma. A terminal accepts one line at a time. Press Enter yourself when you are ready.</p>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

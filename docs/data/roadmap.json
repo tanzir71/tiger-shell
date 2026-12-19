@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:25Z",
+ "updated": "2026-12-19T14:29Z",
  "milestones": [
   {
    "id": "M0",
@@ -230,11 +230,11 @@
       "phone",
       "reports"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Paste finished words into the active window and restore the previous clipboard",
+     "started": "2026-12-19T14:25Z",
+     "finished": "2026-12-19T14:29Z",
+     "by": "codex"
     }
    ]
   },
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:29Z",
+   "id": "M2-06",
+   "state": "done",
+   "text": "Paste finished words into the active window and restore the previous clipboard",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:25Z",
    "id": "M2-05",

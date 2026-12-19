@@ -127,6 +127,8 @@ Each private `shells/<pid>` registration is NUL-separated: pid, parent pid, shel
 
 `Type` keeps the old clipboard, sets the new text with `wl-copy`, presses paste, and puts the old clipboard back after one second. Paste is Ctrl+V, or Ctrl+Shift+V when the app in front is a terminal. Keys go through the desktop's remote-desktop portal (`org.freedesktop.portal.RemoteDesktop`, keyboard only, `persist_mode` 2, restore token kept in the state folder). Text marked secret by a password manager is never stored.
 
+The KWin script `io.github.tanzir71.tigershell.front` sends `Act("front", "changed", {"resourceClass": string, "title": string, "pid": number})`. `State("front")` returns these fields plus `recent`, up to ten windows in memory, newest first. The state folder holds `keyboard.token` and `portal-<app id>` markers for permissions granted at installation. Only the two named apps `io.github.tanzir71.tigershell` and `org.kde.kdeconnect.daemon` are offered remembered permission. The clipboard portal serves all restored MIME types until the next copy.
+
 ## Recipe cards: `desk/registry/recipes/*.yaml`
 
 ```yaml

@@ -11,6 +11,10 @@ if (( EUID != 0 )); then
         desk setup --undo || { rc=$?; (( rc == 4 )) || exit "$rc"; }
     fi
     systemctl --user disable --now app-io.github.tanzir71.tigershell{.ui,}.service
+    for app in io.github.tanzir71.tigershell org.kde.kdeconnect.daemon; do
+        (cd "$lib" && /usr/bin/python3 -Es -m tigershell.portal remove "$app") ||
+            echo "Check the saved remote desktop permission for $app in Plasma."
+    done
     sudo -- /bin/bash "$lib/uninstall.sh" --system
     if [[ -f $HOME/.zshrc && ! -L $HOME/.zshrc ]]; then
         sed -i '\|^\[\[ -r /etc/zsh/zshrc\.d/tiger\.zsh \]\] && source /etc/zsh/zshrc\.d/tiger\.zsh$|d' "$HOME/.zshrc"
@@ -29,4 +33,5 @@ fi
 rm -f -- /usr/lib/systemd/user/app-io.github.tanzir71.tigershell{,.ui}.service
 rm -f -- /usr/share/zsh/vendor-completions/_desk
 rm -f -- /etc/zsh/zshrc.d/tiger.zsh
+rm -rf -- /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front
 rm -rf -- /usr/share/tigershell "$lib"

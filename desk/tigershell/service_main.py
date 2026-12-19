@@ -11,7 +11,7 @@ async def serve() -> int:
     from .cli import BUS, OBJECT
     from .service import Desk
 
-    bus = await MessageBus(bus_type=BusType.SESSION).connect()
+    bus = await MessageBus(bus_type=BusType.SESSION, negotiate_unix_fd=True).connect()
     desk = Desk(bus)
     stopped = asyncio.Event()
     loop = asyncio.get_running_loop()
