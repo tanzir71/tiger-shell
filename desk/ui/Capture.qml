@@ -9,17 +9,19 @@ import "kit" as Kit
 Kit.Panel {
     id: root
     title: "Capture"
+    fill: Kit.Theme.surfaceTerminal
+    corner: 14
     edge: LayerShell.Window.AnchorBottom
-    LayerShell.Window.margins.bottom: 16
-    width: Math.min(controls.implicitWidth + 20, screen.width - 24)
-    height: controls.implicitHeight + 20 + (feedback.visible ? feedback.implicitHeight + 8 : 0)
+    LayerShell.Window.margins.bottom: 46
+    width: Math.min(controls.implicitWidth + 18, screen.width - 24)
+    height: controls.implicitHeight + 18 + (feedback.visible ? feedback.implicitHeight + 8 : 0)
     property var modes: []
     property string message: ""
     property bool busy: false
     property string pending: ""
     property int selected: 0
     readonly property var icons: ({area: "crop", window: "terminal-window", screen: "monitor",
-                                   record: "camera", text: "text-aa"})
+                                   record: "play", text: "text-aa"})
     function refresh() {
         Kit.Theme.call("State", ["capture"], function(data) {
             if (data.ok === false) {
@@ -33,10 +35,16 @@ Kit.Panel {
             if (root.visible && !root.busy) Qt.callLater(root.focusMode, root.selected)
         })
     }
+    readonly property var shots: modes.filter(m => ["area", "window", "screen"].includes(m.id))
+    readonly property var others: modes.filter(m => !["area", "window", "screen"].includes(m.id))
+    function buttonAt(index) {
+        return index < shotButtons.count ? shotButtons.itemAt(index) : otherButtons.itemAt(index - shotButtons.count)?.button
+    }
     function focusMode(index) {
-        if (!buttons.count) return
-        selected = (index + buttons.count) % buttons.count
-        buttons.itemAt(selected)?.forceActiveFocus(Qt.TabFocusReason)
+        const count = shotButtons.count + otherButtons.count
+        if (!count) return
+        selected = (index + count) % count
+        buttonAt(selected)?.forceActiveFocus(Qt.TabFocusReason)
     }
     function choose(mode) {
         if (busy || pending) return
@@ -67,33 +75,67 @@ Kit.Panel {
             if (area === "capture" && root.visible) root.refresh()
         }
     }
-    GridLayout {
+    // As 4.2: the three shots in one segmented group, then Record and Read text after hairlines.
+    // The chosen mode is a neutral segment; Escape closes.
+    component Mode: Kit.Button {
+        required property var modelData
+        property int place: 0
+        text: modelData.title
+        glyph: root.icons[modelData.id]
+        kind: "segment"
+        checked: root.selected === place
+        enabled: !root.busy
+        onActiveFocusChanged: if (activeFocus) root.selected = place
+        onClicked: root.choose(modelData.id)
+        Keys.onLeftPressed: root.focusMode(place - 1)
+        Keys.onRightPressed: root.focusMode(place + 1)
+    }
+    RowLayout {
         id: controls
         anchors.horizontalCenter: parent.horizontalCenter
-        y: 10
-        columns: screen.width < 680 * Kit.Theme.scale ? (screen.width < 440 * Kit.Theme.scale ? 2 : 3) : 6
-        columnSpacing: 4
-        rowSpacing: 6
-        Repeater {
-            id: buttons
-            model: root.modes
-            delegate: Kit.Button {
-                required property var modelData
-                required property int index
-                text: modelData.title
-                glyph: root.icons[modelData.id]
-                enabled: !root.busy
-                kind: activeFocus ? "primary" : "quiet"
-                onActiveFocusChanged: if (activeFocus) root.selected = index
-                onClicked: root.choose(modelData.id)
-                Keys.onLeftPressed: root.focusMode(index - 1)
-                Keys.onRightPressed: root.focusMode(index + 1)
+        y: 9
+        spacing: 0
+        Rectangle {
+            color: Kit.Theme.surfaceSidebar
+            radius: 8
+            implicitWidth: shotRow.implicitWidth + 8
+            implicitHeight: 36
+            Row {
+                id: shotRow
+                anchors.centerIn: parent
+                spacing: 0
+                Repeater {
+                    id: shotButtons
+                    model: root.shots
+                    delegate: Mode {
+                        required property int index
+                        place: index
+                    }
+                }
             }
         }
-        Kit.Button {
-            glyph: "x"
-            Accessible.name: "Close Capture"
-            onClicked: root.hide()
+        Repeater {
+            id: otherButtons
+            model: root.others
+            delegate: RowLayout {
+                id: other
+                required property var modelData
+                required property int index
+                property alias button: mode
+                spacing: 0
+                Rectangle {
+                    color: Kit.Theme.lineHairline
+                    implicitWidth: 1
+                    implicitHeight: 22
+                    Layout.leftMargin: 13
+                    Layout.rightMargin: 13
+                }
+                Mode {
+                    id: mode
+                    modelData: other.modelData
+                    place: shotButtons.count + other.index
+                }
+            }
         }
     }
     Text {

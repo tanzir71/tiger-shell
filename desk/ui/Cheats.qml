@@ -342,7 +342,8 @@ Kit.Panel {
                             Layout.fillWidth: true
                             Layout.preferredWidth: 300
                             Layout.minimumWidth: 0
-                            text: row.modelData.line
+                            textFormat: Text.StyledText
+                            text: Kit.Theme.command(row.modelData.line)
                             font.family: Kit.Theme.mono
                             color: Kit.Theme.codeCommand
                         }

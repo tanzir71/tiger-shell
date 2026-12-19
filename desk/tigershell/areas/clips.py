@@ -3,6 +3,7 @@ import asyncio
 from hashlib import sha1
 import json
 import re
+import time
 
 from dbus_fast import MessageType
 
@@ -93,13 +94,15 @@ async def _read():
             continue
         entry = _meta.get(key)
         if index == 0 and moved and sequence != _processed and not _host.typing.lock.locked():
-            entry = {"desktop": desktop, "name": name, "pinned": bool(entry and entry["pinned"])}
+            entry = {"desktop": desktop, "name": name, "pinned": bool(entry and entry["pinned"]),
+                     "time": int(time.time()), "app": front.behind_panel().get("resourceClass", "")[:256]}
         if not entry:
             # Older unknown entries have no verified workspace or private-offer check.
             continue
         if entry["desktop"] == desktop:
             entry = {**entry, "name": name}
-            result["clips"].append({"id": key, "pinned": entry["pinned"], "index": index})
+            result["clips"].append({"id": key, "pinned": entry["pinned"], "index": index,
+                                    "time": entry.get("time", 0), "app": entry.get("app", "")})
         data[key] = entry
     await _save(data)
     _last = ids

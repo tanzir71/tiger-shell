@@ -21,7 +21,7 @@ In code, find data with `tigershell.paths`: it returns the installed folder, or 
 
 `themes/build.py` writes `themes/out/<id>/`. Each folder holds `Tiger<Name>.colors`, the Plasma style under `plasma/Tiger<Name>/`, `Tiger<Name>.colorscheme`, `Tiger<Name>.profile`, `gtk.css`, `slate.css` and `theme.json`. The latter maps camel-case keys (`surfaceWindow`, `accentBase`, etc.) to opaque `#rrggbb` values for QML.
 
-Window frames live in `plasma/aurorae/Tiger<Name>/`. In `kwinrc` the group `org.kde.kdecoration2` uses `library=org.kde.kwin.aurorae.v2`, `theme=__aurorae__svg__Tiger<Name>`, an empty `ButtonsOnLeft`, `ButtonsOnRight=IAX` and `BorderSize=None`.
+Window frames live in `plasma/aurorae/Tiger<Name>/`. In `kwinrc` the group `org.kde.kdecoration2` uses `library=org.kde.kwin.aurorae.v2`, `theme=__aurorae__svg__Tiger<Name>`, an empty `ButtonsOnLeft`, `ButtonsOnRight=IAX` and `BorderSize=Normal`. Normal keeps the frame's 4 px sides and bottom, in the window colour, which is room enough to round the bottom corners at 12: Aurorae cannot round the app itself.
 
 The icon theme is `TigerShell` for dark themes and `TigerShell-Light` for Padma. Tiger Shell app icons use `tiger-<app>`; Kali apps keep the names in their own desktop files. `icons/build.py` maps the aliases.
 
@@ -166,7 +166,7 @@ Each private `shells/<pid>` registration is NUL-separated: pid, parent pid, shel
 
 `Type` keeps the old clipboard, sets the new text with `wl-copy`, presses paste, and puts the old clipboard back after one second. Paste is Ctrl+V, or Ctrl+Shift+V when the app in front is a terminal. Keys go through the desktop's remote-desktop portal (`org.freedesktop.portal.RemoteDesktop`, keyboard only, `persist_mode` 2, restore token kept in the state folder). Text marked secret by a password manager is never stored.
 
-`State("clips")` returns `workspace`, `target` (destination pid) and `clips` (`id`, `index`, `pinned`). The island matches text UUIDs against Plasma's `HistoryModel` for display and single-row removal. `Act("clips", "pin" | "copy" | "paste", {"id": ...})` also takes `pinned` for pin and `target` for paste. `clips.json` in the state folder records Klipper identifiers, workspace id and name, and pin status. Clip contents remain in Plasma.
+`State("clips")` returns `workspace`, `target` (destination pid) and `clips` (`id`, `index`, `pinned`, and `time` in seconds and `app`, the resource class in front, both recorded when the clip first appeared and 0 or empty for older clips). The island matches text UUIDs against Plasma's `HistoryModel` for display and single-row removal. `Act("clips", "pin" | "copy" | "paste", {"id": ...})` also takes `pinned` for pin and `target` for paste. `clips.json` in the state folder records Klipper identifiers, workspace id and name, and pin status. Clip contents remain in Plasma.
 
 `State("capture")` gives `busy`, `mode` and `modes` (id, title). `Act("capture", mode, {})` starts a capture; the result arrives in a notice with `copy`, `open` and, when available, `send`. The `capture.region` control opens the bar. `capture.area`, `capture.window`, `capture.screen`, `capture.record` and `capture.text` use `{file}` for the service-generated output path only. Text mode reads the result of `capture.area` locally. Pictures and recordings use the XDG media folders under `Captures/`.
 

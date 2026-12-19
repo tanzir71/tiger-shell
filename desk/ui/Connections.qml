@@ -15,6 +15,7 @@ Kit.Panel {
     property bool busy: false
     property string message: ""
     property string compare: ""
+    property string open: ""
     property int revision: 0
     function refresh() {
         const n = ++revision
@@ -36,7 +37,7 @@ Kit.Panel {
         })
     }
     onVisibleChanged: {
-        message = compare = ""
+        message = compare = open = ""
         if (visible) refresh()
     }
     Qml.Connections {
@@ -55,7 +56,7 @@ Kit.Panel {
     component Group: Rectangle {
         id: group
         property string heading
-        property string hint: "Come back by itself"
+        property string hint: ""
         default property alias items: stack.data
         Layout.fillWidth: true
         implicitHeight: stack.implicitHeight + 24
@@ -63,14 +64,20 @@ Kit.Panel {
         color: Kit.Theme.surfaceRaised
         ColumnLayout {
             id: stack
-            width: group.width - 24
-            x: 12
+            width: group.width - 28
+            x: 14
             y: 12
-            spacing: 12
+            spacing: 4
             RowLayout {
                 Layout.fillWidth: true
-                Words { text: group.heading; color: Kit.Theme.textSecondary; Layout.fillWidth: true }
-                Words { text: group.hint; color: Kit.Theme.textSecondary; font.pixelSize: Kit.Theme.caption }
+                Layout.bottomMargin: 4
+                Words {
+                    text: group.heading
+                    color: Kit.Theme.textTertiary
+                    font.pixelSize: Kit.Theme.caption
+                    Layout.fillWidth: true
+                }
+                Words { text: group.hint; color: Kit.Theme.textTertiary; font.pixelSize: Kit.Theme.caption }
             }
         }
     }
@@ -81,56 +88,72 @@ Kit.Panel {
         readonly property bool warning: wireless && !!modelData.unknown
         readonly property string prompt: modelData.id + "/" + (modelData.unknown || "")
         Layout.fillWidth: true
-        spacing: 5
+        spacing: 4
         RowLayout {
             Layout.fillWidth: true
-            spacing: 10
+            Layout.minimumHeight: 42
+            spacing: 12
             Kit.Icon {
                 name: item.warning ? "warning" : item.modelData.spare || item.modelData.kind === "Phone" ? "device-mobile"
                     : item.wireless ? "wifi-high" : ({"Mouse": "mouse", "Keyboard": "keyboard", "Headset": "headphones",
                         "Headphones": "headphones"})[item.modelData.kind] || "bluetooth"
-                tint: item.warning ? Kit.Theme.stateWarn : Kit.Theme.accentBase
+                tint: item.warning ? Kit.Theme.stateWarn : Kit.Theme.textSecondary
             }
-            ColumnLayout {
+            C.AbstractButton {
+                id: about
                 Layout.fillWidth: true
-                spacing: 2
-                Words { Layout.fillWidth: true; text: item.modelData.name }
-                Words {
-                    Layout.fillWidth: true
-                    font.pixelSize: Kit.Theme.caption
-                    color: item.warning || item.modelData.error ? Kit.Theme.stateWarn : Kit.Theme.textSecondary
-                    text: {
-                        const row = item.modelData
-                        if (row.error) return row.error
-                        if (item.warning) return "Same name, different router"
-                        const kind = item.wireless ? row.spare ? "Spare hotspot" : row.managed ? "Wi-Fi" : "Managed by Plasma" : row.kind
-                        return kind + " · " + (row.active ? "Connected" : row.last)
+                implicitHeight: words.implicitHeight
+                enabled: item.wireless && !item.warning
+                focusPolicy: enabled ? Qt.StrongFocus : Qt.NoFocus
+                Accessible.name: item.modelData.name
+                Accessible.description: item.modelData.spare ? "Remove as spare" : "Use as spare"
+                Keys.onReturnPressed: click()
+                onClicked: root.open = root.open === item.modelData.id ? "" : item.modelData.id
+                contentItem: ColumnLayout {
+                    id: words
+                    spacing: 2
+                    Words { Layout.fillWidth: true; text: item.modelData.name }
+                    Words {
+                        Layout.fillWidth: true
+                        font.pixelSize: Kit.Theme.caption
+                        color: item.warning || item.modelData.error ? Kit.Theme.stateWarn : Kit.Theme.textSecondary
+                        text: {
+                            const row = item.modelData
+                            const last = row.last && row.last !== "No date yet" ? row.last : ""
+                            if (row.error) return row.error
+                            if (item.warning) return "Same name, different router. Asked you first."
+                            if (item.wireless && row.spare) return "Backup when Wi-Fi drops"
+                            if (row.active) return item.wireless ? "Connected now" : row.kind + ", connected"
+                            if (!item.wireless) return row.kind + (last ? ", last used " + last : "")
+                            if (!row.managed) return "Managed by Plasma"
+                            return last ? "Last joined " + last : "Not in range"
+                        }
                     }
                 }
             }
+            Kit.Button {
+                visible: item.warning
+                text: "Compare"
+                surface: Kit.Theme.surfaceHover
+                onClicked: root.compare = root.compare === item.prompt ? "" : item.prompt
+            }
             Kit.Switch {
+                visible: !item.warning
                 checked: item.modelData.auto
                 enabled: !root.busy
-                Accessible.name: item.modelData.name + ": Come back by itself"
+                Accessible.name: item.modelData.name + ": " + (item.wireless ? "Join by itself" : "Connect by itself")
                 onToggled: root.change(item.wireless ? "auto" : "bluetooth",
                                        {id: item.modelData.id, enabled: checked})
             }
         }
-        Flow {
-            visible: item.wireless
-            Layout.fillWidth: true
-            Layout.preferredHeight: implicitHeight
-            spacing: 6
-            Kit.Button {
-                visible: item.warning
-                text: "Compare"
-                onClicked: root.compare = root.compare === item.prompt ? "" : item.prompt
-            }
-            Kit.Button {
-                text: item.modelData.spare ? "Remove spare" : "Use as spare"
-                enabled: !root.busy
-                onClicked: root.change("spare", {id: item.modelData.id, enabled: !item.modelData.spare})
-            }
+        Kit.Button {
+            visible: item.wireless && root.open === item.modelData.id && !item.warning
+            Layout.leftMargin: 28
+            Layout.bottomMargin: 6
+            text: item.modelData.spare ? "Remove spare" : "Use as spare"
+            surface: Kit.Theme.surfaceHover
+            enabled: !root.busy
+            onClicked: root.change("spare", {id: item.modelData.id, enabled: !item.modelData.spare})
         }
         Words {
             Layout.fillWidth: true
@@ -140,18 +163,20 @@ Kit.Panel {
         }
         RowLayout {
             visible: root.compare === item.prompt && item.warning
+            Layout.leftMargin: 28
             Kit.Button {
                 text: "Connect"
+                surface: Kit.Theme.surfaceHover
                 enabled: !root.busy
                 onClicked: root.change("connect", {id: item.modelData.id, router: item.modelData.unknown})
             }
-            Kit.Button { text: "Not now"; onClicked: root.compare = "" }
+            Kit.Button { text: "Not now"; surface: Kit.Theme.surfaceHover; onClicked: root.compare = "" }
         }
     }
     Flickable {
         id: scroll
         anchors.fill: parent
-        anchors.margins: 16
+        anchors.margins: 14
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         contentWidth: width
@@ -163,19 +188,21 @@ Kit.Panel {
             spacing: 10
             RowLayout {
                 Layout.fillWidth: true
+                Layout.leftMargin: 10
+                Layout.rightMargin: 10
+                Layout.topMargin: 6
+                Layout.bottomMargin: 4
                 Words {
                     text: "Connections"
                     font.pixelSize: Kit.Theme.section
                     font.weight: Font.DemiBold
                     Layout.fillWidth: true
                 }
-                Kit.Button { glyph: "x"; Accessible.name: "Close"; onClicked: root.hide() }
-            }
-            Words {
-                visible: !!root.dataSet.temporary
-                Layout.fillWidth: true
-                text: "Nothing is being saved for your next session."
-                color: Kit.Theme.stateWarn
+                Words {
+                    text: root.dataSet.temporary ? "Nothing is saved this session" : "Saved on this stick"
+                    font.pixelSize: Kit.Theme.caption
+                    color: root.dataSet.temporary ? Kit.Theme.stateWarn : Kit.Theme.stateOk
+                }
             }
             Words {
                 Layout.fillWidth: true
@@ -185,6 +212,7 @@ Kit.Panel {
             }
             Group {
                 heading: "Wi-Fi"
+                hint: "Join by itself"
                 Repeater { model: root.dataSet.wifi; delegate: Device { wireless: true } }
                 Words {
                     Layout.fillWidth: true
@@ -194,11 +222,15 @@ Kit.Panel {
             }
             Group {
                 heading: "Bluetooth"
+                hint: "Connect by itself"
                 Repeater { model: root.dataSet.devices; delegate: Device {} }
                 Words {
                     Layout.fillWidth: true
-                    text: "Earbuds need one press the first time they meet a new computer."
-                    color: Kit.Theme.textSecondary
+                    Layout.bottomMargin: 4
+                    text: root.dataSet.devices.length ? "Earbuds need one press the first time they meet a new computer."
+                        : "No Bluetooth devices paired yet."
+                    font.pixelSize: Kit.Theme.caption
+                    color: Kit.Theme.textTertiary
                 }
             }
             Group {
@@ -217,6 +249,18 @@ Kit.Panel {
                         enabled: !root.busy
                         onClicked: root.change("selectVpn", {id: modelData.id})
                     }
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.leftMargin: 10
+                Layout.topMargin: 2
+                spacing: 8
+                Kit.Icon { name: "shield-check"; tint: Kit.Theme.stateOk }
+                Words {
+                    Layout.fillWidth: true
+                    text: "Leave no trace uses none of these and saves nothing new."
+                    color: Kit.Theme.textSecondary
                 }
             }
         }

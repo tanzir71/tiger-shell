@@ -70,6 +70,13 @@ Kit.Window {
             root.refresh()
         })
     }
+    // One sentence about a device, as the pictures write details.
+    function about(d) {
+        if (!d) return ""
+        const when = t => Qt.formatDateTime(new Date(t), "d MMM, hh:mm")
+        return [d.maker && d.maker !== "Unknown" ? d.maker : "", d.name ? "Calls itself " + d.name : "",
+                "First seen " + when(d.first), "Last seen " + when(d.last)].filter(x => x).join(". ") + "."
+    }
     onVisibleChanged: if (visible) refresh()
     Qml.Connections {
         target: desk
@@ -93,144 +100,177 @@ Kit.Window {
         font.weight: Font.DemiBold
         font.pixelSize: Kit.Theme.section
     }
-    ColumnLayout {
+    RowLayout {
         anchors.fill: parent
-        anchors.margins: 20
-        spacing: 12
-        RowLayout {
-            spacing: 12
-            Kit.Icon { name: "network"; tint: Kit.Theme.accentBase; edge: Kit.Theme.title }
+        spacing: 0
+        Rectangle {
+            color: Kit.Theme.surfaceSidebar
+            Layout.fillHeight: true
+            Layout.preferredWidth: Math.round(240 * Kit.Theme.scale)
             ColumnLayout {
+                anchors.fill: parent
+                anchors.margins: 10
                 spacing: 4
-                Heading { text: root.dataSet.network || "No single connection" }
-                Detail {
-                    id: permission
-                    text: root.dataSet.token ? "I own this network, or have written permission to test it."
-                        : "Connect to one Wi-Fi or wired network to start."
+                Text {
+                    text: "New on this network"
+                    font.family: Kit.Theme.family
+                    font.pixelSize: Kit.Theme.caption
+                    color: Kit.Theme.textTertiary
+                    leftPadding: 10
+                    topPadding: 6
+                    bottomPadding: 4
+                }
+                ListView {
+                    id: devices
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    clip: true
+                    model: root.dataSet.devices
+                    spacing: 2
+                    boundsBehavior: Flickable.StopAtBounds
+                    C.ScrollBar.vertical: C.ScrollBar {}
+                    delegate: Kit.Row {
+                        required property var modelData
+                        width: devices.width
+                        text: modelData.title
+                        detail: modelData.address + (modelData.private ? " · Private address" : "")
+                        hint: Qt.formatDateTime(new Date(modelData.first), "hh:mm")
+                        glyph: modelData.private ? "device-mobile" : "network"
+                        selected: root.selected === modelData.mac
+                        onClicked: root.pick(modelData.mac)
+                    }
+                    Text {
+                        visible: !root.dataSet.devices.length
+                        width: devices.width
+                        leftPadding: 10
+                        text: "None yet"
+                        font.family: Kit.Theme.family
+                        font.pixelSize: Kit.Theme.label
+                        color: Kit.Theme.textTertiary
+                    }
                 }
             }
-            Kit.Switch {
-                visible: !!root.dataSet.token
-                checked: root.dataSet.mine
-                enabled: !root.busy
-                Accessible.name: permission.text
-                onToggled: root.act("mark", {mine: checked})
-            }
         }
-        Rectangle {
+        ColumnLayout {
             Layout.fillWidth: true
-            visible: !!root.dataSet.mine
-            color: Kit.Theme.surfaceSidebar
-            radius: 10
-            implicitHeight: check.implicitHeight + 20
+            Layout.fillHeight: true
+            Layout.margins: 24
+            spacing: 12
             RowLayout {
-                id: check
-                anchors.centerIn: parent
-                width: parent.width - 24
                 spacing: 12
-                Kit.Icon { name: "shield-check"; tint: Kit.Theme.textSecondary }
                 ColumnLayout {
-                    spacing: 3
-                    Label { id: extra; text: "Check my home network every 10 minutes" }
+                    spacing: 4
+                    Heading {
+                        text: root.dataSet.network || "No single connection"
+                        font.pixelSize: Kit.Theme.title
+                    }
                     Detail {
-                        text: root.dataSet.checking ? "Waiting for approval or replies…" :
-                            "Optional. Asks nearby devices to reply. Needs administrator approval."
+                        id: permission
+                        text: root.dataSet.token ? "I own this network, or have written permission to test it."
+                            : "Connect to one Wi-Fi or wired network to start."
                     }
                 }
                 Kit.Switch {
-                    checked: !!root.dataSet.checks
+                    visible: !!root.dataSet.token
+                    checked: root.dataSet.mine
                     enabled: !root.busy
-                    Accessible.name: extra.text
-                    onToggled: root.act("checks", {enabled: checked})
-                }
-            }
-        }
-        Detail {
-            text: root.dataSet.note || root.note
-            visible: !!text
-            color: root.failed || root.dataSet.note ? Kit.Theme.stateWarn : Kit.Theme.textSecondary
-        }
-        Detail {
-            visible: !root.dataSet.devices.length
-            Layout.fillHeight: true
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-            text: root.dataSet.mine ? "No devices seen yet. Watch will tell you when a new one appears." :
-                "Watch is off. Mark a network you own to see the devices this desk knows about."
-        }
-        RowLayout {
-            visible: !!root.dataSet.devices.length
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            spacing: 16
-            ListView {
-                id: devices
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                clip: true
-                model: root.dataSet.devices
-                spacing: 4
-                boundsBehavior: Flickable.StopAtBounds
-                C.ScrollBar.vertical: C.ScrollBar {}
-                delegate: Kit.Row {
-                    required property var modelData
-                    width: devices.width - 10
-                    text: modelData.title
-                    detail: modelData.address + (modelData.private ? " · Private address" : "")
-                    glyph: modelData.private ? "device-mobile" : "network"
-                    selected: root.selected === modelData.mac
-                    onClicked: root.pick(modelData.mac)
+                    Accessible.name: permission.text
+                    onToggled: root.act("mark", {mine: checked})
                 }
             }
             Rectangle {
-                Layout.preferredWidth: Math.round(root.width * .48)
-                Layout.fillHeight: true
-                radius: 10
+                Layout.fillWidth: true
+                visible: !!root.dataSet.mine
                 color: Kit.Theme.surfaceSidebar
-                Flickable {
-                    anchors.fill: parent
-                    anchors.margins: 14
-                    contentHeight: details.implicitHeight
-                    clip: true
-                    boundsBehavior: Flickable.StopAtBounds
-                    C.ScrollBar.vertical: C.ScrollBar {}
+                radius: 10
+                implicitHeight: check.implicitHeight + 20
+                RowLayout {
+                    id: check
+                    anchors.centerIn: parent
+                    width: parent.width - 28
+                    spacing: 12
+                    Kit.Icon { name: "shield-check"; tint: Kit.Theme.textSecondary }
                     ColumnLayout {
-                        id: details
-                        width: parent.width - 6
-                        spacing: 9
-                        Heading { text: root.device?.title || "" }
-                        Label { text: root.device?.address || ""; font.family: Kit.Theme.mono }
-                        Detail { text: root.selected; font.family: Kit.Theme.mono }
-                        Detail { text: root.device?.hint || ""; visible: !!text }
-                        Detail { text: "Maker: " + (root.device?.maker || "Unknown") }
-                        Detail { text: "Network name: " + (root.device?.name || "Unknown") }
+                        spacing: 3
+                        Label { id: extra; text: "Check my home network every 10 minutes" }
                         Detail {
-                            text: root.device ? "First seen: " + Qt.formatDateTime(new Date(root.device.first), "d MMM yyyy, hh:mm") +
-                                "\nLast seen: " + Qt.formatDateTime(new Date(root.device.last), "d MMM yyyy, hh:mm") : ""
-                        }
-                        Kit.Field {
-                            id: deviceName
-                            Layout.fillWidth: true
-                            Layout.minimumWidth: 0
-                            maximumLength: 60
-                            placeholderText: "Give this device a name"
-                            onAccepted: if (save.enabled) save.click()
-                        }
-                        RowLayout {
-                            Kit.Button {
-                                id: save
-                                text: "Save"
-                                kind: "primary"
-                                enabled: !root.busy && !!deviceName.text.trim() && !!root.device
-                                onClicked: root.act("save", {mac: root.selected, label: deviceName.text.trim()})
-                            }
-                            Kit.Button {
-                                text: "Look closer"
-                                enabled: !root.busy && !!root.device
-                                onClicked: root.act("look", {mac: root.selected})
-                            }
+                            text: root.dataSet.checking ? "Waiting for approval or replies…" :
+                                "Optional. Asks nearby devices to reply. Needs administrator approval."
                         }
                     }
+                    Kit.Switch {
+                        checked: !!root.dataSet.checks
+                        enabled: !root.busy
+                        Accessible.name: extra.text
+                        onToggled: root.act("checks", {enabled: checked})
+                    }
+                }
+            }
+            Detail {
+                text: root.dataSet.note || root.note
+                visible: !!text
+                color: root.failed || root.dataSet.note ? Kit.Theme.stateWarn : Kit.Theme.textSecondary
+            }
+            Detail {
+                visible: !root.device && !!root.dataSet.token
+                Layout.fillHeight: true
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+                text: root.dataSet.mine ? "No devices seen yet. Watch will tell you when a new one appears." :
+                    "Watch is off. Mark a network you own to see the devices this desk knows about."
+            }
+            Item {
+                visible: !root.device && !root.dataSet.token
+                Layout.fillHeight: true
+            }
+            Flickable {
+                visible: !!root.device
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.topMargin: 8
+                contentHeight: details.implicitHeight
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                C.ScrollBar.vertical: C.ScrollBar {}
+                ColumnLayout {
+                    id: details
+                    width: parent.width - 6
+                    spacing: 8
+                    Heading { text: root.device?.title || "" }
+                    Label {
+                        text: (root.device?.address || "") + "   " + root.selected
+                        font.family: Kit.Theme.mono
+                        font.pixelSize: Kit.Theme.label
+                        color: Kit.Theme.textSecondary
+                    }
+                    Detail { text: root.about(root.device) }
+                    Detail { text: root.device?.hint || ""; visible: !!text }
+                    Kit.Field {
+                        id: deviceName
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 0
+                        Layout.topMargin: 8
+                        maximumLength: 60
+                        placeholderText: "Give this device a name"
+                        onAccepted: if (save.enabled) save.click()
+                    }
+                }
+            }
+            RowLayout {
+                visible: !!root.device
+                Layout.alignment: Qt.AlignRight
+                spacing: 8
+                Kit.Button {
+                    text: "Look closer"
+                    enabled: !root.busy && !!root.device
+                    onClicked: root.act("look", {mac: root.selected})
+                }
+                Kit.Button {
+                    id: save
+                    text: "Save"
+                    kind: "primary"
+                    enabled: !root.busy && !!deviceName.text.trim() && !!root.device
+                    onClicked: root.act("save", {mac: root.selected, label: deviceName.text.trim()})
                 }
             }
         }

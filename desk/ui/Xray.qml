@@ -127,8 +127,11 @@ Kit.Panel {
                     horizontalAlignment: Text.AlignRight
                     font.family: Kit.Theme.mono
                     font.pixelSize: Kit.Theme.label
-                    text: entry.modelData.command
-                    elide: Text.ElideMiddle
+                    // Coloured by part as in 1.2; one colour on the chosen row's accent.
+                    textFormat: entry.selected ? Text.PlainText : Text.StyledText
+                    text: entry.selected ? entry.modelData.command : Kit.Theme.command(entry.modelData.command)
+                    elide: Text.ElideRight
+                    wrapMode: Text.NoWrap
                     color: entry.selected ? Kit.Theme.accentOn : Kit.Theme.codeCommand
                 }
             }
@@ -172,8 +175,7 @@ Kit.Panel {
             Words {
                 Layout.fillWidth: true
                 color: parent.readOnlyLine ? Kit.Theme.stateOk : Kit.Theme.stateWarn
-                text: !root.selected ? "" : parent.readOnlyLine ? "Only reads: " + root.selected.reads
-                                                                : "Changes: " + root.selected.changes
+                text: !root.selected ? "" : parent.readOnlyLine ? "Only reads" : "Changes: " + root.selected.changes
                 font.pixelSize: Kit.Theme.label
                 wrapMode: Text.Wrap
                 elide: Text.ElideNone

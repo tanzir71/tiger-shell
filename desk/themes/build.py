@@ -258,6 +258,9 @@ SLATE = {
 }
 
 
+EDGE = 4  # Window frame sides and bottom, in px. KWin's BorderSize=Normal keeps 4 to 6.
+
+
 def decoration_svg(colours, shape):
     """FrameSvg edges include the shadow padding. Only the top corners hold title pixels."""
     shadow = shape["shadow"]
@@ -265,7 +268,7 @@ def decoration_svg(colours, shape):
     title = colours["surface.sidebar"]
     side, top, bottom = shadow["left"], shadow["top"], shadow["bottom"]
     width, height = side + r, top + shape["title_bar"]
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{2*width+16}" height="{height+16+bottom}">',
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{2*width+16}" height="{height+16+r+bottom}">',
              '  <defs>']
     for edge, coords in (("left", 'x1="1" x2="0" y1="0" y2="0"'),
                          ("top", 'x1="0" x2="0" y1="1" y2="0"'),
@@ -285,9 +288,11 @@ def decoration_svg(colours, shape):
         transform = f"translate({x} {y})" + (" scale(-1 1)" if mirror else "")
         parts.append(f'  <g id="decoration-{name}" transform="{transform}">{body}</g>')
 
-    element("center", width, height, rect(16, 16, colours["surface.window"]))
+    window = colours["surface.window"]
+    element("center", width, height, rect(16, 16, window))
     element("top", width, 0, rect(16, top, "url(#fade-top)") + rect(16, height - top, title, 0, top))
-    element("bottom", width, height + 16, rect(16, bottom, "url(#fade-bottom)"))
+    # The bottom row is r tall in the window colour; the app covers all but the EDGE frame under it.
+    element("bottom", width, height + 16, rect(16, r, window) + rect(16, bottom, "url(#fade-bottom)", 0, r))
     # FrameSvg draws each corner as wide as its side edge, so the sides reach r into the window,
     # under the app, and the rounded title corner keeps its size.
     for edge, x, mirror in (("left", 0, False), ("right", 2 * width + 16, True)):
@@ -297,9 +302,13 @@ def decoration_svg(colours, shape):
                   + rect(r, top, "url(#fade-top)", side)
                   + f'<path fill="{title}" d="M{side} {height}V{top+r}A{r} {r} 0 0 1 {width} {top}V{height}Z"/>')
         element("top" + edge, x, 0, corner, mirror)
-        # A soft corner joins the two shadow edges without a stroke.
+        # The bottom corner is round at r. With EDGE >= r(1 - 1/sqrt 2) the curve passes outside the
+        # app's own square corner, so the window reads round without KWin clipping it.
         element("bottom" + edge, x, height + 16,
-                rect(side, bottom, "url(#fade-corner)") + rect(r, bottom, "url(#fade-bottom)", side), mirror)
+                rect(side, r, "url(#fade-left)")
+                + f'<path fill="{window}" d="M{side} 0H{width}V{r}A{r} {r} 0 0 1 {side} 0Z"/>'
+                + rect(side, bottom, "url(#fade-corner)", 0, r) + rect(r, bottom, "url(#fade-bottom)", side, r),
+                mirror)
     parts.append(f'  <rect id="decoration-maximized-center" width="16" height="16" fill="{title}"/>')
     return "\n".join([*parts, "</svg>"])
 
@@ -341,7 +350,7 @@ def aurorae(root, name, colours, shape):
                     "ActiveTextColor": colours["text.primary"], "InactiveTextColor": colours["text.secondary"],
                     "Animation": 0, "UseTextShadow": "false", "HaloActive": "false", "HaloInactive": "false",
                     "Shadow": "true", "DecorationPosition": 0},
-        "Layout": {"BorderLeft": 0, "BorderRight": 0, "BorderBottom": 0, "BorderTop": 0,
+        "Layout": {"BorderLeft": EDGE, "BorderRight": EDGE, "BorderBottom": EDGE, "BorderTop": 0,
                    "TitleEdgeTop": 0, "TitleEdgeBottom": 0, "TitleEdgeLeft": 0, "TitleEdgeRight": 6,
                    "TitleEdgeRightMaximized": 0, "TitleBorderLeft": 14, "TitleBorderRight": 10,
                    "TitleHeight": shape["title_bar"], "ButtonWidth": 28, "ButtonHeight": 24,

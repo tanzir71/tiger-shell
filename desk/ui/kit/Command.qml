@@ -21,17 +21,7 @@ C.AbstractButton {
         reset.restart()
     }
     Timer { id: reset; interval: 1600; onTriggered: root.copied = false }
-    function format(line, program, flag, value) {
-        let first = true
-        const chunks = line.match(/\s+|(?:[^\s"'\\]+|\\.|"(?:\\.|[^"\\])*"|'[^']*')+|./g) || []
-        return chunks.map(function(word) {
-            if (/^\s+$/.test(word)) return word.replace(/\n/g, "<br>").replace(/ /g, "&nbsp;")
-            const ink = first ? program : word.startsWith("-") ? flag : value
-            first = false
-            const safe = word.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-            return "<font color=\"" + ink + "\">" + safe + "</font>"
-        }).join("")
-    }
+    function format(line, program, flag, value) { return Theme.formatCommand(line, program, flag, value) }
     background: Rectangle { radius: 6; color: root.visualFocus ? Theme.accentSoft : Theme.surfaceTerminal }
     contentItem: Text {
         id: output

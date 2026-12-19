@@ -241,7 +241,7 @@ def _apply(action, choice, login):
             step("Plasma colours", run, ["plasma-apply-colorscheme", name])
             for key, value in (("library", "org.kde.kwin.aurorae.v2"), ("theme", "__aurorae__svg__" + name),
                                ("ButtonsOnLeft", ""), ("ButtonsOnRight", "IAX"),
-                               ("BorderSizeAuto", "false"), ("BorderSize", "None")):
+                               ("BorderSizeAuto", "false"), ("BorderSize", "Normal")):
                 step("Window buttons", _config, "kwinrc", ["org.kde.kdecoration2"], key, value)
             icons = "TigerShell-Light" if theme.light else "TigerShell"
             step("Icons", _config, "kdeglobals", ["Icons"], "Theme", icons)

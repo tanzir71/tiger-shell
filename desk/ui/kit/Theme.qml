@@ -37,6 +37,20 @@ QtObject {
     readonly property int rowHeight: Math.max(26, label + 10)
     readonly property int listHeight: Math.max(42, body + caption + 14)
 
+    // A command as styled text, coloured by part: the program, its flags, and the values.
+    function formatCommand(line, program, flag, value) {
+        let first = true
+        const chunks = line.match(/\s+|(?:[^\s"'\\]+|\\.|"(?:\\.|[^"\\])*"|'[^']*')+|./g) || []
+        return chunks.map(function(word) {
+            if (/^\s+$/.test(word)) return word.replace(/\n/g, "<br>").replace(/ /g, "&nbsp;")
+            const ink = first ? program : word.startsWith("-") ? flag : value
+            first = false
+            const safe = word.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            return "<font color=\"" + ink + "\">" + safe + "</font>"
+        }).join("")
+    }
+    function command(line) { return formatCommand(line, codeCommand, codeFlag, codeValue) }
+
     property var callbacks: ({})
     function call(method, args, done) {
         const ticket = desk.request(method, args)

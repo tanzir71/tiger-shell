@@ -88,13 +88,19 @@ PLACES = {
 PLACE_SIZES = (16, 22, 24, 32)
 
 
-def place(source, colour):
+def place(source, colour, opacity=0.7):
     """KDE repaints ColorScheme-Text with the palette's text colour; 0.7 of it is the design's grey."""
     svg = (HERE / "ui" / f"{source}.svg").read_text(encoding="utf-8")
     body = svg[svg.index(">") + 1:svg.rindex("</svg>")]
+    fade = f' opacity="{opacity}"' if opacity < 1 else ""
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">'
             f'<style id="current-color-scheme" type="text/css">.ColorScheme-Text {{ color:{colour}; }}</style>'
-            f'<g class="ColorScheme-Text" fill="currentColor" opacity="0.7">{body}</g></svg>\n')
+            f'<g class="ColorScheme-Text" fill="currentColor"{fade}>{body}</g></svg>\n')
+
+
+# Every line glyph as tiger-<name>, for the bar widgets. Kirigami tints a theme icon while loading
+# it, so the colour holds with software rendering, where its mask shader never runs.
+GLYPHS = "scalable/actions"
 
 
 def build(name, parent, colour):
@@ -102,7 +108,7 @@ def build(name, parent, colour):
     folders = {size: f"{size}x{size}/apps" for size in SIZES}
     places = {size: f"{size}x{size}/places" for size in PLACE_SIZES}
     index = ["[Icon Theme]", f"Name={name}", f"Inherits={parent},hicolor",
-             "Directories=" + ",".join([*folders.values(), *places.values()])]
+             "Directories=" + ",".join([*folders.values(), *places.values(), GLYPHS])]
     for size, folder in folders.items():
         (root / folder).mkdir(parents=True, exist_ok=True)
         index.extend(["", f"[{folder}]", f"Size={size}", "Context=Applications", "Type=Fixed"])
@@ -112,6 +118,11 @@ def build(name, parent, colour):
         for source, aliases in PLACES.items():
             for alias in aliases:
                 (root / folder / f"{alias}.svg").write_text(place(source, colour), encoding="utf-8", newline="\n")
+    (root / GLYPHS).mkdir(parents=True, exist_ok=True)
+    index.extend(["", f"[{GLYPHS}]", "Size=16", "MinSize=8", "MaxSize=512", "Context=Actions", "Type=Scalable"])
+    glyphs = sorted(path.stem for path in (HERE / "ui").glob("*.svg"))
+    for stem in glyphs:
+        (root / GLYPHS / f"tiger-{stem}.svg").write_text(place(stem, colour, 1), encoding="utf-8", newline="\n")
     (root / "index.theme").write_text("\n".join(index) + "\n", encoding="utf-8", newline="\n")
     for tile, (small, aliases) in APPS.items():
         mark = glyph(small, colour)

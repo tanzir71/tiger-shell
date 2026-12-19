@@ -21,7 +21,9 @@ Item {
     readonly property color chosen: Qt.tint(K.Theme.backgroundColor, Qt.alpha(accent, .18))
     readonly property real scale: Math.max(1, K.Theme.defaultFont.pointSize / 10)
     // The desk's own line icons, as desk/install.sh and the look package place them. Draw with isMask.
-    function icon(name: string): url { return "file:///usr/share/tigershell/icons/ui/" + name + ".svg" }
+    // Our line glyphs by theme name (tiger-<name> in both icon themes), so Kirigami.Icon tints them
+    // with its color even under software rendering, where isMask does nothing.
+    function icon(name: string): string { return "tiger-" + name }
     signal changed(string area)
     signal showWindow(string name)
 

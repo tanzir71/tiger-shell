@@ -11,9 +11,9 @@ Shadow=true
 DecorationPosition=0
 
 [Layout]
-BorderLeft=0
-BorderRight=0
-BorderBottom=0
+BorderLeft=4
+BorderRight=4
+BorderBottom=4
 BorderTop=0
 TitleEdgeTop=0
 TitleEdgeBottom=0

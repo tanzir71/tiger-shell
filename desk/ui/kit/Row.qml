@@ -10,6 +10,8 @@ C.AbstractButton {
     property bool selected: checked
     property color surface: "transparent"
     property color ink: Theme.textPrimary
+    // Row glyphs are grey in the pictures; the accent marks only the chosen row.
+    property color glyphInk: Theme.textSecondary
     property int corner: 6
     property int inset: 10
     property int typeSize: Theme.body
@@ -41,7 +43,7 @@ C.AbstractButton {
         Icon {
             name: row.glyph
             visible: name.length > 0
-            tint: row.selected ? Theme.accentBase : row.ink
+            tint: row.selected ? Theme.accentBase : row.enabled ? row.glyphInk : Theme.textTertiary
             Layout.preferredWidth: edge
             Layout.preferredHeight: edge
         }
@@ -74,7 +76,7 @@ C.AbstractButton {
             textFormat: Text.PlainText
             font.family: Theme.family
             font.pixelSize: Theme.caption
-            color: Theme.textSecondary
+            color: Theme.textTertiary
         }
     }
 }

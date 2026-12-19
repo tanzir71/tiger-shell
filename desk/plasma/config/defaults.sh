@@ -21,7 +21,7 @@ write kwinrc "$decoration" theme __aurorae__svg__TigerMonsoon
 write kwinrc "$decoration" ButtonsOnLeft ''
 write kwinrc "$decoration" ButtonsOnRight IAX
 write kwinrc "$decoration" BorderSizeAuto false
-write kwinrc "$decoration" BorderSize None
+write kwinrc "$decoration" BorderSize Normal
 write kwinrc Windows ElectricBorderTiling true
 write kwinrc Windows ElectricBorderMaximize true
 write kwinrc Plugins io.github.tanzir71.tigershell.arrangeEnabled true

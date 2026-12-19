@@ -9,6 +9,8 @@ Windows.Window {
     property int edge: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorRight
     property int gap: 8
     property int leftGap: 0
+    property color fill: Theme.surfaceMenu
+    property int corner: 10
     color: "transparent"
     visible: false
     width: 372
@@ -28,7 +30,7 @@ Windows.Window {
         if (visible) hide()
         else show()
     }
-    Rectangle { anchors.fill: parent; color: Theme.surfaceMenu; radius: 10; z: -1 }
+    Rectangle { anchors.fill: parent; color: root.fill; radius: root.corner; z: -1 }
     Shortcut {
         enabled: root.visible && root.interactive && root.escapeCloses
         sequence: "Escape"
