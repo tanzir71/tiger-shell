@@ -79,7 +79,7 @@ Find a tool, understand it, then use it without help.
 
 | Item | State | Note |
 |---|---|---|
-| M5-01 Plain words for every tool | Planned |  |
+| M5-01 Plain words for every tool | Building now | 122 of 396 tools now have plain descriptions and comparisons. Continue at dnschef in docs/data/tools.json. |
 | M5-02 The Toolbox app | Planned |  |
 | M5-03 Cheat-sheet that follows the terminal | Planned |  |
 | M5-04 Recipe cards | Planned |  |
@@ -154,7 +154,7 @@ Nothing was tested on the way here. All of it happens now.
 - **X-ray inside every real menu** (L09). Today it opens beside the menu. Inside it means changing other people's apps.
 - **Browse the desk from the phone** (L10). Today files are sent. Looking through folders needs a secure file service on the desk.
 
-## Phone app: 7 of 23 built
+## Phone app: 9 of 23 built
 
 ### A1 Pairing (5 of 5)
 
@@ -168,7 +168,7 @@ Find the desk, check the code, stay connected.
 | A1-04 Link over Bluetooth | Built | Bluetooth RFCOMM link with automatic Wi-Fi priority, 5-second packet queue, and 20 MB Wi-Fi threshold |
 | A1-05 Stay connected | Built | Foreground connectedDevice service with 10-minute idle stop, companion presence, opt-in boot start, and battery guidance |
 
-### A2 Trackpad and typing (2 of 4)
+### A2 Trackpad and typing (4 of 4)
 
 Control the desk from the sofa.
 
@@ -176,8 +176,8 @@ Control the desk from the sofa.
 |---|---|---|
 | A2-01 Trackpad | Built | Multi-touch trackpad with acceleration, 60 Hz batching, scroll inertia, right scroll strip, and settings |
 | A2-02 Type a finished sentence | Built | Finished-text typing with native keyboard, Terminal switch, Undo, and in-memory history with pinning |
-| A2-03 Keys you don't have on a phone | Planned |  |
-| A2-04 Works before the desk is awake | Planned |  |
+| A2-03 Keys you don't have on a phone | Built | Extra key strip with sticky Ctrl, Alt, Shift, Super, arrows, F1-F12, and one-tap desk shortcuts |
+| A2-04 Works before the desk is awake | Built | Plain Bluetooth HID combo trackpad, keys, and hidden passphrase entry before the desk wakes |
 
 ### A3 Files (0 of 3)
 

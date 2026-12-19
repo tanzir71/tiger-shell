@@ -102,13 +102,18 @@
 "jobs": [
 "network"
 ],
-"does": "Traceroute tool that can run within an existing TCP connection",
-"level": 0,
+"does": "Shows which routers carry an existing connection.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the contents and timing of individual packets."
+}
+],
 "home": "https://lcamtuf.coredump.cx",
-"plain": false
+"plain": true
 },
 {
 "id": "7zip",
@@ -116,13 +121,18 @@
 "jobs": [
 "recover"
 ],
-"does": "7-Zip file archiver with a high compression ratio",
-"level": 0,
+"does": "Packs files into an archive or opens one you received.",
+"level": 1,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cabextract",
+"why": "Opens Microsoft Cabinet files specifically."
+}
+],
 "home": "https://www.7-zip.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "above",
@@ -130,13 +140,18 @@
 "jobs": [
 "traffic"
 ],
-"does": "Network security sniffer",
-"level": 0,
+"does": "Highlights possible security problems in traffic on a local network.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Lets you read the individual messages behind a finding."
+}
+],
 "home": "https://github.com/ifritnoises/above",
-"plain": false
+"plain": true
 },
 {
 "id": "aesfix",
@@ -144,13 +159,18 @@
 "jobs": [
 "hide"
 ],
-"does": "Tool for correcting bit errors in an AES key schedule",
-"level": 0,
+"does": "Studies damage to encryption data in computer memory.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cryptsetup",
+"why": "Helps protect the data stored on a disk."
+}
+],
 "home": "https://citp.princeton.edu/our-work/memory/code/",
-"plain": false
+"plain": true
 },
 {
 "id": "aeskeyfind",
@@ -158,13 +178,18 @@
 "jobs": [
 "hide"
 ],
-"does": "Tool for locating AES keys in a captured memory image",
-"level": 0,
+"does": "Examines memory snapshots for traces of AES encryption keys.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "yara",
+"why": "Looks for patterns you describe in a rule."
+}
+],
 "home": "https://citp.princeton.edu/our-work/memory/code/",
-"plain": false
+"plain": true
 },
 {
 "id": "afflib-tools",
@@ -172,13 +197,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Advanced Forensics Format Library (utilities)",
-"level": 0,
+"does": "Opens and checks disk copies saved in the AFF evidence format.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "ewf-tools",
+"why": "Handles disk copies saved in EWF format."
+}
+],
 "home": "https://github.com/sshock/AFFLIBv3",
-"plain": false
+"plain": true
 },
 {
 "id": "afl++",
@@ -187,13 +217,18 @@
 "web",
 "weak"
 ],
-"does": "Instrumentation-driven fuzzer for binary formats",
-"level": 0,
+"does": "Helps developers find inputs that make their programs crash.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "gdb",
+"why": "Shows where a program stopped and what it was doing."
+}
+],
 "home": "https://github.com/AFLplusplus/AFLplusplus",
-"plain": false
+"plain": true
 },
 {
 "id": "aircrack-ng",
@@ -220,13 +255,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Multi-use bash script for Linux systems to audit wireless networks",
-"level": 0,
+"does": "Groups several Wi-Fi security checks in a menu.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Reports how your own wireless card is connected."
+}
+],
 "home": "https://github.com/v1s1t0r1sh3r3/airgeddon",
-"plain": false
+"plain": true
 },
 {
 "id": "amass",
@@ -253,13 +293,18 @@
 "jobs": [
 "web"
 ],
-"does": "Enumerate usernames on systems with Apache UserDir module",
-"level": 0,
+"does": "Checks whether an Apache website reveals account names.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Reviews security settings from inside the server."
+}
+],
 "home": "https://labs.portcullis.co.uk/downloads/",
-"plain": false
+"plain": true
 },
 {
 "id": "apache2",
@@ -267,13 +312,18 @@
 "jobs": [
 "web"
 ],
-"does": "Apache HTTP Server",
+"does": "Helps other tools serve web pages to a browser.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "php",
+"why": "Builds the content of a page from a script."
+}
+],
 "home": "https://httpd.apache.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "apktool",
@@ -301,13 +351,18 @@
 "jobs": [
 "exploit"
 ],
-"does": "Cyber attack management for Metasploit",
-"level": 0,
+"does": "Gives teams a shared view of a Metasploit assessment.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dradis",
+"why": "Organizes observations and evidence into a report."
+}
+],
 "home": "https://github.com/r00t0v3rr1d3/armitage",
-"plain": false
+"plain": true
 },
 {
 "id": "arp-scan",
@@ -334,13 +389,18 @@
 "jobs": [
 "network"
 ],
-"does": "Sends IP and/or ARP pings (to the MAC address)",
-"level": 0,
+"does": "Checks whether a nearby device responds at a local network address.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the requests and replies separately."
+}
+],
 "home": "https://www.habets.pp.se/synscan/programs.php?prog=arping",
-"plain": false
+"plain": true
 },
 {
 "id": "asleap",
@@ -348,13 +408,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "A tool for exploiting Cisco LEAP networks",
-"level": 0,
+"does": "Highlights password risks in older wireless sign-in systems.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Shows the wireless connection your computer uses."
+}
+],
 "home": "https://www.willhackforsushi.com/",
-"plain": false
+"plain": true
 },
 {
 "id": "assetfinder",
@@ -362,13 +427,18 @@
 "jobs": [
 "network"
 ],
-"does": "Find domains and subdomains related to a given domain",
-"level": 0,
+"does": "Lists web domains that may belong to the same organization.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dnstracer",
+"why": "Explains where the answer for one domain comes from."
+}
+],
 "home": "https://github.com/tomnomnom/assetfinder",
-"plain": false
+"plain": true
 },
 {
 "id": "autopsy",
@@ -395,13 +465,18 @@
 "jobs": [
 "weak"
 ],
-"does": "A network protocol fuzzer",
-"level": 0,
+"does": "Checks how network software handles unexpected messages.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "gdb",
+"why": "Shows where the software stopped if it crashed."
+}
+],
 "home": "http://www.snake-basket.de",
-"plain": false
+"plain": true
 },
 {
 "id": "beef-xss",
@@ -410,13 +485,18 @@
 "exploit",
 "web"
 ],
-"does": "Browser Exploitation Framework (BeEF)",
-"level": 0,
+"does": "Demonstrates how unsafe page scripts can affect a browser.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Keeps track of reported browser issues and their fixes."
+}
+],
 "home": "https://beefproject.com/",
-"plain": false
+"plain": true
 },
 {
 "id": "bettercap",
@@ -464,13 +544,18 @@
 "recover",
 "programs"
 ],
-"does": "Tool library for analyzing binary blobs and executable code",
+"does": "Helps other tools identify files packed inside larger files.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "binwalk",
+"why": "Offers a command for inspecting a file directly."
+}
+],
 "home": "https://github.com/ReFirmLabs/binwalk",
-"plain": false
+"plain": true
 },
 {
 "id": "blue-hydra",
@@ -478,13 +563,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Bluetooth device discovery service",
-"level": 0,
+"does": "Keeps a running inventory of nearby Bluetooth devices.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "bluez",
+"why": "Manages pairing and connections on this computer."
+}
+],
 "home": "https://github.com/ZeroChaos-/blue_hydra",
-"plain": false
+"plain": true
 },
 {
 "id": "bluelog",
@@ -492,13 +582,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Bluetooth scanner and logger",
-"level": 0,
+"does": "Records when Bluetooth devices appear nearby.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "bluez",
+"why": "Shows which devices your computer has paired with."
+}
+],
 "home": "http://www.digifail.com/software/bluelog.shtml",
-"plain": false
+"plain": true
 },
 {
 "id": "blueranger",
@@ -506,13 +601,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Simple Bash script to locate Bluetooth devices",
-"level": 0,
+"does": "Estimates how close a Bluetooth device is using signal strength.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "bluez",
+"why": "Shows connection and pairing details."
+}
+],
 "home": "http://www.hackfromacave.com/projects/blueranger.html",
-"plain": false
+"plain": true
 },
 {
 "id": "bluesnarfer",
@@ -520,13 +620,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Bluesnarfing utility",
-"level": 0,
+"does": "Demonstrates data exposure on older Bluetooth phones.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "bluez",
+"why": "Lets you review your computer’s trusted Bluetooth devices."
+}
+],
 "home": "http://www.alighieri.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "bluez",
@@ -553,13 +658,18 @@
 "jobs": [
 "network"
 ],
-"does": "Mass SNMP scanner",
-"level": 0,
+"does": "Collects management information from multiple network devices using SNMP.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "darkstat",
+"why": "Summarizes traffic volumes without management queries."
+}
+],
 "home": "https://github.com/mteg/braa",
-"plain": false
+"plain": true
 },
 {
 "id": "btscanner",
@@ -567,13 +677,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Ncurses-based scanner for Bluetooth devices",
-"level": 0,
+"does": "Shows nearby Bluetooth devices and their details in a terminal menu.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "bluez",
+"why": "Also handles pairing and regular device use."
+}
+],
 "home": "https://salsa.debian.org/pkg-security-team/btscanner",
-"plain": false
+"plain": true
 },
 {
 "id": "bully",
@@ -581,13 +696,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Implementation of the WPS brute force attack, written in C",
-"level": 0,
+"does": "Checks for risks in Wi-Fi routers that support WPS pairing.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Shows your computer’s Wi-Fi settings and capabilities."
+}
+],
 "home": "https://github.com/kimocoder/bully",
-"plain": false
+"plain": true
 },
 {
 "id": "burpsuite",
@@ -619,13 +739,18 @@
 "recover",
 "programs"
 ],
-"does": "Java 8+ Jar & Android APK Reverse Engineering Suite",
-"level": 0,
+"does": "Shows the code inside Java programs and Android apps.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "jadx",
+"why": "Focuses on Android code and app resources."
+}
+],
 "home": "https://github.com/Konloch/bytecode-viewer",
-"plain": false
+"plain": true
 },
 {
 "id": "cabextract",
@@ -633,13 +758,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Microsoft Cabinet file unpacker",
-"level": 0,
-"first": "",
+"does": "Unpacks files from Microsoft Cabinet archives.",
+"level": 1,
+"first": "cabextract -l {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "7zip",
+"why": "Also opens ZIP and many other archive formats."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "cadaver",
@@ -647,13 +777,18 @@
 "jobs": [
 "web"
 ],
-"does": "Command-line WebDAV client",
-"level": 0,
+"does": "Lets you manage files on a WebDAV server from the terminal.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "httrack",
+"why": "Makes an offline copy of published web pages."
+}
+],
 "home": "https://github.com/notroj/cadaver",
-"plain": false
+"plain": true
 },
 {
 "id": "ccrypt",
@@ -661,13 +796,18 @@
 "jobs": [
 "hide"
 ],
-"does": "Secure encryption and decryption of files and streams",
-"level": 0,
+"does": "Protects individual files with a passphrase.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cryptsetup",
+"why": "Protects a whole disk or partition."
+}
+],
 "home": "https://ccrypt.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "cewl",
@@ -694,13 +834,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Configuration tool for amateur radios",
-"level": 0,
+"does": "Lets you edit saved channels on amateur radios.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "inspectrum",
+"why": "Displays the signals in a radio recording."
+}
+],
 "home": "https://chirpmyradio.com/",
-"plain": false
+"plain": true
 },
 {
 "id": "chkrootkit",
@@ -727,13 +872,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "NT SAM password recovery utility",
-"level": 0,
+"does": "Changes local Windows account settings while Windows is offline.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "reglookup",
+"why": "Reads Windows settings from a saved registry file."
+}
+],
 "home": "http://pogostick.net/~pnh/ntpasswd/",
-"plain": false
+"plain": true
 },
 {
 "id": "cisco-auditing-tool",
@@ -743,13 +893,18 @@
 "passwords",
 "weak"
 ],
-"does": "Scans Cisco routers for vulnerabilities",
-"level": 0,
+"does": "Checks older Cisco routers for common security problems.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "nipper-ng",
+"why": "Reviews an existing configuration file offline."
+}
+],
 "home": "http://www.scrypt.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "cisco-global-exploiter",
@@ -757,13 +912,18 @@
 "jobs": [
 "weak"
 ],
-"does": "Simple and fast Cisco exploitation tool",
-"level": 0,
+"does": "Demonstrates the impact of known flaws in older Cisco equipment.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "nipper-ng",
+"why": "Reviews saved router settings for configuration problems."
+}
+],
 "home": "http://www.blackangels.it",
-"plain": false
+"plain": true
 },
 {
 "id": "cisco-ocs",
@@ -771,13 +931,18 @@
 "jobs": [
 "weak"
 ],
-"does": "Mass Cisco scanner",
-"level": 0,
+"does": "Checks multiple Cisco routers for access control problems.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "nipper-ng",
+"why": "Examines a router’s saved settings."
+}
+],
 "home": "http://hacklab.altervista.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "cisco-torch",
@@ -785,13 +950,18 @@
 "jobs": [
 "weak"
 ],
-"does": "Cisco device scanner",
-"level": 0,
+"does": "Identifies Cisco network equipment and checks for known problems.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "nipper-ng",
+"why": "Works from a saved configuration instead of communicating with devices."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "clamav",
@@ -818,13 +988,18 @@
 "jobs": [
 "programs"
 ],
-"does": "C, C++ and Objective-C compiler (LLVM based), clang binary",
+"does": "Helps other tools turn C and C++ source code into programs.",
 "level": 0,
-"first": "",
+"first": "clang --version",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "gdb",
+"why": "Helps explain what happens when the program runs."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "cmospwd",
@@ -832,13 +1007,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Decrypt BIOS passwords from CMOS",
-"level": 0,
+"does": "Examines password protection on computers with older BIOS firmware.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "flashrom",
+"why": "Checks the firmware stored on a supported flash chip."
+}
+],
 "home": "https://www.cgsecurity.org/wiki/CmosPwd",
-"plain": false
+"plain": true
 },
 {
 "id": "commix",
@@ -846,13 +1026,18 @@
 "jobs": [
 "web"
 ],
-"does": "Automated tool for detecting OS command injection vulnerabilities",
-"level": 0,
+"does": "Checks whether website input could lead to unintended system commands.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Tracks reported issues through review and repair."
+}
+],
 "home": "https://github.com/commixproject/commix",
-"plain": false
+"plain": true
 },
 {
 "id": "copy-router-config",
@@ -860,13 +1045,18 @@
 "jobs": [
 "weak"
 ],
-"does": "Copies Cisco configs via SNMP",
-"level": 0,
+"does": "Copies settings from Cisco routers for review.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "nipper-ng",
+"why": "Analyzes the settings in a saved copy."
+}
+],
 "home": "https://www.offsec.com",
-"plain": false
+"plain": true
 },
 {
 "id": "cowpatty",
@@ -874,13 +1064,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Brute-force WPA dictionary attack",
-"level": 0,
+"does": "Assesses password risks on older WPA wireless networks.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "iw",
+"why": "Shows which wireless network this computer uses."
+}
+],
 "home": "https://www.willhackforsushi.com/?page_id=50",
-"plain": false
+"plain": true
 },
 {
 "id": "crackle",
@@ -889,13 +1084,18 @@
 "radio",
 "passwords"
 ],
-"does": "Crack and decrypt BLE encryption",
-"level": 0,
+"does": "Examines privacy weaknesses in older Bluetooth Low Energy pairing.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "bluez",
+"why": "Manages Bluetooth pairing on your own computer."
+}
+],
 "home": "https://github.com/mikeryan/crackle",
-"plain": false
+"plain": true
 },
 {
 "id": "creddump7",
@@ -904,13 +1104,18 @@
 "recover",
 "passwords"
 ],
-"does": "Python tool to extract credentials and secrets from Windows registry hives",
-"level": 0,
+"does": "Examines sensitive account data stored in Windows registry files.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "reglookup",
+"why": "Reads ordinary settings from the same type of file."
+}
+],
 "home": "https://github.com/CiscoCXSecurity/creddump7",
-"plain": false
+"plain": true
 },
 {
 "id": "crunch",
@@ -937,13 +1142,18 @@
 "jobs": [
 "weak"
 ],
-"does": "Disk encryption support - startup scripts",
+"does": "Helps other tools open encrypted disks when Linux starts.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "ccrypt",
+"why": "Encrypts individual files."
+}
+],
 "home": "https://gitlab.com/cryptsetup/cryptsetup",
-"plain": false
+"plain": true
 },
 {
 "id": "cryptsetup-initramfs",
@@ -951,13 +1161,18 @@
 "jobs": [
 "weak"
 ],
-"does": "Disk encryption support - initramfs integration",
+"does": "Helps Linux unlock an encrypted system disk early in startup.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cryptsetup",
+"why": "Also supports encrypted disks used after startup."
+}
+],
 "home": "https://gitlab.com/cryptsetup/cryptsetup",
-"plain": false
+"plain": true
 },
 {
 "id": "cryptsetup-nuke-password",
@@ -965,13 +1180,18 @@
 "jobs": [
 "weak"
 ],
-"does": "Erase the LUKS keys with a special password on the unlock prompt",
+"does": "Adds an emergency option that permanently removes access to an encrypted disk.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cryptsetup",
+"why": "Provides ordinary disk encryption and unlocking."
+}
+],
 "home": "https://salsa.debian.org/pkg-security-team/cryptsetup-nuke-password",
-"plain": false
+"plain": true
 },
 {
 "id": "cutecom",
@@ -979,13 +1199,18 @@
 "jobs": [
 "programs"
 ],
-"does": "Graphical serial terminal, like minicom",
-"level": 0,
-"first": "",
+"does": "Opens a window for talking to devices through a serial cable.",
+"level": 1,
+"first": "cutecom",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "minicom",
+"why": "Provides a serial terminal inside your existing terminal."
+}
+],
 "home": "https://gitlab.com/cutecom/cutecom",
-"plain": false
+"plain": true
 },
 {
 "id": "cutycapt",
@@ -1013,13 +1238,18 @@
 "jobs": [
 "after"
 ],
-"does": "Stealth backdooring tool",
-"level": 0,
+"does": "Demonstrates how a running program can conceal unauthorized access.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "rkhunter",
+"why": "Checks a Linux computer for signs of tampering."
+}
+],
 "home": "https://cymothoa.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "darkstat",
@@ -1027,13 +1257,18 @@
 "jobs": [
 "traffic"
 ],
-"does": "Network traffic analyzer",
-"level": 0,
+"does": "Shows which computers use the most network data in a browser report.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the details of each message."
+}
+],
 "home": "https://unix4lyfe.org/darkstat/",
-"plain": false
+"plain": true
 },
 {
 "id": "davtest",
@@ -1041,13 +1276,18 @@
 "jobs": [
 "web"
 ],
-"does": "Testing tool for WebDAV servers",
-"level": 0,
+"does": "Checks whether a WebDAV server allows unsafe file uploads.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cadaver",
+"why": "Manages files in a WebDAV share."
+}
+],
 "home": "https://github.com/cldrn/davtest",
-"plain": false
+"plain": true
 },
 {
 "id": "dbd",
@@ -1055,13 +1295,18 @@
 "jobs": [
 "after"
 ],
-"does": "Netcat clone with encryption",
-"level": 0,
+"does": "Sends data between two computers over an encrypted connection.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "stunnel4",
+"why": "Adds encrypted connections to an existing service."
+}
+],
 "home": "https://github.com/gitdurandal/dbd",
-"plain": false
+"plain": true
 },
 {
 "id": "dc3dd",
@@ -1069,13 +1314,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Patched version of GNU dd with forensic features",
-"level": 0,
+"does": "Copies a disk and records fingerprints that help verify the copy.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "guymager",
+"why": "Guides you through taking a disk copy in a window."
+}
+],
 "home": "https://sourceforge.net/projects/dc3dd/",
-"plain": false
+"plain": true
 },
 {
 "id": "dcfldd",
@@ -1083,13 +1333,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Enhanced version of dd for forensics and security",
-"level": 0,
+"does": "Makes several copies of a disk in one pass.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "ddrescue",
+"why": "Focuses on getting data off a damaged disk."
+}
+],
 "home": "https://github.com/resurrecting-open-source-projects/dcfldd",
-"plain": false
+"plain": true
 },
 {
 "id": "ddrescue",
@@ -1097,13 +1352,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Data recovery and protection tool",
-"level": 0,
+"does": "Recovers readable data from damaged files or disks.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "testdisk",
+"why": "Looks for lost partitions on a disk."
+}
+],
 "home": "http://www.garloff.de/kurt/linux/ddrescue/",
-"plain": false
+"plain": true
 },
 {
 "id": "default-mysql-server",
@@ -1111,13 +1371,18 @@
 "jobs": [
 "web"
 ],
-"does": "MySQL database server binaries and system database setup (metapackage)",
+"does": "Installs the default database server for tools that need MySQL support.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "sqlitebrowser",
+"why": "Opens a local SQLite file without a database server."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "defectdojo",
@@ -1125,13 +1390,18 @@
 "jobs": [
 "network"
 ],
-"does": "Security orchestration and vulnerability management platform",
-"level": 0,
+"does": "Collects security reports, groups duplicate findings and tracks fixes.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dradis",
+"why": "Helps a team write a report together."
+}
+],
 "home": "https://github.com/DefectDojo/django-DefectDojo",
-"plain": false
+"plain": true
 },
 {
 "id": "dex2jar",
@@ -1139,13 +1409,18 @@
 "jobs": [
 "programs"
 ],
-"does": "Tools to work with android .dex and java .class files",
+"does": "Helps Java tools open code from Android apps.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "jadx",
+"why": "Shows Android code directly in a readable form."
+}
+],
 "home": "https://github.com/pxb1988/dex2jar/tree/2.x",
-"plain": false
+"plain": true
 },
 {
 "id": "dhcpig",
@@ -1153,13 +1428,18 @@
 "jobs": [
 "weak"
 ],
-"does": "DHCP exhaustion and network-hardening validation tool",
-"level": 0,
+"does": "Demonstrates what happens when a network runs out of addresses.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the messages computers exchange when requesting addresses."
+}
+],
 "home": "https://github.com/kamorin/DHCPig",
-"plain": false
+"plain": true
 },
 {
 "id": "dirb",
@@ -1167,13 +1447,18 @@
 "jobs": [
 "web"
 ],
-"does": "URL bruteforcing tool",
-"level": 0,
+"does": "Checks for website pages missing from the navigation menu.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "httrack",
+"why": "Follows published links to make an offline copy."
+}
+],
 "home": "https://dirb.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "dirbuster",
@@ -1181,13 +1466,18 @@
 "jobs": [
 "web"
 ],
-"does": "Web server directory brute-forcer",
-"level": 0,
+"does": "Shows possible unlisted website folders and files in a window.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "httrack",
+"why": "Saves copies of pages reached through links."
+}
+],
 "home": "https://www.owasp.org/index.php/Category:OWASP_DirBuster_Project",
-"plain": false
+"plain": true
 },
 {
 "id": "dmitry",
@@ -1195,13 +1485,18 @@
 "jobs": [
 "network"
 ],
-"does": "Deepmagic Information Gathering Tool",
-"level": 0,
+"does": "Collects public details about internet names and addresses in one report.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dnstracer",
+"why": "Explains how a domain name is resolved."
+}
+],
 "home": "https://mor-pah.net/software/dmitry-deepmagic-information-gathering-tool/",
-"plain": false
+"plain": true
 },
 {
 "id": "dns2tcp",
@@ -1209,13 +1504,18 @@
 "jobs": [
 "after"
 ],
-"does": "TCP-over-DNS tunnel server and client",
-"level": 0,
+"does": "Carries network connections inside the messages normally used to look up domain names.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Displays those messages for inspection."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "dnschef",
@@ -2989,7 +3289,7 @@
 "exploit",
 "programs"
 ],
-"does": "Proves that a known weak spot can really be used, on systems you may test.",
+"does": "Demonstrates the impact of known security flaws in a controlled lab.",
 "level": 3,
 "first": "msfconsole",
 "start": "",
