@@ -241,6 +241,27 @@ def _files(files):
     return urls
 
 
+async def authorized(key, permission):
+    """Check the live paired device, including changes made in KDE Connect itself."""
+    path = _path(key)
+    props = await _properties(path, DEVICE)
+    if (props.get("type") not in ("phone", "smartphone", "tablet") or not props.get("isPaired")
+            or not props.get("isReachable") or not await _call(
+                path, DEVICE, "hasPlugin", "s", ["kdeconnect_" + PLUGINS[permission]])):
+        raise ControlError("Check the phone connection and its permissions.", 4)
+    return path
+
+
+async def from_daemon(sender):
+    return sender == await _call("/org/freedesktop/DBus", _DBUS, "GetNameOwner", "s", [BUS], destination=_DBUS)
+
+
+async def small_message(key, name, data):
+    path = await authorized(key, "files")
+    if not await _call(path + "/share", DEVICE + ".share", "sendTigerMessage", "say", [name, data]):
+        raise ControlError("The phone could not take the message. Check the connection.", 4)
+
+
 async def _transfer(action, data, args):
     phone = _find(data, args.get("id", data["main"]), paired=True, online=True)
     path = _path(phone["id"])
@@ -256,6 +277,8 @@ async def _transfer(action, data, args):
     except OSError as error:
         raise ControlError("Check the files and their permissions.", 1) from error
     await _call(path + "/share", DEVICE + ".share", "shareUrls", "as", [urls])
+    if "arrivals" in _host.areas.modules:
+        _host.areas.modules["arrivals"].sent(phone["id"], args["files"])
     return "Sent to KDE Connect. Check the phone for the files."
 
 

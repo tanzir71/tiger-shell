@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files that live in both places | Tiger Shell</title>
+  <meta name="description" content="Review new files, check a fingerprint and choose what to copy between your stick and phone.">
+  <meta property="og:title" content="Files that live in both places">
+  <meta property="og:description" content="Review new files, check a fingerprint and choose what to copy between your stick and phone.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/arrivals/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="arrivals">
+        <h1>Files that live in both places</h1>
+        <p class="lead">Open <strong>Phone → Arrivals</strong> to see what landed in Downloads or your KDE Connect folder. Each entry shows where the file came from, when it arrived and where a copy is known to exist.</p>
+        <h2>Take a copy</h2>
+        <p><a href="../connect-your-phone/">Pair your phone</a> and turn on <strong>Files</strong>. Select a download and choose <strong>Send to phone</strong>. With the Tiger Shell phone app, you can also offer a file for five minutes. The phone gets the name, size, kind and fingerprint, and can ask for that file once.</p>
+        <p>For a file on your phone, choose <strong>Keep on both</strong>. If you already received the file, the desk confirms the copy on the stick. Otherwise it asks the phone to send it.</p>
+        <p>Run <code>desk arrivals</code> for the list in Terminal. New files appear after they stop changing for two seconds. The desk skips unfinished downloads, hidden files and names beginning with <code>tiger-</code>, which the apps use for messages.</p>
+        <h2>Check a file</h2>
+        <p>Choose <strong>Check it</strong> to read the SHA-256 fingerprint. Compare all 64 characters with the fingerprint the publisher gives you. If ClamAV is installed, the desk also checks the file locally. A clean result can still miss a threat.</p>
+        <aside class="note"><strong>Before you free up space</strong>Phone and Stick mark known copies. <strong>Remove from here</strong> appears only after the main phone reports the same file size, name and fingerprint. Check that the phone still has the file. Confirm to move your local copy to the bin. The desk checks the file again first.</aside>
+        <p>The official KDE Connect app can send and receive ordinary files. It doesn’t send Tiger Shell receipts, so the desk keeps the local copy.</p>
+        <h2>Set a rule</h2>
+        <ol>
+          <li>Open <strong>Rules</strong>. Choose a kind of file and the device it lands on.</li>
+          <li>Choose whether to ask, keep a copy on the other device or do nothing. Check your main phone before allowing automatic copies.</li>
+          <li>Choose <strong>Save rule</strong>. The newest rule goes first. Only the first matching rule runs. For example, put a rule for PDFs above a rule for any file.</li>
+        </ol>
+        <p>Rules apply to new arrivals. They never remove files. <strong>Remove rule</strong> stops a rule and leaves existing copies in place.</p>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>

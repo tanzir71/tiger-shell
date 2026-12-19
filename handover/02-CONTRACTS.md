@@ -226,6 +226,12 @@ Each phone's `permissions` maps the available `input`, `clipboard`, `files`, `no
 
 The Tiger build adds `kdeconnect_tigervoice`, disabled by default. It takes `tiger-voice-<ms>.ogg` out of the normal share path. Accepted packets arrive in memory as a targeted `org.kde.kdeconnect.device.tigervoice.Recording(ay)` signal on the paired device's object path. No extra packet types.
 
+## Arrivals
+
+`State("arrivals")` gives `items`, `rules`, `kinds` and `text`. Up to 256 entries in private `arrivals.json` under the data folder. Public fields: `id`, `name`, `kind`, `when`, `size`, `sha256`, `source`, `stick`, `phone`, `confirmed`, `canRemove`. `Act("arrivals", "send" | "offer" | "keep" | "open" | "show" | "check", {id})` uses a current entry. `remove` requires `{id, confirmed: true}`, a matching receipt from the connected main phone and an unchanged local file. `rules` takes `{before, rules}` in loadout format. Only the service supplies `{file}` to `arrivals.open`, `arrivals.scan`, `arrivals.trash`.
+
+The Tiger build of `org.kde.kdeconnect.device.share` sends targeted signals `FileArrived(s)` for completed local paths and `TigerMessage(say)` for bounded in-memory JSON files. `sendTigerMessage(say)` sends the same format. Unknown versions are ignored. A phone's `want` is accepted only for a file explicitly offered to it within five minutes. Rules never delete. The Phone window links to Arrivals, and `ShowWindow("arrivals:ID")` selects an entry.
+
 ## Loadout: one TOML file
 
 ```toml

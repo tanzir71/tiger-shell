@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T16:34Z",
+ "updated": "2026-12-19T16:39Z",
  "milestones": [
   {
    "id": "M0",
@@ -669,11 +669,11 @@
      "feature": [
       "arrivals"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Review arrivals on both devices, set copy rules and check the receipt from your phone before moving a file to the bin",
+     "started": "2026-12-19T16:35Z",
+     "finished": "2026-12-19T16:39Z",
+     "by": "codex"
     },
     {
      "id": "M7-04",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T16:39Z",
+   "id": "M7-03",
+   "state": "done",
+   "text": "Review arrivals on both devices, set copy rules and check the receipt from your phone before moving a file to the bin",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T16:34Z",
    "id": "M7-02",

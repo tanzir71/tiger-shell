@@ -204,6 +204,38 @@
   explain: Rings a paired phone at full volume, even when it is silent.
   touches: Your phone
   admin: false
+- id: arrivals.panel
+  title: Arrivals
+  words: [downloads, files, received, phone]
+  kind: action
+  set: "desk ui toggle arrivals"
+  explain: Shows new downloads and files shared with your phone.
+  touches: Nothing until you choose a file
+  admin: false
+- id: arrivals.open
+  title: Open an arrival
+  words: [file]
+  kind: action
+  set: "xdg-open {file}"
+  explain: Opens the selected file with the usual app.
+  touches: One file
+  admin: false
+- id: arrivals.scan
+  title: Check an arrival
+  words: [file, fingerprint]
+  kind: action
+  set: "clamscan --no-summary -- {file}"
+  explain: Checks the selected file locally if ClamAV is installed.
+  touches: Reads one file
+  admin: false
+- id: arrivals.trash
+  title: Remove from here
+  words: [file, bin]
+  kind: action
+  set: "gio trash -- {file}"
+  explain: Moves the local copy to the bin after the phone confirms a matching fingerprint.
+  touches: One local file
+  admin: false
 - id: networks.panel
   title: Connections
   words: [networks, hotspot, bluetooth, reconnect]

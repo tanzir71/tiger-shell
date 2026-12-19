@@ -21,6 +21,7 @@ for patch in "$tools"/kdeconnect/patches/*.patch; do
     GIT_CEILING_DIRECTORIES="$build" git apply --whitespace=error "$patch"
 done
 cp -R -- "$tools/kdeconnect/tigervoice" plugins/
+cp -- "$tools/kdeconnect/tigerfiles.h" plugins/share/
 cat > debian/changelog.new <<EOF
 kdeconnect ($version) kali-rolling; urgency=medium
 

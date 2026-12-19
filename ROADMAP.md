@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 45 of 65 built
+## The desk: 46 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -98,7 +98,7 @@ Notes, client workspaces, speech, and your setup in one file.
 | M6-04 Hold a key and talk | Built | Hold Meta+H to speak in Bangla or English, release to write, or press Escape to discard the recording |
 | M6-05 Loadouts | Built | Save your desk in one readable loadout, review each change in Appearance or Terminal and undo the whole set together |
 
-### M7 The phone, from the desk (2 of 6)
+### M7 The phone, from the desk (3 of 6)
 
 Pairing, files, the microphone and a word when something new appears.
 
@@ -106,7 +106,7 @@ Pairing, files, the microphone and a word when something new appears.
 |---|---|---|
 | M7-01 One link over Wi-Fi and Bluetooth | Built | Use one KDE Connect pairing over Wi-Fi and Bluetooth and remember your main phone when it goes offline |
 | M7-02 The phone panel | Built | Compare pairing codes, choose what your phone can do, ring it and send files from the dock or Terminal |
-| M7-03 Arrivals | Planned |  |
+| M7-03 Arrivals | Built | Review arrivals on both devices, set copy rules and check the receipt from your phone before moving a file to the bin |
 | M7-04 The phone as a microphone | Planned |  |
 | M7-05 Quick commands | Planned |  |
 | M7-06 A new device joined | Planned |  |

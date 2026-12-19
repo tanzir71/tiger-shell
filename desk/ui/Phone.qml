@@ -333,6 +333,11 @@ Kit.Window {
                 RowLayout {
                     enabled: !root.busy
                     Kit.Button {
+                        text: "Arrivals"
+                        glyph: "file-text"
+                        onClicked: Kit.Theme.call("Toggle", ["arrivals"])
+                    }
+                    Kit.Button {
                         text: root.forgetId ? "Confirm forget" : "Forget phone"
                         kind: "stop"
                         onClicked: {

@@ -26,6 +26,7 @@ _ID = re.compile(r"[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)*")
 _SLOT = re.compile(r"\{([a-z]+)\}")
 _CONTEXT = {"network", "vpn", "card"}
 _CAPTURES = {"capture.area", "capture.window", "capture.screen", "capture.record", "capture.text"}
+_ARRIVALS = {"arrivals.scan", "arrivals.open", "arrivals.trash"}
 _COMMON = {"id", "title", "words", "kind", "set", "undo", "explain", "touches", "admin"}
 _KINDS = {
     "switch": {"get", "values", "on_value"},
@@ -76,8 +77,8 @@ def load(path: Path | None = None) -> dict[str, dict]:
             slots = set(_SLOT.findall(line))
             check(not re.search(r"[{}]", _SLOT.sub("", line)), field, "invalid placeholder")
             expected = {"get": set(), "set": {"value"}, "undo": {"before"}}[field]
-            if key in _CAPTURES and field == "set":
-                check(slots == {"file"}, field, "expected a generated capture file")
+            if key in _CAPTURES | _ARRIVALS and field == "set":
+                check(slots == {"file"}, field, "expected a desk-selected file")
             else:
                 check(slots <= _CONTEXT | expected, field, "unknown placeholder")
             if kind != "action":
@@ -268,6 +269,8 @@ class Controls:
 
     def set(self, key: str, value="", **context) -> dict:
         item = self.entry(key)
+        if key in _ARRIVALS:
+            raise ControlError("Choose a file in Arrivals first.")
         if key in _CAPTURES:
             if value or context:
                 raise ControlError("Capture chooses a filename for you.")
