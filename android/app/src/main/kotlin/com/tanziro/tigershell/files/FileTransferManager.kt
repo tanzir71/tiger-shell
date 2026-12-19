@@ -64,6 +64,9 @@ class FileTransferManager(
     var onDeskReceiptMessage: ((TigerReceiptMessage) -> Unit)? = null
 
     @Volatile
+    var onPhoneReceivedSaved: ((SavedFileResult) -> Unit)? = null
+
+    @Volatile
     var filesEnabledProvider: (String) -> Boolean = { true }
 
     init {
@@ -237,6 +240,7 @@ class FileTransferManager(
             val receiptName = "${TigerSmallMessages.PREFIX_RECEIPT}${System.currentTimeMillis()}.json"
             conn.sendBytes(receiptName, TigerSmallMessages.encodeReceipt(receipt))
 
+            onPhoneReceivedSaved?.invoke(saved)
             showReceivedNotification(id, saved)
         } catch (e: Exception) {
             Log.w(TAG, "Incoming file $displayName ended early: ${e.message}")

@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.tanziro.tigershell.desk.ArrivalKind
 import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.ThemeTokenParser
 import com.tanziro.tigershell.desk.TigerTokenSet
@@ -34,6 +35,7 @@ class ThemeRepository(private val context: Context) {
         val TRACKPAD_VOLUME_CLICK = booleanPreferencesKey("trackpad_volume_click")
         val TYPE_TERMINAL_MODE = booleanPreferencesKey("type_terminal_mode")
         val PINNED_SNIPPETS = stringPreferencesKey("pinned_snippets")
+        val AUTO_KEEP_KINDS = stringPreferencesKey("auto_keep_kinds")
     }
 
     val tokens: TigerTokenSet by lazy {
@@ -74,6 +76,13 @@ class ThemeRepository(private val context: Context) {
         runCatching { Json.decodeFromString<List<String>>(raw) }.getOrDefault(emptyList())
     }
 
+    val autoKeepKinds: Flow<Set<ArrivalKind>> = context.tigerPrefs.data.map { prefs ->
+        val raw = prefs[Keys.AUTO_KEEP_KINDS] ?: return@map emptySet()
+        raw.split(",").mapNotNull { token ->
+            ArrivalKind.entries.firstOrNull { it.name == token }
+        }.toSet()
+    }
+
     suspend fun setThemeSelection(selection: ThemeSelection) {
         context.tigerPrefs.edit { prefs ->
             prefs[Keys.THEME_SELECTION] = selection.name
@@ -111,6 +120,12 @@ class ThemeRepository(private val context: Context) {
     suspend fun setPinnedSnippets(items: List<String>) {
         context.tigerPrefs.edit { prefs ->
             prefs[Keys.PINNED_SNIPPETS] = Json.encodeToString(items)
+        }
+    }
+
+    suspend fun setAutoKeepKinds(kinds: Set<ArrivalKind>) {
+        context.tigerPrefs.edit { prefs ->
+            prefs[Keys.AUTO_KEEP_KINDS] = kinds.joinToString(",") { it.name }
         }
     }
 }

@@ -221,4 +221,31 @@
     <string name="files_action_open">Open</string>
     <string name="files_action_share">Share</string>
     <string name="files_action_delete">Delete</string>
+
+    <!-- Arrivals (A3-03) -->
+    <string name="arrivals_channel_name">Arrivals</string>
+    <string name="arrivals_channel_desc">Quiet offers to keep newly downloaded files on your desk</string>
+    <string name="arrivals_notif_phone_body">Landed on this phone</string>
+    <string name="arrivals_section_title">Arrivals</string>
+    <string name="arrivals_landed_on_desk">Landed on your desk</string>
+    <string name="arrivals_landed_on_phone">Landed on this phone</string>
+    <string name="arrivals_keep_on_both">Keep on both</string>
+    <string name="arrivals_keep_on_desk">Keep on the desk too</string>
+    <string name="arrivals_always_this_kind">Always for this kind</string>
+    <string name="arrivals_fetching">Fetching…</string>
+    <string name="arrivals_on_desk_only">On your desk</string>
+    <string name="arrivals_on_phone_only">On this phone</string>
+    <string name="arrivals_mark_phone">Verified on phone</string>
+    <string name="arrivals_mark_desk">Verified on desk</string>
+    <string name="arrivals_rules_title">Keep-a-copy rules</string>
+    <string name="arrivals_rules_none">No automatic rules yet. Ask each time.</string>
+    <string name="arrivals_rules_never_deletes">Rules only copy files to the desk. They never delete anything.</string>
+    <string name="arrivals_rule_photos">Photos: keep a copy on the desk.</string>
+    <string name="arrivals_rule_pdfs">PDFs: keep a copy on the desk.</string>
+    <string name="arrivals_rule_documents">Documents: keep a copy on the desk.</string>
+    <string name="arrivals_kind_photos">Photos</string>
+    <string name="arrivals_kind_pdfs">PDFs</string>
+    <string name="arrivals_kind_documents">Documents</string>
+    <string name="arrivals_join_two">%1$s and %2$s</string>
+    <string name="arrivals_rule_sentence">%1$s: keep a copy on the desk.</string>
 </resources>

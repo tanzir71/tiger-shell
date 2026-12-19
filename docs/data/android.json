@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:26Z",
+ "updated": "2026-12-19T15:30Z",
  "milestones": [
   {
    "id": "A1",
@@ -189,11 +189,11 @@
      "feature": [
       "arrivals"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Arrivals watcher with MediaStore detection, tiger-arrived/want flow, SHA-256 verified marks, and copy-only rules",
+     "started": "2026-12-19T15:26Z",
+     "finished": "2026-12-19T15:30Z",
+     "by": "gemini"
     }
    ]
   },
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:30Z",
+   "id": "A3-03",
+   "state": "done",
+   "text": "Arrivals watcher with MediaStore detection, tiger-arrived/want flow, SHA-256 verified marks, and copy-only rules",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T15:26Z",
    "id": "A3-02",

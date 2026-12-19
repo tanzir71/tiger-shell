@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tanziro.tigershell.desk.ArrivalKind
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.DeskTab
 import com.tanziro.tigershell.desk.ThemeSelection
@@ -112,6 +113,7 @@ class MainActivity : AppCompatActivity() {
         val themeRepo = app.themeRepository
         val deskFinder = app.deskFinder
         val fileManager = app.fileTransferManager
+        val arrivalsManager = app.arrivalsManager
         handleShareIntent(intent)
 
         setContent {
@@ -126,7 +128,9 @@ class MainActivity : AppCompatActivity() {
             )
             val terminalMode by themeRepo.terminalMode.collectAsStateWithLifecycle(initialValue = false)
             val pinnedSnippets by themeRepo.pinnedSnippets.collectAsStateWithLifecycle(initialValue = emptyList())
+            val autoKeepKinds by themeRepo.autoKeepKinds.collectAsStateWithLifecycle(initialValue = emptySet())
             val transfers by fileManager.transfers.collectAsStateWithLifecycle()
+            val arrivals by arrivalsManager.arrivals.collectAsStateWithLifecycle()
             var recentSent by remember { mutableStateOf<List<String>>(emptyList()) }
             val desks by deskFinder.desks.collectAsStateWithLifecycle()
 
@@ -170,6 +174,7 @@ class MainActivity : AppCompatActivity() {
 
             LaunchedEffect(Unit) {
                 deskFinder.start()
+                arrivalsManager.startObserving()
                 BackgroundHelper.observeCompanionPresenceIfAssociated(this@MainActivity)
             }
 
@@ -296,6 +301,12 @@ class MainActivity : AppCompatActivity() {
                                 ReceivedFileStorage.mimeTypeFor(item.name),
                             )
                         },
+                        arrivals = arrivals,
+                        autoKeepKinds = autoKeepKinds,
+                        onKeepArrivalOnDesk = { id -> arrivalsManager.keepOnDesk(id) },
+                        onFetchArrivalFromDesk = { id -> arrivalsManager.fetchFromDesk(id) },
+                        onAlwaysKeepKind = { kind, id -> arrivalsManager.enableAutoKeepForKind(kind, id) },
+                        onToggleAutoKeepKind = { kind -> arrivalsManager.toggleAutoKeepKind(kind) },
                         trackpadSettings = trackpadSettings,
                         inputSender = inputSender,
                         onUpdateTrackpadSettings = { updated ->

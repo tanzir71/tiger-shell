@@ -221,4 +221,31 @@
     <string name="files_action_open">খুলুন</string>
     <string name="files_action_share">শেয়ার করুন</string>
     <string name="files_action_delete">মুছুন</string>
+
+    <!-- Arrivals (A3-03) -->
+    <string name="arrivals_channel_name">নতুন আসা ফাইল</string>
+    <string name="arrivals_channel_desc">নতুন ডাউনলোড করা ফাইল ডেস্কেও রাখার নীরব প্রস্তাব</string>
+    <string name="arrivals_notif_phone_body">এই ফোনে এসেছে</string>
+    <string name="arrivals_section_title">নতুন আসা ফাইল</string>
+    <string name="arrivals_landed_on_desk">ডেস্কে এসেছে</string>
+    <string name="arrivals_landed_on_phone">এই ফোনে এসেছে</string>
+    <string name="arrivals_keep_on_both">দুটোতেই রাখুন</string>
+    <string name="arrivals_keep_on_desk">ডেস্কেও রাখুন</string>
+    <string name="arrivals_always_this_kind">এই ধরন সবসময়</string>
+    <string name="arrivals_fetching">আনা হচ্ছে…</string>
+    <string name="arrivals_on_desk_only">শুধু ডেস্কে আছে</string>
+    <string name="arrivals_on_phone_only">শুধু ফোনে আছে</string>
+    <string name="arrivals_mark_phone">ফোনে যাচাই করা</string>
+    <string name="arrivals_mark_desk">ডেস্কে যাচাই করা</string>
+    <string name="arrivals_rules_title">কপি রাখার নিয়ম</string>
+    <string name="arrivals_rules_none">কোনো স্বয়ংক্রিয় নিয়ম চালু নেই। প্রতিবার জিজ্ঞেস করবে।</string>
+    <string name="arrivals_rules_never_deletes">নিয়ম শুধু ডেস্কে কপি রাখে, কখনো কিছু মুছে ফেলে না।</string>
+    <string name="arrivals_rule_photos">ছবি: ডেস্কে একটি কপি রাখো।</string>
+    <string name="arrivals_rule_pdfs">পিডিএফ: ডেস্কে একটি কপি রাখো।</string>
+    <string name="arrivals_rule_documents">নথিপত্র: ডেস্কে একটি কপি রাখো।</string>
+    <string name="arrivals_kind_photos">ছবি</string>
+    <string name="arrivals_kind_pdfs">পিডিএফ</string>
+    <string name="arrivals_kind_documents">নথিপত্র</string>
+    <string name="arrivals_join_two">%1$s ও %2$s</string>
+    <string name="arrivals_rule_sentence">%1$s: ডেস্কে একটি কপি রাখো।</string>
 </resources>

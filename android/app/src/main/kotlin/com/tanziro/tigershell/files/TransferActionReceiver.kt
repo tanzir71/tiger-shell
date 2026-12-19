@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import com.tanziro.tigershell.TigerShellApp
+import com.tanziro.tigershell.desk.ArrivalKind
 
 class TransferActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -38,6 +39,16 @@ class TransferActionReceiver : BroadcastReceiver() {
                     app.fileTransferManager.deleteReceivedTransfer(transferId, Uri.parse(uriString))
                 }
             }
+            ACTION_ARRIVAL_KEEP_ON_DESK -> {
+                val arrivalId = intent.getStringExtra(EXTRA_ARRIVAL_ID) ?: return
+                app.arrivalsManager.keepOnDesk(arrivalId)
+            }
+            ACTION_ARRIVAL_ALWAYS_KIND -> {
+                val arrivalId = intent.getStringExtra(EXTRA_ARRIVAL_ID)
+                val kindName = intent.getStringExtra(EXTRA_ARRIVAL_KIND) ?: return
+                val kind = ArrivalKind.entries.firstOrNull { it.name == kindName } ?: return
+                app.arrivalsManager.enableAutoKeepForKind(kind, alsoSendArrivalId = arrivalId)
+            }
         }
     }
 
@@ -46,8 +57,12 @@ class TransferActionReceiver : BroadcastReceiver() {
         const val ACTION_OPEN_FILE = "com.tanziro.tigershell.action.OPEN_FILE"
         const val ACTION_SHARE_FILE = "com.tanziro.tigershell.action.SHARE_FILE"
         const val ACTION_DELETE_FILE = "com.tanziro.tigershell.action.DELETE_FILE"
+        const val ACTION_ARRIVAL_KEEP_ON_DESK = "com.tanziro.tigershell.action.ARRIVAL_KEEP_ON_DESK"
+        const val ACTION_ARRIVAL_ALWAYS_KIND = "com.tanziro.tigershell.action.ARRIVAL_ALWAYS_KIND"
         const val EXTRA_TRANSFER_ID = "transfer_id"
         const val EXTRA_URI = "file_uri"
         const val EXTRA_MIME = "file_mime"
+        const val EXTRA_ARRIVAL_ID = "arrival_id"
+        const val EXTRA_ARRIVAL_KIND = "arrival_kind"
     }
 }

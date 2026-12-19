@@ -38,6 +38,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.tanziro.tigershell.BuildConfig
 import com.tanziro.tigershell.R
+import com.tanziro.tigershell.desk.ArrivalEntry
+import com.tanziro.tigershell.desk.ArrivalKind
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.DeskTab
 import com.tanziro.tigershell.desk.FileTransferItem
@@ -72,6 +74,12 @@ fun TigerShellRoot(
     onCancelTransfer: (String) -> Unit = {},
     onSendOverBluetoothAnyway: (String) -> Unit = {},
     onOpenReceivedFile: (FileTransferItem) -> Unit = {},
+    arrivals: List<ArrivalEntry> = emptyList(),
+    autoKeepKinds: Set<ArrivalKind> = emptySet(),
+    onKeepArrivalOnDesk: (String) -> Unit = {},
+    onFetchArrivalFromDesk: (String) -> Unit = {},
+    onAlwaysKeepKind: (ArrivalKind, String) -> Unit = { _, _ -> },
+    onToggleAutoKeepKind: (ArrivalKind) -> Unit = {},
     trackpadSettings: TrackpadSettings = TrackpadSettings(),
     inputSender: DeskInputSender? = null,
     onUpdateTrackpadSettings: (TrackpadSettings) -> Unit = {},
@@ -206,6 +214,17 @@ fun TigerShellRoot(
                     onCancelTransfer = onCancelTransfer,
                     onSendOverBluetoothAnyway = onSendOverBluetoothAnyway,
                     onOpenReceivedFile = onOpenReceivedFile,
+                    arrivalsContent = {
+                        ArrivalsSection(
+                            deskConnected = deskStatus.isConnected,
+                            arrivals = arrivals,
+                            autoKeepKinds = autoKeepKinds,
+                            onKeepOnDesk = onKeepArrivalOnDesk,
+                            onFetchFromDesk = onFetchArrivalFromDesk,
+                            onAlwaysForKind = onAlwaysKeepKind,
+                            onToggleAutoKeepKind = onToggleAutoKeepKind,
+                        )
+                    },
                 )
                 DeskTab.DESK -> DeskShell(
                     deskStatus = deskStatus,
