@@ -338,11 +338,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
-     "note": "",
+     "status": "blocked",
+     "note": "Verified Type screen layout, DeskKeyStrip, finished-text clipboard-paste protocol and Bangla rendering on emulator; needs physical-device testing with Gboard, SwiftKey and Ridmik into browser, notes and terminal",
      "started": "",
      "finished": "",
-     "by": ""
+     "by": "gemini"
     },
     {
      "id": "A6-03",
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T20:44Z",
+   "id": "A6-02",
+   "state": "blocked",
+   "text": "Verified Type screen layout, DeskKeyStrip, finished-text clipboard-paste protocol and Bangla rendering on emulator; needs physical-device testing with Gboard, SwiftKey and Ridmik into browser, notes and terminal",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T20:44Z",
    "id": "A6-01",
