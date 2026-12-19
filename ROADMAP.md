@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 36 of 65 built
+## The desk: 37 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -73,7 +73,7 @@ What you touch all day.
 | M4-07 Capture | Built | Capture a window, record an area or copy English and Bangla words from the screen |
 | M4-08 Connections that come back | Built | Choose which Wi-Fi networks and paired devices reconnect, check a new router and keep a hotspot as a spare |
 
-### M5 Learning (4 of 6)
+### M5 Learning (5 of 6)
 
 Find a tool, understand it, then use it without help.
 
@@ -83,7 +83,7 @@ Find a tool, understand it, then use it without help.
 | M5-02 The Toolbox app | Built | Search 396 tools offline, compare their uses and send one of 42 explained examples to Terminal for editing |
 | M5-03 Cheat-sheet that follows the terminal | Built | See 133 shortcuts across nine lists, read offline examples for 63 commands and save your own lines |
 | M5-04 Recipe cards | Built | Read 24 recipe cards, check what each command changes and place the line in Terminal for review |
-| M5-05 The first learning path | Planned |  |
+| M5-05 The first learning path | Built | Practise eight web app checks with examples, fill-in-the-blank notes and progress saved on your desk |
 | M5-06 Practice sites on the stick | Planned |  |
 
 ### M6 Built-in apps (0 of 5)
@@ -154,7 +154,7 @@ Nothing was tested on the way here. All of it happens now.
 - **X-ray inside every real menu** (L09). Today it opens beside the menu. Inside it means changing other people's apps.
 - **Browse the desk from the phone** (L10). Today files are sent. Looking through folders needs a secure file service on the desk.
 
-## Phone app: 15 of 23 built
+## Phone app: 17 of 23 built
 
 ### A1 Pairing (5 of 5)
 
@@ -199,14 +199,14 @@ Talk to the desk, and hear from it.
 | A4-02 Notices from the desk | Built | Desk notifications in one channel with action buttons and two-way dismiss sync |
 | A4-03 Quick commands | Built | Desk battery, quick commands by name only, Trackpad Quick Settings tile, and full-volume Ring my phone |
 
-### A5 Finish (0 of 4)
+### A5 Finish (2 of 4)
 
 The parts that make it feel done.
 
 | Item | State | Note |
 |---|---|---|
-| A5-01 Larger text with two fingers | Planned |  |
-| A5-02 Settings and paired desks | Planned |  |
+| A5-01 Larger text with two fingers | Built | Two-finger pinch text and row scaling from 85% to 160% on all screens except the trackpad |
+| A5-02 Settings and paired desks | Built | Settings screen with per-desk bidirectional switches, Forget desk, theme, trackpad tuning, language, and licences |
 | A5-03 Bangla and English | Planned |  |
 | A5-04 A file you can install | Planned |  |
 

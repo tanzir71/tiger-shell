@@ -1,0 +1,118 @@
+"""Offline learning path. Compare words in notes without interpreting them as commands."""
+from datetime import date
+from functools import lru_cache
+import json
+import re
+from threading import Lock
+
+import yaml
+
+from . import paths, settings
+from .controls import ControlError
+
+PATH = paths.REGISTRY / "paths/web-apps.yaml"
+PROGRESS = paths.STATE / "learned.json"
+SITE = "http://127.0.0.1:42001"
+_lock = Lock()
+_fields = {"id", "title", "tool", "goal", "where", "guided", "gaps", "check", "next_hint"}
+
+
+def _words(line):
+    return re.findall(r"\w+", line.casefold())
+
+
+def _text(value):
+    return isinstance(value, str) and value.isprintable() and bool(value.strip())
+
+
+@lru_cache(maxsize=1)
+def _read(stamp):
+    path = yaml.safe_load(PATH.read_text(encoding="utf-8"))
+    if (not isinstance(path, dict) or set(path) != {"id", "title", "line", "steps"}
+            or path["id"] != "web-apps" or not _text(path["title"]) or not _text(path["line"])
+            or not isinstance(path["steps"], list) or len(path["steps"]) != 8):
+        raise ValueError("Invalid path.")
+    seen = set()
+    for step in path["steps"]:
+        if (not isinstance(step, dict) or set(step) != _fields
+                or not all(_text(step[k]) for k in _fields - {"check"})
+                or not re.fullmatch("[a-z0-9-]+", step["id"]) or step["id"] in seen or step["where"] != SITE
+                or not isinstance(step["check"], list) or not step["check"] or "____" not in step["gaps"]
+                or not all(_text(s) and s.casefold() in _words(step["guided"]) for s in step["check"])):
+            raise ValueError("Invalid step.")
+        seen.add(step["id"])
+        pattern = re.escape(step["gaps"]).replace("____", r"\w+")
+        if not re.fullmatch(pattern, step["guided"]):
+            raise ValueError("The gaps do not match the example.")
+    return path
+
+
+def course():
+    try:
+        return _read(PATH.stat().st_mtime_ns)
+    except (OSError, ValueError, yaml.YAMLError) as error:
+        raise ControlError("Check the installed Web apps path.", 4) from error
+
+
+def progress():
+    try:
+        if PROGRESS.is_symlink() or PROGRESS.stat().st_size > 256 * 1024:
+            raise ValueError("Unexpected file.")
+        data = json.loads(PROGRESS.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("Invalid progress.")
+        for key, record in data.items():
+            if (not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", key) or not isinstance(record, dict)
+                    or set(record) != {"times_alone", "last"} or type(record["times_alone"]) is not int
+                    or record["times_alone"] < 0 or not isinstance(record["last"], str)):
+                raise ValueError("Invalid step record.")
+            date.fromisoformat(record["last"])
+        return data
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError, RecursionError) as error:
+        raise ControlError("Check learned.json. Your saved progress has been left alone.", 1) from error
+
+
+def _public(path, saved):
+    steps = []
+    for step in path["steps"]:
+        key = path["id"] + "/" + step["id"]
+        record = saved.get(key, {"times_alone": 0, "last": ""})
+        steps.append({**{k: v for k, v in step.items() if k != "check"}, **record,
+                      "known": record["times_alone"] >= 2})
+    return {**path, "steps": steps}
+
+
+def snapshot():
+    with _lock:
+        return _public(course(), progress())
+
+
+def check(key, mode, line):
+    path = course()
+    step = next((s for s in path["steps"] if s["id"] == key), None)
+    if not step or mode not in ("gaps", "alone"):
+        raise ControlError("Choose a step and an amount of help.")
+    if not _text(line) or len(line) > 600:
+        raise ControlError("Write one line of up to 600 characters.")
+    words = _words(line)
+    missing = next((w for w in step["check"] if w.casefold() not in words), None)
+    if missing:
+        return {"ok": True, "correct": False, "message": f"Include “{missing}” in your line."}
+    if "____" in line or (mode == "gaps" and words != _words(step["guided"])):
+        return {"ok": True, "correct": False, "message": "Fill each gap using the words from the example."}
+    if mode == "gaps":
+        return {"ok": True, "correct": True, "message": "All the gaps are filled. Try it on your own."}
+    with _lock:
+        saved = progress()
+        name = path["id"] + "/" + key
+        count = saved.get(name, {}).get("times_alone", 0) + 1
+        saved[name] = {"times_alone": count, "last": date.today().isoformat()}
+        try:
+            settings.write_private(PROGRESS, json.dumps(saved, indent=2, sort_keys=True) + "\n")
+        except OSError as error:
+            raise ControlError("Could not save your progress. Check the space on this desk.", 1) from error
+        return {"ok": True, "correct": True, "path": _public(path, saved),
+                "message": "Known. You included all the key words." if count >= 2
+                else "All the key words are there. Try once more on your own."}

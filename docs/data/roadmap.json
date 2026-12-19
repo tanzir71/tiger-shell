@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:48Z",
+ "updated": "2026-12-19T15:53Z",
  "milestones": [
   {
    "id": "M0",
@@ -527,11 +527,11 @@
      "feature": [
       "toolbox"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Practise eight web app checks with examples, fill-in-the-blank notes and progress saved on your desk",
+     "started": "2026-12-19T15:50Z",
+     "finished": "2026-12-19T15:53Z",
+     "by": "codex"
     },
     {
      "id": "M5-06",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:53Z",
+   "id": "M5-05",
+   "state": "done",
+   "text": "Practise eight web app checks with examples, fill-in-the-blank notes and progress saved on your desk",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T15:48Z",
    "id": "M5-04",

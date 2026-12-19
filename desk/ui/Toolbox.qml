@@ -77,6 +77,12 @@ Kit.Window {
         raise()
         requestActivate()
     }
+    function openPath() {
+        page = "path"
+        pending = job = ""
+        learning = true
+        menuOpen = detailOpen = review = false
+    }
     function search(keep) {
         const words = query.text.trim().toLowerCase().split(/\s+/).filter(Boolean)
         const rows = []
@@ -148,8 +154,9 @@ Kit.Window {
         sequence: "Escape"
         enabled: root.visible
         onActivated: {
-            if (root.page === "recipes") recipes.back()
-            else if (root.menuOpen) root.menuOpen = false
+            if (root.menuOpen) root.menuOpen = false
+            else if (root.page === "recipes") recipes.back()
+            else if (root.page === "path") pathView.back()
             else if (root.review) root.review = false
             else if (root.narrow && root.detailOpen) root.detailOpen = false
             else if (query.text) root.browse(root.job, false)
@@ -201,7 +208,7 @@ Kit.Window {
         onLeave: root.browse("", true)
     }
     RowLayout {
-        visible: root.page === "catalogue"
+        visible: root.page !== "recipes"
         anchors.fill: parent
         spacing: 0
         Rectangle {
@@ -277,8 +284,17 @@ Kit.Window {
                 }
             }
         }
+        LearningPath {
+            id: pathView
+            visible: root.page === "path" && !root.menuOpen
+            active: root.visible && root.page === "path"
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.minimumWidth: 0
+            onLeave: root.browse("", true)
+        }
         ColumnLayout {
-            visible: root.showMain
+            visible: root.page === "catalogue" && root.showMain
             Layout.fillHeight: true
             Layout.fillWidth: true
             Layout.minimumWidth: 0
@@ -357,6 +373,15 @@ Kit.Window {
                                 color: Kit.Theme.textSecondary
                             }
                         }
+                    }
+                    Kit.Row {
+                        Layout.fillWidth: true
+                        text: "Web apps, step by step"
+                        detail: "Eight steps · Choose how much help you want"
+                        glyph: "book-open"
+                        surface: Kit.Theme.surfaceRaised
+                        implicitHeight: Kit.Theme.listHeight + 12
+                        onClicked: root.openPath()
                     }
                     Heading { text: "Tools to start with"; font.pixelSize: Kit.Theme.section }
                     GridLayout {
@@ -492,7 +517,7 @@ Kit.Window {
             Layout.fillHeight: true
             Layout.preferredWidth: 258 * Kit.Theme.scale
             color: Kit.Theme.surfaceSidebar
-            visible: root.learning && !root.compact
+            visible: root.page === "catalogue" && root.learning && !root.compact
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 20
@@ -525,7 +550,7 @@ Kit.Window {
         }
         ToolDetail {
             id: detail
-            visible: root.showDetail && !root.menuOpen
+            visible: root.page === "catalogue" && root.showDetail && !root.menuOpen
             Layout.fillHeight: true
             Layout.preferredWidth: root.narrow ? root.width : Math.round(304 * Kit.Theme.scale)
             tool: root.selected

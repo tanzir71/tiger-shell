@@ -1,0 +1,76 @@
+id: web-apps
+title: Web apps, from a first look to a report
+line: Practise on the site on this stick. Use made-up details and leave passwords out of your notes.
+steps:
+  - id: see-what-a-page-sends
+    title: See what a page really sends
+    tool: Browser
+    goal: Open Network in the browser’s developer tools. Reload the sign-in page. Pick the document row. Write down the request method and the kind of document that came back.
+    where: http://127.0.0.1:42001
+    guided: The browser sends a GET request and receives an HTML document.
+    gaps: The browser sends a ____ request and receives an ____ document.
+    check: [GET, HTML]
+    next_hint: Look at Method and the response type for the document, leaving out images and style sheets.
+  - id: name-the-technology
+    title: Name the technology behind the site
+    tool: Browser
+    goal: Read the sign-in page address and the description of the installed DVWA package. Name the language the server uses and what the browser receives.
+    where: http://127.0.0.1:42001
+    guided: The server runs PHP and sends HTML to the browser.
+    gaps: The server runs ____ and sends ____ to the browser.
+    check: [PHP, HTML]
+    next_hint: The package description confirms the language suggested by the file ending in the address.
+  - id: compare-the-navigation
+    title: Find a page missing from a menu
+    tool: Browser
+    goal: Compare the visible menu with the list of pages in your notes. Imagine a Help page on that list with no way to reach it. Write a change that would help a new reader find it.
+    where: http://127.0.0.1:42001
+    guided: Add a link to Help in the menu.
+    gaps: Add a ____ to ____ in the menu.
+    check: [link, Help, menu]
+    next_hint: Name the missing page and say where its link belongs.
+  - id: edit-before-sending
+    title: Change a form before sending it
+    tool: Browser
+    goal: Type a made-up name into the username field. Replace it with another name. Leave the form open. Describe the difference between editing a field and submitting this form.
+    where: http://127.0.0.1:42001
+    guided: I can edit the name before I submit the form.
+    gaps: I can ____ the name before I ____ the form.
+    check: [edit, submit, form]
+    next_hint: Write the two actions in the order a person takes them.
+  - id: keep-errors-private
+    title: Keep database details out of a form
+    tool: Browser
+    goal: Imagine that a form on the practice page shows an internal database error. Describe what a visitor should see instead and where a developer could look for details.
+    where: http://127.0.0.1:42001
+    guided: Show a useful message and keep database details in a private log.
+    gaps: Show a useful ____ and keep database details in a private ____.
+    check: [message, private, log]
+    next_hint: Give the visitor a next step and reserve technical details for the people maintaining the app.
+  - id: review-the-labels
+    title: Check for missing field labels
+    tool: Browser
+    goal: Look at each field on the page. Type a sample name. What should still identify the field after its placeholder disappears?
+    where: http://127.0.0.1:42001
+    guided: Each field needs a visible label that stays when I type.
+    gaps: Each field needs a ____ ____ that stays when I type.
+    check: [field, visible, label]
+    next_hint: A hint inside an empty box can disappear as soon as someone types.
+  - id: write-a-check
+    title: Write your own keyboard check
+    tool: Browser
+    goal: Put the pointer aside. Move through the form with the keyboard. Write a repeatable check that names the key, the change you expect and how to see it.
+    where: http://127.0.0.1:42001
+    guided: Press Tab and check that focus moves to the next field with a visible marker.
+    gaps: Press ____ and check that ____ moves to the next field with a ____ marker.
+    check: [Tab, focus, visible]
+    next_hint: Watch for the marker around the control that would receive the next keystroke.
+  - id: write-a-report
+    title: Explain it so someone can fix it
+    tool: Slate
+    goal: Write a short note about one check on this page. Include the steps, what you expected and what actually happened. Use your real observation, even if the check passed.
+    where: http://127.0.0.1:42001
+    guided: "Steps: press Tab. Expected: focus moves to the next field. Actual: it does."
+    gaps: "____: press Tab. ____: focus moves to the next field. ____: it does."
+    check: [steps, expected, actual]
+    next_hint: Give someone else enough detail to repeat your check and compare the two results.
