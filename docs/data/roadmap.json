@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "",
+ "updated": "2026-12-19T13:59Z",
  "milestones": [
   {
    "id": "M0",
@@ -16,11 +16,11 @@
      "summary": "Everything is built here, in the open, on the main branch.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "The code has a public home",
+     "started": "2026-12-19T13:59Z",
+     "finished": "2026-12-19T13:59Z",
+     "by": "codex"
     },
     {
      "id": "M0-02",
@@ -1031,5 +1031,13 @@
    ]
   }
  ],
- "log": []
+ "log": [
+  {
+   "at": "2026-12-19T13:59Z",
+   "id": "M0-01",
+   "state": "done",
+   "text": "The code has a public home",
+   "by": "codex"
+  }
+ ]
 }

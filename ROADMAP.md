@@ -4,15 +4,15 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 0 of 65 built
+## The desk: 1 of 65 built
 
-### M0 Open the repo (0 of 2)
+### M0 Open the repo (1 of 2)
 
 A public home for the code, and an address for this page.
 
 | Item | State | Note |
 |---|---|---|
-| M0-01 The public repository | Planned |  |
+| M0-01 The public repository | Built | The code has a public home |
 | M0-02 The website goes live | Planned |  |
 
 ### M1 The website (0 of 9)
