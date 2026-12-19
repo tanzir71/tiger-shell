@@ -52,7 +52,12 @@ copy_tree() {
     done < <(find "$source" -type f ! -name '*.pyc' ! -path '*/__pycache__/*' -print0)
 }
 for folder in tigershell ui; do copy_tree "$folder" "$lib/$folder"; done
-for folder in registry themes wallpapers icons fonts plasma shell; do copy_tree "$folder" "$share/$folder"; done
+for folder in registry themes wallpapers fonts plasma shell; do copy_tree "$folder" "$share/$folder"; done
+copy_tree icons/ui "$share/icons/ui"
+install -m 0644 icons/*.png "$share/icons/"
+for theme in TigerShell TigerShell-Light; do
+    copy_tree "icons/$theme" "/usr/share/icons/$theme"
+done
 copy_tree ../docs "$share/docs"
 copy_tree plasma/kwin/front /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front
 copy_tree plasma/aurorae /usr/share/aurorae/themes

@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:38Z",
+ "updated": "2026-12-19T14:40Z",
  "milestones": [
   {
    "id": "M0",
@@ -293,11 +293,11 @@
      "feature": [
       "look"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Dock apps now have matching tiles and clear small icons in light and dark themes",
+     "started": "2026-12-19T14:39Z",
+     "finished": "2026-12-19T14:40Z",
+     "by": "codex"
     },
     {
      "id": "M3-05",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:40Z",
+   "id": "M3-04",
+   "state": "done",
+   "text": "Dock apps now have matching tiles and clear small icons in light and dark themes",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:38Z",
    "id": "M3-03",

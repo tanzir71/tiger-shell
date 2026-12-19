@@ -8,6 +8,7 @@ write() {
 }
 write kdeglobals KDE AnimationDurationFactor 0
 write kdeglobals KDE SingleClick false
+write kdeglobals Icons Theme TigerShell
 for key in font menuFont toolBarFont smallestReadableFont; do
     write kdeglobals General "$key" 'Geist,10,-1,5,400,0,0,0,0,0'
 done

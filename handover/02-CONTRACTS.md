@@ -23,6 +23,8 @@ In code, find data with `tigershell.paths`: it returns the installed folder, or 
 
 Window frames live in `plasma/aurorae/Tiger<Name>/`. In `kwinrc` the group `org.kde.kdecoration2` uses `library=org.kde.kwin.aurorae.v2`, `theme=__aurorae__svg__Tiger<Name>`, an empty `ButtonsOnLeft`, `ButtonsOnRight=IAX` and `BorderSize=None`.
 
+The icon theme is `TigerShell` for dark themes and `TigerShell-Light` for Padma. Tiger Shell app icons use `tiger-<app>`; Kali apps keep the names in their own desktop files. `icons/build.py` maps the aliases.
+
 ## The list of controls: `desk/registry/controls.yaml`
 
 Everything a person can switch or run is one entry. The control centre, launcher, X-ray, phone commands and `desk` all read it. Nothing on screen may run a system command that is not in here.
