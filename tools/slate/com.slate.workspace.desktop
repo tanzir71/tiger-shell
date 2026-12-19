@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Slate
+Comment=Open a Markdown sheet
+Exec=/usr/bin/slate %F
+Icon=slate
+MimeType=text/markdown;
+Categories=Office;TextEditor;
+Terminal=false
+NoDisplay=true
+StartupWMClass=slate

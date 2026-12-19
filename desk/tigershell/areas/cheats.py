@@ -16,7 +16,8 @@ from . import front
 
 _NAMES = {"konsole": "Terminal", "dolphin": "Files", "firefox": "Firefox", "wireshark": "Wireshark",
           "burpsuite": "Burp Suite", "kate": "Kate", "slate": "Slate", "ingle": "Ingle", "desk": "Desk"}
-_ALIASES = {"firefox-esr": "firefox", "burp-startburp": "burpsuite", "burp": "burpsuite"}
+_ALIASES = {"firefox-esr": "firefox", "burp-startburp": "burpsuite", "burp": "burpsuite",
+            "slate-desktop": "slate", "com.slate.workspace": "slate"}
 _MINE = paths.STATE / "mine.yaml"
 _CACHE = paths.SHARE / "tldr"
 _host = None
@@ -61,7 +62,8 @@ def _word():
 
 def _context():
     window = front.behind_panel()
-    name = window.get("resourceClass", "").casefold().removesuffix(".desktop").split(".")[-1]
+    key = window.get("resourceClass", "").casefold().removesuffix(".desktop")
+    name = _ALIASES.get(key, key.split(".")[-1])
     name = _ALIASES.get(name, name)
     app = name if name in _NAMES else "desk"
     return app, _word() if app == "konsole" else "", window.get("pid", 0)

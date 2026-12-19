@@ -1,0 +1,56 @@
+diff --git a/apps/desktop/src-tauri/src/main.rs b/apps/desktop/src-tauri/src/main.rs
+--- a/apps/desktop/src-tauri/src/main.rs
++++ b/apps/desktop/src-tauri/src/main.rs
+@@ -5,3 +5,4 @@
+ mod legacy_workspace;
+ mod spaces;
++mod tiger;
+ mod workspace;
+@@ -27,5 +28,9 @@
+         .setup(|app| {
+             let data = app.path().app_data_dir()?;
+-            app.manage(spaces::NativeSpaces::new(data.clone())?);
++            let spaces = spaces::NativeSpaces::new(data.clone())?;
++            if let Ok(home) = app.path().home_dir() {
++                tiger::first_folder(&spaces, &data, &home);
++            }
++            app.manage(spaces);
+             app.manage(capture::NativeCapture::new(data));
+             capture::start(app.handle());
+@@ -36,3 +41,4 @@
+         .invoke_handler(tauri::generate_handler![
++            tiger::desk_palette,
+             capture::set_capture_space,
+             capture::capture_status,
+diff --git a/packages/ui/src/appearance.tsx b/packages/ui/src/appearance.tsx
+--- a/packages/ui/src/appearance.tsx
++++ b/packages/ui/src/appearance.tsx
+@@ -19,2 +19,4 @@
++let paletteRevision = 0;
+ export function applyAppearance(preference: ThemePreference, systemDark: boolean) {
++  const revision = ++paletteRevision;
+   const mode = resolveTheme(preference, systemDark);
+@@ -24,3 +26,15 @@
+   for (const [name, value] of Object.entries(themeColors[mode])) root.style.setProperty(`--${name}`, value);
+   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColors[mode]["bg-app"]);
++  if (preference === "system" && "__TAURI_INTERNALS__" in window) {
++    void import("@tauri-apps/api/core").then(async ({ invoke }) => {
++      const colours = await invoke<Record<string, string>>("desk_palette");
++      if (revision !== paletteRevision) return;
++      for (const [name, value] of Object.entries(colours)) {
++        if (Object.prototype.hasOwnProperty.call(themeColors[mode], name) && /^#[a-f0-9]{6}$/i.test(value))
++          root.style.setProperty(`--${name}`, value);
++      }
++      const bg = root.style.getPropertyValue("--bg-app");
++      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg);
++    }).catch(() => { /* Keep Slate's built-in colours when the desktop bridge is unavailable. */ });
++  }
+ }
+@@ -36,5 +50,6 @@
+     update();
+     media?.addEventListener("change", update);
+     window.addEventListener("storage", changedElsewhere);
+-    return () => { media?.removeEventListener("change", update); window.removeEventListener("storage", changedElsewhere); };
++    window.addEventListener("focus", update);
++    return () => { media?.removeEventListener("change", update); window.removeEventListener("storage", changedElsewhere); window.removeEventListener("focus", update); };
+   }, [preference]);

@@ -202,6 +202,12 @@ Cards explain and place the line. They have no Run button in this version. `need
 
 The learn package installs `desk/practice/practice-session` as `/usr/lib/tigershell/practice-session` (0755) and the four units alongside it in `/usr/lib/systemd/system/` (0644, never enabled). The image provides `kali-linux-labs`; the host also needs `iproute2`, `pkexec`, systemd and `systemd-socket-proxyd`. The helper starts `tiger-practice-hold-PORT.service` with an anonymous pipe from the desk. `tiger-site-PORT.service` and `tiger-practice@PORT.service` share a private network namespace. `tiger-practice@PORT.socket` exposes only IPv4 loopback. The units stop when the pipe closes. A pre-existing listener blocks start; the desk never stops someone else's service.
 
+## Built-in apps
+
+`tools/APP/build.sh` reads `repository`, `commit` and Debian `version` from `pin.toml`. The shared `tools/source.sh` fetches the exact revision into a fresh directory under `tools/work`, applies the patches in filename order and provides `pack PACKAGE`. The output is `tools/work/PACKAGE_VERSION_ARCH.deb`. Build scripts and patches stay in Git; upstream checkouts and packages do not.
+
+`slate` opens the editor. `com.slate.workspace.desktop` accepts local Markdown files (`%F`). The Plasma session adds `/etc/xdg/tigershell-defaults` to `XDG_CONFIG_DIRS`; personal `mimeapps.list` entries win. Slate registers `~/Notes` on first use and creates `Welcome.md` only in a new folder. Its `desk_palette` bridge reads only hex colours from `tigershell/slate.css` under the user configuration directory. System appearance reloads them on focus.
+
 ## Loadout: one TOML file
 
 ```toml
