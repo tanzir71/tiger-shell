@@ -1,0 +1,58 @@
+#compdef desk
+
+local -a desk_cmds ids
+desk_cmds=(
+  'list:Find settings' 'get:Read a setting' 'set:Change a setting'
+  'why:Explain a setting' 'undo:Restore the last setting' 'find:Search the desk'
+  'tool:Describe a tool' 'put:Place a line in the terminal' 'type:Paste finished text'
+  'theme:Choose a theme' 'wallpaper:Choose a wallpaper' 'phone:Manage a phone'
+  'arrivals:Show shared files' 'networks:Show connections' 'devices:Show devices'
+  'loadout:Manage a saved setup' 'stick:Check space or set up saving'
+  'setup:Apply or remove Tiger Shell' 'ui:Show or hide a panel' 'xray:Show commands'
+)
+if [[ $PREFIX == -* ]]; then
+  _values 'option' '--json' '--help' '--terminal' '--undo'
+  return
+fi
+if (( CURRENT == 2 )); then
+  _describe 'desk command' desk_cmds
+  return
+fi
+case $words[2] in
+  get|set|why)
+    if (( CURRENT == 3 )); then
+      ids=(${(f)"$(desk list 2>/dev/null)"})
+      ids=(${ids%% *})
+      _describe 'control' ids
+    elif [[ $words[2] == set ]]; then
+      case $words[3] in
+        look.theme) _values 'theme' monsoon padma jonaki neel ;;
+        sound.volume|screen.brightness) _message 'percentage' ;;
+        *) _values 'switch' on off ;;
+      esac
+    fi ;;
+  xray) _values 'switch' on off ;;
+  theme) _values 'theme' monsoon padma jonaki neel ;;
+  wallpaper) _values 'wallpaper' mine monsoon padma jonaki neel sundar kalo kash shimul ;;
+  phone)
+    if (( CURRENT == 3 )); then
+      _values 'phone action' list pair ring forget send
+    elif [[ $words[3] == send ]]; then
+      _files
+    fi ;;
+  loadout)
+    if (( CURRENT == 3 )); then
+      _values 'loadout action' show save check use
+    elif [[ $words[3] != show ]]; then
+      _files
+    fi ;;
+  stick) _values 'action' setup ;;
+  setup) _values 'option' '--undo' ;;
+  type) _values 'option' '--terminal' ;;
+  ui)
+    if (( CURRENT == 3 )); then
+      _values 'action' toggle
+    else
+      _values 'window' launcher toolbox cheats control capture phone connections look arrivals
+    fi ;;
+esac

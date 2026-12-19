@@ -1,0 +1,199 @@
+"""Plain-language desk command, with the same requests locally and over D-Bus."""
+import asyncio
+from dataclasses import dataclass
+import json
+import os
+from pathlib import Path
+import sys
+
+from .controls import ControlError, Controls
+from .run import Result
+
+BUS = "io.github.tanzir71.TigerShell"
+OBJECT = "/io/github/tanzir71/TigerShell"
+INTERFACE = BUS + ".Desk"
+WINDOWS = {"launcher": 4, "toolbox": 5, "cheats": 5, "control": 4, "capture": 4,
+           "phone": 7, "connections": 4, "look": 4, "arrivals": 7}
+HELP = """desk — control Tiger Shell from the terminal
+  list [words]                 Find a setting
+  get ID | set ID VALUE        Read or change it
+  why ID | undo                Explain it or undo the last change
+  find "words" | tool NAME     Search the desk or look up a tool
+  put "line"                   Fill the terminal without pressing Enter
+  type "text" [--terminal]     Paste text into the active window
+  theme [ID] | wallpaper [ID]  Show or change the look (mine for your stick)
+  phone list|pair|ring|forget  Manage your phone
+  phone send FILE...           Send files to your phone
+  arrivals | networks | devices See files, connections or devices
+  loadout show                 Read your setup
+  loadout save|check|use FILE   Save, review or apply a setup
+  stick [setup]                Check space or set up saving
+  setup [--undo]               Use Tiger Shell or return to stock Kali
+  ui toggle WINDOW             Open or close a panel
+  xray on|off                  Show or hide commands
+Add --json for data. Press Tab in zsh to see choices."""
+
+
+@dataclass(frozen=True)
+class Request:
+    method: str
+    args: tuple
+    milestone: int
+
+
+def encode(value) -> str:
+    return json.dumps(value, ensure_ascii=False)
+
+
+def parse(words: list[str]) -> Request:
+    cmd, *args = words
+    count = len(args)
+
+    def act(area, action, milestone, **params):
+        return Request("Act", (area, action, encode(params)), milestone)
+
+    if cmd == "list":
+        return Request("List", (" ".join(args),), 2)
+    if cmd in ("get", "why", "tool", "put") and count == 1:
+        if cmd == "tool":
+            return act("tools", "show", 5, name=args[0])
+        return Request(cmd.title(), tuple(args), 2)
+    if cmd == "set" and count in (1, 2):
+        return Request("Set", (args[0], args[1] if count == 2 else ""), 2)
+    if cmd == "undo" and not args:
+        return Request("Undo", (), 2)
+    if cmd == "find" and args:
+        return Request("Find", (" ".join(args),), 4)
+    if cmd == "type" and (count == 1 or count == 2 and args[1] == "--terminal"):
+        return Request("Type", (args[0], count == 2), 2)
+    if cmd in ("theme", "wallpaper") and count <= 1:
+        return act("look", cmd, 3, **({"id": args[0]} if args else {}))
+    if cmd == "phone" and args:
+        if args[0] == "send" and count > 1:
+            return act("phone", "send", 7, files=[str(Path(p).expanduser().absolute()) for p in args[1:]])
+        if count == 1 and args[0] in ("list", "pair", "ring", "forget"):
+            return act("phone", args[0], 7)
+    if cmd in ("arrivals", "networks", "devices", "stick") and not args:
+        return Request("State", (cmd,), {"networks": 4, "arrivals": 7, "devices": 7, "stick": 8}[cmd])
+    if cmd == "networks" and args == ["--vpn"]:
+        return act("networks", "vpn", 4)
+    if cmd == "loadout":
+        if args == ["show"]:
+            return act("loadout", "show", 6)
+        if count == 2 and args[0] in ("save", "check", "use"):
+            return act("loadout", args[0], 6, file=str(Path(args[1]).expanduser().absolute()))
+    if cmd == "stick" and args == ["setup"]:
+        return act("stick", "setup", 8)
+    if cmd == "setup" and (not args or args == ["--undo"]):
+        return act("setup", "undo" if args else "apply", 3)
+    if cmd == "ui" and count == 2 and args[0] == "toggle":
+        if args[1] not in WINDOWS:
+            raise ControlError("Choose a window: " + ", ".join(WINDOWS) + ".")
+        return Request("Toggle", (args[1],), WINDOWS[args[1]])
+    if cmd == "xray" and (not args or args in (["on"], ["off"])):
+        return act("xray", args[0] if args else "show", 4)
+    raise ControlError(f"Check the arguments for desk {cmd}. Run desk for help.")
+
+
+def unavailable(request: Request):
+    raise ControlError(f"This comes with M{request.milestone}.", 4)
+
+
+def local(request: Request, controls: Controls | None = None):
+    """The service can reuse these handlers without connecting back to its own bus."""
+    if request.method not in ("List", "Get", "Set", "Undo", "Why"):
+        unavailable(request)
+    controls = controls or Controls(internal)
+    method = {"List": controls.list, "Get": controls.get, "Set": controls.set,
+              "Undo": controls.undo, "Why": controls.why}[request.method]
+    return method(*request.args)
+
+
+def internal(words: list[str]) -> Result:
+    """Handle registry entries beginning with `desk` without starting another process."""
+    as_json = "--json" in words
+    request = parse([w for w in words if w != "--json"])
+    data = local(request)
+    return Result(0, encode(data) if as_json else describe(request, data), "Done")
+
+
+async def invoke(request: Request):
+    if not os.environ.get("DBUS_SESSION_BUS_ADDRESS"):
+        return local(request)
+    try:
+        from dbus_fast import Message, MessageFlag, MessageType
+        from dbus_fast.aio import MessageBus
+    except ImportError:
+        return local(request)
+    try:
+        bus = await asyncio.wait_for(MessageBus().connect(), 3)
+    except (OSError, EOFError, ValueError):
+        return local(request)
+    try:
+        signature = "".join("b" if isinstance(arg, bool) else "s" for arg in request.args)
+        msg = Message(destination=BUS, path=OBJECT, interface=INTERFACE, member=request.method,
+                      signature=signature, body=list(request.args), flags=MessageFlag.NO_AUTO_START)
+        try:
+            reply = await asyncio.wait_for(bus.call(msg), 30)
+        except (OSError, EOFError, asyncio.TimeoutError) as error:
+            # Never repeat a write if the service might already have applied it.
+            raise ControlError("The desk stopped answering. Check the setting before trying again.", 1) from error
+        if reply.message_type == MessageType.ERROR:
+            if reply.error_name in ("org.freedesktop.DBus.Error.ServiceUnknown",
+                                    "org.freedesktop.DBus.Error.NameHasNoOwner"):
+                return local(request)
+            codes = {"Failed": 1, "Usage": 2, "Admin": 3, "Unavailable": 4}
+            code = codes.get(reply.error_name.rsplit(".", 1)[-1], 1)
+            raise ControlError(reply.body[0] if reply.body else "The desk could not finish.", code)
+        if request.method == "Toggle":
+            return {"ok": True, "message": "Done"}
+        return json.loads(reply.body[0])
+    finally:
+        bus.disconnect()
+
+
+def describe(request: Request, data) -> str:
+    if request.method == "List":
+        return "\n".join(f"{i['id']:<24} {i['title']}" for i in data) or "No matching settings."
+    if request.method == "Why":
+        return "\n".join([data["explain"], "Command: " + data["command"], "Touches: " + data["touches"],
+                          "Undo: " + (data["undo"] or "Unavailable"),
+                          "Administrator approval: " + ("yes" if data["admin"] else "no")])
+    if request.method == "Find":
+        return "\n".join(f"{i['title']}  {i['text']}" for i in data) or "No matches."
+    if isinstance(data, dict):
+        for field in ("text", "message", "value"):
+            if field in data:
+                return str(data[field])
+        return "\n".join(f"{key}: {value}" for key, value in data.items())
+    if isinstance(data, list):
+        return "\n".join(map(str, data))
+    return str(data)
+
+
+def main(argv=None) -> int:
+    words = list(sys.argv[1:] if argv is None else argv)
+    as_json = "--json" in words
+    if as_json:
+        words.remove("--json")
+    if not words or words in (["-h"], ["--help"], ["help"]):
+        print(encode({"help": HELP}) if as_json else HELP)
+        return 0
+    try:
+        request = parse(words)
+        data = asyncio.run(invoke(request))
+        if isinstance(data, dict) and data.get("ok") is False:
+            raise ControlError(data.get("message", "The change failed."), data.get("code", 1))
+        print(encode(data) if as_json else describe(request, data))
+        return 0
+    except (ControlError, ValueError, OSError, RuntimeError) as error:
+        code = error.code if isinstance(error, ControlError) else 1
+        if as_json:
+            print(encode({"ok": False, "message": str(error), "code": code}))
+        else:
+            print(str(error), file=sys.stderr)
+        return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

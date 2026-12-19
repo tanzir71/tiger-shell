@@ -93,6 +93,8 @@ Interface `io.github.tanzir71.TigerShell.Desk`. Anything richer than a word is a
 
 The service only listens on the session bus. It has no network port of its own.
 
+The command uses `Act` for `look` (`theme`, `wallpaper`, optional `id`), `phone` (action as written, `files` for send), `loadout` (`file` where needed), `setup` (`apply`, `undo`), `networks` (`vpn`), `stick` (`setup`), `tools` (`show`, `name`) and `xray` (`show`, `on`, `off`). File paths are absolute. Errors under `io.github.tanzir71.TigerShell.Error` end in `Failed`, `Usage`, `Admin` or `Unavailable`, matching exit codes 1 to 4.
+
 ## Search results
 
 ```json

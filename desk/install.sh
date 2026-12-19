@@ -14,7 +14,7 @@ lib=/usr/lib/tigershell
 share=/usr/share/tigershell
 units=/usr/lib/systemd/user
 if [[ ! -f $lib/.checkout-install ]]; then
-    for target in "$lib" "$share" /usr/bin/desk "$units"/app-io.github.tanzir71.tigershell{,.ui}.service; do
+    for target in "$lib" "$share" /usr/bin/desk /usr/share/zsh/vendor-completions/_desk "$units"/app-io.github.tanzir71.tigershell{,.ui}.service; do
         if [[ -e $target || -L $target ]]; then
             echo "Already installed: $target. Remove the existing installation first." >&2
             exit 1
@@ -48,14 +48,12 @@ import sys
 
 root = Path(__file__).resolve().parent
 sys.path.insert(0, str(root))
-if not (root / "tigershell/cli.py").exists():
-    print("The desk command comes with M2-03.", file=sys.stderr)
-    sys.exit(4)
 from tigershell.cli import main
 sys.exit(main())
 PY
 chmod 0755 "$lib/desk"
 ln -sfnT "$lib/desk" /usr/bin/desk
+install -D -m 0644 shell/_desk /usr/share/zsh/vendor-completions/_desk
 echo 'Installed. In your Plasma session, run: systemctl --user daemon-reload'
 echo 'When the desktop layout is available, run: desk setup'
 echo "To return to stock Kali, run: $lib/uninstall.sh"

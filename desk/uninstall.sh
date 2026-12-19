@@ -24,4 +24,5 @@ if [[ $(readlink /usr/bin/desk || true) == "$lib/desk" ]]; then
     rm -- /usr/bin/desk
 fi
 rm -f -- /usr/lib/systemd/user/app-io.github.tanzir71.tigershell{,.ui}.service
+rm -f -- /usr/share/zsh/vendor-completions/_desk
 rm -rf -- /usr/share/tigershell "$lib"

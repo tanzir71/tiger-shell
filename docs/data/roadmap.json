@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T14:20Z",
+ "updated": "2026-12-19T14:22Z",
  "milestones": [
   {
    "id": "M0",
@@ -188,11 +188,11 @@
      "summary": "Everything the desk can do, from the terminal too.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Use desk to find, explain and change settings from the terminal",
+     "started": "2026-12-19T14:20Z",
+     "finished": "2026-12-19T14:22Z",
+     "by": "codex"
     },
     {
      "id": "M2-04",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T14:22Z",
+   "id": "M2-03",
+   "state": "done",
+   "text": "Use desk to find, explain and change settings from the terminal",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T14:20Z",
    "id": "M2-02",

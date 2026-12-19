@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The desk command | Tiger Shell</title>
+  <meta name="description" content="Look up desktop controls, read their explanations and undo a change from the terminal.">
+  <meta property="og:title" content="The desk command">
+  <meta property="og:description" content="Look up desktop controls, read their explanations and undo a change from the terminal.">
+  <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
+  <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/manual/desk-command/">
+  <link rel="icon" href="../../assets/brand/tiger-shell.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../assets/brand/favicon.ico">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/manual.css">
+</head>
+<body>
+  <header class="dark">
+  <!-- nav:manual -->
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="nav wrap" aria-label="Site">
+    <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul id="links">
+      <li><a href="../../#xray">The desk</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../#phone">Phone</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../manual/" aria-current="page">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li class="only-small" hidden><a href="../../download/">Download</a></li>
+    </ul>
+    <a class="button" href="../../download/">Download</a>
+  </nav>
+  <!-- /nav -->
+  </header>
+  <main id="main" class="white">
+    <div class="wrap reading">
+      <article id="desk-command">
+        <h1>The desk command</h1>
+        <p class="lead">Use <code>desk</code> to read a setting, see what changes it and undo your last change. Run it without arguments for a short list of commands. In zsh, press Tab to see choices.</p>
+        <h2>Find a setting</h2>
+        <p>Try a word you remember. The first column gives the name to use in the next command. For example, searching for sound brings up the volume control.</p>
+        <pre class="command"><span>desk</span> list sound</pre>
+        <p>Read the setting with <code>get</code>. Use <code>why</code> to see the command, what it affects and whether it needs administrator approval. Neither changes the setting.</p>
+        <pre class="command"><span>desk</span> get sound.volume
+<span>desk</span> why sound.volume</pre>
+        <h2>Change it and go back</h2>
+        <ol>
+          <li>Check the current volume. Choose a comfortable level before continuing.</li>
+          <li>Use <code>desk set sound.volume 25</code> to choose 25 percent. Switches take <code>on</code> or <code>off</code> instead of a number.</li>
+          <li>Run <code>desk get sound.volume</code> to read the result. If you want the previous level back, run <code>desk undo</code> before making another change.</li>
+        </ol>
+        <aside class="note"><strong>Undo has limits</strong>The desk keeps the last 50 changes in your user folder. Undo goes back to the newest reversible change. It cannot recover a forgotten network password or bring back an earlier session.</aside>
+        <h2>Read the result in another program</h2>
+        <p>Add <code>--json</code> to any command. A successful read returns a value and its display text. A failed request includes a message and a code.</p>
+        <pre class="command"><span>desk</span> get sound.volume --json</pre>
+        <p>Exit code 0 means success. Code 1 means the command failed. For 2, check the arguments. For 3, check administrator approval. Code 4 means the feature is unavailable here.</p>
+        <h2>When a command is unavailable</h2>
+        <p>Some controls need a running Plasma session. Others depend on a later milestone. If a message names a milestone, check the <a class="link" href="../../roadmap/">roadmap</a> for its current state.</p>
+      </article>
+    </div>
+  </main>
+  <!-- footer -->
+  <footer class="footer dark"><div class="wrap">
+    <div>
+      <a class="brand" href="../../"><img src="../../assets/brand/tiger-shell.svg" alt="" width="32" height="32">Tiger Shell</a>
+      <p>Based on Kali Linux. Not affiliated with or endorsed by OffSec. Kali Linux is a trademark of OffSec. Other names belong to their owners.</p>
+    </div>
+    <ul>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../download/">Download</a></li>
+      <li><a href="../../manual/">Manual</a></li>
+      <li><a href="https://github.com/tanzir71/tiger-shell">Source</a></li>
+      <li><a href="../../toolbox/">Toolbox</a></li>
+      <li><a href="../../manual/security/">Security</a></li>
+      <li><a href="../../manual/trademarks/">Trademark notes</a></li>
+      <li><a href="https://tanziro.com">tanziro.com</a></li>
+    </ul>
+  </div></footer>
+  <script type="module" src="../../assets/js/site.js"></script>
+  <!-- /footer -->
+  <script type="module" src="../../assets/js/article.js"></script>
+</body>
+</html>
