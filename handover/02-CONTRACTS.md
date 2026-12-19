@@ -214,6 +214,8 @@ The learn package installs `desk/practice/practice-session` as `/usr/lib/tigersh
 
 `tools/saydraft/model.sh small` builds the image's `saydraft-model-small` (multilingual Whisper Base). Optional `medium` and `large` packages use Whisper Small and Medium. Each installs in `/usr/share/saydraft/models/SIZE`. Only the package builder downloads weights, verifying all four files. The worker chooses the largest installed size at startup.
 
+`saydraft transcribe FILE` prints UTF-8 text. `-` reads a WAV from standard input. The desk uses `pw-record` from `pipewire-bin`, the GlobalShortcuts portal action `dictate` (preferred `LOGO+h`) and the existing `Type` request. Only portal activation starts listening. `State("speech")` has `bound`, `phase` (`idle`, `starting`, `listening`, `writing`, `returning`, `pasting`) and, during a recording, `id`, `seconds` and `levels`. No sound or words are published. `Speak.qml` uses `Act("speech", "visible" | "hidden" | "cancel", {id})` to confirm the indicator is present, confirm it has closed before pasting, or discard a recording.
+
 ## Loadout: one TOML file
 
 ```toml

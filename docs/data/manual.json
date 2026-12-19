@@ -207,7 +207,7 @@
      "title": "SayDraft, speak to type",
      "summary": "Hold a key and talk, in Bangla or English.",
      "item": "M6-04",
-     "written": false
+     "written": true
     },
     {
      "slug": "capture",

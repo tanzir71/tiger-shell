@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 41 of 65 built
+## The desk: 42 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -86,7 +86,7 @@ Find a tool, understand it, then use it without help.
 | M5-05 The first learning path | Built | Practise eight web app checks with examples, fill-in-the-blank notes and progress saved on your desk |
 | M5-06 Practice sites on the stick | Built | Start DVWA or Juice Shop from Toolbox with a local address check and automatic shutdown when the desk closes |
 
-### M6 Built-in apps (3 of 5)
+### M6 Built-in apps (4 of 5)
 
 Notes, client workspaces, speech, and your setup in one file.
 
@@ -95,7 +95,7 @@ Notes, client workspaces, speech, and your setup in one file.
 | M6-01 Slate, your notes | Built | Package Slate with a welcome sheet in Notes, Markdown file associations and colours that follow the desk |
 | M6-02 Ingle, one workspace per client | Built | Let Ingle put background apps to sleep after ten minutes and choose which ones stay awake for alerts |
 | M6-03 SayDraft runs on Linux | Built | Package SayDraft for offline Bangla and English speech with a local model and an isolated Linux worker |
-| M6-04 Hold a key and talk | Planned |  |
+| M6-04 Hold a key and talk | Built | Hold Meta+H to speak in Bangla or English, release to write, or press Escape to discard the recording |
 | M6-05 Loadouts | Planned |  |
 
 ### M7 The phone, from the desk (0 of 6)

@@ -8,6 +8,7 @@ QtObject {
     readonly property Launcher launcher: Launcher {}
     readonly property Xray xray: Xray {}
     readonly property Capture capture: Capture {}
+    readonly property Speak speak: Speak {}
     readonly property Toolbox toolbox: Toolbox {}
     readonly property Cheats cheats: Cheats {}
     readonly property DeskUI.Connections networks: DeskUI.Connections {}

@@ -42,16 +42,14 @@ async def require_unlocked(bus):
     raise ControlError("Could not check the screen lock. Sign in to Plasma.", 4)
 
 
-class Keyboard:
+class Requests:
+    """Match a portal reply to its unique owner and request path."""
+    interface = REMOTE
+    purpose = "Keyboard access"
+    timeout = 20
+
     def __init__(self, bus):
         self.bus = bus
-        self.session = None
-        self.clipboard = None
-        self._session_proxy = None
-        self._selection = {}
-        self._transfers = set()
-        self.revision = 0
-        self.changed = asyncio.Event()
 
     async def _request(self, name, signature, args, options):
         # Subscribe before calling. A restored permission can respond before the method returns.
@@ -74,12 +72,12 @@ class Keyboard:
         await _call(self.bus, *dbus, "AddMatch", "s", [rule])
         self.bus.add_message_handler(response)
         try:
-            actual, = await _call(self.bus, DESKTOP, ROOT, REMOTE, name, signature, [*args, options])
+            actual, = await _call(self.bus, DESKTOP, ROOT, self.interface, name, signature, [*args, options])
             if actual != path:
                 raise ControlError("The portal returned an unexpected request. Check the Plasma version.", 4)
-            code, result = await asyncio.wait_for(future, 20)
+            code, result = await asyncio.wait_for(future, self.timeout)
             if code:
-                raise ControlError("Keyboard access was cancelled or refused.", 3)
+                raise ControlError(f"{self.purpose} was cancelled or refused.", 3)
             return {key: value.value for key, value in result.items()}
         except (TimeoutError, asyncio.CancelledError):
             with suppress(ControlError, TimeoutError):
@@ -89,6 +87,18 @@ class Keyboard:
             self.bus.remove_message_handler(response)
             with suppress(ControlError, TimeoutError):
                 await _call(self.bus, *dbus, "RemoveMatch", "s", [rule])
+
+
+class Keyboard(Requests):
+    def __init__(self, bus):
+        super().__init__(bus)
+        self.session = None
+        self.clipboard = None
+        self._session_proxy = None
+        self._selection = {}
+        self._transfers = set()
+        self.revision = 0
+        self.changed = asyncio.Event()
 
     async def start(self):
         if self.session:

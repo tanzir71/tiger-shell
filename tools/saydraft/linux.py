@@ -136,8 +136,11 @@ def serve(private):
 
 
 def transcribe(file):
-    with file.open("rb") as source:
-        audio = source.read(LIMIT + 1)
+    if str(file) == "-":
+        audio = sys.stdin.buffer.read(LIMIT + 1)
+    else:
+        with file.open("rb") as source:
+            audio = source.read(LIMIT + 1)
     if not audio or len(audio) > LIMIT:
         raise ValueError("Choose a recording up to two minutes long.")
     runtime = os.environ.get("XDG_RUNTIME_DIR", "")
@@ -190,11 +193,14 @@ def main(argv):
     if argv in (["--worker"], ["--worker", "--private-network"]):
         return serve(len(argv) == 2)
     parser = argparse.ArgumentParser(prog="saydraft", description="Dictate locally. Meeting capture is unavailable on Linux.")
-    parser.add_argument("action", choices=["type"])
-    parser.add_argument("file", type=Path, help="16-bit mono 16 kHz WAV")
+    parser.add_argument("action", choices=["type", "transcribe"])
+    parser.add_argument("file", type=Path, help="16-bit mono 16 kHz WAV, or - for standard input")
     args = parser.parse_args(argv)
     try:
-        asyncio.run(type_recording(args.file))
+        if args.action == "transcribe":
+            sys.stdout.buffer.write((transcribe(args.file) + "\n").encode())
+        else:
+            asyncio.run(type_recording(args.file))
         return 0
     except (OSError, subprocess.SubprocessError, ValueError, KeyError):
         print("Check the recording and the SayDraft user service.", file=sys.stderr)
