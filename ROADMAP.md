@@ -37,7 +37,7 @@ The parts under the desk that everything else uses.
 
 | Item | State | Note |
 |---|---|---|
-| M2-01 Project layout and installer | Built | Added the Kali installer, desktop service units and private settings storage |
+| M2-01 Project layout and installer | Tested | Installed and removed on a systemd Kali guest; system files gone after uninstall |
 | M2-02 One list of settings and commands | Built | Desktop controls share one list, with undo, battery status, quiet mode and night light |
 | M2-03 The desk command | Built | Use desk to find, explain and change settings from the terminal |
 | M2-04 The background service | Built | The session service connects desk commands, change notices and notification buttons |
