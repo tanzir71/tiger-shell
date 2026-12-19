@@ -79,7 +79,7 @@ Find a tool, understand it, then use it without help.
 
 | Item | State | Note |
 |---|---|---|
-| M5-01 Plain words for every tool | Building now | 302 of 396 tools now have plain descriptions and comparisons. Continue at rizin-cutter in docs/data/tools.json. |
+| M5-01 Plain words for every tool | Building now | 362 of 396 tools now have plain descriptions and comparisons. Continue at tiger in docs/data/tools.json. |
 | M5-02 The Toolbox app | Planned |  |
 | M5-03 Cheat-sheet that follows the terminal | Planned |  |
 | M5-04 Recipe cards | Planned |  |

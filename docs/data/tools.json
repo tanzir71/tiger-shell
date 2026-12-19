@@ -5526,13 +5526,18 @@
 "recover",
 "programs"
 ],
-"does": "Reverse engineering platform powered by rizin",
-"level": 0,
+"does": "Shows a program’s instructions and connections between functions in a window.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "rizin",
+"why": "Provides the same analysis tools in the terminal."
+}
+],
 "home": "https://cutter.re",
-"plain": false
+"plain": true
 },
 {
 "id": "rkhunter",
@@ -5540,13 +5545,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Rootkit, backdoor, sniffer and exploit scanner",
-"level": 0,
-"first": "",
+"does": "Checks Linux files and settings for signs of hidden access or tampering.",
+"level": 2,
+"first": "rkhunter --version",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "unhide",
+"why": "Looks for running processes and network ports missing from ordinary lists."
+}
+],
 "home": "https://rkhunter.sourceforge.net",
-"plain": false
+"plain": true
 },
 {
 "id": "rsakeyfind",
@@ -5554,13 +5564,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Locates BER-encoded RSA private keys in memory images",
-"level": 0,
+"does": "Examines memory snapshots for traces of private RSA keys.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "yara",
+"why": "Finds patterns in files using rules you supply."
+}
+],
 "home": "https://citp.princeton.edu/our-work/memory/code/",
-"plain": false
+"plain": true
 },
 {
 "id": "rsmangler",
@@ -5568,13 +5583,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Wordlist mangling tool",
+"does": "Helps other tools create variations of words in a list.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pipal",
+"why": "Summarizes patterns in existing words."
+}
+],
 "home": "https://digi.ninja/projects/rsmangler.php",
-"plain": false
+"plain": true
 },
 {
 "id": "rtpbreak",
@@ -5583,13 +5603,18 @@
 "calls",
 "weak"
 ],
-"does": "Detects, reconstructs, and analyzes RTP sessions",
-"level": 0,
+"does": "Reassembles internet phone conversations from their recorded audio packets.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows call setup, packet timing and other connection details."
+}
+],
 "home": "http://dallachiesa.com/code/rtpbreak/",
-"plain": false
+"plain": true
 },
 {
 "id": "rtpflood",
@@ -5598,13 +5623,18 @@
 "calls",
 "weak"
 ],
-"does": "Tool to flood any RTP device",
-"level": 0,
+"does": "Demonstrates how excessive traffic affects devices carrying internet calls.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows delays and dropped packets in a recording."
+}
+],
 "home": "http://www.hackingvoip.com/sec_tools.html",
-"plain": false
+"plain": true
 },
 {
 "id": "rtpinsertsound",
@@ -5613,13 +5643,18 @@
 "calls",
 "weak"
 ],
-"does": "Inserts audio into a specified stream",
-"level": 0,
+"does": "Demonstrates how unexpected audio can enter an unprotected internet call.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Lets you review the audio packets from a recorded call."
+}
+],
 "home": "http://www.hackingvoip.com/sec_tools.html",
-"plain": false
+"plain": true
 },
 {
 "id": "rtpmixsound",
@@ -5628,13 +5663,18 @@
 "calls",
 "weak"
 ],
-"does": "Mixes pre-recorded audio in real-time",
-"level": 0,
+"does": "Mixes recorded audio into a live internet audio stream.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Displays the timing of previously recorded audio packets."
+}
+],
 "home": "http://www.hackingvoip.com/sec_tools.html",
-"plain": false
+"plain": true
 },
 {
 "id": "rz-ghidra",
@@ -5643,13 +5683,18 @@
 "recover",
 "programs"
 ],
-"does": "Ghidra decompiler and sleigh disassembler for rizin",
+"does": "Helps Rizin show a readable approximation of a program’s original code.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "ghidra",
+"why": "Provides a full workspace for studying the program."
+}
+],
 "home": "https://github.com/rizinorg/rz-ghidra",
-"plain": false
+"plain": true
 },
 {
 "id": "safecopy",
@@ -5657,13 +5702,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Data recovery tool for problematic or damaged media",
-"level": 0,
+"does": "Copies data from damaged storage and records which parts were unreadable.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "recoverjpeg",
+"why": "Looks specifically for photos and videos on the media."
+}
+],
 "home": "http://safecopy.sf.net",
-"plain": false
+"plain": true
 },
 {
 "id": "sakis3g",
@@ -5671,13 +5721,18 @@
 "jobs": [
 "wifi"
 ],
-"does": "Tool for establishing 3G connections",
-"level": 0,
+"does": "Helps a computer get online through a 3G mobile modem.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "rfkill",
+"why": "Checks whether the mobile radio is disabled."
+}
+],
 "home": "http://www.sakis3g.org",
-"plain": false
+"plain": true
 },
 {
 "id": "samdump2",
@@ -5686,13 +5741,18 @@
 "recover",
 "passwords"
 ],
-"does": "Dump Windows 2k/NT/XP password hashes",
-"level": 0,
+"does": "Examines how older Windows systems stored local account passwords.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "reglookup",
+"why": "Reads general Windows settings from a registry file."
+}
+],
 "home": "https://ophcrack.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "sbd",
@@ -5700,13 +5760,18 @@
 "jobs": [
 "after"
 ],
-"does": "Secure backdoor for Linux and Windows",
-"level": 0,
+"does": "Demonstrates the risks of hidden remote access on Linux and Windows.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "unhide",
+"why": "Checks a Linux computer for hidden processes and ports."
+}
+],
 "home": "https://mirrors.kernel.org/gentoo/distfiles/sbd-1.37.tar.gz",
-"plain": false
+"plain": true
 },
 {
 "id": "scalpel",
@@ -5714,13 +5779,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Fast filesystem-independent file recovery",
-"level": 0,
+"does": "Finds lost files by recognizing where their contents begin and end.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "testdisk",
+"why": "Looks for lost partitions and directory records."
+}
+],
 "home": "https://github.com/nolaforensix/scalpel-1.60",
-"plain": false
+"plain": true
 },
 {
 "id": "scrounge-ntfs",
@@ -5728,13 +5798,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Data recovery program for NTFS filesystems",
-"level": 0,
+"does": "Rescues files from damaged Windows disks formatted as NTFS.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "foremost",
+"why": "Recognizes file contents even without usable filesystem records."
+}
+],
 "home": "http://thewalter.net/stef/software/scrounge/",
-"plain": false
+"plain": true
 },
 {
 "id": "sctpscan",
@@ -5743,13 +5818,18 @@
 "calls",
 "weak"
 ],
-"does": "SCTP network scanner for discovery and security",
-"level": 0,
+"does": "Identifies network services that communicate using SCTP.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows how a recorded SCTP conversation unfolded."
+}
+],
 "home": "https://github.com/philpraxis/sctpscan",
-"plain": false
+"plain": true
 },
 {
 "id": "seclists",
@@ -5776,13 +5856,18 @@
 "jobs": [
 "after"
 ],
-"does": "SSF - windows binaries",
+"does": "Provides Windows programs that help other tools carry connections through encrypted tunnels.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "stunnel4",
+"why": "Adds encryption to connections for services on Linux."
+}
+],
 "home": "https://github.com/securesocketfunneling/ssf",
-"plain": false
+"plain": true
 },
 {
 "id": "sentrypeer",
@@ -5790,13 +5875,18 @@
 "jobs": [
 "traffic"
 ],
-"does": "SIP peer to peer honeypot for VoIP",
-"level": 0,
+"does": "Records suspicious internet call requests sent to a decoy phone service.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the contents of individual call requests."
+}
+],
 "home": "https://sentrypeer.org",
-"plain": false
+"plain": true
 },
 {
 "id": "set",
@@ -5804,13 +5894,18 @@
 "jobs": [
 "exploit"
 ],
-"does": "Social-Engineer Toolkit",
-"level": 0,
+"does": "Creates training demonstrations about attempts to trick people into giving away information.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "dradis",
+"why": "Helps a team document lessons from a training exercise."
+}
+],
 "home": "https://www.trustedsec.com/downloads/social-engineer-toolkit/",
-"plain": false
+"plain": true
 },
 {
 "id": "sfuzz",
@@ -5819,13 +5914,18 @@
 "web",
 "weak"
 ],
-"does": "Black Box testing utilities",
-"level": 0,
+"does": "Checks how a program responds to unexpected input.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "gdb",
+"why": "Shows where a program stopped after an error."
+}
+],
 "home": "http://aconole.brad-x.com/programs/sfuzz.html",
-"plain": false
+"plain": true
 },
 {
 "id": "shellnoob",
@@ -5833,13 +5933,18 @@
 "jobs": [
 "exploit"
 ],
-"does": "Shellcode writing toolkit",
+"does": "Helps developers study small pieces of processor code in different formats.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "rizin-cutter",
+"why": "Shows how instructions fit into a complete program."
+}
+],
 "home": "https://github.com/reyammer/shellnoob",
-"plain": false
+"plain": true
 },
 {
 "id": "sherlock",
@@ -5867,13 +5972,18 @@
 "database",
 "web"
 ],
-"does": "Guesses sids against an Oracle database",
-"level": 0,
+"does": "Checks whether an Oracle database reveals its instance name.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Helps track reported database security issues."
+}
+],
 "home": "http://www.cqure.net/wp/tools/database/sidguesser/",
-"plain": false
+"plain": true
 },
 {
 "id": "siege",
@@ -5882,13 +5992,18 @@
 "weak",
 "web"
 ],
-"does": "HTTP regression testing and benchmarking utility",
-"level": 0,
+"does": "Measures how quickly a website responds to several visitors at once.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the individual requests and their timing."
+}
+],
 "home": "https://www.joedog.org/JoeDog/Siege",
-"plain": false
+"plain": true
 },
 {
 "id": "siparmyknife",
@@ -5897,13 +6012,18 @@
 "calls",
 "weak"
 ],
-"does": "SIP fuzzing tool",
-"level": 0,
+"does": "Checks how internet phone services handle unusual SIP messages.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Displays the contents of recorded SIP messages."
+}
+],
 "home": "https://packetstormsecurity.com/files/107301/SIP-Army-Knife-Fuzzer-11232011.html",
-"plain": false
+"plain": true
 },
 {
 "id": "sipcrack",
@@ -5912,13 +6032,18 @@
 "passwords",
 "calls"
 ],
-"does": "SIP login dumper/cracker",
-"level": 0,
+"does": "Assesses password risks in SIP internet phone accounts.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "sentrypeer",
+"why": "Records suspicious sign-in requests reaching a decoy phone service."
+}
+],
 "home": "http://www.remote-exploit.org/codes_sipcrack.html",
-"plain": false
+"plain": true
 },
 {
 "id": "sipp",
@@ -5927,13 +6052,18 @@
 "calls",
 "weak"
 ],
-"does": "Traffic generator for the SIP protocol",
-"level": 0,
+"does": "Simulates internet calls to measure how a phone service performs.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the timing and replies from individual calls."
+}
+],
 "home": "https://sipp.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "sipsak",
@@ -5941,13 +6071,18 @@
 "jobs": [
 "weak"
 ],
-"does": "SIP Swiss army knife",
-"level": 0,
+"does": "Checks whether an internet phone service answers SIP messages correctly.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Explains each part of a recorded message."
+}
+],
 "home": "https://github.com/nils-ohlmeier/sipsak",
-"plain": false
+"plain": true
 },
 {
 "id": "sipvicious",
@@ -5976,13 +6111,18 @@
 "jobs": [
 "web"
 ],
-"does": "Fully automated, active web application security reconnaissance tool",
-"level": 0,
+"does": "Reviews website pages and reports possible security problems.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Combines findings from several assessments and tracks fixes."
+}
+],
 "home": "",
-"plain": false
+"plain": true
 },
 {
 "id": "sleuthkit",
@@ -5990,13 +6130,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Tools for forensics analysis on volume and filesystem data",
-"level": 0,
-"first": "",
+"does": "Explores partitions, folders and deleted files inside a disk copy.",
+"level": 2,
+"first": "mmls {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "autopsy",
+"why": "Provides a graphical workspace built around the same tools."
+}
+],
 "home": "https://www.sleuthkit.org/sleuthkit",
-"plain": false
+"plain": true
 },
 {
 "id": "slowhttptest",
@@ -6005,13 +6150,18 @@
 "weak",
 "web"
 ],
-"does": "Application layer Denial of Service attacks simulation tool",
-"level": 0,
+"does": "Measures how a web server copes with connections that stay open unusually long.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "darkstat",
+"why": "Summarizes traffic on a running network."
+}
+],
 "home": "https://github.com/shekyan/slowhttptest",
-"plain": false
+"plain": true
 },
 {
 "id": "smbmap",
@@ -6039,13 +6189,18 @@
 "jobs": [
 "network"
 ],
-"does": "Username guessing tool for the SMTP service",
-"level": 0,
+"does": "Checks whether a mail server gives away which accounts exist.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "swaks",
+"why": "Checks ordinary mail delivery and server responses."
+}
+],
 "home": "http://pentestmonkey.net/tools/user-enumeration/smtp-user-enum",
-"plain": false
+"plain": true
 },
 {
 "id": "sniffjoke",
@@ -6053,13 +6208,18 @@
 "jobs": [
 "traffic"
 ],
-"does": "Transparent TCP connection scrambler",
-"level": 0,
+"does": "Demonstrates why network recorders can disagree about the contents of a connection.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the recorded packets for comparison."
+}
+],
 "home": "https://github.com/vecna/sniffjoke",
-"plain": false
+"plain": true
 },
 {
 "id": "snmpcheck",
@@ -6067,13 +6227,18 @@
 "jobs": [
 "network"
 ],
-"does": "SNMP service enumeration tool",
-"level": 0,
+"does": "Lists management information a device shares through SNMP.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "nipper-ng",
+"why": "Reviews a saved copy of a device’s configuration."
+}
+],
 "home": "http://www.nothink.org/codes/snmpcheck/index.php",
-"plain": false
+"plain": true
 },
 {
 "id": "spiderfoot",
@@ -6101,13 +6266,18 @@
 "web",
 "weak"
 ],
-"does": "Network protocol fuzzer",
-"level": 0,
+"does": "Checks how software handles unexpected values in network messages.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "gdb",
+"why": "Shows what a program was doing when it stopped."
+}
+],
 "home": "http://www.immunitysec.com/resources-freesoftware.shtml",
-"plain": false
+"plain": true
 },
 {
 "id": "spooftooph",
@@ -6115,13 +6285,18 @@
 "jobs": [
 "radio"
 ],
-"does": "Automates spoofing or cloning Bluetooth devices",
-"level": 0,
+"does": "Demonstrates why a Bluetooth device’s displayed identity can be misleading.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "bluez",
+"why": "Shows your paired devices and connection settings."
+}
+],
 "home": "http://www.hackfromacave.com/projects/spooftooph.html",
-"plain": false
+"plain": true
 },
 {
 "id": "sqldict",
@@ -6131,13 +6306,18 @@
 "passwords",
 "web"
 ],
-"does": "Dictionary attack tool for SQL Server",
-"level": 0,
+"does": "Assesses the risks of weak passwords on Microsoft SQL Server.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Reviews account settings on Linux systems."
+}
+],
 "home": "https://ntsecurity.nu/toolbox/sqldict/",
-"plain": false
+"plain": true
 },
 {
 "id": "sqlitebrowser",
@@ -6147,13 +6327,18 @@
 "recover",
 "web"
 ],
-"does": "GUI editor for SQLite databases",
-"level": 0,
-"first": "",
+"does": "Opens SQLite database files in a window to explore tables and run queries.",
+"level": 1,
+"first": "sqlitebrowser",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "mdbtools",
+"why": "Reads Microsoft Access databases from the terminal."
+}
+],
 "home": "https://sqlitebrowser.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "sqlmap",
@@ -6183,13 +6368,18 @@
 "database",
 "web"
 ],
-"does": "SQL server injection and takeover tool",
-"level": 0,
+"does": "Demonstrates the impact of unsafe web queries on Microsoft SQL Server.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "defectdojo",
+"why": "Helps document the issue and follow its repair."
+}
+],
 "home": "https://sqlninja.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "sqlsus",
@@ -6198,13 +6388,18 @@
 "database",
 "web"
 ],
-"does": "MySQL injection tool",
-"level": 0,
+"does": "Checks whether unsafe website input can affect a MySQL database.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "sqlitebrowser",
+"why": "Lets you explore tables and queries in a local SQLite file."
+}
+],
 "home": "https://sqlsus.sourceforge.net/",
-"plain": false
+"plain": true
 },
 {
 "id": "ssdeep",
@@ -6212,13 +6407,18 @@
 "jobs": [
 "recover"
 ],
-"does": "Recursive piecewise hashing tool",
-"level": 0,
-"first": "",
+"does": "Compares files to find similar copies even after small changes.",
+"level": 2,
+"first": "ssdeep {file}",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "hashdeep",
+"why": "Checks for exact matches against saved fingerprints."
+}
+],
 "home": "https://github.com/ssdeep-project/ssdeep",
-"plain": false
+"plain": true
 },
 {
 "id": "ssldump",
@@ -6227,13 +6427,18 @@
 "network",
 "web"
 ],
-"does": "SSLv3/TLS network protocol analyzer",
-"level": 0,
+"does": "Shows how a browser and server agreed on an encrypted connection.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Also explains other network protocols in the recording."
+}
+],
 "home": "https://github.com/adulau/ssldump",
-"plain": false
+"plain": true
 },
 {
 "id": "sslh",
@@ -6243,13 +6448,18 @@
 "after",
 "web"
 ],
-"does": "Applicative protocol multiplexer",
+"does": "Helps several services share a network port by identifying incoming connections.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "stunnel4",
+"why": "Adds encryption to a service."
+}
+],
 "home": "http://www.rutschle.net/tech/sslh/README.html",
-"plain": false
+"plain": true
 },
 {
 "id": "sslscan",
@@ -6278,13 +6488,18 @@
 "traffic",
 "web"
 ],
-"does": "SSL/TLS man-in-the-middle attack tool",
-"level": 0,
+"does": "Demonstrates the consequences of accepting an untrusted website certificate.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the connection messages in a recording."
+}
+],
 "home": "https://github.com/moxie0/sslsniff",
-"plain": false
+"plain": true
 },
 {
 "id": "sslsplit",
@@ -6293,13 +6508,18 @@
 "traffic",
 "web"
 ],
-"does": "Transparent and scalable SSL/TLS interception",
-"level": 0,
+"does": "Demonstrates what an intermediary can see when it handles encrypted connections.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Examines existing traffic recordings."
+}
+],
 "home": "https://www.roe.ch/SSLsplit",
-"plain": false
+"plain": true
 },
 {
 "id": "sslyze",
@@ -6308,13 +6528,18 @@
 "network",
 "web"
 ],
-"does": "Fast and full-featured SSL scanner",
-"level": 0,
+"does": "Reports which encryption options and certificates a server offers.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "ssldump",
+"why": "Describes the options chosen during a particular connection."
+}
+],
 "home": "https://github.com/nabla-c0d3/sslyze",
-"plain": false
+"plain": true
 },
 {
 "id": "statsprocessor",
@@ -6322,13 +6547,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Word generator based on per-position Markov chains",
+"does": "Helps other tools generate text from patterns in character sequences.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "pipal",
+"why": "Describes patterns in an existing collection."
+}
+],
 "home": "https://github.com/hashcat/statsprocessor",
-"plain": false
+"plain": true
 },
 {
 "id": "steghide",
@@ -6355,13 +6585,18 @@
 "jobs": [
 "hide"
 ],
-"does": "Steganography tool to hide information in image files",
-"level": 0,
-"first": "",
+"does": "Hides a message or file inside a picture using a graphical window.",
+"level": 2,
+"first": "stegosuite",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "stegsnow",
+"why": "Stores a message in the spacing of a text file."
+}
+],
 "home": "https://codeberg.org/tob/stegosuite",
-"plain": false
+"plain": true
 },
 {
 "id": "stegsnow",
@@ -6369,13 +6604,18 @@
 "jobs": [
 "hide"
 ],
-"does": "Steganography using ASCII files",
-"level": 0,
+"does": "Hides a message in spaces and tabs at the ends of lines.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "stegosuite",
+"why": "Works with pictures through a graphical window."
+}
+],
 "home": "https://www.darkside.com.au/snow",
-"plain": false
+"plain": true
 },
 {
 "id": "stunnel4",
@@ -6384,13 +6624,18 @@
 "after",
 "web"
 ],
-"does": "Universal SSL tunnnel for network daemons - compatibility package",
+"does": "Helps older network services use encrypted connections.",
 "level": 0,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "sslh",
+"why": "Lets different services share one port."
+}
+],
 "home": "https://www.stunnel.org/",
-"plain": false
+"plain": true
 },
 {
 "id": "subfinder",
@@ -6417,13 +6662,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "Multithreaded su bruteforcer",
-"level": 0,
+"does": "Assesses password risks when switching between local Linux accounts.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Checks local password rules and system settings."
+}
+],
 "home": "https://labs.portcullis.co.uk/tools/sucrack/",
-"plain": false
+"plain": true
 },
 {
 "id": "swaks",
@@ -6431,13 +6681,18 @@
 "jobs": [
 "network"
 ],
-"does": "SMTP command-line test tool",
-"level": 0,
+"does": "Checks the steps involved in sending email through a mail server.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Shows the exchange in a previously recorded connection."
+}
+],
 "home": "https://www.jetmore.org/john/code/swaks/",
-"plain": false
+"plain": true
 },
 {
 "id": "t50",
@@ -6445,13 +6700,18 @@
 "jobs": [
 "weak"
 ],
-"does": "Multi-protocol packet injector tool",
-"level": 0,
+"does": "Generates different kinds of network messages for traffic experiments.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Reads and explains messages already in a recording."
+}
+],
 "home": "https://gitlab.com/fredericopissarra/t50",
-"plain": false
+"plain": true
 },
 {
 "id": "tcpdump",
@@ -6479,13 +6739,18 @@
 "recover",
 "traffic"
 ],
-"does": "TCP flow recorder",
-"level": 0,
+"does": "Reassembles the data each side sent during a recorded network conversation.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Also shows the individual packets and their timing."
+}
+],
 "home": "https://github.com/simsong/tcpflow",
-"plain": false
+"plain": true
 },
 {
 "id": "tcpick",
@@ -6493,13 +6758,18 @@
 "jobs": [
 "recover"
 ],
-"does": "TCP stream sniffer and connection tracker",
-"level": 0,
+"does": "Tracks network connections and shows when each one changes state.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "darkstat",
+"why": "Summarizes how much data each computer exchanged."
+}
+],
 "home": "http://tcpick.sourceforge.net",
-"plain": false
+"plain": true
 },
 {
 "id": "tcpreplay",
@@ -6508,13 +6778,18 @@
 "recover",
 "traffic"
 ],
-"does": "Tool to replay saved tcpdump files at arbitrary speeds",
-"level": 0,
+"does": "Plays a saved traffic recording back onto a network.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Lets you read the recording offline."
+}
+],
 "home": "http://tcpreplay.appneta.com/",
-"plain": false
+"plain": true
 },
 {
 "id": "termineter",
@@ -6522,13 +6797,18 @@
 "jobs": [
 "exploit"
 ],
-"does": "Smart meter testing framework",
-"level": 0,
+"does": "Checks how smart meters communicate and protect access to their readings.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cutecom",
+"why": "Provides a general terminal for devices with a serial connection."
+}
+],
 "home": "https://github.com/rsmusllp/termineter",
-"plain": false
+"plain": true
 },
 {
 "id": "testdisk",
@@ -6574,13 +6854,18 @@
 "jobs": [
 "after"
 ],
-"does": "Open source ipv6-ready TFTP server for Windows",
-"level": 0,
+"does": "Shares files from a Windows computer using the lightweight TFTP protocol.",
+"level": 2,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "cadaver",
+"why": "Manages remote files over WebDAV."
+}
+],
 "home": "https://tftpd32.jounin.net/tftpd32.html",
-"plain": false
+"plain": true
 },
 {
 "id": "thc-ipv6",
@@ -6588,13 +6873,18 @@
 "jobs": [
 "network"
 ],
-"does": "The Hacker Choice's IPv6 Attack Toolkit",
-"level": 0,
+"does": "Groups tools for studying security problems in IPv6 networks.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "wireshark",
+"why": "Explains IPv6 messages from an existing recording."
+}
+],
 "home": "http://www.thc.org/thc-ipv6/",
-"plain": false
+"plain": true
 },
 {
 "id": "thc-pptp-bruter",
@@ -6602,13 +6892,18 @@
 "jobs": [
 "passwords"
 ],
-"does": "THC PPTP Brute Force",
-"level": 0,
+"does": "Demonstrates password risks in older PPTP virtual private networks.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "lynis",
+"why": "Checks sign-in settings on a Linux computer."
+}
+],
 "home": "http://www.thc.org/releases.php",
-"plain": false
+"plain": true
 },
 {
 "id": "thc-ssl-dos",
@@ -6617,13 +6912,18 @@
 "weak",
 "web"
 ],
-"does": "Stress tester for the SSL handshake",
-"level": 0,
+"does": "Measures how a service copes when many encrypted connections begin together.",
+"level": 3,
 "first": "",
 "start": "",
-"instead": [],
+"instead": [
+{
+"id": "ssldump",
+"why": "Shows the steps involved in starting a single connection."
+}
+],
 "home": "http://www.thc.org/thc-ssl-dos/",
-"plain": false
+"plain": true
 },
 {
 "id": "theharvester",
