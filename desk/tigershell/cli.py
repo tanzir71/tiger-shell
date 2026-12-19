@@ -168,7 +168,7 @@ async def invoke(request: Request):
     try:
         signature = "".join("b" if isinstance(arg, bool) else "s" for arg in request.args)
         msg = Message(destination=BUS, path=OBJECT, interface=INTERFACE, member=request.method,
-                      signature=signature, body=list(request.args), flags=MessageFlag.NO_AUTO_START)
+                      signature=signature, body=list(request.args), flags=MessageFlag.NO_AUTOSTART)
         try:
             long_request = (request.method == "Act" and request.args[0] in ("look", "practice", "loadout") or
                             request.method in ("Undo", "Set") and

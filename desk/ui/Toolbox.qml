@@ -192,6 +192,7 @@ Kit.Window {
         Layout.fillWidth: true
     }
     component Dots: Row {
+        id: dots
         required property int level
         visible: level > 0
         spacing: 3
@@ -202,7 +203,7 @@ Kit.Window {
                 width: 5
                 height: 5
                 radius: 3
-                color: index < parent.level ? Kit.Theme.accentBase : Kit.Theme.lineStrong
+                color: index < dots.level ? Kit.Theme.accentBase : Kit.Theme.lineStrong
             }
         }
     }

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Tiger Shell
+Comment=Start the desktop service for this session
+Icon=tiger-shell
+Exec=systemctl --user start app-io.github.tanzir71.tigershell.service
+NoDisplay=true
+Terminal=false

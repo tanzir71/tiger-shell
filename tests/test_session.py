@@ -1,0 +1,139 @@
+"""Local tests for the Kali session. No access to the user's prompt, clipboard or settings."""
+import json
+import os
+from pathlib import Path
+import select
+import shutil
+import subprocess
+import sys
+from time import monotonic
+from types import SimpleNamespace
+
+import pytest
+
+from tigershell import paths, terminal
+from tigershell.controls import Controls, ControlError
+
+
+@pytest.mark.parametrize("line", ["", " ", "one\ntwo", "one\rtwo", "a\u2028b", "a\u2029b",
+                                  "a\0b", "a\033b", "a\tb", "a\ud800b"])
+def test_terminal_rejects_controls(line):
+    with pytest.raises(ControlError, match="one line"):
+        terminal.put(line)
+
+
+def test_session_client_without_service():
+    pytest.importorskip("dbus_fast")
+    if not shutil.which("dbus-run-session"):
+        pytest.skip("Needs an isolated D-Bus session")
+    result = subprocess.run(["dbus-run-session", "--", sys.executable, "-Es", "-m", "tigershell.cli",
+                             "list", "sound", "--json"], cwd=paths.LIB, capture_output=True,
+                            text=True, timeout=10, check=True)
+    assert "sound.volume" in {row["id"] for row in json.loads(result.stdout)}
+
+
+def test_control_descriptions():
+    controls = Controls()
+    for entry in controls.list():
+        info = controls.why(entry["id"])
+        assert info["command"] and info["touches"] and info["explain"]
+        assert info["admin"] is entry["admin"]
+
+
+def read_until(fd, marker):
+    output = b""
+    deadline = monotonic() + 5
+    while marker not in output:
+        assert select.select([fd], [], [], max(0, deadline - monotonic()))[0], output
+        chunk = os.read(fd, 4096)
+        assert chunk
+        output += chunk
+    return output
+
+
+@pytest.mark.skipif(sys.platform != "linux" or not shutil.which("zsh"), reason="Zsh prompt on Linux")
+def test_editable_prompt(tmp_path, monkeypatch):
+    """A real interactive shell on a private pseudo-terminal, without Konsole."""
+    import pty
+    import signal
+    pytest.importorskip("watchdog")
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+    monkeypatch.setattr(terminal, "launch", lambda _: pytest.fail("Unexpected external window"))
+    # Ctrl+G reports the buffer and clears it without accepting a line.
+    (tmp_path / ".zshrc").write_text(
+        'PS1="TEST> "\nsource "$HOOK"\n'
+        'inspect_buffer() { print -r -- "BUFFER=[$BUFFER]"; BUFFER=""; zle redisplay }\n'
+        'zle -N inspect_buffer\nbindkey "^G" inspect_buffer\n', encoding="utf-8")
+    pid, fd = pty.fork()
+    if pid == 0:
+        os.chdir(tmp_path)
+        os.execve(shutil.which("zsh"), ["zsh", "-i"], {
+            "HOME": str(tmp_path), "XDG_RUNTIME_DIR": str(tmp_path), "ZDOTDIR": str(tmp_path),
+            "HOOK": str(paths.LIB / "shell/tiger.zsh"), "LC_ALL": "C.UTF-8", "TERM": "xterm",
+            "PATH": "/usr/bin:/bin",
+        })
+    try:
+        read_until(fd, b"\033[?1004h")
+        line = "echo 'hello বাংলা' > was-executed"
+        assert terminal.put(line, os.getpid())["ok"]
+        os.write(fd, b"\x07")
+        read_until(fd, f"BUFFER=[{line}]".encode())
+        assert not (tmp_path / "was-executed").exists()
+        assert not (paths.runtime() / "line").exists()
+        assert not (paths.runtime() / "line.target").exists()
+        os.write(fd, b"\033[O\x07")
+        read_until(fd, b"BUFFER=[]")
+        with pytest.raises(ControlError, match="empty terminal prompt"):
+            terminal.put("pwd", os.getpid())
+    finally:
+        os.close(fd)
+        try:
+            os.kill(pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        os.waitpid(pid, 0)
+
+
+@pytest.fixture
+def engine(tmp_path, monkeypatch):
+    pytest.importorskip("dbus_fast")
+    from tigershell import loadout
+    monkeypatch.setattr(paths, "STATE", tmp_path)
+    monkeypatch.setattr(paths, "HISTORY", tmp_path / "history.json")
+    monkeypatch.setattr(loadout, "RULES", tmp_path / "rules.json")
+    host = SimpleNamespace(controls=Controls())
+    obj = loadout.Loadout(host)
+    host.controls.restore_loadout = obj.restore
+    return obj
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux file flags")
+def test_review_and_grouped_undo(tmp_path, engine):
+    path = tmp_path / "desk.toml"
+    path.write_text('tiger_shell=1\n[arrivals]\nrules=[{when="a photo",lands="phone",do="ask me"}]\n')
+    token = engine.check(path)["review"]
+    path.write_text(path.read_text().replace("ask me", "do nothing"))
+    with pytest.raises(ControlError, match="changed"):
+        engine.use(path, token)
+    assert not paths.HISTORY.exists()
+    with pytest.raises(ControlError, match="Review"):
+        engine.use(path, token)
+    fresh = engine.check(path)["review"]
+    assert engine.use(path, fresh)["ok"]
+    assert json.loads((tmp_path / "rules.json").read_text())[0]["do"] == "do nothing"
+    with pytest.raises(ControlError, match="Review"):
+        engine.use(path, fresh)
+    assert engine.controls.undo()["loadout"]
+    assert json.loads((tmp_path / "rules.json").read_text()) == []
+
+
+@pytest.mark.parametrize("bad", [
+    {"exec": "unknown"}, {"controls": {"power.off": "on"}}, {"keys": {"launcher": "Meta+L"}},
+    {"dock": {"apps": ["files", "files"]}}, {"controls": {"sound.volume": "-50"}},
+    {"arrivals": {"rules": [{"when": "a file", "lands": "phone", "do": "delete"}]}},
+    {"arrivals": {"rules": [{"when": "a file", "lands": "phone", "do": "ask me"}] * 2}},
+])
+def test_loadout_boundaries(engine, bad):
+    from tigershell.loadout import validate
+    with pytest.raises(ControlError):
+        validate({"tiger_shell": 1, **bad}, engine.controls)

@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T17:25Z",
+ "updated": "2026-12-19T17:28Z",
  "milestones": [
   {
    "id": "M0",
@@ -845,11 +845,11 @@
       "look",
       "shortcut"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
+     "status": "doing",
+     "note": "Fixed the Kali command client, desktop identities, Toolbox dots and uninstall policy. 21 session tests pass. Next: run install, setup and undo under systemd and verify the panels and keys.",
+     "started": "2026-12-19T17:25Z",
      "finished": "",
-     "by": ""
+     "by": "codex"
     },
     {
      "id": "M9-03",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T17:28Z",
+   "id": "M9-02",
+   "state": "doing",
+   "text": "Fixed the Kali command client, desktop identities, Toolbox dots and uninstall policy. 21 session tests pass. Next: run install, setup and undo under systemd and verify the panels and keys.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T17:25Z",
    "id": "M9-01",

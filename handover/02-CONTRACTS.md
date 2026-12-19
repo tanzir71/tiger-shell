@@ -87,6 +87,8 @@ Every command takes `--json`. Output for people by default. Exit codes: 0 done, 
 
 `desk setup` saves the existing Plasma panels in `panels.json` in the state folder. `desk setup --undo` restores them. `desk.settings` opens Plasma settings. Dock launchers are `io.github.tanzir71.tigershell.<app>.desktop`. `desk app` opens the installed app, or a short description and a link to its milestone.
 
+`io.github.tanzir71.tigershell.desktop` and `io.github.tanzir71.tigershell.ui.desktop` in `/usr/share/applications/` identify the two user services to desktop portals. Both stay out of menus. The first-login file under the user's autostart directory is separate.
+
 The KWin script `io.github.tanzir71.tigershell.arrange` registers `Tiger Shell Arrange` on `Meta+Return` (Enter). Its snapshots stay in memory, one per output, desktop and activity. `plasma/config/shortcuts.json` maps each key to its KGlobalAccel component and action. `desk setup` and the first login marked by `shortcuts-first-login` under the configuration folder apply those bindings. `shortcuts.json` under the state folder remembers displaced keys for `desk setup --undo`.
 
 `networks.panel` opens Connections. `State("networks")` returns `wifi`, `devices`, `vpns`, `temporary`, `errors` and `text`. `Act("networks", action, args)` accepts `auto`, `spare` and `bluetooth` with `id` and boolean `enabled`, `connect` with `id` and the displayed `router`, and `selectVpn` with `id`. The state file `networks.json` remembers router addresses and preferences by connection UUID, and Bluetooth reconnect choices by adapter/device pair. Passwords and pairing keys stay with NetworkManager and BlueZ. A temporary live session keeps desk choices in memory.

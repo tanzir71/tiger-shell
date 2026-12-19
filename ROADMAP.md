@@ -132,7 +132,7 @@ Nothing was tested on the way here. All of it happens now.
 | Item | State | Note |
 |---|---|---|
 | M9-01 The website, everywhere | Tested | Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali. |
-| M9-02 The desk on real Kali | Planned |  |
+| M9-02 The desk on real Kali | Building now | Fixed the Kali command client, desktop identities, Toolbox dots and uninstall policy. 21 session tests pass. Next: run install, setup and undo under systemd and verify the panels and keys. |
 | M9-03 Every theme, every screen | Planned |  |
 | M9-04 Bangla and English into every app | Planned |  |
 | M9-05 Phone and desk together | Planned |  |
