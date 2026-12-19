@@ -2,7 +2,7 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 10 of 23 built
+## Phone app: 11 of 23 built
 
 ### A1 Pairing (5 of 5)
 
@@ -27,14 +27,14 @@ Control the desk from the sofa.
 | A2-03 Keys you don't have on a phone | Built | Extra key strip with sticky Ctrl, Alt, Shift, Super, arrows, F1-F12, and one-tap desk shortcuts |
 | A2-04 Works before the desk is awake | Built | Plain Bluetooth HID combo trackpad, keys, and hidden passphrase entry before the desk wakes |
 
-### A3 Files (1 of 3)
+### A3 Files (2 of 3)
 
 Send, receive, and keep a copy in both places.
 
 | Item | State | Note |
 |---|---|---|
 | A3-01 Send to the desk | Built | Streaming file sends from picker and Android share sheet with cancelable progress notice |
-| A3-02 Receive from the desk | Planned |  |
+| A3-02 Receive from the desk | Built | Receive files into Downloads/Tiger Shell via MediaStore pending writes, SHA-256 receipts, and Open/Share/Delete notices |
 | A3-03 Arrivals | Planned |  |
 
 ### A4 Speaking and answering (0 of 3)

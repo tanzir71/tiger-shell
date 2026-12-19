@@ -33,6 +33,7 @@ import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.TrackpadSettings
 import com.tanziro.tigershell.desk.TransportKind
 import com.tanziro.tigershell.desk.TypingHistory
+import com.tanziro.tigershell.files.ReceivedFileStorage
 import com.tanziro.tigershell.link.BluetoothHidController
 import com.tanziro.tigershell.link.BluetoothPermissions
 import com.tanziro.tigershell.link.DeskInputSender
@@ -287,6 +288,14 @@ class MainActivity : AppCompatActivity() {
                         onPickFiles = { filePickerLauncher.launch(arrayOf("*/*")) },
                         onCancelTransfer = { id -> fileManager.cancelTransfer(id) },
                         onSendOverBluetoothAnyway = { id -> fileManager.sendWaitingOverBluetooth(id) },
+                        onOpenReceivedFile = { item ->
+                            val u = item.uriString ?: return@TigerShellRoot
+                            ReceivedFileStorage.openFile(
+                                this@MainActivity,
+                                Uri.parse(u),
+                                ReceivedFileStorage.mimeTypeFor(item.name),
+                            )
+                        },
                         trackpadSettings = trackpadSettings,
                         inputSender = inputSender,
                         onUpdateTrackpadSettings = { updated ->

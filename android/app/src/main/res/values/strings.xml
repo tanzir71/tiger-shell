@@ -211,4 +211,14 @@
     <string name="files_status_canceled">Canceled</string>
     <string name="files_status_failed">Did not finish</string>
     <string name="files_on_both">On both</string>
+
+    <!-- Receive files (A3-02) -->
+    <string name="files_notif_receiving">Receiving %1$s</string>
+    <string name="files_received_channel_name">Received files</string>
+    <string name="files_received_channel_desc">Alerts when a file arrives from your desk</string>
+    <string name="files_notif_received_sub">Saved to Downloads/Tiger Shell · %1$s</string>
+    <string name="files_notif_incomplete">Transfer ended early. The unfinished file was removed.</string>
+    <string name="files_action_open">Open</string>
+    <string name="files_action_share">Share</string>
+    <string name="files_action_delete">Delete</string>
 </resources>

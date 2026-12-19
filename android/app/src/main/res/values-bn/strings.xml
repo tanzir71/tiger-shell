@@ -211,4 +211,14 @@
     <string name="files_status_canceled">বাতিল করা হয়েছে</string>
     <string name="files_status_failed">সম্পূর্ণ হয়নি</string>
     <string name="files_on_both">দুই জায়গাতেই</string>
+
+    <!-- Receive files (A3-02) -->
+    <string name="files_notif_receiving">নেওয়া হচ্ছে %1$s</string>
+    <string name="files_received_channel_name">প্রাপ্ত ফাইল</string>
+    <string name="files_received_channel_desc">ডেস্ক থেকে ফাইল এলে জানায়</string>
+    <string name="files_notif_received_sub">Downloads/Tiger Shell-এ রাখা হয়েছে · %1$s</string>
+    <string name="files_notif_incomplete">ফাইলটি পুরো আসেনি, তাই অসম্পূর্ণ অংশ মুছে ফেলা হয়েছে।</string>
+    <string name="files_action_open">খুলুন</string>
+    <string name="files_action_share">শেয়ার করুন</string>
+    <string name="files_action_delete">মুছুন</string>
 </resources>

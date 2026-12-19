@@ -71,6 +71,7 @@ fun TigerShellRoot(
     onPickFiles: () -> Unit = {},
     onCancelTransfer: (String) -> Unit = {},
     onSendOverBluetoothAnyway: (String) -> Unit = {},
+    onOpenReceivedFile: (FileTransferItem) -> Unit = {},
     trackpadSettings: TrackpadSettings = TrackpadSettings(),
     inputSender: DeskInputSender? = null,
     onUpdateTrackpadSettings: (TrackpadSettings) -> Unit = {},
@@ -204,6 +205,7 @@ fun TigerShellRoot(
                     onPickFiles = onPickFiles,
                     onCancelTransfer = onCancelTransfer,
                     onSendOverBluetoothAnyway = onSendOverBluetoothAnyway,
+                    onOpenReceivedFile = onOpenReceivedFile,
                 )
                 DeskTab.DESK -> DeskShell(
                     deskStatus = deskStatus,

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-files-path
+        name="tiger_downloads"
+        path="Download/Tiger Shell/" />
+    <cache-path
+        name="tiger_cache"
+        path="." />
+</paths>
