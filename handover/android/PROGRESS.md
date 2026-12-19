@@ -2,7 +2,7 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 18 of 23 built
+## Phone app: 19 of 23 built
 
 ### A1 Pairing (5 of 5)
 
@@ -47,7 +47,7 @@ Talk to the desk, and hear from it.
 | A4-02 Notices from the desk | Built | Desk notifications in one channel with action buttons and two-way dismiss sync |
 | A4-03 Quick commands | Built | Desk battery, quick commands by name only, Trackpad Quick Settings tile, and full-volume Ring my phone |
 
-### A5 Finish (3 of 4)
+### A5 Finish (4 of 4)
 
 The parts that make it feel done.
 
@@ -56,7 +56,7 @@ The parts that make it feel done.
 | A5-01 Larger text with two fingers | Built | Two-finger pinch text and row scaling from 85% to 160% on all screens except the trackpad |
 | A5-02 Settings and paired desks | Built | Settings screen with per-desk bidirectional switches, Forget desk, theme, trackpad tuning, language, and licences |
 | A5-03 Bangla and English | Built | Bangla and English strings in parity, localized digits and units, per-app language persistence, and 1.5x line height |
-| A5-04 A file you can install | Building now | Allow unsigned shrunk release APK when signing secrets are not configured |
+| A5-04 A file you can install | Built | Published unsigned shrunk 0.1.0 release APK (5.8 MB) with SHA-256 checksum on GitHub Releases |
 
 ### A6 Test and fix (0 of 4)
 

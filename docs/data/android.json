@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T20:47Z",
+ "updated": "2026-12-19T20:51Z",
  "milestones": [
   {
    "id": "A1",
@@ -303,10 +303,10 @@
      "feature": [
       "phone"
      ],
-     "status": "doing",
-     "note": "Allow unsigned shrunk release APK when signing secrets are not configured",
+     "status": "done",
+     "note": "Published unsigned shrunk 0.1.0 release APK (5.8 MB) with SHA-256 checksum on GitHub Releases",
      "started": "2026-12-19T15:53Z",
-     "finished": "",
+     "finished": "2026-12-19T20:51Z",
      "by": "gemini"
     }
    ]
@@ -402,6 +402,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T20:51Z",
+   "id": "A5-04",
+   "state": "done",
+   "text": "Published unsigned shrunk 0.1.0 release APK (5.8 MB) with SHA-256 checksum on GitHub Releases",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T20:47Z",
    "id": "A5-04",
