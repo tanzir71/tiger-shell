@@ -188,8 +188,8 @@
      "summary": "Everything the desk can do, from the terminal too.",
      "effort": "M",
      "feature": [],
-     "status": "done",
-     "note": "Use desk to find, explain and change settings from the terminal",
+     "status": "tested",
+     "note": "desk list, why, get, set, undo, setup and theme in a Kali Plasma session",
      "started": "2026-12-19T14:20Z",
      "finished": "2026-12-19T14:22Z",
      "by": "codex"
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T18:27Z",
+   "id": "M2-03",
+   "state": "tested",
+   "text": "desk list, why, get, set, undo, setup and theme in a Kali Plasma session",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T18:27Z",
    "id": "M2-02",
