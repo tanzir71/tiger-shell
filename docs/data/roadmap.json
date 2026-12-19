@@ -200,8 +200,8 @@
      "summary": "Answers the desk and keeps track of what changes.",
      "effort": "M",
      "feature": [],
-     "status": "done",
-     "note": "The session service connects desk commands, change notices and notification buttons",
+     "status": "tested",
+     "note": "Service and windows ran under systemd user units through setup, undo and theme changes",
      "started": "2026-12-19T14:22Z",
      "finished": "2026-12-19T14:23Z",
      "by": "codex"
@@ -1034,6 +1034,13 @@
  "log": [
   {
    "at": "2026-12-19T18:27Z",
+   "id": "M2-04",
+   "state": "tested",
+   "text": "Service and windows ran under systemd user units through setup, undo and theme changes",
+   "by": "codex"
+  },
+  {
+   "at": "2026-12-19T18:27Z",
    "id": "M2-03",
    "state": "tested",
    "text": "desk list, why, get, set, undo, setup and theme in a Kali Plasma session",
@@ -1583,13 +1590,6 @@
    "id": "M0-02",
    "state": "done",
    "text": "Follow each push on the live roadmap",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T13:59Z",
-   "id": "M0-01",
-   "state": "done",
-   "text": "The code has a public home",
    "by": "codex"
   }
  ]

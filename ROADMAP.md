@@ -40,7 +40,7 @@ The parts under the desk that everything else uses.
 | M2-01 Project layout and installer | Tested | Installed and removed on a systemd Kali guest; system files gone after uninstall |
 | M2-02 One list of settings and commands | Tested | Every control dispatched with undo; Wi-Fi-free switches toggled and restored in Plasma 6.7.4 |
 | M2-03 The desk command | Tested | desk list, why, get, set, undo, setup and theme in a Kali Plasma session |
-| M2-04 The background service | Built | The session service connects desk commands, change notices and notification buttons |
+| M2-04 The background service | Tested | Service and windows ran under systemd user units through setup, undo and theme changes |
 | M2-05 Commands land in the terminal, never run | Built | Place a line at an idle terminal prompt and read it before pressing Enter |
 | M2-06 Finished text into any app | Built | Paste finished words into the active window and restore the previous clipboard |
 
