@@ -83,6 +83,8 @@ Every command takes `--json`. Output for people by default. Exit codes: 0 done, 
 
 `desk setup` saves the existing Plasma panels in `panels.json` in the state folder. `desk setup --undo` restores them. `desk.settings` opens Plasma settings. Dock launchers are `io.github.tanzir71.tigershell.<app>.desktop`. `desk app` opens the installed app, or a short description and a link to its milestone.
 
+The KWin script `io.github.tanzir71.tigershell.arrange` registers `Tiger Shell Arrange` on `Meta+Return` (Enter). Its snapshots stay in memory, one per output, desktop and activity. `plasma/config/shortcuts.json` maps each key to its KGlobalAccel component and action. `desk setup` and the first login marked by `shortcuts-first-login` under the configuration folder apply those bindings. `shortcuts.json` under the state folder remembers displaced keys for `desk setup --undo`.
+
 ## The service, over D-Bus
 
 Interface `io.github.tanzir71.TigerShell.Desk`. Anything richer than a word is a JSON string, so QML stays simple.

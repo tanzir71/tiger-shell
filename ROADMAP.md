@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 29 of 65 built
+## The desk: 30 of 65 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -58,7 +58,7 @@ Four themes, the bar, the dock, window buttons, login and wallpaper.
 | M3-06 A wallpaper from your own stick | Built | Weave a wallpaper from this stick and keep it at the size of your screen |
 | M3-07 One switch repaints everything | Built | Change the whole desk with one command and choose separately whether to update the login screen |
 
-### M4 Every day (5 of 8)
+### M4 Every day (6 of 8)
 
 What you touch all day.
 
@@ -69,7 +69,7 @@ What you touch all day.
 | M4-03 Control centre | Built | Check Wi-Fi cards, mute the microphone and see what the stick saves from Control centre |
 | M4-04 X-ray | Built | Read 103 commands for nine apps and the desk, then copy a line or place it in Terminal |
 | M4-05 Clipboard in the bar | Built | Search, pin and paste text from the clipboard on each workspace |
-| M4-06 One key arranges the windows | Planned |  |
+| M4-06 One key arranges the windows | Built | Arrange windows with Meta and Enter, press again to put them back, and find all twelve shortcuts in the manual |
 | M4-07 Capture | Planned |  |
 | M4-08 Connections that come back | Planned |  |
 
@@ -154,9 +154,9 @@ Nothing was tested on the way here. All of it happens now.
 - **X-ray inside every real menu** (L09). Today it opens beside the menu. Inside it means changing other people's apps.
 - **Browse the desk from the phone** (L10). Today files are sent. Looking through folders needs a secure file service on the desk.
 
-## Phone app: 4 of 23 built
+## Phone app: 5 of 23 built
 
-### A1 Pairing (4 of 5)
+### A1 Pairing (5 of 5)
 
 Find the desk, check the code, stay connected.
 
@@ -166,7 +166,7 @@ Find the desk, check the code, stay connected.
 | A1-02 Link over Wi-Fi | Built | Encrypted Wi-Fi discovery, TLS handshake, pairing, and file streaming in :link |
 | A1-03 Find my desk | Built | Find my desk screen with pairing code check, refusal guidance, and manual address fallback |
 | A1-04 Link over Bluetooth | Built | Bluetooth RFCOMM link with automatic Wi-Fi priority, 5-second packet queue, and 20 MB Wi-Fi threshold |
-| A1-05 Stay connected | Planned |  |
+| A1-05 Stay connected | Built | Foreground connectedDevice service with 10-minute idle stop, companion presence, opt-in boot start, and battery guidance |
 
 ### A2 Trackpad and typing (0 of 4)
 

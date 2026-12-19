@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Tiger Shell capture
+Exec=desk ui toggle capture
+Icon=spectacle
+NoDisplay=true
+X-KDE-Shortcuts=Print

@@ -1,10 +1,11 @@
-"""Replace only panels. Keep the original Plasma data for desk setup --undo."""
+"""Install the bar, dock and keyboard shortcuts. Keep the original Plasma data for undo."""
 import asyncio
 import json
+import logging
 
 from dbus_fast import Message, MessageType
 
-from .. import paths, settings
+from .. import paths, settings, shortcuts
 from ..controls import ControlError
 
 _backup = paths.STATE / "panels.json"
@@ -48,9 +49,14 @@ async def act(action, args):
                         raise ValueError("Unknown Plasma layout")
                     settings.write_private(_backup, json.dumps(panels) + "\n")
                 await _plasma("evaluateScript", script)
-                return {"ok": True, "message": "Bar and dock installed. Use desk setup --undo to restore your panels."}
+                pending = await shortcuts.apply(_bus)
+                message = "Bar and dock installed. Use desk setup --undo to restore panels and shortcuts."
+                if pending:
+                    message += " Check Settings → Shortcuts after signing in again: " + ", ".join(pending) + "."
+                return {"ok": True, "message": message}
+            await shortcuts.restore(_bus)
             if not _backup.exists():
-                return {"ok": True, "message": "No panels to restore."}
+                return {"ok": True, "message": "Restored shortcuts. No saved panels."}
             panels = json.loads(_backup.read_text(encoding="utf-8"))
             if not isinstance(panels, list):
                 raise ValueError("Invalid panel list")
@@ -61,11 +67,17 @@ async def act(action, args):
                       "previous.forEach(function(panel){panel.remove();});})();")
             await _plasma("evaluateScript", script)
             _backup.unlink()
-            return {"ok": True, "message": "Restored your Plasma panels."}
-        except (ValueError, KeyError, TypeError, OSError) as error:
-            raise ControlError("Could not read or save the Plasma panels. Check panels.json and the session.", 1) from error
+            return {"ok": True, "message": "Restored your Plasma panels and shortcuts."}
+        except (ValueError, KeyError, TypeError, OSError, ImportError) as error:
+            raise ControlError("Could not change the panels or shortcuts. Check your Plasma session and backups.", 1) from error
 
 
 async def watch():
-    # Changes are made explicitly with Act.
-    await asyncio.Future()
+    if shortcuts.FIRST.exists():
+        async with _lock:
+            try:
+                pending = await shortcuts.apply(_bus)
+                if pending:
+                    logging.warning("Check global shortcuts after signing in: %s", ", ".join(pending))
+            except (ControlError, OSError, ValueError, ImportError):
+                logging.warning("Could not set up keyboard shortcuts. Run desk setup after signing in.")

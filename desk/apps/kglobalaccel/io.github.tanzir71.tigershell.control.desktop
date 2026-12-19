@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Tiger Shell Control centre
+Exec=desk ui toggle control
+Icon=configure
+NoDisplay=true
+X-KDE-Shortcuts=Meta+A

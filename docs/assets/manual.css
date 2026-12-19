@@ -18,6 +18,10 @@
 .reading .lead, .reading p { color: var(--muted); }
 .reading .article-state { font: var(--small); display: flex; align-items: baseline; gap: 12px; }
 .reading code { font: var(--code); }
+.reading kbd, .bindings dt { font: var(--code); }
+.bindings { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 20px; align-items: baseline; margin: 0; }
+.bindings dt { padding: 4px 8px; border-radius: var(--r-row); background: var(--page); }
+.bindings dd { margin: 0; }
 .reading .note { border-radius: var(--r-row); background: var(--built-soft); padding: 18px; font: var(--small); color: var(--ink); }
 .reading .note strong { display: block; margin-bottom: 6px; }
 .reading ol { display: grid; gap: 12px; counter-reset: step; }

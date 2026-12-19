@@ -1,0 +1,14 @@
+{
+  "Meta+Return": ["kwin", "Tiger Shell Arrange"],
+  "Meta+Space": ["io.github.tanzir71.tigershell.launcher.desktop", "_launch"],
+  "Meta+V": ["io.github.tanzir71.tigershell.clips.desktop", "_launch"],
+  "Meta+/": ["io.github.tanzir71.tigershell.cheats.desktop", "_launch"],
+  "Meta+A": ["io.github.tanzir71.tigershell.control.desktop", "_launch"],
+  "Meta+P": ["io.github.tanzir71.tigershell.phone.desktop", "_launch"],
+  "Meta+T": ["org.kde.konsole.desktop", "_launch"],
+  "Meta+E": ["org.kde.dolphin.desktop", "_launch"],
+  "Meta+L": ["ksmserver", "Lock Session"],
+  "Print": ["io.github.tanzir71.tigershell.capture.desktop", "_launch"],
+  "Meta+Left": ["kwin", "Window Quick Tile Left"],
+  "Meta+Right": ["kwin", "Window Quick Tile Right"]
+}

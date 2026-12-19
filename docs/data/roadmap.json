@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T15:07Z",
+ "updated": "2026-12-19T15:11Z",
  "milestones": [
   {
    "id": "M0",
@@ -422,11 +422,11 @@
      "feature": [
       "look"
      ],
-     "status": "todo",
-     "note": "",
-     "started": "",
-     "finished": "",
-     "by": ""
+     "status": "done",
+     "note": "Arrange windows with Meta and Enter, press again to put them back, and find all twelve shortcuts in the manual",
+     "started": "2026-12-19T15:07Z",
+     "finished": "2026-12-19T15:11Z",
+     "by": "codex"
     },
     {
      "id": "M4-07",
@@ -1032,6 +1032,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-19T15:11Z",
+   "id": "M4-06",
+   "state": "done",
+   "text": "Arrange windows with Meta and Enter, press again to put them back, and find all twelve shortcuts in the manual",
+   "by": "codex"
+  },
   {
    "at": "2026-12-19T15:07Z",
    "id": "M4-05",

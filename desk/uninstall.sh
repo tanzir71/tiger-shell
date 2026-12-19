@@ -33,7 +33,8 @@ fi
 rm -f -- /usr/lib/systemd/user/app-io.github.tanzir71.tigershell{,.ui}.service
 rm -f -- /usr/share/zsh/vendor-completions/_desk
 rm -f -- /etc/zsh/zshrc.d/tiger.zsh
-rm -rf -- /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front
+rm -rf -- /usr/share/kwin/scripts/io.github.tanzir71.tigershell.{front,arrange}
+rm -f -- /etc/skel/.config/tigershell/shortcuts-first-login
 rm -rf -- /usr/share/aurorae/themes/Tiger{Monsoon,Padma,Jonaki,Neel}
 for theme in Tiger{Monsoon,Padma,Jonaki,Neel}; do
     rm -rf -- "/usr/share/plasma/desktoptheme/$theme"
@@ -43,7 +44,7 @@ rm -rf -- /usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.{stick,islan
 rm -f -- /usr/share/plasma/tigershell/Desk.qml
 rm -rf -- /usr/share/fonts/truetype/tigershell
 rm -f -- /usr/share/applications/io.github.tanzir71.tigershell.{toolbox,watch,ingle,slate,vault,phone}.desktop
-rm -f -- /usr/share/kglobalaccel/io.github.tanzir71.tigershell.{launcher,clips}.desktop
+rm -f -- /usr/share/kglobalaccel/io.github.tanzir71.tigershell.{launcher,clips,cheats,control,phone,capture}.desktop
 rm -f -- /usr/share/icons/hicolor/scalable/apps/tiger-shell.svg
 rm -rf -- /usr/share/icons/TigerShell{,-Light}
 rm -f -- /usr/share/icons/hicolor/256x256/apps/tiger-{toolbox,watch,ingle,slate,phone}.png

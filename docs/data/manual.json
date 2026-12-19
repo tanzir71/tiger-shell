@@ -81,14 +81,14 @@
      "title": "Arrange windows",
      "summary": "One key, and back again.",
      "item": "M4-06",
-     "written": false
+     "written": true
     },
     {
      "slug": "keys",
      "title": "Every key",
      "summary": "The whole list on one page.",
      "item": "M4-06",
-     "written": false
+     "written": true
     }
    ]
   },

@@ -27,7 +27,7 @@ share=/usr/share/tigershell
 units=/usr/lib/systemd/user
 if [[ ! -f $lib/.checkout-install ]]; then
     for target in "$lib" "$share" /usr/bin/desk /usr/share/zsh/vendor-completions/_desk /etc/zsh/zshrc.d/tiger.zsh \
-                  /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front "$units"/app-io.github.tanzir71.tigershell{,.ui}.service; do
+                  /usr/share/kwin/scripts/io.github.tanzir71.tigershell.{front,arrange} "$units"/app-io.github.tanzir71.tigershell{,.ui}.service; do
         if [[ -e $target || -L $target ]]; then
             echo "Already installed: $target. Remove the existing installation first." >&2
             exit 1
@@ -74,6 +74,7 @@ for theme in TigerShell TigerShell-Light; do
 done
 copy_tree ../docs "$share/docs"
 copy_tree plasma/kwin/front /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front
+copy_tree plasma/kwin/arrange /usr/share/kwin/scripts/io.github.tanzir71.tigershell.arrange
 copy_tree plasma/aurorae /usr/share/aurorae/themes
 copy_tree sddm/tiger-shell /usr/share/sddm/themes/tiger-shell
 install -m 0755 sddm/set-login-theme "$lib/set-login-theme"

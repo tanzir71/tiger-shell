@@ -21,6 +21,10 @@ write kwinrc "$decoration" ButtonsOnLeft ''
 write kwinrc "$decoration" ButtonsOnRight IAX
 write kwinrc "$decoration" BorderSizeAuto false
 write kwinrc "$decoration" BorderSize None
+write kwinrc Windows ElectricBorderTiling true
+write kwinrc Windows ElectricBorderMaximize true
+write kwinrc Plugins io.github.tanzir71.tigershell.arrangeEnabled true
+install -D -m 0644 /dev/null "$config/tigershell/shortcuts-first-login"
 for effect in blur contrast wobblywindows; do
     write kwinrc Plugins "${effect}Enabled" false
 done
