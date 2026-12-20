@@ -2384,10 +2384,10 @@
    "title": "A desktop or virtual machine",
    "sheet": "Popups from the bar: Control centre, by what this computer has",
    "note": "What is not there is not shown. No tile says Unavailable, and no slider does nothing.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Only Wired, VPN, local storage and volume above Shut down. Seven colours agree and the desktop uses 72 GB of 1.1 TB. One pixel of frame rounding.",
    "by": "codex",
-   "at": "2026-12-20T20:39Z",
+   "at": "2026-12-20T20:40Z",
    "compared": "2026-12-20T20:39Z",
    "points": [
     7,
