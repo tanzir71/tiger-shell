@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**115 of 569 finished.** 431 to do, 23 built, not checked, 109 checked, 6 left out.
+**116 of 569 finished.** 431 to do, 22 built, not checked, 110 checked, 6 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
-| M10-13 The recipe page | 12 of 19 | R8.11-17 | - |
+| M10-13 The recipe page | 13 of 19 | R8.12-17 | - |
 | M10-14 The learning path, with real tools | 0 of 9 | - | R7.13, R24.5, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 0 of 6 | - | R27.9-14 |
 | M10-16 Admin prompts that name their job | 0 of 7 | - | R5.12-17, F25 |
@@ -69,6 +69,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R8.11 Two values to choose** (2026-12-20, codex): The active adapter chip offers the two live connections. Three of five points agree. The installed recipe uses the verified, local-only traffic preview from F7, so its duration and address are also visible.
 - **R8.1 A recipe about a file** (2026-12-20, codex): File card has picker, quoted preview, two-column parts, undo and a fixed action footer. Four of eight points agree. Uses the shared 216 sidebar in catalogue order and keeps actions in the foot as the brief requires.
 - **R8.2 No file yet** (2026-12-20, codex): All six points agree. Drop or choose, dimmed file placeholder and disabled actions. The foot explains what is missing.
 - **R8.3 That file is not there** (2026-12-20, codex): All six points agree. The inline amber suggestion offers Use it. No command is prepared until the person accepts a real path. Verified with a misspelled local file.
@@ -108,4 +109,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R26.5 About a file** (2026-12-20, codex): Properties has the same General, Permissions and Checksums tabs. KIO shows a file icon and more size and location fields, so the native body is taller.
 - **R26.6 It could not be done** (2026-12-20, codex): A failed copy into a read-only test folder produced the permission error in a themed KDialog. Only the error icon is red. The system message includes the path and runs wider.
 - **R26.8 Hidden characters in what you pasted** (2026-12-20, codex): Konsole stopped the paste and named U+0001. The native warning includes a list, a checkbox and longer labels including Paste without control characters. Cancelled without pasting.
-- **R26.9 Something still runs in Terminal** (2026-12-20, codex): Closing Terminal during sleep 99 asked first. The themed controls and divider are present. Konsole shows the running process in a list and puts focus on Cancel.

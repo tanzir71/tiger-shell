@@ -4237,13 +4237,13 @@
    "title": "Two values to choose",
    "sheet": "Recipes: Recipes that touch a network",
    "note": "Values are chips. Pressing one lists what fits, so nothing needs typing.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The active adapter chip offers the two live connections. Three of five points agree. The installed recipe uses the verified, local-only traffic preview from F7, so its duration and address are also visible.",
    "by": "codex",
-   "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "at": "2026-12-20T16:28Z",
+   "compared": "2026-12-20T16:27Z",
    "points": [
-    2,
+    3,
     5
    ],
    "ours": "tests/parity/refine/R8/R8.11.jpg",
@@ -4270,9 +4270,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:27Z",
    "points": [
-    2,
+    3,
     4
    ],
    "ours": "tests/parity/refine/R8/R8.12.jpg",
@@ -4299,9 +4299,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:27Z",
    "points": [
-    2,
+    4,
     4
    ],
    "ours": "tests/parity/refine/R8/R8.13.jpg",
@@ -4328,9 +4328,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:27Z",
    "points": [
-    2,
+    4,
     4
    ],
    "ours": "tests/parity/refine/R8/R8.14.jpg",
@@ -4357,9 +4357,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:27Z",
    "points": [
-    2,
+    3,
     4
    ],
    "ours": "tests/parity/refine/R8/R8.15.jpg",
@@ -4386,9 +4386,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:28Z",
    "points": [
-    4,
+    6,
     6
    ],
    "ours": "tests/parity/refine/R8/R8.16.jpg",
@@ -4415,9 +4415,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:28Z",
    "points": [
-    4,
+    6,
     7
    ],
    "ours": "tests/parity/refine/R8/R8.17.jpg",
