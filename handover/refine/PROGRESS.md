@@ -2,14 +2,14 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**30 of 569 finished.** 536 to do, 3 built, not checked, 30 checked, 0 left out.
+**31 of 569 finished.** 536 to do, 2 built, not checked, 31 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
 | M10-03 Menus | 0 of 26 | - | R2.1-7, R2.14-17, R22.1-8, R22.13-19 |
 | M10-04 The X-ray panel | 0 of 7 | - | R2.8-13, R2.18 |
-| M10-05 One widget theme for every program's windows | 3 of 6 | R18.17, R26.12, R26.22 | - |
+| M10-05 One widget theme for every program's windows | 4 of 6 | R18.17, R26.12 | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
 | M10-08 Find a tool | 0 of 9 | - | R7.3-4, R24.1-2, R24.18-21, F3 |
@@ -60,6 +60,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R26.22 Neel** (2026-12-20, unnamed): Neel. Kate's own Close Document question, drawn by the new Kvantum theme: title bar in surface.sidebar, body in surface.window, buttons 30 tall with corner 6 in surface.raised, no outlines and no blue glow, focus as the 2 px line in the foot. The rest is Kate's: its words in one paragraph, Breeze's warning triangle in place of the tile (the icon theme has no dialog icons; M10-06), and its buttons Cancel, Discard, Save in one row, because Discard has the No role, not Destructive, so no style can stand it apart or make it red. Kate marks this question as risky, so Cancel is its default and is the one filled, in accent.soft: Kvantum gives a default button the same words as every button, so accent.base with accent.on can't be had (01-DECISIONS). The colour points land on the body where the picture has buttons, because Kate's buttons sit higher.
 - **R26.7 Close without saving?** (2026-12-20, unnamed): Monsoon. Kate's own Close Document question, drawn by the new Kvantum theme: title bar in surface.sidebar, body in surface.window, buttons 30 tall with corner 6 in surface.raised, no outlines and no blue glow, focus as the 2 px line in the foot. The rest is Kate's: its words in one paragraph, Breeze's warning triangle in place of the tile (the icon theme has no dialog icons; M10-06), and its buttons Cancel, Discard, Save in one row, because Discard has the No role, not Destructive, so no style can stand it apart or make it red. Kate marks this question as risky, so Cancel is its default and is the one filled, in accent.soft: Kvantum gives a default button the same words as every button, so accent.base with accent.on can't be had (01-DECISIONS). The colour points land on the body where the picture has buttons, because Kate's buttons sit higher.
 - **R26.20 Padma** (2026-12-20, unnamed): Padma. Kate's own Close Document question, drawn by the new Kvantum theme: title bar in surface.sidebar, body in surface.window, buttons 30 tall with corner 6 in surface.raised, no outlines and no blue glow, focus as the 2 px line in the foot. The rest is Kate's: its words in one paragraph, Breeze's warning triangle in place of the tile (the icon theme has no dialog icons; M10-06), and its buttons Cancel, Discard, Save in one row, because Discard has the No role, not Destructive, so no style can stand it apart or make it red. Kate marks this question as risky, so Cancel is its default and is the one filled, in accent.soft: Kvantum gives a default button the same words as every button, so accent.base with accent.on can't be had (01-DECISIONS). The colour points land on the body where the picture has buttons, because Kate's buttons sit higher.
 - **R26.21 Jonaki** (2026-12-20, unnamed): Jonaki. Kate's own Close Document question, drawn by the new Kvantum theme: title bar in surface.sidebar, body in surface.window, buttons 30 tall with corner 6 in surface.raised, no outlines and no blue glow, focus as the 2 px line in the foot. The rest is Kate's: its words in one paragraph, Breeze's warning triangle in place of the tile (the icon theme has no dialog icons; M10-06), and its buttons Cancel, Discard, Save in one row, because Discard has the No role, not Destructive, so no style can stand it apart or make it red. Kate marks this question as risky, so Cancel is its default and is the one filled, in accent.soft: Kvantum gives a default button the same words as every button, so accent.base with accent.on can't be had (01-DECISIONS). The colour points land on the body where the picture has buttons, because Kate's buttons sit higher.
