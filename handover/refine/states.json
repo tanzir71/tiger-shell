@@ -6087,10 +6087,10 @@
    "title": "Remove from here, when nobody else has it",
    "sheet": "Arrivals: One row, through its life",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The brief requires a matching phone receipt before removal. Without it the row offers Copy to phone and never presents Move, even with a warning.",
    "by": "codex",
-   "at": "2026-12-20T23:33Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:40Z",
    "points": [
     2,
