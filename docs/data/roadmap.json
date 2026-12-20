@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T18:45Z",
+ "updated": "2026-12-20T18:53Z",
  "milestones": [
   {
    "id": "M0",
@@ -1230,10 +1230,10 @@
      "summary": "Firefox, Kate and the open and save window.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Firefox uses the desk title bar and tab colours. Firefox and Kate now share KDE’s file chooser.",
      "started": "2026-12-20T18:45Z",
-     "finished": "",
+     "finished": "2026-12-20T18:53Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T18:53Z",
+   "id": "M11-07",
+   "state": "done",
+   "text": "Firefox uses the desk title bar and tab colours. Firefox and Kate now share KDE’s file chooser.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T18:45Z",
    "id": "M11-06",
@@ -2228,13 +2235,6 @@
    "id": "M7-04",
    "state": "done",
    "text": "Dictate from a paired phone with SayDraft, cancel with Escape and keep recordings out of Downloads",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T16:39Z",
-   "id": "M7-03",
-   "state": "done",
-   "text": "Review arrivals on both devices, set copy rules and check the receipt from your phone before moving a file to the bin",
    "by": "codex"
   }
  ]
