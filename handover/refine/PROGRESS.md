@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**288 of 569 finished.** 256 to do, 25 built, not checked, 265 checked, 23 left out.
+**289 of 569 finished.** 256 to do, 24 built, not checked, 266 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-08 The bar | 36 of 36 | - | - |
 | M11-09 The island, the clipboard and workspaces | 17 of 17 | - | - |
 | M11-10 The dock | 19 of 19 | - | - |
-| M11-11 The control centre | 8 of 12 | R4.16-18, R20.3 | - |
+| M11-11 The control centre | 9 of 12 | R4.17-18, R20.3 | - |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
 | M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
 | M11-14 Battery, Bluetooth and sound | 0 of 6 | - | R23.12-17 |
@@ -94,6 +94,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R4.6 Touch nothing** (2026-12-20, codex): Both radios off and the fingerprint beside the drive count. Seven colour points agree. Qt rounds the two lines up a pixel.
 - **R4.7 The stick is nearly full** (2026-12-20, codex): Amber bar, 3.1 GB left and Make room in their places. Displayed 57 of 60 GB under the whole-number rule for sizes from 10. The slider fill rounds by a pixel.
 - **R4.8 Save and eject, pressed once** (2026-12-20, codex): One press replaced the panel with the two-line question and two actions. Escape brought it back without leaving. The sample falls on the edge of Not now in software rendering.
+- **R4.16 Padma** (2026-12-20, codex): Light frame with teal links and active circles, same four tiles, card names and footer. Twelve colours agree. One pixel of Plasma rounding.
 - **R3.1 Name on hover** (2026-12-20, codex): Eleven pins with 24 px Wireshark hover name and running dots. Native panel handle and wallpaper crop.
 - **R3.2 Something from Watch** (2026-12-20, codex): Watch amber badge and exact new device hint from notice fixture. Native dock handle.
 - **R3.3 An app that is not in the dock** (2026-12-20, codex): Unpinned Kate appears last with dot. Plasma uses the live app icon.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R4.11 Nothing copied here yet** (2026-12-20, codex): Empty panel, workspace, two lines including Vault privacy and workspace footer. Native inset within two pixels.
 - **R4.12 No match** (2026-12-20, codex): Typed firmwear, no matches, Search every workspace. Real cross-workspace query found the other desktop. Native caret blinks.
 - **R4.13 The clip moved while you chose** (2026-12-20, codex): Amber moved notice with list still open and active choice retained as specified. Fixture pin failure and two live local text clips.
-- **R4.14 Padma** (2026-12-20, codex): Padma keeps the dark list, selected fill, spacing and muted times. Actual local text clips, no phone file in history.
