@@ -4542,10 +4542,10 @@
    "title": "No sheet for this app",
    "sheet": "Shortcut, the full sheet: When there is nothing for this app",
    "note": "Offers the desk’s own keys and your own list. The title is the app, never just “Desk”.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same named empty state, tabs and two choices. Used an unknown app because Ghidra now has its own list. The generic squares icon has no app artwork.",
    "by": "codex",
-   "at": "2026-12-20T18:06Z",
+   "at": "2026-12-20T18:07Z",
    "compared": "2026-12-20T18:06Z",
    "points": [
     1,

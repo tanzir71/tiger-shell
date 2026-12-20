@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**166 of 569 finished.** 373 to do, 30 built, not checked, 158 checked, 8 left out.
+**167 of 569 finished.** 373 to do, 29 built, not checked, 159 checked, 8 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
-| M11-03 The full sheet, with every command | 3 of 14 | R9.4-11, F34 | F32, F33 |
+| M11-03 The full sheet, with every command | 4 of 14 | R9.5-11, F34 | F32, F33 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
@@ -73,6 +73,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R9.2 An app with 12 keys** (2026-12-20, codex): The 12-entry Files fixture matches both six-tile rows, numbers, key caps, labels and footer. The real list also has six more entries. The cropped layer lacks the wallpaper and shadow.
 - **R9.3 More than 12** (2026-12-20, codex): Both rows and the last expansion tile line up. The installed Wireshark list has 15 entries so the count is 4 instead of 13. Keys and names reflect that list.
+- **R9.4 No sheet for this app** (2026-12-20, codex): Same named empty state, tabs and two choices. Used an unknown app because Ghidra now has its own list. The generic squares icon has no app artwork.
 - **R28.20 One app** (2026-12-20, codex): Same 800 by 520 window, Files list, groups, active Rename row and footer. Totals reflect the installed lists, including previously supplied extra keys. KWin draws its own frame.
 - **R28.21 Hover on a row** (2026-12-20, codex): Both rows, grip dots, F2 and F3 caps and the bin on the hovered row match. All four samples pass. The crop is inside the live window.
 - **R28.22 Adding a key** (2026-12-20, codex): Same two inputs, recording cursor, three action choices, inactive Save and six rows below. Live list totals differ. Monsoon hover and soft tokens render darker than the mockup on the raised card.
@@ -110,4 +111,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R27.10 An app will not close** (2026-12-20, codex): The file name and three choices align. A real Kate edit was detected and KWin switched to a chosen window. Uses title, modal and response changes, so silent vetoes without a window are not named. Tested the 60 second expiry with a fake clock.
 - **R27.11 Waiting, then leaving** (2026-12-20, codex): The 84% fill, Stay button and header line up. The layer grab has a plain background. Tests rechecked new work, cancellation and one deferred logout using a mock.
 - **R27.12 A drive is in use** (2026-12-20, codex): Same drive name, holder and two actions in the 372 px panel. The grab omits the wallpaper. Simulated a shell holding a drive. Physical drives were unavailable.
-- **R27.13 The battery is nearly empty** (2026-12-20, codex): Same low battery icon, seconds and both choices. The layer grab omits the background. Simulated discharging, reconnection and a single request after 60 seconds. No actual power event.
