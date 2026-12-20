@@ -13422,10 +13422,10 @@
    "title": "Opened with Super /",
    "sheet": "Shortcut: Point at the line: six keys for the app in front",
    "note": "The same panel, with numbers. 1 to 6 press the tile, Escape closes. In Terminal, Super / opens the full sheet, R9.1.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The six numbers sit on the right in the same grid, with the same two tabs and footer. All eight colours pass. Tested 2 in Files.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:31Z",
    "points": [
     8,
