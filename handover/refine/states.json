@@ -8827,10 +8827,10 @@
    "title": "As the administrator",
    "sheet": "Windows and other people’s apps: Terminal",
    "note": "The word root in amber, at the start of each line. Nothing else changes colour.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Amber root before the grey directory, blue command, matching 20 px lines and cursor in a real isolated administrator shell. whoami confirmed root, so output has fewer lines. Native caption remains.",
    "by": "codex",
-   "at": "2026-12-20T18:44Z",
+   "at": "2026-12-20T18:45Z",
    "compared": "2026-12-20T18:44Z",
    "points": [
     3,
