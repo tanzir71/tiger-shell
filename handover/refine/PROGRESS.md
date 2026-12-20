@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**333 of 569 finished.** 197 to do, 39 built, not checked, 303 checked, 30 left out.
+**334 of 569 finished.** 197 to do, 38 built, not checked, 304 checked, 30 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-13 Wi-Fi | 8 of 8 | - | - |
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
 | M11-15 Notices | 23 of 23 | - | - |
-| M11-16 Alt Tab, keys and screens | 1 of 19 | R25.2-19 | - |
+| M11-16 Alt Tab, keys and screens | 2 of 19 | R25.3-19 | - |
 | M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
@@ -94,6 +94,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 ## Checked last
 
 - **R25.1 Five windows** (2026-12-20, codex): Five recent titles and icons, 968 by 176 menu and second selection match. Releasing Alt focused Practice site. Software thumbnails show application icons.
+- **R25.2 More than six** (2026-12-20, codex): Six columns and a partial second row, 1158 by 334, Captures selected in row two. The live order of two windows changed with activation. Software rendering uses app icons.
 - **R5.2 Long words** (2026-12-20, codex): Same single heading, three lines ending at since…, action and both colours. Clicking the text unfolded the rest on the live desktop. Only software text edges and shadow differ.
 - **R5.3 Something is moving** (2026-12-20, codex): Same transfer, 61% bar and Stop from the live Plasma JobView test, both colours. Clicking Stop emitted cancelRequested. Soft shadow and text edges differ.
 - **R5.4 Your choice is needed** (2026-12-20, codex): Same two lines and warning, Not now first, Compare and red Connect in neutral buttons. One sample intersects the software warning glyph. Router prompt waits for a choice.
@@ -132,4 +133,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R4.2 A desktop or virtual machine** (2026-12-20, codex): Only Wired, VPN, local storage and volume above Shut down. Seven colours agree and the desktop uses 72 GB of 1.1 TB. One pixel of frame rounding.
 - **R4.3 A Wi-Fi card is listening** (2026-12-20, codex): Same single amber warning, USB label, Back to normal button and muted mic. The idle Bluetooth status reads Not connected per the brief. Text edges differ on the software renderer.
 - **R4.4 Turning on, and could not** (2026-12-20, codex): Waited ten seconds on a simulated hard block. The retry card appeared below Wi-Fi while Bluetooth still said Turning on. All nine colours agree, with a pixel of frame rounding.
-- **R4.5 Leave no trace** (2026-12-20, codex): Temporary session, eye icon, shutdown warning and two sliders in order. Seven colour points agree. Qt rounds the two lines up a pixel.

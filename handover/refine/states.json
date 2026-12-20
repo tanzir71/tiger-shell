@@ -11889,10 +11889,10 @@
    "title": "More than six",
    "sheet": "Switching, keys and screens: Alt Tab",
    "note": "Two rows of six, then it scrolls. The panel never gets wider than the screen less 80.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Six columns and a partial second row, 1158 by 334, Captures selected in row two. The live order of two windows changed with activation. Software rendering uses app icons.",
    "by": "codex",
-   "at": "2026-12-20T22:04Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:10Z",
    "points": [
     14,
