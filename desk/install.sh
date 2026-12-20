@@ -116,8 +116,8 @@ for app in toolbox watch ingle slate phone; do
     install -D -m 0644 "icons/$app.png" "/usr/share/icons/hicolor/256x256/apps/tiger-$app.png"
 done
 install -D -m 0644 plasma/config/tiger-shell.sh /etc/xdg/plasma-workspace/env/tiger-shell.sh
-skel_files=(kdeglobals kwinrc kscreenlockerrc kiorc kwalletrc plasma-welcomerc KDE/UserFeedback.conf
-            autostart/org.kde.{discover.notifier,plasma-welcome}.desktop)
+skel_files=(kdeglobals kwinrc kscreenlockerrc kiorc kwalletrc kded5rc KDE/UserFeedback.conf
+            autostart/org.kde.discover.notifier.desktop)
 for file in "${skel_files[@]}"; do
     if [[ ! -e $lib/skel/$file && ! -e $lib/skel/$file.absent ]]; then
         if [[ -f /etc/skel/.config/$file ]]; then
@@ -129,9 +129,7 @@ for file in "${skel_files[@]}"; do
 done
 /bin/bash plasma/config/defaults.sh
 install -Dm0644 plasma/config/tiger-shell.js -t /etc/firefox-esr
-for entry in org.kde.discover.notifier org.kde.plasma-welcome; do
-    install -Dm0644 plasma/config/silent.desktop "/etc/skel/.config/autostart/$entry.desktop"
-done
+install -Dm0644 plasma/config/silent.desktop /etc/skel/.config/autostart/org.kde.discover.notifier.desktop
 for file in "${skel_files[@]}"; do
     install -m 0600 "/etc/skel/.config/$file" "$lib/skel/$file.installed"
 done

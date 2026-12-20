@@ -70,8 +70,8 @@ rm -f -- /etc/sddm.conf.d/tiger-shell.conf
 if cmp -s /etc/firefox-esr/tiger-shell.js /usr/share/tigershell/plasma/config/tiger-shell.js; then
     rm -f -- /etc/firefox-esr/tiger-shell.js
 fi
-for file in kdeglobals kwinrc kscreenlockerrc kiorc kwalletrc plasma-welcomerc KDE/UserFeedback.conf \
-        autostart/org.kde.{discover.notifier,plasma-welcome}.desktop; do
+for file in kdeglobals kwinrc kscreenlockerrc kiorc kwalletrc kded5rc KDE/UserFeedback.conf \
+        autostart/org.kde.discover.notifier.desktop; do
     if cmp -s "/etc/skel/.config/$file" "$lib/skel/$file.installed"; then
         if [[ -e $lib/skel/$file.absent ]]; then
             rm -f -- "/etc/skel/.config/$file"

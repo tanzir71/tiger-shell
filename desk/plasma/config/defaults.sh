@@ -16,10 +16,8 @@ write kwalletrc Wallet 'First Use' false
 write kwalletrc Wallet 'Default Wallet' kdewallet
 write kwalletrc Wallet 'Local Wallet' kdewallet
 write kwalletrc Wallet 'Use One Wallet' true
-version=$(dpkg-query -W -f='${Version}' plasma-workspace)
-version=${version#*:}
-write plasma-welcomerc General LastSeenVersion "${version%%-*}"
-write plasma-welcomerc General ShowUpdatePage false
+# KDED 6 still stores module autoload switches in kded5rc.
+write kded5rc Module-kded_plasma_welcome autoload false
 write KDE/UserFeedback.conf UserFeedback Enabled false
 write kdeglobals Icons Theme TigerShell
 # Every Qt program's buttons, lists and menus, drawn by Kvantum from the theme's own SVG.

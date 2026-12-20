@@ -28,9 +28,9 @@ ln -s ../lib/tigershell/desk "$core/usr/bin/desk"
 install -Dm0644 debian/first-login.desktop "$base/etc/skel/.config/autostart/$prefix.desktop"
 install -Dm0755 debian/first-login.sh "$base$lib/first-login"
 install -Dm0644 desk/plasma/config/tiger-shell.js -t "$base/etc/firefox-esr"
-for entry in org.kde.discover.notifier org.kde.plasma-welcome; do
-    install -Dm0644 desk/plasma/config/silent.desktop "$base/etc/skel/.config/autostart/$entry.desktop"
-done
+# KDED starts before first-login.sh. Disable its Welcome Centre for new accounts from the first frame.
+install -Dm0644 desk/plasma/config/kded5rc -t "$base/etc/skel/.config"
+install -Dm0644 desk/plasma/config/silent.desktop "$base/etc/skel/.config/autostart/org.kde.discover.notifier.desktop"
 install -Dm0644 docs/assets/brand/tiger-shell.svg "$look/usr/share/icons/hicolor/scalable/apps/tiger-shell.svg"
 install -Dm0644 docs/assets/brand/tiger-shell-128.png "$look/usr/share/plymouth/themes/tiger-shell/tiger-shell.png"
 cd desk

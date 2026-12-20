@@ -11739,13 +11739,16 @@
    "title": "The file is already there",
    "sheet": "Windows that other programs open: Files",
    "note": "Files’ own window and words. Both dates show. Overwrite is red, and Rename is the main button.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "KIO shows the themed title, both dates and the rename field. Its own two side-by-side columns, full paths and file-size comparison make the window larger than the stacked example.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T15:14Z",
+   "compared": "2026-12-20T15:11Z",
+   "points": [
+    1,
+    7
+   ],
+   "ours": "tests/parity/refine/R26/R26.1.jpg",
    "picture": "handover/design/refine/R26/R26.1.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -11769,9 +11772,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:11Z",
+   "points": [
+    2,
+    4
+   ],
+   "ours": "tests/parity/refine/R26/R26.2.jpg",
    "picture": "handover/design/refine/R26/R26.2.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -11795,9 +11801,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:11Z",
+   "points": [
+    4,
+    6
+   ],
+   "ours": "tests/parity/refine/R26/R26.3.jpg",
    "picture": "handover/design/refine/R26/R26.3.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -11821,9 +11830,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:11Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R26/R26.4.jpg",
    "picture": "handover/design/refine/R26/R26.4.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -11847,9 +11859,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:11Z",
+   "points": [
+    1,
+    4
+   ],
+   "ours": "tests/parity/refine/R26/R26.5.jpg",
    "picture": "handover/design/refine/R26/R26.5.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -11873,9 +11888,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:11Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R26/R26.6.jpg",
    "picture": "handover/design/refine/R26/R26.6.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -11928,9 +11946,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:12Z",
+   "points": [
+    2,
+    5
+   ],
+   "ours": "tests/parity/refine/R26/R26.8.jpg",
    "picture": "handover/design/refine/R26/R26.8.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -11954,9 +11975,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:12Z",
+   "points": [
+    2,
+    4
+   ],
+   "ours": "tests/parity/refine/R26/R26.9.jpg",
    "picture": "handover/design/refine/R26/R26.9.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -11980,9 +12004,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:12Z",
+   "points": [
+    1,
+    4
+   ],
+   "ours": "tests/parity/refine/R26/R26.10.jpg",
    "picture": "handover/design/refine/R26/R26.10.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -12006,9 +12033,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:12Z",
+   "points": [
+    4,
+    4
+   ],
+   "ours": "tests/parity/refine/R26/R26.11.jpg",
    "picture": "handover/design/refine/R26/R26.11.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -12061,9 +12091,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:13Z",
+   "points": [
+    4,
+    7
+   ],
+   "ours": "tests/parity/refine/R26/R26.13.jpg",
    "picture": "handover/design/refine/R26/R26.13.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -12087,9 +12120,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:13Z",
+   "points": [
+    2,
+    4
+   ],
+   "ours": "tests/parity/refine/R26/R26.14.jpg",
    "picture": "handover/design/refine/R26/R26.14.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -12113,9 +12149,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:13Z",
+   "points": [
+    1,
+    7
+   ],
+   "ours": "tests/parity/refine/R26/R26.15.jpg",
    "picture": "handover/design/refine/R26/R26.15.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -12139,9 +12178,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:13Z",
+   "points": [
+    2,
+    5
+   ],
+   "ours": "tests/parity/refine/R26/R26.16.jpg",
    "picture": "handover/design/refine/R26/R26.16.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [
@@ -12191,9 +12233,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:13Z",
+   "points": [
+    3,
+    5
+   ],
+   "ours": "tests/parity/refine/R26/R26.18.jpg",
    "picture": "handover/design/refine/R26/R26.18.jpg",
    "numbers": "handover/design/refine/R26-windows-other-programs-open.txt",
    "size": [

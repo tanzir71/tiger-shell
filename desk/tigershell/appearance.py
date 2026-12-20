@@ -10,7 +10,7 @@ from .run import run
 KVANTUM = "Kvantum/kvantum.kvconfig"
 APPLETS = "plasma-org.kde.plasma.desktop-appletsrc"
 FILES = ("kdeglobals", "kwinrc", "konsolerc", "kscreenlockerrc", "plasmarc", KVANTUM, "katerc", "dolphinrc",
-         APPLETS, "kiorc", "kwalletrc", "plasma-welcomerc", "KDE/UserFeedback.conf")
+         APPLETS, "kiorc", "kwalletrc", "kded5rc", "KDE/UserFeedback.conf")
 _GTK = ("gtk-3.0", "gtk-4.0")
 _IMPORT = '@import url("tiger-shell.css");'
 _IMAGE = "org.kde.image"
@@ -22,7 +22,7 @@ _DECORATION = ("kwinrc", ("org.kde.kdecoration2",))
 _LABELS = {"kdeglobals": "colours, icons and text size", "kwinrc": "window frames", "konsolerc": "terminal profile",
            "kscreenlockerrc": "lock screen picture", "plasmarc": "Plasma style", KVANTUM: "widget theme",
            "katerc": "text editor", "dolphinrc": "Files", "wallpaper": "wallpaper", APPLETS: "desktop menu",
-           "kiorc": "file questions", "kwalletrc": "password store", "plasma-welcomerc": "Welcome Centre",
+           "kiorc": "file questions", "kwalletrc": "password store", "kded5rc": "Welcome Centre",
            "KDE/UserFeedback.conf": "feedback",
            "gtk-3.0": "GTK 3 colours", "gtk-4.0": "GTK 4 colours"}
 _READ = """print(JSON.stringify(desktops().map(function (d) {
