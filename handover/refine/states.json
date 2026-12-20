@@ -13479,10 +13479,10 @@
    "title": "A drive was plugged in",
    "sheet": "Questions of our own: The phone and other devices ask",
    "note": "Nothing opens by itself. In Touch nothing it says: Found, not opened.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same USB glyph, drive, two lines and two controls, all four colours. Only software shadow and glyph edges differ. A fixture supplied drive data, no real disk opened.",
    "by": "codex",
-   "at": "2026-12-20T21:47Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:48Z",
    "points": [
     4,
