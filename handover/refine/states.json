@@ -4150,10 +4150,10 @@
    "title": "Not connected",
    "sheet": "Recipes: Recipes that touch a network",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Six of six samples match. No network yet offers Open Connections. The line is withheld pending permission, and the footer says why.",
    "by": "codex",
-   "at": "2026-12-20T16:25Z",
+   "at": "2026-12-20T16:27Z",
    "compared": "2026-12-20T16:27Z",
    "points": [
     6,

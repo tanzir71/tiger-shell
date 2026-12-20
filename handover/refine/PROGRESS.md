@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**110 of 569 finished.** 431 to do, 28 built, not checked, 104 checked, 6 left out.
+**111 of 569 finished.** 431 to do, 27 built, not checked, 105 checked, 6 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
-| M10-13 The recipe page | 7 of 19 | R8.8-17, R20.6, R24.4 | - |
+| M10-13 The recipe page | 8 of 19 | R8.9-17, R20.6, R24.4 | - |
 | M10-14 The learning path, with real tools | 0 of 9 | - | R7.13, R24.5, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 0 of 6 | - | R27.9-14 |
 | M10-16 Admin prompts that name their job | 0 of 7 | - | R5.12-17, F25 |
@@ -75,6 +75,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R8.4 It is a folder** (2026-12-20, codex): All six points agree. The folder warning and disabled actions stay in place, with the reason beside them.
 - **R8.5 A file name with spaces** (2026-12-20, codex): Full absolute path with spaces quoted as one value in a picker chip. Four of six points agree. Retained the option terminator and full path for predictable handling in Terminal.
 - **R8.7 Connected, not marked** (2026-12-20, codex): Six of seven colour samples match. The permission switch is off and the foot explains why both actions are off. The service withholds the command until the connection is marked.
+- **R8.8 Not connected** (2026-12-20, codex): Six of six samples match. No network yet offers Open Connections. The line is withheld pending permission, and the footer says why.
 - **F7 Watch my own traffic** (2026-12-20, codex): In a network-isolated container the saved preview captured exactly 200 packets while a local test page loaded, contained the loopback server port and exited. The service ignored a caller address and invalidated the old preview on lease change.
 - **F10 Check my Wi-Fi password** (2026-12-20, codex): The actual password prompt in an isolated zsh PTY gave 4.585 and 79.209 bits for two synthetic samples. The command was in history. Neither input appeared in the terminal transcript, history or home files.
 - **F16 How to undo it** (2026-12-20, codex): The installed registry check loaded 24 cards, found a nonempty undo sentence for every card, and verified group and reading order. 115 tests passed.
@@ -108,4 +109,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R26.11 An app closed by itself** (2026-12-20, codex): All four colours, 340 by 98 panel, warning glyph, both actions and text match. Replayed DrKonqi socket packets because this host sends real crashes outside the container. The shadow is faint in software.
 - **R26.13 To see your screen** (2026-12-20, codex): The real ScreenCast request names the caller in the themed chooser. KDE puts screens first here and software compositing leaves previews empty. Cancelled without sharing.
 - **R26.14 To move the pointer and type** (2026-12-20, codex): The real Remote Control request names the test app, describes input control and offers Approve and Deny. KDE owns the longer explanation and button styles. Dismissed without granting access.
-- **R26.15 To use a shortcut** (2026-12-20, codex): The Global Shortcuts dialog labels the caller and shows Meta+I and an amber conflict icon. KDE supplies its own tall list and buttons. The shortcut was not registered.
