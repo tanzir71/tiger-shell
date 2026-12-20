@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**194 of 569 finished.** 349 to do, 26 built, not checked, 177 checked, 17 left out.
+**195 of 569 finished.** 349 to do, 25 built, not checked, 178 checked, 17 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
 | M11-04 The launcher | 15 of 16 | - | F36 |
-| M11-05 The window frame | 4 of 9 | R18.5-9 | - |
+| M11-05 The window frame | 5 of 9 | R18.6-9 | - |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
 | M11-07 Other apps | 0 of 2 | - | R18.18-19 |
 | M11-08 The bar | 0 of 36 | - | R1.1-28, R1.37-44 |
@@ -84,6 +84,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R18.2 Behind** (2026-12-20, codex): Activating Dolphin muted the title and button ink only. The title fill and frame stayed the same. The unfocused cursor belongs to Konsole.
 - **R18.3 A button under the pointer** (2026-12-20, codex): Both colour samples agree. Hover on the middle 28 by 24 tile gives the rounded hover fill and full ink. Same single-colour Konsole caption.
 - **R18.4 Close under the pointer** (2026-12-20, codex): Both colour samples agree. Only the hovered close button has the red fill and dark X. The application caption differs as expected.
+- **R18.5 Filling the screen** (2026-12-20, codex): Saw straight corners without a shadow and the two-square restore mark. Compared the right end of a real maximized 1440-wide window. Its caption is on the far left of the full screen.
 - **R6.1 Just opened** (2026-12-20, codex): Two session items, matching icon tiles and rows, three chips and five prefix links at 880 by 288. Recipe and date vary with use. Checked that opening a recipe populates Carry on.
 - **R6.3 No match** (2026-12-20, codex): All three colour points agree. Same near spelling, three rows, app icons, Enter hint and footer. The local index has two firmware matches.
 - **R6.6 Still getting ready** (2026-12-20, codex): Same 880 by 154 short window, clock, one-second delay, search field and footer. Tool count is unavailable until the index has loaded.
@@ -119,4 +120,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.2 The pointer is on it** (2026-12-20, codex): Hover widens it to 88 by 4 and turns it primary. Grabbed during the wait with the live pins above it.
 - **R28.3 It did something you can’t see** (2026-12-20, codex): The check, New tab and mono Ctrl T appear for a second over a 130 by 24 menu. The live dock is visible below the translucent background in this capture.
 - **R28.4 At the left, or the right** (2026-12-20, codex): The line starts 12 pixels from the left and opens the panel on that side. Also checked the right anchor. Live wallpaper and dock behind.
-- **R28.6 Full screen** (2026-12-20, codex): No line, dock or bar over full-screen Files. The background is the live app. Super plus slash still opened the panel there.
