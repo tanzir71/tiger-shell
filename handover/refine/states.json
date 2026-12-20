@@ -11976,10 +11976,10 @@
    "title": "Louder",
    "sheet": "Switching, keys and screens: Keys that change something: one pill, 8 under the island",
    "note": "232 by 40, in the island’s own colours in every theme. Stays 1.2 seconds. Pressing again changes it, with no second pill.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Two successive Plasma volume signals updated one 232 by 40 pill to 64 with matching track and speaker. Plasma rounds the bar to 36 high.",
    "by": "codex",
-   "at": "2026-12-20T22:04Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:06Z",
    "points": [
     3,
