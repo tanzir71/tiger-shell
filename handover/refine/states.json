@@ -10600,10 +10600,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T20:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T20:49Z",
+   "compared": "2026-12-20T20:49Z",
+   "points": [
+    5,
+    6
+   ],
+   "ours": "tests/parity/refine/R23/R23.1.jpg",
    "picture": "handover/design/refine/R23/R23.1.jpg",
    "numbers": "handover/design/refine/R23-what-the-bar-opens.txt",
    "size": [
@@ -10626,10 +10629,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T20:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T20:49Z",
+   "compared": "2026-12-20T20:49Z",
+   "points": [
+    4,
+    6
+   ],
+   "ours": "tests/parity/refine/R23/R23.2.jpg",
    "picture": "handover/design/refine/R23/R23.2.jpg",
    "numbers": "handover/design/refine/R23-what-the-bar-opens.txt",
    "size": [
@@ -10652,10 +10658,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T20:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T20:49Z",
+   "compared": "2026-12-20T20:49Z",
+   "points": [
+    5,
+    6
+   ],
+   "ours": "tests/parity/refine/R23/R23.3.jpg",
    "picture": "handover/design/refine/R23/R23.3.jpg",
    "numbers": "handover/design/refine/R23-what-the-bar-opens.txt",
    "size": [

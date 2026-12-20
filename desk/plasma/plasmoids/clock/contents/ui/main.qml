@@ -35,7 +35,7 @@ PlasmoidItem {
     readonly property color secondary: desk.palette.textSecondary || desk.secondary
     readonly property color tertiary: desk.palette.textTertiary || desk.muted
     readonly property color accent: desk.palette.accentBase || desk.accent
-    readonly property color onAccent: desk.palette.accentOn || desk.onAccent
+    readonly property color accentInk: desk.palette.accentOn || desk.onAccent
     readonly property color surface: desk.palette.surfaceRaised || desk.raised
     readonly property color hover: desk.palette.surfaceHover || desk.chosen
     readonly property date until: settings.notificationsInhibitedUntil
@@ -209,7 +209,7 @@ PlasmoidItem {
                         Words {
                             anchors.centerIn: parent
                             text: day.dateValue.getDate()
-                            color: day.today ? root.onAccent : day.current ? root.ink : root.tertiary
+                            color: day.today ? root.accentInk : day.current ? root.ink : root.tertiary
                         }
                     }
                 }
@@ -249,6 +249,7 @@ PlasmoidItem {
                 Action {
                     visible: history.count > 0
                     text: "Clear"
+                    implicitHeight: heading.height
                     onClicked: {
                         history.clear(Notices.Notifications.ClearExpired)
                         root.showAll = false
@@ -390,7 +391,7 @@ PlasmoidItem {
                             x: root.quiet ? parent.width - width - 2 : 2
                             y: 2
                             radius: width / 2
-                            color: root.quiet ? root.onAccent : root.ink
+                            color: root.quiet ? root.accentInk : root.ink
                         }
                     }
                 }
