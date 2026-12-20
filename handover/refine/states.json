@@ -12005,10 +12005,10 @@
    "title": "Muted",
    "sheet": "Switching, keys and screens: Keys that change something: one pill, 8 under the island",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Volume zero shows Sound is off, crossed speaker and no track. Same centred height and label, 2 px lower on the Plasma bar grid.",
    "by": "codex",
-   "at": "2026-12-20T22:04Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:06Z",
    "points": [
     3,
