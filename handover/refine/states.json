@@ -4121,10 +4121,10 @@
    "title": "Connected, not marked",
    "sheet": "Recipes: Recipes that touch a network",
    "note": "One question with one switch. The recipe wakes up when it is on.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Six of seven colour samples match. The permission switch is off and the foot explains why both actions are off. The service withholds the command until the connection is marked.",
    "by": "codex",
-   "at": "2026-12-20T16:25Z",
+   "at": "2026-12-20T16:27Z",
    "compared": "2026-12-20T16:27Z",
    "points": [
     6,
