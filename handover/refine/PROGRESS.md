@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**159 of 569 finished.** 385 to do, 25 built, not checked, 152 checked, 7 left out.
+**160 of 569 finished.** 385 to do, 24 built, not checked, 153 checked, 7 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
-| M11-02 Shortcut's own window | 7 of 11 | F28, F29, F30, F31 | - |
+| M11-02 Shortcut's own window | 8 of 11 | F29, F30, F31 | - |
 | M11-03 The full sheet, with every command | 0 of 14 | - | R9.1-11, F32, F33, F34 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
@@ -77,6 +77,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.24 Add an app** (2026-12-20, codex): Same four app rows and descriptions with open apps first and the search cursor. Ten colours pass. Active Add an app navigation and installed list counts reflect current state.
 - **R28.25 The line** (2026-12-20, codex): Same five preferences and right-aligned controls. Choice backgrounds now use line.strong. The installed solid tokens differ slightly from the overlaid sample. Also tested Key only in Files.
 - **R28.26 Mouse buttons** (2026-12-20, codex): Same three button rows, Back assigned, two untouched choices and the instruction below. Nine colours pass. A test Back press highlighted its row in the live editor.
+- **F28 Your own keys and apps** (2026-12-20, codex): Saved Compress in Files and loaded its settings in a new isolated Plasma login. After consent, Ctrl Shift N opened the New Folder dialog as the warning predicted. Cancelled. Also tested edit, order, deletion, reset, text, link and document dispatch.
 - **R28.5 With the dock** (2026-12-20, codex): Six pinned apps at 44 pixels on a 58 high dock. KWin measures 78 high including two 10 pixel margins after the first theme change. The line has clear space above and below. Plasma rounds the dock ends by 2 pixels.
 - **F26 Pressing a tile presses the keys** (2026-12-20, codex): With Files in front, chose New tab, approved the inline and keyboard prompts and saw a second Dolphin tab. Super plus slash then 2 added a third tab.
 - **F27 It asks once, and knows when not to** (2026-12-20, codex): The real first click waited for Allow. Automated tests denied unapproved delivery, five password prompt classes, a simulated locked screen and another window of the same process. No keys reached the mock until all checks passed.
@@ -109,4 +110,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R8.11 Two values to choose** (2026-12-20, codex): The active adapter chip offers the two live connections. Three of five points agree. The installed recipe uses the verified, local-only traffic preview from F7, so its duration and address are also visible.
 - **R8.12 In Terminal** (2026-12-20, codex): Three of four points agree. The green confirmation replaces the facts for six seconds after a successful Put reply. The file chip contains the absolute checked path.
 - **R8.13 Terminal has a half-typed line** (2026-12-20, codex): All four points agree. The half-typed reply gives the amber warning with Copy and Try again. The command includes the selected full path.
-- **R8.14 Asks for admin** (2026-12-20, codex): All four points agree. The installed local check is rkhunter. Its sudo row explains the need to read protected files, and its facts include the saved report and admin requirement.

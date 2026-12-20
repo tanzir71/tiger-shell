@@ -14356,10 +14356,10 @@
    "have": "Lists are fixed files. \"My own\" holds terminal lines only",
    "where": "new shortcuts.json in the state folder, merged over registry/keys",
    "prove": "add Compress to Files, sign out and in: it is there and works",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Saved Compress in Files and loaded its settings in a new isolated Plasma login. After consent, Ctrl Shift N opened the New Folder dialog as the warning predicted. Cancelled. Also tested edit, order, deletion, reset, text, link and document dispatch.",
    "by": "codex",
-   "at": "2026-12-20T17:49Z"
+   "at": "2026-12-20T17:52Z"
   },
   {
    "id": "F29",
