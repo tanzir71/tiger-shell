@@ -3544,10 +3544,10 @@
    "title": "With some progress",
    "sheet": "Toolbox: Learn",
    "note": "The right column shows what you know, not the same six tools again. Recipes and Practice sites stay in the sidebar: they are places, and places should be easy to find.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Learn shows 14 known, a per-job summary, course progress and six suggestions. Actual tool names, job totals and the current step come from the saved progress and catalogue. Twelve of thirteen colour points match.",
    "by": "codex",
-   "at": "2026-12-20T15:56Z",
+   "at": "2026-12-20T15:57Z",
    "compared": "2026-12-20T15:56Z",
    "points": [
     12,
