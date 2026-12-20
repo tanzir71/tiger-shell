@@ -11,8 +11,9 @@ C.TextField {
     rightPadding: search && text.length > 0 ? 30 : 10
     selectByMouse: true
     focusPolicy: Qt.StrongFocus
-    color: Theme.textPrimary
-    placeholderTextColor: Theme.textTertiary
+    // Off: the same fill, fainter words (R19.5).
+    color: enabled ? Theme.textPrimary : Theme.textTertiary
+    placeholderTextColor: enabled ? Theme.textTertiary : Qt.alpha(Theme.textTertiary, .55)
     selectionColor: Theme.accentBase
     selectedTextColor: Theme.accentOn
     font.family: Theme.family

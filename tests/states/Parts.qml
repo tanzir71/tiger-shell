@@ -141,13 +141,13 @@ Window {
                 required property var modelData
                 required property int index
                 x: index % 2 ? 332 : 20
-                y: 17 + Math.floor(index / 2) * 68 + (index >= 6 ? 21 : 0)
+                y: 18 + Math.floor(index / 2) * 67 + (index >= 6 ? 21 : 0)
                 width: 292
                 height: 60
                 Caption { text: slot.modelData.caption }
                 Kit.Field {
                     id: field
-                    y: 21
+                    y: 19
                     width: parent.width
                     placeholderText: slot.modelData.hint
                     text: slot.modelData.text
@@ -161,7 +161,7 @@ Window {
                 }
                 Text {
                     visible: !!slot.modelData.wrong
-                    y: field.y + field.height + 8
+                    y: field.y + field.height + 5
                     font.family: Kit.Theme.family
                     font.pixelSize: Kit.Theme.label
                     color: Kit.Theme.stateWarn
