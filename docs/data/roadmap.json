@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T20:51Z",
+ "updated": "2026-12-20T21:05Z",
  "milestones": [
   {
    "id": "M0",
@@ -1302,10 +1302,10 @@
      "summary": "Choose a network and type its password in the same list.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Choose Wi-Fi from the bar, correct a password in place and open sign-in pages in a separate Browser window.",
      "started": "2026-12-20T20:51Z",
-     "finished": "",
+     "finished": "2026-12-20T21:05Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T21:05Z",
+   "id": "M11-13",
+   "state": "done",
+   "text": "Choose Wi-Fi from the bar, correct a password in place and open sign-in pages in a separate Browser window.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T20:51Z",
    "id": "M11-12",
@@ -2228,13 +2235,6 @@
    "id": "M8-04",
    "state": "done",
    "text": "Review the boot stick before creating encrypted storage, see what fills it and save a locked copy on another drive.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:01Z",
-   "id": "M8-03",
-   "state": "done",
-   "text": "Choose My desk, Leave no trace or Touch nothing at startup and check the current mode beside the tiger.",
    "by": "codex"
   }
  ]
