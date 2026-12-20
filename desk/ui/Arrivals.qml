@@ -63,11 +63,6 @@ Kit.Window {
             root.refresh()
         })
     }
-    function size(bytes) {
-        if (bytes < 1024) return bytes + " B"
-        if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB"
-        return (bytes / 1048576).toFixed(1) + " MB"
-    }
     function save(rules) {
         change("rules", {before: dataSet.rules, rules: rules})
     }
@@ -171,7 +166,7 @@ Kit.Window {
                             typeSize: Kit.Theme.label
                             text: entry.row.name
                             detail: "Landed on the " + entry.row.source + ", " + Qt.formatDateTime(new Date(entry.row.when), "d MMM, hh:mm")
-                                + ". " + root.size(entry.row.size)
+                                + ". " + Kit.Theme.formatSize(entry.row.size)
                             onClicked: {
                                 root.selected = entry.expanded ? "" : entry.row.id
                                 root.confirming = ""

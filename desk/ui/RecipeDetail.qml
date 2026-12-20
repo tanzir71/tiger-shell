@@ -447,8 +447,7 @@ Item {
                                 Words { text: explanation.modelData[1] }
                                 Hint {
                                     visible: root.local && root.bytes >= 0 && explanation.modelData[0].includes("{" + root.field + "}")
-                                    text: root.bytes >= 1048576 ? (root.bytes / 1048576).toFixed(1) + " MB" :
-                                          root.bytes >= 1024 ? (root.bytes / 1024).toFixed(1) + " KB" : root.bytes + " bytes"
+                                    text: Kit.Theme.formatSize(root.bytes)
                                 }
                             }
                         }

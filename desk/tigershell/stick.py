@@ -15,6 +15,25 @@ HELPER = "/usr/lib/tigershell/stick-storage"
 FINISHED = "Encrypted space is ready. Restart into My desk and enter your passphrase."
 
 
+def format_size(count):
+    """Decimal display sizes. Device confirmation still shows exact sector boundaries."""
+    unit = 1
+    for suffix in ("B", "KB", "MB", "GB", "TB", "PB"):
+        if count < 1000 * unit or suffix == "PB":
+            factor = 10 if count < 10 * unit else 1
+            value = (count * factor + unit // 2) // unit / factor
+            if value < 1000 or suffix == "PB":
+                return f"{value:g} {suffix}"
+        unit *= 1000
+
+
+def space_used(used, total):
+    amount, size = format_size(used), format_size(total)
+    if amount.split()[-1] == size.split()[-1]:
+        amount = amount.split()[0]
+    return f"{amount} of {size} used"
+
+
 def usage():
     """Summarise home folders without following links or counting mounted drives."""
     try:
@@ -31,7 +50,7 @@ def usage():
                 name = "".join(c for c in folder.name if c.isprintable())
                 folders.append({"name": name, "bytes": int(count)})
     folders = sorted(folders, key=lambda row: row["bytes"], reverse=True)[:6]
-    lines = [f"{row['name']}: {row['bytes'] / 1e6:,.1f} MB" for row in folders]
+    lines = [f"{row['name']}: {format_size(row['bytes'])}" for row in folders]
     if result.returncode:
         lines.append("Some folders could not be counted.")
     return {"folders": folders, "text": "\n".join(lines) or "No home folders to count yet."}

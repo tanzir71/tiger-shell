@@ -3,6 +3,15 @@ import QtQuick
 
 QtObject {
     id: theme
+    function formatSize(bytes) {
+        const units = ["B", "KB", "MB", "GB", "TB", "PB"]
+        for (let i = 0; i < units.length; ++i) {
+            const factor = bytes < 10 ? 10 : 1
+            const rounded = Math.round(bytes * factor) / factor
+            if (rounded < 1000 || i === units.length - 1) return rounded + " " + units[i]
+            bytes /= 1000
+        }
+    }
     readonly property var colours: desk.appearance
     // Nothing owns the desk's name on the bus: windows show Down.qml instead of what they had (R19.9).
     readonly property bool serviceDown: !!desk.down

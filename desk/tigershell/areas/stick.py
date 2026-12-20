@@ -6,7 +6,7 @@ import re
 import shutil
 
 from ..controls import ControlError
-from ..stick import usage
+from ..stick import format_size, space_used, usage
 
 _host = None
 _medium = None
@@ -28,6 +28,26 @@ def _media_status(mounts):
         if device.exists():
             _medium = device
     return bool(mount or _medium), bool(_medium and not _medium.exists())
+
+
+def _encrypted(mounts, upper):
+    for line in mounts:
+        fields = line.split()
+        mount = fields[4]
+        if mount in ("/run/live/overlay", "/home") or (
+                upper and mount != "/" and upper[1].startswith(mount + "/")):
+            try:
+                if (_blocks / fields[2] / "dm/uuid").read_text().startswith("CRYPT-"):
+                    return True
+            except OSError:
+                continue
+    return False
+
+
+def _space(usage):
+    return {"used": usage.used, "total": usage.total, "free": usage.free,
+            "low": usage.free < 5_000_000_000 or usage.free * 20 < usage.total,
+            "freeLabel": format_size(usage.free) + " left", "usage": space_used(usage.used, usage.total)}
 
 
 def state():
@@ -55,9 +75,9 @@ def state():
         return {"live": True, "saved": False, "missing": True, "used": 0, "free": 0, "total": 0,
                 "mode": mode, "label": "Stick is out", "usage": "Put the stick back", "text": "Put the stick back"}
     label = mode + (" · Temporary" if mode == "My desk" and not saved else "")
-    text = f"{usage.used / 1e9:.1f} of {usage.total / 1e9:.1f} GB used"
-    return {"live": live, "saved": saved, "used": usage.used, "total": usage.total, "free": usage.free,
-            "mode": mode, "label": label, "usage": text, "text": f"{label}. {text}."}
+    space = _space(usage)
+    return {"live": live, "saved": saved, "encrypted": live and saved and _encrypted(mounts, upper),
+            **space, "mode": mode, "label": label, "text": f"{label}. {space['usage']}."}
 
 
 async def act(action, args):

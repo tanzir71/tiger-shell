@@ -120,8 +120,9 @@ RowLayout {
         readonly property bool missing: !!dataRow.missing
         readonly property bool protectedMode: dataRow.mode === "Touch nothing"
         readonly property bool temporary: !protectedMode && !dataRow.saved
-        readonly property bool low: dataRow.total > 0 && dataRow.free <= dataRow.total / 10
-        readonly property string freeLabel: (dataRow.free / 1e9).toFixed(1) + " GB left"
+        readonly property bool low: dataRow.low ?? (dataRow.total > 0 &&
+            (dataRow.free < 5e9 || dataRow.free * 20 < dataRow.total))
+        readonly property string freeLabel: dataRow.freeLabel || (dataRow.free / 1e9).toFixed(1) + " GB left"
         glyph: missing ? "warning" : protectedMode ? "fingerprint" : temporary ? "eye-slash" : "usb"
         ink: missing ? desk.palette.stateStop || desk.warning : protectedMode || temporary ? desk.secondary
            : low ? desk.warning : desk.ok

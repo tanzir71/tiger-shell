@@ -47,3 +47,50 @@ workspace.windowRemoved.connect(function (window) {
              JSON.stringify({window: String(window.internalId)}));
 });
 changed(workspace.activeWindow);
+
+// Plasma offers fixed screen corners for notifications. Keep its own windows,
+// actions and timers, moving only those beside an open Control Centre.
+const noticeWindows = [];
+let controlCentre = null;
+function placeNotices() {
+    if (!controlCentre) return;
+    const panel = controlCentre.frameGeometry;
+    const screen = controlCentre.output.geometry;
+    let y = panel.y;
+    for (const notice of noticeWindows) {
+        if (notice.output !== controlCentre.output) continue;
+        const f = notice.frameGeometry;
+        const x = panel.x - f.width - 8;
+        if (x < screen.x || y + f.height > screen.y + screen.height) continue;
+        if (x !== f.x || y !== f.y) {
+            notice.frameGeometry = {x: x, y: y, width: f.width, height: f.height};
+        }
+        y += f.height + 8;
+    }
+}
+function watchPopup(window) {
+    if (window.resourceClass !== "org.kde.plasmashell" || !window.skipTaskbar) return;
+    if (window.notification || window.criticalNotification) noticeWindows.push(window);
+    else if (window.caption === "Tiger Shell Control Centre") controlCentre = window;
+    else return;
+    window.frameGeometryChanged.connect(placeNotices);
+    placeNotices();
+}
+workspace.windowAdded.connect(watchPopup);
+workspace.windowRemoved.connect(function (window) {
+    const index = noticeWindows.indexOf(window);
+    if (window === controlCentre) {
+        const panel = controlCentre.frameGeometry;
+        controlCentre = null;
+        for (const notice of noticeWindows) {
+            if (notice.output !== window.output) continue;
+            const f = notice.frameGeometry;
+            if (f.x + f.width + 8 === panel.x)
+                notice.frameGeometry = {x: panel.x + panel.width - f.width, y: f.y, width: f.width, height: f.height};
+        }
+    } else if (index !== -1) {
+        noticeWindows.splice(index, 1);
+        placeNotices();
+    }
+});
+workspace.windowList().forEach(watchPopup);
