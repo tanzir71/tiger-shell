@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**338 of 569 finished.** 197 to do, 34 built, not checked, 308 checked, 30 left out.
+**339 of 569 finished.** 197 to do, 33 built, not checked, 309 checked, 30 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-13 Wi-Fi | 8 of 8 | - | - |
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
 | M11-15 Notices | 23 of 23 | - | - |
-| M11-16 Alt Tab, keys and screens | 6 of 19 | R25.7-19 | - |
+| M11-16 Alt Tab, keys and screens | 7 of 19 | R25.8-19 | - |
 | M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
@@ -99,6 +99,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R25.4 One app’s windows** (2026-12-20, codex): Alt plus grave cycled three windows of one app. All three titles, middle choice and spacing match. Software rendering shows the common icon instead of a preview.
 - **R25.5 Louder** (2026-12-20, codex): Two successive Plasma volume signals updated one 232 by 40 pill to 64 with matching track and speaker. Plasma rounds the bar to 36 high.
 - **R25.6 Muted** (2026-12-20, codex): Volume zero shows Sound is off, crossed speaker and no track. Same centred height and label, 2 px lower on the Plasma bar grid.
+- **R25.7 Brightness** (2026-12-20, codex): Sun, value 40 and 40 percent fill in the same dark pill. Only the rounded panel height and software shadow differ.
 - **R5.2 Long words** (2026-12-20, codex): Same single heading, three lines ending at since…, action and both colours. Clicking the text unfolded the rest on the live desktop. Only software text edges and shadow differ.
 - **R5.3 Something is moving** (2026-12-20, codex): Same transfer, 61% bar and Stop from the live Plasma JobView test, both colours. Clicking Stop emitted cancelRequested. Soft shadow and text edges differ.
 - **R5.4 Your choice is needed** (2026-12-20, codex): Same two lines and warning, Not now first, Compare and red Connect in neutral buttons. One sample intersects the software warning glyph. Router prompt waits for a choice.
@@ -132,4 +133,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R23.10 A hidden one** (2026-12-20, codex): Back arrow, focused Name, hidden Password and Join in place. The Join text has different software antialiasing. A private D-Bus test service verified a memory-only hidden profile with a UTF-8 name.
 - **R23.1 The month, and what you missed** (2026-12-20, codex): The Monday grid, arrows, two app icons, labels and Clear agree. Today is the 20th on this desktop, one day later than the reference. Six local notices also showed four newest first and all six on Show all.
 - **R23.2 Nothing missed, and quiet** (2026-12-20, codex): The empty message, crossed bell, switch and an hour from the live clock agree. Checked Inhibited over D-Bus, next morning was 08:00, indefinite stayed on until cleared. The selected day follows the date.
-- **R23.3 Padma** (2026-12-20, codex): Padma, same grid, empty history and Quiet off in their places. The blue-green day highlight moved to the live 20th. Plasma rounds the frame by a pixel.
