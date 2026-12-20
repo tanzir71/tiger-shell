@@ -13930,10 +13930,10 @@
    "have": "Opens KeePassXC",
    "where": "check-my-wifi-password.yaml",
    "prove": "a weak and a strong word give different answers, and neither is in the history",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The actual password prompt in an isolated zsh PTY gave 4.585 and 79.209 bits for two synthetic samples. The command was in history. Neither input appeared in the terminal transcript, history or home files.",
    "by": "codex",
-   "at": "2026-12-20T16:09Z"
+   "at": "2026-12-20T16:10Z"
   },
   {
    "id": "F11",
