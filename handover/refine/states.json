@@ -12087,10 +12087,10 @@
    "title": "To see your screen",
    "sheet": "Windows that other programs open: An app asks to do something",
    "note": "One window is chosen first, not the whole screen. The bar shows the red record mark for as long as it lasts.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The real ScreenCast request names the caller in the themed chooser. KDE puts screens first here and software compositing leaves previews empty. Cancelled without sharing.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:14Z",
    "compared": "2026-12-20T15:13Z",
    "points": [
     4,
