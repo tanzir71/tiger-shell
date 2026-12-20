@@ -16,6 +16,24 @@ from tigershell import paths, terminal
 from tigershell.controls import Controls, ControlError
 
 
+def test_learning_summary_requires_two_independent_answers(tmp_path, monkeypatch):
+    from tigershell import learn
+
+    monkeypatch.setattr(learn, "PROGRESS", tmp_path / "learned.json")
+    steps = learn.snapshot()["steps"]
+    assert len(steps) == 8
+    for index, step in enumerate(steps):
+        assert learn.check(step["id"], "gaps", step["guided"])["correct"]
+        first = learn.check(step["id"], "alone", step["guided"])
+        assert not first["path"]["steps"][index]["known"]
+        second = learn.check(step["id"], "alone", step["guided"])
+        assert sum(s["known"] for s in second["path"]["steps"]) == index + 1
+    saved = learn.PROGRESS.read_text()
+    assert all(step["known"] for step in learn.snapshot()["steps"])
+    assert all(step["guided"] not in saved for step in steps)
+    assert learn.PROGRESS.read_text() == saved
+
+
 def test_recipe_order_and_undo():
     from tigershell import recipes
 

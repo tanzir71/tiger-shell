@@ -63,6 +63,9 @@
  },
  "R7.13": {
   "open": "toolbox.openPath()",
+  "answers": {"State learn": {"from": "desk", "change": {"steps": {
+    "see-what-a-page-sends": {"known": true, "times_alone": 2}, "name-the-technology": {"times_alone": 1}
+  }}}, "Act learn check": {"from": "desk"}},
   "inside": {"LearningPath": "choose(2, true); setMode('gaps')"},
   "field": "LearningPath",
   "type": "Add a link to ____ in the menu.",

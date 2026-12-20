@@ -601,6 +601,7 @@ Kit.Window {
             Layout.minimumWidth: 0
             onLeave: root.browse("", true)
             onPractice: root.practiceOpen = true
+            onNetwork: root.browse("network", false)
         }
         ColumnLayout {
             id: catalogue
@@ -824,7 +825,7 @@ Kit.Window {
                             }
                             Kit.Button {
                                 kind: "primary"
-                                text: root.nextStep < 0 ? "Review steps" : "Open step " + (root.nextStep + 1)
+                                text: root.nextStep < 0 ? "See summary" : "Open step " + (root.nextStep + 1)
                                 onClicked: root.openPath()
                             }
                         }
