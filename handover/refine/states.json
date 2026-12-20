@@ -11198,10 +11198,10 @@
    "title": "Under 1000 wide",
    "sheet": "Toolbox, the rest: Smaller windows",
    "note": "The right column leaves first. Choosing a tool opens it over the list, with Back.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Four of five points agree at 836 wide. Sidebar and search stay visible. Group headings and filters remain available in the job list. Opening a result replaced the list and kept navigation.",
    "by": "codex",
-   "at": "2026-12-20T16:04Z",
+   "at": "2026-12-20T16:06Z",
    "compared": "2026-12-20T16:05Z",
    "points": [
     4,
