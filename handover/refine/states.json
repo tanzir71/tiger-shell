@@ -93,10 +93,10 @@
    "title": "Nothing open, or only the wallpaper chosen",
    "sheet": "The bar: What gives way when the bar is full",
    "note": "The name is Desk, with the four menus that always work.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Desk and Open, Arrange, Look, Help in order. Native panel adds two pixels.",
    "by": "codex",
-   "at": "2026-12-20T19:38Z",
+   "at": "2026-12-20T19:42Z",
    "compared": "2026-12-20T19:38Z",
    "points": [
     1,
