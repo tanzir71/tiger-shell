@@ -4600,10 +4600,10 @@
    "title": "Empty",
    "sheet": "Shortcut, the full sheet: My own",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same empty message, warning, button and foot. The label is the actual private data location from the contract, and the current app is showing Git.",
    "by": "codex",
-   "at": "2026-12-20T18:06Z",
+   "at": "2026-12-20T18:07Z",
    "compared": "2026-12-20T18:06Z",
    "points": [
     0,
