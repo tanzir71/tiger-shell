@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**226 of 569 finished.** 304 to do, 39 built, not checked, 204 checked, 22 left out.
+**227 of 569 finished.** 304 to do, 38 built, not checked, 204 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
-| M11-08 The bar | 18 of 36 | R1.19-28, R1.37-44 | - |
+| M11-08 The bar | 19 of 36 | R1.20-28, R1.37-44 | - |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
@@ -60,6 +60,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Left out, and why
 
+- **R1.19 Battery low**: Low amber battery icon and 12% tip verified via tray fixture. No internal battery for Plasma to exercise inline percentage.
 - **R6.2 Results, and what the chosen one does**: Compared six results, group labels, highlighted row, preview, facts and actions. Used a local file recipe. Mapping commands and related actions excluded.
 - **R6.4 The recipe needs something first**: A file recipe shows its missing download before opening the card. The pictured network action was excluded. The existing network permission stays in Recipes.
 - **R6.5 A tool that is not installed**: Compared the missing-package badge, install preview and two actions with exifprobe. No offensive tool setup was added. The package database did not supply a download size.
