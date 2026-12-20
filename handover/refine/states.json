@@ -4629,10 +4629,10 @@
    "title": "Adding one",
    "sheet": "Shortcut, the full sheet: My own",
    "note": "Two fields in the place of a row. The line from the prompt is filled in already.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Two fields, save and cancel, 600 character hint and row fit the reference. Only a recognized command is prefilled to avoid collecting arguments. Names, count, limit and private path use the actual data contract.",
    "by": "codex",
-   "at": "2026-12-20T18:06Z",
+   "at": "2026-12-20T18:07Z",
    "compared": "2026-12-20T18:06Z",
    "points": [
     2,
