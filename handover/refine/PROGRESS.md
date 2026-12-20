@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**214 of 569 finished.** 304 to do, 51 built, not checked, 192 checked, 22 left out.
+**215 of 569 finished.** 304 to do, 50 built, not checked, 193 checked, 22 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
-| M11-08 The bar | 6 of 36 | R1.7-28, R1.37-44 | - |
+| M11-08 The bar | 7 of 36 | R1.8-28, R1.37-44 | - |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
@@ -91,6 +91,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.4 Nothing open, or only the wallpaper chosen** (2026-12-20, codex): Desk and Open, Arrange, Look, Help in order. Native panel adds two pixels.
 - **R1.5 Wi-Fi on** (2026-12-20, codex): Full Wi-Fi fan in tray. Test item in Plasma, native slot spacing and tip.
 - **R1.6 Weak signal** (2026-12-20, codex): Weak Wi-Fi fan uses only the inner signal. Same native tray spacing.
+- **R1.7 Joining** (2026-12-20, codex): Joining fan in grey. Native tray and tip, simulated status.
 - **R18.12 An empty folder** (2026-12-20, codex): Folder is empty sits centered on the dark pane, plain Places with no Recent or Remote. Native Dolphin supplies the dimmer words without an illustration and the real folder path stays in the title for X-ray.
 - **R18.14 As the administrator** (2026-12-20, codex): Amber root before the grey directory, blue command, matching 20 px lines and cursor in a real isolated administrator shell. whoami confirmed root, so output has fewer lines. Native caption remains.
 - **R18.15 A command that did not work** (2026-12-20, codex): All four colour points match. A missing demo command returned red 127, the full grey Super / hint and a new prompt after a blank line. The test uses an invented name and Konsole's own title.
@@ -124,4 +125,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.20 One app** (2026-12-20, codex): Same 800 by 520 window, Files list, groups, active Rename row and footer. Totals reflect the installed lists, including previously supplied extra keys. KWin draws its own frame.
 - **R28.21 Hover on a row** (2026-12-20, codex): Both rows, grip dots, F2 and F3 caps and the bin on the hovered row match. All four samples pass. The crop is inside the live window.
 - **R28.22 Adding a key** (2026-12-20, codex): Same two inputs, recording cursor, three action choices, inactive Save and six rows below. Live list totals differ. Monsoon hover and soft tokens render darker than the mockup on the raised card.
-- **R28.23 Those keys are taken** (2026-12-20, codex): Recorded Ctrl Shift N in the small window. Same inline New folder conflict, info mark and enabled Save. The focused input uses accent.soft, and the fixture cursor was on the name.
