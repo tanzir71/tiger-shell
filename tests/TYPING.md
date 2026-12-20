@@ -69,6 +69,13 @@ that names itself through the portal's registry, then grants it the same permiss
 | Slate | 3 of 3 | 3 of 3 | 6 of 6 |
 | Ingle | 3 of 3, read from the pictures | not tried: a clip pastes the same way | 3 of 3 |
 
+Run again after M9-07's change, where only KWin may report the window in front: 33 of 33, with the gate
+refusing none of KWin's 43 reports. One Konsole-only run in that round failed all 6: `desk type` said
+Pasted and gave the old clipboard back, but nothing reached Konsole. Three more Konsole runs with the same
+code passed, and so did one without the change. If it comes back, compare KWin's `workspace.activeWindow`
+with `State("front")` at the moment of the paste: the paste goes to KWin's focus, while the desk checks its
+own record.
+
 In Ingle's pictures each line is whole, Bangla conjuncts included: "আমি আজ বাড়ি থেকে কাজ করছি, সন্ধ্যায় ফিরব।",
 "The report is ready, please check page 3." and "Meeting at 3pm, ঠিক আছে? ফাইলটা পাঠাও।".
 

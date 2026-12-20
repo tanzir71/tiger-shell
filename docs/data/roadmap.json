@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T23:51Z",
+ "updated": "2026-12-20T00:02Z",
  "milestones": [
   {
    "id": "M0",
@@ -231,7 +231,7 @@
       "reports"
      ],
      "status": "tested",
-     "note": "Bangla, English and mixed lines reached Konsole, Kate, Firefox, VS Code, Slate and Ingle whole, typed and pasted from a clip, with the old clipboard back every time",
+     "note": "Bangla, English and mixed lines reached Konsole, Kate, Firefox, VS Code, Slate and Ingle whole, typed and pasted from a clip, with the old clipboard back every time: 33 of 33 again after the desk began taking the window in front only from KWin",
      "started": "2026-12-19T14:25Z",
      "finished": "2026-12-19T14:29Z",
      "by": "codex"
@@ -1033,6 +1033,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-20T00:02Z",
+   "id": "M2-06",
+   "state": "tested",
+   "text": "Bangla, English and mixed lines reached Konsole, Kate, Firefox, VS Code, Slate and Ingle whole, typed and pasted from a clip, with the old clipboard back every time: 33 of 33 again after the desk began taking the window in front only from KWin",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-19T23:51Z",
    "id": "M9-09",
    "state": "blocked",
@@ -1583,13 +1590,6 @@
    "id": "M4-02",
    "state": "done",
    "text": "Find apps, settings, tools and notes with everyday phrases in English and Bangla",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:51Z",
-   "id": "M4-01",
-   "state": "done",
-   "text": "Choose themes, wallpapers and text size in the new Appearance window with shared keyboard controls",
    "by": "codex"
   }
  ]

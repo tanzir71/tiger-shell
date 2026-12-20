@@ -4,7 +4,7 @@ import json
 import logging
 from uuid import uuid4
 
-from dbus_fast import DBusError
+from dbus_fast import DBusError, Message, MessageType
 from dbus_fast.service import ServiceInterface, method, signal
 
 from .areas import Areas
@@ -16,6 +16,7 @@ from .typing import Typing
 log = logging.getLogger(__name__)
 _ERRORS = {1: "Failed", 2: "Usage", 3: "Admin", 4: "Unavailable"}
 _NOTIFICATIONS = "org.freedesktop.Notifications"
+_DBUS = "org.freedesktop.DBus"
 
 
 def _error(error):
@@ -35,8 +36,35 @@ class Desk(ServiceInterface):
         self.notice_actions = {}
         self.notification_ids = {}
         self.pending = set()
+        self.kwin = None
+        bus.add_message_handler(self._front_gate)
+
+    def _front_gate(self, message):
+        """Type, Put and dictation trust the window in front, so only KWin's script may report it."""
+        if (message.message_type != MessageType.METHOD_CALL or message.interface != INTERFACE
+                or message.member != "Act" or message.signature != "sss" or message.body[0] != "front"):
+            return None
+        task = self.loop.create_task(self._front(message))
+        self.pending.add(task)
+        task.add_done_callback(self.pending.discard)
+        return True
+
+    async def _front(self, message):
+        if message.sender != self.kwin:
+            # KWin may have restarted with a new connection; ask the bus who holds its name now.
+            owner = await self.bus.call(Message(destination=_DBUS, path="/org/freedesktop/DBus", interface=_DBUS,
+                                                member="GetNameOwner", signature="s", body=["org.kde.KWin"]))
+            self.kwin = owner.body[0] if owner.message_type == MessageType.METHOD_RETURN else None
+        try:
+            if message.sender != self.kwin:
+                raise _error(ControlError("Only the window manager reports the window in front.", 1))
+            reply = Message.new_method_return(message, "s", [await self._reply("Act", *message.body)])
+        except DBusError as error:
+            reply = error._as_message(message)
+        self.bus.send(reply)
 
     async def close(self):
+        self.bus.remove_message_handler(self._front_gate)
         await self.typing.close()
         await self.areas.close()
         for task in self.pending:

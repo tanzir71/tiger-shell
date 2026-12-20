@@ -41,7 +41,7 @@ person can call all twelve methods; other accounts cannot reach a session bus. N
 | `Put` let through marks that reorder text (U+202E, U+2066 to U+2069 and others), so a line could show one command and hold another, and had no length limit | Fixed: refused, with lines over 4096 characters, by `Put` and by `Type` into terminals. Bangla's joiners stay allowed (`terminal.py`, `typing.py`, tests in `test_session.py`) |
 | If another program took the desk's bus name first, the service exited quietly with success, so systemd never tried again and that program received every desk request, voice recording and phone message | Fixed: it logs an error and fails, and systemd retries every 5 seconds (`service_main.py`) |
 | Admin commands ran whatever `pkexec` came first on the service's path, which a program can change with `systemctl --user set-environment` | Fixed: `/usr/bin/pkexec` (`controls.py`, `theme.py`) |
-| Any caller can claim to be the front window, which switches off the terminal check | #34 |
+| Any caller could claim to be the front window, which switched off the terminal check | Fixed after the review: only the connection holding `org.kde.KWin` may report it (`service.py`, `_front_gate`). In a session, a forged report from another connection was refused and the real front window stayed |
 | Any client can answer a notice, such as Connect on the different-router warning | #34 |
 | `Put` replaces a line the person is half-way through typing | #34, a decision |
 | Typed and dictated words stay in Klipper's history | #34 |
