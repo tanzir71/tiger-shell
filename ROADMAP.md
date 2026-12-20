@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 62 of 117 built
+## The desk: 63 of 117 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -141,13 +141,13 @@ Nothing was tested on the way here. All of it happens now.
 | M9-08 Three real computers | Paused | Needs hardware: the built ISO on a USB stick and three computers of different makes, one with Wi-Fi that Kali finds hard. Unblock: run the brief there (start, set up saving, work, Save and eject, start on the next; pull the stick out while working; Secure Boot on and off, then replace the manual's 'may need to be off' in make-the-stick with what was seen). Do issue 36's checks on the same stick: password-free root, ss -ltnup with everything on, swap, read-only probing, LVM and RAID. |
 | M9-09 The first build | Paused | Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor. |
 
-### M10 Refine the Toolbox (0 of 16)
+### M10 Refine the Toolbox (1 of 16)
 
 The Toolbox, menus and questions, held against the design, with the thinner parts finished.
 
 | Item | State | Note |
 |---|---|---|
-| M10-01 Every state on demand, and held against its picture | Building now | The double and both runners work. desk/tigershell/states.py looks answers up; bus.py StatesBus answers windows from TIGER_STATES and never reaches the bus; the service answers what the file answers (Act states use), so Desk.qml widgets see it. tests/theme-windows.py --states SHEET OUT and desk-shots.sh STATE_SHOTS take them; R7 made 14 pictures with KWin's frame and compare.py found each (tests/parity/refine/R7). Being checked now: R22.sh (whole-screen menus, xdotool needs DISPLAY=:99, not --display) and R19.json with tests/states/Parts.qml. Left: PARITY.md commands, the grub stage build, ship. |
+| M10-01 Every state on demand, and held against its picture | Built | Any screen can now be shown in a test without a phone, a weak signal or a full stick, and held against its picture: the test images are built from one file, and the Toolbox, the menus and the shared parts are the first sheets with every state on demand. |
 | M10-02 Shared parts, drop-down lists and the question window | Planned |  |
 | M10-03 Menus | Planned |  |
 | M10-04 The X-ray panel | Planned |  |

@@ -1,5 +1,6 @@
 # R22: menus, on the whole screen. Sourced by tests/desk-shots.sh with STATE_SHOTS="R22", which gives
-#   grab ID       save the screen as /out/ID.png         state ID     the service answers as tests/states/ID
+#   grab ID [X Y] save the screen as /out/ID.png, or 600 by 900 around X,Y and the screen as ID-screen.png
+#   state ID      the service answers as that entry of tests/states/R22.json
 #   key KEYS      xdotool key on the test screen          click X Y [BUTTON]   move there and click
 #   away          the pointer to the right edge, where nothing opens
 # A menu closes when something else takes the pointer, so each grab happens with the pointer still.
@@ -29,19 +30,22 @@ away
 # Where everything is, for whoever moves a step: the bar, the dock and its tiles.
 grab R22-desk
 
-title_menu; grab R22.1; shut
-title_menu; DISPLAY=:99 xdotool keydown alt || true; sleep .8; grab R22.8; DISPLAY=:99 xdotool keyup alt || true; shut
-click 600 420 3; sleep 1.5; grab R22.3; shut
+title_menu; grab R22.1 520 218; shut
+title_menu; DISPLAY=:99 xdotool keydown alt || true; sleep .8; grab R22.8 520 218; DISPLAY=:99 xdotool keyup alt || true; shut
+click 600 420 3; sleep 1.5; grab R22.3 600 420; shut
 
-# Near the right edge: the window's own menu, then its second menu, which must open to the left.
+# Near the right edge: the window's own menu, then its second menu, which must open to the left. In tiger-qa:apps
+# Down Down Down Down reaches More Actions, but neither Right nor Return opens it yet (M10-03).
 place org.kde.konsole 1060 200 360 300
-click 1240 218 3; sleep 1.2; key Down Down Down Down; key Right; sleep 1.2; grab R22.13; shut; shut
+click 1240 218 3; sleep 1.2; for n in 1 2 3 4; do key Down; sleep .3; done; key Return; sleep 1.5; grab R22.13 1240 218; shut; shut
 # Near the bottom: the terminal's menu opens upward from the pointer.
 place org.kde.konsole 300 500 664 360
-click 600 832 3; sleep 1.5; grab R22.14; shut
+click 600 832 3; sleep 1.5; grab R22.14 600 832; shut
 place org.kde.konsole 300 200 664 384
 
-# A clip in the clipboard: copy two, open the island's list and right-click the newest.
+# A clip in the clipboard: copy two, open the island's list and right-click the newest. In tiger-qa:apps the
+# island has no clips: org.kde.klipper is not on the bus, so the clips area says getClipboardHistoryMenu is
+# unavailable. R22.2 needs Klipper running first (M10-03).
 printf 'nmap -sn 192.168.1.0/24' | wl-copy || echo 'copy failed'
 sleep .6
 printf 'Tanzir' | wl-copy || echo 'copy failed'
@@ -49,35 +53,36 @@ sleep 1
 desk ui toggle clips >/dev/null || echo 'clips failed'
 sleep 3
 grab R22-clips
-click 720 96 3; sleep 1.5; grab R22.2; shut
+click 720 96 3; sleep 1.5; grab R22.2 720 96; shut
 desk ui toggle clips >/dev/null 2>&1 || true
 sleep 1
 
 # The dock: Toolbox, then Phone with no phone paired. The places are for 1440 wide; R22-desk shows the tiles.
+# The click lands on the Phone tile, yet Plasma shows the dock's own menu, not the tile's (M10-03 to find why).
 state R22.5
 dock_y=$((${KWIN_HEIGHT:-720} - 33))
-click "${R22_TOOLBOX_X:-602}" "$dock_y" 3; sleep 1.5; grab R22.4; shut
-click "${R22_PHONE_X:-1006}" "$dock_y" 3; sleep 1.5; grab R22.5; shut
+click "${R22_TOOLBOX_X:-602}" "$dock_y" 3; sleep 1.5; grab R22.4 "${R22_TOOLBOX_X:-602}" "$dock_y"; shut; shut; sleep 1
+click "${R22_PHONE_X:-1006}" "$dock_y" 3; sleep 1.5; grab R22.5 "${R22_PHONE_X:-1006}" "$dock_y"; shut
 
-# Words selected in a field of ours: the launcher's search field.
+# Words selected in a field of ours: the launcher's search field. Kit.Field has no menu of its own yet (M10-03).
 desk ui toggle launcher >/dev/null || echo 'launcher failed'
 sleep 3
 DISPLAY=:99 xdotool type --delay 20 'what is on my network' || true
 key ctrl+a
 sleep .5
-click 600 "${R22_FIELD_Y:-218}" 3; sleep 1.5; grab R22.6; shut
+click 500 "${R22_FIELD_Y:-160}" 3; sleep 1.5; grab R22.6 500 "${R22_FIELD_Y:-160}"; shut
 key Escape
 sleep 1
 
 # The island: one row per workspace (M11-09), then naming one.
-click "$((${KWIN_WIDTH:-1280} / 2))" 17 3; sleep 1.5; grab R22.20; shut
+click "$((${KWIN_WIDTH:-1280} / 2))" 17 3; sleep 1.5; grab R22.20 "$((${KWIN_WIDTH:-1280} / 2))" 17; shut
 
 # Firefox, a GTK program: its own rows, our colours.
 firefox-esr --no-remote --new-instance --profile "$(mktemp -d)" about:blank >/tmp/firefox.log 2>&1 &
 firefox=$!
 sleep 15
 place firefox-esr 200 120 1040 640
-click 700 460 3; sleep 1.5; grab R22.16; shut
+click 700 460 3; sleep 1.5; grab R22.16 700 460; shut
 kill "$firefox" 2>/dev/null || true
 sleep 2
 
@@ -86,7 +91,7 @@ for pair in padma:R22.18 jonaki:R22.19; do
     desk theme "${pair%%:*}" >/dev/null || echo "theme failed ${pair%%:*}"
     sleep 6
     place org.kde.konsole 300 200 664 384
-    title_menu; grab "${pair#*:}"; shut
+    title_menu; grab "${pair#*:}" 520 218; shut
 done
 desk theme monsoon >/dev/null || echo 'theme failed monsoon'
 python3 -Es -c 'import asyncio
@@ -94,7 +99,7 @@ from tigershell.cli import Request, encode, invoke
 print(asyncio.run(invoke(Request("Act", ("look", "textSize", encode({"id": 150})), 3))))' || echo 'text size failed'
 sleep 6
 place org.kde.konsole 300 200 664 384
-title_menu; grab R22.15; shut
+title_menu; grab R22.15 520 218; shut
 python3 -Es -c 'import asyncio
 from tigershell.cli import Request, encode, invoke
 asyncio.run(invoke(Request("Act", ("look", "textSize", encode({"id": 100})), 3)))' || true

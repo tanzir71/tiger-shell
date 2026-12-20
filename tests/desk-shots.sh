@@ -140,9 +140,27 @@ image = app.primaryScreen().grabWindow(0)
 if not image.save(sys.argv[1]):
     sys.exit("could not save " + sys.argv[1])
 PY
-    # For the steps in tests/states/R*.sh: grab R22.1 saves the whole screen as /out/R22.1.png, and
-    # state R22.2 makes the service answer as that picture in tests/states/R22.json.
-    function grab { DISPLAY=:99 QT_QPA_PLATFORM=xcb python3 /tmp/grab.py "/out/$1.png" 2>/dev/null && echo "grabbed $1" || echo "grab failed $1"; }
+    # For the steps in tests/states/R*.sh: grab R22.1 saves the whole screen as /out/R22.1.png. With the
+    # place the step clicked, grab R22.1 520 218 keeps the screen as R22.1-screen.png and saves 600 by 900
+    # around that place as R22.1.png, where compare.py finds a small menu at once. state R22.2 makes the
+    # service answer as that picture in tests/states/R22.json.
+    function grab {
+        if ! DISPLAY=:99 QT_QPA_PLATFORM=xcb python3 /tmp/grab.py "/out/$1.png" 2>/dev/null; then
+            echo "grab failed $1"
+            return 0
+        fi
+        if [[ ${2:-} ]]; then
+            python3 -c 'import sys
+from PIL import Image
+name, x, y = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+screen = Image.open(f"/out/{name}.png")
+screen.save(f"/out/{name}-screen.png")
+left, top = min(max(0, x - 100), max(0, screen.width - 600)), min(max(0, y - 450), max(0, screen.height - 900))
+screen.crop((left, top, left + 600, top + 900)).save(f"/out/{name}.png")
+print(f"{name}: the click is at {x - left},{y - top} in it. A menu opens there: compare.py {name} OUT/{name}.png --at {x - left + 1},{y - top + 1}")' "$1" "$2" "$3" || echo "crop failed $1"
+        fi
+        echo "grabbed $1"
+    }
     function state { python3 -Es -c 'import asyncio, json, sys
 from tigershell.cli import Request, invoke
 print(asyncio.run(invoke(Request("Act", ("states", "use", json.dumps({"id": sys.argv[1]})), 3))))' "$1" || echo "state failed $1"; }

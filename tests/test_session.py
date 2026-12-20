@@ -246,3 +246,29 @@ def test_loadout_files(tmp_path, engine):
     fresh = tmp_path / "fresh.toml"
     loadout._write(fresh, "tiger_shell = 1\n")
     assert fresh.stat().st_mode & 0o777 == 0o600
+
+
+def test_pictured_states(tmp_path):
+    """tests/states files: the longest key wins, shared answers fill in, and a change edits records by id."""
+    from tigershell.states import States, merge
+    sheet = tmp_path / "R0.json"
+    sheet.write_text(json.dumps({
+        "shared": {"theme": "padma", "answers": {"State phone": {"devices": []}, "Act phone": {"ok": True}}},
+        "R0.1": {"answers": {"Act phone pair": {"ok": False}}},
+        "R0.2": {"theme": "neel", "answers": {"State phone": None}}}), encoding="utf-8")
+    states = States(sheet)
+    assert states.current == "R0.1" and states.entry()["theme"] == "padma"
+    assert states.lookup("Act", ("phone", "pair", '{"id": "a"}')) == (True, {"ok": False})
+    assert states.lookup("Act", ("phone", "ring", "{}")) == (True, {"ok": True})
+    assert states.lookup("State", ("stick",)) == (False, None)
+    assert states.answer("State", ("stick",)) == {"ok": False, "message": "The desk service is unavailable."}
+    assert states.use("R0.2") == ["phone"]
+    assert states.entry()["theme"] == "neel" and states.answer("State", ("phone",)) is None
+    with pytest.raises(KeyError):
+        states.use("R0.9")
+    with pytest.raises(ValueError):
+        States.local("State", ("phone",), {"from": "desk"})
+    tools = [{"id": "nmap", "installed": False}, {"id": "ffuf", "installed": False}]
+    changed = merge({"tools": tools, "jobs": [1]}, {"tools": {"*": {"installed": True}, "ffuf": {"installed": None}}})
+    assert changed == {"tools": [{"id": "nmap", "installed": True}, {"id": "ffuf", "installed": None}], "jobs": [1]}
+    assert tools[0]["installed"] is False

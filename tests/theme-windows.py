@@ -281,8 +281,9 @@ def states(sheet, out, only):
             made = component.create(engine.rootContext())
             if made is None:
                 raise RuntimeError("; ".join(e.toString() for e in component.errors()))
-            galleries[name] = made
-        return galleries[name]
+            QQmlEngine.setObjectOwnership(made, QQmlEngine.ObjectOwnership.CppOwnership)
+            galleries[name] = (component, made)
+        return galleries[name][1]
 
     wait(3)
     look = (None, None)
@@ -299,7 +300,7 @@ def states(sheet, out, only):
             wait(3)
         for other in WINDOWS:
             script(f"{other}.hide()")
-        for made in galleries.values():
+        for _, made in galleries.values():
             made.hide()
         wait(.4)
         script(entry.get("reset", ""))

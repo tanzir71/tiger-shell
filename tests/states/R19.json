@@ -14,7 +14,7 @@
  "R19.4": {"window": "tests/states/Parts.qml", "open": "page = 'controls'", "size": [644, 456], "theme": "neel"},
  "R19.5": {"window": "tests/states/Parts.qml", "open": "page = 'fields'", "size": [644, 309]},
  "R19.6": {"window": "tests/states/Parts.qml", "open": "page = 'rows'", "size": [644, 298]},
- "R19.7": {"window": "arrivals", "size": [880, 520]},
+ "R19.7": {"window": "arrivals"},
  "R19.8": {"window": "toolbox", "size": [1180, 690], "open": "toolbox.browse('', true)", "answers": {"State tools": null}},
  "R19.9": {"window": "toolbox", "size": [1180, 690], "open": "toolbox.browse('', true)", "answers": {"State tools": {"ok": false, "message": "The desk service is unavailable."}}},
  "R19.10": {"note": "Names on hover need the pointer resting on a part: steps on the whole screen, as in R22.sh, once M10-02 builds them"},

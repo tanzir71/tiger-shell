@@ -13,6 +13,11 @@ trusting any line number.
 
 ## Taking the pictures
 
+The images are built from `tests/container/Dockerfile`, which pins the same Kali snapshot as `packaging/`:
+`docker build -t tiger-qa:apps --target apps tests/container`, and `--target grub` or `--target editors`
+for the start menu and the typing test (`tests/TYPING.md`). The pictures of `handover/refine/` are taken with
+`STATE_SHOTS="R7"` and the files in `tests/states/`: how, in `handover/refine/COMPARE.md`.
+
 All of it runs in the offline `tiger-qa:apps` container: Plasma on a virtual X screen under KWin with
 software rendering (QPainter), no network, no phone, no Bluetooth or Wi-Fi hardware. Shader effects, Kirigami
 `isMask` and MultiEffect masks do nothing there; use techniques without shaders. `OUT` is an empty folder.
@@ -29,8 +34,12 @@ docker run --rm --network none --shm-size=1g -e "PLASMA_SHOTS=monsoon padma jona
 # JSON report of shortened, cut-off and faint text. Same mounts, -e THEME_SHOTS=100 instead of PLASMA_SHOTS.
 # THEME_SHOTS=150 for 150% text; KWIN_WIDTH/KWIN_HEIGHT 1280 720 or 1920 1080 for the other screens.
 
-# The start menu, booted from a small CD in QEMU. tiger-qa:grub is tiger-qa:vm plus grub-pc-bin,
-# grub-common, xorriso and mtools.
+# Every state a sheet of pictures draws, from tests/states/R7.json (our windows, with KWin's frame) and
+# tests/states/R22.sh (menus on the whole screen): /out/R7.1.png and so on. Same mounts as above, with
+# -e STATE_SHOTS="R7 R22" instead of PLASMA_SHOTS. Then python handover/compare.py R7.1 OUT/R7.1.png.
+
+# The start menu, booted from a small CD in QEMU. tiger-qa:grub is the grub stage of tests/container:
+# tiger-qa:vm plus grub-pc-bin, grub-common, xorriso and mtools.
 docker run --rm --network none -v "$PWD:/src:ro" -v "OUT:/out" tiger-qa:grub bash /src/tests/start-menu-shot.sh
 ```
 
