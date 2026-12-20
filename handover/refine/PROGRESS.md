@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**351 of 569 finished.** 197 to do, 21 built, not checked, 319 checked, 32 left out.
+**351 of 569 finished.** 189 to do, 29 built, not checked, 319 checked, 32 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
 | M11-15 Notices | 23 of 23 | - | - |
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
-| M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
+| M11-17 Arranging windows | 0 of 8 | R18.20-27 | - |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
