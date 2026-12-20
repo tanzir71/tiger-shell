@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**138 of 569 finished.** 396 to do, 35 built, not checked, 132 checked, 6 left out.
+**139 of 569 finished.** 396 to do, 34 built, not checked, 132 checked, 7 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-14 The learning path, with real tools | 1 of 9 | - | R7.13, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
-| M11-01 Shortcut presses the keys | 9 of 23 | R28.5, R28.11-19, R28.27-28, F26, F27 | - |
+| M11-01 Shortcut presses the keys | 10 of 23 | R28.5, R28.12-19, R28.27-28, F26, F27 | - |
 | M11-02 Shortcut's own window | 0 of 11 | - | R28.20-26, F28, F29, F30, F31 |
 | M11-03 The full sheet, with every command | 0 of 14 | - | R9.1-11, F32, F33, F34 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
@@ -66,6 +66,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R22.17 VS Code and Ingle**: VS Code and Ingle use their own Electron popups and are absent from the desk test image. M10-03 explicitly allows leaving out this comparison.
 - **R26.17 A drive that is locked**: The isolated test container has no loop block device. The locked-drive question needs a real device path and UDisks. M10-06 allows skipping it.
 - **R26.19 Wi-Fi lost its password**: The isolated session exposes loopback only, no wireless interface and no NetworkManager mock with a wireless device. The device exception in M10-06 applies.
+- **R28.11 Terminal**: The Terminal panel matches the grid and command row with ten colours passing. Exercised the live command slot using ls. The pictured scanner example set is outside this implementation.
 
 ## Checked last
 

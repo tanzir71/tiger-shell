@@ -13451,10 +13451,10 @@
    "title": "Terminal",
    "sheet": "Shortcut: Point at the line: six keys for the app in front",
    "note": "One more row: the command at the prompt. Its examples open the full sheet, R9.1.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The Terminal panel matches the grid and command row with ten colours passing. Exercised the live command slot using ls. The pictured scanner example set is outside this implementation.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:31Z",
    "points": [
     10,
