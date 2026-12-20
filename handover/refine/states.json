@@ -9555,10 +9555,10 @@
    "title": "A recipe",
    "sheet": "Small screens and large text: 1280 by 720, text at 150%",
    "note": "Title to buttons without scrolling. The two buttons are in the foot.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "At 150% the file, command, parts, undo and footer actions all fit. Seven of eleven colour points agree. The path expands to an absolute value and the extra Recipes back link keeps the list accessible.",
    "by": "codex",
-   "at": "2026-12-20T16:24Z",
+   "at": "2026-12-20T16:27Z",
    "compared": "2026-12-20T16:24Z",
    "points": [
     7,

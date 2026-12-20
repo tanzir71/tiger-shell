@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**114 of 569 finished.** 431 to do, 24 built, not checked, 108 checked, 6 left out.
+**115 of 569 finished.** 431 to do, 23 built, not checked, 109 checked, 6 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
-| M10-13 The recipe page | 11 of 19 | R8.11-17, R20.6 | - |
+| M10-13 The recipe page | 12 of 19 | R8.11-17 | - |
 | M10-14 The learning path, with real tools | 0 of 9 | - | R7.13, R24.5, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 0 of 6 | - | R27.9-14 |
 | M10-16 Admin prompts that name their job | 0 of 7 | - | R5.12-17, F25 |
@@ -78,6 +78,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R8.8 Not connected** (2026-12-20, codex): Six of six samples match. No network yet offers Open Connections. The line is withheld pending permission, and the footer says why.
 - **R8.9 Two networks at once** (2026-12-20, codex): Both current connections appear without preselection. Five of seven samples agree. The buttons sit closer to the question and the line stays hidden. Service tests confirm choosing one grants no permission.
 - **R8.10 The network changed while this was open** (2026-12-20, codex): Six of six colour samples agree. Amber warning names both connections and clears the old preview. Review connection checks the current one without automatically reconnecting to the prior network.
+- **R20.6 A recipe** (2026-12-20, codex): At 150% the file, command, parts, undo and footer actions all fit. Seven of eleven colour points agree. The path expands to an absolute value and the extra Recipes back link keeps the list accessible.
 - **R24.4 The recipes, as a list** (2026-12-20, codex): Nine of ten colour points match, with the shared sidebar, recipe search, filters and full-width rows. The actual 24 cards are in registry order with an extra filter for Practice. Checked search and opening a result.
 - **F7 Watch my own traffic** (2026-12-20, codex): In a network-isolated container the saved preview captured exactly 200 packets while a local test page loaded, contained the loopback server port and exited. The service ignored a caller address and invalidated the old preview on lease change.
 - **F10 Check my Wi-Fi password** (2026-12-20, codex): The actual password prompt in an isolated zsh PTY gave 4.585 and 79.209 bits for two synthetic samples. The command was in history. Neither input appeared in the terminal transcript, history or home files.
@@ -108,4 +109,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R26.6 It could not be done** (2026-12-20, codex): A failed copy into a read-only test folder produced the permission error in a themed KDialog. Only the error icon is red. The system message includes the path and runs wider.
 - **R26.8 Hidden characters in what you pasted** (2026-12-20, codex): Konsole stopped the paste and named U+0001. The native warning includes a list, a checkbox and longer labels including Paste without control characters. Cancelled without pasting.
 - **R26.9 Something still runs in Terminal** (2026-12-20, codex): Closing Terminal during sleep 99 asked first. The themed controls and divider are present. Konsole shows the running process in a list and puts focus on Cancel.
-- **R26.10 An app stopped answering** (2026-12-20, codex): Suspending Kate and asking it to close brought up Not Responding above the editor. KWin names the document, adds Details and expands to fit its warning. Resumed Kate after the grab.
