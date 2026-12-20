@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**290 of 569 finished.** 256 to do, 23 built, not checked, 267 checked, 23 left out.
+**291 of 569 finished.** 256 to do, 22 built, not checked, 268 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-08 The bar | 36 of 36 | - | - |
 | M11-09 The island, the clipboard and workspaces | 17 of 17 | - | - |
 | M11-10 The dock | 19 of 19 | - | - |
-| M11-11 The control centre | 10 of 12 | R4.18, R20.3 | - |
+| M11-11 The control centre | 11 of 12 | R20.3 | - |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
 | M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
 | M11-14 Battery, Bluetooth and sound | 0 of 6 | - | R23.12-17 |
@@ -96,6 +96,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R4.8 Save and eject, pressed once** (2026-12-20, codex): One press replaced the panel with the two-line question and two actions. Escape brought it back without leaving. The sample falls on the edge of Not now in software rendering.
 - **R4.16 Padma** (2026-12-20, codex): Light frame with teal links and active circles, same four tiles, card names and footer. Twelve colours agree. One pixel of Plasma rounding.
 - **R4.17 Jonaki** (2026-12-20, codex): Green surface, lime active circles and links after switching directly from Padma. Same cards, labels and controls with a lighter software shadow.
+- **R4.18 Neel** (2026-12-20, codex): Blue surface, gold circles and links after switching directly from Jonaki. Same adapter rows and sliders. Software drawing changes text edges.
 - **R3.1 Name on hover** (2026-12-20, codex): Eleven pins with 24 px Wireshark hover name and running dots. Native panel handle and wallpaper crop.
 - **R3.2 Something from Watch** (2026-12-20, codex): Watch amber badge and exact new device hint from notice fixture. Native dock handle.
 - **R3.3 An app that is not in the dock** (2026-12-20, codex): Unpinned Kate appears last with dot. Plasma uses the live app icon.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.36 No clipboard service** (2026-12-20, codex): Clips off beside the workspace with no spinner. Simulated missing clipboard, native bar height.
 - **R4.10 With clips** (2026-12-20, codex): 480 px black panel, 44 px rows and 12 px mono terminal clips, muted times and Super V. Live Klipper text and pin order, software shadow.
 - **R4.11 Nothing copied here yet** (2026-12-20, codex): Empty panel, workspace, two lines including Vault privacy and workspace footer. Native inset within two pixels.
-- **R4.12 No match** (2026-12-20, codex): Typed firmwear, no matches, Search every workspace. Real cross-workspace query found the other desktop. Native caret blinks.
