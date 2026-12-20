@@ -1,0 +1,363 @@
+R15 Welcome
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R15.1  Language and keyboard  [monsoon]
+   One thing per row. The last field is there to try the keyboard before going on.
+   picture 644x478, the part that counts 22,18 600x440
+22,18 600x440 r12 surface.window shadow
+22,18 600x36 surface.sidebar @322,36
+36,28 52x16 "Welcome" 12/16 500 text.primary
+538,30 12x12 icon minus text.secondary
+566,30 12x12 icon square text.secondary
+594,30 12x12 icon x text.secondary
+46,77.5 97.5x3 r2 accent.base
+149.5,77.5 97.5x3 r2 line.strong
+253,77.5 97.5x3 r2 line.strong
+356,77.5 97.5x3 r2 line.strong
+459.5,77.5 97.5x3 r2 line.strong
+571,72 27x14 "1 of 5" 11/14 400 text.tertiary
+46,102 225x26 "Language and keyboard" 20/26 600 text.primary
+46,131 223x17 "You can change both later in Settings." 13/18 400 text.secondary
+46,165 93.5x16 "Words on screen" 12/16 500 text.primary
+46,187 85x34 r6 accent.soft @51,204
+58,196 40x16 "English" 12/16 400 text.primary
+106,197.5 13x13 icon check accent.base
+137,187 51.5x34 r6 surface.raised @140,204
+149,196 27.5x16 "বাংলা" 12/16 400 bangla text.primary
+46,237 53x16 "Keyboard" 12/16 500 text.primary
+46,259 110.5x34 r6 accent.soft @53,276
+58,268 65.5x16 "English (US)" 12/16 400 text.primary
+131.5,269.5 13x13 icon check accent.base
+162.5,259 67x34 r6 surface.raised @167,276
+174.5,268 43x16 "Probhat" 12/16 400 text.primary
+235.5,259 59.5x34 r6 surface.raised @239,276
+247.5,268 35.5x16 "Khipro" 12/16 400 text.primary
+309,267 38.5x18 r4 #eef3f8 9% @328,276
+315,269 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+351.5,267 45x18 r4 #eef3f8 9% @374,276
+357.5,269 33x14 "Space" 11/14 400 mono text.secondary
+404.5,268 131x16 "switches between them" 12/16 400 text.secondary
+46,309 55.5x16 "Try it here" 12/16 500 text.primary
+46,331 552x32 r6 surface.raised @322,359
+56,339 2x16 accent.base
+59,338 94x17 "Type something" 13/18 400 text.tertiary
+470,412 48.5x28 r6 surface.raised @494,426
+482,418 24.5x16 "Skip" 12/16 400 text.primary
+524.5,412 73.5x28 r6 accent.base @561,426
+536.5,418 49.5x16 "Continue" 12/16 400 accent.on
+
+== R15.2  Choose a theme  [monsoon]
+   Pressing one changes the desk behind at once.
+   picture 644x478, the part that counts 22,18 600x440
+22,18 600x440 r12 surface.window shadow
+22,18 600x36 surface.sidebar @322,36
+36,28 52x16 "Welcome" 12/16 500 text.primary
+538,30 12x12 icon minus text.secondary
+566,30 12x12 icon square text.secondary
+594,30 12x12 icon x text.secondary
+46,77.5 97x3 r2 accent.base
+149,77.5 97x3 r2 accent.base
+252,77.5 97x3 r2 line.strong
+354.5,77.5 97x3 r2 line.strong
+457.5,77.5 97x3 r2 line.strong
+568.5,72 29.5x14 "2 of 5" 11/14 400 text.tertiary
+46,102 152x26 "Choose a theme" 20/26 600 text.primary
+46,131 307x17 "The desk behind this window changes as you press." 13/18 400 text.secondary
+40,165 268x108 r10 accent.soft @44,241
+56,215 41x18 r6 #060a0e 72% @91,220
+62,220.5 7x7 r4 accent.base @65,224
+73,220.5 7x7 r4 code.flag @76,224
+84,220.5 7x7 r4 state.warn @87,224
+50,250 50.5x16 "Monsoon" 12/16 400 text.primary
+284,251 14x14 icon check accent.base
+328,215 41x18 r6 #ffffff @363,220
+334,220.5 7x7 r4 #0f6e86 @337,224
+345,220.5 7x7 r4 #6a4bb0 @348,224
+356,220.5 7x7 r4 #8f5d05 @359,224
+322,250 38.5x16 "Padma" 12/16 400 text.primary
+56,331 41x18 r6 #060a0e 72% @91,336
+62,336.5 7x7 r4 #dde86a @65,340
+73,336.5 7x7 r4 #8fd3c1 @76,340
+84,336.5 7x7 r4 #f1d9a0 @87,340
+50,366 36.5x16 "Jonaki" 12/16 400 text.primary
+328,331 41x18 r6 #060a0e 72% @363,336
+334,336.5 7x7 r4 #ffc46b @337,340
+345,336.5 7x7 r4 #a9c3ff @348,340
+356,336.5 7x7 r4 #9fe5cb @359,340
+322,366 25.5x16 "Neel" 12/16 400 text.primary
+46,421 52x28 r6 surface.raised @72,435
+58,427 28x16 "Back" 12/16 400 text.primary
+470,421 48.5x28 r6 surface.raised @494,435
+482,427 24.5x16 "Skip" 12/16 400 text.primary
+524.5,421 73.5x28 r6 accent.base @561,435
+536.5,427 49.5x16 "Continue" 12/16 400 accent.on
+
+== R15.3  Save your work: not set up yet  [monsoon]
+   The most important step, so the plain risk comes first.
+   picture 644x478, the part that counts 22,18 600x440
+22,18 600x440 r12 surface.window shadow
+22,18 600x36 surface.sidebar @322,36
+36,28 52x16 "Welcome" 12/16 500 text.primary
+538,30 12x12 icon minus text.secondary
+566,30 12x12 icon square text.secondary
+594,30 12x12 icon x text.secondary
+46,77.5 97x3 r2 accent.base
+149,77.5 97x3 r2 accent.base
+252,77.5 97x3 r2 accent.base
+354.5,77.5 97x3 r2 line.strong
+457.5,77.5 97x3 r2 line.strong
+568.5,72 29.5x14 "3 of 5" 11/14 400 text.tertiary
+46,102 145x26 "Save your work" 20/26 600 text.primary
+46,131 542x35 "Right now everything goes when you shut down. Set up a locked space on the stick to keep it." 13/18 400 text.secondary
+46,183 552x86 r10 surface.raised @322,193
+62,198 16x16 icon usb text.secondary
+86,197 127x17 "SanDisk Ultra, 64 GB" 13/18 500 text.primary
+524.5,198 57.5x16 "47 GB free" 12/16 400 text.secondary
+62,225 520x4 r2 line.strong
+62,225 135x4 r2 accent.base
+62,239 268x16 "Uses the free part. The desk itself is not touched." 12/16 400 text.secondary
+46,286 14x14 icon info text.secondary
+68,285 438.5x16 "You choose a passphrase. Nobody can reset it, so write it down somewhere safe." 12/16 400 text.secondary
+46,412 52x28 r6 surface.raised @72,426
+58,418 28x16 "Back" 12/16 400 text.primary
+451.5,412 70.5x28 r6 surface.raised @487,426
+463.5,418 46.5x16 "Not now" 12/16 400 text.primary
+528,412 70x28 r6 accent.base @563,426
+540,418 46x16 "Set it up" 12/16 400 accent.on
+
+== R15.4  Save your work: already on  [monsoon]
+   picture 644x478, the part that counts 22,18 600x440
+22,18 600x440 r12 surface.window shadow
+22,18 600x36 surface.sidebar @322,36
+36,28 52x16 "Welcome" 12/16 500 text.primary
+538,30 12x12 icon minus text.secondary
+566,30 12x12 icon square text.secondary
+594,30 12x12 icon x text.secondary
+46,77.5 97x3 r2 accent.base
+149,77.5 97x3 r2 accent.base
+252,77.5 97x3 r2 accent.base
+354.5,77.5 97x3 r2 line.strong
+457.5,77.5 97x3 r2 line.strong
+568.5,72 29.5x14 "3 of 5" 11/14 400 text.tertiary
+46,102 175x26 "Your work is saved" 20/26 600 text.primary
+46,131 260.5x17 "This stick has a locked space, and it is open." 13/18 400 text.secondary
+46,165 552x60 r10 surface.raised @322,172
+62,180 16x16 icon usb state.ok
+86,179 107.5x17 "Saved and locked" 13/18 500 text.primary
+488.5,180 93.5x16 "19 of 60 GB used" 12/16 400 text.secondary
+62,207 520x4 r2 line.strong
+62,207 166.5x4 r2 accent.base
+46,412 52x28 r6 surface.raised @72,426
+58,418 28x16 "Back" 12/16 400 text.primary
+470,412 48.5x28 r6 surface.raised @494,426
+482,418 24.5x16 "Skip" 12/16 400 text.primary
+524.5,412 73.5x28 r6 accent.base @561,426
+536.5,418 49.5x16 "Continue" 12/16 400 accent.on
+
+== R15.5  Connect your phone  [monsoon]
+   Skipping is as easy as going on.
+   picture 644x478, the part that counts 22,18 600x440
+22,18 600x440 r12 surface.window shadow
+22,18 600x36 surface.sidebar @322,36
+36,28 52x16 "Welcome" 12/16 500 text.primary
+538,30 12x12 icon minus text.secondary
+566,30 12x12 icon square text.secondary
+594,30 12x12 icon x text.secondary
+46,77.5 97x3 r2 accent.base
+149,77.5 97x3 r2 accent.base
+252,77.5 97x3 r2 accent.base
+354.5,77.5 97x3 r2 accent.base
+457.5,77.5 97x3 r2 line.strong
+568.5,72 29.5x14 "4 of 5" 11/14 400 text.tertiary
+46,102 189x26 "Connect your phone" 20/26 600 text.primary
+46,131 430.5x17 "Use it as a trackpad, a keyboard and a microphone. Send files both ways." 13/18 400 text.secondary
+46,165 552x126 r10 surface.raised @50,228
+60,182 16x16 icon mouse text.secondary
+88,182 220.5x16 "Move the pointer and type from the sofa" 12/16 400 text.primary
+60,220 16x16 icon folder text.secondary
+88,220 202.5x16 "Drop a file on one, find it on the other" 12/16 400 text.primary
+60,258 16x16 icon bell text.secondary
+88,258 147.5x16 "See messages on the desk" 12/16 400 text.primary
+46,307 317.5x16 "Works over Bluetooth or Wi-Fi. You choose what it may do." 12/16 400 text.secondary
+46,412 52x28 r6 surface.raised @72,426
+58,418 28x16 "Back" 12/16 400 text.primary
+429.5,412 70.5x28 r6 surface.raised @464,426
+441.5,418 46.5x16 "Not now" 12/16 400 text.primary
+505.5,412 92.5x28 r6 accent.base @552,426
+517.5,418 68.5x16 "Pair a phone" 12/16 400 accent.on
+
+== R15.6  Try the launcher  [monsoon]
+   Ends by doing the thing. The answer opens for real.
+   picture 644x478, the part that counts 22,18 600x440
+22,18 600x440 r12 surface.window shadow
+22,18 600x36 surface.sidebar @322,36
+36,28 52x16 "Welcome" 12/16 500 text.primary
+538,30 12x12 icon minus text.secondary
+566,30 12x12 icon square text.secondary
+594,30 12x12 icon x text.secondary
+46,77.5 97x3 r2 accent.base
+149,77.5 97x3 r2 accent.base
+252,77.5 97x3 r2 accent.base
+354.5,77.5 97x3 r2 accent.base
+457.5,77.5 97x3 r2 accent.base
+568.5,72 29.5x14 "5 of 5" 11/14 400 text.tertiary
+46,102 209.5x26 "Ask for what you want" 20/26 600 text.primary
+46,131 381.5x17 "Press Super and Space anywhere, then say it in your own words." 13/18 400 text.secondary
+46,165 552x88 r10 surface.raised @322,242
+62,179 45x18 r4 #eef3f8 9% @85,188
+68,181 33x14 "Super" 11/14 400 mono text.secondary
+111,179 45x18 r4 #eef3f8 9% @134,188
+117,181 33x14 "Space" 11/14 400 mono text.secondary
+166,180 113.5x16 "opens this anywhere" 12/16 400 text.secondary
+62,207 520x32 r6 surface.hover @93,211
+72,216 14x14 icon magnifying-glass text.secondary
+94,214 134.5x17 "what is on my network" 13/18 400 text.primary
+229.5,215 2x16 accent.base
+46,269 324.5x16 "Nothing runs by itself. You see the line, and you press Enter." 12/16 400 text.secondary
+46,412 52x28 r6 surface.raised @72,426
+58,418 28x16 "Back" 12/16 400 text.primary
+484.5,412 56.5x28 r6 surface.raised @513,426
+496.5,418 32.5x16 "Finish" 12/16 400 text.primary
+547,412 51x28 r6 accent.base @573,426
+559,418 27x16 "Try it" 12/16 400 accent.on
+
+== R15.7  Started in Leave no trace  [monsoon]
+   Explains the choice already made, and how to make the other one.
+   picture 644x478, the part that counts 22,18 600x440
+22,18 600x440 r12 surface.window shadow
+22,18 600x36 surface.sidebar @322,36
+36,28 52x16 "Welcome" 12/16 500 text.primary
+538,30 12x12 icon minus text.secondary
+566,30 12x12 icon square text.secondary
+594,30 12x12 icon x text.secondary
+46,77.5 97x3 r2 accent.base
+149,77.5 97x3 r2 accent.base
+252,77.5 97x3 r2 accent.base
+354.5,77.5 97x3 r2 line.strong
+457.5,77.5 97x3 r2 line.strong
+568.5,72 29.5x14 "3 of 5" 11/14 400 text.tertiary
+46,102 229x26 "Nothing is kept this time" 20/26 600 text.primary
+46,131 401.5x17 "You started in Leave no trace. Everything goes when you shut down." 13/18 400 text.secondary
+46,165 552x70 r10 surface.raised @322,200
+62,179 151.5x17 "Want to keep your work?" 13/18 500 text.primary
+62,205 502.5x16 "Restart and choose My desk. Set up saving there. Copy what you need to another drive first." 12/16 400 text.secondary
+46,412 52x28 r6 surface.raised @72,426
+58,418 28x16 "Back" 12/16 400 text.primary
+470,412 48.5x28 r6 surface.raised @494,426
+482,418 24.5x16 "Skip" 12/16 400 text.primary
+524.5,412 73.5x28 r6 accent.base @561,426
+536.5,418 49.5x16 "Continue" 12/16 400 accent.on
+
+== R15.8  Installed on a computer  [monsoon]
+   The step is shown as done, not skipped in silence.
+   picture 644x478, the part that counts 22,18 600x440
+22,18 600x440 r12 surface.window shadow
+22,18 600x36 surface.sidebar @322,36
+36,28 52x16 "Welcome" 12/16 500 text.primary
+538,30 12x12 icon minus text.secondary
+566,30 12x12 icon square text.secondary
+594,30 12x12 icon x text.secondary
+46,77.5 97x3 r2 accent.base
+149,77.5 97x3 r2 accent.base
+252,77.5 97x3 r2 accent.base
+354.5,77.5 97x3 r2 line.strong
+457.5,77.5 97x3 r2 line.strong
+568.5,72 29.5x14 "3 of 5" 11/14 400 text.tertiary
+46,102 175x26 "Your work is saved" 20/26 600 text.primary
+46,131 341.5x17 "Tiger Shell is installed on this computer, so files stay here." 13/18 400 text.secondary
+46,165 552x42 r10 surface.raised @322,170
+62,178 16x16 icon hard-drives text.secondary
+90,177 84.5x17 "This computer" 13/18 400 text.primary
+474,178 108x16 "72 GB of 1.1 TB used" 12/16 400 text.secondary
+46,412 52x28 r6 surface.raised @72,426
+58,418 28x16 "Back" 12/16 400 text.primary
+470,412 48.5x28 r6 surface.raised @494,426
+482,418 24.5x16 "Skip" 12/16 400 text.primary
+524.5,412 73.5x28 r6 accent.base @561,426
+536.5,418 49.5x16 "Continue" 12/16 400 accent.on
+
+== R15.9  The keyboard did not change  [monsoon]
+   Amber under the row it belongs to. Going on is still possible.
+   picture 644x478, the part that counts 22,18 600x440
+22,18 600x440 r12 surface.window shadow
+22,18 600x36 surface.sidebar @322,36
+36,28 52x16 "Welcome" 12/16 500 text.primary
+538,30 12x12 icon minus text.secondary
+566,30 12x12 icon square text.secondary
+594,30 12x12 icon x text.secondary
+46,77.5 97.5x3 r2 accent.base
+149.5,77.5 97.5x3 r2 line.strong
+253,77.5 97.5x3 r2 line.strong
+356,77.5 97.5x3 r2 line.strong
+459.5,77.5 97.5x3 r2 line.strong
+571,72 27x14 "1 of 5" 11/14 400 text.tertiary
+46,102 225x26 "Language and keyboard" 20/26 600 text.primary
+46,131 223x17 "You can change both later in Settings." 13/18 400 text.secondary
+46,165 93.5x16 "Words on screen" 12/16 500 text.primary
+46,187 64x34 r6 surface.raised @50,204
+58,196 40x16 "English" 12/16 400 text.primary
+116,187 72.5x34 r6 accent.soft @121,204
+128,196 27.5x16 "বাংলা" 12/16 400 bangla text.primary
+164,197.5 13x13 icon check accent.base
+46,227 211.5x16 "Apps change the next time you sign in." 12/16 400 text.secondary
+46,259 53x16 "Keyboard" 12/16 500 text.primary
+46,281 110.5x34 r6 accent.soft @53,298
+58,290 65.5x16 "English (US)" 12/16 400 text.primary
+131.5,291.5 13x13 icon check accent.base
+162.5,281 67x34 r6 surface.raised @167,298
+174.5,290 43x16 "Probhat" 12/16 400 text.primary
+235.5,281 59.5x34 r6 surface.raised @239,298
+247.5,290 35.5x16 "Khipro" 12/16 400 text.primary
+46,322 14x14 icon info state.warn
+68,321 251x16 "Probhat could not start. English (US) is still on." 12/16 400 state.warn
+548,321 50x16 "Try again" 12/16 400 accent.base
+470,412 48.5x28 r6 surface.raised @494,426
+482,418 24.5x16 "Skip" 12/16 400 text.primary
+524.5,412 73.5x28 r6 accent.base @561,426
+536.5,418 49.5x16 "Continue" 12/16 400 accent.on
+
+== R15.10  Padma  [padma]
+   picture 644x478, the part that counts 22,18 600x440
+22,18 600x440 r12 surface.window shadow
+22,18 600x36 surface.sidebar @322,36
+36,28 52x16 "Welcome" 12/16 500 text.primary
+538,30 12x12 icon minus text.secondary
+566,30 12x12 icon square text.secondary
+594,30 12x12 icon x text.secondary
+46,77.5 97x3 r2 accent.base
+149,77.5 97x3 r2 accent.base
+252,77.5 97x3 r2 line.strong
+354.5,77.5 97x3 r2 line.strong
+457.5,77.5 97x3 r2 line.strong
+568.5,72 29.5x14 "2 of 5" 11/14 400 text.tertiary
+46,102 152x26 "Choose a theme" 20/26 600 text.primary
+46,131 307x17 "The desk behind this window changes as you press." 13/18 400 text.secondary
+56,215 41x18 r6 #060a0e 72% @91,220
+62,220.5 7x7 r4 #8fc1f0 @65,224
+73,220.5 7x7 r4 #c6b4f2 @76,224
+84,220.5 7x7 r4 #f0c274 @87,224
+50,250 50.5x16 "Monsoon" 12/16 400 text.primary
+312,165 268x108 r10 accent.soft @316,241
+328,215 41x18 r6 surface.window @363,220
+334,220.5 7x7 r4 accent.base @337,224
+345,220.5 7x7 r4 code.flag @348,224
+356,220.5 7x7 r4 state.warn @359,224
+322,250 38.5x16 "Padma" 12/16 400 text.primary
+556,251 14x14 icon check accent.base
+56,331 41x18 r6 #060a0e 72% @91,336
+62,336.5 7x7 r4 #dde86a @65,340
+73,336.5 7x7 r4 #8fd3c1 @76,340
+84,336.5 7x7 r4 #f1d9a0 @87,340
+50,366 36.5x16 "Jonaki" 12/16 400 text.primary
+328,331 41x18 r6 #060a0e 72% @363,336
+334,336.5 7x7 r4 #ffc46b @337,340
+345,336.5 7x7 r4 #a9c3ff @348,340
+356,336.5 7x7 r4 #9fe5cb @359,340
+322,366 25.5x16 "Neel" 12/16 400 text.primary
+46,421 52x28 r6 surface.raised @72,435
+58,427 28x16 "Back" 12/16 400 text.primary
+470,421 48.5x28 r6 surface.raised @494,435
+482,427 24.5x16 "Skip" 12/16 400 text.primary
+524.5,421 73.5x28 r6 accent.base @561,435
+536.5,427 49.5x16 "Continue" 12/16 400 accent.on

@@ -1,5 +1,7 @@
 # Parity with the pictures
 
+**From M10 on, `handover/refine/` takes over.** It has 529 newer pictures, the list of what is left, and `handover/refine/COMPARE.md` on how to compare. This page stays for two things: the commands that take our pictures, and the measured rows marked FIX, which belong to whichever M10 to M12 item covers that screen. Where a row here and a newer picture disagree, the newer picture wins. The rows marked "decision" were decided on 20 December: see "Decided for the refinement" in `handover/01-DECISIONS.md`.
+
 Every desk screen is compared with its picture in `handover/design/desk/` (the frames of the Figma file, at
 1440 by 900). This file is the map for whoever refines the interface next: how to take our pictures, which
 picture each one is held against, what has been fixed and why, what is still different, and what nobody has

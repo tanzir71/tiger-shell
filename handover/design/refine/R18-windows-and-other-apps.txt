@@ -1,0 +1,583 @@
+R18 Windows and other people’s apps
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R18.1  In front  [monsoon]
+   Title 12 medium, surface.sidebar. Buttons 28 by 24, glyphs 12 in text.secondary.
+   picture 420x106, the part that counts 24,20 372x66
+24,20 372x66 r12 surface.window shadow
+24,20 372x36 surface.sidebar @210,38
+38,30 53x16 "Home lab" 12/16 500 text.primary
+99,30 46.5x16 "Terminal" 12/16 400 text.tertiary
+312,32 12x12 icon minus text.secondary
+340,32 12x12 icon square text.secondary
+368,32 12x12 icon x text.secondary
+
+== R18.2  Behind  [monsoon]
+   Only the words and glyphs change, to text.tertiary. The window does not fade.
+   picture 420x106, the part that counts 24,20 372x66
+24,20 372x66 r12 surface.window shadow
+24,20 372x36 surface.sidebar @210,38
+38,30 53x16 "Home lab" 12/16 500 text.tertiary
+99,30 46.5x16 "Terminal" 12/16 400 text.tertiary
+312,32 12x12 icon minus text.secondary
+340,32 12x12 icon square text.secondary
+368,32 12x12 icon x text.secondary
+
+== R18.3  A button under the pointer  [monsoon]
+   surface.hover behind it, full ink.
+   picture 420x106, the part that counts 24,20 372x66
+24,20 372x66 r12 surface.window shadow
+24,20 372x36 surface.sidebar @210,38
+38,30 53x16 "Home lab" 12/16 500 text.primary
+99,30 46.5x16 "Terminal" 12/16 400 text.tertiary
+312,32 12x12 icon minus text.secondary
+332,26 28x24 r6 surface.hover @336,38
+340,32 12x12 icon square text.primary
+368,32 12x12 icon x text.secondary
+
+== R18.4  Close under the pointer  [monsoon]
+   The only red in the title bar, and only now.
+   picture 420x106, the part that counts 24,20 372x66
+24,20 372x66 r12 surface.window shadow
+24,20 372x36 surface.sidebar @210,38
+38,30 53x16 "Home lab" 12/16 500 text.primary
+99,30 46.5x16 "Terminal" 12/16 400 text.tertiary
+312,32 12x12 icon minus text.secondary
+340,32 12x12 icon square text.secondary
+360,26 28x24 r6 state.stop @364,38
+368,32 12x12 icon x surface.window
+
+== R18.5  Filling the screen  [monsoon]
+   Corners become square and the shadow goes. The middle button changes its glyph.
+   picture 420x106, the part that counts 24,20 372x66
+24,20 372x66 surface.window
+24,20 372x36 surface.sidebar @210,38
+38,30 53x16 "Home lab" 12/16 500 text.primary
+99,30 46.5x16 "Terminal" 12/16 400 text.tertiary
+312,32 12x12 icon minus text.secondary
+340,32 12x12 icon copy text.secondary
+368,32 12x12 icon x text.secondary
+
+== R18.6  A name that is too long  [monsoon]
+   Cut in the middle, so the ending still shows. With the SVG title bar the whole caption is one colour, “Home lab — Terminal”, and that is accepted.
+   picture 420x106, the part that counts 24,20 372x66
+24,20 372x66 r12 surface.window shadow
+24,20 372x36 surface.sidebar @210,24
+38,30 218x16 "evidence-2026-12-…-router-update.bin" 12/16 500 text.primary
+264,30 25.5x16 "Files" 12/16 400 text.tertiary
+312,32 12x12 icon minus text.secondary
+340,32 12x12 icon square text.secondary
+368,32 12x12 icon x text.secondary
+
+== R18.7  Today  [monsoon]
+   The edge is surface.window, a third colour. It shows as a ring where the app’s own colour differs.
+   picture 912x248, the part that counts 24,20 864x190
+24,20 420x190 r12 surface.window shadow @441,115
+24,20 420x36 surface.sidebar @234,38
+38,30 26.5x16 "Files" 12/16 500 text.primary
+360,32 12x12 icon minus text.secondary
+388,32 12x12 icon square text.secondary
+416,32 12x12 icon x text.secondary
+28,56 128x150 surface.sidebar @92,188
+32,62 120x28 r6 surface.hover @145,76
+40,68.5 15x15 icon folder text.primary
+65,68 32.5x16 "Home" 12/16 400 text.primary
+40,96.5 15x15 icon monitor text.secondary
+65,96 46x16 "Desktop" 12/16 400 text.secondary
+40,124.5 15x15 icon download-simple text.secondary
+65,124 61.5x16 "Downloads" 12/16 400 text.secondary
+156,56 284x150 surface.window @298,131
+168,65 63.5x16 "Devices.md" 12/16 400 text.primary
+468,20 420x190 r12 surface.window shadow @885,115
+468,20 420x36 surface.sidebar @678,38
+482,30 47.5x16 "Terminal" 12/16 500 text.primary
+804,32 12x12 icon minus text.secondary
+832,32 12x12 icon square text.secondary
+860,32 12x12 icon x text.secondary
+472,56 412x150 surface.terminal @678,131
+484,68 7x16 "~" 12/16 400 mono text.tertiary
+498.5,68 29x16 "nmap" 12/16 400 mono code.command
+534.5,68 21.5x16 "-sn" 12/16 400 mono code.flag
+563,68 101x16 "192.168.1.0/24" 12/16 400 mono code.value
+
+== R18.8  From now on  [monsoon]
+   The edge is surface.sidebar, like the title bar. Frame and title read as one piece, in every app, with one value changed.
+   picture 912x248, the part that counts 24,20 864x190
+24,20 420x190 r12 surface.sidebar shadow @441,115
+24,20 420x36 surface.sidebar @234,38
+38,30 26.5x16 "Files" 12/16 500 text.primary
+360,32 12x12 icon minus text.secondary
+388,32 12x12 icon square text.secondary
+416,32 12x12 icon x text.secondary
+28,56 128x150 surface.sidebar @92,188
+32,62 120x28 r6 surface.hover @145,76
+40,68.5 15x15 icon folder text.primary
+65,68 32.5x16 "Home" 12/16 400 text.primary
+40,96.5 15x15 icon monitor text.secondary
+65,96 46x16 "Desktop" 12/16 400 text.secondary
+40,124.5 15x15 icon download-simple text.secondary
+65,124 61.5x16 "Downloads" 12/16 400 text.secondary
+156,56 284x150 surface.window @298,131
+168,65 63.5x16 "Devices.md" 12/16 400 text.primary
+468,20 420x190 r12 surface.sidebar shadow @885,115
+468,20 420x36 surface.sidebar @678,38
+482,30 47.5x16 "Terminal" 12/16 500 text.primary
+804,32 12x12 icon minus text.secondary
+832,32 12x12 icon square text.secondary
+860,32 12x12 icon x text.secondary
+472,56 412x150 surface.terminal @678,131
+484,68 7x16 "~" 12/16 400 mono text.tertiary
+498.5,68 29x16 "nmap" 12/16 400 mono code.command
+534.5,68 21.5x16 "-sn" 12/16 400 mono code.flag
+563,68 101x16 "192.168.1.0/24" 12/16 400 mono code.value
+
+== R18.9  Padma  [padma]
+   picture 912x248, the part that counts 24,20 864x190
+24,20 420x190 r12 surface.sidebar shadow @441,115
+24,20 420x36 surface.sidebar @234,38
+38,30 26.5x16 "Files" 12/16 500 text.primary
+360,32 12x12 icon minus text.secondary
+388,32 12x12 icon square text.secondary
+416,32 12x12 icon x text.secondary
+28,56 128x150 surface.sidebar @92,188
+32,62 120x28 r6 surface.hover @145,76
+40,68.5 15x15 icon folder text.primary
+65,68 32.5x16 "Home" 12/16 400 text.primary
+40,96.5 15x15 icon monitor text.secondary
+65,96 46x16 "Desktop" 12/16 400 text.secondary
+40,124.5 15x15 icon download-simple text.secondary
+65,124 61.5x16 "Downloads" 12/16 400 text.secondary
+156,56 284x150 surface.window @298,131
+168,65 63.5x16 "Devices.md" 12/16 400 text.primary
+468,20 420x190 r12 surface.sidebar shadow @885,115
+468,20 420x36 surface.sidebar @678,38
+482,30 47.5x16 "Terminal" 12/16 500 text.primary
+804,32 12x12 icon minus text.secondary
+832,32 12x12 icon square text.secondary
+860,32 12x12 icon x text.secondary
+472,56 412x150 surface.terminal @678,131
+484,68 7x16 "~" 12/16 400 mono text.tertiary
+498.5,68 29x16 "nmap" 12/16 400 mono code.command
+534.5,68 21.5x16 "-sn" 12/16 400 mono code.flag
+563,68 101x16 "192.168.1.0/24" 12/16 400 mono code.value
+
+== R18.10  The list  [monsoon]
+   Column names are 11 in text.tertiary, with no lines between them. Places has no Remote or Recent. Every device has a name. The chosen row is a fill: Breeze’s outline around it is gone.
+   picture 808x464, the part that counts 24,20 760x420
+24,20 760x420 r12 surface.sidebar shadow @781,230
+24,20 760x36 surface.sidebar @404,38
+38,30 53x16 "Home lab" 12/16 500 text.primary
+99,30 25.5x16 "Files" 12/16 400 text.tertiary
+700,32 12x12 icon minus text.secondary
+728,32 12x12 icon square text.secondary
+756,32 12x12 icon x text.secondary
+24,56 176x380 surface.sidebar @28,246
+40,70 34x14 "Places" 11/14 400 text.tertiary
+40,94.5 15x15 icon folder text.secondary
+65,94 32.5x16 "Home" 12/16 400 text.secondary
+40,122.5 15x15 icon monitor text.secondary
+65,122 46x16 "Desktop" 12/16 400 text.secondary
+40,150.5 15x15 icon download-simple text.secondary
+65,150 61.5x16 "Downloads" 12/16 400 text.secondary
+40,178.5 15x15 icon camera text.secondary
+65,178 50x16 "Captures" 12/16 400 text.secondary
+40,206.5 15x15 icon trash text.secondary
+65,206 18x16 "Bin" 12/16 400 text.secondary
+40,242 34.5x14 "Pinned" 11/14 400 text.tertiary
+32,260 160x28 r6 surface.hover @182,274
+40,266.5 15x15 icon folder text.primary
+65,266 52x16 "Home lab" 12/16 400 text.primary
+40,302 39.5x14 "Devices" 11/14 400 text.tertiary
+40,326.5 15x15 icon usb text.secondary
+65,326 52x16 "This stick" 12/16 400 text.secondary
+40,354.5 15x15 icon hard-drives text.secondary
+65,354 72x16 "Backup drive" 12/16 400 text.secondary
+40,382.5 15x15 icon device-mobile text.secondary
+65,382 79x16 "Tanzir’s phone" 12/16 400 text.secondary
+200,56 580x380 surface.window @490,246
+220,70 30x14 "Name" 11/14 400 text.tertiary
+580,70 45.5x14 "Changed" 11/14 400 text.tertiary
+738.5,70 21.5x14 "Size" 11/14 400 text.tertiary
+220,97 16x16 icon folder text.secondary
+246,96 54x17 "Evidence" 13/18 400 text.primary
+570,97 26x16 "17:31" 12/16 400 text.secondary
+719.5,97 40.5x16 "4 items" 12/16 400 text.secondary
+210,120 560x30 r6 accent.soft @686,135
+220,127 16x16 icon file-md accent.base
+246,126 68.5x17 "Devices.md" 13/18 400 text.primary
+570,127 28.5x16 "17:44" 12/16 400 text.secondary
+734,127 26x16 "2 KB" 12/16 400 text.secondary
+210,150 560x30 r6 surface.hover @686,165
+220,157 16x16 icon download-simple text.secondary
+246,156 103x17 "router-update.bin" 13/18 400 text.primary
+570,157 29.5x16 "17:30" 12/16 400 text.secondary
+727,157 33x16 "18 MB" 12/16 400 text.secondary
+220,187 16x16 icon image text.secondary
+246,186 105x17 "network-map.png" 13/18 400 text.primary
+570,187 30x16 "16:58" 12/16 400 text.secondary
+722,187 38x16 "412 KB" 12/16 400 text.secondary
+220,217 16x16 icon file-text text.secondary
+246,216 101x17 "Router report.md" 13/18 400 text.primary
+570,217 30x16 "16:40" 12/16 400 text.secondary
+734,217 26x16 "6 KB" 12/16 400 text.secondary
+
+== R18.11  As pictures  [monsoon]
+   Pictures show themselves. Several chosen: the same fill on each, and the sum in the title bar.
+   picture 808x464, the part that counts 24,20 760x420
+24,20 760x420 r12 surface.sidebar shadow @781,230
+24,20 760x36 surface.sidebar @404,38
+38,30 53x16 "Home lab" 12/16 500 text.primary
+99,30 94.5x16 "2 chosen, 5.2 MB" 12/16 400 text.tertiary
+700,32 12x12 icon minus text.secondary
+728,32 12x12 icon square text.secondary
+756,32 12x12 icon x text.secondary
+24,56 176x380 surface.sidebar @28,246
+40,70 34x14 "Places" 11/14 400 text.tertiary
+40,94.5 15x15 icon folder text.secondary
+65,94 32.5x16 "Home" 12/16 400 text.secondary
+40,122.5 15x15 icon monitor text.secondary
+65,122 46x16 "Desktop" 12/16 400 text.secondary
+40,150.5 15x15 icon download-simple text.secondary
+65,150 61.5x16 "Downloads" 12/16 400 text.secondary
+40,178.5 15x15 icon camera text.secondary
+65,178 50x16 "Captures" 12/16 400 text.secondary
+40,206.5 15x15 icon trash text.secondary
+65,206 18x16 "Bin" 12/16 400 text.secondary
+40,242 34.5x14 "Pinned" 11/14 400 text.tertiary
+32,260 160x28 r6 surface.hover @182,274
+40,266.5 15x15 icon folder text.primary
+65,266 52x16 "Home lab" 12/16 400 text.primary
+40,302 39.5x14 "Devices" 11/14 400 text.tertiary
+40,326.5 15x15 icon usb text.secondary
+65,326 52x16 "This stick" 12/16 400 text.secondary
+40,354.5 15x15 icon hard-drives text.secondary
+65,354 72x16 "Backup drive" 12/16 400 text.secondary
+40,382.5 15x15 icon device-mobile text.secondary
+65,382 79x16 "Tanzir’s phone" 12/16 400 text.secondary
+200,56 580x380 surface.window @490,390
+248,86 36x36 icon folder text.secondary
+241,140 50x16 "Evidence" 12/16 400 text.primary
+328,64 112x116 r8 accent.soft @335,122
+362,140 44x16 "rack.jpg" 12/16 400 text.primary
+446,64 112x116 r8 accent.soft @453,122
+478.5,140 46.5x16 "label.jpg" 12/16 400 text.primary
+595,140 49.5x32 "network-map.png" 12/16 400 text.primary
+248,208 36x36 icon file-md text.secondary
+234.5,262 63.5x16 "Devices.md" 12/16 400 text.primary
+366,208 36x36 icon download-simple text.secondary
+346,262 76x16 "router-update" 12/16 400 text.primary
+
+== R18.12  An empty folder  [monsoon]
+   The words are Dolphin’s own. Only the ink, the icon and the space around them are ours.
+   picture 808x404, the part that counts 24,20 760x360
+24,20 760x360 r12 surface.sidebar shadow @781,200
+24,20 760x36 surface.sidebar @404,38
+38,30 51x16 "Evidence" 12/16 500 text.primary
+97,30 25.5x16 "Files" 12/16 400 text.tertiary
+700,32 12x12 icon minus text.secondary
+728,32 12x12 icon square text.secondary
+756,32 12x12 icon x text.secondary
+24,56 176x320 surface.sidebar @28,216
+40,70 34x14 "Places" 11/14 400 text.tertiary
+40,94.5 15x15 icon folder text.secondary
+65,94 32.5x16 "Home" 12/16 400 text.secondary
+40,122.5 15x15 icon monitor text.secondary
+65,122 46x16 "Desktop" 12/16 400 text.secondary
+40,150.5 15x15 icon download-simple text.secondary
+65,150 61.5x16 "Downloads" 12/16 400 text.secondary
+40,178.5 15x15 icon camera text.secondary
+65,178 50x16 "Captures" 12/16 400 text.secondary
+40,206.5 15x15 icon trash text.secondary
+65,206 18x16 "Bin" 12/16 400 text.secondary
+40,242 34.5x14 "Pinned" 11/14 400 text.tertiary
+32,260 160x28 r6 surface.hover @182,274
+40,266.5 15x15 icon folder text.primary
+65,266 52x16 "Home lab" 12/16 400 text.primary
+40,302 39.5x14 "Devices" 11/14 400 text.tertiary
+40,326.5 15x15 icon usb text.secondary
+65,326 52x16 "This stick" 12/16 400 text.secondary
+40,354.5 15x15 icon hard-drives text.secondary
+65,354 72x16 "Backup drive" 12/16 400 text.secondary
+40,382.5 15x15 icon device-mobile text.secondary
+65,382 79x16 "Tanzir’s phone" 12/16 400 text.secondary
+200,56 580x320 surface.window @204,216
+478,183 24x24 icon folder text.tertiary
+443,217 94x17 "Folder is empty" 13/18 500 text.primary
+
+== R18.13  Tabs, a selection and the scrollbar  [monsoon]
+   Tabs look like ours. A dot means something finished in a tab you are not looking at. Selection is accent.soft, so the command colours stay. Scrollbar 6 wide, shown while scrolling.
+   picture 808x344, the part that counts 24,20 760x300
+24,20 760x300 r12 surface.sidebar shadow @781,170
+24,20 760x36 surface.sidebar @404,38
+38,30 53x16 "Home lab" 12/16 500 text.primary
+99,30 46.5x16 "Terminal" 12/16 400 text.tertiary
+700,32 12x12 icon minus text.secondary
+728,32 12x12 icon square text.secondary
+756,32 12x12 icon x text.secondary
+24,56 760x32 surface.sidebar @404,72
+30,59 89x26 r6 surface.hover @35,72
+40,64 52x16 "Home lab" 12/16 400 text.primary
+100,67.5 9x9 icon x text.tertiary
+133,64 73x16 "Router report" 12/16 400 text.secondary
+214,69 6x6 r3 accent.base
+244,64 27x16 "build" 12/16 400 text.secondary
+291,65.5 13x13 icon plus text.secondary
+28,88 752x228 surface.terminal @404,289
+44,104 72x16 "~/Home lab" 12/20 400 mono text.tertiary
+123,104 29x16 "nmap" 12/20 400 mono code.command
+159,104 21.5x16 "-sn" 12/20 400 mono code.flag
+188,104 101x16 "192.168.1.0/24" 12/20 400 mono code.value
+44,124 79x16 "192.168.1.1" 12/20 400 mono code.value
+123,124 151x16 "router TP-Link" 12/20 400 mono text.primary
+44,144 266.5x16 accent.soft @177,152
+44,144 86.5x16 "192.168.1.44" 12/20 400 mono code.value
+130.5,144 180x16 "pi-lab Raspberry Pi" 12/20 400 mono text.primary
+44,164 129.5x16 "5 devices in 2.4 s" 12/20 400 mono text.primary
+44,204 72x16 "~/Home lab" 12/20 400 mono text.tertiary
+123,205.5 8x15 accent.base @127,213
+769,126 6x70 r3 line.strong
+
+== R18.14  As the administrator  [monsoon]
+   The word root in amber, at the start of each line. Nothing else changes colour.
+   picture 808x264, the part that counts 24,20 760x220
+24,20 760x220 r12 surface.sidebar shadow @781,130
+24,20 760x36 surface.sidebar @404,38
+38,30 53x16 "Home lab" 12/16 500 text.primary
+99,30 46.5x16 "Terminal" 12/16 400 text.tertiary
+700,32 12x12 icon minus text.secondary
+728,32 12x12 icon square text.secondary
+756,32 12x12 icon x text.secondary
+28,56 752x180 surface.terminal @404,214
+44,72 29x16 "root" 12/20 400 mono state.warn
+80,72 72x16 "~/Home lab" 12/20 400 mono text.tertiary
+159,72 14.5x16 "ss" 12/20 400 mono code.command
+181,72 43x16 "-ltnup" 12/20 400 mono code.flag
+44,92 230.5x16 "State Local address Process" 12/20 400 mono text.secondary
+44,112 216x16 "LISTEN 127.0.0.1:42001 nginx" 12/20 400 mono text.primary
+44,152 29x16 "root" 12/20 400 mono state.warn
+80,152 72x16 "~/Home lab" 12/20 400 mono text.tertiary
+159,153.5 8x15 accent.base @163,161
+
+== R18.15  A command that did not work  [monsoon]
+   The line after it says the number in red, and what to press for help. Our zsh prompt draws this.
+   picture 808x264, the part that counts 24,20 760x220
+24,20 760x220 r12 surface.sidebar shadow @781,130
+24,20 760x36 surface.sidebar @404,38
+38,30 53x16 "Home lab" 12/16 500 text.primary
+99,30 46.5x16 "Terminal" 12/16 400 text.tertiary
+700,32 12x12 icon minus text.secondary
+728,32 12x12 icon square text.secondary
+756,32 12x12 icon x text.secondary
+28,56 752x180 surface.terminal @404,214
+44,72 72x16 "~/Home lab" 12/20 400 mono text.tertiary
+123,72 29x16 "nmpa" 12/20 400 mono code.command
+159,72 21.5x16 "-sn" 12/20 400 mono code.flag
+188,72 101x16 "192.168.1.0/24" 12/20 400 mono code.value
+44,92 201.5x16 "zsh: command not found: nmpa" 12/20 400 mono text.primary
+44,112 21.5x16 "127" 12/20 400 mono state.stop
+73,112 317x16 "Super / shows commands with a name like this" 12/20 400 mono text.tertiary
+44,152 72x16 "~/Home lab" 12/20 400 mono text.tertiary
+123,153.5 8x15 accent.base @127,161
+
+== R18.16  A line put there by a recipe  [padma]
+   Coloured, and not run. The grey words go when you press any key.
+   picture 808x204, the part that counts 24,20 760x160
+24,20 760x160 r12 surface.sidebar shadow @781,100
+24,20 760x36 surface.sidebar @404,38
+38,30 53x16 "Home lab" 12/16 500 text.primary
+99,30 46.5x16 "Terminal" 12/16 400 text.tertiary
+700,32 12x12 icon minus text.secondary
+728,32 12x12 icon square text.secondary
+756,32 12x12 icon x text.secondary
+28,56 752x120 surface.terminal @404,116
+44,72 72x16 "~/Home lab" 12/20 400 mono text.tertiary
+123,72 65x16 "sha256sum" 12/20 400 mono code.command
+195,72 209x16 "~/Downloads/router-update.bin" 12/20 400 mono code.value
+404,73.5 8x15 accent.base @408,81
+419.5,72 93.5x16 "Enter runs it" 12/20 400 mono text.tertiary
+
+== R18.17  Kate, and every KDE app  [monsoon]
+   Breeze’s frames around buttons, lists and fields are turned off. Side icons 16 and grey. Kate opens on a blank page, not its welcome screen.
+   picture 808x384, the part that counts 24,20 760x340
+24,20 760x340 r12 surface.sidebar shadow @781,190
+24,20 760x36 surface.sidebar @404,38
+38,30 48x16 "notes.py" 12/16 500 text.primary
+94,30 25x16 "Kate" 12/16 400 text.tertiary
+700,32 12x12 icon minus text.secondary
+728,32 12x12 icon square text.secondary
+756,32 12x12 icon x text.secondary
+28,56 752x300 surface.window
+28,56 36x300 surface.sidebar @46,206
+32,64 28x28 r6 surface.hover @36,67
+38,70 16x16 icon file-text text.primary
+38,102 16x16 icon folder text.secondary
+38,134 16x16 icon git-branch text.secondary
+38,166 16x16 icon magnifying-glass text.secondary
+72,60 83.5x26 r6 surface.hover @77,73
+82,65 46.5x16 "notes.py" 12/16 400 text.primary
+136.5,68.5 9x9 icon x text.tertiary
+169.5,65 63.5x16 "Devices.md" 12/16 400 text.secondary
+78,100 7x16 "1" 12/20 400 mono text.tertiary
+99.5,100 43x16 "import" 12/20 400 mono code.flag
+143,100 72x16 "ipaddress" 12/20 400 mono text.primary
+78,120 7x16 "2" 12/20 400 mono text.tertiary
+78,140 7x16 "3" 12/20 400 mono text.tertiary
+85,140 129.5x16 "net = ipaddress." 12/20 400 mono text.primary
+215,140 72x16 "ip_network" 12/20 400 mono code.command
+287,140 7x16 "(" 12/20 400 mono text.primary
+294,140 115x16 ""192.168.1.0/24"" 12/20 400 mono code.value
+409,140 7x16 ")" 12/20 400 mono text.primary
+78,160 7x16 "4" 12/20 400 mono text.tertiary
+99.5,160 36x16 "print" 12/20 400 mono code.flag
+135.5,160 137x16 "(net.num_addresses)" 12/20 400 mono text.primary
+78,335 89x14 "Line 4, column 25" 11/14 400 text.secondary
+730.5,335 35.5x14 "Python" 11/14 400 text.secondary
+
+== R18.18  Browser, and GTK apps  [monsoon]
+   Tab strip in surface.sidebar, address field in surface.raised. It keeps our title bar.
+   picture 808x250, the part that counts 24,20 760x208
+24,20 760x208 r12 surface.sidebar shadow @781,124
+24,20 760x36 surface.sidebar @404,38
+38,30 108.5x16 "Maker’s downloads" 12/16 500 text.primary
+154.5,30 45.5x16 "Browser" 12/16 400 text.tertiary
+700,32 12x12 icon minus text.secondary
+728,32 12x12 icon square text.secondary
+756,32 12x12 icon x text.secondary
+28,56 752x34 surface.sidebar @404,73
+34,60 143x26 r6 surface.hover @43,63
+44,65 106x16 "Maker’s downloads" 12/16 400 text.primary
+158,68.5 9x9 icon x text.tertiary
+191,65 34x16 "DVWA" 12/16 400 text.secondary
+239,66.5 13x13 icon plus text.secondary
+28,90 752x38 surface.window @73,95
+38,101.5 15x15 icon arrow-left text.secondary
+65,101.5 15x15 icon arrow-right text.tertiary
+92,102 14x14 icon arrows-clockwise text.secondary
+118,95 624x28 r6 surface.raised @430,109
+128,103 12x12 icon lock-simple text.secondary
+148,101 133.5x16 "tp-link.example/support" 12/18 400 text.primary
+754,101 16x16 icon dots-three text.secondary
+28,128 752x96 #ffffff @404,176
+
+== R18.19  Opening and saving a file  [monsoon]
+   The same window in every app, through the desktop portal.
+   picture 808x326, the part that counts 24,20 600x282
+24,20 600x282 r12 surface.sidebar shadow @621,161
+24,20 600x36 surface.sidebar @324,38
+38,30 92x16 "Save the picture" 12/16 500 text.primary
+540,32 12x12 icon minus text.secondary
+568,32 12x12 icon square text.secondary
+596,32 12x12 icon x text.secondary
+28,56 592x242 surface.window @32,177
+44,78 43x16 "Save as" 12/16 400 text.secondary
+95,70 509x32 r6 surface.raised @349,98
+105,77 105x17 "network-map.png" 13/18 400 text.primary
+211,78 2x16 accent.base
+52,120.5 15x15 icon folder text.secondary
+77,120 32.5x16 "Home" 12/16 400 text.secondary
+44,142 130x28 r6 surface.hover @166,156
+52,148.5 15x15 icon camera text.primary
+77,148 50x16 "Captures" 12/16 400 text.primary
+52,176.5 15x15 icon download-simple text.secondary
+77,176 61.5x16 "Downloads" 12/16 400 text.secondary
+194,121 16x16 icon image text.secondary
+220,120 96x17 "router-page.png" 13/18 400 text.primary
+404,121 50x16 "Thursday" 12/16 400 text.secondary
+561,121 33x16 "96 KB" 12/16 400 text.secondary
+194,151 16x16 icon image text.secondary
+220,150 54x17 "desk.png" 13/18 400 text.primary
+404,151 44x16 "Monday" 12/16 400 text.secondary
+558,151 36x16 "1.2 MB" 12/16 400 text.secondary
+485,256 62x28 r6 surface.raised @516,270
+497,262 38x16 "Cancel" 12/16 400 text.primary
+553,256 51x28 r6 accent.base @579,270
+565,262 27x16 "Save" 12/16 400 accent.on
+
+== R18.20  One  [padma]
+   Fills the space. No title bar is lost.
+   picture 300x176, the part that counts 0,0 300x176
+0,0 300x8 surface.bar @150,4
+4,12 292x160 r3 surface.window shadow @150,92
+4,12 292x8 r3 #dfe6ea @150,16
+
+== R18.21  Two  [padma]
+   Halves.
+   picture 300x176, the part that counts 0,0 300x176
+0,0 300x8 surface.bar @150,4
+4,12 144x160 r3 surface.window shadow @76,92
+4,12 144x8 r3 #dfe6ea @76,16
+152,12 144x160 r3 surface.window shadow @224,92
+152,12 144x8 r3 #dfe6ea @224,16
+
+== R18.22  Three  [padma]
+   The one in front is the large one.
+   picture 300x176, the part that counts 0,0 300x176
+0,0 300x8 surface.bar @150,4
+4,12 144x160 r3 surface.window shadow @76,92
+4,12 144x8 r3 #dfe6ea @76,16
+152,12 144x78 r3 surface.window shadow @224,51
+152,12 144x8 r3 #dfe6ea @224,16
+152,94 144x78 r3 surface.window shadow @224,133
+152,94 144x8 r3 #dfe6ea @224,98
+
+== R18.23  Four  [padma]
+   Quarters.
+   picture 300x176, the part that counts 0,0 300x176
+0,0 300x8 surface.bar @150,4
+4,12 144x78 r3 surface.window shadow @76,51
+4,12 144x8 r3 #dfe6ea @76,16
+152,12 144x78 r3 surface.window shadow @224,51
+152,12 144x8 r3 #dfe6ea @224,16
+4,94 144x78 r3 surface.window shadow @76,133
+4,94 144x8 r3 #dfe6ea @76,98
+152,94 144x78 r3 surface.window shadow @224,133
+152,94 144x8 r3 #dfe6ea @224,98
+
+== R18.24  Five or more  [padma]
+   The oldest go behind the last place, with their edges showing.
+   picture 300x176, the part that counts 0,0 300x176
+0,0 300x8 surface.bar @150,4
+4,12 144x78 r3 surface.window shadow @76,51
+4,12 144x8 r3 #dfe6ea @76,16
+152,12 144x78 r3 surface.window shadow @224,51
+152,12 144x8 r3 #dfe6ea @224,16
+4,94 144x78 r3 surface.window shadow @76,133
+4,94 144x8 r3 #dfe6ea @76,98
+158,94 138x78 r3 surface.window shadow @293,133
+158,94 138x8 r3 #dfe6ea
+152,100 138x72 r3 surface.window shadow @221,136
+152,100 138x8 r3 #dfe6ea @221,104
+
+== R18.25  One that will not shrink  [padma]
+   It keeps its smallest width. The others share what is left.
+   picture 300x176, the part that counts 0,0 300x176
+0,0 300x8 surface.bar @150,4
+4,12 180x160 r3 surface.window shadow @94,92
+4,12 180x8 r3 #dfe6ea @94,16
+188,12 108x78 r3 surface.window shadow @242,51
+188,12 108x8 r3 #dfe6ea @242,16
+188,94 108x78 r3 surface.window shadow @242,133
+188,94 108x8 r3 #dfe6ea @242,98
+
+== R18.26  Pressed again  [padma]
+   Every window goes back to where it was.
+   picture 300x176, the part that counts 0,0 300x176
+0,0 300x8 surface.bar @150,4
+20,28 120x90 r3 surface.window shadow @80,73
+20,28 120x8 r3 #dfe6ea @80,32
+110,60 130x84 r3 surface.window shadow @232,102
+110,60 130x8 r3 #dfe6ea @175,64
+60,90 140x70 r3 surface.window shadow @130,125
+60,90 140x8 r3 #dfe6ea @130,94
+
+== R18.27  1280 by 720  [padma]
+   Two at most side by side. The third goes behind.
+   picture 300x176, the part that counts 0,0 300x176
+0,0 300x8 surface.bar @150,4
+4,12 144x160 r3 surface.window shadow @76,92
+4,12 144x8 r3 #dfe6ea @76,16
+158,12 138x154 r3 surface.window shadow @293,89
+158,12 138x8 r3 #dfe6ea
+152,18 138x154 r3 surface.window shadow @221,95
+152,18 138x8 r3 #dfe6ea @221,22

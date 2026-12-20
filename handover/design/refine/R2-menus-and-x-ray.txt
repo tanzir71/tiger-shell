@@ -1,0 +1,397 @@
+R2 Menus and X-ray
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R2.1  The tiger  [monsoon]
+   Save and eject is the safe way out, so it is named first. No Restart here.
+   picture 300x262, the part that counts 24,20 216x236
+24,20 216x236 r10 surface.menu shadow @28,138
+37,30 86x16 "About this stick" 12/16 400 text.primary
+37,56 105.5x16 "Storage and copies" 12/16 400 text.primary
+37,82 27x16 "Look" 12/16 400 text.primary
+37,108 45.5x16 "Settings" 12/16 400 text.primary
+37,133 190x1 line.hairline
+37,143 27x16 "Lock" 12/16 400 text.primary
+181,144 46x14 "Super L" 11/14 400 mono text.tertiary
+37,169 31x16 "Sleep" 12/16 400 text.primary
+37,194 190x1 line.hairline
+29,199 206x26 r6 accent.base @33,212
+37,204 80.5x16 "Save and eject" 12/16 400 accent.on
+37,230 59x16 "Shut down" 12/16 400 text.primary
+
+== R2.2  An app’s menu  [monsoon]
+   Rows 26, corner 10, 5 padding. A tick uses a 14 px column only if one row can be ticked.
+   picture 300x290, the part that counts 24,20 236x236
+24,20 236x236 r10 surface.menu shadow @28,138
+37,30 71x16 "New window" 12/16 400 text.primary
+207.5,31 39.5x14 "Ctrl N" 11/14 400 mono text.tertiary
+37,56 46.5x16 "New tab" 12/16 400 text.primary
+207.5,57 39.5x14 "Ctrl T" 11/14 400 mono text.tertiary
+37,82 67.5x16 "Open recent" 12/16 400 text.primary
+235,84 12x12 icon caret-right text.tertiary
+37,107 210x1 line.hairline
+37,118 14x14 icon check accent.base
+59,117 97.5x16 "Show hidden files" 12/16 400 text.primary
+207.5,118 39.5x14 "Ctrl H" 11/14 400 mono text.tertiary
+59,143 59x16 "Show path" 12/16 400 text.primary
+37,168 210x1 line.hairline
+37,178 31x16 "Paste" 12/16 400 text.tertiary
+207.5,179 39.5x14 "Ctrl V" 11/14 400 mono text.tertiary
+29,199 226x26 r6 accent.base @33,212
+37,204 45x16 "Rename" 12/16 400 accent.on
+234,205 13x14 "F2" 11/14 400 mono accent.on
+37,230 64x16 "Move to bin" 12/16 400 text.primary
+227,231 20x14 "Del" 11/14 400 mono text.tertiary
+
+== R2.3  Menus that did not fit  [monsoon]
+   Each hidden menu is a row that opens to the side.
+   picture 300x182, the part that counts 24,20 180x140
+24,20 180x140 r10 surface.menu shadow @27,90
+37,30 57x16 "LSP Client" 12/16 400 text.primary
+179,32 12x12 icon caret-right text.tertiary
+37,56 49.5x16 "Sessions" 12/16 400 text.primary
+179,58 12x12 icon caret-right text.tertiary
+37,82 28.5x16 "Tools" 12/16 400 text.primary
+179,84 12x12 icon caret-right text.tertiary
+37,108 45.5x16 "Settings" 12/16 400 text.primary
+179,110 12x12 icon caret-right text.tertiary
+37,134 25.5x16 "Help" 12/16 400 text.primary
+179,136 12x12 icon caret-right text.tertiary
+
+== R2.4  A longer menu than the screen  [monsoon]
+   A caret row, 26 high. It scrolls while the pointer rests on it.
+   picture 300x212, the part that counts 24,20 180x166
+24,20 180x166 r10 surface.menu shadow @28,103
+37,30 44x16 "Monday" 12/16 400 text.primary
+37,56 45x16 "Tuesday" 12/16 400 text.primary
+29,77 170x26 r6 accent.base @33,90
+37,82 64x16 "Wednesday" 12/16 400 accent.on
+37,108 50x16 "Thursday" 12/16 400 text.primary
+37,134 33.5x16 "Friday" 12/16 400 text.primary
+108,162 12x12 icon caret-down text.secondary
+
+== R2.5  A running app in the dock  [monsoon]
+   Its windows first. Opens 8 px above the dock.
+   picture 300x236, the part that counts 24,20 216x182
+24,20 216x182 r10 surface.menu shadow @28,75
+37,31 42.5x14 "Terminal" 11/14 400 text.tertiary
+37,55 14x14 icon check accent.base
+59,54 52x16 "Home lab" 12/16 400 text.primary
+59,80 73x16 "Router report" 12/16 400 text.primary
+37,105 190x1 line.hairline
+37,115 71x16 "New window" 12/16 400 text.primary
+37,142 14x14 icon check accent.base
+59,141 71x16 "Keep in dock" 12/16 400 text.primary
+37,166 190x1 line.hairline
+37,176 109x16 "Close all 2 windows" 12/16 400 text.primary
+
+== R2.6  The wallpaper  [monsoon]
+   Two lines about the look, not twelve.
+   picture 300x206, the part that counts 24,20 216x149
+24,20 216x149 r10 surface.menu shadow @28,50
+37,30 60.5x16 "New folder" 12/16 400 text.primary
+148,31 79x14 "Ctrl Shift N" 11/14 400 mono text.tertiary
+37,56 92x16 "Open in Terminal" 12/16 400 text.primary
+37,82 31x16 "Paste" 12/16 400 text.tertiary
+187.5,83 39.5x14 "Ctrl V" 11/14 400 mono text.tertiary
+37,107 190x1 line.hairline
+37,117 90.5x16 "Change the look" 12/16 400 text.primary
+37,143 44.5x16 "Screens" 12/16 400 text.primary
+
+== R2.7  A file, with Open with  [monsoon]
+   The second menu overlaps by 4 px and lines up with its row.
+   picture 460x318, the part that counts 24,20 392x271
+24,20 236x271 r10 surface.menu shadow @27,156
+37,30 29.5x16 "Open" 12/16 400 text.primary
+214,31 33x14 "Enter" 11/14 400 mono text.tertiary
+37,56 56x16 "Open with" 12/16 400 text.primary
+235,58 12x12 icon caret-right text.tertiary
+37,81 210x1 line.hairline
+37,91 19.5x16 "Cut" 12/16 400 text.primary
+207.5,92 39.5x14 "Ctrl X" 11/14 400 mono text.tertiary
+37,117 28.5x16 "Copy" 12/16 400 text.primary
+207.5,118 39.5x14 "Ctrl C" 11/14 400 mono text.tertiary
+37,143 45x16 "Rename" 12/16 400 text.primary
+234,144 13x14 "F2" 11/14 400 mono text.tertiary
+37,168 210x1 line.hairline
+37,179 14x14 icon device-mobile text.secondary
+59,178 124.5x16 "Send to Tanzir’s phone" 12/16 400 text.primary
+37,205 14x14 icon fingerprint text.secondary
+59,204 95.5x16 "Check fingerprint" 12/16 400 text.primary
+37,231 14x14 icon eye-slash text.tertiary
+59,230 106.5x16 "Strip hidden details" 12/16 400 text.tertiary
+37,255 210x1 line.hairline
+29,260 226x26 r6 accent.base @221,263
+37,265 64x16 "Move to bin" 12/16 400 accent.on
+227,266 20x14 "Del" 11/14 400 mono accent.on
+256,46 160x123 r10 surface.menu shadow @259,108
+269,56 25x16 "Kate" 12/16 400 text.primary
+269,82 28x16 "Slate" 12/16 400 text.primary
+269,108 38x16 "Firefox" 12/16 400 text.primary
+269,133 134x1 line.hairline
+269,143 74x16 "Another app…" 12/16 400 text.primary
+
+== R2.8  A file is chosen  [monsoon]
+   Groups are split by a hairline. The sentence and facts belong to the chosen row.
+   picture 560x336, the part that counts 20,20 520x291
+20,20 520x291 r10 surface.menu shadow @24,224
+33,29 65.5x17 "New folder" 13/16 400 text.primary
+397.5,30 36x16 "mkdir" 12/16 400 mono code.command
+440.5,30 86.5x16 ""New folder"" 12/16 400 mono code.value
+33,55 99.5x17 "Open in Terminal" 13/16 400 text.primary
+426,56 14.5x16 "cd" 12/16 400 mono code.command
+448,56 79x16 "~/Home\ lab" 12/16 400 mono code.value
+33,81 494x1 line.hairline
+25,86 510x26 r6 accent.base @331,89
+33,90 103.5x17 "Check fingerprint" 13/16 400 accent.on
+332.5,91 65x16 "sha256sum" 12/16 400 mono accent.on
+404.5,91 122.5x16 "router-update.bin" 12/16 400 mono accent.on
+33,116 51x17 "File type" 13/16 400 text.primary
+368.5,117 29x16 "file" 12/16 400 mono code.command
+404.5,117 122.5x16 "router-update.bin" 12/16 400 mono code.value
+33,142 115.5x17 "Strip hidden details" 13/16 400 text.tertiary
+347,143 180x16 "photos and documents only" 12/16 400 mono text.tertiary
+33,168 86.5x17 "Send to phone" 13/16 400 text.primary
+325.5,169 36x16 "phone" 12/16 400 mono code.command
+368.5,169 29x16 "send" 12/16 400 mono code.value
+404.5,169 122.5x16 "router-update.bin" 12/16 400 mono code.value
+33,194 494x1 line.hairline
+33,203 49x17 "Rename" 13/16 400 text.primary
+368.5,204 14.5x16 "mv" 12/16 400 mono code.command
+390,204 122.5x16 "router-update.bin" 12/16 400 mono code.value
+520,204 7x16 "…" 12/16 400 mono code.value
+33,231 494x1 line.hairline
+33,242 493.5x32 "Reads the file and prints a code unique to it. If it matches the maker’s site, the download is genuine." 12/16 400 text.secondary
+33,283 14x14 icon shield-check state.ok
+53,282 58.5x16 "Only reads" 12/16 400 state.ok
+399.5,282 28.5x16 "Copy" 12/16 400 accent.base
+446,282 81x16 "Put in Terminal" 12/16 400 accent.base
+
+== R2.9  No file is chosen  [monsoon]
+   The command shows the word file. Rows that need one are grey until then, and the footer says so.
+   picture 560x336, the part that counts 20,20 520x275
+20,20 520x275 r10 surface.menu shadow @23,158
+33,29 65.5x17 "New folder" 13/16 400 text.primary
+397.5,30 36x16 "mkdir" 12/16 400 mono code.command
+440.5,30 86.5x16 ""New folder"" 12/16 400 mono code.value
+25,51 510x26 r6 accent.base @29,64
+33,55 99.5x17 "Open in Terminal" 13/16 400 accent.on
+426,56 14.5x16 "cd" 12/16 400 mono accent.on
+448,56 79x16 "~/Home\ lab" 12/16 400 mono accent.on
+33,81 494x1 line.hairline
+33,90 103.5x17 "Check fingerprint" 13/16 400 text.tertiary
+426,91 65x16 "sha256sum" 12/16 400 mono code.command
+498,91 29x16 "file" 12/16 400 mono code.value
+33,116 51x17 "File type" 13/16 400 text.tertiary
+462,117 29x16 "file" 12/16 400 mono code.command
+498,117 29x16 "file" 12/16 400 mono code.value
+33,142 115.5x17 "Strip hidden details" 13/16 400 text.tertiary
+347,143 180x16 "photos and documents only" 12/16 400 mono text.tertiary
+33,168 86.5x17 "Send to phone" 13/16 400 text.tertiary
+419,169 36x16 "phone" 12/16 400 mono code.command
+462,169 29x16 "send" 12/16 400 mono code.value
+498,169 29x16 "file" 12/16 400 mono code.value
+33,194 494x1 line.hairline
+33,203 49x17 "Rename" 13/16 400 text.tertiary
+462,204 14.5x16 "mv" 12/16 400 mono code.command
+484,204 29x16 "file" 12/16 400 mono code.value
+520,204 7x16 "…" 12/16 400 mono code.value
+33,231 494x1 line.hairline
+33,242 285.5x16 "Choose a file in Files first. Then this row fills itself in." 12/16 400 text.secondary
+33,267 14x14 icon info text.secondary
+53,266 65x16 "Needs a file" 12/16 400 text.secondary
+
+== R2.10  A row that changes something  [monsoon]
+   Amber facts name the change. The buttons stay the same.
+   picture 560x336, the part that counts 20,20 520x275
+20,20 520x275 r10 surface.menu shadow @23,158
+33,29 65.5x17 "New folder" 13/16 400 text.primary
+397.5,30 36x16 "mkdir" 12/16 400 mono code.command
+440.5,30 86.5x16 ""New folder"" 12/16 400 mono code.value
+33,55 99.5x17 "Open in Terminal" 13/16 400 text.primary
+426,56 14.5x16 "cd" 12/16 400 mono code.command
+448,56 79x16 "~/Home\ lab" 12/16 400 mono code.value
+33,81 494x1 line.hairline
+33,90 103.5x17 "Check fingerprint" 13/16 400 text.primary
+332.5,91 65x16 "sha256sum" 12/16 400 mono code.command
+404.5,91 122.5x16 "router-update.bin" 12/16 400 mono code.value
+33,116 51x17 "File type" 13/16 400 text.primary
+368.5,117 29x16 "file" 12/16 400 mono code.command
+404.5,117 122.5x16 "router-update.bin" 12/16 400 mono code.value
+33,142 115.5x17 "Strip hidden details" 13/16 400 text.tertiary
+347,143 180x16 "photos and documents only" 12/16 400 mono text.tertiary
+33,168 86.5x17 "Send to phone" 13/16 400 text.primary
+325.5,169 36x16 "phone" 12/16 400 mono code.command
+368.5,169 29x16 "send" 12/16 400 mono code.value
+404.5,169 122.5x16 "router-update.bin" 12/16 400 mono code.value
+33,194 494x1 line.hairline
+25,199 510x26 r6 accent.base @29,212
+33,203 49x17 "Rename" 13/16 400 accent.on
+368.5,204 14.5x16 "mv" 12/16 400 mono accent.on
+390,204 122.5x16 "router-update.bin" 12/16 400 mono accent.on
+520,204 7x16 "…" 12/16 400 mono accent.on
+33,231 494x1 line.hairline
+33,242 425.5x16 "Gives the file a new name in the same folder. Asks before it replaces anything." 12/16 400 text.secondary
+33,267 14x14 icon warning state.warn
+53,266 125.5x16 "Changes one file name" 12/16 400 state.warn
+399.5,266 28.5x16 "Copy" 12/16 400 accent.base
+446,266 81x16 "Put in Terminal" 12/16 400 accent.base
+
+== R2.11  Copied  [monsoon]
+   The word changes for 1.6 seconds. The panel stays open.
+   picture 560x336, the part that counts 20,20 520x291
+20,20 520x291 r10 surface.menu shadow @24,224
+33,29 65.5x17 "New folder" 13/16 400 text.primary
+397.5,30 36x16 "mkdir" 12/16 400 mono code.command
+440.5,30 86.5x16 ""New folder"" 12/16 400 mono code.value
+33,55 99.5x17 "Open in Terminal" 13/16 400 text.primary
+426,56 14.5x16 "cd" 12/16 400 mono code.command
+448,56 79x16 "~/Home\ lab" 12/16 400 mono code.value
+33,81 494x1 line.hairline
+25,86 510x26 r6 accent.base @331,89
+33,90 103.5x17 "Check fingerprint" 13/16 400 accent.on
+332.5,91 65x16 "sha256sum" 12/16 400 mono accent.on
+404.5,91 122.5x16 "router-update.bin" 12/16 400 mono accent.on
+33,116 51x17 "File type" 13/16 400 text.primary
+368.5,117 29x16 "file" 12/16 400 mono code.command
+404.5,117 122.5x16 "router-update.bin" 12/16 400 mono code.value
+33,142 115.5x17 "Strip hidden details" 13/16 400 text.tertiary
+347,143 180x16 "photos and documents only" 12/16 400 mono text.tertiary
+33,168 86.5x17 "Send to phone" 13/16 400 text.primary
+325.5,169 36x16 "phone" 12/16 400 mono code.command
+368.5,169 29x16 "send" 12/16 400 mono code.value
+404.5,169 122.5x16 "router-update.bin" 12/16 400 mono code.value
+33,194 494x1 line.hairline
+33,203 49x17 "Rename" 13/16 400 text.primary
+368.5,204 14.5x16 "mv" 12/16 400 mono code.command
+390,204 122.5x16 "router-update.bin" 12/16 400 mono code.value
+520,204 7x16 "…" 12/16 400 mono code.value
+33,231 494x1 line.hairline
+33,242 493.5x32 "Reads the file and prints a code unique to it. If it matches the maker’s site, the download is genuine." 12/16 400 text.secondary
+33,283 14x14 icon shield-check state.ok
+53,282 58.5x16 "Only reads" 12/16 400 state.ok
+389.5,282 38.5x16 "Copied" 12/16 400 accent.base
+446,282 81x16 "Put in Terminal" 12/16 400 accent.base
+
+== R2.12  No list for this app  [monsoon]
+   Ten apps have a list. The rest get this, never an empty panel.
+   picture 400x160, the part that counts 20,20 360x130
+20,20 360x130 r10 surface.menu shadow @24,85
+38,38 167x17 "No commands for Ingle yet" 13/18 600 text.primary
+38,60 302x32 "X-ray knows Files, Terminal, Browser, Kate and six more apps." 12/16 400 text.secondary
+38,106 86x28 r6 surface.raised @81,120
+50,112 62x16 "See the list" 12/16 400 text.primary
+
+== R2.13  The desk service stopped  [monsoon]
+   The same three parts everywhere: what happened, what still works, one button.
+   picture 400x160, the part that counts 20,20 360x130
+20,20 360x130 r10 surface.menu shadow @24,85
+38,38 159.5x17 "The desk service stopped" 13/18 600 text.primary
+38,60 322.5x32 "Your apps and files are fine. Commands come back when it starts." 12/16 400 text.secondary
+38,106 94.5x28 r6 accent.base @85,120
+50,112 70.5x16 "Start it again" 12/16 400 accent.on
+
+== R2.14  Nothing in front  [monsoon]
+   Shown when only the wallpaper is in front.
+   picture 400x160, the part that counts 20,20 360x114
+20,20 360x114 r10 surface.menu shadow @200,34
+38,38 107.5x17 "Open an app first" 13/18 600 text.primary
+38,60 254.5x16 "X-ray shows what its menus do, as commands." 12/16 400 text.secondary
+38,90 82x28 r6 surface.raised @79,104
+50,96 58x16 "Open Files" 12/16 400 text.primary
+126,90 103x28 r6 surface.raised @178,104
+138,96 79x16 "Open Terminal" 12/16 400 text.primary
+
+== R2.15  Padma  [padma]
+   picture 284x290, the part that counts 20,20 236x236
+20,20 236x236 r10 surface.menu shadow @24,138
+33,30 71x16 "New window" 12/16 400 text.primary
+203.5,31 39.5x14 "Ctrl N" 11/14 400 mono text.tertiary
+33,56 46.5x16 "New tab" 12/16 400 text.primary
+203.5,57 39.5x14 "Ctrl T" 11/14 400 mono text.tertiary
+33,82 67.5x16 "Open recent" 12/16 400 text.primary
+231,84 12x12 icon caret-right text.tertiary
+33,107 210x1 line.hairline
+33,118 14x14 icon check accent.base
+55,117 97.5x16 "Show hidden files" 12/16 400 text.primary
+203.5,118 39.5x14 "Ctrl H" 11/14 400 mono text.tertiary
+55,143 59x16 "Show path" 12/16 400 text.primary
+33,168 210x1 line.hairline
+33,178 31x16 "Paste" 12/16 400 text.tertiary
+203.5,179 39.5x14 "Ctrl V" 11/14 400 mono text.tertiary
+25,199 226x26 r6 accent.base @29,212
+33,204 45x16 "Rename" 12/16 400 accent.on
+230,205 13x14 "F2" 11/14 400 mono accent.on
+33,230 64x16 "Move to bin" 12/16 400 text.primary
+223,231 20x14 "Del" 11/14 400 mono text.tertiary
+
+== R2.16  Jonaki  [jonaki]
+   picture 284x290, the part that counts 20,20 236x236
+20,20 236x236 r10 surface.menu shadow @24,138
+33,30 71x16 "New window" 12/16 400 text.primary
+203.5,31 39.5x14 "Ctrl N" 11/14 400 mono text.tertiary
+33,56 46.5x16 "New tab" 12/16 400 text.primary
+203.5,57 39.5x14 "Ctrl T" 11/14 400 mono text.tertiary
+33,82 67.5x16 "Open recent" 12/16 400 text.primary
+231,84 12x12 icon caret-right text.tertiary
+33,107 210x1 line.hairline
+33,118 14x14 icon check accent.base
+55,117 97.5x16 "Show hidden files" 12/16 400 text.primary
+203.5,118 39.5x14 "Ctrl H" 11/14 400 mono text.tertiary
+55,143 59x16 "Show path" 12/16 400 text.primary
+33,168 210x1 line.hairline
+33,178 31x16 "Paste" 12/16 400 text.tertiary
+203.5,179 39.5x14 "Ctrl V" 11/14 400 mono text.tertiary
+25,199 226x26 r6 accent.base @29,212
+33,204 45x16 "Rename" 12/16 400 accent.on
+230,205 13x14 "F2" 11/14 400 mono accent.on
+33,230 64x16 "Move to bin" 12/16 400 text.primary
+223,231 20x14 "Del" 11/14 400 mono text.tertiary
+
+== R2.17  Neel  [neel]
+   picture 284x290, the part that counts 20,20 236x236
+20,20 236x236 r10 surface.menu shadow @24,138
+33,30 71x16 "New window" 12/16 400 text.primary
+203.5,31 39.5x14 "Ctrl N" 11/14 400 mono text.tertiary
+33,56 46.5x16 "New tab" 12/16 400 text.primary
+203.5,57 39.5x14 "Ctrl T" 11/14 400 mono text.tertiary
+33,82 67.5x16 "Open recent" 12/16 400 text.primary
+231,84 12x12 icon caret-right text.tertiary
+33,107 210x1 line.hairline
+33,118 14x14 icon check accent.base
+55,117 97.5x16 "Show hidden files" 12/16 400 text.primary
+203.5,118 39.5x14 "Ctrl H" 11/14 400 mono text.tertiary
+55,143 59x16 "Show path" 12/16 400 text.primary
+33,168 210x1 line.hairline
+33,178 31x16 "Paste" 12/16 400 text.tertiary
+203.5,179 39.5x14 "Ctrl V" 11/14 400 mono text.tertiary
+25,199 226x26 r6 accent.base @29,212
+33,204 45x16 "Rename" 12/16 400 accent.on
+230,205 13x14 "F2" 11/14 400 mono accent.on
+33,230 64x16 "Move to bin" 12/16 400 text.primary
+223,231 20x14 "Del" 11/14 400 mono text.tertiary
+
+== R2.18  X-ray in Padma  [padma]
+   picture 388x290, the part that counts 16,20 356x188
+16,20 356x188 r10 surface.menu shadow @20,76
+29,29 65.5x17 "New folder" 13/16 400 text.primary
+229.5,30 36x16 "mkdir" 12/16 400 mono code.command
+272.5,30 86.5x16 ""New folder"" 12/16 400 mono code.value
+21,51 346x26 r6 accent.base @25,64
+29,55 103.5x17 "Check fingerprint" 13/16 400 accent.on
+215,56 65x16 "sha256sum" 12/16 400 mono accent.on
+287,56 72x16 "router.bin" 12/16 400 mono accent.on
+29,81 51x17 "File type" 13/16 400 text.primary
+251,82 29x16 "file" 12/16 400 mono code.command
+287,82 72x16 "router.bin" 12/16 400 mono code.value
+29,107 330x1 line.hairline
+29,116 49x17 "Rename" 13/16 400 text.primary
+251,117 14.5x16 "mv" 12/16 400 mono code.command
+272.5,117 72x16 "router.bin" 12/16 400 mono code.value
+352,117 7x16 "…" 12/16 400 mono code.value
+29,144 330x1 line.hairline
+29,155 240.5x16 "Reads the file and prints a code unique to it." 12/16 400 text.secondary
+29,180 14x14 icon shield-check code.value
+49,179 58.5x16 "Only reads" 12/16 400 code.value
+231.5,179 28.5x16 "Copy" 12/16 400 accent.base
+278,179 81x16 "Put in Terminal" 12/16 400 accent.base

@@ -84,3 +84,32 @@ A 2 GB video, 200 photos at once, Wi-Fi off in the middle, storage full. Nothing
 
 ### A6-04 Permissions and privacy
 Each permission refused, then given. What is in app storage after a day. What a stolen, unlocked phone can do to the desk. Nothing leaves for any address but the desk: check with a traffic recorder.
+
+# A7 Refine
+
+The desk's refinement (M10 to M12) has a small part for the phone: 12 pictures on one sheet, `R21`. They are states the first pictures did not show. Each is a line in `handover/android/states.json`, and an item is finished when each of its lines is. `python handover/state.py next --track phone` prints what is left.
+
+Here the emulator is needed. For every picture:
+
+1. `python handover/compare.py --numbers R21.1` prints sizes, words and colours
+2. Build it, then `python handover/state.py built R21.1 --track phone`
+3. Bring the state up in the emulator and take `adb exec-out screencap -p > shot.png`. An emulator of 390 by 844 dp at density 2 gives the picture's own size
+4. `python handover/compare.py R21.1 shot.png`, open `build/look/R21.1.png`, answer the 7 questions in `handover/refine/COMPARE.md`, fix, repeat
+5. `python handover/state.py seen R21.1 "Same, with Android's own status bar" --track phone`
+
+Add a debug-only way to open each state without a desk: an intent extra, `adb shell am start -n com.tanziro.tigershell/.MainActivity --es state R21.4`. It must not exist in the release build. Every new word in `values/` and `values-bn/`. Android's own questions and status bar are allowed differences.
+
+### A7-01 Finding and pairing, in the desk's words
+Pictures: R21.1-3. After 30 seconds without a desk: the same three reasons as the desk's own page, in the same order (same Wi-Fi, guest networks keep devices apart, Bluetooth). The code is 8 letters and numbers in fours, at the same moment as the desk. Different codes: what it may mean, and Start again. The desk's side is M12-01: if its words change there, they change here.
+
+### A7-02 When the link is not all there
+Pictures: R21.4-6. Out of reach: the last tab stays, with what waits and a button to look again. Bluetooth only: say what a file will take before it is sent, with Wait for Wi-Fi first. The desk is locked: the trackpad waits. Don't offer to unlock, that is P03.
+
+### A7-03 What the phone must allow
+Pictures: R21.7-9. Our own sentence before Android's question, one permission at a time, only when the thing that needs it is used. Refused before: the button opens the right settings page. Stopped by the phone's maker: shown after it happened once, with the button for that maker.
+
+### A7-04 Sending, speaking, and Padma
+Pictures: R21.10-12. Every transfer says one of five things: its size, Waiting, On both, the reason it failed, or Try again. Nothing heard is not an error: the words already there stay. Padma is the light theme: check the dark key strip and the waveform in it.
+
+### A7-05 An app that installs
+Feature: F53. The release has an **unsigned** APK, and Android refuses to install those, while the download page offers it. The workflow is ready. Only the owner can make the key: `handover/OWNER.md` says how, in four steps. Until the four secrets exist, do this much: set `signed` to false and `available` to false in `docs/data/android-release.json`, then `block` the item with "Waiting for the owner's key". When they exist: run the workflow on a new tag, check with `apksigner verify --print-certs`, install the file itself on an emulator, fill in the size and SHA-256, and set both to true.

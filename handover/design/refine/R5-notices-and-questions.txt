@@ -1,0 +1,365 @@
+R5 Notices and questions
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R5.1  With buttons  [monsoon]
+   340 wide, 12 and 14 padding, corner 14. The safest button comes first, and none is accent.
+   picture 412x164, the part that counts 52,14 340x98
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 app files
+102,26 123x17 "Landed on the stick" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 213.5x16 "router-update.bin, 18 MB, from Browser" 12/16 400 text.secondary
+102,72 104x28 r6 surface.hover @154,86
+114,78 80x16 "Send to phone" 12/16 400 text.primary
+212,72 69.5x28 r6 surface.hover @247,86
+224,78 45.5x16 "Check it" 12/16 400 text.primary
+
+== R5.2  Long words  [monsoon]
+   Title 1 line, text 3 lines, then an ellipsis. Pressing the notice opens the rest.
+   picture 412x164, the part that counts 52,14 340x130
+52,14 340x130 r14 surface.menu shadow @72,79
+66,26 26x26 app toolbox
+102,26 157x17 "Map my network finished" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 259.5x48 "5 devices answered. One is new since Thursday and has no name yet. It joined at 17:12 and has asked the router for its address 4 times since…" 12/16 400 text.secondary
+102,104 126x28 r6 surface.hover @165,118
+114,110 102x16 "See what changed" 12/16 400 text.primary
+
+== R5.3  Something is moving  [monsoon]
+   The line fills. No second notice when it ends: this one changes.
+   picture 412x164, the part that counts 52,14 340x112
+52,14 340x112 r14 surface.menu shadow @72,70
+66,26 26x26 app phone
+102,26 160.5x17 "Sending to Tanzir’s phone" 13/18 600 text.primary
+358.5,28 19.5x14 "61%" 11/14 400 text.tertiary
+102,46 162.5x16 "router-manual.pdf, 11 of 18 MB" 12/16 400 text.secondary
+102,72 276x4 r2 line.strong
+102,72 168.5x4 r2 accent.base
+102,86 50x28 r6 surface.hover @127,100
+114,92 26x16 "Stop" 12/16 400 text.primary
+
+== R5.4  Your choice is needed  [monsoon]
+   Stays until answered. The cautious answer is first.
+   picture 412x164, the part that counts 52,14 340x114
+52,14 340x114 r14 surface.menu shadow @72,71
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon warning state.warn
+102,26 203x17 "Cafe Guest has a different router" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 266x32 "The name matches one you saved, but the router does not. Someone may be copying it." 12/16 400 text.secondary
+102,88 70.5x28 r6 surface.hover @137,102
+114,94 46.5x16 "Not now" 12/16 400 text.primary
+178.5,88 74x28 r6 surface.hover @215,102
+190.5,94 50x16 "Compare" 12/16 400 text.primary
+258,88 70x28 r6 surface.hover @293,102
+270,94 46x16 "Connect" 12/16 400 state.stop
+
+== R5.5  It did not work  [monsoon]
+   What happened, then what to do. Never the word error.
+   picture 412x164, the part that counts 52,14 340x114
+52,14 340x114 r14 surface.menu shadow @72,71
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon warning state.stop
+102,26 210x17 "Could not send router-manual.pdf" 13/18 600 text.primary
+354,28 24x14 "17:31" 11/14 400 text.tertiary
+102,46 267.5x32 "The phone’s storage is full. Make room on it, then try again." 12/16 400 text.secondary
+102,88 74x28 r6 surface.hover @139,102
+114,94 50x16 "Try again" 12/16 400 text.primary
+
+== R5.6  After a button is pressed  [monsoon]
+   Buttons go at once. One line says what came of it, for 4 seconds.
+   picture 412x164, the part that counts 52,14 340x60
+52,14 340x60 r14 surface.menu shadow @222,21
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon check state.ok
+102,26 203x17 "Cafe Guest has a different router" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 244.5x16 "Left alone. The desk will ask again next time." 12/16 400 text.secondary
+
+== R5.7  Three or fewer  [monsoon]
+   8 apart, newest on top. They never cover the bar.
+   picture 412x250, the part that counts 52,14 340x204
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 app phone
+102,26 25x17 "Rafi" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 186x16 "Did the router update go through?" 12/16 400 text.secondary
+102,72 55x28 r6 surface.hover @129,86
+114,78 31x16 "Reply" 12/16 400 text.primary
+52,120 340x98 r14 surface.menu shadow @72,169
+66,132 26x26 app watch
+102,132 185.5x17 "A new device joined Home lab" 13/18 600 text.primary
+354.5,134 24x14 "17:12" 11/14 400 text.tertiary
+102,152 183x16 "Calls itself pi-lab. First seen 17:12." 12/16 400 text.secondary
+102,178 70x28 r6 surface.hover @137,192
+114,184 46x16 "I know it" 12/16 400 text.primary
+178,178 88x28 r6 surface.hover @222,192
+190,184 64x16 "Look closer" 12/16 400 text.primary
+
+== R5.8  Four or more  [monsoon]
+   The newest two stay. The rest fold into one row.
+   picture 412x282, the part that counts 52,14 340x246
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 app phone
+102,26 25x17 "Rafi" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 186x16 "Did the router update go through?" 12/16 400 text.secondary
+102,72 55x28 r6 surface.hover @129,86
+114,78 31x16 "Reply" 12/16 400 text.primary
+52,120 340x98 r14 surface.menu shadow @72,169
+66,132 26x26 app watch
+102,132 185.5x17 "A new device joined Home lab" 13/18 600 text.primary
+354.5,134 24x14 "17:12" 11/14 400 text.tertiary
+102,152 183x16 "Calls itself pi-lab. First seen 17:12." 12/16 400 text.secondary
+102,178 70x28 r6 surface.hover @137,192
+114,184 46x16 "I know it" 12/16 400 text.primary
+178,178 88x28 r6 surface.hover @222,192
+190,184 64x16 "Look closer" 12/16 400 text.primary
+52,226 340x34 r14 surface.menu shadow @222,243
+66,235 38.5x16 "2 more" 12/16 400 text.secondary
+331,235 47x16 "Show all" 12/16 400 accent.base
+
+== R5.9  Replying in place  [monsoon]
+   The field takes the buttons’ row, so the notice keeps its height.
+   picture 412x250, the part that counts 52,14 340x98
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 app phone
+102,26 25x17 "Rafi" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 186x16 "Did the router update go through?" 12/16 400 text.secondary
+102,72 217.5x28 r6 surface.hover @307,86
+112,78 97.5x16 "Yes, done at 17:40" 12/18 400 text.primary
+210.5,79 2x14 accent.base
+325.5,72 52.5x28 r6 accent.base @352,86
+337.5,78 28.5x16 "Send" 12/16 400 accent.on
+
+== R5.10  With the control centre open  [monsoon]
+   Notices move left of it, 8 px away. Nothing is ever underneath.
+   picture 840x200, the part that counts 108,14 720x186
+456,14 372x236 r14 surface.menu shadow @642,107
+470,28 167x52 r12 accent.soft @627,54
+482,40 28x28 r14 accent.base @506,54
+489,47 14x14 icon wifi-high accent.on
+520,38.5 29.5x16 "Wi-Fi" 12/16 500 text.primary
+520,55.5 47x14 "Home 5G" 11/14 400 text.secondary
+647,28 167x52 r12 accent.soft @804,54
+659,40 28x28 r14 accent.base @683,54
+666,47 14x14 icon bluetooth accent.on
+697,38.5 55x16 "Bluetooth" 12/16 500 text.primary
+697,55.5 72x14 "Tanzir’s phone" 11/14 400 text.secondary
+108,14 340x98 r14 surface.menu shadow @128,63
+122,26 26x26 app phone
+158,26 25x17 "Rafi" 13/18 600 text.primary
+412.5,28 21.5x14 "now" 11/14 400 text.tertiary
+158,46 186x16 "Did the router update go through?" 12/16 400 text.secondary
+158,72 55x28 r6 surface.hover @185,86
+170,78 31x16 "Reply" 12/16 400 text.primary
+
+== R5.11  Over a film or a full-screen window  [monsoon]
+   Only notices that need a choice appear. The rest wait behind the bell in the bar.
+   picture 412x200, the part that counts 52,14 340x60
+52,14 340x60 r14 surface.menu shadow @222,21
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon battery-low state.warn
+102,26 88.5x17 "Battery at 12%" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 265.5x16 "About 25 minutes left. Plug in or save your work." 12/16 400 text.secondary
+
+== R5.12  A practice site  [monsoon]
+   Plasma draws the window. We own the icon, the two sentences and the colours.
+   picture 412x270, the part that counts 20,43 372x184
+20,43 372x184 r14 surface.menu shadow @206,172
+40,63 32x32 app toolbox
+84,63 142x19 "Start a practice site" 15/20 600 text.primary
+84,87 275.5x32 "DVWA runs on this computer only. Nothing on your network can open it." 12/16 400 text.secondary
+40,133 332x32 r6 surface.hover @206,149
+50,141 2x16 accent.base
+53,140 69x17 "Passphrase" 13/18 400 text.tertiary
+348,142 14x14 icon eye text.secondary
+252.5,181 62x28 r6 surface.hover @284,195
+264.5,187 38x16 "Cancel" 12/16 400 text.primary
+321,181 51x28 r6 accent.base @346,195
+333,187 27x16 "Start" 12/16 400 accent.on
+
+== R5.13  Watch  [monsoon]
+   You approve once. It holds until you log out, so it never asks every 10 minutes.
+   picture 412x270, the part that counts 20,43 372x184
+20,43 372x184 r14 surface.menu shadow @206,172
+40,63 32x32 app watch
+84,63 188.5x19 "Check your home network" 15/20 600 text.primary
+84,87 274.5x32 "Asks each device on Home lab to answer, every 10 minutes until you log out." 12/16 400 text.secondary
+40,133 332x32 r6 surface.hover @206,149
+50,141 2x16 accent.base
+53,140 69x17 "Passphrase" 13/18 400 text.tertiary
+348,142 14x14 icon eye text.secondary
+249.5,181 62x28 r6 surface.hover @281,195
+261.5,187 38x16 "Cancel" 12/16 400 text.primary
+317.5,181 54.5x28 r6 accent.base @345,195
+329.5,187 30.5x16 "Allow" 12/16 400 accent.on
+
+== R5.14  The sign-in screen  [monsoon]
+   picture 412x270, the part that counts 20,43 372x184
+20,43 372x184 r14 surface.menu shadow @206,172
+40,63 30x30 icon x text.primary
+82,63 188x19 "Change the sign-in screen" 15/20 600 text.primary
+82,87 285x32 "Uses the Padma colours and picture before you sign in." 12/16 400 text.secondary
+40,133 332x32 r6 surface.hover @206,149
+50,141 2x16 accent.base
+53,140 69x17 "Passphrase" 13/18 400 text.tertiary
+348,142 14x14 icon eye text.secondary
+237.5,181 62x28 r6 surface.hover @269,195
+249.5,187 38x16 "Cancel" 12/16 400 text.primary
+305.5,181 66.5x28 r6 accent.base @339,195
+317.5,187 42.5x16 "Change" 12/16 400 accent.on
+
+== R5.15  Set up saving  [monsoon]
+   Red only for what can’t be undone.
+   picture 412x270, the part that counts 20,43 372x184
+20,43 372x184 r14 surface.menu shadow @206,172
+40,63 32x32 r9 surface.hover @45,67
+47,70 18x18 icon usb state.stop
+84,63 189.5x19 "Set up saving on this stick" 15/20 600 text.primary
+84,87 286x32 "Makes a locked space in the empty part of the stick. Your files on other drives are not touched." 12/16 400 text.secondary
+40,133 332x32 r6 surface.hover @206,149
+50,141 2x16 accent.base
+53,140 69x17 "Passphrase" 13/18 400 text.tertiary
+348,142 14x14 icon eye text.secondary
+244,181 62x28 r6 surface.hover @275,195
+256,187 38x16 "Cancel" 12/16 400 text.primary
+312,181 60x28 r6 surface.hover @342,195
+324,187 36x16 "Set up" 12/16 400 state.stop
+
+== R5.16  Wrong passphrase  [monsoon]
+   Says it under the field. The text stays chosen, so typing replaces it.
+   picture 412x270, the part that counts 20,32 372x206
+20,32 372x206 r14 surface.menu shadow @24,135
+40,52 32x32 app toolbox
+84,52 142x19 "Start a practice site" 15/20 600 text.primary
+84,76 275.5x32 "DVWA runs on this computer only. Nothing on your network can open it." 12/16 400 text.secondary
+40,122 332x32 r6 surface.hover @206,138
+50,129 48.5x17 "••••••••" 13/18 400 text.primary
+99.5,130 2x16 accent.base
+348,131 14x14 icon eye text.secondary
+40,160 202x16 "That is not the passphrase. Try again." 12/16 400 state.stop
+252.5,192 62x28 r6 surface.hover @284,206
+264.5,198 38x16 "Cancel" 12/16 400 text.primary
+321,192 51x28 r6 accent.base @346,206
+333,198 27x16 "Start" 12/16 400 accent.on
+
+== R5.17  Caps Lock is on  [monsoon]
+   Amber, before the mistake and not after it.
+   picture 412x270, the part that counts 20,32 372x206
+20,32 372x206 r14 surface.menu shadow @24,135
+40,52 32x32 app watch
+84,52 188.5x19 "Check your home network" 15/20 600 text.primary
+84,76 274.5x32 "Asks each device on Home lab to answer, every 10 minutes until you log out." 12/16 400 text.secondary
+40,122 332x32 r6 surface.hover @206,138
+50,129 24x17 "••••" 13/18 400 text.primary
+75,130 2x16 accent.base
+348,131 14x14 icon eye text.secondary
+40,161 14x14 icon arrow-fat-line-up state.warn
+60,160 87x16 "Caps Lock is on" 12/16 400 state.warn
+249.5,192 62x28 r6 surface.hover @281,206
+261.5,198 38x16 "Cancel" 12/16 400 text.primary
+317.5,192 54.5x28 r6 accent.base @345,206
+329.5,198 30.5x16 "Allow" 12/16 400 accent.on
+
+== R5.18  Remove a file  [monsoon]
+   The row becomes the question. Escape brings the row back.
+   picture 412x68, the part that counts 0,0 412x68
+0,0 412x68 r12 surface.window @4,34
+10,10 392x48 r10 surface.raised @206,16
+22,26 16x16 icon trash state.stop
+48,25 157x17 "Move this copy to the bin?" 13/18 400 text.primary
+278.5,20 54x28 r6 surface.hover @306,34
+290.5,26 30x16 "Move" 12/16 400 state.stop
+342.5,20 51.5x28 r6 surface.hover @368,34
+354.5,26 27.5x16 "Keep" 12/16 400 text.primary
+
+== R5.19  Forget a phone  [monsoon]
+   picture 412x68, the part that counts 0,0 412x68
+0,0 412x68 r12 surface.window @4,34
+10,10 392x48 r10 surface.raised @206,16
+22,26 16x16 icon device-mobile state.stop
+48,25 134x17 "Forget Tanzir’s phone?" 13/18 400 text.primary
+273,20 59.5x28 r6 surface.hover @303,34
+285,26 35.5x16 "Forget" 12/16 400 state.stop
+342.5,20 51.5x28 r6 surface.hover @368,34
+354.5,26 27.5x16 "Keep" 12/16 400 text.primary
+
+== R5.20  Undo beats asking  [monsoon]
+   If it can be undone, do it and offer the way back for 6 seconds.
+   picture 412x68, the part that counts 0,0 412x68
+0,0 412x68 r12 surface.window @4,34
+10,10 392x48 r10 surface.raised @206,16
+22,26 16x16 icon check state.ok
+48,25 165x17 "Padma is on. Was Monsoon." 13/18 400 text.primary
+321,20 73x28 r6 surface.hover @358,34
+333,26 49x16 "Put back" 12/16 400 text.primary
+
+== R5.21  Padma  [padma]
+   picture 412x232, the part that counts 52,14 340x204
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 app files
+102,26 123x17 "Landed on the stick" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 213.5x16 "router-update.bin, 18 MB, from Browser" 12/16 400 text.secondary
+102,72 104x28 r6 surface.hover @154,86
+114,78 80x16 "Send to phone" 12/16 400 text.primary
+212,72 69.5x28 r6 surface.hover @247,86
+224,78 45.5x16 "Check it" 12/16 400 text.primary
+52,120 340x98 r14 surface.menu shadow @72,169
+66,132 26x26 r7 surface.raised @86,135
+72,138 14x14 icon warning state.warn
+102,132 203x17 "Cafe Guest has a different router" 13/18 600 text.primary
+356.5,134 21.5x14 "now" 11/14 400 text.tertiary
+102,152 237.5x16 "The name matches, but the router does not." 12/16 400 text.secondary
+102,178 70.5x28 r6 surface.hover @137,192
+114,184 46.5x16 "Not now" 12/16 400 text.primary
+178.5,178 74x28 r6 surface.hover @215,192
+190.5,184 50x16 "Compare" 12/16 400 text.primary
+
+== R5.22  Jonaki  [jonaki]
+   picture 412x232, the part that counts 52,14 340x204
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 app files
+102,26 123x17 "Landed on the stick" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 213.5x16 "router-update.bin, 18 MB, from Browser" 12/16 400 text.secondary
+102,72 104x28 r6 surface.hover @154,86
+114,78 80x16 "Send to phone" 12/16 400 text.primary
+212,72 69.5x28 r6 surface.hover @247,86
+224,78 45.5x16 "Check it" 12/16 400 text.primary
+52,120 340x98 r14 surface.menu shadow @72,169
+66,132 26x26 r7 surface.raised @86,135
+72,138 14x14 icon warning state.warn
+102,132 203x17 "Cafe Guest has a different router" 13/18 600 text.primary
+356.5,134 21.5x14 "now" 11/14 400 text.tertiary
+102,152 237.5x16 "The name matches, but the router does not." 12/16 400 text.secondary
+102,178 70.5x28 r6 surface.hover @137,192
+114,184 46.5x16 "Not now" 12/16 400 text.primary
+178.5,178 74x28 r6 surface.hover @215,192
+190.5,184 50x16 "Compare" 12/16 400 text.primary
+
+== R5.23  Neel  [neel]
+   picture 412x232, the part that counts 52,14 340x204
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 app files
+102,26 123x17 "Landed on the stick" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 213.5x16 "router-update.bin, 18 MB, from Browser" 12/16 400 text.secondary
+102,72 104x28 r6 surface.hover @154,86
+114,78 80x16 "Send to phone" 12/16 400 text.primary
+212,72 69.5x28 r6 surface.hover @247,86
+224,78 45.5x16 "Check it" 12/16 400 text.primary
+52,120 340x98 r14 surface.menu shadow @72,169
+66,132 26x26 r7 surface.raised @86,135
+72,138 14x14 icon warning state.warn
+102,132 203x17 "Cafe Guest has a different router" 13/18 600 text.primary
+356.5,134 21.5x14 "now" 11/14 400 text.tertiary
+102,152 237.5x16 "The name matches, but the router does not." 12/16 400 text.secondary
+102,178 70.5x28 r6 surface.hover @137,192
+114,184 46.5x16 "Not now" 12/16 400 text.primary
+178.5,178 74x28 r6 surface.hover @215,192
+190.5,184 50x16 "Compare" 12/16 400 text.primary

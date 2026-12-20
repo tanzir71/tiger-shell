@@ -1,0 +1,59 @@
+# What is left of the refinement
+
+Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
+
+**0 of 569 finished.** 569 to do, 0 built, not checked, 0 checked, 0 left out.
+
+| Item | Checked | Built, not checked | To do |
+|---|---|---|---|
+| M10-02 Shared parts, drop-down lists and the question window | 0 of 27 | - | R19.1-12, R22.9-12, R27.1-8, R27.21-23 |
+| M10-03 Menus | 0 of 26 | - | R2.1-7, R2.14-17, R22.1-8, R22.13-19 |
+| M10-04 The X-ray panel | 0 of 7 | - | R2.8-13, R2.18 |
+| M10-05 One widget theme for every program's windows | 0 of 6 | - | R18.17, R26.7, R26.12, R26.20-22 |
+| M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
+| M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
+| M10-08 Find a tool | 0 of 9 | - | R7.3-4, R24.1-2, R24.18-21, F3 |
+| M10-09 The tool's own column | 0 of 21 | - | R7.5-12, R24.6-17, F24 |
+| M10-10 Learn, and what you know | 0 of 5 | - | R7.1-2, R7.14, R24.3, F4 |
+| M10-11 The Toolbox in smaller windows | 0 of 6 | - | R20.4-5, R24.22-25 |
+| M10-12 Recipes that do what they say | 0 of 12 | - | F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16 |
+| M10-13 The recipe page | 0 of 19 | - | R8.1-17, R20.6, R24.4 |
+| M10-14 The learning path, with real tools | 0 of 9 | - | R7.13, R24.5, F17, F18, F19, F20, F21, F22, F23 |
+| M10-15 Before you leave | 0 of 6 | - | R27.9-14 |
+| M10-16 Admin prompts that name their job | 0 of 7 | - | R5.12-17, F25 |
+| M11-01 Shortcut presses the keys | 0 of 23 | - | R28.1-19, R28.27-28, F26, F27 |
+| M11-02 Shortcut's own window | 0 of 11 | - | R28.20-26, F28, F29, F30, F31 |
+| M11-03 The full sheet, with every command | 0 of 14 | - | R9.1-11, F32, F33, F34 |
+| M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
+| M11-05 The window frame | 0 of 9 | - | R18.1-9 |
+| M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
+| M11-07 Other apps | 0 of 2 | - | R18.18-19 |
+| M11-08 The bar | 0 of 36 | - | R1.1-28, R1.37-44 |
+| M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
+| M11-10 The dock | 0 of 19 | - | R3.1-19 |
+| M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
+| M11-12 The clock | 0 of 3 | - | R23.1-3 |
+| M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
+| M11-14 Battery, Bluetooth and sound | 0 of 6 | - | R23.12-17 |
+| M11-15 Notices | 0 of 23 | - | R5.1-11, R5.18-23, R27.15-20 |
+| M11-16 Alt Tab, keys and screens | 0 of 19 | - | R25.1-19 |
+| M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
+| M12-01 Pairing | 0 of 9 | - | R10.5-13 |
+| M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
+| M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
+| M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
+| M12-05 Watch | 0 of 7 | - | R12.1-7 |
+| M12-06 Connections | 0 of 6 | - | R12.8-13 |
+| M12-07 Capture | 0 of 12 | - | R13.1-12 |
+| M12-08 Speaking | 0 of 13 | - | R13.13-24, F44 |
+| M12-09 Look and Loadouts | 0 of 13 | - | R14.1-13 |
+| M12-10 Welcome | 0 of 10 | - | R15.1-10 |
+| M12-11 The stick | 0 of 13 | - | R16.1-12, F45 |
+| M12-12 Put a copy back | 0 of 1 | - | F46 |
+| M12-13 Practice sites | 0 of 6 | - | R16.13-17, F47 |
+| M12-14 The start menu, starting and leaving | 0 of 9 | - | R4.9, R17.1-5, R17.16-18 |
+| M12-15 Signing in and the lock screen | 0 of 10 | - | R17.6-15 |
+| M12-16 The service and its notices | 0 of 1 | - | F48 |
+| M12-17 The website says what waits | 0 of 3 | - | F49, F50, F51 |
+| M12-18 Small screens, and the last look | 0 of 1 | - | R20.1 |
+| M12-19 The Shelf | 0 of 1 | - | F52 |

@@ -1,0 +1,517 @@
+R13 Capture and speaking
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R13.1  An area  [monsoon]
+   The bar is #08080A with white ink in all four themes, so it never turns white over Padma. 50 high, corner 12, as wide as what is in it.
+   picture 644x360, the part that counts 12,24 620x240
+12,24 620x240 r12 surface.window shadow
+12,24 620x36 surface.sidebar
+26,34 47.5x16 "Terminal" 12/16 500 text.primary
+81.5,34 52x16 "Home lab" 12/16 400 text.tertiary
+26,76 7x16 "~" 12/20 400 mono text.tertiary
+40.5,76 29x16 "nmap" 12/20 400 mono code.command
+76.5,76 21.5x16 "-sn" 12/20 400 mono code.flag
+105,76 101x16 "192.168.1.0/24" 12/20 400 mono code.value
+26,96 79x16 "192.168.1.1" 12/20 400 mono code.value
+105,96 65x16 "router" 12/20 400 mono text.primary
+26,116 86.5x16 "192.168.1.44" 12/20 400 mono code.value
+112.5,116 57.5x16 "pi-lab" 12/20 400 mono text.primary
+0,0 644x360 #03080f 50% @605,180
+12,24 620x240 r12 surface.window shadow @322,192
+12,24 620x36 surface.sidebar
+26,34 47.5x16 "Terminal" 12/16 500 text.primary
+81.5,34 52x16 "Home lab" 12/16 400 text.tertiary
+26,76 7x16 "~" 12/20 400 mono text.tertiary
+40.5,76 29x16 "nmap" 12/20 400 mono code.command
+76.5,76 21.5x16 "-sn" 12/20 400 mono code.flag
+105,76 101x16 "192.168.1.0/24" 12/20 400 mono code.value
+26,96 79x16 "192.168.1.1" 12/20 400 mono code.value
+105,96 65x16 "router" 12/20 400 mono text.primary
+26,116 86.5x16 "192.168.1.44" 12/20 400 mono code.value
+112.5,116 57.5x16 "pi-lab" 12/20 400 mono text.primary
+18,220 75.5x22 r6 island.surface @56,231
+26,224 59.5x14 "420 × 150" 11/14 400 mono island.ink
+39,290 565.5x50 r12 island.surface shadow @571,296
+47,297 250x36 r8 surface.hover
+50,300 69.5x30 r6 #ffffff 14% @54,315
+61,307.5 15x15 icon crop island.ink
+83,307 25.5x16 "Area" 12/16 400 island.ink
+132.5,307.5 15x15 icon terminal-window #a9aaaf
+154.5,307 44.5x16 "Window" 12/16 400 #a9aaaf
+223,307.5 15x15 icon monitor #a9aaaf
+245,307 38.5x16 "Screen" 12/16 400 #a9aaaf
+307.5,297 159.5x36 r8 surface.hover @387,300
+310.5,300 76.5x30 r6 #ffffff 14% @315,315
+321.5,307.5 15x15 icon camera island.ink
+343.5,307 32.5x16 "Photo" 12/16 400 island.ink
+399.5,307.5 15x15 icon play #a9aaaf
+421.5,307 31x16 "Video" 12/16 400 #a9aaaf
+498.5,307.5 15x15 icon text-aa #a9aaaf
+520.5,307 53x16 "Read text" 12/16 400 #a9aaaf
+
+== R13.2  A window  [monsoon]
+   The window under the pointer stays bright and shows its name.
+   picture 644x360, the part that counts 12,24 620x240
+12,24 620x240 r12 surface.window shadow
+12,24 620x36 surface.sidebar
+26,34 47.5x16 "Terminal" 12/16 500 text.primary
+81.5,34 52x16 "Home lab" 12/16 400 text.tertiary
+26,76 7x16 "~" 12/20 400 mono text.tertiary
+40.5,76 29x16 "nmap" 12/20 400 mono code.command
+76.5,76 21.5x16 "-sn" 12/20 400 mono code.flag
+105,76 101x16 "192.168.1.0/24" 12/20 400 mono code.value
+26,96 79x16 "192.168.1.1" 12/20 400 mono code.value
+105,96 65x16 "router" 12/20 400 mono text.primary
+26,116 86.5x16 "192.168.1.44" 12/20 400 mono code.value
+112.5,116 57.5x16 "pi-lab" 12/20 400 mono text.primary
+0,0 644x360 #03080f 50% @4,180
+12,24 620x240 r12 surface.window shadow @322,235
+12,24 620x36 surface.sidebar @322,42
+26,34 47.5x16 "Terminal" 12/16 500 text.primary
+81.5,34 52x16 "Home lab" 12/16 400 text.tertiary
+26,76 7x16 "~" 12/20 400 mono text.tertiary
+40.5,76 29x16 "nmap" 12/20 400 mono code.command
+76.5,76 21.5x16 "-sn" 12/20 400 mono code.flag
+105,76 101x16 "192.168.1.0/24" 12/20 400 mono code.value
+26,96 79x16 "192.168.1.1" 12/20 400 mono code.value
+105,96 65x16 "router" 12/20 400 mono text.primary
+26,116 86.5x16 "192.168.1.44" 12/20 400 mono code.value
+112.5,116 57.5x16 "pi-lab" 12/20 400 mono text.primary
+28,274 135x22 r6 island.surface @95,285
+36,278 119x14 "Terminal, Home lab" 11/14 400 mono island.ink
+39,290 565.5x50 r12 island.surface shadow @571,296
+47,297 250x36 r8 surface.hover
+61,307.5 15x15 icon crop #a9aaaf
+83,307 25.5x16 "Area" 12/16 400 #a9aaaf
+121.5,300 88.5x30 r6 #ffffff 14% @127,315
+132.5,307.5 15x15 icon terminal-window island.ink
+154.5,307 44.5x16 "Window" 12/16 400 island.ink
+223,307.5 15x15 icon monitor #a9aaaf
+245,307 38.5x16 "Screen" 12/16 400 #a9aaaf
+307.5,297 159.5x36 r8 surface.hover @387,300
+310.5,300 76.5x30 r6 #ffffff 14% @315,315
+321.5,307.5 15x15 icon camera island.ink
+343.5,307 32.5x16 "Photo" 12/16 400 island.ink
+399.5,307.5 15x15 icon play #a9aaaf
+421.5,307 31x16 "Video" 12/16 400 #a9aaaf
+498.5,307.5 15x15 icon text-aa #a9aaaf
+520.5,307 53x16 "Read text" 12/16 400 #a9aaaf
+
+== R13.3  A screen, with two monitors  [monsoon]
+   Press the one you want, or 1 and 2 on the keyboard.
+   picture 644x360, the part that counts 0,0 644x360
+0,0 644x360 #03080f 50% @39,180
+114,70 200x118 r10 #ffffff 22% @126,129
+210,107 8.5x26 "1" 20/26 600 #ffffff
+184,135 60x16 "This laptop" 12/16 400 #ffffff
+330,70 200x118 r10 line.hairline @342,129
+423.5,107 12.5x26 "2" 20/26 600 #ffffff
+396,135 68.5x16 "DELL U2723" 12/16 400 #ffffff
+39,290 565.5x50 r12 island.surface shadow @571,296
+47,297 250x36 r8 surface.hover
+61,307.5 15x15 icon crop #a9aaaf
+83,307 25.5x16 "Area" 12/16 400 #a9aaaf
+132.5,307.5 15x15 icon terminal-window #a9aaaf
+154.5,307 44.5x16 "Window" 12/16 400 #a9aaaf
+212,300 82.5x30 r6 #ffffff 14% @217,315
+223,307.5 15x15 icon monitor island.ink
+245,307 38.5x16 "Screen" 12/16 400 island.ink
+307.5,297 159.5x36 r8 surface.hover @387,300
+310.5,300 76.5x30 r6 #ffffff 14% @315,315
+321.5,307.5 15x15 icon camera island.ink
+343.5,307 32.5x16 "Photo" 12/16 400 island.ink
+399.5,307.5 15x15 icon play #a9aaaf
+421.5,307 31x16 "Video" 12/16 400 #a9aaaf
+498.5,307.5 15x15 icon text-aa #a9aaaf
+520.5,307 53x16 "Read text" 12/16 400 #a9aaaf
+
+== R13.4  Video: what to record with it  [monsoon]
+   Two small choices appear only with Video. They remember the last use until you log out.
+   picture 644x360, the part that counts 12,24 620x240
+12,24 620x240 r12 surface.window shadow
+12,24 620x36 surface.sidebar
+26,34 47.5x16 "Terminal" 12/16 500 text.primary
+81.5,34 52x16 "Home lab" 12/16 400 text.tertiary
+26,76 7x16 "~" 12/20 400 mono text.tertiary
+40.5,76 29x16 "nmap" 12/20 400 mono code.command
+76.5,76 21.5x16 "-sn" 12/20 400 mono code.flag
+105,76 101x16 "192.168.1.0/24" 12/20 400 mono code.value
+26,96 79x16 "192.168.1.1" 12/20 400 mono code.value
+105,96 65x16 "router" 12/20 400 mono text.primary
+26,116 86.5x16 "192.168.1.44" 12/20 400 mono code.value
+112.5,116 57.5x16 "pi-lab" 12/20 400 mono text.primary
+0,0 644x360 #03080f 50% @322,180
+-12.5,290 669x50 r12 island.surface shadow @605,296
+-4.5,297 250x36 r8 surface.hover
+-1.5,300 69.5x30 r6 #ffffff 14% @4,315
+9.5,307.5 15x15 icon crop island.ink
+31.5,307 25.5x16 "Area" 12/16 400 island.ink
+81,307.5 15x15 icon terminal-window #a9aaaf
+103,307 44.5x16 "Window" 12/16 400 #a9aaaf
+171,307.5 15x15 icon monitor #a9aaaf
+193,307 38.5x16 "Screen" 12/16 400 #a9aaaf
+255.5,297 159.5x36 r8 surface.hover @335,329
+269.5,307.5 15x15 icon camera #a9aaaf
+291.5,307 32.5x16 "Photo" 12/16 400 #a9aaaf
+337,300 75x30 r6 #ffffff 14% @341,315
+348,307.5 15x15 icon play island.ink
+370,307 31x16 "Video" 12/16 400 island.ink
+447,307.5 15x15 icon microphone #a9aaaf
+469,307 37.5x16 "Mic off" 12/16 400 #a9aaaf
+538.5,307.5 15x15 icon speaker-high #a9aaaf
+560.5,307 65x16 "Desk sound" 12/16 400 #a9aaaf
+
+== R13.5  Recording  [monsoon]
+   The same strip as dictation. It sits outside the recorded part, and is left out of a full-screen one. The bar shows the time too.
+   picture 644x344, the part that counts 12,24 620x240
+12,24 620x240 r12 surface.window shadow @322,235
+12,24 620x36 surface.sidebar @322,42
+26,34 47.5x16 "Terminal" 12/16 500 text.primary
+81.5,34 52x16 "Home lab" 12/16 400 text.tertiary
+26,76 7x16 "~" 12/20 400 mono text.tertiary
+40.5,76 29x16 "nmap" 12/20 400 mono code.command
+76.5,76 21.5x16 "-sn" 12/20 400 mono code.flag
+105,76 101x16 "192.168.1.0/24" 12/20 400 mono code.value
+26,96 79x16 "192.168.1.1" 12/20 400 mono code.value
+105,96 65x16 "router" 12/20 400 mono text.primary
+26,116 86.5x16 "192.168.1.44" 12/20 400 mono code.value
+112.5,116 57.5x16 "pi-lab" 12/20 400 mono text.primary
+232,286 179.5x38 r12 island.surface shadow @322,291
+238,292 26x26 r13 state.record @242,305
+246.5,300.5 9x9 r2 #ffffff @251,305
+274,297 29x16 "0:42" 12/16 400 mono island.ink
+324,297 76x16 "18 MB, Mic off" 12/16 400 #a9aaaf
+
+== R13.6  Taking the picture in 3 seconds  [monsoon]
+   For menus that close when you press a key. Shift while pressing Photo.
+   picture 644x344, the part that counts 12,24 620x240
+12,24 620x240 r12 surface.window shadow @322,235
+12,24 620x36 surface.sidebar @322,42
+26,34 47.5x16 "Terminal" 12/16 500 text.primary
+81.5,34 52x16 "Home lab" 12/16 400 text.tertiary
+26,76 7x16 "~" 12/20 400 mono text.tertiary
+40.5,76 29x16 "nmap" 12/20 400 mono code.command
+76.5,76 21.5x16 "-sn" 12/20 400 mono code.flag
+105,76 101x16 "192.168.1.0/24" 12/20 400 mono code.value
+26,96 79x16 "192.168.1.1" 12/20 400 mono code.value
+105,96 65x16 "router" 12/20 400 mono text.primary
+26,116 86.5x16 "192.168.1.44" 12/20 400 mono code.value
+112.5,116 57.5x16 "pi-lab" 12/20 400 mono text.primary
+290,260 64x64 r14 island.surface @294,292
+313,274 18x36 "3" 28/34 600 island.ink
+
+== R13.7  Saved  [monsoon]
+   Shows the picture itself. It is also on the clipboard, and says so.
+   picture 412x250, the part that counts 52,14 340x204
+52,14 340x204 r14 surface.menu shadow @72,116
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon camera text.secondary
+102,26 85x17 "Picture saved" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 129x16 "In Captures, and copied" 12/16 400 text.secondary
+102,72 276x96 r8 surface.terminal @361,120
+114,84 26.5x14 "nmap" 11/14 400 mono code.command
+147,84 20x14 "-sn" 11/14 400 mono code.flag
+173.5,84 92.5x14 "192.168.1.0/24" 11/14 400 mono code.value
+114,98 72.5x14 "192.168.1.1" 11/14 400 mono code.value
+186.5,98 46x14 "router" 11/14 400 mono text.primary
+114,112 79x14 "192.168.1.44" 11/14 400 mono code.value
+193,112 46x14 "pi-lab" 11/14 400 mono text.primary
+102,178 53.5x28 r6 surface.hover @129,192
+114,184 29.5x16 "Open" 12/16 400 text.primary
+161.5,178 104x28 r6 surface.hover @213,192
+173.5,184 80x16 "Send to phone" 12/16 400 text.primary
+271.5,178 60x28 r6 surface.hover @301,192
+283.5,184 36x16 "Delete" 12/16 400 text.primary
+
+== R13.8  Read text  [monsoon]
+   Shows the first words, so you know it worked.
+   picture 412x250, the part that counts 52,14 340x114
+52,14 340x114 r14 surface.menu shadow @72,71
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon text-aa text.secondary
+102,26 103x17 "42 words copied" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 268x32 "“Firmware 4.2.1, released 9 December. Before you update, save the…”" 12/16 400 text.secondary
+102,88 97.5x28 r6 surface.hover @151,102
+114,94 73.5x16 "Open in Slate" 12/16 400 text.primary
+
+== R13.9  No words there  [monsoon]
+   picture 412x250, the part that counts 52,14 340x114
+52,14 340x114 r14 surface.menu shadow @72,71
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon text-aa state.warn
+102,26 98x17 "No words found" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 268x32 "Choose a smaller part, with the text larger on the screen." 12/16 400 text.secondary
+102,88 74x28 r6 surface.hover @139,102
+114,94 50x16 "Try again" 12/16 400 text.primary
+
+== R13.10  Stopped early  [monsoon]
+   Nothing is saved, and it says so once.
+   picture 412x130, the part that counts 52,14 340x60
+52,14 340x60 r14 surface.menu shadow @222,21
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon camera text.secondary
+102,26 137.5x17 "Nothing was captured" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 112x16 "You pressed Escape." 12/16 400 text.secondary
+
+== R13.11  No room  [monsoon]
+   picture 412x160, the part that counts 52,14 340x114
+52,14 340x114 r14 surface.menu shadow @72,71
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon warning state.warn
+102,26 139.5x17 "The recording stopped" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 259.5x32 "The stick is full. The first 4 minutes are saved in Captures." 12/16 400 text.secondary
+102,88 85.5x28 r6 surface.hover @145,102
+114,94 61.5x16 "Make room" 12/16 400 text.primary
+193.5,88 55x28 r6 surface.hover @221,102
+205.5,94 31x16 "Show" 12/16 400 text.primary
+
+== R13.12  Padma  [padma]
+   The notice follows the theme. Only the capture bar stays dark.
+   picture 412x130, the part that counts 52,14 340x98
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon camera text.secondary
+102,26 85x17 "Picture saved" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 129x16 "In Captures, and copied" 12/16 400 text.secondary
+102,72 53.5x28 r6 surface.hover @129,86
+114,78 29.5x16 "Open" 12/16 400 text.primary
+161.5,72 104x28 r6 surface.hover @213,86
+173.5,78 80x16 "Send to phone" 12/16 400 text.primary
+
+== R13.13  Starting  [monsoon]
+   Grey dots until the microphone answers. Under a second, usually.
+   picture 428x132, the part that counts 125,74 179x38
+124.5,74 179x38 r12 island.surface shadow @293,93
+130.5,80 26x26 r13 state.record @134,93
+139,88.5 9x9 r2 #ffffff @144,93
+166.5,92 2x2 r1 island.muted
+170.5,92 2x2 r1 island.muted
+174.5,92 2x2 r1 island.muted
+178.5,92 2x2 r1 island.muted
+182.5,92 2x2 r1 island.muted
+186.5,92 2x2 r1 island.muted
+190.5,92 2x2 r1 island.muted
+194.5,92 2x2 r1 island.muted
+198.5,92 2x2 r1 island.muted
+202.5,92 2x2 r1 island.muted
+206.5,92 2x2 r1 island.muted
+210.5,92 2x2 r1 island.muted
+214.5,92 2x2 r1 island.muted
+218.5,92 2x2 r1 island.muted
+222.5,92 2x2 r1 island.muted
+226.5,92 2x2 r1 island.muted
+238.5,85 51x16 "Starting…" 12/16 400 #a9aaaf
+
+== R13.14  Listening  [monsoon]
+   The button is state.record, #FB5E33, in every theme. The source is always named.
+   picture 428x132, the part that counts 77,74 274x38
+77,74 274x38 r12 island.surface shadow @187,93
+83,80 26x26 r13 state.record @87,93
+91.5,88.5 9x9 r2 #ffffff @96,93
+119,90 2x6 r1 island.ink
+123,87 2x12 r1 island.ink
+127,89 2x8 r1 island.ink
+131,85 2x16 r1 island.ink
+135,88 2x10 r1 island.ink
+139,84 2x18 r1 island.ink
+143,86.5 2x13 r1 island.ink
+147,89.5 2x7 r1 island.ink
+151,85.5 2x15 r1 island.ink
+155,88.5 2x9 r1 island.ink
+159,84.5 2x17 r1 island.ink
+163,87.5 2x11 r1 island.ink
+167,90 2x6 r1 island.ink
+171,86 2x14 r1 island.ink
+175,89 2x8 r1 island.ink
+179,87 2x12 r1 island.ink
+191,85 29x16 "0:06" 12/16 400 mono #a9aaaf
+241,86 14x14 icon microphone #a9aaaf
+261,85 60x16 "This laptop" 12/16 400 island.ink
+327,88 10x10 icon caret-down #a9aaaf
+
+== R13.15  From the phone  [monsoon]
+   picture 428x132, the part that counts 68,74 293x38
+67.5,74 292.5x38 r12 island.surface shadow @214,93
+73.5,80 26x26 r13 state.record @78,93
+82,88.5 9x9 r2 #ffffff @87,93
+109.5,90 2x6 r1 island.ink
+113.5,87 2x12 r1 island.ink
+117.5,89 2x8 r1 island.ink
+121.5,85 2x16 r1 island.ink
+125.5,88 2x10 r1 island.ink
+129.5,84 2x18 r1 island.ink
+133.5,86.5 2x13 r1 island.ink
+137.5,89.5 2x7 r1 island.ink
+141.5,85.5 2x15 r1 island.ink
+145.5,88.5 2x9 r1 island.ink
+149.5,84.5 2x17 r1 island.ink
+153.5,87.5 2x11 r1 island.ink
+157.5,90 2x6 r1 island.ink
+161.5,86 2x14 r1 island.ink
+165.5,89 2x8 r1 island.ink
+169.5,87 2x12 r1 island.ink
+181.5,85 29x16 "0:06" 12/16 400 mono #a9aaaf
+231.5,86 14x14 icon device-mobile #a9aaaf
+251.5,85 79x16 "Tanzir’s phone" 12/16 400 island.ink
+336.5,88 10x10 icon caret-down #a9aaaf
+
+== R13.16  Choosing the source  [monsoon]
+   Opens upward. The tick is the one in use.
+   picture 428x200, the part that counts 109,46 210x88
+109,46 210x88 r10 island.surface shadow @111,90
+122,57 14x14 icon check accent.base
+144,57 14x14 icon microphone #a9aaaf
+166,56 60x16 "This laptop" 12/16 400 island.ink
+144,83 14x14 icon headphones #a9aaaf
+166,82 45x16 "Earbuds" 12/16 400 island.ink
+144,109 14x14 icon device-mobile #a9aaaf
+166,108 79x16 "Tanzir’s phone" 12/16 400 island.ink
+77,142 274x38 r12 island.surface shadow @187,161
+83,148 26x26 r13 state.record @87,161
+91.5,156.5 9x9 r2 #ffffff @96,161
+119,158 2x6 r1 island.ink
+123,155 2x12 r1 island.ink
+127,157 2x8 r1 island.ink
+131,153 2x16 r1 island.ink
+135,156 2x10 r1 island.ink
+139,152 2x18 r1 island.ink
+143,154.5 2x13 r1 island.ink
+147,157.5 2x7 r1 island.ink
+151,153.5 2x15 r1 island.ink
+155,156.5 2x9 r1 island.ink
+159,152.5 2x17 r1 island.ink
+163,155.5 2x11 r1 island.ink
+167,158 2x6 r1 island.ink
+171,154 2x14 r1 island.ink
+175,157 2x8 r1 island.ink
+179,155 2x12 r1 island.ink
+191,153 29x16 "0:06" 12/16 400 mono #a9aaaf
+241,154 14x14 icon microphone #a9aaaf
+261,153 60x16 "This laptop" 12/16 400 island.ink
+327,156 10x10 icon caret-down #a9aaaf
+
+== R13.17  Writing  [monsoon]
+   After you stop. The button goes, because there is nothing left to stop.
+   picture 428x200, the part that counts 174,142 80x38
+174,142 80x38 r12 island.surface shadow @179,161
+194,153 46x16 "Writing…" 12/16 400 #a9aaaf
+
+== R13.18  Written  [monsoon]
+   The words show for 4 seconds above where they went. Nothing is shown while you speak: SayDraft reads the whole sentence first.
+   picture 428x200, the part that counts 58,100 312x80
+58,100 312x34 r12 island.surface shadow @214,104
+72,110 39.5x14 "Bangla" 11/14 400 mono island.muted
+123.5,108 232.5x17 "তারপর আবার নেটওয়ার্কটা দেখে মিলিয়ে নেব" 13/18 400 bangla island.ink
+164.5,142 99.5x38 r12 island.surface shadow @170,161
+184.5,154 14x14 icon check state.ok
+208.5,153 41.5x16 "In Slate" 12/16 400 island.ink
+
+== R13.19  The window changed  [monsoon]
+   The words are kept for you, not thrown away.
+   picture 428x200, the part that counts 58,100 312x80
+58,100 312x34 r12 island.surface shadow @214,104
+72,110 39.5x14 "Bangla" 11/14 400 mono island.muted
+123.5,108 232.5x17 "তারপর আবার নেটওয়ার্কটা দেখে মিলিয়ে নেব" 13/18 400 bangla island.ink
+58.5,142 311x38 r12 island.surface shadow @214,147
+78.5,154 14x14 icon warning state.warn
+102.5,153 157x16 "Slate is not in front any more" 12/16 400 island.ink
+269.5,153 86x16 "Copy the words" 12/16 400 accent.base
+
+== R13.20  Nothing heard  [monsoon]
+   picture 428x132, the part that counts 74,74 280x38
+74,74 280.5x38 r12 island.surface shadow @214,79
+94,86 14x14 icon microphone-slash state.warn
+118,85 170x16 "Nothing heard from This laptop" 12/16 400 island.ink
+298,85 42.5x16 "Change" 12/16 400 accent.base
+
+== R13.21  No microphone  [monsoon]
+   picture 428x132, the part that counts 85,74 258x38
+85,74 258x38 r12 island.surface shadow @101,93
+105,86 14x14 icon microphone-slash state.warn
+129,85 110.5x16 "No microphone here" 12/16 400 island.ink
+249.5,85 79.5x16 "Use the phone" 12/16 400 accent.base
+
+== R13.22  Near the 2 minute limit  [monsoon]
+   Amber from 1:45. It stops and writes by itself at 2:00.
+   picture 428x132, the part that counts 84,74 260x38
+84,74 260x38 r12 island.surface shadow @214,79
+90,80 26x26 r13 state.record @94,93
+98.5,88.5 9x9 r2 #ffffff @103,93
+126,90 2x6 r1 island.ink
+130,87 2x12 r1 island.ink
+134,89 2x8 r1 island.ink
+138,85 2x16 r1 island.ink
+142,88 2x10 r1 island.ink
+146,84 2x18 r1 island.ink
+150,86.5 2x13 r1 island.ink
+154,89.5 2x7 r1 island.ink
+158,85.5 2x15 r1 island.ink
+162,88.5 2x9 r1 island.ink
+166,84.5 2x17 r1 island.ink
+170,87.5 2x11 r1 island.ink
+174,90 2x6 r1 island.ink
+178,86 2x14 r1 island.ink
+182,89 2x8 r1 island.ink
+186,87 2x12 r1 island.ink
+198,85 29x16 "1:48" 12/16 400 mono state.warn
+247.5,85 82.5x16 "12 seconds left" 12/16 400 island.ink
+
+== R13.23  A microphone with a long name  [monsoon]
+   It stops at 160 px with an ellipsis.
+   picture 428x132, the part that counts 42,74 343x38
+42.5,74 343x38 r12 island.surface shadow @214,79
+48.5,80 26x26 r13 state.record @52,93
+57,88.5 9x9 r2 #ffffff @61,93
+84.5,90 2x6 r1 island.ink
+88.5,87 2x12 r1 island.ink
+92.5,89 2x8 r1 island.ink
+96.5,85 2x16 r1 island.ink
+100.5,88 2x10 r1 island.ink
+104.5,84 2x18 r1 island.ink
+108.5,86.5 2x13 r1 island.ink
+112.5,89.5 2x7 r1 island.ink
+116.5,85.5 2x15 r1 island.ink
+120.5,88.5 2x9 r1 island.ink
+124.5,84.5 2x17 r1 island.ink
+128.5,87.5 2x11 r1 island.ink
+132.5,90 2x6 r1 island.ink
+136.5,86 2x14 r1 island.ink
+140.5,89 2x8 r1 island.ink
+144.5,87 2x12 r1 island.ink
+156.5,85 29x16 "0:06" 12/16 400 mono #a9aaaf
+206.5,86 14x14 icon headphones #a9aaaf
+226.5,85 129x16 "Sony WH-1000XM5 of…" 12/16 400 island.ink
+361.5,88 10x10 icon caret-down #a9aaaf
+
+== R13.24  Padma  [padma]
+   picture 428x132, the part that counts 77,74 274x38
+77,74 274x38 r12 island.surface shadow @187,93
+83,80 26x26 r13 state.record @87,93
+91.5,88.5 9x9 r2 surface.window @96,93
+119,90 2x6 r1 island.ink
+123,87 2x12 r1 island.ink
+127,89 2x8 r1 island.ink
+131,85 2x16 r1 island.ink
+135,88 2x10 r1 island.ink
+139,84 2x18 r1 island.ink
+143,86.5 2x13 r1 island.ink
+147,89.5 2x7 r1 island.ink
+151,85.5 2x15 r1 island.ink
+155,88.5 2x9 r1 island.ink
+159,84.5 2x17 r1 island.ink
+163,87.5 2x11 r1 island.ink
+167,90 2x6 r1 island.ink
+171,86 2x14 r1 island.ink
+175,89 2x8 r1 island.ink
+179,87 2x12 r1 island.ink
+191,85 29x16 "0:06" 12/16 400 mono #a9aaaf
+241,86 14x14 icon microphone #a9aaaf
+261,85 60x16 "This laptop" 12/16 400 island.ink
+327,88 10x10 icon caret-down #a9aaaf

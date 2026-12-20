@@ -1,0 +1,534 @@
+R4 Popups from the bar
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R4.1  A laptop with everything  [monsoon]
+   Subtitles name the network or device, never just On. 372 wide, cards 344, 10 apart.
+   picture 412x516, the part that counts 20,14 372x476
+20,14 372x476 r14 surface.menu shadow @24,252
+34,28 167x52 r12 accent.soft @118,34
+46,40 28x28 r14 accent.base @70,54
+53,47 14x14 icon wifi-high accent.on
+84,38.5 29.5x16 "Wi-Fi" 12/16 500 text.primary
+84,55.5 47x14 "Home 5G" 11/14 400 text.secondary
+211,28 167x52 r12 accent.soft @295,34
+223,40 28x28 r14 accent.base @247,54
+230,47 14x14 icon bluetooth accent.on
+261,38.5 55x16 "Bluetooth" 12/16 500 text.primary
+261,55.5 72x14 "Tanzir’s phone" 11/14 400 text.secondary
+34,90 167x52 r12 surface.raised @118,96
+46,102 28x28 r14 surface.hover @70,116
+53,109 14x14 icon shield-check text.secondary
+84,100.5 24.5x16 "VPN" 12/16 500 text.primary
+84,117.5 15.5x14 "Off" 11/14 400 text.secondary
+211,90 167x52 r12 surface.raised @295,96
+223,102 28x28 r14 surface.hover @247,116
+230,109 14x14 icon microphone text.secondary
+261,100.5 66x16 "Microphone" 12/16 500 text.primary
+261,117.5 14.5x14 "On" 11/14 400 text.secondary
+34,152 344x122 r12 surface.raised @38,213
+46,164 63.5x16 "Wi-Fi cards" 12/16 500 text.primary
+323.5,164 42.5x16 "Change" 12/16 400 accent.base
+46,197.5 16x16 icon wifi-high state.ok
+72,190 38x16 "Built in" 12/16 400 text.primary
+72,207 32.5x14 "Online" 11/14 400 text.secondary
+46,238.5 16x16 icon broadcast text.secondary
+72,231 70x16 "USB adapter" 12/16 400 text.primary
+72,248 74x14 "Not connected" 11/14 400 text.secondary
+34,284 344x80 r12 surface.raised @38,324
+46,296 16x16 icon usb state.ok
+70,296 53.5x16 "This stick" 12/16 500 text.primary
+269,296 97x16 "Saved and locked" 12/16 400 state.ok
+46,322 320x4 r2 line.strong
+46,322 102.5x4 r2 accent.base
+46,337 85.5x14 "19 of 60 GB used" 11/14 400 text.secondary
+297,336 69x16 "Make a copy" 12/16 400 accent.base
+34,374 344x74 r12 surface.raised @206,411
+46,388 16x16 icon sun text.secondary
+74,393 292x6 r3 line.strong
+74,393 181x6 r3 text.primary
+46,418 16x16 icon speaker-high text.secondary
+74,423 292x6 r3 line.strong
+74,423 119.5x6 r3 text.primary
+38,460 27x16 "Lock" 12/16 400 text.secondary
+81,460 31x16 "Sleep" 12/16 400 text.secondary
+291.5,460 82.5x16 "Save and eject" 12/16 500 text.primary
+
+== R4.2  A desktop or virtual machine  [monsoon]
+   What is not there is not shown. No tile says Unavailable, and no slider does nothing.
+   picture 412x516, the part that counts 20,14 372x250
+20,14 372x250 r14 surface.menu shadow @24,139
+34,28 167x52 r12 accent.soft @118,34
+46,40 28x28 r14 accent.base @70,54
+53,47 14x14 icon network accent.on
+84,38.5 33x16 "Wired" 12/16 500 text.primary
+84,55.5 55x14 "Connected" 11/14 400 text.secondary
+211,28 167x52 r12 surface.raised @295,34
+223,40 28x28 r14 surface.hover @247,54
+230,47 14x14 icon shield-check text.secondary
+261,38.5 24.5x16 "VPN" 12/16 500 text.primary
+261,55.5 15.5x14 "Off" 11/14 400 text.secondary
+34,90 344x78 r12 surface.raised @206,159
+46,102 16x16 icon hard-drives text.secondary
+70,102 80x16 "This computer" 12/16 500 text.primary
+46,128 320x4 r2 line.strong
+46,128 22.5x4 r2 accent.base
+46,142 99x14 "72 GB of 1.1 TB used" 11/14 400 text.secondary
+34,178 344x44 r12 surface.raised @206,183
+46,192 16x16 icon speaker-high text.secondary
+74,197 292x6 r3 line.strong
+74,197 119.5x6 r3 text.primary
+38,234 27x16 "Lock" 12/16 400 text.secondary
+81,234 31x16 "Sleep" 12/16 400 text.secondary
+314,234 60x16 "Shut down" 12/16 500 text.primary
+
+== R4.3  A Wi-Fi card is listening  [monsoon]
+   The one amber line in the panel, with the way back beside it.
+   picture 412x516, the part that counts 20,14 372x476
+20,14 372x476 r14 surface.menu shadow @24,252
+34,28 167x52 r12 accent.soft @118,34
+46,40 28x28 r14 accent.base @70,54
+53,47 14x14 icon wifi-high accent.on
+84,38.5 29.5x16 "Wi-Fi" 12/16 500 text.primary
+84,55.5 47x14 "Home 5G" 11/14 400 text.secondary
+211,28 167x52 r12 accent.soft @295,34
+223,40 28x28 r14 accent.base @247,54
+230,47 14x14 icon bluetooth accent.on
+261,38.5 55x16 "Bluetooth" 12/16 500 text.primary
+261,55.5 14.5x14 "On" 11/14 400 text.secondary
+34,90 167x52 r12 surface.raised @118,96
+46,102 28x28 r14 surface.hover @70,116
+53,109 14x14 icon shield-check text.secondary
+84,100.5 24.5x16 "VPN" 12/16 500 text.primary
+84,117.5 15.5x14 "Off" 11/14 400 text.secondary
+211,90 167x52 r12 surface.raised @295,96
+223,102 28x28 r14 surface.hover @247,116
+230,109 14x14 icon microphone-slash text.secondary
+261,100.5 66x16 "Microphone" 12/16 500 text.primary
+261,117.5 32x14 "Muted" 11/14 400 text.secondary
+34,152 344x122 r12 surface.raised @38,213
+46,164 63.5x16 "Wi-Fi cards" 12/16 500 text.primary
+323.5,164 42.5x16 "Change" 12/16 400 accent.base
+46,197.5 16x16 icon wifi-high state.ok
+72,190 38x16 "Built in" 12/16 400 text.primary
+72,207 32.5x14 "Online" 11/14 400 text.secondary
+46,238.5 16x16 icon broadcast state.warn
+72,231 70x16 "USB adapter" 12/16 400 text.primary
+72,248 125x14 "Listening, cannot browse" 11/14 400 state.warn
+258.5,232.5 107.5x28 r6 surface.hover @312,247
+270.5,238.5 83.5x16 "Back to normal" 12/16 400 text.primary
+34,284 344x80 r12 surface.raised @38,324
+46,296 16x16 icon usb state.ok
+70,296 53.5x16 "This stick" 12/16 500 text.primary
+269,296 97x16 "Saved and locked" 12/16 400 state.ok
+46,322 320x4 r2 line.strong
+46,322 102.5x4 r2 accent.base
+46,337 85.5x14 "19 of 60 GB used" 11/14 400 text.secondary
+297,336 69x16 "Make a copy" 12/16 400 accent.base
+34,374 344x74 r12 surface.raised @206,411
+46,388 16x16 icon sun text.secondary
+74,393 292x6 r3 line.strong
+74,393 181x6 r3 text.primary
+46,418 16x16 icon speaker-high text.secondary
+74,423 292x6 r3 line.strong
+74,423 119.5x6 r3 text.primary
+38,460 27x16 "Lock" 12/16 400 text.secondary
+81,460 31x16 "Sleep" 12/16 400 text.secondary
+291.5,460 82.5x16 "Save and eject" 12/16 500 text.primary
+
+== R4.4  Turning on, and could not  [monsoon]
+   The tile keeps its place while it waits. After 10 seconds it says what is in the way.
+   picture 412x420, the part that counts 20,14 372x386
+20,14 372x386 r14 surface.menu shadow @24,207
+34,28 167x52 r12 surface.raised @118,34
+46,40 28x28 r14 surface.hover @70,54
+53,47 14x14 icon wifi-slash text.secondary
+84,38.5 29.5x16 "Wi-Fi" 12/16 500 text.primary
+84,55.5 100.5x14 "Blocked by a switch" 11/14 400 state.warn
+211,28 167x52 r12 surface.raised @295,34
+223,40 28x28 r14 surface.hover @247,54
+230,47 14x14 icon bluetooth text.secondary
+261,38.5 55x16 "Bluetooth" 12/16 500 text.primary
+261,55.5 59x14 "Turning on…" 11/14 400 text.secondary
+34,90 344x94 r12 surface.raised @206,137
+46,102 309x32 "A switch or key on this computer turns Wi-Fi off. Press it, then try again." 12/16 400 text.secondary
+46,144 74x28 r6 surface.hover @83,158
+58,150 50x16 "Try again" 12/16 400 text.primary
+134,150 107.5x16 "What is blocking it?" 12/16 400 accent.base
+34,194 344x80 r12 surface.raised @38,234
+46,206 16x16 icon usb state.ok
+70,206 53.5x16 "This stick" 12/16 500 text.primary
+269,206 97x16 "Saved and locked" 12/16 400 state.ok
+46,232 320x4 r2 line.strong
+46,232 102.5x4 r2 accent.base
+46,247 85.5x14 "19 of 60 GB used" 11/14 400 text.secondary
+297,246 69x16 "Make a copy" 12/16 400 accent.base
+34,284 344x74 r12 surface.raised @206,321
+46,298 16x16 icon sun text.secondary
+74,303 292x6 r3 line.strong
+74,303 181x6 r3 text.primary
+46,328 16x16 icon speaker-high text.secondary
+74,333 292x6 r3 line.strong
+74,333 119.5x6 r3 text.primary
+38,370 27x16 "Lock" 12/16 400 text.secondary
+81,370 31x16 "Sleep" 12/16 400 text.secondary
+291.5,370 82.5x16 "Save and eject" 12/16 500 text.primary
+
+== R4.5  Leave no trace  [monsoon]
+   The stick card says it in one line. Save and eject becomes Shut down.
+   picture 412x420, the part that counts 20,14 372x257
+20,14 372x257 r14 surface.menu shadow @24,143
+34,28 167x52 r12 accent.soft @118,34
+46,40 28x28 r14 accent.base @70,54
+53,47 14x14 icon wifi-high accent.on
+84,38.5 29.5x16 "Wi-Fi" 12/16 500 text.primary
+84,55.5 47x14 "Home 5G" 11/14 400 text.secondary
+211,28 167x52 r12 surface.raised @295,34
+223,40 28x28 r14 surface.hover @247,54
+230,47 14x14 icon bluetooth-slash text.secondary
+261,38.5 55x16 "Bluetooth" 12/16 500 text.primary
+261,55.5 15.5x14 "Off" 11/14 400 text.secondary
+34,90 344x55 r12 surface.raised @206,97
+46,109.5 16x16 icon eye-slash text.secondary
+72,102 82.5x16 "Leave no trace" 12/16 500 text.primary
+72,119 206.5x14 "Nothing here is kept after you shut down." 11/14 400 text.secondary
+34,155 344x74 r12 surface.raised @206,192
+46,169 16x16 icon sun text.secondary
+74,174 292x6 r3 line.strong
+74,174 181x6 r3 text.primary
+46,199 16x16 icon speaker-high text.secondary
+74,204 292x6 r3 line.strong
+74,204 119.5x6 r3 text.primary
+38,241 27x16 "Lock" 12/16 400 text.secondary
+81,241 31x16 "Sleep" 12/16 400 text.secondary
+314,241 60x16 "Shut down" 12/16 500 text.primary
+
+== R4.6  Touch nothing  [monsoon]
+   Counts the drives it left alone.
+   picture 412x420, the part that counts 20,14 372x257
+20,14 372x257 r14 surface.menu shadow @24,143
+34,28 167x52 r12 surface.raised @118,34
+46,40 28x28 r14 surface.hover @70,54
+53,47 14x14 icon wifi-slash text.secondary
+84,38.5 29.5x16 "Wi-Fi" 12/16 500 text.primary
+84,55.5 15.5x14 "Off" 11/14 400 text.secondary
+211,28 167x52 r12 surface.raised @295,34
+223,40 28x28 r14 surface.hover @247,54
+230,47 14x14 icon bluetooth-slash text.secondary
+261,38.5 55x16 "Bluetooth" 12/16 500 text.primary
+261,55.5 15.5x14 "Off" 11/14 400 text.secondary
+34,90 344x55 r12 surface.raised @206,97
+46,109.5 16x16 icon fingerprint text.secondary
+72,102 79x16 "Touch nothing" 12/16 500 text.primary
+72,119 230x14 "3 drives found in this computer. None opened." 11/14 400 text.secondary
+34,155 344x74 r12 surface.raised @206,192
+46,169 16x16 icon sun text.secondary
+74,174 292x6 r3 line.strong
+74,174 181x6 r3 text.primary
+46,199 16x16 icon speaker-high text.secondary
+74,204 292x6 r3 line.strong
+74,204 119.5x6 r3 text.primary
+38,241 27x16 "Lock" 12/16 400 text.secondary
+81,241 31x16 "Sleep" 12/16 400 text.secondary
+314,241 60x16 "Shut down" 12/16 500 text.primary
+
+== R4.7  The stick is nearly full  [monsoon]
+   Below 5 GB or 5%. The bar icon turns amber at the same time.
+   picture 412x250, the part that counts 20,14 372x220
+20,14 372x220 r14 surface.menu shadow @24,124
+34,28 344x80 r12 surface.raised @38,68
+46,40 16x16 icon usb state.warn
+70,40 53.5x16 "This stick" 12/16 500 text.primary
+311.5,40 54.5x16 "3.1 GB left" 12/16 400 state.warn
+46,66 320x4 r2 line.strong
+46,66 304x4 r2 state.warn
+46,81 96.5x14 "56.9 of 60 GB used" 11/14 400 text.secondary
+305,80 61.5x16 "Make room" 12/16 400 accent.base
+34,118 344x74 r12 surface.raised @206,155
+46,132 16x16 icon sun text.secondary
+74,137 292x6 r3 line.strong
+74,137 181x6 r3 text.primary
+46,162 16x16 icon speaker-high text.secondary
+74,167 292x6 r3 line.strong
+74,167 119.5x6 r3 text.primary
+38,204 27x16 "Lock" 12/16 400 text.secondary
+81,204 31x16 "Sleep" 12/16 400 text.secondary
+291.5,204 82.5x16 "Save and eject" 12/16 500 text.primary
+
+== R4.8  Save and eject, pressed once  [monsoon]
+   Replaces the panel’s contents, so nothing jumps. Escape puts the panel back.
+   picture 412x250, the part that counts 20,14 372x134
+20,14 372x134 r14 surface.menu shadow @24,81
+40,34 106x19 "Save and eject" 15/20 600 text.primary
+40,58 317.5x32 "Open windows close first. An app with unsaved work asks you before it does." 12/16 400 text.secondary
+40,102 104.5x28 r6 accent.base @92,116
+52,108 80.5x16 "Save and eject" 12/16 400 accent.on
+150.5,102 70.5x28 r6 surface.raised @186,116
+162.5,108 46.5x16 "Not now" 12/16 400 text.primary
+
+== R4.9  Safe to pull out  [monsoon]
+   Full screen on black, after the last write. This is the last thing the desk draws.
+   picture 412x236, the part that counts 20,14 372x196
+20,14 372x196 r14 #000000 @42,112
+192,70 28x28 icon x text.primary
+115.5,112 180.5x19 "You can pull the stick out" 15/20 600 text.primary
+115,138 182.5x16 "This computer is turning itself off." 12/16 400 text.tertiary
+
+== R4.10  With clips  [monsoon]
+   480 wide, rows 44 with 2 between. Commands in mono 12. It opens 6 px under the bar and is #08080A in every theme.
+   picture 528x290, the part that counts 24,14 480x264
+24,14 480x264 r14 island.surface shadow @28,146
+44,31 58.5x17 "Home lab" 13/18 600 island.ink
+390,33 14x14 icon magnifying-glass island.muted
+414,33 14x14 icon push-pin island.muted
+438,33 46x14 "Super V" 11/14 400 mono island.muted
+34,58 460x44 r8 island.chosen @62,63
+46,72 16x16 icon terminal island.muted
+72,64.5 151x16 "nmap -sV 192.168.1.44" 12/16 400 mono island.ink
+72,81.5 42.5x14 "Terminal" 11/14 400 island.muted
+449,73 33x14 "17:44" 11/14 400 mono island.muted
+46,118 16x16 icon image island.muted
+72,109.5 50.5x17 "label.jpg" 13/18 400 island.ink
+72,128.5 100.5x14 "From Tanzir’s phone" 11/14 400 island.muted
+449,119 33x14 "17:31" 11/14 400 mono island.muted
+46,164 16x16 icon file-text island.muted
+72,155.5 216.5x17 "Firmware 4.2.1, released 9 December" 13/18 400 island.ink
+72,174.5 41.5x14 "Browser" 11/14 400 island.muted
+449,165 33x14 "17:29" 11/14 400 mono island.muted
+46,210 16x16 icon hash island.muted
+72,202.5 137x16 "9f2c 41d7 a08e 5b13" 12/16 400 mono island.ink
+72,219.5 42.5x14 "Terminal" 11/14 400 island.muted
+427,212 12x12 icon push-pin island.muted
+449,211 33x14 "17:20" 11/14 400 mono island.muted
+44,250 227.5x14 "Enter pastes. Delete removes. Type to search." 11/14 400 island.muted
+
+== R4.11  Nothing copied here yet  [monsoon]
+   Two lines. It also says why passwords never show up.
+   picture 528x290, the part that counts 24,14 480x158
+24,14 480x158 r14 island.surface shadow @28,93
+44,31 58.5x17 "Home lab" 13/18 600 island.ink
+390,33 14x14 icon magnifying-glass island.muted
+414,33 14x14 icon push-pin island.muted
+438,33 46x14 "Super V" 11/14 400 mono island.muted
+149.5,80 229x17 "Nothing copied on this workspace yet" 13/18 500 island.ink
+65.5,100 396.5x16 "Copy something and it appears here. Passwords from the Vault never do." 12/16 400 island.muted
+44,144 146x14 "Clips stay on this workspace." 11/14 400 island.muted
+
+== R4.12  No match  [monsoon]
+   Offers the one thing that helps.
+   picture 528x200, the part that counts 24,14 480x158
+24,14 480x158 r14 island.surface shadow @28,93
+44,33 14x14 icon magnifying-glass island.muted
+68,31 53x17 "firmwear" 13/18 400 island.ink
+122,32 2x16 accent.base
+438,33 46x14 "Super V" 11/14 400 mono island.muted
+184.5,80 158.5x17 "No clips match “firmwear”" 13/18 500 island.ink
+197,100 134.5x16 "Search every workspace" 12/16 400 accent.base
+44,144 227.5x14 "Enter pastes. Delete removes. Type to search." 11/14 400 island.muted
+
+== R4.13  The clip moved while you chose  [monsoon]
+   The footer turns amber. The list stays open with the same row chosen.
+   picture 528x200, the part that counts 24,14 480x172
+24,14 480x172 r14 island.surface shadow @28,100
+44,31 58.5x17 "Home lab" 13/18 600 island.ink
+390,33 14x14 icon magnifying-glass island.muted
+414,33 14x14 icon push-pin island.muted
+438,33 46x14 "Super V" 11/14 400 mono island.muted
+46,72 16x16 icon image island.muted
+72,63.5 50.5x17 "label.jpg" 13/18 400 island.ink
+72,82.5 100.5x14 "From Tanzir’s phone" 11/14 400 island.muted
+449,73 33x14 "17:31" 11/14 400 mono island.muted
+46,118 16x16 icon file-text island.muted
+72,109.5 216.5x17 "Firmware 4.2.1, released 9 December" 13/18 400 island.ink
+72,128.5 41.5x14 "Browser" 11/14 400 island.muted
+449,119 33x14 "17:29" 11/14 400 mono island.muted
+44,158 164.5x14 "That clip moved. Choose it again." 11/14 400 state.warn
+
+== R4.14  Padma  [padma]
+   picture 528x200, the part that counts 24,14 480x172
+24,14 480x172 r14 island.surface shadow @28,100
+44,31 58.5x17 "Home lab" 13/18 600 island.ink
+390,33 14x14 icon magnifying-glass island.muted
+414,33 14x14 icon push-pin island.muted
+438,33 46x14 "Super V" 11/14 400 mono island.muted
+34,58 460x44 r8 island.chosen @62,63
+46,72 16x16 icon terminal island.muted
+72,64.5 151x16 "nmap -sV 192.168.1.44" 12/16 400 mono island.ink
+72,81.5 42.5x14 "Terminal" 11/14 400 island.muted
+449,73 33x14 "17:44" 11/14 400 mono island.muted
+46,118 16x16 icon image island.muted
+72,109.5 50.5x17 "label.jpg" 13/18 400 island.ink
+72,128.5 100.5x14 "From Tanzir’s phone" 11/14 400 island.muted
+449,119 33x14 "17:31" 11/14 400 mono island.muted
+44,158 227.5x14 "Enter pastes. Delete removes. Type to search." 11/14 400 island.muted
+
+== R4.15  Neel  [neel]
+   picture 528x200, the part that counts 24,14 480x172
+24,14 480x172 r14 island.surface shadow @28,100
+44,31 58.5x17 "Home lab" 13/18 600 island.ink
+390,33 14x14 icon magnifying-glass island.muted
+414,33 14x14 icon push-pin island.muted
+438,33 46x14 "Super V" 11/14 400 mono island.muted
+34,58 460x44 r8 island.chosen @62,63
+46,72 16x16 icon terminal island.muted
+72,64.5 151x16 "nmap -sV 192.168.1.44" 12/16 400 mono island.ink
+72,81.5 42.5x14 "Terminal" 11/14 400 island.muted
+449,73 33x14 "17:44" 11/14 400 mono island.muted
+46,118 16x16 icon image island.muted
+72,109.5 50.5x17 "label.jpg" 13/18 400 island.ink
+72,128.5 100.5x14 "From Tanzir’s phone" 11/14 400 island.muted
+449,119 33x14 "17:31" 11/14 400 mono island.muted
+44,158 227.5x14 "Enter pastes. Delete removes. Type to search." 11/14 400 island.muted
+
+== R4.16  Padma  [padma]
+   picture 412x516, the part that counts 20,14 372x476
+20,14 372x476 r14 surface.menu shadow @24,252
+34,28 167x52 r12 accent.soft @118,34
+46,40 28x28 r14 accent.base @70,54
+53,47 14x14 icon wifi-high accent.on
+84,38.5 29.5x16 "Wi-Fi" 12/16 500 text.primary
+84,55.5 47x14 "Home 5G" 11/14 400 text.secondary
+211,28 167x52 r12 accent.soft @295,34
+223,40 28x28 r14 accent.base @247,54
+230,47 14x14 icon bluetooth accent.on
+261,38.5 55x16 "Bluetooth" 12/16 500 text.primary
+261,55.5 72x14 "Tanzir’s phone" 11/14 400 text.secondary
+34,90 167x52 r12 surface.raised @118,96
+46,102 28x28 r14 surface.hover @70,116
+53,109 14x14 icon shield-check text.secondary
+84,100.5 24.5x16 "VPN" 12/16 500 text.primary
+84,117.5 15.5x14 "Off" 11/14 400 text.secondary
+211,90 167x52 r12 surface.raised @295,96
+223,102 28x28 r14 surface.hover @247,116
+230,109 14x14 icon microphone text.secondary
+261,100.5 66x16 "Microphone" 12/16 500 text.primary
+261,117.5 14.5x14 "On" 11/14 400 text.secondary
+34,152 344x122 r12 surface.raised @38,213
+46,164 63.5x16 "Wi-Fi cards" 12/16 500 text.primary
+323.5,164 42.5x16 "Change" 12/16 400 accent.base
+46,197.5 16x16 icon wifi-high code.value
+72,190 38x16 "Built in" 12/16 400 text.primary
+72,207 32.5x14 "Online" 11/14 400 text.secondary
+46,238.5 16x16 icon broadcast text.secondary
+72,231 70x16 "USB adapter" 12/16 400 text.primary
+72,248 74x14 "Not connected" 11/14 400 text.secondary
+34,284 344x80 r12 surface.raised @38,324
+46,296 16x16 icon usb code.value
+70,296 53.5x16 "This stick" 12/16 500 text.primary
+269,296 97x16 "Saved and locked" 12/16 400 code.value
+46,322 320x4 r2 line.strong
+46,322 102.5x4 r2 accent.base
+46,337 85.5x14 "19 of 60 GB used" 11/14 400 text.secondary
+297,336 69x16 "Make a copy" 12/16 400 accent.base
+34,374 344x74 r12 surface.raised @206,411
+46,388 16x16 icon sun text.secondary
+74,393 292x6 r3 line.strong
+74,393 181x6 r3 text.primary
+46,418 16x16 icon speaker-high text.secondary
+74,423 292x6 r3 line.strong
+74,423 119.5x6 r3 text.primary
+38,460 27x16 "Lock" 12/16 400 text.secondary
+81,460 31x16 "Sleep" 12/16 400 text.secondary
+291.5,460 82.5x16 "Save and eject" 12/16 500 text.primary
+
+== R4.17  Jonaki  [jonaki]
+   picture 412x516, the part that counts 20,14 372x476
+20,14 372x476 r14 surface.menu shadow @24,252
+34,28 167x52 r12 accent.soft @118,34
+46,40 28x28 r14 accent.base @70,54
+53,47 14x14 icon wifi-high accent.on
+84,38.5 29.5x16 "Wi-Fi" 12/16 500 text.primary
+84,55.5 47x14 "Home 5G" 11/14 400 text.secondary
+211,28 167x52 r12 accent.soft @295,34
+223,40 28x28 r14 accent.base @247,54
+230,47 14x14 icon bluetooth accent.on
+261,38.5 55x16 "Bluetooth" 12/16 500 text.primary
+261,55.5 72x14 "Tanzir’s phone" 11/14 400 text.secondary
+34,90 167x52 r12 surface.raised @118,96
+46,102 28x28 r14 surface.hover @70,116
+53,109 14x14 icon shield-check text.secondary
+84,100.5 24.5x16 "VPN" 12/16 500 text.primary
+84,117.5 15.5x14 "Off" 11/14 400 text.secondary
+211,90 167x52 r12 surface.raised @295,96
+223,102 28x28 r14 surface.hover @247,116
+230,109 14x14 icon microphone text.secondary
+261,100.5 66x16 "Microphone" 12/16 500 text.primary
+261,117.5 14.5x14 "On" 11/14 400 text.secondary
+34,152 344x122 r12 surface.raised @38,213
+46,164 63.5x16 "Wi-Fi cards" 12/16 500 text.primary
+323.5,164 42.5x16 "Change" 12/16 400 accent.base
+46,197.5 16x16 icon wifi-high state.ok
+72,190 38x16 "Built in" 12/16 400 text.primary
+72,207 32.5x14 "Online" 11/14 400 text.secondary
+46,238.5 16x16 icon broadcast text.secondary
+72,231 70x16 "USB adapter" 12/16 400 text.primary
+72,248 74x14 "Not connected" 11/14 400 text.secondary
+34,284 344x80 r12 surface.raised @38,324
+46,296 16x16 icon usb state.ok
+70,296 53.5x16 "This stick" 12/16 500 text.primary
+269,296 97x16 "Saved and locked" 12/16 400 state.ok
+46,322 320x4 r2 line.strong
+46,322 102.5x4 r2 accent.base
+46,337 85.5x14 "19 of 60 GB used" 11/14 400 text.secondary
+297,336 69x16 "Make a copy" 12/16 400 accent.base
+34,374 344x74 r12 surface.raised @206,411
+46,388 16x16 icon sun text.secondary
+74,393 292x6 r3 line.strong
+74,393 181x6 r3 text.primary
+46,418 16x16 icon speaker-high text.secondary
+74,423 292x6 r3 line.strong
+74,423 119.5x6 r3 text.primary
+38,460 27x16 "Lock" 12/16 400 text.secondary
+81,460 31x16 "Sleep" 12/16 400 text.secondary
+291.5,460 82.5x16 "Save and eject" 12/16 500 text.primary
+
+== R4.18  Neel  [neel]
+   picture 412x516, the part that counts 20,14 372x476
+20,14 372x476 r14 surface.menu shadow @24,252
+34,28 167x52 r12 accent.soft @118,34
+46,40 28x28 r14 accent.base @70,54
+53,47 14x14 icon wifi-high accent.on
+84,38.5 29.5x16 "Wi-Fi" 12/16 500 text.primary
+84,55.5 47x14 "Home 5G" 11/14 400 text.secondary
+211,28 167x52 r12 accent.soft @295,34
+223,40 28x28 r14 accent.base @247,54
+230,47 14x14 icon bluetooth accent.on
+261,38.5 55x16 "Bluetooth" 12/16 500 text.primary
+261,55.5 72x14 "Tanzir’s phone" 11/14 400 text.secondary
+34,90 167x52 r12 surface.raised @118,96
+46,102 28x28 r14 surface.hover @70,116
+53,109 14x14 icon shield-check text.secondary
+84,100.5 24.5x16 "VPN" 12/16 500 text.primary
+84,117.5 15.5x14 "Off" 11/14 400 text.secondary
+211,90 167x52 r12 surface.raised @295,96
+223,102 28x28 r14 surface.hover @247,116
+230,109 14x14 icon microphone text.secondary
+261,100.5 66x16 "Microphone" 12/16 500 text.primary
+261,117.5 14.5x14 "On" 11/14 400 text.secondary
+34,152 344x122 r12 surface.raised @38,213
+46,164 63.5x16 "Wi-Fi cards" 12/16 500 text.primary
+323.5,164 42.5x16 "Change" 12/16 400 accent.base
+46,197.5 16x16 icon wifi-high state.ok
+72,190 38x16 "Built in" 12/16 400 text.primary
+72,207 32.5x14 "Online" 11/14 400 text.secondary
+46,238.5 16x16 icon broadcast text.secondary
+72,231 70x16 "USB adapter" 12/16 400 text.primary
+72,248 74x14 "Not connected" 11/14 400 text.secondary
+34,284 344x80 r12 surface.raised @38,324
+46,296 16x16 icon usb state.ok
+70,296 53.5x16 "This stick" 12/16 500 text.primary
+269,296 97x16 "Saved and locked" 12/16 400 state.ok
+46,322 320x4 r2 line.strong
+46,322 102.5x4 r2 accent.base
+46,337 85.5x14 "19 of 60 GB used" 11/14 400 text.secondary
+297,336 69x16 "Make a copy" 12/16 400 accent.base
+34,374 344x74 r12 surface.raised @206,411
+46,388 16x16 icon sun text.secondary
+74,393 292x6 r3 line.strong
+74,393 181x6 r3 text.primary
+46,418 16x16 icon speaker-high text.secondary
+74,423 292x6 r3 line.strong
+74,423 119.5x6 r3 text.primary
+38,460 27x16 "Lock" 12/16 400 text.secondary
+81,460 31x16 "Sleep" 12/16 400 text.secondary
+291.5,460 82.5x16 "Save and eject" 12/16 500 text.primary

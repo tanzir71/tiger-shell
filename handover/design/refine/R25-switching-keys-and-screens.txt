@@ -1,0 +1,393 @@
+R25 Switching, keys and screens
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R25.1  Five windows  [monsoon]
+   In the order you used them, and the second is chosen. Let go of Alt to go there. Plasma’s own list stands at the left edge and shows no names.
+   picture 1312x300, the part that counts 172,62 968x176
+172,62 968x176 r18 surface.menu shadow @176,150
+192,82 168x105 r8 line.strong @202,135
+208,92 136x8 surface.sidebar @276,96
+208,100 136x77 surface.terminal @276,139
+216,108 72x3 r2 accent.base
+216,116 96x3 r2 line.strong
+216,124 54x3 r2 line.strong
+192,196 22x22 app terminal
+222,199 47.5x16 "Terminal" 12/16 500 text.primary
+372,72 188x156 r12 accent.soft @376,150
+382,82 168x105 r8 line.strong @392,135
+398,92 136x8 surface.sidebar @466,96
+398,100 136x77 #f4f5f7 @466,139
+408,110 58x6 r3 #c9ced4
+408,122 98.5x3 r2 #dde1e5
+408,131 90.5x3 r2 #dde1e5
+382,196 22x22 app browser
+412,199 70x16 "Practice site" 12/16 500 text.primary
+572,82 168x105 r8 line.strong @582,135
+588,92 136x8 surface.sidebar @656,96
+588,100 35.5x77 surface.sidebar @606,139
+623.5,100 100.5x77 surface.window @674,139
+631.5,108 59x3 r2 line.strong
+631.5,117 46.5x3 r2 line.strong
+631.5,126 67.5x3 r2 line.strong
+631.5,135 34x3 r2 line.strong
+572,196 22x22 app files
+602,199 51.5x16 "Captures" 12/16 500 text.primary
+762,82 168x105 r8 line.strong @772,135
+778,92 136x8 surface.sidebar @846,96
+778,100 27x77 surface.sidebar @792,139
+805,100 109x77 surface.window @907,109
+813,108 55.5x8 r3 accent.soft @841,112
+813,122 44x22 r3 surface.raised @835,133
+862,122 44x22 r3 surface.raised @884,133
+762,196 22x22 app toolbox
+792,199 44x16 "Toolbox" 12/16 500 text.primary
+952,82 168x105 r8 line.strong @962,135
+968,92 136x8 surface.sidebar @1036,96
+968,100 35.5x77 surface.sidebar @986,139
+1003.5,100 100.5x77 surface.window @1054,139
+1011.5,108 59x3 r2 line.strong
+1011.5,117 46.5x3 r2 line.strong
+1011.5,126 67.5x3 r2 line.strong
+1011.5,135 34x3 r2 line.strong
+952,196 22x22 app slate
+982,199 93x16 "Router notes.md" 12/16 500 text.primary
+
+== R25.2  More than six  [monsoon]
+   Two rows of six, then it scrolls. The panel never gets wider than the screen less 80.
+   picture 1312x460, the part that counts 77,63 1158x334
+77,63 1158x334 r18 surface.menu shadow @656,230
+97,83 168x105 r8 line.strong @107,136
+113,93 136x8 surface.sidebar @181,97
+113,101 136x77 surface.terminal @181,140
+121,109 72x3 r2 accent.base
+121,117 96x3 r2 line.strong
+121,125 54x3 r2 line.strong
+97,197 22x22 app terminal
+127,200 47.5x16 "Terminal" 12/16 500 text.primary
+287,83 168x105 r8 line.strong @297,136
+303,93 136x8 surface.sidebar @371,97
+303,101 136x77 #f4f5f7 @371,140
+313,111 58x6 r3 #c9ced4
+313,123 98.5x3 r2 #dde1e5
+313,132 90.5x3 r2 #dde1e5
+287,197 22x22 app browser
+317,200 70x16 "Practice site" 12/16 500 text.primary
+477,83 168x105 r8 line.strong @487,136
+493,93 136x8 surface.sidebar @561,97
+493,101 35.5x77 surface.sidebar @511,140
+528.5,101 100.5x77 surface.window @579,140
+536.5,109 59x3 r2 line.strong
+536.5,118 46.5x3 r2 line.strong
+536.5,127 67.5x3 r2 line.strong
+536.5,136 34x3 r2 line.strong
+477,197 22x22 app files
+507,200 51.5x16 "Captures" 12/16 500 text.primary
+667,83 168x105 r8 line.strong @677,136
+683,93 136x8 surface.sidebar @751,97
+683,101 27x77 surface.sidebar @697,140
+710,101 109x77 surface.window @812,110
+718,109 55.5x8 r3 accent.soft @746,113
+718,123 44x22 r3 surface.raised @740,134
+767,123 44x22 r3 surface.raised @789,134
+667,197 22x22 app toolbox
+697,200 44x16 "Toolbox" 12/16 500 text.primary
+857,83 168x105 r8 line.strong @867,136
+873,93 136x8 surface.sidebar @941,97
+873,101 35.5x77 surface.sidebar @891,140
+908.5,101 100.5x77 surface.window @959,140
+916.5,109 59x3 r2 line.strong
+916.5,118 46.5x3 r2 line.strong
+916.5,127 67.5x3 r2 line.strong
+916.5,136 34x3 r2 line.strong
+857,197 22x22 app slate
+887,200 93x16 "Router notes.md" 12/16 500 text.primary
+1047,83 168x105 r8 line.strong @1057,136
+1063,93 136x8 surface.sidebar @1131,97
+1063,101 136x77 surface.terminal @1131,140
+1071,109 72x3 r2 accent.base
+1071,117 96x3 r2 line.strong
+1071,125 54x3 r2 line.strong
+1047,197 22x22 app terminal
+1077,200 47.5x16 "Terminal" 12/16 500 text.primary
+97,241 168x105 r8 line.strong @107,294
+113,251 136x8 surface.sidebar @181,255
+113,259 136x77 #f4f5f7 @181,298
+123,269 58x6 r3 #c9ced4
+123,281 98.5x3 r2 #dde1e5
+123,290 90.5x3 r2 #dde1e5
+97,355 22x22 app browser
+127,358 70x16 "Practice site" 12/16 500 text.primary
+277,231 188x156 r12 accent.soft @281,309
+287,241 168x105 r8 line.strong @297,294
+303,251 136x8 surface.sidebar @371,255
+303,259 35.5x77 surface.sidebar @321,298
+338.5,259 100.5x77 surface.window @389,298
+346.5,267 59x3 r2 line.strong
+346.5,276 46.5x3 r2 line.strong
+346.5,285 67.5x3 r2 line.strong
+346.5,294 34x3 r2 line.strong
+287,355 22x22 app files
+317,358 51.5x16 "Captures" 12/16 500 text.primary
+477,241 168x105 r8 line.strong @487,294
+493,251 136x8 surface.sidebar @561,255
+493,259 27x77 surface.sidebar @507,298
+520,259 109x77 surface.window @622,268
+528,267 55.5x8 r3 accent.soft @556,271
+528,281 44x22 r3 surface.raised @550,292
+577,281 44x22 r3 surface.raised @599,292
+477,355 22x22 app toolbox
+507,358 44x16 "Toolbox" 12/16 500 text.primary
+
+== R25.3  Only one  [monsoon]
+   Says so, for as long as Alt is held.
+   picture 428x150, the part that counts 124,52 181x46
+123.5,52 181x46 r14 surface.menu shadow @134,75
+139.5,64 22x22 app terminal
+171.5,67 117x16 "Only Terminal is open" 12/16 400 text.primary
+
+== R25.4  One app’s windows  [monsoon]
+   Alt and the key above Tab. The names are the window titles, because the icon would be the same.
+   picture 652x220, the part that counts 32,22 588x176
+32,22 588x176 r18 surface.menu shadow @36,110
+52,42 168x105 r8 line.strong @62,95
+68,52 136x8 surface.sidebar @136,56
+68,60 136x77 surface.terminal @136,99
+76,68 72x3 r2 accent.base
+76,76 96x3 r2 line.strong
+76,84 54x3 r2 line.strong
+52,156 22x22 app terminal
+82,159 29x16 "~/lab" 12/16 500 text.primary
+232,32 188x156 r12 accent.soft @236,110
+242,42 168x105 r8 line.strong @252,95
+258,52 136x8 surface.sidebar @326,56
+258,60 136x77 surface.terminal @326,99
+266,68 72x3 r2 accent.base
+266,76 96x3 r2 line.strong
+266,84 54x3 r2 line.strong
+242,156 22x22 app terminal
+272,159 20.5x16 "ffuf" 12/16 500 text.primary
+432,42 168x105 r8 line.strong @442,95
+448,52 136x8 surface.sidebar @516,56
+448,60 136x77 surface.terminal @516,99
+456,68 72x3 r2 accent.base
+456,76 96x3 r2 line.strong
+456,84 54x3 r2 line.strong
+432,156 22x22 app terminal
+462,159 23x16 "root" 12/16 500 text.primary
+
+== R25.5  Louder  [monsoon]
+   232 by 40, in the island’s own colours in every theme. Stays 1.2 seconds. Pressing again changes it, with no second pill.
+   picture 420x118, the part that counts 133,5 153x24
+0,0 420x34 surface.bar @210,3
+133.5,5 153.5x24 r12 island.surface @264,17
+146.5,9 53x16 "Home lab" 12/16 500 island.ink
+211.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+269.5,14 6x6 r3 accent.base
+94,42 232x40 r20 island.surface shadow @129,62
+110,54 16x16 icon speaker-high island.ink
+138,60 134x4 r2 #2a2b2f
+138,60 86x4 r2 island.ink
+296.5,55 13.5x14 "64" 11/14 400 island.muted
+
+== R25.6  Muted  [monsoon]
+   picture 420x118, the part that counts 133,5 153x24
+0,0 420x34 surface.bar @210,3
+133.5,5 153.5x24 r12 island.surface @264,17
+146.5,9 53x16 "Home lab" 12/16 500 island.ink
+211.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+269.5,14 6x6 r3 accent.base
+147.5,42 125x40 r20 island.surface shadow @155,62
+163.5,54 16x16 icon speaker-slash island.ink
+191.5,54 65x16 "Sound is off" 12/16 400 island.ink
+
+== R25.7  Brightness  [monsoon]
+   picture 420x118, the part that counts 133,5 153x24
+0,0 420x34 surface.bar @210,3
+133.5,5 153.5x24 r12 island.surface @264,17
+146.5,9 53x16 "Home lab" 12/16 500 island.ink
+211.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+269.5,14 6x6 r3 accent.base
+94,42 232x40 r20 island.surface shadow @129,62
+110,54 16x16 icon sun island.ink
+138,60 134x4 r2 #2a2b2f
+138,60 53.5x4 r2 island.ink
+296,55 14x14 "40" 11/14 400 island.muted
+
+== R25.8  Microphone off  [monsoon]
+   Only for the key. The control centre shows its own switch.
+   picture 420x118, the part that counts 133,5 153x24
+0,0 420x34 surface.bar @210,3
+133.5,5 153.5x24 r12 island.surface @264,17
+146.5,9 53x16 "Home lab" 12/16 500 island.ink
+211.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+269.5,14 6x6 r3 accent.base
+133,42 154.5x40 r20 island.surface shadow @142,62
+149,54 16x16 icon microphone-slash island.ink
+177,54 94.5x16 "Microphone is off" 12/16 400 island.ink
+
+== R25.9  The keyboard changed  [monsoon]
+   The language in its own letters.
+   picture 420x118, the part that counts 133,5 153x24
+0,0 420x34 surface.bar @210,3
+133.5,5 153.5x24 r12 island.surface @264,17
+146.5,9 53x16 "Home lab" 12/16 500 island.ink
+211.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+269.5,14 6x6 r3 accent.base
+166,42 87.5x40 r20 island.surface shadow @171,62
+182,54 16x16 icon keyboard island.ink
+210,54.5 27.5x16 "বাংলা" 12/16 400 bangla island.ink
+
+== R25.10  Padma  [padma]
+   The pill stays dark, like the island.
+   picture 420x118, the part that counts 133,5 153x24
+0,0 420x34 surface.bar @210,3
+133.5,5 153.5x24 r12 island.surface @264,17
+146.5,9 53x16 "Home lab" 12/16 500 island.ink
+211.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+269.5,14 6x6 r3 accent.live
+94,42 232x40 r20 island.surface shadow @129,62
+110,54 16x16 icon speaker-high island.ink
+138,60 134x4 r2 #2a2b2f
+138,60 86x4 r2 island.ink
+296.5,55 13.5x14 "64" 11/14 400 island.muted
+
+== R25.11  Another workspace  [monsoon]
+   The island itself says the name. No pill.
+   picture 420x118, the part that counts 133,5 153x24
+0,0 420x34 surface.bar @210,3
+133.5,5 153.5x24 r12 island.surface @264,17
+146.5,9 53x16 "Home lab" 12/16 500 island.ink
+211.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+269.5,14 6x6 r3 accent.base
+
+== R25.12  Over a full-screen film  [monsoon]
+   The bar is hidden, so the pill sits 14 from the top.
+   picture 420x118, the part that counts 0,14 420x40
+94,14 232x40 r20 island.surface shadow @129,34
+110,26 16x16 icon speaker-high island.ink
+138,32 134x4 r2 #2a2b2f
+138,32 86x4 r2 island.ink
+296.5,27 13.5x14 "64" 11/14 400 island.muted
+
+== R25.13  Caps Lock  [monsoon]
+   Nothing on the desk. Only a password field mentions it, as in R5.17.
+   picture 420x118, the part that counts 0,0 420x118
+
+== R25.14  Super P, or a screen was plugged in  [monsoon]
+   Pictures of the two screens, the lit ones in accent. Enter keeps it, Escape leaves things as they were.
+   picture 760x270, the part that counts 65,51 630x169
+65,50.5 630x169 r18 surface.menu shadow @69,135
+85,66.5 182.5x19 "DELL U2723 is connected" 15/20 600 text.primary
+529.5,69.5 146x14 "Super P goes to the next one" 11/14 400 text.tertiary
+77,96.5 150x111 r12 accent.soft @86,152
+100,115.5 44x34 r5 accent.base @122,133
+148,115.5 56x34 r5 accent.base @176,133
+102,164.5 99.5x16 "Both, as one desk" 12/16 500 text.primary
+106,181.5 92x14 "The bar stays here" 11/14 400 text.secondary
+252,115.5 44x34 r5 accent.base @274,133
+300,115.5 56x34 r5 accent.base @328,133
+254.5,164.5 99.5x16 "The same on both" 12/16 500 text.primary
+254.5,181.5 98.5x14 "For showing people" 11/14 400 text.secondary
+404,115.5 44x34 r5 accent.base @426,133
+452,115.5 56x34 r5 line.strong @480,133
+411.5,164.5 88.5x16 "Only this laptop" 12/16 500 text.primary
+404.5,181.5 102.5x14 "The other stays dark" 11/14 400 text.secondary
+556,115.5 44x34 r5 line.strong @578,133
+604,115.5 56x34 r5 accent.base @632,133
+556,164.5 103.5x16 "Only the other one" 12/16 500 text.primary
+551.5,181.5 113x14 "Close the lid if you like" 11/14 400 text.secondary
+
+== R25.15  Keep this?  [monsoon]
+   After any change of size or place. Goes back on its own if nobody can see the question.
+   picture 528x270, the part that counts 78,74 372x122
+78,74 372x122 r14 surface.menu shadow @264,89
+98,94 32x32 r9 surface.hover @103,98
+105,101 18x18 icon monitor text.secondary
+142,94 183.5x19 "Keep the screen like this?" 15/20 600 text.primary
+142,118 205.5x16 "It goes back on its own in 12 seconds." 12/16 400 text.secondary
+292.5,150 69.5x28 r6 surface.hover @328,164
+304.5,156 45.5x16 "Go back" 12/16 400 text.primary
+368.5,150 61.5x28 r6 accent.base @399,164
+380.5,156 37.5x16 "Keep it" 12/16 400 accent.on
+
+== R25.16  A window dragged to the side  [monsoon]
+   One flat shape shows where it will land: accent.soft, corner 12, 10 from the edges. Plasma’s glowing frame is gone.
+   picture 644x240, the part that counts 0,70 200x140
+10,10 308x220 r12 accent.soft @300,120
+-60,70 260x140 r12 surface.window shadow
+-60,70 260x30 surface.sidebar @100,85
+-46,77 47.5x16 "Terminal" 12/16 500 text.primary
+-60,100 260x110 surface.terminal @100,155
+
+== R25.17  Dragged to a corner  [monsoon]
+   A quarter. The top edge fills the screen.
+   picture 644x240, the part that counts 430,40 214x140
+326,10 308x105 r12 accent.soft @344,63
+430,40 260x140 r12 surface.window shadow
+430,40 260x30 surface.sidebar @537,55
+444,47 47.5x16 "Terminal" 12/16 500 text.primary
+430,70 260x110 surface.terminal @537,125
+
+== R25.18  Padma  [padma]
+   picture 860x220, the part that counts 41,22 778x176
+41,22 778x176 r18 surface.menu shadow @45,110
+61,42 168x105 r8 line.strong @71,95
+77,52 136x8 surface.sidebar @145,56
+77,60 136x77 surface.terminal @145,99
+85,68 72x3 r2 accent.base
+85,76 96x3 r2 line.strong
+85,84 54x3 r2 line.strong
+61,156 22x22 app terminal
+91,159 47.5x16 "Terminal" 12/16 500 text.primary
+241,32 188x156 r12 accent.soft @245,110
+251,42 168x105 r8 line.strong @261,95
+267,52 136x8 surface.sidebar @335,56
+267,60 136x77 surface.sidebar @335,99
+277,70 58x6 r3 #c9ced4
+277,82 98.5x3 r2 #dde1e5
+277,91 90.5x3 r2 #dde1e5
+251,156 22x22 app browser
+281,159 70x16 "Practice site" 12/16 500 text.primary
+441,42 168x105 r8 line.strong @451,95
+457,52 136x8 surface.sidebar @525,56
+457,60 35.5x77 surface.sidebar @475,99
+492.5,60 100.5x77 surface.window @543,99
+500.5,68 59x3 r2 line.strong
+500.5,77 46.5x3 r2 line.strong
+500.5,86 67.5x3 r2 line.strong
+500.5,95 34x3 r2 line.strong
+441,156 22x22 app files
+471,159 51.5x16 "Captures" 12/16 500 text.primary
+631,42 168x105 r8 line.strong @641,95
+647,52 136x8 surface.sidebar @715,56
+647,60 27x77 surface.sidebar @661,99
+674,60 109x77 surface.window @776,69
+682,68 55.5x8 r3 accent.soft @710,72
+682,82 44x22 r3 surface.raised @704,93
+731,82 44x22 r3 surface.raised @753,93
+631,156 22x22 app toolbox
+661,159 44x16 "Toolbox" 12/16 500 text.primary
+
+== R25.19  Neel  [neel]
+   picture 428x220, the part that counts 15,22 398x176
+15,22 398x176 r18 surface.menu shadow @19,110
+35,42 168x105 r8 line.strong @45,95
+51,52 136x8 surface.sidebar @119,56
+51,60 136x77 surface.terminal @119,99
+59,68 72x3 r2 accent.base
+59,76 96x3 r2 line.strong
+59,84 54x3 r2 line.strong
+35,156 22x22 app terminal
+65,159 47.5x16 "Terminal" 12/16 500 text.primary
+215,32 188x156 r12 accent.soft @219,110
+225,42 168x105 r8 line.strong @235,95
+241,52 136x8 surface.sidebar @309,56
+241,60 35.5x77 surface.sidebar @259,99
+276.5,60 100.5x77 surface.window @327,99
+284.5,68 59x3 r2 line.strong
+284.5,77 46.5x3 r2 line.strong
+284.5,86 67.5x3 r2 line.strong
+284.5,95 34x3 r2 line.strong
+225,156 22x22 app files
+255,159 51.5x16 "Captures" 12/16 500 text.primary

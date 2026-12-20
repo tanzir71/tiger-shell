@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pictures beside ours</title>
+<style>
+@font-face{font-family:Geist;src:url(../../docs/assets/fonts/Geist-Variable.woff2);font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(../../docs/assets/fonts/GeistMono-Variable.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{background:#14171c;color:#e8eaee;font:13px/20px Geist,system-ui,sans-serif;padding:28px 32px 80px}
+h1{font-size:20px;line-height:28px;font-weight:600}
+h2{font-size:15px;line-height:22px;font-weight:600;margin:36px 0 12px}
+p{color:#a3a8b1;max-width:760px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 4px;position:sticky;top:0;background:#14171c;padding:10px 0;z-index:2}
+button,select,input{font:inherit;font-size:12px;color:#e8eaee;background:#22262d;border:0;border-radius:6px;height:28px;padding:0 12px}
+button:hover,select:hover{background:#2b3038}
+button[aria-pressed=true]{background:#e8eaee;color:#14171c}
+input{width:220px}
+:focus-visible{outline:2px solid #7fb7d6;outline-offset:1px}
+.part{background:#1b1f25;border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.top b{font-weight:600}
+.id{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:#a3a8b1}
+.state{margin-left:auto;font-size:12px;color:#a3a8b1}
+.seen .state{color:#8fcf9f}.built .state{color:#e0b36a}
+.three{display:flex;gap:14px;overflow-x:auto;margin-top:12px;align-items:flex-start}
+figure{flex:none}
+figcaption{font-size:11px;line-height:16px;color:#a3a8b1;margin-bottom:6px}
+figure img{display:block;border-radius:6px;max-width:none}
+.small figure img{zoom:.6}
+.diff{position:relative;isolation:isolate;background:#000;border-radius:6px;overflow:hidden}
+.diff img+img{position:absolute;inset:0;mix-blend-mode:difference}
+.diff{filter:brightness(2.2)}
+dl{display:grid;grid-template-columns:90px 1fr;gap:4px 12px;margin-top:10px;max-width:980px}
+dt{color:#a3a8b1}
+.said{margin-top:8px}
+.none{color:#a3a8b1;margin-top:40px}
+</style>
+<h1>Pictures beside ours</h1>
+<p id="sum">Reading the list.</p>
+<nav>
+<button data-show="left" aria-pressed="true">Left to do</button>
+<button data-show="built">Built, not checked</button>
+<button data-show="seen">Checked</button>
+<button data-show="skip">Left out</button>
+<button data-show="all">All</button>
+<select id="item" aria-label="Item"><option value="">Every item</option></select>
+<input id="find" type="search" placeholder="Find a picture or a word" aria-label="Find">
+<button id="size" aria-pressed="false">Real size</button>
+</nav>
+<main id="list" class="small"></main>
+<script>
+const $=q=>document.querySelector(q),root="../../",words={todo:"To do",built:"Built, not checked",seen:"Checked",skip:"Left out"};
+let all=[],show="left";
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pic=(src,cap)=>{const f=el("figure"),i=el("img");f.append(el("figcaption","",cap));i.src=root+src;i.loading="lazy";i.alt=cap;f.append(i);return f};
+function card(p){
+ const c=el("section","part "+p.status),t=el("div","top");
+ t.append(el("span","id",p.id),el("b","",p.title),el("span","id",p.item),el("span","state",words[p.status]+(p.points?.length?`, ${p.points[0]} of ${p.points[1]} points`:"")));
+ c.append(t);
+ if(p.picture){
+  if(p.note)c.append(el("p","",p.note));
+  const r=el("div","three");r.append(pic(p.picture,"The picture"));
+  if(p.ours){const v="?"+p.compared;r.append(pic(p.ours+v,"Ours, "+p.compared.slice(0,10)));
+   const f=el("figure");f.append(el("figcaption","","Difference"));const d=el("div","diff");for(const s of[p.picture,p.ours+v]){const i=el("img");i.src=root+s;i.loading="lazy";i.alt="";d.append(i)}f.append(d);r.append(f)}
+  c.append(r);
+ }else{const d=el("dl");for(const[k,n]of[["want","Planned"],["have","Now"],["where","Where"],["prove","Proof"]])d.append(el("dt","",n),el("dd","",p[k]));c.append(d)}
+ if(p.said)c.append(el("div","said",p.said));
+ return c}
+function draw(){
+ const item=$("#item").value,f=$("#find").value.toLowerCase(),
+ rows=all.filter(p=>(show=="all"||(show=="left"?p.status=="todo"||p.status=="built":p.status==show))&&(!item||p.item==item)&&(!f||JSON.stringify(p).toLowerCase().includes(f)));
+ const box=$("#list");box.replaceChildren();let last="";
+ for(const p of rows){const h=p.sheet||"Features";if(h!=last){box.append(el("h2","",h));last=h}box.append(card(p))}
+ if(!rows.length)box.append(el("p","none","Nothing here."));
+}
+Promise.all(["states.json","../android/states.json"].map(u=>fetch(u).then(r=>r.json()))).then(d=>{
+ all=d.flatMap(x=>[...x.states,...x.checks]);const n=s=>all.filter(p=>p.status==s).length;
+ $("#sum").textContent=`${n("seen")+n("skip")} of ${all.length} finished. ${n("built")} built and waiting to be checked, ${n("todo")} to do.`;
+ for(const i of[...new Set(all.map(p=>p.item))].sort((a,b)=>a.localeCompare(b,"en",{numeric:true})))$("#item").append(new Option(i,i));
+ const q=new URLSearchParams(location.search);if(q.get("item"))$("#item").value=q.get("item");if(q.get("find"))$("#find").value=q.get("find");draw()
+}).catch(()=>$("#sum").textContent="This page needs a small server: python handover/state.py look");
+document.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{show=b.dataset.show;document.querySelectorAll("[data-show]").forEach(x=>x.setAttribute("aria-pressed",x==b));draw()});
+$("#item").onchange=draw;$("#find").oninput=draw;
+$("#size").onclick=e=>{const on=$("#list").classList.toggle("small");e.target.setAttribute("aria-pressed",!on)};
+</script>
+</html>

@@ -1,0 +1,254 @@
+R3 The dock
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R3.1  Name on hover  [monsoon]
+   12 px label, 24 high, corner 6, 8 px above the dock. It appears at once and never fades.
+   picture 1312x150, the part that counts 332,82 648x58
+332,82 648x58 r18 surface.bar @336,111
+344,89 44x44 app files
+364,135 4x4 r2 text.primary
+402,89 44x44 app browser
+460,89 44x44 app terminal
+480,135 4x4 r2 text.primary
+518,89 44x44 app toolbox
+576,89 44x44 app wireshark
+571,84 54x54 r14 surface.hover
+562,47 71.5x24 r6 surface.menu shadow @598,59
+570,51 55.5x16 "Wireshark" 12/16 400 text.primary
+634,89 44x44 app burpsuite
+692,89 44x44 app watch
+750,89 44x44 app ingle
+808,89 44x44 app slate
+866,89 44x44 app vault
+924,89 44x44 app phone
+
+== R3.2  Something from Watch  [monsoon]
+   An amber dot replaces the running dot. The name says why, in four words or fewer.
+   picture 1312x150, the part that counts 332,82 648x58
+332,82 648x58 r18 surface.bar @336,111
+344,89 44x44 app files
+364,135 4x4 r2 text.primary
+402,89 44x44 app browser
+460,89 44x44 app terminal
+480,135 4x4 r2 text.primary
+518,89 44x44 app toolbox
+576,89 44x44 app wireshark
+634,89 44x44 app burpsuite
+692,89 44x44 app watch
+687,84 54x54 r14 surface.hover
+649.5,47 129x24 r6 surface.menu shadow @714,59
+657.5,51 113x16 "Watch: a new device" 12/16 400 text.primary
+729,86 10x10 r5 state.warn @734,91
+750,89 44x44 app ingle
+808,89 44x44 app slate
+866,89 44x44 app vault
+924,89 44x44 app phone
+
+== R3.3  An app that is not in the dock  [monsoon]
+   It joins at the end, after a 14 px gap like the others. It leaves when it closes.
+   picture 1312x150, the part that counts 303,82 706x58
+303,82 706x58 r18 surface.bar @656,111
+315,89 44x44 app files
+335,135 4x4 r2 text.primary
+373,89 44x44 app browser
+431,89 44x44 app terminal
+451,135 4x4 r2 text.primary
+489,89 44x44 app toolbox
+547,89 44x44 app wireshark
+605,89 44x44 app burpsuite
+663,89 44x44 app watch
+721,89 44x44 app ingle
+779,89 44x44 app slate
+837,89 44x44 app vault
+895,89 44x44 app phone
+953,89 44x44 app shortcut
+973,135 4x4 r2 text.primary
+
+== R3.4  Padma  [padma]
+   Tiles keep their own colours. Only the dock and the dots follow the theme.
+   picture 1312x150, the part that counts 332,82 648x58
+332,82 648x58 r18 surface.bar @336,111
+344,89 44x44 app files
+364,135 4x4 r2 text.primary
+402,89 44x44 app browser
+460,89 44x44 app terminal
+480,135 4x4 r2 text.primary
+518,89 44x44 app toolbox
+576,89 44x44 app wireshark
+634,89 44x44 app burpsuite
+692,89 44x44 app watch
+750,89 44x44 app ingle
+808,89 44x44 app slate
+866,89 44x44 app vault
+924,89 44x44 app phone
+
+== R3.5  Not running  [monsoon]
+   No dot.
+   picture 198x132, the part that counts 59,58 80x58
+59,58 80x58 r18 surface.bar @64,87
+77,65 44x44 app toolbox
+
+== R3.6  Running  [monsoon]
+   One 4 px dot.
+   picture 198x132, the part that counts 59,58 80x58
+59,58 80x58 r18 surface.bar @64,87
+77,65 44x44 app toolbox
+97,111 4x4 r2 text.primary
+
+== R3.7  In front  [monsoon]
+   The dot becomes a 12 px line.
+   picture 198x132, the part that counts 59,58 80x58
+59,58 80x58 r18 surface.bar @64,87
+77,65 44x44 app toolbox
+93,111 12x4 r2 text.primary
+
+== R3.8  Two or more windows  [monsoon]
+   Two dots. Never a number.
+   picture 198x132, the part that counts 59,58 80x58
+59,58 80x58 r18 surface.bar @64,87
+77,65 44x44 app terminal
+92,111 4x4 r2 text.primary
+102,111 4x4 r2 text.primary
+
+== R3.9  Starting  [monsoon]
+   The tile dims to 50% until a window opens. No bounce, no spinner.
+   picture 198x132, the part that counts 59,58 80x58
+59,58 80x58 r18 surface.bar @64,87
+77,65 44x44 app burpsuite
+
+== R3.10  Did not start  [monsoon]
+   A red dot for 10 seconds, with a notice that says what to do.
+   picture 198x132, the part that counts 59,58 80x58
+59,58 80x58 r18 surface.bar @64,87
+77,65 44x44 app burpsuite
+97,111 4x4 r2 state.stop
+
+== R3.11  Asking for you  [monsoon]
+   The amber dot. Plasma’s red flash is turned off.
+   picture 198x132, the part that counts 59,58 80x58
+59,58 80x58 r18 surface.bar @64,87
+77,65 44x44 app ingle
+97,111 4x4 r2 text.primary
+114,62 10x10 r5 state.warn @119,67
+
+== R3.12  Keyboard focus  [monsoon]
+   The accent line under the tile.
+   picture 198x132, the part that counts 59,58 80x58
+59,58 80x58 r18 surface.bar @64,87
+77,65 44x44 app slate
+85,116 28x2 accent.base
+
+== R3.13  Files held over it  [monsoon]
+   surface.hover behind the tile. Letting go sends them.
+   picture 198x132, the part that counts 59,58 80x58
+59,58 80x58 r18 surface.bar @64,87
+77,65 44x44 app phone
+72,60 54x54 r14 surface.hover
+58.5,23 81x24 r6 surface.menu shadow @99,35
+66.5,27 65x16 "Send 3 files" 12/16 400 text.primary
+
+== R3.14  Sending  [monsoon]
+   A 2 px line fills across the tile’s foot.
+   picture 198x132, the part that counts 59,58 80x58
+59,58 80x58 r18 surface.bar @64,87
+77,65 44x44 app phone
+81,114 36x2 r1 line.strong
+81,114 22x2 r1 accent.base
+54,23 90.5x24 r6 surface.menu shadow @99,35
+62,27 74.5x16 "Sending, 64%" 12/16 400 text.primary
+
+== R3.15  Package missing  [monsoon]
+   The tile stays, at 50%. Pressing it offers to install.
+   picture 198x132, the part that counts 59,58 80x58
+59,58 80x58 r18 surface.bar @64,87
+77,65 44x44 app wireshark
+22,23 154.5x24 r6 surface.menu shadow @99,35
+30,27 138.5x16 "Wireshark is not installed" 12/16 400 text.primary
+
+== R3.16  Hover, with two windows open  [monsoon]
+   Names, not pictures of windows: the list reads faster and uses no memory. Opens after 400 ms.
+   picture 420x220, the part that counts 92,38 236x172
+92,38 236x106 r10 surface.menu shadow @96,91
+104,50 22x22 app terminal
+134,52 53x17 "Terminal" 13/18 600 text.primary
+112,85 52x16 "Home lab" 12/16 400 text.primary
+248.5,86 59.5x14 "2.4 s ago" 11/14 400 mono text.tertiary
+112,111 73x16 "Router report" 12/16 400 text.primary
+281.5,112 26.5x14 "idle" 11/14 400 mono text.tertiary
+118,152 184x58 r18 surface.bar @129,203
+130,159 44x44 app browser
+188,159 44x44 app terminal
+208,205 4x4 r2 text.primary
+246,159 44x44 app toolbox
+
+== R3.17  1280 wide, 14 apps open  [monsoon]
+   Tiles and gaps never change. 1280 holds 20 tiles. Past that Plasma makes them smaller, and that is fine.
+   picture 868x236, the part that counts 23,168 822x58
+23,168 822x58 r18 surface.bar @434,197
+35,175 44x44 app files
+55,221 4x4 r2 text.primary
+93,175 44x44 app browser
+113,221 4x4 r2 text.primary
+151,175 44x44 app terminal
+171,221 4x4 r2 text.primary
+209,175 44x44 app toolbox
+229,221 4x4 r2 text.primary
+267,175 44x44 app wireshark
+287,221 4x4 r2 text.primary
+325,175 44x44 app burpsuite
+345,221 4x4 r2 text.primary
+383,175 44x44 app watch
+403,221 4x4 r2 text.primary
+441,175 44x44 app ingle
+461,221 4x4 r2 text.primary
+499,175 44x44 app slate
+519,221 4x4 r2 text.primary
+557,175 44x44 app vault
+577,221 4x4 r2 text.primary
+615,175 44x44 app phone
+635,221 4x4 r2 text.primary
+673,175 44x44 app shortcut
+693,221 4x4 r2 text.primary
+731,175 44x44 app nabbit
+751,221 4x4 r2 text.primary
+789,175 44x44 app saydraft
+809,221 4x4 r2 text.primary
+
+== R3.18  Jonaki  [jonaki]
+   picture 644x124, the part that counts 0,56 644x58
+-2,56 648x58 r18 surface.bar @4,85
+10,63 44x44 app files
+30,109 4x4 r2 text.primary
+68,63 44x44 app browser
+126,63 44x44 app terminal
+146,109 4x4 r2 text.primary
+184,63 44x44 app toolbox
+242,63 44x44 app wireshark
+300,63 44x44 app burpsuite
+358,63 44x44 app watch
+354.5,21 51x24 r6 surface.menu shadow @380,33
+362.5,25 35x16 "Watch" 12/16 400 text.primary
+416,63 44x44 app ingle
+474,63 44x44 app slate
+532,63 44x44 app vault
+590,63 44x44 app phone
+
+== R3.19  Neel  [neel]
+   picture 644x124, the part that counts 0,56 644x58
+-2,56 648x58 r18 surface.bar @4,85
+10,63 44x44 app files
+30,109 4x4 r2 text.primary
+68,63 44x44 app browser
+126,63 44x44 app terminal
+146,109 4x4 r2 text.primary
+184,63 44x44 app toolbox
+242,63 44x44 app wireshark
+300,63 44x44 app burpsuite
+358,63 44x44 app watch
+354.5,21 51x24 r6 surface.menu shadow @380,33
+362.5,25 35x16 "Watch" 12/16 400 text.primary
+416,63 44x44 app ingle
+474,63 44x44 app slate
+532,63 44x44 app vault
+590,63 44x44 app phone

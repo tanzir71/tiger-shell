@@ -1,0 +1,398 @@
+R16 The stick and practice sites
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R16.1  Saving is on  [monsoon]
+   What uses the space, in words a person would use. Dot folders are added up as App files.
+   picture 644x364, the part that counts 27,18 590x321
+27,18 590x321 r12 surface.window shadow
+27,18 590x36 surface.sidebar @322,36
+41,28 53.5x16 "This stick" 12/16 500 text.primary
+533,30 12x12 icon minus text.secondary
+561,30 12x12 icon square text.secondary
+589,30 12x12 icon x text.secondary
+51,74 90x26 "This stick" 20/26 600 text.primary
+51,103 238x17 "SanDisk Ultra, 64 GB. Saved and locked." 13/18 400 text.secondary
+51,137 93.5x16 "19 of 60 GB used" 12/16 400 text.primary
+537,137 56x16 "41 GB free" 12/16 400 text.secondary
+51,161 542x6 r3 line.strong
+51,161 173.5x6 r2 accent.base
+51,183 50x16 "Captures" 12/16 400 text.primary
+181,189 342x4 r2 line.strong
+181,189 157.5x4 r2 accent.base
+561,184 32x14 "8.7 GB" 11/14 400 text.secondary
+51,209 61.5x16 "Downloads" 12/16 400 text.primary
+181,215 342x4 r2 line.strong
+181,215 102.5x4 r2 accent.base
+559.5,210 33.5x14 "5.6 GB" 11/14 400 text.secondary
+51,235 62x16 "Slate notes" 12/16 400 text.primary
+181,241 342x4 r2 line.strong
+181,241 13.5x4 r2 accent.base
+560.5,236 32.5x14 "0.7 GB" 11/14 400 text.secondary
+51,261 48x16 "App files" 12/16 400 text.primary
+181,267 342x4 r2 line.strong
+181,267 68.5x4 r2 accent.base
+559.5,262 33.5x14 "3.9 GB" 11/14 400 text.secondary
+51,293 93x28 r6 accent.base @98,307
+63,299 69x16 "Make a copy" 12/16 400 accent.on
+150,293 132.5x28 r6 surface.raised @217,307
+162,299 108.5x16 "Change passphrase" 12/16 400 text.primary
+289,293 85.5x28 r6 surface.raised @331,307
+301,299 61.5x16 "Make room" 12/16 400 text.primary
+
+== R16.2  Nearly full  [monsoon]
+   Finds the easy wins. Nothing is ticked that a person made.
+   picture 644x364, the part that counts 27,18 590x337
+27,18 590x337 r12 surface.window shadow
+27,18 590x36 surface.sidebar @322,36
+41,28 53.5x16 "This stick" 12/16 500 text.primary
+533,30 12x12 icon minus text.secondary
+561,30 12x12 icon square text.secondary
+589,30 12x12 icon x text.secondary
+51,74 93.5x26 "3.1 GB left" 20/26 600 text.primary
+51,103 328.5x17 "Saving stops when it reaches 0. These are safe to clear." 13/18 400 text.secondary
+51,137 105.5x16 "56.9 of 60 GB used" 12/16 400 text.primary
+535,137 58x16 "3.1 GB free" 12/16 400 text.secondary
+51,161 542x6 r3 line.strong
+51,161 515x6 r2 state.warn
+51,183 542x110 r10 surface.raised @55,238
+63,196 16x16 r4 accent.base
+65.5,198.5 11x11 icon check accent.on
+89,196 145x16 "Downloaded package files" 12/16 400 text.primary
+547.5,197 33.5x14 "6.2 GB" 11/14 400 text.secondary
+63,230 16x16 r4 accent.base
+65.5,232.5 11x11 icon check accent.on
+89,230 18x16 "Bin" 12/16 400 text.primary
+547.5,231 33.5x14 "2.8 GB" 11/14 400 text.secondary
+63,264 16x16 r4 line.strong @71,272
+89,264 168x16 "Recordings older than 30 days" 12/16 400 text.primary
+551,265 30x14 "9.1 GB" 11/14 400 text.secondary
+51,309 83x28 r6 accent.base @93,323
+63,315 59x16 "Clear 9 GB" 12/16 400 accent.on
+140,309 87x28 r6 surface.raised @184,323
+152,315 63x16 "See all files" 12/16 400 text.primary
+
+== R16.3  On an installed system  [monsoon]
+   Says This computer. No stick words, no saving buttons.
+   picture 644x306, the part that counts 27,18 590x277
+27,18 590x277 r12 surface.window shadow
+27,18 590x36 surface.sidebar @322,36
+41,28 80x16 "This computer" 12/16 500 text.primary
+533,30 12x12 icon minus text.secondary
+561,30 12x12 icon square text.secondary
+589,30 12x12 icon x text.secondary
+51,74 134x26 "This computer" 20/26 600 text.primary
+51,103 206.5x17 "Installed on a drive. Files stay here." 13/18 400 text.secondary
+51,137 108x16 "72 GB of 1.1 TB used" 12/16 400 text.primary
+546,137 47x16 "1 TB free" 12/16 400 text.secondary
+51,161 542x6 r3 line.strong
+51,161 38x6 r2 accent.base
+51,183 50x16 "Captures" 12/16 400 text.primary
+181,189 342x4 r2 line.strong
+181,189 51.5x4 r2 accent.base
+561,184 32x14 "8.7 GB" 11/14 400 text.secondary
+51,209 61.5x16 "Downloads" 12/16 400 text.primary
+181,215 342x4 r2 line.strong
+181,215 34x4 r2 accent.base
+559.5,210 33.5x14 "5.6 GB" 11/14 400 text.secondary
+51,235 48x16 "App files" 12/16 400 text.primary
+181,241 342x4 r2 line.strong
+181,241 24x4 r2 accent.base
+559.5,236 33.5x14 "3.9 GB" 11/14 400 text.secondary
+51,261 90.5x16 "Kali and its tools" 12/16 400 text.primary
+181,267 342x4 r2 line.strong
+181,267 314.5x4 r2 accent.base
+552.5,262 40.5x14 "53.8 GB" 11/14 400 text.secondary
+
+== R16.4  Leave no trace  [monsoon]
+   picture 644x306, the part that counts 27,18 590x243
+27,18 590x243 r12 surface.window shadow
+27,18 590x36 surface.sidebar @322,36
+41,28 53.5x16 "This stick" 12/16 500 text.primary
+533,30 12x12 icon minus text.secondary
+561,30 12x12 icon square text.secondary
+589,30 12x12 icon x text.secondary
+51,74 142x26 "Nothing is kept" 20/26 600 text.primary
+51,103 391x17 "Files are in this computer’s memory. They go when you shut down." 13/18 400 text.secondary
+51,137 150x16 "1.8 of 8 GB of memory used" 12/16 400 text.primary
+531.5,137 61.5x16 "6.2 GB free" 12/16 400 text.secondary
+51,161 542x6 r3 line.strong
+51,161 119x6 r2 accent.base
+51,183 331x16 "To keep something, copy it to another drive or to your phone." 12/16 400 text.secondary
+51,215 82x28 r6 surface.raised @92,229
+63,221 58x16 "Open Files" 12/16 400 text.primary
+139,215 104x28 r6 surface.raised @191,229
+151,221 80x16 "Send to phone" 12/16 400 text.primary
+
+== R16.5  What will happen  [monsoon]
+   Before any passphrase. The stick is named by its maker and size, never only /dev/sdb.
+   picture 644x362, the part that counts 27,18 590x322
+27,18 590x322 r12 surface.window shadow
+27,18 590x36 surface.sidebar @322,36
+41,28 53.5x16 "This stick" 12/16 500 text.primary
+533,30 12x12 icon minus text.secondary
+561,30 12x12 icon square text.secondary
+589,30 12x12 icon x text.secondary
+51,74 127.5x26 "Set up saving" 20/26 600 text.primary
+51,103 298x17 "Makes a locked space in the free part of this stick." 13/18 400 text.secondary
+51,137 542x109 r10 surface.raised @322,213
+67,159.5 16x16 icon usb text.secondary
+91,151 127x17 "SanDisk Ultra, 64 GB" 13/18 500 text.primary
+91,170 172.5x14 "The stick this desk is running from" 11/14 400 text.secondary
+67,194 132x14 line.strong @133,201
+201,194 376x14 accent.base @389,201
+67,218 79.5x14 "The desk, 15 GB" 11/14 400 text.secondary
+450.5,218 126.5x14 "Your locked space, 47 GB" 11/14 400 text.primary
+51,262 273x16 "Nothing on this computer’s own drives is touched." 12/16 400 text.secondary
+383.5,294 62x28 r6 surface.raised @415,308
+395.5,300 38x16 "Cancel" 12/16 400 text.primary
+451.5,294 141.5x28 r6 accent.base @522,308
+463.5,300 117.5x16 "Choose a passphrase" 12/16 400 accent.on
+
+== R16.6  Choosing a passphrase  [monsoon]
+   Says what is wrong as you type. The button waits.
+   picture 644x402, the part that counts 27,18 590x381
+27,18 590x381 r12 surface.window shadow
+27,18 590x36 surface.sidebar @322,36
+41,28 53.5x16 "This stick" 12/16 500 text.primary
+533,30 12x12 icon minus text.secondary
+561,30 12x12 icon square text.secondary
+589,30 12x12 icon x text.secondary
+51,74 201x26 "Choose a passphrase" 20/26 600 text.primary
+51,103 219.5x17 "You type it each time the stick starts." 13/18 400 text.secondary
+51,137 65x16 "Passphrase" 12/16 500 text.primary
+51,159 542x32 r6 surface.raised @322,187
+61,166 85x17 "••••••••••••••" 13/18 400 text.primary
+569,168 14x14 icon eye text.secondary
+51,197 163.5x16 "Good: 4 words, 22 characters." 12/16 400 state.ok
+51,229 32x16 "Again" 12/16 500 text.primary
+51,251 542x32 r6 surface.raised @322,279
+61,258 66.5x17 "•••••••••••" 13/18 400 text.primary
+569,260 14x14 icon eye text.secondary
+51,289 97x16 "Not the same yet." 12/16 400 state.warn
+51,322 14x14 icon info text.secondary
+73,321 345x16 "There is no reset. Write it down and keep it away from the stick." 12/16 400 text.secondary
+475,353 52x28 r6 surface.raised @501,367
+487,359 28x16 "Back" 12/16 400 text.primary
+533,353 60x28 r6 surface.raised @563,367
+545,359 36x16 "Set up" 12/16 400 text.tertiary
+
+== R16.7  A letter that start-up cannot type  [monsoon]
+   Start-up only knows the US keyboard.
+   picture 644x288, the part that counts 27,18 590x257
+27,18 590x257 r12 surface.window shadow
+27,18 590x36 surface.sidebar @322,36
+41,28 53.5x16 "This stick" 12/16 500 text.primary
+533,30 12x12 icon minus text.secondary
+561,30 12x12 icon square text.secondary
+589,30 12x12 icon x text.secondary
+51,74 201x26 "Choose a passphrase" 20/26 600 text.primary
+51,103 219.5x17 "You type it each time the stick starts." 13/18 400 text.secondary
+51,137 65x16 "Passphrase" 12/16 500 text.primary
+51,159 542x32 r6 surface.raised @322,187
+61,166 36.5x17 "••••••" 13/18 400 text.primary
+569,168 14x14 icon eye text.secondary
+51,197 437.5x16 "“আ” can’t be typed when the stick starts. Use English letters, numbers and signs." 12/16 400 state.warn
+475,229 52x28 r6 surface.raised @501,243
+487,235 28x16 "Back" 12/16 400 text.primary
+533,229 60x28 r6 surface.raised @563,243
+545,235 36x16 "Set up" 12/16 400 text.tertiary
+
+== R16.8  Working  [monsoon]
+   Named steps. No percentage that stands still.
+   picture 644x288, the part that counts 27,18 590x265
+27,18 590x265 r12 surface.window shadow
+27,18 590x36 surface.sidebar @322,36
+41,28 53.5x16 "This stick" 12/16 500 text.primary
+533,30 12x12 icon minus text.secondary
+561,30 12x12 icon square text.secondary
+589,30 12x12 icon x text.secondary
+51,74 98x26 "Setting up" 20/26 600 text.primary
+51,103 205.5x17 "About 2 minutes. Keep the stick in." 13/18 400 text.secondary
+52,146 14x14 icon check state.ok
+79,144 83x17 "Ask for admin" 13/18 400 text.primary
+55,181 8x8 r4 accent.base @59,185
+79,176 137.5x17 "Make the locked space" 13/18 400 text.primary
+560,177 33x16 "47 GB" 12/16 400 text.secondary
+55,213 8x8 r4 line.strong @59,217
+79,208 170x17 "Lock it with your passphrase" 13/18 400 text.tertiary
+55,245 8x8 r4 line.strong @59,249
+79,240 116x17 "Check that it opens" 13/18 400 text.tertiary
+
+== R16.9  Done  [monsoon]
+   The next start is the proof, so it asks for it.
+   picture 644x200, the part that counts 27,18 590x178
+27,18 590x178 r12 surface.window shadow
+27,18 590x36 surface.sidebar @322,36
+41,28 53.5x16 "This stick" 12/16 500 text.primary
+533,30 12x12 icon minus text.secondary
+561,30 12x12 icon square text.secondary
+589,30 12x12 icon x text.secondary
+51,78 18x18 icon check state.ok
+77,74 142.5x26 "Saving is ready" 20/26 600 text.primary
+51,116 527x17 "Restart and choose My desk. Type your passphrase once. From then on, everything stays." 13/18 400 text.secondary
+51,150 90.5x28 r6 accent.base @96,164
+63,156 66.5x16 "Restart now" 12/16 400 accent.on
+147.5,150 52.5x28 r6 surface.raised @174,164
+159.5,156 28.5x16 "Later" 12/16 400 text.primary
+
+== R16.10  It did not work  [monsoon]
+   Says whether anything changed. Here: nothing.
+   picture 644x200, the part that counts 27,18 590x178
+27,18 590x178 r12 surface.window shadow
+27,18 590x36 surface.sidebar @322,36
+41,28 53.5x16 "This stick" 12/16 500 text.primary
+533,30 12x12 icon minus text.secondary
+561,30 12x12 icon square text.secondary
+589,30 12x12 icon x text.secondary
+51,78 18x18 icon warning state.warn
+77,74 203.5x26 "Nothing was changed" 20/26 600 text.primary
+51,116 517.5x17 "The stick has 1.2 GB free. Saving needs at least 4 GB. A bigger stick is the simplest way." 13/18 400 text.secondary
+51,150 141x28 r6 accent.base @121,164
+63,156 117x16 "Choose another stick" 12/16 400 accent.on
+198,150 118x28 r6 surface.raised @257,164
+210,156 94x16 "Open the manual" 12/16 400 text.primary
+
+== R16.11  Copying  [monsoon]
+   Time left only once it is steady. Stop is safe, and says so.
+   picture 644x230, the part that counts 27,18 590x211
+27,18 590x211 r12 surface.window shadow
+27,18 590x36 surface.sidebar @322,36
+41,28 53.5x16 "This stick" 12/16 500 text.primary
+533,30 12x12 icon minus text.secondary
+561,30 12x12 icon square text.secondary
+589,30 12x12 icon x text.secondary
+51,74 253x26 "Copying your locked space" 20/26 600 text.primary
+51,103 243x17 "To Backup drive, as tiger-2026-12-19.img" 13/18 400 text.secondary
+51,137 542x6 r3 line.strong
+51,137 206x6 r2 accent.base
+51,151 76.5x16 "22.8 of 60 GB" 12/16 400 text.primary
+477,151 116x16 "About 14 minutes left" 12/16 400 text.secondary
+51,189 330.5x16 "You can keep working. Stopping deletes the unfinished copy." 12/16 400 text.secondary
+543,183 50x28 r6 surface.raised @568,197
+555,189 26x16 "Stop" 12/16 400 text.primary
+
+== R16.12  The other drive is too small, or is the stick itself  [monsoon]
+   picture 644x354, the part that counts 27,18 590x308
+27,18 590x308 r12 surface.window shadow
+27,18 590x36 surface.sidebar @322,36
+41,28 53.5x16 "This stick" 12/16 500 text.primary
+533,30 12x12 icon minus text.secondary
+561,30 12x12 icon square text.secondary
+589,30 12x12 icon x text.secondary
+51,74 254x26 "Where should the copy go?" 20/26 600 text.primary
+51,103 190.5x17 "It needs 60 GB on another drive." 13/18 400 text.secondary
+51,137 542x53 r10 surface.raised @84,164
+63,155.5 16x16 icon hard-drives text.secondary
+91,147 78x17 "Backup drive" 13/18 400 text.primary
+91,166 58x14 "412 GB free" 11/14 400 text.secondary
+515.5,149.5 65.5x28 r6 surface.raised @548,164
+527.5,155.5 41.5x16 "Choose" 12/16 400 text.primary
+51,196 542x53 r10 surface.raised @84,223
+63,214.5 16x16 icon usb text.tertiary
+91,206 95.5x17 "Kingston, 32 GB" 13/18 400 text.primary
+91,225 47.5x14 "Too small" 11/14 400 text.secondary
+51,255 542x53 r10 surface.raised @84,282
+63,273.5 16x16 icon usb text.tertiary
+91,265 56.5x17 "This stick" 13/18 400 text.primary
+91,284 203.5x14 "A copy on the same stick would not help" 11/14 400 text.secondary
+
+== R16.13  Both stopped  [monsoon]
+   Two cards. What they are for, and who can reach them.
+   picture 644x229, the part that counts 0,0 644x229
+0,0 644x229 r12 surface.window @4,115
+22,20 128x26 "Practice sites" 20/26 600 text.primary
+22,49 376.5x17 "Broken on purpose, and kept on this computer. Learn there first." 13/18 400 text.secondary
+22,79 600x59 r12 surface.raised @322,86
+34,92.5 32x32 r8 surface.hover @61,109
+42,100.5 16x16 icon flask text.secondary
+78,91 37.5x17 "DVWA" 13/18 500 text.primary
+78,110 153x16 "For the 8 steps in Web apps" 12/16 400 text.secondary
+559,94.5 51x28 r6 surface.hover @584,109
+571,100.5 27x16 "Start" 12/16 400 text.primary
+22,150 600x59 r12 surface.raised @322,157
+34,163.5 32x32 r8 surface.hover @61,180
+42,171.5 16x16 icon flask text.secondary
+78,162 68x17 "Juice Shop" 13/18 500 text.primary
+78,181 211.5x16 "A sample shop, to explore on your own" 12/16 400 text.secondary
+559,165.5 51x28 r6 surface.hover @584,180
+571,171.5 27x16 "Start" 12/16 400 text.primary
+
+== R16.14  Starting  [monsoon]
+   The card says which step. After 20 seconds, see R16.16.
+   picture 644x229, the part that counts 0,0 644x229
+0,0 644x229 r12 surface.window @4,115
+22,20 128x26 "Practice sites" 20/26 600 text.primary
+22,49 376.5x17 "Broken on purpose, and kept on this computer. Learn there first." 13/18 400 text.secondary
+22,79 600x59 r12 surface.raised @322,86
+34,92.5 32x32 r8 surface.hover @61,109
+42,100.5 16x16 icon flask text.secondary
+78,91 37.5x17 "DVWA" 13/18 500 text.primary
+78,110 160x16 "Waiting for your passphrase…" 12/16 400 text.secondary
+560,94.5 50x28 r6 surface.hover @585,109
+572,100.5 26x16 "Stop" 12/16 400 text.primary
+22,150 600x59 r12 surface.raised @322,157
+34,163.5 32x32 r8 surface.hover @61,180
+42,171.5 16x16 icon flask text.secondary
+78,162 68x17 "Juice Shop" 13/18 500 text.primary
+78,181 198x16 "One site at a time uses less memory" 12/16 400 text.secondary
+559,165.5 51x28 r6 surface.raised @584,180
+571,171.5 27x16 "Start" 12/16 400 text.tertiary
+
+== R16.15  Running  [monsoon]
+   The sign-in is there to read. A quiet bar icon shows while any site is on.
+   picture 644x214, the part that counts 0,0 644x214
+0,0 644x214 r12 surface.window @4,107
+22,20 128x26 "Practice sites" 20/26 600 text.primary
+22,49 376.5x17 "Broken on purpose, and kept on this computer. Learn there first." 13/18 400 text.secondary
+22,79 600x87 r12 surface.raised @26,123
+34,92.5 32x32 r8 surface.hover @61,109
+42,100.5 16x16 icon flask text.secondary
+78,91 37.5x17 "DVWA" 13/18 500 text.primary
+78,110 80.5x16 "On since 17:20" 12/16 400 text.secondary
+443.5,100.5 45.5x16 "Running" 12/16 400 state.ok
+500.5,94.5 53.5x28 r6 accent.base @527,109
+512.5,100.5 29.5x16 "Open" 12/16 400 accent.on
+560,94.5 50x28 r6 surface.hover @585,109
+572,100.5 26x16 "Stop" 12/16 400 text.primary
+78,138 64.5x16 "Sign in with" 12/16 400 text.tertiary
+160.5,138 36x16 "admin" 12/16 400 mono text.primary
+214.5,138 57.5x16 "password" 12/16 400 mono text.primary
+502,138 108x16 "127.0.0.1:42001" 12/16 400 mono text.secondary
+22,178 412x16 "It keeps running when you close the browser tab. It stops when you log out." 12/16 400 text.tertiary
+
+== R16.16  It did not start  [monsoon]
+   One sentence, one button, and the place to look.
+   picture 644x158, the part that counts 0,0 644x158
+0,0 644x158 r12 surface.window @4,79
+22,20 128x26 "Practice sites" 20/26 600 text.primary
+22,49 376.5x17 "Broken on purpose, and kept on this computer. Learn there first." 13/18 400 text.secondary
+22,79 600x59 r12 surface.raised @322,86
+34,92.5 32x32 r8 surface.hover @61,109
+42,100.5 16x16 icon warning text.secondary
+78,91 37.5x17 "DVWA" 13/18 500 text.primary
+78,110 222.5x16 "Another program is using its port, 42001." 12/16 400 text.secondary
+442.5,94.5 87.5x28 r6 surface.hover @486,109
+454.5,100.5 63.5x16 "Which one?" 12/16 400 text.primary
+536,94.5 74x28 r6 accent.base @573,109
+548,100.5 50x16 "Try again" 12/16 400 accent.on
+
+== R16.17  Padma  [padma]
+   picture 644x186, the part that counts 0,0 644x186
+0,0 644x186 r12 surface.window @4,93
+22,20 128x26 "Practice sites" 20/26 600 text.primary
+22,49 376.5x17 "Broken on purpose, and kept on this computer. Learn there first." 13/18 400 text.secondary
+22,79 600x87 r12 surface.raised @26,123
+34,92.5 32x32 r8 surface.hover @61,109
+42,100.5 16x16 icon flask text.secondary
+78,91 37.5x17 "DVWA" 13/18 500 text.primary
+78,110 80.5x16 "On since 17:20" 12/16 400 text.secondary
+443.5,100.5 45.5x16 "Running" 12/16 400 code.value
+500.5,94.5 53.5x28 r6 accent.base @527,109
+512.5,100.5 29.5x16 "Open" 12/16 400 accent.on
+560,94.5 50x28 r6 surface.hover @585,109
+572,100.5 26x16 "Stop" 12/16 400 text.primary
+78,138 64.5x16 "Sign in with" 12/16 400 text.tertiary
+160.5,138 36x16 "admin" 12/16 400 mono text.primary
+214.5,138 57.5x16 "password" 12/16 400 mono text.primary
+502,138 108x16 "127.0.0.1:42001" 12/16 400 mono text.secondary

@@ -1,0 +1,463 @@
+R1 The bar
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R1.1  An app with many menus  [monsoon]
+   Menus stop 16 px before the island. The rest go under the dots. The island never moves from the centre of the screen.
+   picture 1280x34, the part that counts 0,0 1280x34
+0,0 1280x34 surface.bar @512,17
+12,9 16x16 icon x text.primary
+42,9 26.5x16 "Kate" 12/16 600 text.primary
+88.5,9 19.5x16 "File" 12/16 400 text.primary
+128,9 21x16 "Edit" 12/16 400 text.primary
+169,9 51.5x16 "Selection" 12/16 400 text.primary
+240.5,9 27x16 "View" 12/16 400 text.primary
+287,9 15.5x16 "Go" 12/16 400 text.primary
+322.5,9 45x16 "Projects" 12/16 400 text.primary
+387.5,9 28.5x16 "Tools" 12/16 400 text.primary
+434.5,9 16x16 icon dots-three text.secondary
+916,5 64x24 r6 surface.hover @920,17
+924,10.5 13x13 icon scan text.primary
+943,9 29x16 "X-ray" 12/16 400 text.primary
+990,10 14x14 icon usb state.ok
+1009,9 34x16 "Saved" 12/16 400 text.secondary
+1058.5,9.5 15x15 icon wifi-high text.primary
+1086.5,9.5 15x15 icon bluetooth text.primary
+1114,9 16x16 icon battery-high text.primary
+1142.5,9.5 15x15 icon sidebar-simple text.primary
+1171,9 94x16 "Sat 19 Dec 17:46" 12/16 500 text.primary
+563.5,5 153.5x24 r12 island.surface @694,17
+576.5,9 53x16 "Home lab" 12/16 500 island.ink
+641.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+699.5,14 6x6 r3 accent.base
+
+== R1.2  1280 wide at 150% text  [monsoon]
+   In this order, words give way to icons: Saved, X-ray, the date. The bar grows to 38 and no further.
+   picture 1280x38, the part that counts 0,0 1280x38
+0,0 1280x38 surface.bar @320,19
+12,10 18x18 icon x text.primary
+48,7 39.5x23 "Kate" 18/24 600 text.primary
+111.5,7 29.5x23 "File" 18/24 400 text.primary
+164.5,7 31.5x23 "Edit" 18/24 400 text.primary
+216.5,9 20x20 icon dots-three text.secondary
+1016,4 34x30 r6 surface.hover @1018,19
+1024,10 18x18 icon scan text.primary
+1062,9.5 19x19 icon usb state.ok
+1093,9 20x20 icon wifi-high text.primary
+1125,9 20x20 icon bluetooth text.primary
+1157,8.5 21x21 icon battery-high text.primary
+1190,9 20x20 icon sidebar-simple text.primary
+1222,7 43x23 "17:46" 18/24 500 text.primary
+564.5,4 151x30 r15 island.surface @573,19
+580.5,7 79.5x23 "Home lab" 18/24 500 island.ink
+672,8 9.5x21 "3" 16/24 400 mono island.muted
+693.5,15 8x8 r4 accent.base @698,19
+
+== R1.3  One of our own windows in front  [monsoon]
+   The window’s name, and no menus. The launcher, popups and Capture keep the name of the app behind them.
+   picture 1280x34, the part that counts 0,0 1280x34
+0,0 1280x34 surface.bar @320,17
+12,9 16x16 icon x text.primary
+42,9 45x16 "Toolbox" 12/16 600 text.primary
+916,5 64x24 r6 surface.hover @920,17
+924,10.5 13x13 icon scan text.primary
+943,9 29x16 "X-ray" 12/16 400 text.primary
+990,10 14x14 icon usb state.ok
+1009,9 34x16 "Saved" 12/16 400 text.secondary
+1058.5,9.5 15x15 icon wifi-high text.primary
+1086.5,9.5 15x15 icon bluetooth text.primary
+1114,9 16x16 icon battery-high text.primary
+1142.5,9.5 15x15 icon sidebar-simple text.primary
+1171,9 94x16 "Sat 19 Dec 17:46" 12/16 500 text.primary
+563.5,5 153.5x24 r12 island.surface @694,17
+576.5,9 53x16 "Home lab" 12/16 500 island.ink
+641.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+699.5,14 6x6 r3 accent.base
+
+== R1.4  Nothing open, or only the wallpaper chosen  [monsoon]
+   The name is Desk, with the four menus that always work.
+   picture 1280x34, the part that counts 0,0 1280x34
+0,0 1280x34 surface.bar @320,17
+12,9 16x16 icon x text.primary
+42,9 29.5x16 "Desk" 12/16 600 text.primary
+91.5,9 29.5x16 "Open" 12/16 400 text.primary
+141,9 43x16 "Arrange" 12/16 400 text.primary
+204,9 27x16 "Look" 12/16 400 text.primary
+251.5,9 25.5x16 "Help" 12/16 400 text.primary
+916,5 64x24 r6 surface.hover @920,17
+924,10.5 13x13 icon scan text.primary
+943,9 29x16 "X-ray" 12/16 400 text.primary
+990,10 14x14 icon usb state.ok
+1009,9 34x16 "Saved" 12/16 400 text.secondary
+1058.5,9.5 15x15 icon wifi-high text.primary
+1086.5,9.5 15x15 icon bluetooth text.primary
+1114,9 16x16 icon battery-high text.primary
+1142.5,9.5 15x15 icon sidebar-simple text.primary
+1171,9 94x16 "Sat 19 Dec 17:46" 12/16 500 text.primary
+563.5,5 153.5x24 r12 island.surface @694,17
+576.5,9 53x16 "Home lab" 12/16 500 island.ink
+641.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+699.5,14 6x6 r3 accent.base
+
+== R1.5  Wi-Fi on  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon wifi-high text.primary
+65.5,42 67x24 r6 surface.menu shadow @99,54
+73.5,46 51x16 "Home 5G" 12/16 400 text.primary
+
+== R1.6  Weak signal  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon wifi-low text.primary
+47.5,42 102.5x24 r6 surface.menu shadow @99,54
+55.5,46 86.5x16 "Home 5G, weak" 12/16 400 text.primary
+
+== R1.7  Joining  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon wifi-medium text.tertiary
+40,42 118x24 r6 surface.menu shadow @99,54
+48,46 102x16 "Joining Home 5G…" 12/16 400 text.primary
+
+== R1.8  No internet  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon wifi-x state.warn
+33,42 132x24 r6 surface.menu shadow @99,54
+41,46 116x16 "Home 5G, no internet" 12/16 400 text.primary
+
+== R1.9  Wi-Fi off  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon wifi-slash text.tertiary
+61.5,42 74.5x24 r6 surface.menu shadow @99,54
+69.5,46 58.5x16 "Wi-Fi is off" 12/16 400 text.primary
+
+== R1.10  Wired  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon network text.primary
+75,42 48x24 r6 surface.menu shadow @99,54
+83,46 32x16 "Wired" 12/16 400 text.primary
+
+== R1.11  Card is listening  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon broadcast state.warn
+25,42 147.5x24 r6 surface.menu shadow @99,54
+33,46 131.5x16 "USB adapter is listening" 12/16 400 text.primary
+
+== R1.12  VPN on  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon lock-simple text.primary
+61,42 75.5x24 r6 surface.menu shadow @99,54
+69,46 59.5x16 "VPN: Work" 12/16 400 text.primary
+
+== R1.13  Bluetooth on  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon bluetooth text.primary
+50,42 98.5x24 r6 surface.menu shadow @99,54
+58,46 82.5x16 "Bluetooth is on" 12/16 400 text.primary
+
+== R1.14  Phone linked  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon bluetooth-connected accent.base
+51.5,42 95x24 r6 surface.menu shadow @99,54
+59.5,46 79x16 "Tanzir’s phone" 12/16 400 text.primary
+
+== R1.15  Bluetooth off  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon bluetooth-slash text.tertiary
+49.5,42 99.5x24 r6 surface.menu shadow @99,54
+57.5,46 83.5x16 "Bluetooth is off" 12/16 400 text.primary
+
+== R1.16  Mic muted  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon microphone-slash text.tertiary
+44,42 110.5x24 r6 surface.menu shadow @99,54
+52,46 94.5x16 "Microphone is off" 12/16 400 text.primary
+
+== R1.17  Battery  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon battery-high text.primary
+38.5,42 121.5x24 r6 surface.menu shadow @99,54
+46.5,46 105.5x16 "82%, about 4 hours" 12/16 400 text.primary
+
+== R1.18  Charging  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon battery-charging state.ok
+52.5,42 93x24 r6 surface.menu shadow @99,54
+60.5,46 77x16 "64%, charging" 12/16 400 text.primary
+
+== R1.19  Battery low  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+78,9.5 15x15 icon battery-low state.warn
+98,9 21.5x16 "12%" 12/16 400 state.warn
+29,42 139.5x24 r6 surface.menu shadow @99,54
+37,46 123.5x16 "12%, about 25 minutes" 12/16 400 text.primary
+
+== R1.20  Screen recording  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+74.5,9.5 15x15 icon record state.record
+94.5,9 29x16 "0:42" 12/16 400 mono text.primary
+27.5,42 143x24 r6 surface.menu shadow @99,54
+35.5,46 127x16 "Press to stop recording" 12/16 400 text.primary
+
+== R1.21  Something is using the mic  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon microphone state.record
+36,42 126x24 r6 surface.menu shadow @99,54
+44,46 110x16 "SayDraft is listening" 12/16 400 text.primary
+
+== R1.22  Notices paused  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+91.5,9.5 15x15 icon bell-slash text.tertiary
+38,42 121.5x24 r6 surface.menu shadow @99,54
+46,46 105.5x16 "Notices are paused" 12/16 400 text.primary
+
+== R1.23  Saving is set up  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+72,9.5 15x15 icon usb state.ok
+92,9 34x16 "Saved" 12/16 400 text.secondary
+44.5,42 109.5x24 r6 surface.menu shadow @99,54
+52.5,46 93.5x16 "19 of 60 GB used" 12/16 400 text.primary
+
+== R1.24  Nearly full  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+62,9.5 15x15 icon usb state.warn
+82,9 54.5x16 "3.1 GB left" 12/16 400 state.warn
+29,42 140.5x24 r6 surface.menu shadow @99,54
+37,46 124.5x16 "3.1 GB left on this stick" 12/16 400 text.primary
+
+== R1.25  Leave no trace  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+65.5,9.5 15x15 icon eye-slash text.secondary
+85.5,9 47x16 "No trace" 12/16 400 text.primary
+1,42 196x24 r6 surface.menu shadow @99,54
+9,46 180x16 "Nothing from this session is kept" 12/16 400 text.primary
+
+== R1.26  Touch nothing  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+50.5,9.5 15x15 icon fingerprint text.secondary
+70.5,9 77.5x16 "Touch nothing" 12/16 400 text.primary
+27.5,42 143x24 r6 surface.menu shadow @99,54
+35.5,46 127x16 "Drives here stay closed" 12/16 400 text.primary
+
+== R1.27  Stick pulled out  [monsoon]
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+58.5,9.5 15x15 icon warning state.stop
+78.5,9 61.5x16 "Stick is out" 12/16 400 state.stop
+41,42 115.5x24 r6 surface.menu shadow @99,54
+49,46 99.5x16 "Put the stick back" 12/16 400 text.primary
+
+== R1.28  Installed on a computer  [monsoon]
+   No chip at all.
+   picture 198x34, the part that counts 0,0 198x34
+0,0 198x34 surface.bar @99,17
+
+== R1.29  Nothing copied  [monsoon]
+   The workspace name alone. Never “0 clips”.
+   picture 310x34, the part that counts 0,0 310x34
+0,0 310x34 surface.bar @19,17
+116.5,5 77x24 r12 island.surface @121,17
+129.5,9 53x16 "Home lab" 12/16 500 island.ink
+
+== R1.30  Clips here  [monsoon]
+   The dot is accent.live, 6 px, and means the phone is linked.
+   picture 310x34, the part that counts 0,0 310x34
+0,0 310x34 surface.bar @19,17
+78.5,5 153.5x24 r12 island.surface @209,17
+91.5,9 53x16 "Home lab" 12/16 500 island.ink
+156.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+214.5,14 6x6 r3 accent.base
+
+== R1.31  Just copied  [monsoon]
+   For 1.5 seconds, then back to the count.
+   picture 310x34, the part that counts 0,0 310x34
+0,0 310x34 surface.bar @19,17
+50.5,5 209x24 r12 island.surface @82,8
+59.5,10.5 13x13 icon check state.ok
+84.5,9 39.5x16 "Copied" 12/16 500 island.ink
+136,10 112x14 "nmap -sn 192.168…" 11/16 400 mono island.muted
+
+== R1.32  Long workspace name  [monsoon]
+   The name stops at 140 px with an ellipsis.
+   picture 310x34, the part that counts 0,0 310x34
+0,0 310x34 surface.bar @19,17
+38,5 234x24 r12 island.surface @258,8
+51,9 127x16 "Router report for Nad…" 12/16 500 island.ink
+190,10 53x14 "12 clips" 11/16 400 mono island.muted
+255,14 6x6 r3 accent.base
+
+== R1.33  Its panel is open  [monsoon]
+   Stays #08080A. It never turns grey.
+   picture 310x34, the part that counts 0,0 310x34
+0,0 310x34 surface.bar @19,17
+78.5,5 153.5x24 r12 island.surface @209,17
+91.5,9 53x16 "Home lab" 12/16 500 island.ink
+156.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+214.5,14 6x6 r3 accent.base
+
+== R1.34  Padma  [padma]
+   The same island. It is dark in every theme.
+   picture 310x34, the part that counts 0,0 310x34
+0,0 310x34 surface.bar @19,17
+78.5,5 153.5x24 r12 island.surface @209,17
+91.5,9 53x16 "Home lab" 12/16 500 island.ink
+156.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+214.5,14 6x6 r3 accent.live
+
+== R1.35  Keyboard focus  [monsoon]
+   A 2 px accent line inside the bottom edge.
+   picture 310x34, the part that counts 0,0 310x34
+0,0 310x34 surface.bar @19,17
+78.5,5 153.5x24 r12 island.surface @209,17
+91.5,9 53x16 "Home lab" 12/16 500 island.ink
+156.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+214.5,14 6x6 r3 accent.base
+92.5,26 125.5x2 accent.base
+
+== R1.36  No clipboard service  [monsoon]
+   Press for the reason. Nothing spins.
+   picture 310x34, the part that counts 0,0 310x34
+0,0 310x34 surface.bar @19,17
+81,5 148.5x24 r12 island.surface @155,8
+94,9 53x16 "Home lab" 12/16 500 island.ink
+159,10 59.5x14 "clips off" 11/16 400 mono island.muted
+
+== R1.37  Rest  [monsoon]
+   24 high, surface.hover.
+   picture 198x34, the part that counts 0,0 198x34
+0,0 198x34 surface.bar @12,17
+67,5 64x24 r6 surface.hover @127,17
+75,10.5 13x13 icon scan text.primary
+94,9 29x16 "X-ray" 12/16 400 text.primary
+
+== R1.38  Hover  [monsoon]
+   line.strong.
+   picture 198x34, the part that counts 0,0 198x34
+0,0 198x34 surface.bar @12,17
+67,5 64x24 r6 line.strong @127,17
+75,10.5 13x13 icon scan text.primary
+94,9 29x16 "X-ray" 12/16 400 text.primary
+
+== R1.39  On  [monsoon]
+   accent.soft and accent ink.
+   picture 198x34, the part that counts 0,0 198x34
+0,0 198x34 surface.bar @12,17
+67,5 64x24 r6 accent.soft @127,17
+75,10.5 13x13 icon scan accent.base
+94,9 29x16 "X-ray" 12/16 400 accent.base
+
+== R1.40  Focus  [monsoon]
+   The accent line.
+   picture 198x34, the part that counts 0,0 198x34
+0,0 198x34 surface.bar @12,17
+67,5 64x24 r6 surface.hover @127,17
+75,10.5 13x13 icon scan text.primary
+94,9 29x16 "X-ray" 12/16 400 text.primary
+75,27 48x2 accent.base
+
+== R1.41  This app has no list yet  [monsoon]
+   No fill. Pressing still opens the panel and says why.
+   picture 198x78, the part that counts 0,0 198x66
+0,0 198x34 surface.bar @12,17
+75,10.5 13x13 icon scan text.tertiary
+94,9 29x16 "X-ray" 12/16 400 text.tertiary
+17,42 164x24 r6 surface.menu shadow @99,54
+25,46 148x16 "No commands for Ingle yet" 12/16 400 text.primary
+
+== R1.42  Padma  [padma]
+   picture 1280x34, the part that counts 0,0 1280x34
+0,0 1280x34 surface.bar @512,17
+12,9 16x16 icon x text.primary
+42,9 27x16 "Files" 12/16 600 text.primary
+89,9 19.5x16 "File" 12/16 400 text.primary
+129,9 21x16 "Edit" 12/16 400 text.primary
+170,9 27x16 "View" 12/16 400 text.primary
+216.5,9 15.5x16 "Go" 12/16 400 text.primary
+252,9 28.5x16 "Tools" 12/16 400 text.primary
+300.5,9 25.5x16 "Help" 12/16 400 text.primary
+916,5 64x24 r6 surface.hover @920,17
+924,10.5 13x13 icon scan text.primary
+943,9 29x16 "X-ray" 12/16 400 text.primary
+990,10 14x14 icon usb code.value
+1009,9 34x16 "Saved" 12/16 400 text.secondary
+1058.5,9.5 15x15 icon wifi-high text.primary
+1086.5,9.5 15x15 icon bluetooth text.primary
+1114,9 16x16 icon battery-high text.primary
+1142.5,9.5 15x15 icon sidebar-simple text.primary
+1171,9 94x16 "Sat 19 Dec 17:46" 12/16 500 text.primary
+563.5,5 153.5x24 r12 island.surface @694,17
+576.5,9 53x16 "Home lab" 12/16 500 island.ink
+641.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+699.5,14 6x6 r3 accent.live
+
+== R1.43  Jonaki  [jonaki]
+   picture 1280x34, the part that counts 0,0 1280x34
+0,0 1280x34 surface.bar @512,17
+12,9 16x16 icon x text.primary
+42,9 27x16 "Files" 12/16 600 text.primary
+89,9 19.5x16 "File" 12/16 400 text.primary
+129,9 21x16 "Edit" 12/16 400 text.primary
+170,9 27x16 "View" 12/16 400 text.primary
+216.5,9 15.5x16 "Go" 12/16 400 text.primary
+252,9 28.5x16 "Tools" 12/16 400 text.primary
+300.5,9 25.5x16 "Help" 12/16 400 text.primary
+916,5 64x24 r6 surface.hover @920,17
+924,10.5 13x13 icon scan text.primary
+943,9 29x16 "X-ray" 12/16 400 text.primary
+990,10 14x14 icon usb state.ok
+1009,9 34x16 "Saved" 12/16 400 text.secondary
+1058.5,9.5 15x15 icon wifi-high text.primary
+1086.5,9.5 15x15 icon bluetooth text.primary
+1114,9 16x16 icon battery-high text.primary
+1142.5,9.5 15x15 icon sidebar-simple text.primary
+1171,9 94x16 "Sat 19 Dec 17:46" 12/16 500 text.primary
+563.5,5 153.5x24 r12 island.surface @694,17
+576.5,9 53x16 "Home lab" 12/16 500 island.ink
+641.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+699.5,14 6x6 r3 accent.base
+
+== R1.44  Neel  [neel]
+   picture 1280x34, the part that counts 0,0 1280x34
+0,0 1280x34 surface.bar @512,17
+12,9 16x16 icon x text.primary
+42,9 27x16 "Files" 12/16 600 text.primary
+89,9 19.5x16 "File" 12/16 400 text.primary
+129,9 21x16 "Edit" 12/16 400 text.primary
+170,9 27x16 "View" 12/16 400 text.primary
+216.5,9 15.5x16 "Go" 12/16 400 text.primary
+252,9 28.5x16 "Tools" 12/16 400 text.primary
+300.5,9 25.5x16 "Help" 12/16 400 text.primary
+916,5 64x24 r6 surface.hover @920,17
+924,10.5 13x13 icon scan text.primary
+943,9 29x16 "X-ray" 12/16 400 text.primary
+990,10 14x14 icon usb state.ok
+1009,9 34x16 "Saved" 12/16 400 text.secondary
+1058.5,9.5 15x15 icon wifi-high text.primary
+1086.5,9.5 15x15 icon bluetooth text.primary
+1114,9 16x16 icon battery-high text.primary
+1142.5,9.5 15x15 icon sidebar-simple text.primary
+1171,9 94x16 "Sat 19 Dec 17:46" 12/16 500 text.primary
+563.5,5 153.5x24 r12 island.surface @694,17
+576.5,9 53x16 "Home lab" 12/16 500 island.ink
+641.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+699.5,14 6x6 r3 accent.base

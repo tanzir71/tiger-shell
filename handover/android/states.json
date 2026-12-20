@@ -1,0 +1,332 @@
+{
+ "states": [
+  {
+   "id": "R21.1",
+   "item": "A7-01",
+   "title": "Nothing found",
+   "sheet": "The phone’s side: Finding and pairing, the same words as the desk",
+   "note": "After 30 seconds. The three reasons match the desk’s own page, in the same order.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R21/R21.1.jpg",
+   "numbers": "handover/design/refine/R21-phone-app.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "R21.2",
+   "item": "A7-01",
+   "title": "Compare the code",
+   "sheet": "The phone’s side: Finding and pairing, the same words as the desk",
+   "note": "The same 8 characters, in fours, at the same moment as the desk.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R21/R21.2.jpg",
+   "numbers": "handover/design/refine/R21-phone-app.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "R21.3",
+   "item": "A7-01",
+   "title": "The codes were different",
+   "sheet": "The phone’s side: Finding and pairing, the same words as the desk",
+   "note": "",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R21/R21.3.jpg",
+   "numbers": "handover/design/refine/R21-phone-app.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "R21.4",
+   "item": "A7-02",
+   "title": "Out of reach",
+   "sheet": "The phone’s side: When the link is not all there",
+   "note": "The last tab stays. What you send waits, and says so.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R21/R21.4.jpg",
+   "numbers": "handover/design/refine/R21-phone-app.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "R21.5",
+   "item": "A7-02",
+   "title": "Bluetooth only",
+   "sheet": "The phone’s side: When the link is not all there",
+   "note": "Trackpad and typing are as quick as ever. Files say what it costs before you send.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R21/R21.5.jpg",
+   "numbers": "handover/design/refine/R21-phone-app.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "R21.6",
+   "item": "A7-02",
+   "title": "The desk is locked",
+   "sheet": "The phone’s side: When the link is not all there",
+   "note": "The trackpad waits. Unlocking from the phone is a later idea, so it is not offered.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R21/R21.6.jpg",
+   "numbers": "handover/design/refine/R21-phone-app.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "R21.7",
+   "item": "A7-03",
+   "title": "Asking, with the reason first",
+   "sheet": "The phone’s side: What the phone must allow",
+   "note": "Our own page before Android’s question. One permission at a time, only when it is needed.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R21/R21.7.jpg",
+   "numbers": "handover/design/refine/R21-phone-app.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "R21.8",
+   "item": "A7-03",
+   "title": "Said no before",
+   "sheet": "The phone’s side: What the phone must allow",
+   "note": "Android will not ask twice. The button goes to the right settings page.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R21/R21.8.jpg",
+   "numbers": "handover/design/refine/R21-phone-app.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "R21.9",
+   "item": "A7-03",
+   "title": "This phone may stop the link",
+   "sheet": "The phone’s side: What the phone must allow",
+   "note": "For phones that close apps to save battery. Shown after it has happened once, not before.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R21/R21.9.jpg",
+   "numbers": "handover/design/refine/R21-phone-app.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "R21.10",
+   "item": "A7-04",
+   "title": "Every kind of transfer",
+   "sheet": "The phone’s side: Sending, speaking, and Padma",
+   "note": "The same five words as the desk: the size, Waiting, On both, the reason, and Try again.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R21/R21.10.jpg",
+   "numbers": "handover/design/refine/R21-phone-app.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "R21.11",
+   "item": "A7-04",
+   "title": "Nothing heard",
+   "sheet": "The phone’s side: Sending, speaking, and Padma",
+   "note": "The words you have are never lost. A short silence is not an error.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R21/R21.11.jpg",
+   "numbers": "handover/design/refine/R21-phone-app.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "R21.12",
+   "item": "A7-04",
+   "title": "Padma",
+   "sheet": "The phone’s side: Sending, speaking, and Padma",
+   "note": "",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R21/R21.12.jpg",
+   "numbers": "handover/design/refine/R21-phone-app.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "F53",
+   "item": "A7-05",
+   "from": "A5-04",
+   "title": "An APK that installs",
+   "want": "Signed with the owner's key, shrunk, on the release",
+   "have": "Version 0.1.0 is unsigned. Android refuses it",
+   "where": ".github/workflows/android-release.yml (ready), the repository's secrets (the owner), docs/data/android-release.json",
+   "prove": "apksigner verify passes, and the file installs on an emulator",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  }
+ ]
+}

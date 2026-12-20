@@ -18,7 +18,7 @@ If that repository doesn't exist yet, stop and tell the owner: the desk agent ha
 ## Start every session like this
 
 ```
-git pull --rebase origin main
+git pull --rebase --autostash origin main
 python handover/state.py next --track phone
 ```
 
@@ -42,7 +42,7 @@ python handover/state.py next --track phone
 ## Rules
 
 1. **Only these paths are yours:** `android/`, `handover/android/`, `docs/data/android.json`, `docs/data/android-release.json`, and the two workflows `.github/workflows/android.yml` and `android-release.yml`. Read anything. Change nothing else, not even to fix it. Found a fault elsewhere? Put it in your note.
-2. **Build now, test later.** The owner wants every token spent on building. No test files, no test plans, no emulator runs. Milestone A6 is for all of it. The gate is the only check.
+2. **Look at what you built.** Until A6 the rule was to build now and test later. That has ended. A7 is made of pictures, and each is held against a screenshot from the emulator. How: the top of A7 in `BRIEFS.md`, and `handover/refine/COMPARE.md`. `handover/android/STATES.md` shows what is left.
 3. **Only what is in the roadmap.** `LATER.md` is off limits. No screen mirroring, no unlocking the desk, no keyboard of our own.
 4. **Straight to `main`.** No branches, no pull requests, no force push.
 5. **`PROTOCOL.md` is shared with the desk.** Don't change it. If it can't work, `block` the item and say why.

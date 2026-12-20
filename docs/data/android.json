@@ -373,6 +373,83 @@
      "by": "gemini"
     }
    ]
+  },
+  {
+   "id": "A7",
+   "title": "Refine",
+   "summary": "The states the first pictures did not show, and a file that installs.",
+   "items": [
+    {
+     "id": "A7-01",
+     "title": "Finding and pairing, in the desk's words",
+     "summary": "The same three reasons and the same code as on the desk.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A7-02",
+     "title": "When the link is not all there",
+     "summary": "Out of reach, Bluetooth only, and a locked desk.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A7-03",
+     "title": "What the phone must allow",
+     "summary": "The reason first, then Android's question.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A7-04",
+     "title": "Sending, speaking, and Padma",
+     "summary": "Every transfer says where it is. Padma, checked.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "A7-05",
+     "title": "An app that installs",
+     "summary": "Signed, so Android accepts it.",
+     "effort": "S",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
   }
  ],
  "later": [

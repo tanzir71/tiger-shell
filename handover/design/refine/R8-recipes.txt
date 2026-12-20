@@ -1,0 +1,458 @@
+R8 Recipes
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R8.1  A recipe about a file  [monsoon]
+   Wi-Fi is not mentioned, because this recipe does not need it. The button that leaves “Network permission” in the sidebar is gone.
+   picture 1312x644, the part that counts 156,22 1000x600
+156,22 1000x600 r12 surface.window shadow
+156,22 1000x36 surface.sidebar @656,40
+170,32 44x16 "Toolbox" 12/16 500 text.primary
+1072,34 12x12 icon minus text.secondary
+1100,34 12x12 icon square text.secondary
+1128,34 12x12 icon x text.secondary
+156,58 232x564 surface.sidebar @160,340
+174,74 14x14 icon arrow-left text.secondary
+196,73 31x16 "Learn" 12/16 400 text.secondary
+174,108 93x14 "Files and evidence" 11/14 400 text.tertiary
+174,132.5 15x15 icon arrow-u-up-left text.secondary
+199,132 130x16 "Bring back deleted files" 12/16 400 text.secondary
+174,160.5 15x15 icon hard-drives text.secondary
+199,160 110.5x16 "Copy a drive exactly" 12/16 400 text.secondary
+164,182 216x28 r6 surface.hover @367,196
+174,188.5 15x15 icon fingerprint text.primary
+199,188 142.5x16 "Is this download genuine?" 12/16 400 text.primary
+174,216.5 15x15 icon eye-slash text.secondary
+199,216 106.5x16 "Strip hidden details" 12/16 400 text.secondary
+174,244.5 15x15 icon image text.secondary
+199,244 145.5x16 "What does this photo say?" 12/16 400 text.secondary
+174,272.5 15x15 icon file-text text.secondary
+199,272 126x16 "What is inside this file?" 12/16 400 text.secondary
+174,306 71.5x14 "This computer" 11/14 400 text.tertiary
+174,330.5 15x15 icon detective text.secondary
+199,330 138.5x16 "Is anyone hidden in here?" 12/16 400 text.secondary
+174,358.5 15x15 icon usb text.secondary
+199,358 129x16 "Make room on the stick" 12/16 400 text.secondary
+174,386.5 15x15 icon wifi-high text.secondary
+199,386 136x16 "Put Wi-Fi back to normal" 12/16 400 text.secondary
+174,414.5 15x15 icon broadcast text.secondary
+199,414 97x16 "What is listening?" 12/16 400 text.secondary
+174,442.5 15x15 icon power text.secondary
+199,442 117x16 "What starts by itself?" 12/16 400 text.secondary
+174,470.5 15x15 icon share-network text.secondary
+199,470 108x16 "Who is it talking to?" 12/16 400 text.secondary
+174,504 77x14 "On my network" 11/14 400 text.tertiary
+174,528.5 15x15 icon network text.secondary
+199,528 92x16 "Map my network" 12/16 400 text.secondary
+174,556.5 15x15 icon pulse text.secondary
+199,556 116x16 "Watch my own traffic" 12/16 400 text.secondary
+174,584.5 15x15 icon eye text.secondary
+199,584 127.5x16 "Who is using my Wi-Fi?" 12/16 400 text.secondary
+416,82 243x26 "Is this download genuine?" 20/26 600 text.primary
+416,112 588x17 "Reads the file and prints a code unique to it. If it matches the maker’s site, the download is genuine." 13/18 400 text.secondary
+416,148 78x16 "The download" 12/16 500 text.primary
+416,170 639.5x32 r6 surface.raised @736,198
+426,179 14x14 icon file-text text.secondary
+448,177 188x17 "~/Downloads/router-update.bin" 13/18 400 text.primary
+1061.5,172 66.5x28 r6 surface.raised @1095,186
+1073.5,178 42.5x16 "Change" 12/16 400 text.primary
+416,220 712x54 r8 surface.terminal @772,247
+432,238 70x17 "sha256sum" 13/20 400 mono code.command
+510,238 226x17 "~/Downloads/router-update.bin" 13/20 400 mono code.value
+416,302 65x16 "sha256sum" 12/16 400 mono code.command
+566,302 181.5x17 "Read the file and print its code" 13/18 400 text.primary
+566,321 389.5x16 "The code is 64 letters and numbers. One changed byte changes all of it." 12/16 400 text.secondary
+416,347 712x1 line.hairline
+416,358 122.5x16 "router-update.bin" 12/16 400 mono code.value
+566,358 106.5x17 "The file you chose" 13/18 400 text.primary
+566,377 158.5x16 "18 MB, landed today at 17:30." 12/16 400 text.secondary
+416,430 14x14 icon shield-check state.ok
+435,429 57.5x16 "Only looks" 12/16 400 state.ok
+508.5,430 14x14 icon clock text.secondary
+527.5,429 56.5x16 "A moment" 12/16 400 text.secondary
+599.5,430 14x14 icon lock-simple text.secondary
+618.5,429 53x16 "No admin" 12/16 400 text.secondary
+964.5,423 52.5x28 r6 surface.raised @991,437
+976.5,429 28.5x16 "Copy" 12/16 400 text.primary
+1023,423 105x28 r6 accent.base @1075,437
+1035,429 81x16 "Put in Terminal" 12/16 400 accent.on
+416,469 452.5x16 "Compare the code with the one on the maker’s own page. Not with one in an email." 12/16 400 text.secondary
+416,503 51x16 "After this" 12/16 400 text.tertiary
+475,503 126x16 "What is inside this file?" 12/16 400 accent.base
+
+== R8.2  No file yet  [monsoon]
+   The line shows the word file. The buttons wait, and the field says what to do.
+   picture 644x278, the part that counts 0,0 644x278
+0,0 644x278 r12 surface.window @4,139
+24,22 243x26 "Is this download genuine?" 20/26 600 text.primary
+24,52 260.5x17 "Reads the file and prints a code unique to it." 13/18 400 text.secondary
+24,86 78x16 "The download" 12/16 500 text.primary
+24,108 517.5x32 r6 surface.raised @55,112
+34,117 14x14 icon file-text text.secondary
+56,116 2x16 accent.base
+59,115 179.5x17 "Drop a file here, or choose one" 13/18 400 text.tertiary
+547.5,110 72.5x28 r6 surface.raised @584,124
+559.5,116 48.5x16 "Choose…" 12/16 400 text.primary
+24,156 596x54 r8 surface.terminal @322,183
+40,174 70x17 "sha256sum" 13/20 400 mono code.command
+118,174 31x17 "file" 13/20 400 mono code.value
+24,235 14x14 icon shield-check state.ok
+43,234 57.5x16 "Only looks" 12/16 400 state.ok
+116.5,235 14x14 icon clock text.secondary
+135.5,234 56.5x16 "A moment" 12/16 400 text.secondary
+456.5,228 52.5x28 r6 surface.raised @483,242
+468.5,234 28.5x16 "Copy" 12/16 400 text.tertiary
+515,228 105x28 r6 surface.raised @567,242
+527,234 81x16 "Put in Terminal" 12/16 400 text.tertiary
+
+== R8.3  That file is not there  [monsoon]
+   Amber, under the field, with the way out. The line keeps what you typed.
+   picture 644x300, the part that counts 0,0 644x300
+0,0 644x300 r12 surface.window @4,150
+24,22 243x26 "Is this download genuine?" 20/26 600 text.primary
+24,52 260.5x17 "Reads the file and prints a code unique to it." 13/18 400 text.secondary
+24,86 78x16 "The download" 12/16 500 text.primary
+24,108 535x32 r6 surface.raised @291,136
+34,117 14x14 icon file-text text.secondary
+56,115 181x17 "~/Downloads/router-updat.bin" 13/18 400 text.primary
+238,116 2x16 accent.base
+565,110 55x28 r6 surface.raised @592,124
+577,116 31x16 "Use it" 12/16 400 text.primary
+24,146 283x16 "No file there. The nearest name is router-update.bin." 12/16 400 state.warn
+24,178 596x54 r8 surface.terminal @584,205
+40,196 70x17 "sha256sum" 13/20 400 mono code.command
+118,196 218.5x17 "~/Downloads/router-updat.bin" 13/20 400 mono code.value
+24,257 14x14 icon shield-check state.ok
+43,256 57.5x16 "Only looks" 12/16 400 state.ok
+116.5,257 14x14 icon clock text.secondary
+135.5,256 56.5x16 "A moment" 12/16 400 text.secondary
+456.5,250 52.5x28 r6 surface.raised @483,264
+468.5,256 28.5x16 "Copy" 12/16 400 text.tertiary
+515,250 105x28 r6 surface.raised @567,264
+527,256 81x16 "Put in Terminal" 12/16 400 text.tertiary
+
+== R8.4  It is a folder  [monsoon]
+   picture 644x300, the part that counts 0,0 644x300
+0,0 644x300 r12 surface.window @4,150
+24,22 243x26 "Is this download genuine?" 20/26 600 text.primary
+24,52 260.5x17 "Reads the file and prints a code unique to it." 13/18 400 text.secondary
+24,86 78x16 "The download" 12/16 500 text.primary
+24,108 517.5x32 r6 surface.raised @55,112
+34,117 14x14 icon file-text text.secondary
+56,115 79x17 "~/Downloads" 13/18 400 text.primary
+136,116 2x16 accent.base
+547.5,110 72.5x28 r6 surface.raised @584,124
+559.5,116 48.5x16 "Choose…" 12/16 400 text.primary
+24,146 219x16 "That is a folder. Choose one file inside it." 12/16 400 state.warn
+24,178 596x54 r8 surface.terminal @322,205
+40,196 70x17 "sha256sum" 13/20 400 mono code.command
+118,196 31x17 "file" 13/20 400 mono code.value
+24,257 14x14 icon shield-check state.ok
+43,256 57.5x16 "Only looks" 12/16 400 state.ok
+116.5,257 14x14 icon clock text.secondary
+135.5,256 56.5x16 "A moment" 12/16 400 text.secondary
+456.5,250 52.5x28 r6 surface.raised @483,264
+468.5,256 28.5x16 "Copy" 12/16 400 text.tertiary
+515,250 105x28 r6 surface.raised @567,264
+527,256 81x16 "Put in Terminal" 12/16 400 text.tertiary
+
+== R8.5  A file name with spaces  [monsoon]
+   Quoted for you, so it stays one word in Terminal.
+   picture 644x278, the part that counts 0,0 644x278
+0,0 644x278 r12 surface.window @4,139
+24,22 243x26 "Is this download genuine?" 20/26 600 text.primary
+24,52 260.5x17 "Reads the file and prints a code unique to it." 13/18 400 text.secondary
+24,86 78x16 "The download" 12/16 500 text.primary
+24,108 523.5x32 r6 surface.raised @55,112
+34,117 14x14 icon file-text text.secondary
+56,115 206.5x17 "~/Downloads/lease agreement.pdf" 13/18 400 text.primary
+553.5,110 66.5x28 r6 surface.raised @587,124
+565.5,116 42.5x16 "Change" 12/16 400 text.primary
+24,156 596x54 r8 surface.terminal @322,183
+40,174 70x17 "sha256sum" 13/20 400 mono code.command
+118,174 47x17 "'lease" 13/20 400 mono code.value
+172.5,174 109x17 "agreement.pdf'" 13/20 400 mono code.value
+24,235 14x14 icon shield-check state.ok
+43,234 57.5x16 "Only looks" 12/16 400 state.ok
+116.5,235 14x14 icon clock text.secondary
+135.5,234 56.5x16 "A moment" 12/16 400 text.secondary
+456.5,228 52.5x28 r6 surface.raised @483,242
+468.5,234 28.5x16 "Copy" 12/16 400 text.primary
+515,228 105x28 r6 accent.base @567,242
+527,234 81x16 "Put in Terminal" 12/16 400 accent.on
+
+== R8.6  Yours, and ready  [monsoon]
+   The only green in the window. Change opens the choice again.
+   picture 644x277, the part that counts 0,0 644x277
+0,0 644x277 r12 surface.window @4,139
+24,22 156.5x26 "Map my network" 20/26 600 text.primary
+24,52 474.5x17 "Asks every address on your network if anyone is home, then lists who answered." 13/18 400 text.secondary
+24,86 596x53 r10 surface.raised @60,113
+36,104.5 16x16 icon shield-check state.ok
+64,96 98x16 "Home 5G is yours" 12/16 500 text.primary
+64,113 150x16 "You said so on 2 December." 12/16 400 text.secondary
+561.5,104.5 42.5x16 "Change" 12/16 400 accent.base
+24,155 596x54 r8 surface.terminal @322,182
+40,173 31x17 "nmap" 13/20 400 mono code.command
+79,173 23.5x17 "-sn" 13/20 400 mono code.flag
+110,173 109x17 "192.168.1.0/24" 13/20 400 mono code.value
+24,234 14x14 icon broadcast state.warn
+43,233 117x16 "Touches every device" 12/16 400 state.warn
+176,234 14x14 icon clock text.secondary
+195,233 52.5x16 "About 3 s" 12/16 400 text.secondary
+456.5,227 52.5x28 r6 surface.raised @483,241
+468.5,233 28.5x16 "Copy" 12/16 400 text.primary
+515,227 105x28 r6 accent.base @567,241
+527,233 81x16 "Put in Terminal" 12/16 400 accent.on
+
+== R8.7  Connected, not marked  [monsoon]
+   One question with one switch. The recipe wakes up when it is on.
+   picture 644x277, the part that counts 0,0 644x277
+0,0 644x277 r12 surface.window @4,139
+24,22 156.5x26 "Map my network" 20/26 600 text.primary
+24,52 474.5x17 "Asks every address on your network if anyone is home, then lists who answered." 13/18 400 text.secondary
+24,86 596x53 r10 surface.raised @60,113
+36,104.5 16x16 icon wifi-high text.secondary
+64,96 105x16 "Is Home 5G yours?" 12/16 500 text.primary
+64,113 334.5x16 "Turn this on if you own it, or have written permission to test it." 12/16 400 text.secondary
+580,103.5 30x18 r9 line.strong @603,113
+582,105.5 14x14 r7 text.primary @589,113
+24,155 596x54 r8 surface.terminal @322,182
+40,173 31x17 "nmap" 13/20 400 mono code.command
+79,173 23.5x17 "-sn" 13/20 400 mono code.flag
+110,173 109x17 "192.168.1.0/24" 13/20 400 mono code.value
+24,234 14x14 icon broadcast state.warn
+43,233 117x16 "Touches every device" 12/16 400 state.warn
+176,234 14x14 icon clock text.secondary
+195,233 52.5x16 "About 3 s" 12/16 400 text.secondary
+456.5,227 52.5x28 r6 surface.raised @483,241
+468.5,233 28.5x16 "Copy" 12/16 400 text.tertiary
+515,227 105x28 r6 surface.raised @567,241
+527,233 81x16 "Put in Terminal" 12/16 400 text.tertiary
+
+== R8.8  Not connected  [monsoon]
+   picture 644x277, the part that counts 0,0 644x277
+0,0 644x277 r12 surface.window @4,139
+24,22 156.5x26 "Map my network" 20/26 600 text.primary
+24,52 474.5x17 "Asks every address on your network if anyone is home, then lists who answered." 13/18 400 text.secondary
+24,86 596x53 r10 surface.raised @60,113
+36,104.5 16x16 icon wifi-slash text.secondary
+64,96 86x16 "No network yet" 12/16 500 text.primary
+64,113 233x16 "Join one first. Then this recipe fills itself in." 12/16 400 text.secondary
+485,98.5 125x28 r6 surface.hover @547,113
+497,104.5 101x16 "Open Connections" 12/16 400 text.primary
+24,155 596x54 r8 surface.terminal @322,182
+40,173 31x17 "nmap" 13/20 400 mono code.command
+79,173 23.5x17 "-sn" 13/20 400 mono code.flag
+110,173 54.5x17 "network" 13/20 400 mono code.value
+24,234 14x14 icon broadcast state.warn
+43,233 117x16 "Touches every device" 12/16 400 state.warn
+176,234 14x14 icon clock text.secondary
+195,233 52.5x16 "About 3 s" 12/16 400 text.secondary
+456.5,227 52.5x28 r6 surface.raised @483,241
+468.5,233 28.5x16 "Copy" 12/16 400 text.tertiary
+515,227 105x28 r6 surface.raised @567,241
+527,233 81x16 "Put in Terminal" 12/16 400 text.tertiary
+
+== R8.9  Two networks at once  [monsoon]
+   Never guesses. Choosing one does not turn the other off.
+   picture 644x277, the part that counts 0,0 644x277
+0,0 644x277 r12 surface.window @4,139
+24,22 156.5x26 "Map my network" 20/26 600 text.primary
+24,52 474.5x17 "Asks every address on your network if anyone is home, then lists who answered." 13/18 400 text.secondary
+24,86 596x53 r10 surface.raised @60,113
+36,104.5 16x16 icon info text.secondary
+64,96 91x16 "Which network?" 12/16 500 text.primary
+64,113 83x16 "You are on two." 12/16 400 text.secondary
+473,98.5 75x28 r6 surface.hover @510,113
+485,104.5 51x16 "Home 5G" 12/16 400 text.primary
+554,98.5 56x28 r6 surface.hover @582,113
+566,104.5 32x16 "Wired" 12/16 400 text.primary
+24,155 596x54 r8 surface.terminal @322,182
+40,173 31x17 "nmap" 13/20 400 mono code.command
+79,173 23.5x17 "-sn" 13/20 400 mono code.flag
+110,173 54.5x17 "network" 13/20 400 mono code.value
+24,234 14x14 icon broadcast state.warn
+43,233 117x16 "Touches every device" 12/16 400 state.warn
+176,234 14x14 icon clock text.secondary
+195,233 52.5x16 "About 3 s" 12/16 400 text.secondary
+456.5,227 52.5x28 r6 surface.raised @483,241
+468.5,233 28.5x16 "Copy" 12/16 400 text.tertiary
+515,227 105x28 r6 surface.raised @567,241
+527,233 81x16 "Put in Terminal" 12/16 400 text.tertiary
+
+== R8.10  The network changed while this was open  [monsoon]
+   The old line is taken away, because it points at the wrong place.
+   picture 644x277, the part that counts 0,0 644x277
+0,0 644x277 r12 surface.window @4,139
+24,22 156.5x26 "Map my network" 20/26 600 text.primary
+24,52 474.5x17 "Asks every address on your network if anyone is home, then lists who answered." 13/18 400 text.secondary
+24,86 596x53 r10 surface.raised @60,113
+36,104.5 16x16 icon warning state.warn
+64,96 150x16 "You are on Cafe Guest now" 12/16 500 text.primary
+64,113 159.5x16 "This recipe was for Home 5G." 12/16 400 text.secondary
+472,98.5 138.5x28 r6 surface.hover @541,113
+484,104.5 114.5x16 "Go back to Home 5G" 12/16 400 text.primary
+24,155 596x54 r8 surface.terminal @322,182
+40,173 31x17 "nmap" 13/20 400 mono code.command
+79,173 23.5x17 "-sn" 13/20 400 mono code.flag
+110,173 54.5x17 "network" 13/20 400 mono code.value
+24,234 14x14 icon broadcast state.warn
+43,233 117x16 "Touches every device" 12/16 400 state.warn
+176,234 14x14 icon clock text.secondary
+195,233 52.5x16 "About 3 s" 12/16 400 text.secondary
+456.5,227 52.5x28 r6 surface.raised @483,241
+468.5,233 28.5x16 "Copy" 12/16 400 text.tertiary
+515,227 105x28 r6 surface.raised @567,241
+527,233 81x16 "Put in Terminal" 12/16 400 text.tertiary
+
+== R8.11  Two values to choose  [monsoon]
+   Values are chips. Pressing one lists what fits, so nothing needs typing.
+   picture 644x208, the part that counts 0,0 644x208
+0,0 644x208 r12 surface.window @322,146
+24,22 199.5x26 "Watch my own traffic" 20/26 600 text.primary
+24,52 449.5x17 "Records what this computer sends and receives, then shows it in Wireshark." 13/18 400 text.secondary
+24,86 596x54 r8 surface.terminal @322,113
+40,104 70x17 "wireshark" 13/18 400 mono code.command
+118,104 15.5x17 "-i" 13/18 400 mono code.flag
+142,100 73x26 r6 surface.hover @210,113
+150,104 39x17 "wlan0" 13/18 400 mono code.value
+195,107 12x12 icon caret-up-down text.secondary
+223,104 15.5x17 "-k" 13/18 400 mono code.flag
+24,165 14x14 icon eye state.ok
+43,164 104x16 "Only this computer" 12/16 400 state.ok
+163,165 14x14 icon lock-simple text.secondary
+182,164 82.5x16 "Asks for admin" 12/16 400 text.secondary
+456.5,158 52.5x28 r6 surface.raised @483,172
+468.5,164 28.5x16 "Copy" 12/16 400 text.primary
+515,158 105x28 r6 accent.base @567,172
+527,164 81x16 "Put in Terminal" 12/16 400 accent.on
+
+== R8.12  In Terminal  [monsoon]
+   Takes the place of the facts for 6 seconds. Terminal comes to the front.
+   picture 644x208, the part that counts 0,0 644x208
+0,0 644x208 r12 surface.window @322,146
+24,22 243x26 "Is this download genuine?" 20/26 600 text.primary
+24,52 260.5x17 "Reads the file and prints a code unique to it." 13/18 400 text.secondary
+24,86 596x54 r8 surface.terminal @584,113
+40,104 70x17 "sha256sum" 13/20 400 mono code.command
+118,104 226x17 "~/Downloads/router-update.bin" 13/20 400 mono code.value
+24,165 14x14 icon check state.ok
+46,164 152x16 "In Terminal. You press Enter." 12/16 400 state.ok
+456.5,158 52.5x28 r6 surface.raised @483,172
+468.5,164 28.5x16 "Copy" 12/16 400 text.primary
+515,158 105x28 r6 accent.base @567,172
+527,164 81x16 "Put in Terminal" 12/16 400 accent.on
+
+== R8.13  Terminal has a half-typed line  [monsoon]
+   Nothing is replaced, ever.
+   picture 644x208, the part that counts 0,0 644x208
+0,0 644x208 r12 surface.window @322,146
+24,22 243x26 "Is this download genuine?" 20/26 600 text.primary
+24,52 260.5x17 "Reads the file and prints a code unique to it." 13/18 400 text.secondary
+24,86 596x54 r8 surface.terminal @584,113
+40,104 70x17 "sha256sum" 13/20 400 mono code.command
+118,104 226x17 "~/Downloads/router-update.bin" 13/20 400 mono code.value
+24,165 14x14 icon info state.warn
+46,164 211x16 "Finish or clear the line in Terminal first." 12/16 400 state.warn
+487.5,158 52.5x28 r6 surface.raised @514,172
+499.5,164 28.5x16 "Copy" 12/16 400 text.primary
+546,158 74x28 r6 accent.base @583,172
+558,164 50x16 "Try again" 12/16 400 accent.on
+
+== R8.14  Asks for admin  [monsoon]
+   sudo is a part like the others, and gets its own reason.
+   picture 644x335, the part that counts 0,0 644x335
+0,0 644x335 r12 surface.window @4,168
+24,22 236x26 "Is anyone hidden in here?" 20/26 600 text.primary
+24,52 245.5x17 "Looks for programs that hide themselves." 13/18 400 text.secondary
+24,86 596x54 r8 surface.terminal @322,113
+40,104 31x17 "sudo" 13/20 400 mono code.command
+79,104 47x17 "unhide" 13/20 400 mono code.value
+133.5,104 23.5x17 "sys" 13/20 400 mono code.value
+24,166 29x16 "sudo" 12/16 400 mono code.command
+174,166 131x17 "Why this needs admin" 13/18 400 text.primary
+174,185 252.5x16 "Only the administrator may list every program." 12/16 400 text.secondary
+24,211 596x1 line.hairline
+24,222 21.5x16 "sys" 12/16 400 mono code.value
+174,222 108x17 "Compare two lists" 13/18 400 text.primary
+174,241 280.5x16 "What the system says is running, and what really is." 12/16 400 text.secondary
+24,292 14x14 icon shield-check state.ok
+43,291 57.5x16 "Only looks" 12/16 400 state.ok
+116.5,292 14x14 icon clock text.secondary
+135.5,291 90.5x16 "About 2 minutes" 12/16 400 text.secondary
+242,292 14x14 icon lock-simple text.secondary
+261,291 82.5x16 "Asks for admin" 12/16 400 text.secondary
+456.5,285 52.5x28 r6 surface.raised @483,299
+468.5,291 28.5x16 "Copy" 12/16 400 text.primary
+515,285 105x28 r6 accent.base @567,299
+527,291 81x16 "Put in Terminal" 12/16 400 accent.on
+
+== R8.15  A very long line  [monsoon]
+   Wraps between words. Later rows start 2 characters in. It is still one line when copied.
+   picture 644x228, the part that counts 0,0 644x228
+0,0 644x228 r12 surface.window @4,114
+24,22 248x26 "Copy a folder, and check it" 20/26 600 text.primary
+24,52 294.5x17 "Copies, then compares every file with the original." 13/18 400 text.secondary
+24,86 596x74 r8 surface.terminal @584,123
+40,103 39x17 "rsync" 13/22 400 mono code.command
+87,103 296.5x17 "--archive --checksum --itemize-changes" 13/22 400 mono code.flag
+391,103 86x17 "~/evidence/" 13/22 400 mono code.value
+56,125 179.5x17 "/media/backup/evidence/" 13/22 400 mono code.value
+243,125 86x17 "--log-file=" 13/22 400 mono code.flag
+329,125 78x17 "~/copy.log" 13/22 400 mono code.value
+24,185 14x14 icon warning state.warn
+43,184 108x16 "Writes to one folder" 12/16 400 state.warn
+167,185 14x14 icon clock text.secondary
+186,184 90.5x16 "Depends on size" 12/16 400 text.secondary
+456.5,178 52.5x28 r6 surface.raised @483,192
+468.5,184 28.5x16 "Copy" 12/16 400 text.primary
+515,178 105x28 r6 accent.base @567,192
+527,184 81x16 "Put in Terminal" 12/16 400 accent.on
+
+== R8.16  Padma  [padma]
+   picture 644x278, the part that counts 0,0 644x278
+0,0 644x278 r12 surface.window @4,139
+24,22 243x26 "Is this download genuine?" 20/26 600 text.primary
+24,52 260.5x17 "Reads the file and prints a code unique to it." 13/18 400 text.secondary
+24,86 78x16 "The download" 12/16 500 text.primary
+24,108 523.5x32 r6 surface.raised @55,112
+34,117 14x14 icon file-text text.secondary
+56,115 188x17 "~/Downloads/router-update.bin" 13/18 400 text.primary
+553.5,110 66.5x28 r6 surface.raised @587,124
+565.5,116 42.5x16 "Change" 12/16 400 text.primary
+24,156 596x54 r8 surface.terminal @584,183
+40,174 70x17 "sha256sum" 13/20 400 mono code.command
+118,174 226x17 "~/Downloads/router-update.bin" 13/20 400 mono code.value
+24,235 14x14 icon shield-check code.value
+43,234 57.5x16 "Only looks" 12/16 400 code.value
+116.5,235 14x14 icon clock text.secondary
+135.5,234 56.5x16 "A moment" 12/16 400 text.secondary
+456.5,228 52.5x28 r6 surface.raised @483,242
+468.5,234 28.5x16 "Copy" 12/16 400 text.primary
+515,228 105x28 r6 accent.base @567,242
+527,234 81x16 "Put in Terminal" 12/16 400 accent.on
+
+== R8.17  Neel  [neel]
+   picture 644x277, the part that counts 0,0 644x277
+0,0 644x277 r12 surface.window @4,139
+24,22 156.5x26 "Map my network" 20/26 600 text.primary
+24,52 474.5x17 "Asks every address on your network if anyone is home, then lists who answered." 13/18 400 text.secondary
+24,86 596x53 r10 surface.raised @60,113
+36,104.5 16x16 icon wifi-high text.secondary
+64,96 105x16 "Is Home 5G yours?" 12/16 500 text.primary
+64,113 334.5x16 "Turn this on if you own it, or have written permission to test it." 12/16 400 text.secondary
+580,103.5 30x18 r9 line.strong @603,113
+582,105.5 14x14 r7 text.primary @589,113
+24,155 596x54 r8 surface.terminal @322,182
+40,173 31x17 "nmap" 13/20 400 mono code.command
+79,173 23.5x17 "-sn" 13/20 400 mono code.flag
+110,173 109x17 "192.168.1.0/24" 13/20 400 mono code.value
+24,234 14x14 icon broadcast state.warn
+43,233 117x16 "Touches every device" 12/16 400 state.warn
+176,234 14x14 icon clock text.secondary
+195,233 52.5x16 "About 3 s" 12/16 400 text.secondary
+456.5,227 52.5x28 r6 surface.raised @483,241
+468.5,233 28.5x16 "Copy" 12/16 400 text.tertiary
+515,227 105x28 r6 surface.raised @567,241
+527,233 81x16 "Put in Terminal" 12/16 400 text.tertiary

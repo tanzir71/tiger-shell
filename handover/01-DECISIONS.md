@@ -29,6 +29,33 @@ A live USB stick that starts any 64-bit PC into Kali Linux with a friendlier des
 | Accounts, analytics, crash reports | None, on the site, the desk or the phone |
 | Website | Plain HTML, CSS and JavaScript in `docs/`. No framework, no build step, no outside fonts or scripts |
 
+## Decided for the refinement, 20 December 2026
+
+The designs in `handover/design/refine/` settle the questions that were left open in `tests/PARITY.md`, and issues 24 to 35. The owner asked for the designs and can change any line here. Until he does, build it like this.
+
+| Question | Answer | Where |
+|---|---|---|
+| Square or round window bottoms | Round stays. The 4 px edge takes the title bar's colour, so it stops looking like a ring | M11-05 |
+| Window titles in two colours | One colour. Aurorae draws no more, and a decoration of our own isn't worth it | M11-05 |
+| Look | One sheet 1120 wide above the dock, without a title bar, with Loadouts as a fourth tab. Super Shift T is the next theme | M12-09 |
+| Capture | The small bar stays, with a switch for Photo and Video. No Scroll, no drawing | M12-07 |
+| The speaking pill | Names its source, with a list to change it. No words while you speak: there are none yet | M12-08 |
+| The Phone window | Five tabs: Arrivals first, then Photos, Files, Messages, Notices | M12-02 |
+| Name of the cheat-sheet | **Shortcut**, the name of the owner's app. Small panel with six keys at the line, the full sheet in Terminal. Its tiles press the keys | M11-01 |
+| What "known" means | Its question was answered, and it was used twice | M10-10 |
+| A sentence in Find | Stop words go, then questions per job with their tools in order | M10-08 |
+| Tools' commands on the desk | All 94 that the website shows, each part explained | M10-07 |
+| Recipes about a network or a site | The real tool, on a network or site marked as yours, with the target filled in by us | M10-12 |
+| Buttons, lists and menus in KDE programs | One generated Kvantum theme. If that fights Plasma after two sessions, Breeze with our colours | M10-05 |
+| Clock, Wi-Fi, battery, Bluetooth in the bar | Our own small popups, not Plasma's long ones | M11-12 to M11-14 |
+| What gives way when the bar is narrow | The word Saved, then the word X-ray, then the date. Menus fold into More. The island never moves | M11-08 |
+| Workspaces | KWin's own desktops, named from the island. One to start with, called Home | M11-09 |
+| Questions | In the middle of their own window, the cautious button first and on Escape, at most three buttons. What can be undone is done, with Put back | M10-02 |
+| The phone, once paired | All six switches on, shown once at the end of pairing. As decided under "Stolen phone", above: nothing is held back, and nothing asks again | M12-01 |
+| The phone link in the private modes | Off until Phone is opened. Strangers on the network are a different matter from a paired phone (issue 36) | M12-04 |
+| Lock screen | Ours, in our own look-and-feel package. Never a replaced Plasma file | M12-15 |
+| The Shelf | Built last, from picture 4.1 | M12-19 |
+
 ## Checked against Kali's real packages, 19 December 2026
 
 These were read from the packages themselves, not from memory.
@@ -51,12 +78,12 @@ These were read from the packages themselves, not from memory.
 
 ## Not checked
 
-Nothing here has run on a real Kali desktop yet. These are the likeliest surprises. Don't chase them during the build. They are on the M9 list.
+The desk has run in a container and in a virtual machine, never on a real computer. What is still open there: M9-05, M9-08, M9-09.
 
-- Whether the paste key reaches every app, above all terminals and Electron apps
-- How global menus behave for GTK and Electron apps
+- Whether Kvantum can shape every KDE question without side effects in the panel (M10-05)
+- Where Plasma 6.7 loads the volume pill, the screen chooser and the lock screen from, and whether a small look-and-feel package is enough (M11-16, M12-15)
 - Whether the rebuilt KDE Connect keeps a Bluetooth link with our Android app
-- Memory use with our service, our window host and Ingle all open
+- Memory use on an old laptop over a full day. At rest the service holds 43 MB and the window host 111 MB
 - Secure Boot. Kali's own advice has been to turn it off. The manual page must say what is true on release day
 
 ## For the owner, not for agents

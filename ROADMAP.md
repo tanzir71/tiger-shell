@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 62 of 65 built
+## The desk: 62 of 117 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -141,6 +141,79 @@ Nothing was tested on the way here. All of it happens now.
 | M9-08 Three real computers | Paused | Needs hardware: the built ISO on a USB stick and three computers of different makes, one with Wi-Fi that Kali finds hard. Unblock: run the brief there (start, set up saving, work, Save and eject, start on the next; pull the stick out while working; Secure Boot on and off, then replace the manual's 'may need to be off' in make-the-stick with what was seen). Do issue 36's checks on the same stick: password-free root, ss -ltnup with everything on, swap, read-only probing, LVM and RAID. |
 | M9-09 The first build | Paused | Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor. |
 
+### M10 Refine the Toolbox (0 of 16)
+
+The Toolbox, menus and questions, held against the design, with the thinner parts finished.
+
+| Item | State | Note |
+|---|---|---|
+| M10-01 Every state on demand, and held against its picture | Planned |  |
+| M10-02 Shared parts, drop-down lists and the question window | Planned |  |
+| M10-03 Menus | Planned |  |
+| M10-04 The X-ray panel | Planned |  |
+| M10-05 One widget theme for every program's windows | Planned |  |
+| M10-06 What Files, Plasma and other programs ask | Planned |  |
+| M10-07 Commands for every tool | Planned |  |
+| M10-08 Find a tool | Planned |  |
+| M10-09 The tool's own column | Planned |  |
+| M10-10 Learn, and what you know | Planned |  |
+| M10-11 The Toolbox in smaller windows | Planned |  |
+| M10-12 Recipes that do what they say | Planned |  |
+| M10-13 The recipe page | Planned |  |
+| M10-14 The learning path, with real tools | Planned |  |
+| M10-15 Before you leave | Planned |  |
+| M10-16 Admin prompts that name their job | Planned |  |
+
+### M11 Refine the desk (0 of 17)
+
+Shortcut presses keys again, and every part of the desk has its quiet states.
+
+| Item | State | Note |
+|---|---|---|
+| M11-01 Shortcut presses the keys | Planned |  |
+| M11-02 Shortcut's own window | Planned |  |
+| M11-03 The full sheet, with every command | Planned |  |
+| M11-04 The launcher | Planned |  |
+| M11-05 The window frame | Planned |  |
+| M11-06 Files and Terminal | Planned |  |
+| M11-07 Other apps | Planned |  |
+| M11-08 The bar | Planned |  |
+| M11-09 The island, the clipboard and workspaces | Planned |  |
+| M11-10 The dock | Planned |  |
+| M11-11 The control centre | Planned |  |
+| M11-12 The clock | Planned |  |
+| M11-13 Wi-Fi | Planned |  |
+| M11-14 Battery, Bluetooth and sound | Planned |  |
+| M11-15 Notices | Planned |  |
+| M11-16 Alt Tab, keys and screens | Planned |  |
+| M11-17 Arranging windows | Planned |  |
+
+### M12 Refine phone and start (0 of 19)
+
+The less common moments, and the last look at all of them.
+
+| Item | State | Note |
+|---|---|---|
+| M12-01 Pairing | Planned |  |
+| M12-02 The phone's window | Planned |  |
+| M12-03 Arrivals | Planned |  |
+| M12-04 The private start modes keep their word | Planned |  |
+| M12-05 Watch | Planned |  |
+| M12-06 Connections | Planned |  |
+| M12-07 Capture | Planned |  |
+| M12-08 Speaking | Planned |  |
+| M12-09 Look and Loadouts | Planned |  |
+| M12-10 Welcome | Planned |  |
+| M12-11 The stick | Planned |  |
+| M12-12 Put a copy back | Planned |  |
+| M12-13 Practice sites | Planned |  |
+| M12-14 The start menu, starting and leaving | Planned |  |
+| M12-15 Signing in and the lock screen | Planned |  |
+| M12-16 The service and its notices | Planned |  |
+| M12-17 The website says what waits | Planned |  |
+| M12-18 Small screens, and the last look | Planned |  |
+| M12-19 The Shelf | Planned |  |
+
 ### Later, the desk
 
 - **Recipes that run, with undo** (L01). Explaining a command is easy. Promising to undo one is not. It waits until it can be tested properly.
@@ -154,7 +227,7 @@ Nothing was tested on the way here. All of it happens now.
 - **X-ray inside every real menu** (L09). Today it opens beside the menu. Inside it means changing other people's apps.
 - **Browse the desk from the phone** (L10). Today files are sent. Looking through folders needs a secure file service on the desk.
 
-## Phone app: 19 of 23 built
+## Phone app: 19 of 28 built
 
 ### A1 Pairing (5 of 5)
 
@@ -220,6 +293,18 @@ Nothing was tested on the way here. All of it happens now.
 | A6-02 Every keyboard we promise | Paused | Verified Type screen layout, DeskKeyStrip, finished-text clipboard-paste protocol and Bangla rendering on emulator; needs physical-device testing with Gboard, SwiftKey and Ridmik into browser, notes and terminal |
 | A6-03 Large files and lost connections | Paused | Verified tiger-* wire protocol parity with desk tigerfiles.h/tigervoice.cpp, SHA-256 receipt rules and :desk unit tests; needs live 2 GB video, 200-photo batch, Wi-Fi-drop and full-storage tests with a paired desk |
 | A6-04 Permissions and privacy | Paused | Added explicit no-backup dataExtractionRules/backup_rules, audited 0 internet URLs and minimal emulator private storage (28 B settings + 1.4 KB identity); needs physical-device permission cycling, stolen-phone desk test and packet-capture check |
+
+### A7 Refine (0 of 5)
+
+The states the first pictures did not show, and a file that installs.
+
+| Item | State | Note |
+|---|---|---|
+| A7-01 Finding and pairing, in the desk's words | Planned |  |
+| A7-02 When the link is not all there | Planned |  |
+| A7-03 What the phone must allow | Planned |  |
+| A7-04 Sending, speaking, and Padma | Planned |  |
+| A7-05 An app that installs | Planned |  |
 
 ### Later, phone app
 

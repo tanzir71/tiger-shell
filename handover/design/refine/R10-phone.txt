@@ -1,0 +1,977 @@
+R10 Phone
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R10.1  Photos  [monsoon]
+   Arrivals is the first tab, but Phone opens on the tab used last. Photos are 185 by 104, 8 apart. A transfer stays in this list until you leave the window.
+   picture 1312x706, the part that counts 116,22 1080x660
+116,22 1080x660 r12 surface.window shadow
+116,22 1080x36 surface.sidebar @656,40
+130,32 81x16 "Tanzir’s phone" 12/16 500 text.primary
+1112,34 12x12 icon minus text.secondary
+1140,34 12x12 icon square text.secondary
+1168,34 12x12 icon x text.secondary
+116,58 272x624 surface.sidebar @132,370
+227.5,107 49x26 "17:46" 20/24 600 #ffffff
+225.5,132 53x14 "Sat 19 Dec" 11/14 400 #ffffff
+207,306 90x17 "Tanzir’s phone" 13/18 600 text.primary
+218,332 6x6 r3 state.ok
+230,327 55.5x16 "Near, 82%" 12/16 400 text.primary
+171.5,345 160.5x14 "Linked over Bluetooth and Wi-Fi" 11/14 400 text.secondary
+136,383 16x16 icon keyboard accent.base
+164,375.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+164,392.5 91.5x14 "Controls this desk" 11/14 400 text.secondary
+338,382 30x18 r9 accent.base @346,391
+352,384 14x14 r7 accent.on @359,391
+136,423 16x16 icon microphone accent.base
+164,415.5 102x16 "Be my microphone" 12/16 400 text.primary
+164,432.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+338,422 30x18 r9 accent.base @346,431
+352,424 14x14 r7 accent.on @359,431
+136,463 16x16 icon copy accent.base
+164,455.5 98x16 "Share what I copy" 12/16 400 text.primary
+164,472.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,462 30x18 r9 accent.base @346,471
+352,464 14x14 r7 accent.on @359,471
+136,503 16x16 icon folder accent.base
+164,495.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+164,512.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+338,502 30x18 r9 accent.base @346,511
+352,504 14x14 r7 accent.on @359,511
+136,543 16x16 icon bell accent.base
+164,535.5 42x16 "Notices" 12/16 400 text.primary
+164,552.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,542 30x18 r9 accent.base @346,551
+352,544 14x14 r7 accent.on @359,551
+136,583 16x16 icon lightning accent.base
+164,575.5 95.5x16 "Quick commands" 12/16 400 text.primary
+164,592.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+338,582 30x18 r9 accent.base @346,591
+352,584 14x14 r7 accent.on @359,591
+136,638 59x28 r6 surface.hover @166,652
+148,644 35x16 "Ring it" 12/16 400 text.primary
+207,644 35.5x16 "Forget" 12/16 400 accent.base
+410,80 41x16 "Arrivals" 12/16 400 text.secondary
+467,74 62.5x28 r6 surface.hover @498,88
+479,80 38.5x16 "Photos" 12/16 400 text.primary
+545.5,80 25.5x16 "Files" 12/16 400 text.secondary
+599,80 56x16 "Messages" 12/16 400 text.secondary
+683,80 42x16 "Notices" 12/16 400 text.secondary
+992.5,80 50x16 "2 chosen" 12/16 400 text.secondary
+1052.5,74 121.5x28 r6 accent.base @1113,88
+1064.5,80 97.5x16 "Keep on this stick" 12/16 400 accent.on
+569,194 18x18 r9 accent.base
+572.5,197.5 11x11 icon check accent.on
+762,194 18x18 r9 accent.base
+765.5,197.5 11x11 icon check accent.on
+410,346 61x14 "Moving now" 11/14 400 text.tertiary
+410,366 764x40 r8 surface.raised @1059,371
+420,378 16x16 icon file-text text.secondary
+448,373.5 171.5x16 "router-manual.pdf to the phone" 12/16 400 text.primary
+448,395.5 588x3 r2 line.strong
+448,395.5 358.5x3 r2 accent.base
+1048,379 54x14 "11 of 18 MB" 11/14 400 text.secondary
+1114,372 50x28 r6 surface.hover @1139,386
+1126,378 26x16 "Stop" 12/16 400 text.primary
+410,412 764x40 r8 surface.raised @792,417
+420,424 16x16 icon image text.secondary
+448,424 130.5x16 "rack.jpg from the phone" 12/16 400 text.primary
+1111.5,425 52.5x14 "Here, 17:31" 11/14 400 state.ok
+410,612 764x52 r10 surface.raised @456,638
+597.5,630 16x16 icon export text.secondary
+621.5,630 365.5x16 "Drop files here to send them. Or drag them onto Phone in the dock." 12/16 400 text.secondary
+
+== R10.2  Files  [monsoon]
+   One folder at a time. Double-click opens, drag copies.
+   picture 1312x706, the part that counts 116,22 1080x660
+116,22 1080x660 r12 surface.window shadow
+116,22 1080x36 surface.sidebar @656,40
+130,32 81x16 "Tanzir’s phone" 12/16 500 text.primary
+1112,34 12x12 icon minus text.secondary
+1140,34 12x12 icon square text.secondary
+1168,34 12x12 icon x text.secondary
+116,58 272x624 surface.sidebar @132,370
+227.5,107 49x26 "17:46" 20/24 600 #ffffff
+225.5,132 53x14 "Sat 19 Dec" 11/14 400 #ffffff
+207,306 90x17 "Tanzir’s phone" 13/18 600 text.primary
+218,332 6x6 r3 state.ok
+230,327 55.5x16 "Near, 82%" 12/16 400 text.primary
+171.5,345 160.5x14 "Linked over Bluetooth and Wi-Fi" 11/14 400 text.secondary
+136,383 16x16 icon keyboard accent.base
+164,375.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+164,392.5 91.5x14 "Controls this desk" 11/14 400 text.secondary
+338,382 30x18 r9 accent.base @346,391
+352,384 14x14 r7 accent.on @359,391
+136,423 16x16 icon microphone accent.base
+164,415.5 102x16 "Be my microphone" 12/16 400 text.primary
+164,432.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+338,422 30x18 r9 accent.base @346,431
+352,424 14x14 r7 accent.on @359,431
+136,463 16x16 icon copy accent.base
+164,455.5 98x16 "Share what I copy" 12/16 400 text.primary
+164,472.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,462 30x18 r9 accent.base @346,471
+352,464 14x14 r7 accent.on @359,471
+136,503 16x16 icon folder accent.base
+164,495.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+164,512.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+338,502 30x18 r9 accent.base @346,511
+352,504 14x14 r7 accent.on @359,511
+136,543 16x16 icon bell accent.base
+164,535.5 42x16 "Notices" 12/16 400 text.primary
+164,552.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,542 30x18 r9 accent.base @346,551
+352,544 14x14 r7 accent.on @359,551
+136,583 16x16 icon lightning accent.base
+164,575.5 95.5x16 "Quick commands" 12/16 400 text.primary
+164,592.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+338,582 30x18 r9 accent.base @346,591
+352,584 14x14 r7 accent.on @359,591
+136,638 59x28 r6 surface.hover @166,652
+148,644 35x16 "Ring it" 12/16 400 text.primary
+207,644 35.5x16 "Forget" 12/16 400 accent.base
+410,80 41x16 "Arrivals" 12/16 400 text.secondary
+479,80 38.5x16 "Photos" 12/16 400 text.secondary
+533.5,74 49.5x28 r6 surface.hover @558,88
+545.5,80 25.5x16 "Files" 12/16 400 text.primary
+599,80 56x16 "Messages" 12/16 400 text.secondary
+683,80 42x16 "Notices" 12/16 400 text.secondary
+966,74 121.5x28 r6 accent.base @1027,88
+978,80 97.5x16 "Keep on this stick" 12/16 400 accent.on
+1093.5,74 80.5x28 r6 surface.raised @1134,88
+1105.5,80 56.5x16 "Open here" 12/16 400 text.primary
+410,117 14x14 icon arrow-left text.secondary
+432,116 34.5x16 "Phone" 12/16 400 text.secondary
+474.5,119 10x10 icon caret-right text.tertiary
+492.5,116 56.5x16 "Download" 12/16 500 text.primary
+1133,117 41x14 "41 items" 11/14 400 text.tertiary
+420,157 16x16 icon folder text.secondary
+448,156 132.5x17 "WhatsApp Documents" 13/18 400 text.primary
+1000.5,158 41.5x14 "12 items" 11/14 400 text.secondary
+1134.5,158 29.5x14 "Today" 11/14 400 text.tertiary
+420,197 16x16 icon folder text.secondary
+448,196 46x17 "Camera" 13/18 400 text.primary
+984.5,198 57.5x14 "1,204 items" 11/14 400 text.secondary
+1134.5,198 29.5x14 "Today" 11/14 400 text.tertiary
+410,226 764x38 r6 accent.soft @792,231
+420,237 16x16 icon file-text text.secondary
+448,236 125.5x17 "Lease agreement.pdf" 13/18 400 text.primary
+1006.5,238 35.5x14 "2.4 MB" 11/14 400 text.secondary
+1137.5,238 26.5x14 "17:40" 11/14 400 text.tertiary
+420,277 16x16 icon file-text text.secondary
+448,276 107.5x17 "Boarding pass.pdf" 13/18 400 text.primary
+1007,278 35x14 "180 KB" 11/14 400 text.secondary
+1135.5,278 28.5x14 "15:20" 11/14 400 text.tertiary
+420,317 16x16 icon image text.secondary
+448,316 50.5x17 "label.jpg" 13/18 400 text.primary
+1010,318 32x14 "3.1 MB" 11/14 400 text.secondary
+1118,318 46x14 "Thursday" 11/14 400 text.tertiary
+420,357 16x16 icon file-text text.secondary
+448,356 96.5x17 "Invoice 2291.pdf" 13/18 400 text.primary
+1011.5,358 30.5x14 "96 KB" 11/14 400 text.secondary
+1130.5,358 33.5x14 "12 Dec" 11/14 400 text.tertiary
+410,612 764x52 r10 surface.raised @456,638
+597.5,630 16x16 icon export text.secondary
+621.5,630 365.5x16 "Drop files here to send them. Or drag them onto Phone in the dock." 12/16 400 text.secondary
+
+== R10.3  Messages  [monsoon]
+   Text messages only. Other apps’ messages are under Notices.
+   picture 1312x706, the part that counts 116,22 1080x660
+116,22 1080x660 r12 surface.window shadow
+116,22 1080x36 surface.sidebar @656,40
+130,32 81x16 "Tanzir’s phone" 12/16 500 text.primary
+1112,34 12x12 icon minus text.secondary
+1140,34 12x12 icon square text.secondary
+1168,34 12x12 icon x text.secondary
+116,58 272x624 surface.sidebar @132,370
+227.5,107 49x26 "17:46" 20/24 600 #ffffff
+225.5,132 53x14 "Sat 19 Dec" 11/14 400 #ffffff
+207,306 90x17 "Tanzir’s phone" 13/18 600 text.primary
+218,332 6x6 r3 state.ok
+230,327 55.5x16 "Near, 82%" 12/16 400 text.primary
+171.5,345 160.5x14 "Linked over Bluetooth and Wi-Fi" 11/14 400 text.secondary
+136,383 16x16 icon keyboard accent.base
+164,375.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+164,392.5 91.5x14 "Controls this desk" 11/14 400 text.secondary
+338,382 30x18 r9 accent.base @346,391
+352,384 14x14 r7 accent.on @359,391
+136,423 16x16 icon microphone accent.base
+164,415.5 102x16 "Be my microphone" 12/16 400 text.primary
+164,432.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+338,422 30x18 r9 accent.base @346,431
+352,424 14x14 r7 accent.on @359,431
+136,463 16x16 icon copy accent.base
+164,455.5 98x16 "Share what I copy" 12/16 400 text.primary
+164,472.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,462 30x18 r9 accent.base @346,471
+352,464 14x14 r7 accent.on @359,471
+136,503 16x16 icon folder accent.base
+164,495.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+164,512.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+338,502 30x18 r9 accent.base @346,511
+352,504 14x14 r7 accent.on @359,511
+136,543 16x16 icon bell accent.base
+164,535.5 42x16 "Notices" 12/16 400 text.primary
+164,552.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,542 30x18 r9 accent.base @346,551
+352,544 14x14 r7 accent.on @359,551
+136,583 16x16 icon lightning accent.base
+164,575.5 95.5x16 "Quick commands" 12/16 400 text.primary
+164,592.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+338,582 30x18 r9 accent.base @346,591
+352,584 14x14 r7 accent.on @359,591
+136,638 59x28 r6 surface.hover @166,652
+148,644 35x16 "Ring it" 12/16 400 text.primary
+207,644 35.5x16 "Forget" 12/16 400 accent.base
+410,80 41x16 "Arrivals" 12/16 400 text.secondary
+479,80 38.5x16 "Photos" 12/16 400 text.secondary
+545.5,80 25.5x16 "Files" 12/16 400 text.secondary
+587,74 80x28 r6 surface.hover @627,88
+599,80 56x16 "Messages" 12/16 400 text.primary
+683,80 42x16 "Notices" 12/16 400 text.secondary
+410,116 220x42 r6 accent.soft @617,121
+420,120.5 23.5x17 "Rafi" 13/18 400 text.primary
+420,139.5 89x14 "Yes, done at 17:40" 11/14 400 text.secondary
+596.5,130 23.5x14 "17:41" 11/14 400 text.tertiary
+420,164.5 34.5x17 "Nadia" 13/18 400 text.primary
+420,183.5 62.5x14 "See you at 8" 11/14 400 text.secondary
+592,174 28x14 "16:02" 11/14 400 text.tertiary
+420,208.5 90.5x17 "Grameenphone" 13/18 400 text.primary
+420,227.5 108.5x14 "Your data pack ends…" 11/14 400 text.secondary
+594.5,218 25.5x14 "12:15" 11/14 400 text.tertiary
+648,116 225.5x34 r10 surface.raised @761,120
+660,124 201.5x17 "Did the router update go through?" 13/18 400 text.primary
+1044.5,158 129.5x34 r10 accent.soft @1052,175
+1056.5,166 105.5x17 "Yes, done at 17:40" 13/18 400 text.primary
+648,610 467.5x32 r6 surface.raised @882,626
+658,618 2x16 accent.base
+661,617 51.5x17 "Text Rafi" 13/18 400 text.tertiary
+1121.5,612 52.5x28 r6 accent.base @1148,626
+1133.5,618 28.5x16 "Send" 12/16 400 accent.on
+648,650 228x14 "Sent by the phone, as a normal text message." 11/14 400 text.tertiary
+
+== R10.4  Notices  [monsoon]
+   What the phone is showing now. Dismiss clears it on both.
+   picture 1312x706, the part that counts 116,22 1080x660
+116,22 1080x660 r12 surface.window shadow
+116,22 1080x36 surface.sidebar @656,40
+130,32 81x16 "Tanzir’s phone" 12/16 500 text.primary
+1112,34 12x12 icon minus text.secondary
+1140,34 12x12 icon square text.secondary
+1168,34 12x12 icon x text.secondary
+116,58 272x624 surface.sidebar @132,370
+227.5,107 49x26 "17:46" 20/24 600 #ffffff
+225.5,132 53x14 "Sat 19 Dec" 11/14 400 #ffffff
+207,306 90x17 "Tanzir’s phone" 13/18 600 text.primary
+218,332 6x6 r3 state.ok
+230,327 55.5x16 "Near, 82%" 12/16 400 text.primary
+171.5,345 160.5x14 "Linked over Bluetooth and Wi-Fi" 11/14 400 text.secondary
+136,383 16x16 icon keyboard accent.base
+164,375.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+164,392.5 91.5x14 "Controls this desk" 11/14 400 text.secondary
+338,382 30x18 r9 accent.base @346,391
+352,384 14x14 r7 accent.on @359,391
+136,423 16x16 icon microphone accent.base
+164,415.5 102x16 "Be my microphone" 12/16 400 text.primary
+164,432.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+338,422 30x18 r9 accent.base @346,431
+352,424 14x14 r7 accent.on @359,431
+136,463 16x16 icon copy accent.base
+164,455.5 98x16 "Share what I copy" 12/16 400 text.primary
+164,472.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,462 30x18 r9 accent.base @346,471
+352,464 14x14 r7 accent.on @359,471
+136,503 16x16 icon folder accent.base
+164,495.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+164,512.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+338,502 30x18 r9 accent.base @346,511
+352,504 14x14 r7 accent.on @359,511
+136,543 16x16 icon bell accent.base
+164,535.5 42x16 "Notices" 12/16 400 text.primary
+164,552.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,542 30x18 r9 accent.base @346,551
+352,544 14x14 r7 accent.on @359,551
+136,583 16x16 icon lightning accent.base
+164,575.5 95.5x16 "Quick commands" 12/16 400 text.primary
+164,592.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+338,582 30x18 r9 accent.base @346,591
+352,584 14x14 r7 accent.on @359,591
+136,638 59x28 r6 surface.hover @166,652
+148,644 35x16 "Ring it" 12/16 400 text.primary
+207,644 35.5x16 "Forget" 12/16 400 accent.base
+410,80 41x16 "Arrivals" 12/16 400 text.secondary
+479,80 38.5x16 "Photos" 12/16 400 text.secondary
+545.5,80 25.5x16 "Files" 12/16 400 text.secondary
+599,80 56x16 "Messages" 12/16 400 text.secondary
+671,74 66x28 r6 surface.hover @704,88
+683,80 42x16 "Notices" 12/16 400 text.primary
+1065.5,80 108.5x16 "3 on the phone now" 12/16 400 text.secondary
+410,116 764x48 r8 surface.raised @1128,122
+420,132 16x16 icon bell text.secondary
+448,122.5 108.5x17 "Rafi, on WhatsApp" 13/18 400 text.primary
+448,141.5 186x16 "Did the router update go through?" 12/16 400 text.secondary
+1075.5,133 21.5x14 "now" 11/14 400 text.tertiary
+1109,126 55x28 r6 surface.hover @1137,140
+1121,132 31x16 "Reply" 12/16 400 text.primary
+410,170 764x48 r8 surface.raised @1128,176
+420,186 16x16 icon bell text.secondary
+448,176.5 53.5x17 "Calendar" 13/18 400 text.primary
+448,195.5 110x16 "Landlord visit, 18:30" 12/16 400 text.secondary
+1058,187 27x14 "17:30" 11/14 400 text.tertiary
+1097,180 67x28 r6 surface.hover @1130,194
+1109,186 43x16 "Dismiss" 12/16 400 text.primary
+410,224 764x48 r8 surface.raised @1128,230
+420,240 16x16 icon bell text.secondary
+448,230.5 43x17 "Battery" 13/18 400 text.primary
+448,249.5 170x16 "Full. You can unplug the phone." 12/16 400 text.secondary
+1057.5,241 27.5x14 "16:58" 11/14 400 text.tertiary
+1097,234 67x28 r6 surface.hover @1130,248
+1109,240 43x16 "Dismiss" 12/16 400 text.primary
+
+== R10.5  Looking  [monsoon]
+   The steps are there from the start. There is no spinner: the line at the foot says what is happening.
+   picture 900x448, the part that counts 20,20 860x408
+20,20 860x408 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 69.5x16 "Pair a phone" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 280x372 surface.sidebar @37,242
+124,168 72x72 r20 surface.hover @128,204
+140,184 40x40 icon x text.primary
+114,256 92x14 "This desk is called" 11/14 400 text.tertiary
+102.5,274 95x19 "Tanzir’s stick" 15/20 600 text.primary
+203.5,277 14x14 icon note-pencil text.secondary
+70,300 180x16 "Look for this name on the phone." 12/16 400 text.secondary
+324,78 116x26 "Pair a phone" 20/26 600 text.primary
+324,118 7x16 "1" 12/16 400 mono code.command
+346,118 246.5x16 "Put Tiger Shell or KDE Connect on the phone." 12/16 400 text.secondary
+324,142 7x16 "2" 12/16 400 mono code.command
+346,142 270x16 "Open it. Turn on Bluetooth, or join the same Wi-Fi." 12/16 400 text.secondary
+324,166 7x16 "3" 12/16 400 mono code.command
+346,166 240x16 "Pick this desk there, or pick the phone here." 12/16 400 text.secondary
+324,390 179x16 "Looking on Wi-Fi and Bluetooth…" 12/16 400 text.secondary
+
+== R10.6  Nothing after 30 seconds  [monsoon]
+   Says the likely reasons, the commonest first.
+   picture 900x448, the part that counts 20,20 860x408
+20,20 860x408 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 69.5x16 "Pair a phone" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 280x372 surface.sidebar @37,242
+124,168 72x72 r20 surface.hover @128,204
+140,184 40x40 icon x text.primary
+114,256 92x14 "This desk is called" 11/14 400 text.tertiary
+102.5,274 95x19 "Tanzir’s stick" 15/20 600 text.primary
+203.5,277 14x14 icon note-pencil text.secondary
+70,300 180x16 "Look for this name on the phone." 12/16 400 text.secondary
+324,78 124x26 "No phone yet" 20/26 600 text.primary
+324,118 183x17 "Is the app open on the phone?" 13/18 500 text.primary
+324,137 208.5x16 "It must be on the screen the first time." 12/16 400 text.secondary
+324,167 172x17 "Are both on the same Wi-Fi?" 13/18 500 text.primary
+324,186 380x16 "Hotel and cafe Wi-Fi often keep devices apart. Bluetooth works there." 12/16 400 text.secondary
+324,216 80.5x17 "Still nothing?" 13/18 500 text.primary
+324,235 298x16 "Turn the phone’s Bluetooth off and on, then look again." 12/16 400 text.secondary
+324,378 84.5x28 r6 accent.base @366,392
+336,384 60.5x16 "Look again" 12/16 400 accent.on
+414.5,378 118x28 r6 surface.raised @473,392
+426.5,384 94x16 "Open the manual" 12/16 400 text.primary
+
+== R10.7  Phones found  [monsoon]
+   Grouped by how they were found. The same phone may be in both: pairing either links both.
+   picture 900x460, the part that counts 20,20 860x420
+20,20 860x420 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 69.5x16 "Pair a phone" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 280x384 surface.sidebar @37,248
+124,174 72x72 r20 surface.hover @128,210
+140,190 40x40 icon x text.primary
+114,262 92x14 "This desk is called" 11/14 400 text.tertiary
+102.5,280 95x19 "Tanzir’s stick" 15/20 600 text.primary
+203.5,283 14x14 icon note-pencil text.secondary
+70,306 180x16 "Look for this name on the phone." 12/16 400 text.secondary
+324,78 150.5x26 "Pick your phone" 20/26 600 text.primary
+324,119 14x14 icon bluetooth text.secondary
+346,118 55x16 "Bluetooth" 12/16 500 text.primary
+409,118 106x16 "no network needed" 12/16 400 text.tertiary
+324,142 532x48 r10 surface.raised @356,166
+336,158 16x16 icon device-mobile text.secondary
+364,149.5 65.5x17 "Galaxy A15" 13/18 400 text.primary
+364,168.5 48x14 "Very near" 11/14 400 text.secondary
+800.5,152 45.5x28 r6 surface.hover @823,166
+812.5,158 21.5x16 "Pair" 12/16 400 text.primary
+324,205 14x14 icon wifi-high text.secondary
+346,204 29.5x16 "Wi-Fi" 12/16 500 text.primary
+383.5,204 68x16 "on Home 5G" 12/16 400 text.tertiary
+324,228 532x48 r10 surface.raised @356,252
+336,244 16x16 icon device-mobile text.secondary
+364,235.5 65.5x17 "Galaxy A15" 13/18 400 text.primary
+364,254.5 75x14 "Tiger Shell app" 11/14 400 text.secondary
+800.5,238 45.5x28 r6 surface.hover @823,252
+812.5,244 21.5x16 "Pair" 12/16 400 text.primary
+324,284 532x48 r10 surface.raised @356,308
+336,300 16x16 icon device-mobile text.secondary
+364,291.5 39.5x17 "Pixel 8" 13/18 400 text.primary
+364,310.5 88x14 "KDE Connect app" 11/14 400 text.secondary
+800.5,294 45.5x28 r6 surface.hover @823,308
+812.5,300 21.5x16 "Pair" 12/16 400 text.primary
+
+== R10.8  Bluetooth is off, or missing  [monsoon]
+   Off gets a button. A computer without Bluetooth gets one plain line and no group.
+   picture 900x376, the part that counts 20,20 860x336
+20,20 860x336 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 69.5x16 "Pair a phone" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 280x300 surface.sidebar @37,206
+124,132 72x72 r20 surface.hover @128,168
+140,148 40x40 icon x text.primary
+114,220 92x14 "This desk is called" 11/14 400 text.tertiary
+102.5,238 95x19 "Tanzir’s stick" 15/20 600 text.primary
+203.5,241 14x14 icon note-pencil text.secondary
+70,264 180x16 "Look for this name on the phone." 12/16 400 text.secondary
+324,78 150.5x26 "Pick your phone" 20/26 600 text.primary
+324,125 14x14 icon bluetooth-slash text.secondary
+346,124 55x16 "Bluetooth" 12/16 500 text.primary
+409,124 14.5x16 "off" 12/16 400 text.tertiary
+791.5,118 64.5x28 r6 surface.raised @824,132
+803.5,124 40.5x16 "Turn on" 12/16 400 text.primary
+324,161 14x14 icon wifi-high text.secondary
+346,160 29.5x16 "Wi-Fi" 12/16 500 text.primary
+383.5,160 68x16 "on Home 5G" 12/16 400 text.tertiary
+324,184 532x48 r10 surface.raised @356,208
+336,200 16x16 icon device-mobile text.secondary
+364,191.5 65.5x17 "Galaxy A15" 13/18 400 text.primary
+364,210.5 75x14 "Tiger Shell app" 11/14 400 text.secondary
+800.5,194 45.5x28 r6 surface.hover @823,208
+812.5,200 21.5x16 "Pair" 12/16 400 text.primary
+324,318 266.5x16 "This computer has no Bluetooth. Wi-Fi is enough." 12/16 400 text.tertiary
+
+== R10.9  Compare the code  [monsoon]
+   The 8 characters are 20 px in mono, in fours. The buttons say what is true, not yes and no.
+   picture 900x376, the part that counts 20,20 860x336
+20,20 860x336 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 69.5x16 "Pair a phone" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 280x300 surface.sidebar @37,206
+124,132 72x72 r20 surface.hover @128,168
+140,148 40x40 icon x text.primary
+114,220 92x14 "This desk is called" 11/14 400 text.tertiary
+102.5,238 95x19 "Tanzir’s stick" 15/20 600 text.primary
+203.5,241 14x14 icon note-pencil text.secondary
+70,264 180x16 "Look for this name on the phone." 12/16 400 text.secondary
+324,78 150.5x26 "Pick your phone" 20/26 600 text.primary
+324,118 532x48 r10 surface.raised @356,142
+336,134 16x16 icon device-mobile text.secondary
+364,125.5 65.5x17 "Galaxy A15" 13/18 400 text.primary
+364,144.5 69.5x14 "Asking to pair" 11/14 400 text.secondary
+324,180 532x68 r10 accent.soft @590,188
+340,192 169.5x16 "Does the phone show this too?" 12/16 400 text.secondary
+340,210 108x26 "4F2A 91C7" 20/26 500 mono text.primary
+709,200 39.5x28 r6 surface.raised @729,214
+721,206 15.5x16 "No" 12/16 400 text.primary
+756.5,200 87.5x28 r6 accent.base @800,214
+768.5,206 63.5x16 "They match" 12/16 400 accent.on
+324,262 207x16 "A match means nobody is in between." 12/16 400 text.tertiary
+
+== R10.10  Waiting for the phone  [monsoon]
+   picture 900x306, the part that counts 20,20 860x266
+20,20 860x266 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 69.5x16 "Pair a phone" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 280x230 surface.sidebar @37,171
+124,97 72x72 r20 surface.hover @128,133
+140,113 40x40 icon x text.primary
+114,185 92x14 "This desk is called" 11/14 400 text.tertiary
+102.5,203 95x19 "Tanzir’s stick" 15/20 600 text.primary
+203.5,206 14x14 icon note-pencil text.secondary
+70,229 180x16 "Look for this name on the phone." 12/16 400 text.secondary
+324,78 150.5x26 "Pick your phone" 20/26 600 text.primary
+324,118 532x60 r10 accent.soft @590,125
+340,130 174x17 "Now press Pair on the phone" 13/18 500 text.primary
+340,150 201.5x16 "It waits 30 seconds, then asks again." 12/16 400 text.secondary
+782,134 62x28 r6 surface.raised @813,148
+794,140 38x16 "Cancel" 12/16 400 text.primary
+
+== R10.11  The codes were different  [monsoon]
+   Not an error. The person did the right thing.
+   picture 900x306, the part that counts 20,20 860x266
+20,20 860x266 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 69.5x16 "Pair a phone" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 280x230 surface.sidebar @37,171
+124,97 72x72 r20 surface.hover @128,133
+140,113 40x40 icon x text.primary
+114,185 92x14 "This desk is called" 11/14 400 text.tertiary
+102.5,203 95x19 "Tanzir’s stick" 15/20 600 text.primary
+203.5,206 14x14 icon note-pencil text.secondary
+70,229 180x16 "Look for this name on the phone." 12/16 400 text.secondary
+324,78 181.5x26 "Nothing was paired" 20/26 600 text.primary
+324,118 517x35 "Different codes mean another device answered. Move away from other phones, or use a Wi-Fi you trust, then try again." 13/18 400 text.secondary
+324,168 84.5x28 r6 accent.base @366,182
+336,174 60.5x16 "Look again" 12/16 400 accent.on
+
+== R10.12  The phone said no, or did not answer  [monsoon]
+   picture 900x306, the part that counts 20,20 860x266
+20,20 860x266 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 69.5x16 "Pair a phone" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 280x230 surface.sidebar @37,171
+124,97 72x72 r20 surface.hover @128,133
+140,113 40x40 icon x text.primary
+114,185 92x14 "This desk is called" 11/14 400 text.tertiary
+102.5,203 95x19 "Tanzir’s stick" 15/20 600 text.primary
+203.5,206 14x14 icon note-pencil text.secondary
+70,229 180x16 "Look for this name on the phone." 12/16 400 text.secondary
+324,78 150.5x26 "Pick your phone" 20/26 600 text.primary
+324,118 532x55 r10 surface.raised @356,146
+336,137.5 16x16 icon info state.warn
+362,128 156x17 "Galaxy A15 did not answer" 13/18 400 text.primary
+362,147 219.5x16 "Wake the phone and keep the app open." 12/16 400 text.secondary
+768,131.5 78x28 r6 surface.hover @807,146
+780,137.5 54x16 "Ask again" 12/16 400 text.primary
+
+== R10.13  Paired: choose what it may do  [monsoon]
+   Shown once, with the plain result of each switch. Trackpad and keyboard says what it means, because it is the strongest one.
+   picture 900x468, the part that counts 20,20 860x428
+20,20 860x428 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 69.5x16 "Pair a phone" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 280x392 surface.sidebar @37,252
+124,178 72x72 r20 surface.hover @128,214
+140,194 40x40 icon x text.primary
+114,266 92x14 "This desk is called" 11/14 400 text.tertiary
+102.5,284 95x19 "Tanzir’s stick" 15/20 600 text.primary
+203.5,287 14x14 icon note-pencil text.secondary
+70,310 180x16 "Look for this name on the phone." 12/16 400 text.secondary
+324,82 18x18 icon check state.ok
+350,78 188.5x26 "Galaxy A15 is paired" 20/26 600 text.primary
+324,130 16x16 icon keyboard accent.base
+352,122.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+352,139.5 317.5x14 "Whoever holds the phone can use this desk while it is unlocked" 11/14 400 text.secondary
+826,129 30x18 r9 accent.base @834,138
+840,131 14x14 r7 accent.on @847,138
+324,170 16x16 icon microphone accent.base
+352,162.5 102x16 "Be my microphone" 12/16 400 text.primary
+352,179.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+826,169 30x18 r9 accent.base @834,178
+840,171 14x14 r7 accent.on @847,178
+324,210 16x16 icon copy accent.base
+352,202.5 98x16 "Share what I copy" 12/16 400 text.primary
+352,219.5 52.5x14 "Both ways" 11/14 400 text.secondary
+826,209 30x18 r9 accent.base @834,218
+840,211 14x14 r7 accent.on @847,218
+324,250 16x16 icon folder accent.base
+352,242.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+352,259.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+826,249 30x18 r9 accent.base @834,258
+840,251 14x14 r7 accent.on @847,258
+324,290 16x16 icon bell accent.base
+352,282.5 42x16 "Notices" 12/16 400 text.primary
+352,299.5 52.5x14 "Both ways" 11/14 400 text.secondary
+826,289 30x18 r9 accent.base @834,298
+840,291 14x14 r7 accent.on @847,298
+324,330 16x16 icon lightning accent.base
+352,322.5 95.5x16 "Quick commands" 12/16 400 text.primary
+352,339.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+826,329 30x18 r9 accent.base @834,338
+840,331 14x14 r7 accent.on @847,338
+324,378 179.5x16 "Change these any time in Phone." 12/16 400 text.tertiary
+803,372 53x28 r6 accent.base @830,386
+815,378 29x16 "Done" 12/16 400 accent.on
+
+== R10.14  Loading  [monsoon]
+   Flat tiles in the right number, no shimmer. Shown only after a second.
+   picture 644x300, the part that counts 0,0 644x300
+0,0 644x300 r12 surface.window
+22,22 41x16 "Arrivals" 12/16 400 text.secondary
+79,16 62.5x28 r6 surface.hover @110,30
+91,22 38.5x16 "Photos" 12/16 400 text.primary
+157.5,22 25.5x16 "Files" 12/16 400 text.secondary
+211,22 56x16 "Messages" 12/16 400 text.secondary
+295,22 42x16 "Notices" 12/16 400 text.secondary
+22,58 194x92 r8 surface.raised @119,104
+224,58 194x92 r8 surface.raised @321,104
+426,58 194x92 r8 surface.raised @523,104
+22,164 246.5x16 "Loading 1,204 photos. The newest come first." 12/16 400 text.secondary
+
+== R10.15  The phone is away  [monsoon]
+   The tabs stay. What you drop is kept and sent later.
+   picture 644x300, the part that counts 0,0 644x300
+0,0 644x300 r12 surface.window
+22,22 41x16 "Arrivals" 12/16 400 text.secondary
+79,16 62.5x28 r6 surface.hover @110,30
+91,22 38.5x16 "Photos" 12/16 400 text.primary
+157.5,22 25.5x16 "Files" 12/16 400 text.secondary
+211,22 56x16 "Messages" 12/16 400 text.secondary
+295,22 42x16 "Notices" 12/16 400 text.secondary
+311,83 22x22 icon device-mobile text.tertiary
+233.5,115 177.5x17 "Tanzir’s phone is out of reach" 13/18 500 text.primary
+181,135 282x16 "Last seen at 16:10, over Wi-Fi. It links again by itself." 12/16 400 text.secondary
+280,163 84.5x28 r6 surface.raised @322,177
+292,169 60.5x16 "Look again" 12/16 400 text.primary
+22,230 600x52 r10 surface.raised @58,256
+178,248 16x16 icon export text.secondary
+202,248 263.5x16 "Drop files here. They go when the phone is back." 12/16 400 text.secondary
+
+== R10.16  Files is switched off  [monsoon]
+   Names the switch and turns it on from here.
+   picture 644x300, the part that counts 0,0 644x300
+0,0 644x300 r12 surface.window
+22,22 41x16 "Arrivals" 12/16 400 text.secondary
+91,22 38.5x16 "Photos" 12/16 400 text.secondary
+145.5,16 49.5x28 r6 surface.hover @170,30
+157.5,22 25.5x16 "Files" 12/16 400 text.primary
+211,22 56x16 "Messages" 12/16 400 text.secondary
+295,22 42x16 "Notices" 12/16 400 text.secondary
+311,116 22x22 icon folder text.tertiary
+247.5,148 149.5x17 "Files is off for this phone" 13/18 500 text.primary
+218,168 208.5x16 "Turn it on to browse, send and receive." 12/16 400 text.secondary
+284.5,196 74.5x28 r6 accent.base @322,210
+296.5,202 50.5x16 "Turn it on" 12/16 400 accent.on
+
+== R10.17  The phone has not allowed it  [monsoon]
+   Some permissions live on the phone. Say which screen to look at.
+   picture 644x300, the part that counts 0,0 644x300
+0,0 644x300 r12 surface.window
+22,22 41x16 "Arrivals" 12/16 400 text.secondary
+79,16 62.5x28 r6 surface.hover @110,30
+91,22 38.5x16 "Photos" 12/16 400 text.primary
+157.5,22 25.5x16 "Files" 12/16 400 text.secondary
+211,22 56x16 "Messages" 12/16 400 text.secondary
+295,22 42x16 "Notices" 12/16 400 text.secondary
+311,116 22x22 icon lock-simple text.tertiary
+201,148 242x17 "The phone has not shared its photos yet" 13/18 500 text.primary
+172.5,168 298.5x16 "Open Tiger Shell on the phone. It asks for Photos once." 12/16 400 text.secondary
+273.5,196 97x28 r6 surface.raised @322,210
+285.5,202 73x16 "I have done it" 12/16 400 text.primary
+
+== R10.18  Bluetooth only  [monsoon]
+   Works, but says what is slow before you start.
+   picture 644x300, the part that counts 0,0 644x300
+0,0 644x300 r12 surface.window
+22,22 41x16 "Arrivals" 12/16 400 text.secondary
+79,16 62.5x28 r6 surface.hover @110,30
+91,22 38.5x16 "Photos" 12/16 400 text.primary
+157.5,22 25.5x16 "Files" 12/16 400 text.secondary
+211,22 56x16 "Messages" 12/16 400 text.secondary
+295,22 42x16 "Notices" 12/16 400 text.secondary
+22,58 600x32 r8 surface.raised @586,74
+34,67 14x14 icon bluetooth text.secondary
+58,66 437.5x16 "Linked over Bluetooth only. Photos show small, and 10 MB takes about a minute." 12/16 400 text.secondary
+
+== R10.19  Nothing here  [monsoon]
+   picture 644x300, the part that counts 0,0 644x300
+0,0 644x300 r12 surface.window
+22,22 41x16 "Arrivals" 12/16 400 text.secondary
+91,22 38.5x16 "Photos" 12/16 400 text.secondary
+145.5,16 49.5x28 r6 surface.hover @170,30
+157.5,22 25.5x16 "Files" 12/16 400 text.primary
+211,22 56x16 "Messages" 12/16 400 text.secondary
+295,22 42x16 "Notices" 12/16 400 text.secondary
+311,97 22x22 icon folder text.tertiary
+262.5,129 119.5x17 "This folder is empty" 13/18 500 text.primary
+219,149 206.5x16 "Drop a file here to put it on the phone." 12/16 400 text.secondary
+22,230 600x52 r10 surface.raised @58,256
+127.5,248 16x16 icon export text.secondary
+151.5,248 365.5x16 "Drop files here to send them. Or drag them onto Phone in the dock." 12/16 400 text.secondary
+
+== R10.20  Files held over the window  [monsoon]
+   The whole pane takes the drop. The strip turns accent.soft and counts them.
+   picture 644x300, the part that counts 0,0 644x300
+0,0 644x300 r12 surface.window
+22,22 41x16 "Arrivals" 12/16 400 text.secondary
+79,16 62.5x28 r6 surface.hover @110,30
+91,22 38.5x16 "Photos" 12/16 400 text.primary
+157.5,22 25.5x16 "Files" 12/16 400 text.secondary
+211,22 56x16 "Messages" 12/16 400 text.secondary
+295,22 42x16 "Notices" 12/16 400 text.secondary
+22,230 600x52 r10 accent.soft @58,256
+232,248 16x16 icon export accent.base
+256,248 156x16 "Let go to send 3 files, 24 MB" 12/16 400 text.primary
+
+== R10.21  Every kind of transfer  [monsoon]
+   Moving, waiting, done, failed, stopped. One button each, never two.
+   picture 644x320, the part that counts 0,0 644x320
+0,0 644x320 r12 surface.window
+22,22 41x16 "Arrivals" 12/16 400 text.secondary
+79,16 62.5x28 r6 surface.hover @110,30
+91,22 38.5x16 "Photos" 12/16 400 text.primary
+157.5,22 25.5x16 "Files" 12/16 400 text.secondary
+211,22 56x16 "Messages" 12/16 400 text.secondary
+295,22 42x16 "Notices" 12/16 400 text.secondary
+22,58 600x40 r8 surface.raised @58,63
+32,70 16x16 icon file-text text.secondary
+60,65.5 171.5x16 "router-manual.pdf to the phone" 12/16 400 text.primary
+60,87.5 424x3 r2 line.strong
+60,87.5 258.5x3 r2 accent.base
+496,71 54x14 "11 of 18 MB" 11/14 400 text.secondary
+562,64 50x28 r6 surface.hover @587,78
+574,70 26x16 "Stop" 12/16 400 text.primary
+22,104 600x40 r8 surface.raised @322,109
+32,116 16x16 icon image text.secondary
+60,116 119.5x16 "label.jpg to the phone" 12/16 400 text.primary
+574,117 38x14 "Waiting" 11/14 400 text.secondary
+22,150 600x40 r8 surface.raised @322,155
+32,162 16x16 icon image text.secondary
+60,162 130.5x16 "rack.jpg from the phone" 12/16 400 text.primary
+492.5,163 52.5x14 "Here, 17:31" 11/14 400 state.ok
+557,156 55x28 r6 surface.hover @584,170
+569,162 31x16 "Show" 12/16 400 text.primary
+22,196 600x43 r8 surface.raised @532,218
+32,209.5 16x16 icon file-text text.secondary
+60,202 118x16 "disk.img to the phone" 12/16 400 text.primary
+60,219 259.5x14 "Not enough room on the phone: it needs 4 GB more." 11/14 400 state.stop
+538,203.5 74x28 r6 surface.hover @575,218
+550,209.5 50x16 "Try again" 12/16 400 text.primary
+22,245 600x43 r8 surface.raised @58,250
+32,258.5 16x16 icon file-text text.secondary
+60,251 137.5x16 "notes.md from the phone" 12/16 400 text.primary
+60,268 269.5x14 "The link dropped. It carries on when the phone is near." 11/14 400 state.warn
+
+== R10.22  Away  [monsoon]
+   Dimmed, with the switches still readable.
+   picture 310x624, the part that counts 0,0 310x624
+0,0 272x624 surface.sidebar @16,312
+111.5,49 49x26 "17:46" 20/24 600 #ffffff
+109.5,74 53x14 "Sat 19 Dec" 11/14 400 #ffffff
+84,20 104x216 #080c10 55% @136,128
+91,248 90x17 "Tanzir’s phone" 13/18 600 text.primary
+84,274 6x6 r3 text.tertiary
+96,269 92.5x16 "Away since 16:10" 12/16 400 text.primary
+83,287 106.5x14 "It links again by itself" 11/14 400 text.secondary
+20,325 16x16 icon keyboard text.tertiary
+48,317.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+48,334.5 91.5x14 "Controls this desk" 11/14 400 text.secondary
+222,324 30x18 r9 accent.base @230,333
+236,326 14x14 r7 accent.on @243,333
+20,365 16x16 icon microphone text.tertiary
+48,357.5 102x16 "Be my microphone" 12/16 400 text.primary
+48,374.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+222,364 30x18 r9 accent.base @230,373
+236,366 14x14 r7 accent.on @243,373
+20,405 16x16 icon copy text.tertiary
+48,397.5 98x16 "Share what I copy" 12/16 400 text.primary
+48,414.5 52.5x14 "Both ways" 11/14 400 text.secondary
+222,404 30x18 r9 accent.base @230,413
+236,406 14x14 r7 accent.on @243,413
+20,445 16x16 icon folder text.tertiary
+48,437.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+48,454.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+222,444 30x18 r9 accent.base @230,453
+236,446 14x14 r7 accent.on @243,453
+20,485 16x16 icon bell text.tertiary
+48,477.5 42x16 "Notices" 12/16 400 text.primary
+48,494.5 52.5x14 "Both ways" 11/14 400 text.secondary
+222,484 30x18 r9 accent.base @230,493
+236,486 14x14 r7 accent.on @243,493
+20,525 16x16 icon lightning text.tertiary
+48,517.5 95.5x16 "Quick commands" 12/16 400 text.primary
+48,534.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+222,524 30x18 r9 accent.base @230,533
+236,526 14x14 r7 accent.on @243,533
+20,580 59x28 r6 surface.raised @50,594
+32,586 35x16 "Ring it" 12/16 400 text.tertiary
+91,586 35.5x16 "Forget" 12/16 400 accent.base
+
+== R10.23  Phone battery low  [monsoon]
+   picture 310x624, the part that counts 0,0 310x624
+0,0 272x624 surface.sidebar @16,312
+111.5,49 49x26 "17:46" 20/24 600 #ffffff
+109.5,74 53x14 "Sat 19 Dec" 11/14 400 #ffffff
+91,248 90x17 "Tanzir’s phone" 13/18 600 text.primary
+106,274 6x6 r3 state.warn
+118,269 48x16 "Near, 9%" 12/16 400 text.primary
+77.5,287 117x14 "Charge the phone soon" 11/14 400 text.secondary
+20,325 16x16 icon keyboard accent.base
+48,317.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+48,334.5 91.5x14 "Controls this desk" 11/14 400 text.secondary
+222,324 30x18 r9 accent.base @230,333
+236,326 14x14 r7 accent.on @243,333
+20,365 16x16 icon microphone accent.base
+48,357.5 102x16 "Be my microphone" 12/16 400 text.primary
+48,374.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+222,364 30x18 r9 accent.base @230,373
+236,366 14x14 r7 accent.on @243,373
+20,405 16x16 icon copy accent.base
+48,397.5 98x16 "Share what I copy" 12/16 400 text.primary
+48,414.5 52.5x14 "Both ways" 11/14 400 text.secondary
+222,404 30x18 r9 accent.base @230,413
+236,406 14x14 r7 accent.on @243,413
+20,445 16x16 icon folder accent.base
+48,437.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+48,454.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+222,444 30x18 r9 accent.base @230,453
+236,446 14x14 r7 accent.on @243,453
+20,485 16x16 icon bell accent.base
+48,477.5 42x16 "Notices" 12/16 400 text.primary
+48,494.5 52.5x14 "Both ways" 11/14 400 text.secondary
+222,484 30x18 r9 accent.base @230,493
+236,486 14x14 r7 accent.on @243,493
+20,525 16x16 icon lightning accent.base
+48,517.5 95.5x16 "Quick commands" 12/16 400 text.primary
+48,534.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+222,524 30x18 r9 accent.base @230,533
+236,526 14x14 r7 accent.on @243,533
+20,580 59x28 r6 surface.hover @50,594
+32,586 35x16 "Ring it" 12/16 400 text.primary
+91,586 35.5x16 "Forget" 12/16 400 accent.base
+
+== R10.24  More than one phone  [monsoon]
+   The name becomes a menu. One is the main phone.
+   picture 310x624, the part that counts 0,0 310x624
+0,0 272x624 surface.sidebar @136,312
+111.5,49 49x26 "17:46" 20/24 600 #ffffff
+109.5,74 53x14 "Sat 19 Dec" 11/14 400 #ffffff
+78.5,248 115x26 r6 surface.hover @85,251
+86.5,253 81x16 "Tanzir’s phone" 12/16 500 text.primary
+173.5,255 12x12 icon caret-down text.secondary
+102,282 6x6 r3 state.ok
+114,277 55.5x16 "Near, 82%" 12/16 400 text.primary
+55.5,295 160.5x14 "Linked over Bluetooth and Wi-Fi" 11/14 400 text.secondary
+20,333 16x16 icon keyboard accent.base
+48,325.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+48,342.5 91.5x14 "Controls this desk" 11/14 400 text.secondary
+222,332 30x18 r9 accent.base @230,341
+236,334 14x14 r7 accent.on @243,341
+20,373 16x16 icon microphone accent.base
+48,365.5 102x16 "Be my microphone" 12/16 400 text.primary
+48,382.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+222,372 30x18 r9 accent.base @230,381
+236,374 14x14 r7 accent.on @243,381
+20,413 16x16 icon copy accent.base
+48,405.5 98x16 "Share what I copy" 12/16 400 text.primary
+48,422.5 52.5x14 "Both ways" 11/14 400 text.secondary
+222,412 30x18 r9 accent.base @230,421
+236,414 14x14 r7 accent.on @243,421
+20,453 16x16 icon folder accent.base
+48,445.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+48,462.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+222,452 30x18 r9 accent.base @230,461
+236,454 14x14 r7 accent.on @243,461
+20,493 16x16 icon bell accent.base
+48,485.5 42x16 "Notices" 12/16 400 text.primary
+48,502.5 52.5x14 "Both ways" 11/14 400 text.secondary
+222,492 30x18 r9 accent.base @230,501
+236,494 14x14 r7 accent.on @243,501
+20,533 16x16 icon lightning accent.base
+48,525.5 95.5x16 "Quick commands" 12/16 400 text.primary
+48,542.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+222,532 30x18 r9 accent.base @230,541
+236,534 14x14 r7 accent.on @243,541
+20,580 152.5x28 r6 surface.hover @96,594
+32,586 128.5x16 "Make it the main phone" 12/16 400 text.primary
+184.5,586 35.5x16 "Forget" 12/16 400 accent.base
+
+== R10.25  Forgetting it  [monsoon]
+   In place of the buttons.
+   picture 310x624, the part that counts 0,0 310x624
+0,0 272x624 surface.sidebar @16,312
+111.5,49 49x26 "17:46" 20/24 600 #ffffff
+109.5,74 53x14 "Sat 19 Dec" 11/14 400 #ffffff
+91,236 90x17 "Tanzir’s phone" 13/18 600 text.primary
+102,262 6x6 r3 state.ok
+114,257 55.5x16 "Near, 82%" 12/16 400 text.primary
+55.5,275 160.5x14 "Linked over Bluetooth and Wi-Fi" 11/14 400 text.secondary
+20,313 16x16 icon keyboard accent.base
+48,305.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+48,322.5 91.5x14 "Controls this desk" 11/14 400 text.secondary
+222,312 30x18 r9 accent.base @230,321
+236,314 14x14 r7 accent.on @243,321
+20,353 16x16 icon microphone accent.base
+48,345.5 102x16 "Be my microphone" 12/16 400 text.primary
+48,362.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+222,352 30x18 r9 accent.base @230,361
+236,354 14x14 r7 accent.on @243,361
+20,393 16x16 icon copy accent.base
+48,385.5 98x16 "Share what I copy" 12/16 400 text.primary
+48,402.5 52.5x14 "Both ways" 11/14 400 text.secondary
+222,392 30x18 r9 accent.base @230,401
+236,394 14x14 r7 accent.on @243,401
+20,433 16x16 icon folder accent.base
+48,425.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+48,442.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+222,432 30x18 r9 accent.base @230,441
+236,434 14x14 r7 accent.on @243,441
+20,473 16x16 icon bell accent.base
+48,465.5 42x16 "Notices" 12/16 400 text.primary
+48,482.5 52.5x14 "Both ways" 11/14 400 text.secondary
+222,472 30x18 r9 accent.base @230,481
+236,474 14x14 r7 accent.on @243,481
+20,513 16x16 icon lightning accent.base
+48,505.5 95.5x16 "Quick commands" 12/16 400 text.primary
+48,522.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+222,512 30x18 r9 accent.base @230,521
+236,514 14x14 r7 accent.on @243,521
+20,541 216x32 "Forget this phone? You can pair it again later." 12/16 400 text.primary
+20,581 59.5x28 r6 surface.hover @50,595
+32,587 35.5x16 "Forget" 12/16 400 state.stop
+85.5,581 51.5x28 r6 surface.hover @111,595
+97.5,587 27.5x16 "Keep" 12/16 400 text.primary
+
+== R10.26  Padma  [padma]
+   picture 310x624, the part that counts 0,0 310x624
+0,0 272x624 surface.sidebar @16,312
+111.5,49 49x26 "17:46" 20/24 600 accent.on
+109.5,74 53x14 "Sat 19 Dec" 11/14 400 accent.on
+91,248 90x17 "Tanzir’s phone" 13/18 600 text.primary
+102,274 6x6 r3 state.ok
+114,269 55.5x16 "Near, 82%" 12/16 400 text.primary
+55.5,287 160.5x14 "Linked over Bluetooth and Wi-Fi" 11/14 400 text.secondary
+20,325 16x16 icon keyboard accent.base
+48,317.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+48,334.5 91.5x14 "Controls this desk" 11/14 400 text.secondary
+222,324 30x18 r9 accent.base @230,333
+236,326 14x14 r7 surface.window @243,333
+20,365 16x16 icon microphone accent.base
+48,357.5 102x16 "Be my microphone" 12/16 400 text.primary
+48,374.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+222,364 30x18 r9 accent.base @230,373
+236,366 14x14 r7 surface.window @243,373
+20,405 16x16 icon copy accent.base
+48,397.5 98x16 "Share what I copy" 12/16 400 text.primary
+48,414.5 52.5x14 "Both ways" 11/14 400 text.secondary
+222,404 30x18 r9 accent.base @230,413
+236,406 14x14 r7 surface.window @243,413
+20,445 16x16 icon folder accent.base
+48,437.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+48,454.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+222,444 30x18 r9 accent.base @230,453
+236,446 14x14 r7 surface.window @243,453
+20,485 16x16 icon bell accent.base
+48,477.5 42x16 "Notices" 12/16 400 text.primary
+48,494.5 52.5x14 "Both ways" 11/14 400 text.secondary
+222,484 30x18 r9 accent.base @230,493
+236,486 14x14 r7 surface.window @243,493
+20,525 16x16 icon lightning accent.base
+48,517.5 95.5x16 "Quick commands" 12/16 400 text.primary
+48,534.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+222,524 30x18 r9 accent.base @230,533
+236,526 14x14 r7 surface.window @243,533
+20,580 59x28 r6 surface.hover @50,594
+32,586 35x16 "Ring it" 12/16 400 text.primary
+91,586 35.5x16 "Forget" 12/16 400 accent.base

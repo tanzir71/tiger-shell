@@ -1,0 +1,336 @@
+R21 The phone’s side
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R21.1  Nothing found  [monsoon]
+   After 30 seconds. The three reasons match the desk’s own page, in the same order.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 107.5x22 "Find my desk" 17/22 600 text.primary
+20,93.5 7x7 r4 text.tertiary @23,97
+34,89 169x16 "Looked on Bluetooth and Wi-Fi" 12/16 400 text.secondary
+16,119 358x87 r18 surface.raised @195,163
+34,137 97x22 "No desk yet" 17/23 600 text.primary
+34,169 236x18 "Is the desk awake, with Phone open?" 14/20 400 text.secondary
+16,216 358x60 r14 surface.raised @195,223
+32,236 20x20 icon wifi-high accent.base
+66,227.5 83x18 "Same Wi-Fi?" 14/19 500 text.primary
+66,248.5 250x16 "Hotel and cafe Wi-Fi often keep devices apart" 12/16 400 text.secondary
+16,286 358x60 r14 surface.raised @195,293
+32,306 20x20 icon device-mobile accent.base
+66,297.5 162x18 "Use this phone’s hotspot" 14/19 500 text.primary
+66,318.5 113.5x16 "Join it from the desk" 12/16 400 text.secondary
+16,356 358x60 r14 surface.raised @195,363
+32,376 20x20 icon bluetooth accent.base
+66,367.5 92.5x18 "Use Bluetooth" 14/19 500 text.primary
+66,388.5 155.5x16 "Works with no network at all" 12/16 400 text.secondary
+16,722 358x48 r12 accent.base @37,746
+159,737 72x18 "Look again" 14/20 500 accent.on
+16,780 358x48 r12 surface.raised @37,804
+139.5,795 110.5x18 "Enter an address" 14/20 500 text.primary
+
+== R21.2  Compare the code  [monsoon]
+   The same 8 characters, in fours, at the same moment as the desk.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 107.5x22 "Find my desk" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 76x16 "Asking to pair" 12/16 400 text.secondary
+16,119 358x157 r18 surface.raised @20,198
+173,145 44x44 icon x text.primary
+141,205 107.5x22 "Tanzir’s stick" 17/23 600 text.primary
+160,234 70x16 "On Home 5G" 12/16 400 text.secondary
+16,286 358x98 r18 accent.soft @37,335
+114,306 162x16 "Does the desk show this too?" 12/16 400 text.secondary
+119.5,328 151x36 "4F2A 91C7" 28/36 500 mono text.primary
+16,722 358x48 r12 accent.base @37,746
+157,737 75.5x18 "They match" 14/20 500 accent.on
+16,780 358x48 r12 surface.raised @37,804
+185.5,795 18.5x18 "No" 14/20 500 text.primary
+
+== R21.3  The codes were different  [monsoon]
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 107.5x22 "Find my desk" 17/22 600 text.primary
+16,100 358x127 r18 surface.raised @195,212
+34,118 157.5x22 "Nothing was paired" 17/23 600 text.primary
+34,150 308.5x58 "Different codes mean another device answered. Move away from other computers, or use a Wi-Fi you trust." 14/20 400 text.secondary
+16,780 358x48 r12 accent.base @37,804
+159,795 72x18 "Look again" 14/20 500 accent.on
+
+== R21.4  Out of reach  [monsoon]
+   The last tab stays. What you send waits, and says so.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 75.5x22 "Trackpad" 17/22 600 text.primary
+20,93.5 7x7 r4 text.tertiary @23,97
+34,89 92.5x16 "Away since 16:10" 12/16 400 text.secondary
+16,119 358x330 r18 surface.raised @37,284
+182,238.5 26x26 icon monitor text.tertiary
+95,280.5 200.5x22 "Your desk is out of reach" 17/23 600 text.primary
+66,310.5 258x18 "Last seen at 16:10. It links again by itself." 14/20 400 text.secondary
+16,459 358x60 r14 surface.raised @195,466
+32,479 20x20 icon file-text text.secondary
+66,470.5 116x18 "2 files are waiting" 14/19 500 text.primary
+66,491.5 169x16 "They go when the desk is back" 12/16 400 text.secondary
+346,482 14x14 icon caret-right text.tertiary
+16,700 358x48 r12 surface.raised @37,724
+159,715 72x18 "Look again" 14/20 500 text.primary
+0,764 390x80 surface.sidebar @195,774
+46.5,779.5 20x20 icon squares-four text.secondary
+41.5,804.5 29.5x14 "Home" 11/14 400 text.secondary
+139,779.5 20x20 icon corners-out accent.base
+125.5,804.5 46.5x14 "Trackpad" 11/14 400 accent.base
+231.5,779.5 20x20 icon keyboard text.secondary
+229.5,804.5 24x14 "Type" 11/14 400 text.secondary
+324,779.5 20x20 icon arrows-clockwise text.secondary
+322,804.5 23.5x14 "Files" 11/14 400 text.secondary
+
+== R21.5  Bluetooth only  [monsoon]
+   Trackpad and typing are as quick as ever. Files say what it costs before you send.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 38.5x22 "Files" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 82.5x16 "Over Bluetooth" 12/16 400 text.secondary
+16,119 358x60 r14 surface.raised @195,126
+32,139 20x20 icon image accent.base
+66,130.5 53x18 "rack.jpg" 14/19 500 text.primary
+66,151.5 222.5x16 "3.1 MB, about 20 seconds over Bluetooth" 12/16 400 text.secondary
+307.5,135 52.5x28 r6 surface.hover @334,149
+319.5,141 28.5x16 "Send" 12/16 400 text.primary
+16,189 358x73 r14 surface.raised @37,198
+32,215.5 20x20 icon file-text text.secondary
+66,199 54.5x18 "disk.img" 14/19 500 text.primary
+66,220 218x32 "4.1 GB. Too large for Bluetooth. Waits for Wi-Fi." 12/16 400 text.secondary
+319,217.5 41.5x16 "Waiting" 12/16 400 text.secondary
+16,700 358x48 r12 accent.base @37,724
+141.5,715 106.5x18 "Send something" 14/20 500 accent.on
+0,764 390x80 surface.sidebar @195,774
+46.5,779.5 20x20 icon squares-four text.secondary
+41.5,804.5 29.5x14 "Home" 11/14 400 text.secondary
+139,779.5 20x20 icon corners-out text.secondary
+125.5,804.5 46.5x14 "Trackpad" 11/14 400 text.secondary
+231.5,779.5 20x20 icon keyboard text.secondary
+229.5,804.5 24x14 "Type" 11/14 400 text.secondary
+324,779.5 20x20 icon arrows-clockwise accent.base
+322,804.5 23.5x14 "Files" 11/14 400 accent.base
+
+== R21.6  The desk is locked  [monsoon]
+   The trackpad waits. Unlocking from the phone is a later idea, so it is not offered.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 75.5x22 "Trackpad" 17/22 600 text.primary
+20,93.5 7x7 r4 state.warn @23,97
+34,89 68x16 "Near, locked" 12/16 400 text.secondary
+16,119 358x330 r18 surface.raised @37,284
+182,228.5 26x26 icon lock-simple text.secondary
+120,270.5 150.5x22 "The desk is locked" 17/23 600 text.primary
+48,300.5 294.5x38 "Unlock it there. The trackpad and typing come back by themselves." 14/20 400 text.secondary
+16,459 358x60 r14 surface.raised @195,466
+32,479 20x20 icon bell text.secondary
+66,470.5 60.5x18 "2 notices" 14/19 500 text.primary
+66,491.5 154x16 "You can still read these here" 12/16 400 text.secondary
+346,482 14x14 icon caret-right text.tertiary
+0,764 390x80 surface.sidebar @195,774
+46.5,779.5 20x20 icon squares-four text.secondary
+41.5,804.5 29.5x14 "Home" 11/14 400 text.secondary
+139,779.5 20x20 icon corners-out accent.base
+125.5,804.5 46.5x14 "Trackpad" 11/14 400 accent.base
+231.5,779.5 20x20 icon keyboard text.secondary
+229.5,804.5 24x14 "Type" 11/14 400 text.secondary
+324,779.5 20x20 icon arrows-clockwise text.secondary
+322,804.5 23.5x14 "Files" 11/14 400 text.secondary
+
+== R21.7  Asking, with the reason first  [monsoon]
+   Our own page before Android’s question. One permission at a time, only when it is needed.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 57x22 "Photos" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 58.5x16 "Near, 8 ms" 12/16 400 text.secondary
+180,355 30x30 icon image accent.base
+65.5,405 259x22 "Let the desk show your photos?" 17/23 600 text.primary
+51.5,437 287x38 "You can browse them on the desk. Nothing is copied until you choose it." 14/20 400 text.secondary
+16,722 358x48 r12 accent.base @37,746
+165.5,737 59x18 "Continue" 14/20 500 accent.on
+16,780 358x48 r12 surface.raised @37,804
+167.5,795 55x18 "Not now" 14/20 500 text.primary
+
+== R21.8  Said no before  [monsoon]
+   Android will not ask twice. The button goes to the right settings page.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 57x22 "Photos" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 58.5x16 "Near, 8 ms" 12/16 400 text.secondary
+180,355 30x30 icon lock-simple text.tertiary
+79,405 232.5x22 "Photos are off for Tiger Shell" 17/23 600 text.primary
+42,437 306x38 "Open settings, choose Permissions, then Photos and videos." 14/20 400 text.secondary
+16,722 358x48 r12 accent.base @37,746
+149.5,737 91x18 "Open settings" 14/20 500 accent.on
+16,780 358x48 r12 surface.raised @37,804
+159,795 72.5x18 "Leave it off" 14/20 500 text.primary
+
+== R21.9  This phone may stop the link  [monsoon]
+   For phones that close apps to save battery. Shown after it has happened once, not before.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 69x22 "My desk" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 77x16 "Near, on Wi-Fi" 12/16 400 text.secondary
+16,119 358x180 r18 surface.raised @20,209
+34,137 310x45 "The link stopped while the screen was off" 17/23 600 text.primary
+34,192 308.5x38 "This phone closes apps to save battery. Let Tiger Shell run, and the link stays." 14/20 400 text.secondary
+34,245 155.5x36 r8 accent.base @112,263
+48,254 127.5x17 "Open battery settings" 13/16 400 accent.on
+197.5,245 78x36 r8 surface.hover @237,263
+211.5,254 50x17 "Not now" 13/16 400 text.primary
+16,309 358x60 r14 surface.raised @195,316
+32,329 20x20 icon corners-out accent.base
+66,320.5 60.5x18 "Trackpad" 14/19 500 text.primary
+66,341.5 34.5x16 "Ready" 12/16 400 text.secondary
+16,379 358x60 r14 surface.raised @195,386
+32,399 20x20 icon keyboard accent.base
+66,390.5 31x18 "Type" 14/19 500 text.primary
+66,411.5 131x16 "Into Slate, Router report" 12/16 400 text.secondary
+16,449 358x60 r14 surface.raised @195,456
+32,469 20x20 icon arrows-clockwise accent.base
+66,460.5 31x18 "Files" 14/19 500 text.primary
+66,481.5 41.5x16 "3 today" 12/16 400 text.secondary
+0,764 390x80 surface.sidebar @195,774
+46.5,779.5 20x20 icon squares-four accent.base
+41.5,804.5 29.5x14 "Home" 11/14 400 accent.base
+139,779.5 20x20 icon corners-out text.secondary
+125.5,804.5 46.5x14 "Trackpad" 11/14 400 text.secondary
+231.5,779.5 20x20 icon keyboard text.secondary
+229.5,804.5 24x14 "Type" 11/14 400 text.secondary
+324,779.5 20x20 icon arrows-clockwise text.secondary
+322,804.5 23.5x14 "Files" 11/14 400 text.secondary
+
+== R21.10  Every kind of transfer  [monsoon]
+   The same five words as the desk: the size, Waiting, On both, the reason, and Try again.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 38.5x22 "Files" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 111x16 "Over Wi-Fi, 42 MB/s" 12/16 400 text.secondary
+16,119 358x68 r14 surface.raised @37,127
+32,143 20x20 icon file-text text.secondary
+66,129 118.5x18 "router-manual.pdf" 14/19 500 text.primary
+66,156 230x3 r2 line.strong
+66,156 140.5x3 r2 accent.base
+66,161 59x16 "11 of 18 MB" 12/16 400 text.secondary
+310,139 50x28 r6 surface.hover @335,153
+322,145 26x16 "Stop" 12/16 400 text.primary
+16,197 358x60 r14 surface.raised @195,204
+32,217 20x20 icon image text.secondary
+66,208.5 53x18 "rack.jpg" 14/19 500 text.primary
+66,229.5 136.5x16 "Same fingerprint on both" 12/16 400 text.secondary
+316,219 44x16 "On both" 12/16 400 state.ok
+16,267 358x60 r14 surface.raised @195,274
+32,287 20x20 icon file-text text.secondary
+66,278.5 54.5x18 "disk.img" 14/19 500 text.primary
+66,299.5 162.5x16 "Not enough room on the desk" 12/16 400 state.stop
+286,283 74x28 r6 surface.hover @323,297
+298,289 50x16 "Try again" 12/16 400 text.primary
+16,337 358x60 r14 surface.raised @195,344
+32,357 20x20 icon file-text text.secondary
+66,348.5 60.5x18 "notes.md" 14/19 500 text.primary
+66,369.5 210x16 "The link dropped. It carries on by itself." 12/16 400 state.warn
+16,700 358x48 r12 accent.base @37,724
+141.5,715 106.5x18 "Send something" 14/20 500 accent.on
+0,764 390x80 surface.sidebar @195,774
+46.5,779.5 20x20 icon squares-four text.secondary
+41.5,804.5 29.5x14 "Home" 11/14 400 text.secondary
+139,779.5 20x20 icon corners-out text.secondary
+125.5,804.5 46.5x14 "Trackpad" 11/14 400 text.secondary
+231.5,779.5 20x20 icon keyboard text.secondary
+229.5,804.5 24x14 "Type" 11/14 400 text.secondary
+324,779.5 20x20 icon arrows-clockwise accent.base
+322,804.5 23.5x14 "Files" 11/14 400 accent.base
+
+== R21.11  Nothing heard  [monsoon]
+   The words you have are never lost. A short silence is not an error.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 52x22 "Speak" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 131x16 "Into Slate, Router report" 12/16 400 text.secondary
+16,119 358x250 r18 surface.raised @20,244
+34,139 172.5x22 "তারপর আবার নেটওয়ার্কটা" 16/26 400 bangla text.primary
+34,319 295.5x32 "Nothing heard the last time. Hold the button while you speak." 12/16 400 state.warn
+153,545.5 84x84 r42 state.record @158,588
+180,572.5 30x30 icon microphone #ffffff
+163,645.5 64x16 "Hold to talk" 12/16 400 text.secondary
+
+== R21.12  Padma  [padma]
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 38.5x22 "Files" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 111x16 "Over Wi-Fi, 42 MB/s" 12/16 400 text.secondary
+16,119 358x68 r14 surface.raised @37,127
+32,143 20x20 icon file-text text.secondary
+66,129 118.5x18 "router-manual.pdf" 14/19 500 text.primary
+66,156 230x3 r2 line.strong
+66,156 140.5x3 r2 accent.base
+66,161 59x16 "11 of 18 MB" 12/16 400 text.secondary
+310,139 50x28 r6 surface.hover @335,153
+322,145 26x16 "Stop" 12/16 400 text.primary
+16,197 358x60 r14 surface.raised @195,204
+32,217 20x20 icon image text.secondary
+66,208.5 53x18 "rack.jpg" 14/19 500 text.primary
+66,229.5 136.5x16 "Same fingerprint on both" 12/16 400 text.secondary
+316,219 44x16 "On both" 12/16 400 code.value
+16,267 358x60 r14 surface.raised @195,274
+32,287 20x20 icon image text.secondary
+66,278.5 56.5x18 "label.jpg" 14/19 500 text.primary
+66,299.5 91.5x16 "Waiting for Wi-Fi" 12/16 400 text.secondary
+16,700 358x48 r12 accent.base @37,724
+141.5,715 106.5x18 "Send something" 14/20 500 accent.on
+0,764 390x80 surface.sidebar @195,774
+46.5,779.5 20x20 icon squares-four text.secondary
+41.5,804.5 29.5x14 "Home" 11/14 400 text.secondary
+139,779.5 20x20 icon corners-out text.secondary
+125.5,804.5 46.5x14 "Trackpad" 11/14 400 text.secondary
+231.5,779.5 20x20 icon keyboard text.secondary
+229.5,804.5 24x14 "Type" 11/14 400 text.secondary
+324,779.5 20x20 icon arrows-clockwise accent.base
+322,804.5 23.5x14 "Files" 11/14 400 accent.base

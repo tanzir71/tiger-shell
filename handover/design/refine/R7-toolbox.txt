@@ -1,0 +1,889 @@
+R7 Toolbox
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R7.1  With some progress  [monsoon]
+   The right column shows what you know, not the same six tools again. Recipes and Practice sites stay in the sidebar: they are places, and places should be easy to find.
+   picture 1312x736, the part that counts 66,22 1180x690
+66,22 1180x690 r12 surface.window shadow
+66,22 1180x36 surface.sidebar @656,40
+80,32 44x16 "Toolbox" 12/16 500 text.primary
+1162,34 12x12 icon minus text.secondary
+1190,34 12x12 icon square text.secondary
+1218,34 12x12 icon x text.secondary
+66,58 216x654 surface.sidebar @70,385
+74,66 200x30 r6 surface.hover @174,81
+84,73 16x16 icon book-open text.primary
+110,72 33.5x17 "Learn" 13/18 400 text.primary
+84,103 16x16 icon magnifying-glass text.secondary
+110,102 62.5x17 "Find a tool" 13/18 400 text.secondary
+84,133 16x16 icon cards-three text.secondary
+110,132 47.5x17 "Recipes" 13/18 400 text.secondary
+251,134 13x14 "24" 11/14 400 text.tertiary
+84,163 16x16 icon flask text.secondary
+110,162 80x17 "Practice sites" 13/18 400 text.secondary
+257,164 7x14 "2" 11/14 400 text.tertiary
+84,200 31.5x14 "By job" 11/14 400 text.tertiary
+84,223 126.5x16 "Look around a network" 12/16 400 text.secondary
+250.5,224 13.5x14 "64" 11/14 400 text.tertiary
+84,249 82.5x16 "Test a web app" 12/16 400 text.secondary
+250.5,250 13.5x14 "82" 11/14 400 text.tertiary
+84,275 145.5x16 "Crack or check passwords" 12/16 400 text.secondary
+250.5,276 13.5x14 "49" 11/14 400 text.tertiary
+84,301 87.5x16 "Work with Wi-Fi" 12/16 400 text.secondary
+250.5,302 13.5x14 "23" 11/14 400 text.tertiary
+84,327 70x16 "Watch traffic" 12/16 400 text.secondary
+252,328 12.5x14 "27" 11/14 400 text.tertiary
+84,353 120x16 "Check for weak spots" 12/16 400 text.secondary
+250.5,354 13.5x14 "42" 11/14 400 text.tertiary
+84,379 136.5x16 "Prove a weak spot is real" 12/16 400 text.secondary
+252.5,380 11.5x14 "10" 11/14 400 text.tertiary
+84,405 105.5x16 "See how far it goes" 12/16 400 text.secondary
+250.5,406 13.5x14 "33" 11/14 400 text.tertiary
+84,431 124x16 "Find what was deleted" 12/16 400 text.secondary
+248.5,432 15.5x14 "101" 11/14 400 text.tertiary
+84,457 112.5x16 "Take programs apart" 12/16 400 text.secondary
+250.5,458 13.5x14 "22" 11/14 400 text.tertiary
+84,483 82.5x16 "Test databases" 12/16 400 text.secondary
+252.5,484 11.5x14 "10" 11/14 400 text.tertiary
+84,509 143x16 "Bluetooth, radio and cards" 12/16 400 text.secondary
+253.5,510 11x14 "19" 11/14 400 text.tertiary
+84,535 108.5x16 "Test phone systems" 12/16 400 text.secondary
+253.5,536 10.5x14 "18" 11/14 400 text.tertiary
+84,561 140x16 "Hide and find hidden data" 12/16 400 text.secondary
+258,562 6x14 "7" 11/14 400 text.tertiary
+84,587 56x16 "Write it up" 12/16 400 text.secondary
+258,588 6x14 "7" 11/14 400 text.tertiary
+84,667 144x16 "Everything is on this stick" 12/16 500 text.primary
+84,684 120.5x14 "396 tools. Works offline." 11/14 400 text.secondary
+306,80 231.5x26 "What do you want to do?" 20/26 600 text.primary
+306,122 664x38 r10 surface.raised @638,127
+318,134 14x14 icon magnifying-glass text.secondary
+340,132 199x17 "Find pages my site doesn’t link to" 13/18 400 text.tertiary
+871.5,134 87x14 "Plain words work" 11/14 400 text.tertiary
+306,176 664x79 r12 accent.soft @638,185
+322,190 172x16 "Carry on: Web apps, step 3 of 8" 12/16 400 text.secondary
+322,208 198.5x19 "Find pages it doesn’t link to" 15/20 600 text.primary
+322,238 525x3 r2 line.strong
+322,238 147x3 r2 accent.base
+863,201.5 91x28 r6 accent.base @909,216
+875,207.5 67x16 "Open step 3" 12/16 400 accent.on
+306,271 167.5x19 "Good next tools for you" 15/20 600 text.primary
+723,278.5 5x5 r3 accent.base
+732,278.5 5x5 r3 line.strong
+741,278.5 5x5 r3 line.strong
+752,274 40.5x14 "Starting" 11/14 400 text.secondary
+806.5,278.5 5x5 r3 accent.base
+815.5,278.5 5x5 r3 accent.base
+824.5,278.5 5x5 r3 line.strong
+835.5,274 41.5x14 "Working" 11/14 400 text.secondary
+891,278.5 5x5 r3 accent.base
+900,278.5 5x5 r3 accent.base
+909,278.5 5x5 r3 accent.base
+920,274 50x14 "Advanced" 11/14 400 text.secondary
+306,307 213x100 r12 surface.raised @310,357
+318,319 22x17 "ffuf" 13/18 500 text.primary
+484,325.5 5x5 r3 accent.base
+493,325.5 5x5 r3 line.strong
+502,325.5 5x5 r3 line.strong
+318,341 180x16 "Finds pages a site doesn’t link to" 12/16 400 text.secondary
+318,381 66x14 "Used 2 times" 11/14 400 state.ok
+529,307 213x100 r12 surface.raised @636,377
+541,319 63.5x17 "Burp Suite" 13/18 500 text.primary
+707,325.5 5x5 r3 accent.base
+716,325.5 5x5 r3 accent.base
+725,325.5 5x5 r3 line.strong
+541,341 174.5x32 "Stops a web request so you can change it" 12/16 400 text.secondary
+541,381 57x14 "New to you" 11/14 400 text.tertiary
+752,307 213x100 r12 surface.raised @756,357
+764,319 62x17 "Wireshark" 13/18 500 text.primary
+930,325.5 5x5 r3 accent.base
+939,325.5 5x5 r3 accent.base
+948,325.5 5x5 r3 line.strong
+764,341 170x16 "Reads traffic, packet by packet" 12/16 400 text.secondary
+764,381 66.5x14 "Used 5 times" 11/14 400 state.ok
+306,417 213x100 r12 surface.raised @310,467
+318,429 38.5x17 "Nuclei" 13/18 500 text.primary
+484,435.5 5x5 r3 accent.base
+493,435.5 5x5 r3 accent.base
+502,435.5 5x5 r3 line.strong
+318,451 186x16 "Checks a site for known problems" 12/16 400 text.secondary
+318,491 57x14 "New to you" 11/14 400 text.tertiary
+529,417 213x100 r12 surface.raised @533,467
+541,429 45x17 "sqlmap" 13/18 500 text.primary
+707,435.5 5x5 r3 accent.base
+716,435.5 5x5 r3 accent.base
+725,435.5 5x5 r3 line.strong
+541,451 171.5x16 "Tests a form for database leaks" 12/16 400 text.secondary
+541,491 57x14 "New to you" 11/14 400 text.tertiary
+752,417 213x100 r12 surface.raised @859,487
+764,429 40x17 "Ghidra" 13/18 500 text.primary
+930,435.5 5x5 r3 accent.base
+939,435.5 5x5 r3 accent.base
+948,435.5 5x5 r3 accent.base
+764,451 142.5x32 "Turns a program back into readable code" 12/16 400 text.secondary
+764,491 57x14 "New to you" 11/14 400 text.tertiary
+306,533 229.5x16 "Levels only sort the list. Nothing is locked." 12/16 400 text.secondary
+994,58 252x654 surface.sidebar @1009,385
+1014,80 128x19 "You know 14 tools" 15/20 600 text.primary
+1014,104 188x32 "A tool counts when you answer its question and use it twice." 12/16 400 text.secondary
+1014,150 126.5x16 "Look around a network" 12/16 400 text.primary
+1197,151 29x14 "6 of 8" 11/14 400 text.secondary
+1014,172 212x3 r2 line.strong
+1014,172 159x3 r2 accent.base
+1014,189 82.5x16 "Test a web app" 12/16 400 text.primary
+1196.5,190 29.5x14 "2 of 8" 11/14 400 text.secondary
+1014,211 212x3 r2 line.strong
+1014,211 53x3 r2 accent.base
+1014,228 70x16 "Watch traffic" 12/16 400 text.primary
+1197,229 29x14 "4 of 8" 11/14 400 text.secondary
+1014,250 212x3 r2 line.strong
+1014,250 106x3 r2 accent.base
+1014,267 145.5x16 "Crack or check passwords" 12/16 400 text.primary
+1199.5,268 26.5x14 "1 of 8" 11/14 400 text.secondary
+1014,289 212x3 r2 line.strong
+1014,289 25.5x3 r2 accent.base
+1014,306 87.5x16 "Work with Wi-Fi" 12/16 400 text.primary
+1169,307 57x14 "Not started" 11/14 400 text.secondary
+1014,328 212x3 r2 line.strong
+1014,345 124x16 "Find what was deleted" 12/16 400 text.primary
+1169,346 57x14 "Not started" 11/14 400 text.secondary
+1014,367 212x3 r2 line.strong
+1014,640 127.5x16 "Practice sites included" 12/16 500 text.primary
+1014,658 197x32 "Broken on purpose, and kept on this computer. Learn there first." 12/16 400 text.secondary
+
+== R7.2  The first time  [monsoon]
+   No empty bars. The same column says how it works in 3 lines.
+   picture 1312x736, the part that counts 66,22 1180x690
+66,22 1180x690 r12 surface.window shadow
+66,22 1180x36 surface.sidebar @656,40
+80,32 44x16 "Toolbox" 12/16 500 text.primary
+1162,34 12x12 icon minus text.secondary
+1190,34 12x12 icon square text.secondary
+1218,34 12x12 icon x text.secondary
+66,58 216x654 surface.sidebar @70,385
+74,66 200x30 r6 surface.hover @174,81
+84,73 16x16 icon book-open text.primary
+110,72 33.5x17 "Learn" 13/18 400 text.primary
+84,103 16x16 icon magnifying-glass text.secondary
+110,102 62.5x17 "Find a tool" 13/18 400 text.secondary
+84,133 16x16 icon cards-three text.secondary
+110,132 47.5x17 "Recipes" 13/18 400 text.secondary
+251,134 13x14 "24" 11/14 400 text.tertiary
+84,163 16x16 icon flask text.secondary
+110,162 80x17 "Practice sites" 13/18 400 text.secondary
+257,164 7x14 "2" 11/14 400 text.tertiary
+84,200 31.5x14 "By job" 11/14 400 text.tertiary
+84,223 126.5x16 "Look around a network" 12/16 400 text.secondary
+250.5,224 13.5x14 "64" 11/14 400 text.tertiary
+84,249 82.5x16 "Test a web app" 12/16 400 text.secondary
+250.5,250 13.5x14 "82" 11/14 400 text.tertiary
+84,275 145.5x16 "Crack or check passwords" 12/16 400 text.secondary
+250.5,276 13.5x14 "49" 11/14 400 text.tertiary
+84,301 87.5x16 "Work with Wi-Fi" 12/16 400 text.secondary
+250.5,302 13.5x14 "23" 11/14 400 text.tertiary
+84,327 70x16 "Watch traffic" 12/16 400 text.secondary
+252,328 12.5x14 "27" 11/14 400 text.tertiary
+84,353 120x16 "Check for weak spots" 12/16 400 text.secondary
+250.5,354 13.5x14 "42" 11/14 400 text.tertiary
+84,379 136.5x16 "Prove a weak spot is real" 12/16 400 text.secondary
+252.5,380 11.5x14 "10" 11/14 400 text.tertiary
+84,405 105.5x16 "See how far it goes" 12/16 400 text.secondary
+250.5,406 13.5x14 "33" 11/14 400 text.tertiary
+84,431 124x16 "Find what was deleted" 12/16 400 text.secondary
+248.5,432 15.5x14 "101" 11/14 400 text.tertiary
+84,457 112.5x16 "Take programs apart" 12/16 400 text.secondary
+250.5,458 13.5x14 "22" 11/14 400 text.tertiary
+84,483 82.5x16 "Test databases" 12/16 400 text.secondary
+252.5,484 11.5x14 "10" 11/14 400 text.tertiary
+84,509 143x16 "Bluetooth, radio and cards" 12/16 400 text.secondary
+253.5,510 11x14 "19" 11/14 400 text.tertiary
+84,535 108.5x16 "Test phone systems" 12/16 400 text.secondary
+253.5,536 10.5x14 "18" 11/14 400 text.tertiary
+84,561 140x16 "Hide and find hidden data" 12/16 400 text.secondary
+258,562 6x14 "7" 11/14 400 text.tertiary
+84,587 56x16 "Write it up" 12/16 400 text.secondary
+258,588 6x14 "7" 11/14 400 text.tertiary
+84,667 144x16 "Everything is on this stick" 12/16 500 text.primary
+84,684 120.5x14 "396 tools. Works offline." 11/14 400 text.secondary
+306,80 231.5x26 "What do you want to do?" 20/26 600 text.primary
+306,122 664x38 r10 surface.raised @638,127
+318,134 14x14 icon magnifying-glass text.secondary
+340,132 199x17 "Find pages my site doesn’t link to" 13/18 400 text.tertiary
+871.5,134 87x14 "Plain words work" 11/14 400 text.tertiary
+306,176 664x66 r12 accent.soft @638,184
+322,190 139x16 "New here? Start with this" 12/16 400 text.secondary
+322,208 399x19 "Web apps, step by step. 8 steps, about 10 minutes each." 15/20 600 text.primary
+866,195 88x28 r6 accent.base @910,209
+878,201 64x16 "Open step 1" 12/16 400 accent.on
+306,258 112x19 "Good first tools" 15/20 600 text.primary
+723,265.5 5x5 r3 accent.base
+732,265.5 5x5 r3 line.strong
+741,265.5 5x5 r3 line.strong
+752,261 40.5x14 "Starting" 11/14 400 text.secondary
+806.5,265.5 5x5 r3 accent.base
+815.5,265.5 5x5 r3 accent.base
+824.5,265.5 5x5 r3 line.strong
+835.5,261 41.5x14 "Working" 11/14 400 text.secondary
+891,265.5 5x5 r3 accent.base
+900,265.5 5x5 r3 accent.base
+909,265.5 5x5 r3 accent.base
+920,261 50x14 "Advanced" 11/14 400 text.secondary
+306,294 213x100 r12 surface.raised @413,364
+318,306 48x17 "ExifTool" 13/18 500 text.primary
+484,312.5 5x5 r3 accent.base
+493,312.5 5x5 r3 line.strong
+502,312.5 5x5 r3 line.strong
+318,328 174x32 "Shows what a photo says about you: place, time, device" 12/16 400 text.secondary
+318,368 57x14 "New to you" 11/14 400 text.tertiary
+529,294 213x100 r12 surface.raised @636,364
+541,306 36.5x17 "Nmap" 13/18 500 text.primary
+707,312.5 5x5 r3 accent.base
+716,312.5 5x5 r3 line.strong
+725,312.5 5x5 r3 line.strong
+541,328 154x32 "Asks which devices are on a network" 12/16 400 text.secondary
+541,368 57x14 "New to you" 11/14 400 text.tertiary
+752,294 213x100 r12 surface.raised @756,344
+764,306 48x17 "ClamAV" 13/18 500 text.primary
+930,312.5 5x5 r3 accent.base
+939,312.5 5x5 r3 line.strong
+948,312.5 5x5 r3 line.strong
+764,328 167.5x16 "Checks files for known viruses" 12/16 400 text.secondary
+764,368 57x14 "New to you" 11/14 400 text.tertiary
+306,404 213x100 r12 surface.raised @413,474
+318,416 59.5x17 "hashdeep" 13/18 500 text.primary
+484,422.5 5x5 r3 accent.base
+493,422.5 5x5 r3 accent.base
+502,422.5 5x5 r3 line.strong
+318,438 187.5x32 "Compares files with a saved list of fingerprints" 12/16 400 text.secondary
+318,478 57x14 "New to you" 11/14 400 text.tertiary
+529,404 213x100 r12 surface.raised @636,474
+541,416 27x17 "rfkill" 13/18 500 text.primary
+707,422.5 5x5 r3 accent.base
+716,422.5 5x5 r3 line.strong
+725,422.5 5x5 r3 line.strong
+541,438 186.5x32 "Shows which wireless devices are switched off" 12/16 400 text.secondary
+541,478 57x14 "New to you" 11/14 400 text.tertiary
+752,404 213x100 r12 surface.raised @859,474
+764,416 48.5x17 "Binwalk" 13/18 500 text.primary
+930,422.5 5x5 r3 accent.base
+939,422.5 5x5 r3 accent.base
+948,422.5 5x5 r3 line.strong
+764,438 180.5x32 "Finds files packed inside another file" 12/16 400 text.secondary
+764,478 57x14 "New to you" 11/14 400 text.tertiary
+306,520 229.5x16 "Levels only sort the list. Nothing is locked." 12/16 400 text.secondary
+994,58 252x654 surface.sidebar @1009,385
+1014,80 149x19 "You know 0 tools yet" 15/20 600 text.primary
+1014,104 188x32 "A tool counts when you answer its question and use it twice." 12/16 400 text.secondary
+1014,150 86x16 "How this works" 12/16 500 text.primary
+1014,174 6.5x14 "1" 11/14 400 mono text.tertiary
+1030.5,174 175x32 "Pick a job on the left, or say it in the box." 12/16 400 text.secondary
+1014,214 6.5x14 "2" 11/14 400 mono text.tertiary
+1030.5,214 145.5x32 "Read the line. Every part is explained." 12/16 400 text.secondary
+1014,254 6.5x14 "3" 11/14 400 mono text.tertiary
+1030.5,254 183.5x16 "Put it in Terminal. You press Enter." 12/16 400 text.secondary
+1014,640 127.5x16 "Practice sites included" 12/16 500 text.primary
+1014,658 197x32 "Broken on purpose, and kept on this computer. Learn there first." 12/16 400 text.secondary
+
+== R7.3  Found, and the first one chosen  [monsoon]
+   The heading says the job, not the count alone. The second line is the drawback. The right side says Start here, the number of recipes, or Not installed.
+   picture 1312x736, the part that counts 66,22 1180x690
+66,22 1180x690 r12 surface.window shadow
+66,22 1180x36 surface.sidebar @656,40
+80,32 44x16 "Toolbox" 12/16 500 text.primary
+1162,34 12x12 icon minus text.secondary
+1190,34 12x12 icon square text.secondary
+1218,34 12x12 icon x text.secondary
+66,58 216x654 surface.sidebar @70,385
+84,73 16x16 icon book-open text.secondary
+110,72 33.5x17 "Learn" 13/18 400 text.secondary
+74,96 200x30 r6 surface.hover @262,111
+84,103 16x16 icon magnifying-glass text.primary
+110,102 62.5x17 "Find a tool" 13/18 400 text.primary
+84,133 16x16 icon cards-three text.secondary
+110,132 47.5x17 "Recipes" 13/18 400 text.secondary
+251,134 13x14 "24" 11/14 400 text.tertiary
+84,163 16x16 icon flask text.secondary
+110,162 80x17 "Practice sites" 13/18 400 text.secondary
+257,164 7x14 "2" 11/14 400 text.tertiary
+84,200 31.5x14 "By job" 11/14 400 text.tertiary
+84,223 126.5x16 "Look around a network" 12/16 400 text.secondary
+250.5,224 13.5x14 "64" 11/14 400 text.tertiary
+84,249 82.5x16 "Test a web app" 12/16 400 text.secondary
+250.5,250 13.5x14 "82" 11/14 400 text.tertiary
+84,275 145.5x16 "Crack or check passwords" 12/16 400 text.secondary
+250.5,276 13.5x14 "49" 11/14 400 text.tertiary
+84,301 87.5x16 "Work with Wi-Fi" 12/16 400 text.secondary
+250.5,302 13.5x14 "23" 11/14 400 text.tertiary
+84,327 70x16 "Watch traffic" 12/16 400 text.secondary
+252,328 12.5x14 "27" 11/14 400 text.tertiary
+84,353 120x16 "Check for weak spots" 12/16 400 text.secondary
+250.5,354 13.5x14 "42" 11/14 400 text.tertiary
+84,379 136.5x16 "Prove a weak spot is real" 12/16 400 text.secondary
+252.5,380 11.5x14 "10" 11/14 400 text.tertiary
+84,405 105.5x16 "See how far it goes" 12/16 400 text.secondary
+250.5,406 13.5x14 "33" 11/14 400 text.tertiary
+84,431 124x16 "Find what was deleted" 12/16 400 text.secondary
+248.5,432 15.5x14 "101" 11/14 400 text.tertiary
+84,457 112.5x16 "Take programs apart" 12/16 400 text.secondary
+250.5,458 13.5x14 "22" 11/14 400 text.tertiary
+84,483 82.5x16 "Test databases" 12/16 400 text.secondary
+252.5,484 11.5x14 "10" 11/14 400 text.tertiary
+84,509 143x16 "Bluetooth, radio and cards" 12/16 400 text.secondary
+253.5,510 11x14 "19" 11/14 400 text.tertiary
+84,535 108.5x16 "Test phone systems" 12/16 400 text.secondary
+253.5,536 10.5x14 "18" 11/14 400 text.tertiary
+84,561 140x16 "Hide and find hidden data" 12/16 400 text.secondary
+258,562 6x14 "7" 11/14 400 text.tertiary
+84,587 56x16 "Write it up" 12/16 400 text.secondary
+258,588 6x14 "7" 11/14 400 text.tertiary
+84,667 144x16 "Everything is on this stick" 12/16 500 text.primary
+84,684 120.5x14 "396 tools. Works offline." 11/14 400 text.secondary
+306,80 616x38 r10 surface.raised @614,85
+318,92 14x14 icon magnifying-glass text.secondary
+340,90 196.5x17 "find pages my site doesn’t link to" 13/18 400 text.primary
+537.5,91 2x16 accent.base
+306,134 363x26 "5 tools find pages a site doesn’t link to" 20/26 600 text.primary
+306,162 64.5x16 "Easiest first" 12/16 400 text.secondary
+306,194 616x52 r10 accent.soft @614,200
+320,211 22x17 "ffuf" 13/18 500 text.primary
+440,204.5 150.5x16 "Tries names from a list, fast" 12/16 400 text.primary
+440,221.5 165.5x14 "Plain output. Good for one folder." 11/14 400 text.secondary
+793,217.5 5x5 r3 accent.base
+802,217.5 5x5 r3 line.strong
+811,217.5 5x5 r3 line.strong
+858,213 50x14 "Start here" 11/14 400 state.ok
+320,265 56.5x17 "Gobuster" 13/18 500 text.primary
+440,258.5 300x16 "Tries common page names and lists the ones that exist" 12/16 400 text.primary
+440,275.5 149x14 "Simpler options, the same job" 11/14 400 text.secondary
+793,271.5 5x5 r3 accent.base
+802,271.5 5x5 r3 line.strong
+811,271.5 5x5 r3 line.strong
+870,267 38x14 "1 recipe" 11/14 400 text.tertiary
+320,319 57x17 "dirsearch" 13/18 500 text.primary
+440,312.5 291x16 "Comes with its own list, so there is nothing to choose" 12/16 400 text.primary
+440,329.5 105x14 "Slower on large sites" 11/14 400 text.secondary
+793,325.5 5x5 r3 accent.base
+802,325.5 5x5 r3 line.strong
+811,325.5 5x5 r3 line.strong
+320,373 70.5x17 "feroxbuster" 13/18 500 text.primary
+440,366.5 209x16 "Follows each folder it finds, on its own" 12/16 400 text.primary
+440,383.5 145x14 "Can be noisy. Set a limit first." 11/14 400 text.secondary
+793,379.5 5x5 r3 accent.base
+802,379.5 5x5 r3 accent.base
+811,379.5 5x5 r3 line.strong
+320,427 37.5x17 "wfuzz" 13/18 500 text.primary
+440,420.5 266.5x16 "Changes any part of a request, not only the page" 12/16 400 text.primary
+440,437.5 67x14 "More to learn" 11/14 400 text.secondary
+793,433.5 5x5 r3 accent.base
+802,433.5 5x5 r3 accent.base
+811,433.5 5x5 r3 accent.base
+844,429 64x14 "Not installed" 11/14 400 state.warn
+946,58 300x654 surface.sidebar @1096,634
+966,80 35.5x26 "ffuf" 20/26 600 text.primary
+1203,90.5 5x5 r3 accent.base
+1212,90.5 5x5 r3 line.strong
+1221,90.5 5x5 r3 line.strong
+966,110 234x32 "Finds pages a site doesn’t link to, by trying names from a list." 12/16 400 text.secondary
+966,156 260x56 r6 surface.terminal @1210,184
+976,167 29x16 "ffuf" 12/18 400 mono code.command
+1012,167 14.5x16 "-u" 12/18 400 mono code.flag
+1033.5,167 151x16 "http://127.0.0.1/FUZZ" 12/18 400 mono code.value
+1192,167 14.5x16 "-w" 12/18 400 mono code.flag
+976,185 72x16 "common.txt" 12/18 400 mono code.value
+966,226 14.5x16 "-u" 12/16 400 mono code.flag
+1006,226 169x32 "The address. FUZZ is the part it changes." 12/16 400 text.secondary
+966,266 14.5x16 "-w" 12/16 400 mono code.flag
+1006,266 128x16 "The list of names to try." 12/16 400 text.secondary
+966,297 14x14 icon broadcast state.warn
+985,296 91.5x16 "Touches one site" 12/16 400 state.warn
+1090.5,297 14x14 icon lock-simple text.secondary
+1109.5,296 53x16 "No admin" 12/16 400 text.secondary
+966,326 105x28 r6 accent.base @1019,340
+978,332 81x16 "Put in Terminal" 12/16 400 accent.on
+1077,326 65x28 r6 surface.raised @1110,340
+1089,332 41x16 "Learn it" 12/16 400 text.primary
+966,642 46.5x14 "After this" 11/14 400 text.tertiary
+966,658 19.5x16 "Try" 12/16 400 text.secondary
+985.5,658 63x16 "feroxbuster" 12/16 400 accent.base
+966,658 247.5x32 "when a site has many folders, or" 12/16 400 text.secondary
+980.5,674 50.5x16 "Gobuster" 12/16 400 accent.base
+1031,674 97x16 "for a simpler line." 12/16 400 text.secondary
+
+== R7.4  Nothing found  [monsoon]
+   No empty right column. Three examples you can press.
+   picture 1312x466, the part that counts 66,22 1180x444
+66,22 1180x690 r12 surface.window shadow
+66,22 1180x36 surface.sidebar @656,40
+80,32 44x16 "Toolbox" 12/16 500 text.primary
+1162,34 12x12 icon minus text.secondary
+1190,34 12x12 icon square text.secondary
+1218,34 12x12 icon x text.secondary
+66,58 216x654 surface.sidebar @70,262
+84,73 16x16 icon book-open text.secondary
+110,72 33.5x17 "Learn" 13/18 400 text.secondary
+74,96 200x30 r6 surface.hover @262,111
+84,103 16x16 icon magnifying-glass text.primary
+110,102 62.5x17 "Find a tool" 13/18 400 text.primary
+84,133 16x16 icon cards-three text.secondary
+110,132 47.5x17 "Recipes" 13/18 400 text.secondary
+251,134 13x14 "24" 11/14 400 text.tertiary
+84,163 16x16 icon flask text.secondary
+110,162 80x17 "Practice sites" 13/18 400 text.secondary
+257,164 7x14 "2" 11/14 400 text.tertiary
+84,200 31.5x14 "By job" 11/14 400 text.tertiary
+84,223 126.5x16 "Look around a network" 12/16 400 text.secondary
+250.5,224 13.5x14 "64" 11/14 400 text.tertiary
+84,249 82.5x16 "Test a web app" 12/16 400 text.secondary
+250.5,250 13.5x14 "82" 11/14 400 text.tertiary
+84,275 145.5x16 "Crack or check passwords" 12/16 400 text.secondary
+250.5,276 13.5x14 "49" 11/14 400 text.tertiary
+84,301 87.5x16 "Work with Wi-Fi" 12/16 400 text.secondary
+250.5,302 13.5x14 "23" 11/14 400 text.tertiary
+84,327 70x16 "Watch traffic" 12/16 400 text.secondary
+252,328 12.5x14 "27" 11/14 400 text.tertiary
+84,353 120x16 "Check for weak spots" 12/16 400 text.secondary
+250.5,354 13.5x14 "42" 11/14 400 text.tertiary
+84,379 136.5x16 "Prove a weak spot is real" 12/16 400 text.secondary
+252.5,380 11.5x14 "10" 11/14 400 text.tertiary
+84,405 105.5x16 "See how far it goes" 12/16 400 text.secondary
+250.5,406 13.5x14 "33" 11/14 400 text.tertiary
+84,431 124x16 "Find what was deleted" 12/16 400 text.secondary
+248.5,432 15.5x14 "101" 11/14 400 text.tertiary
+84,457 112.5x16 "Take programs apart" 12/16 400 text.secondary
+250.5,458 13.5x14 "22" 11/14 400 text.tertiary
+306,80 916x38 r10 surface.raised @764,85
+318,92 14x14 icon magnifying-glass text.secondary
+340,90 95x17 "zebra wallpaper" 13/18 400 text.primary
+436,91 2x16 accent.base
+306,134 290.5x26 "No tool does “zebra wallpaper”" 20/26 600 text.primary
+306,162 327.5x16 "Say what you want to happen, like “recover deleted photos”." 12/16 400 text.secondary
+306,194 105.5x14 "People often look for" 11/14 400 text.tertiary
+306,216 150.5x28 r6 surface.raised @381,230
+318,222 126.5x16 "recover deleted photos" 12/16 400 text.primary
+462.5,216 140x28 r6 surface.raised @532,230
+474.5,222 116x16 "crack a zip password" 12/16 400 text.primary
+608,216 150x28 r6 surface.raised @683,230
+620,222 126x16 "see who is on my Wi-Fi" 12/16 400 text.primary
+
+== R7.5  Not installed  [monsoon]
+   The install line is a command like any other, coloured the same way.
+   picture 306x430, the part that counts 0,0 306x430
+0,0 300x430 r12 surface.sidebar @282,215
+20,22 58x26 "wfuzz" 20/26 600 text.primary
+257,32.5 5x5 r3 accent.base
+266,32.5 5x5 r3 accent.base
+275,32.5 5x5 r3 accent.base
+20,52 251x32 "Changes any part of a web request, again and again." 12/16 400 text.secondary
+20,98 16x16 icon info state.warn
+44,98 90x16 "Not on this stick" 12/16 400 state.warn
+20,128 260x38 r6 surface.terminal @264,147
+30,139 29x16 "sudo" 12/18 400 mono code.command
+66,139 21.5x16 "apt" 12/18 400 mono code.value
+95,139 50.5x16 "install" 12/18 400 mono code.value
+152.5,139 36x16 "wfuzz" 12/18 400 mono code.value
+20,180 178x16 "4 MB. Needs internet and admin." 12/16 400 text.secondary
+20,210 164x28 r6 accent.base @102,224
+32,216 140x16 "Put install line in Terminal" 12/16 400 accent.on
+20,376 150x14 "Already here, for the same job" 11/14 400 text.tertiary
+20,392 19x16 "ffuf" 12/16 400 accent.base
+39,392 5.5x16 "," 12/16 400 text.secondary
+44.5,392 50.5x16 "Gobuster" 12/16 400 accent.base
+
+== R7.6  A tool with a window  [monsoon]
+   Opens it. No command to learn, so no command block.
+   picture 306x430, the part that counts 0,0 306x430
+0,0 300x430 r12 surface.sidebar @4,215
+20,22 96.5x26 "Wireshark" 20/26 600 text.primary
+257,32.5 5x5 r3 accent.base
+266,32.5 5x5 r3 accent.base
+275,32.5 5x5 r3 line.strong
+20,52 258.5x32 "Records network traffic and lets you read every message in it." 12/16 400 text.secondary
+20,99 14x14 icon eye state.ok
+39,98 57.5x16 "Only looks" 12/16 400 state.ok
+110.5,99 14x14 icon lock-simple text.secondary
+129.5,98 82.5x16 "Asks for admin" 12/16 400 text.secondary
+20,128 112x28 r6 accent.base @76,142
+32,134 88x16 "Open Wireshark" 12/16 400 accent.on
+138,128 65x28 r6 surface.raised @171,142
+150,134 41x16 "Learn it" 12/16 400 text.primary
+20,376 46.5x14 "After this" 11/14 400 text.tertiary
+20,392 35.5x16 "tshark" 12/16 400 accent.base
+55.5,392 148.5x16 "does the same in Terminal." 12/16 400 text.secondary
+
+== R7.7  Described only  [monsoon]
+   Says so once, and offers the manual. No dead button.
+   picture 306x430, the part that counts 0,0 306x430
+0,0 300x430 r12 surface.sidebar @4,215
+20,22 106.5x26 "voiphopper" 20/26 600 text.primary
+257,32.5 5x5 r3 accent.base
+266,32.5 5x5 r3 accent.base
+275,32.5 5x5 r3 accent.base
+20,52 204x32 "Moves from a phone’s network to the computers’ one." 12/16 400 text.secondary
+20,98 249.5x16 "No example line yet. The manual has them all." 12/16 400 text.secondary
+20,128 118x28 r6 surface.raised @79,142
+32,134 94x16 "Open the manual" 12/16 400 text.primary
+20,376 46.5x14 "After this" 11/14 400 text.tertiary
+20,392 201.5x16 "Nothing follows on from this one yet." 12/16 400 text.secondary
+
+== R7.8  The question  [monsoon]
+   Two answers, no score. The main button is gone while it is open, so nothing competes.
+   picture 306x430, the part that counts 0,0 306x430
+0,0 300x430 r12 surface.sidebar @18,215
+20,22 35.5x26 "ffuf" 20/26 600 text.primary
+257,32.5 5x5 r3 accent.base
+266,32.5 5x5 r3 line.strong
+275,32.5 5x5 r3 line.strong
+20,52 182.5x16 "Finds pages a site doesn’t link to." 12/16 400 text.secondary
+20,82 147x17 "Which one is Gobuster?" 13/18 600 text.primary
+20,108 260x52 r8 surface.raised @150,114
+32,118 216.5x32 "Tries common page names and lists the ones that exist." 12/16 400 text.primary
+20,168 260x36 r8 surface.raised @150,172
+32,178 172.5x16 "Reads traffic, packet by packet." 12/16 400 text.primary
+20,380 112x28 r6 surface.raised @76,394
+32,386 88x16 "Back to the tool" 12/16 400 text.primary
+
+== R7.9  Right  [monsoon]
+   Says what you now know, then the next thing.
+   picture 306x430, the part that counts 0,0 306x430
+0,0 300x430 r12 surface.sidebar @18,215
+20,22 35.5x26 "ffuf" 20/26 600 text.primary
+257,32.5 5x5 r3 accent.base
+266,32.5 5x5 r3 line.strong
+275,32.5 5x5 r3 line.strong
+20,52 182.5x16 "Finds pages a site doesn’t link to." 12/16 400 text.secondary
+20,82 147x17 "Which one is Gobuster?" 13/18 600 text.primary
+20,108 260x52 r8 #7ed0a8 16% @150,114
+32,118 216.5x32 "Tries common page names and lists the ones that exist." 12/16 400 text.primary
+254,127 14x14 icon check state.ok
+20,168 260x36 r8 surface.raised @150,172
+32,178 172.5x16 "Reads traffic, packet by packet." 12/16 400 text.primary
+20,218 229x32 "Right. Use it once more and ffuf counts as known." 12/16 400 state.ok
+20,380 127.5x28 r6 accent.base @84,394
+32,386 103.5x16 "Put ffuf in Terminal" 12/16 400 accent.on
+153.5,380 74.5x28 r6 surface.raised @191,394
+165.5,386 50.5x16 "Next tool" 12/16 400 text.primary
+
+== R7.10  Not that one  [monsoon]
+   Names what the wrong answer really is. You learn two things.
+   picture 306x430, the part that counts 0,0 306x430
+0,0 300x430 r12 surface.sidebar @18,215
+20,22 35.5x26 "ffuf" 20/26 600 text.primary
+257,32.5 5x5 r3 accent.base
+266,32.5 5x5 r3 line.strong
+275,32.5 5x5 r3 line.strong
+20,52 182.5x16 "Finds pages a site doesn’t link to." 12/16 400 text.secondary
+20,82 147x17 "Which one is Gobuster?" 13/18 600 text.primary
+20,108 260x52 r8 surface.raised @150,114
+32,118 216.5x32 "Tries common page names and lists the ones that exist." 12/16 400 text.primary
+20,168 260x36 r8 #f08c84 14% @150,172
+32,178 172.5x16 "Reads traffic, packet by packet." 12/16 400 text.primary
+256,180 12x12 icon x state.stop
+20,218 195x16 "That is Wireshark. Try the other one." 12/16 400 text.secondary
+20,380 112x28 r6 surface.raised @76,394
+32,386 88x16 "Back to the tool" 12/16 400 text.primary
+
+== R7.11  Line is in Terminal  [monsoon]
+   The button’s place holds the answer for 6 seconds.
+   picture 306x430, the part that counts 0,0 306x430
+0,0 300x430 r12 surface.sidebar @4,215
+20,22 35.5x26 "ffuf" 20/26 600 text.primary
+257,32.5 5x5 r3 accent.base
+266,32.5 5x5 r3 line.strong
+275,32.5 5x5 r3 line.strong
+20,52 182.5x16 "Finds pages a site doesn’t link to." 12/16 400 text.secondary
+20,82 260x56 r6 surface.terminal @264,110
+30,93 29x16 "ffuf" 12/18 400 mono code.command
+66,93 14.5x16 "-u" 12/18 400 mono code.flag
+87.5,93 151x16 "http://127.0.0.1/FUZZ" 12/18 400 mono code.value
+246,93 14.5x16 "-w" 12/18 400 mono code.flag
+30,111 72x16 "common.txt" 12/18 400 mono code.value
+20,153 14x14 icon check state.ok
+40,152 152x16 "In Terminal. You press Enter." 12/16 400 state.ok
+20,376 241.5x32 "Terminal is in front now. Super Space comes back here." 12/16 400 text.secondary
+
+== R7.12  Terminal is busy  [monsoon]
+   Never replaces a half-typed line.
+   picture 306x430, the part that counts 0,0 306x430
+0,0 300x430 r12 surface.sidebar @150,378
+20,22 35.5x26 "ffuf" 20/26 600 text.primary
+257,32.5 5x5 r3 accent.base
+266,32.5 5x5 r3 line.strong
+275,32.5 5x5 r3 line.strong
+20,52 182.5x16 "Finds pages a site doesn’t link to." 12/16 400 text.secondary
+20,82 260x56 r6 surface.terminal @264,110
+30,93 29x16 "ffuf" 12/18 400 mono code.command
+66,93 14.5x16 "-u" 12/18 400 mono code.flag
+87.5,93 151x16 "http://127.0.0.1/FUZZ" 12/18 400 mono code.value
+246,93 14.5x16 "-w" 12/18 400 mono code.flag
+30,111 72x16 "common.txt" 12/18 400 mono code.value
+20,152 16x16 icon info state.warn
+44,152 236x32 "There is a half-typed line in Terminal. Finish or clear it first." 12/16 400 state.warn
+20,198 74x28 r6 accent.base @57,212
+32,204 50x16 "Try again" 12/16 400 accent.on
+100,198 96x28 r6 surface.raised @148,212
+112,204 72x16 "Copy instead" 12/16 400 text.primary
+
+== R7.13  One step open  [monsoon]
+   Each step has its own tool. Your line is compared here, then Put in Terminal wakes up. Open the site starts the practice site if it is stopped.
+   picture 1312x736, the part that counts 66,22 1180x690
+66,22 1180x690 r12 surface.window shadow
+66,22 1180x36 surface.sidebar @656,40
+80,32 44x16 "Toolbox" 12/16 500 text.primary
+1162,34 12x12 icon minus text.secondary
+1190,34 12x12 icon square text.secondary
+1218,34 12x12 icon x text.secondary
+66,58 216x654 surface.sidebar @70,385
+74,66 200x30 r6 surface.hover @174,81
+84,73 16x16 icon book-open text.primary
+110,72 33.5x17 "Learn" 13/18 400 text.primary
+84,103 16x16 icon magnifying-glass text.secondary
+110,102 62.5x17 "Find a tool" 13/18 400 text.secondary
+84,133 16x16 icon cards-three text.secondary
+110,132 47.5x17 "Recipes" 13/18 400 text.secondary
+251,134 13x14 "24" 11/14 400 text.tertiary
+84,163 16x16 icon flask text.secondary
+110,162 80x17 "Practice sites" 13/18 400 text.secondary
+257,164 7x14 "2" 11/14 400 text.tertiary
+84,200 31.5x14 "By job" 11/14 400 text.tertiary
+84,223 126.5x16 "Look around a network" 12/16 400 text.secondary
+250.5,224 13.5x14 "64" 11/14 400 text.tertiary
+84,249 82.5x16 "Test a web app" 12/16 400 text.secondary
+250.5,250 13.5x14 "82" 11/14 400 text.tertiary
+84,275 145.5x16 "Crack or check passwords" 12/16 400 text.secondary
+250.5,276 13.5x14 "49" 11/14 400 text.tertiary
+84,301 87.5x16 "Work with Wi-Fi" 12/16 400 text.secondary
+250.5,302 13.5x14 "23" 11/14 400 text.tertiary
+84,327 70x16 "Watch traffic" 12/16 400 text.secondary
+252,328 12.5x14 "27" 11/14 400 text.tertiary
+84,353 120x16 "Check for weak spots" 12/16 400 text.secondary
+250.5,354 13.5x14 "42" 11/14 400 text.tertiary
+84,379 136.5x16 "Prove a weak spot is real" 12/16 400 text.secondary
+252.5,380 11.5x14 "10" 11/14 400 text.tertiary
+84,405 105.5x16 "See how far it goes" 12/16 400 text.secondary
+250.5,406 13.5x14 "33" 11/14 400 text.tertiary
+84,431 124x16 "Find what was deleted" 12/16 400 text.secondary
+248.5,432 15.5x14 "101" 11/14 400 text.tertiary
+84,457 112.5x16 "Take programs apart" 12/16 400 text.secondary
+250.5,458 13.5x14 "22" 11/14 400 text.tertiary
+84,483 82.5x16 "Test databases" 12/16 400 text.secondary
+252.5,484 11.5x14 "10" 11/14 400 text.tertiary
+84,509 143x16 "Bluetooth, radio and cards" 12/16 400 text.secondary
+253.5,510 11x14 "19" 11/14 400 text.tertiary
+84,535 108.5x16 "Test phone systems" 12/16 400 text.secondary
+253.5,536 10.5x14 "18" 11/14 400 text.tertiary
+84,561 140x16 "Hide and find hidden data" 12/16 400 text.secondary
+258,562 6x14 "7" 11/14 400 text.tertiary
+84,587 56x16 "Write it up" 12/16 400 text.secondary
+258,588 6x14 "7" 11/14 400 text.tertiary
+84,667 144x16 "Everything is on this stick" 12/16 500 text.primary
+84,684 120.5x14 "396 tools. Works offline." 11/14 400 text.secondary
+306,80 354x26 "Web apps, from a first look to a report" 20/26 600 text.primary
+306,108 442.5x16 "8 steps on the practice site. Do a step twice without help and it counts as known." 12/16 400 text.secondary
+318,153 7x16 "1" 12/16 400 mono text.tertiary
+346,152 173.5x17 "See what a page really sends" 13/18 400 text.primary
+776.5,154 41.5x14 "Browser" 11/14 400 text.tertiary
+880,154 14x14 icon check state.ok
+318,197 7x16 "2" 12/16 400 mono text.tertiary
+346,196 206.5x17 "Name the technology behind a site" 13/18 400 text.primary
+769.5,198 48.5x14 "WhatWeb" 11/14 400 text.tertiary
+861.5,198 32.5x14 "1 more" 11/14 400 text.secondary
+306,228 600x42 r8 accent.soft @342,249
+318,241 7x16 "3" 12/16 400 mono code.command
+346,240 164.5x17 "Find pages it doesn’t link to" 13/18 400 text.primary
+800,242 18x14 "ffuf" 11/14 400 text.tertiary
+318,285 7x16 "4" 12/16 400 mono text.tertiary
+346,284 170.5x17 "Stop a request and change it" 13/18 400 text.secondary
+765.5,286 52.5x14 "Burp Suite" 11/14 400 text.tertiary
+318,329 7x16 "5" 12/16 400 mono text.tertiary
+346,328 179x17 "Test a form for database leaks" 13/18 400 text.secondary
+781,330 37x14 "sqlmap" 11/14 400 text.tertiary
+318,373 7x16 "6" 12/16 400 mono text.tertiary
+346,372 160x17 "Check for known problems" 13/18 400 text.secondary
+786.5,374 32x14 "Nuclei" 11/14 400 text.tertiary
+318,417 7x16 "7" 12/16 400 mono text.tertiary
+346,416 197.5x17 "Write a check nobody has written" 13/18 400 text.secondary
+786.5,418 32x14 "Nuclei" 11/14 400 text.tertiary
+318,461 7x16 "8" 12/16 400 mono text.tertiary
+346,460 183.5x17 "Explain it so someone can fix it" 13/18 400 text.secondary
+792,462 26x14 "Slate" 11/14 400 text.tertiary
+930,58 316x654 surface.sidebar @1088,385
+950,80 80.5x14 "Step 3, with ffuf" 11/14 400 text.tertiary
+950,98 198.5x19 "Find pages it doesn’t link to" 15/20 600 text.primary
+950,122 263.5x48 "Some pages exist but no link leads to them. Ask for every name in a list, and see which ones answer." 12/16 400 text.secondary
+950,174 73.5x16 "Open the site" 12/16 400 accent.base
+1027.5,176 12x12 icon arrow-up-right accent.base
+950,204 78x14 "How much help" 11/14 400 text.tertiary
+950,224 276x47 r8 surface.raised @954,248
+962,232 52x16 "Show me" 12/16 500 text.primary
+962,249 131.5x14 "A complete line, explained" 11/14 400 text.secondary
+950,277 276x47 r8 accent.soft @1209,283
+962,285 56.5x16 "With gaps" 12/16 500 text.primary
+962,302 121x14 "Fill in the missing words" 11/14 400 text.secondary
+1200,293.5 14x14 icon check accent.base
+950,330 276x47 r8 surface.raised @954,354
+962,338 62.5x16 "On my own" 12/16 500 text.primary
+962,355 125x14 "Nothing but the question" 11/14 400 text.secondary
+950,391 43x14 "Your line" 11/14 400 text.tertiary
+950,411 276x56 r6 surface.terminal @1209,439
+960,422 29x16 "ffuf" 12/18 400 mono code.command
+996,422 14.5x16 "-u" 12/18 400 mono code.flag
+1017.5,422 165.5x16 "http://127.0.0.1:42001/" 12/18 400 mono code.value
+960,441 44x14 r3 accent.soft @982,448
+1011,440 14.5x16 "-w" 12/18 400 mono code.flag
+1033,440 72x16 "common.txt" 12/18 400 mono text.primary
+950,473 268x32 "You left out where the words go. Add FUZZ to the address." 12/16 400 state.warn
+950,662 101.5x28 r6 accent.base @1001,676
+962,668 77.5x16 "Check my line" 12/16 400 accent.on
+1057.5,662 105x28 r6 surface.raised @1110,676
+1069.5,668 81x16 "Put in Terminal" 12/16 400 text.tertiary
+
+== R7.14  Padma  [padma]
+   Cards and the search field are surface.raised, so the sidebar needs no line.
+   picture 1312x736, the part that counts 66,22 1180x690
+66,22 1180x690 r12 surface.window shadow
+66,22 1180x36 surface.sidebar @656,40
+80,32 44x16 "Toolbox" 12/16 500 text.primary
+1162,34 12x12 icon minus text.secondary
+1190,34 12x12 icon square text.secondary
+1218,34 12x12 icon x text.secondary
+66,58 216x654 surface.sidebar @70,385
+74,66 200x30 r6 surface.hover @174,81
+84,73 16x16 icon book-open text.primary
+110,72 33.5x17 "Learn" 13/18 400 text.primary
+84,103 16x16 icon magnifying-glass text.secondary
+110,102 62.5x17 "Find a tool" 13/18 400 text.secondary
+84,133 16x16 icon cards-three text.secondary
+110,132 47.5x17 "Recipes" 13/18 400 text.secondary
+251,134 13x14 "24" 11/14 400 text.tertiary
+84,163 16x16 icon flask text.secondary
+110,162 80x17 "Practice sites" 13/18 400 text.secondary
+257,164 7x14 "2" 11/14 400 text.tertiary
+84,200 31.5x14 "By job" 11/14 400 text.tertiary
+84,223 126.5x16 "Look around a network" 12/16 400 text.secondary
+250.5,224 13.5x14 "64" 11/14 400 text.tertiary
+84,249 82.5x16 "Test a web app" 12/16 400 text.secondary
+250.5,250 13.5x14 "82" 11/14 400 text.tertiary
+84,275 145.5x16 "Crack or check passwords" 12/16 400 text.secondary
+250.5,276 13.5x14 "49" 11/14 400 text.tertiary
+84,301 87.5x16 "Work with Wi-Fi" 12/16 400 text.secondary
+250.5,302 13.5x14 "23" 11/14 400 text.tertiary
+84,327 70x16 "Watch traffic" 12/16 400 text.secondary
+252,328 12.5x14 "27" 11/14 400 text.tertiary
+84,353 120x16 "Check for weak spots" 12/16 400 text.secondary
+250.5,354 13.5x14 "42" 11/14 400 text.tertiary
+84,379 136.5x16 "Prove a weak spot is real" 12/16 400 text.secondary
+252.5,380 11.5x14 "10" 11/14 400 text.tertiary
+84,405 105.5x16 "See how far it goes" 12/16 400 text.secondary
+250.5,406 13.5x14 "33" 11/14 400 text.tertiary
+84,431 124x16 "Find what was deleted" 12/16 400 text.secondary
+248.5,432 15.5x14 "101" 11/14 400 text.tertiary
+84,457 112.5x16 "Take programs apart" 12/16 400 text.secondary
+250.5,458 13.5x14 "22" 11/14 400 text.tertiary
+84,483 82.5x16 "Test databases" 12/16 400 text.secondary
+252.5,484 11.5x14 "10" 11/14 400 text.tertiary
+84,509 143x16 "Bluetooth, radio and cards" 12/16 400 text.secondary
+253.5,510 11x14 "19" 11/14 400 text.tertiary
+84,535 108.5x16 "Test phone systems" 12/16 400 text.secondary
+253.5,536 10.5x14 "18" 11/14 400 text.tertiary
+84,561 140x16 "Hide and find hidden data" 12/16 400 text.secondary
+258,562 6x14 "7" 11/14 400 text.tertiary
+84,587 56x16 "Write it up" 12/16 400 text.secondary
+258,588 6x14 "7" 11/14 400 text.tertiary
+84,667 144x16 "Everything is on this stick" 12/16 500 text.primary
+84,684 120.5x14 "396 tools. Works offline." 11/14 400 text.secondary
+306,80 231.5x26 "What do you want to do?" 20/26 600 text.primary
+306,122 664x38 r10 surface.raised @638,127
+318,134 14x14 icon magnifying-glass text.secondary
+340,132 199x17 "Find pages my site doesn’t link to" 13/18 400 text.tertiary
+871.5,134 87x14 "Plain words work" 11/14 400 text.tertiary
+306,176 664x79 r12 accent.soft @638,185
+322,190 172x16 "Carry on: Web apps, step 3 of 8" 12/16 400 text.secondary
+322,208 198.5x19 "Find pages it doesn’t link to" 15/20 600 text.primary
+322,238 525x3 r2 line.strong
+322,238 147x3 r2 accent.base
+863,201.5 91x28 r6 accent.base @909,216
+875,207.5 67x16 "Open step 3" 12/16 400 accent.on
+306,271 167.5x19 "Good next tools for you" 15/20 600 text.primary
+723,278.5 5x5 r3 accent.base
+732,278.5 5x5 r3 line.strong
+741,278.5 5x5 r3 line.strong
+752,274 40.5x14 "Starting" 11/14 400 text.secondary
+806.5,278.5 5x5 r3 accent.base
+815.5,278.5 5x5 r3 accent.base
+824.5,278.5 5x5 r3 line.strong
+835.5,274 41.5x14 "Working" 11/14 400 text.secondary
+891,278.5 5x5 r3 accent.base
+900,278.5 5x5 r3 accent.base
+909,278.5 5x5 r3 accent.base
+920,274 50x14 "Advanced" 11/14 400 text.secondary
+306,307 213x100 r12 surface.raised @310,357
+318,319 22x17 "ffuf" 13/18 500 text.primary
+484,325.5 5x5 r3 accent.base
+493,325.5 5x5 r3 line.strong
+502,325.5 5x5 r3 line.strong
+318,341 180x16 "Finds pages a site doesn’t link to" 12/16 400 text.secondary
+318,381 66x14 "Used 2 times" 11/14 400 code.value
+529,307 213x100 r12 surface.raised @636,377
+541,319 63.5x17 "Burp Suite" 13/18 500 text.primary
+707,325.5 5x5 r3 accent.base
+716,325.5 5x5 r3 accent.base
+725,325.5 5x5 r3 line.strong
+541,341 174.5x32 "Stops a web request so you can change it" 12/16 400 text.secondary
+541,381 57x14 "New to you" 11/14 400 text.tertiary
+752,307 213x100 r12 surface.raised @756,357
+764,319 62x17 "Wireshark" 13/18 500 text.primary
+930,325.5 5x5 r3 accent.base
+939,325.5 5x5 r3 accent.base
+948,325.5 5x5 r3 line.strong
+764,341 170x16 "Reads traffic, packet by packet" 12/16 400 text.secondary
+764,381 66.5x14 "Used 5 times" 11/14 400 code.value
+306,417 213x100 r12 surface.raised @310,467
+318,429 38.5x17 "Nuclei" 13/18 500 text.primary
+484,435.5 5x5 r3 accent.base
+493,435.5 5x5 r3 accent.base
+502,435.5 5x5 r3 line.strong
+318,451 186x16 "Checks a site for known problems" 12/16 400 text.secondary
+318,491 57x14 "New to you" 11/14 400 text.tertiary
+529,417 213x100 r12 surface.raised @533,467
+541,429 45x17 "sqlmap" 13/18 500 text.primary
+707,435.5 5x5 r3 accent.base
+716,435.5 5x5 r3 accent.base
+725,435.5 5x5 r3 line.strong
+541,451 171.5x16 "Tests a form for database leaks" 12/16 400 text.secondary
+541,491 57x14 "New to you" 11/14 400 text.tertiary
+752,417 213x100 r12 surface.raised @859,487
+764,429 40x17 "Ghidra" 13/18 500 text.primary
+930,435.5 5x5 r3 accent.base
+939,435.5 5x5 r3 accent.base
+948,435.5 5x5 r3 accent.base
+764,451 142.5x32 "Turns a program back into readable code" 12/16 400 text.secondary
+764,491 57x14 "New to you" 11/14 400 text.tertiary
+306,533 229.5x16 "Levels only sort the list. Nothing is locked." 12/16 400 text.secondary
+994,58 252x654 surface.sidebar @1009,385
+1014,80 128x19 "You know 14 tools" 15/20 600 text.primary
+1014,104 188x32 "A tool counts when you answer its question and use it twice." 12/16 400 text.secondary
+1014,150 126.5x16 "Look around a network" 12/16 400 text.primary
+1197,151 29x14 "6 of 8" 11/14 400 text.secondary
+1014,172 212x3 r2 line.strong
+1014,172 159x3 r2 accent.base
+1014,189 82.5x16 "Test a web app" 12/16 400 text.primary
+1196.5,190 29.5x14 "2 of 8" 11/14 400 text.secondary
+1014,211 212x3 r2 line.strong
+1014,211 53x3 r2 accent.base
+1014,228 70x16 "Watch traffic" 12/16 400 text.primary
+1197,229 29x14 "4 of 8" 11/14 400 text.secondary
+1014,250 212x3 r2 line.strong
+1014,250 106x3 r2 accent.base
+1014,267 145.5x16 "Crack or check passwords" 12/16 400 text.primary
+1199.5,268 26.5x14 "1 of 8" 11/14 400 text.secondary
+1014,289 212x3 r2 line.strong
+1014,289 25.5x3 r2 accent.base
+1014,306 87.5x16 "Work with Wi-Fi" 12/16 400 text.primary
+1169,307 57x14 "Not started" 11/14 400 text.secondary
+1014,328 212x3 r2 line.strong
+1014,345 124x16 "Find what was deleted" 12/16 400 text.primary
+1169,346 57x14 "Not started" 11/14 400 text.secondary
+1014,367 212x3 r2 line.strong
+1014,640 127.5x16 "Practice sites included" 12/16 500 text.primary
+1014,658 197x32 "Broken on purpose, and kept on this computer. Learn there first." 12/16 400 text.secondary

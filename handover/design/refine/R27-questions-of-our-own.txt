@@ -1,0 +1,373 @@
+R27 Questions of our own
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R27.1  Over its own window  [monsoon]
+   372 wide, corner 14, in the middle of the window it belongs to. The window behind is covered with 62% surface.window, with no blur. The rest of the desk still works.
+   picture 688x428, the part that counts 24,24 640x380
+24,24 640x380 r12 surface.window shadow
+24,24 640x36 surface.sidebar
+38,34 53.5x16 "This stick" 12/16 500 text.primary
+24,60 180x344 surface.sidebar
+36,78 40.5x17 "Saving" 13/18 400 text.secondary
+36,112 41x17 "Copies" 13/18 400 text.secondary
+36,146 73x17 "Start modes" 13/18 400 text.secondary
+228,84 65x26 "Copies" 20/26 600 text.primary
+228,122 201.5x16 "A copy of this stick, on another drive." 12/16 400 text.secondary
+228,150 412x56 r10 surface.raised
+228,218 412x56 r10 surface.raised
+24,24 640x380 r12 #10171f 62% @62,214
+158,112 372x204 r14 surface.menu shadow @162,214
+178,132 32x32 r9 surface.hover @183,136
+185,139 18x18 icon hard-drives state.stop
+222,132 120.5x19 "Erase “Backup”?" 15/20 600 text.primary
+222,156 287x32 "Everything on it goes: 188 GB in 4,210 files. Then this stick is copied onto it." 12/16 400 text.secondary
+178,202 113.5x14 "Type its name to go on" 11/14 400 text.tertiary
+178,222 332x32 r6 surface.hover @344,238
+188,229 30.5x17 "Back" 13/18 400 text.primary
+219.5,230 2x16 accent.base
+222.5,229 15x17 "up" 13/18 400 text.tertiary
+334.5,270 61.5x28 r6 surface.hover @365,284
+346.5,276 37.5x16 "Keep it" 12/16 400 text.primary
+402.5,270 107.5x28 r6 surface.raised @456,284
+414.5,276 83.5x16 "Erase and copy" 12/16 400 text.tertiary
+
+== R27.2  Nothing is in front  [monsoon]
+   In the middle of the screen, a third from the top. No dark cover over the desk.
+   picture 600x428, the part that counts 114,96 372x138
+114,96 372x138 r14 surface.menu shadow @118,165
+134,116 32x32 r9 surface.hover @139,120
+141,123 18x18 icon arrow-u-up-left text.secondary
+178,116 205x19 "Put the desk back as it was?" 15/20 600 text.primary
+178,140 269.5x32 "The look, dock and shortcuts go back to the ones Tiger Shell came with. Your files stay." 12/16 400 text.secondary
+317,188 70.5x28 r6 surface.hover @352,202
+329,194 46.5x16 "Not now" 12/16 400 text.primary
+393,188 73x28 r6 accent.base @430,202
+405,194 49x16 "Put back" 12/16 400 accent.on
+
+== R27.3  The answer is being carried out  [monsoon]
+   The buttons wait in place. After a second, one line says what is happening.
+   picture 420x250, the part that counts 24,64 372x122
+24,64 372x122 r14 surface.menu shadow @210,79
+44,84 32x32 r9 surface.hover @49,88
+51,91 18x18 icon arrow-u-up-left text.secondary
+88,84 205x19 "Put the desk back as it was?" 15/20 600 text.primary
+88,108 127.5x16 "Putting back the dock…" 12/16 400 text.secondary
+200,140 70.5x28 r6 surface.raised @235,154
+212,146 46.5x16 "Not now" 12/16 400 text.tertiary
+276,140 100x28 r6 accent.base @326,154
+288,146 76x16 "Putting back…" 12/16 400 accent.on
+
+== R27.4  It did not work  [monsoon]
+   Same window. The question becomes what went wrong, with a way on.
+   picture 420x250, the part that counts 24,64 372x122
+24,64 372x122 r14 surface.menu shadow @210,79
+44,84 32x32 r9 surface.hover @49,88
+51,91 18x18 icon warning state.warn
+88,84 225.5x19 "The dock could not be put back" 15/20 600 text.primary
+88,108 251.5x16 "Everything else is back. The dock file is in use." 12/16 400 text.secondary
+229.5,140 66.5x28 r6 surface.hover @263,154
+241.5,146 42.5x16 "Leave it" 12/16 400 text.primary
+302,140 74x28 r6 accent.base @339,154
+314,146 50x16 "Try again" 12/16 400 accent.on
+
+== R27.5  More to read  [monsoon]
+   Closed by default. Opens downwards, and the buttons move with it.
+   picture 420x280, the part that counts 24,29 372x222
+24,29 372x222 r14 surface.menu shadow @210,96
+44,49 32x32 r9 surface.hover @49,53
+51,56 18x18 icon arrow-u-up-left text.secondary
+88,49 205x19 "Put the desk back as it was?" 15/20 600 text.primary
+88,73 172x16 "4 things change. Your files stay." 12/16 400 text.secondary
+44,103 78x16 "What changes" 12/16 400 accent.base
+128,105 12x12 icon caret-down accent.base
+44,125 149.5x16 "Theme: Padma to Monsoon" 12/16 400 text.secondary
+44,141 102.5x16 "Dock: 14 apps to 11" 12/16 400 text.secondary
+44,157 106x16 "Text: 125% to 100%" 12/16 400 text.secondary
+44,173 132x16 "Shortcuts: 3 of yours go" 12/16 400 text.secondary
+227,205 70.5x28 r6 surface.hover @262,219
+239,211 46.5x16 "Not now" 12/16 400 text.primary
+303,205 73x28 r6 accent.base @340,219
+315,211 49x16 "Put back" 12/16 400 accent.on
+
+== R27.6  Three answers  [monsoon]
+   At most three. The way out stands apart, on the left.
+   picture 420x220, the part that counts 24,49 372x122
+24,49 372x122 r14 surface.menu shadow @210,64
+44,69 32x32 r9 surface.hover @49,73
+51,76 18x18 icon note-pencil text.secondary
+88,69 253x19 "Keep your changes to this loadout?" 15/20 600 text.primary
+88,93 235.5x16 "You moved 2 apps and changed the theme." 12/16 400 text.secondary
+44,125 91x28 r6 surface.hover @90,139
+56,131 67x16 "Forget them" 12/16 400 state.stop
+266.5,125 52x28 r6 surface.hover @292,139
+278.5,131 28x16 "Back" 12/16 400 text.primary
+324.5,125 51.5x28 r6 accent.base @350,139
+336.5,131 27.5x16 "Keep" 12/16 400 accent.on
+
+== R27.7  At 150% text  [monsoon]
+   528 wide. Buttons 42 high. Still one line of buttons.
+   picture 600x220, the part that counts 36,22 528x176
+36,22 528x176 r14 surface.menu shadow @300,43
+64,50 46x46 r12 surface.hover @67,73
+74,60 26x26 icon arrow-u-up-left text.secondary
+128,51 300.5x28 "Put the desk back as it was?" 22/30 600 text.primary
+128,86 117.5x23 "Your files stay." 18/24 400 text.secondary
+313,132 105.5x42 r6 surface.hover @366,153
+331,141 69.5x23 "Not now" 18/24 400 text.primary
+426.5,132 109.5x42 r6 accent.base @481,153
+444.5,141 73.5x23 "Put back" 18/24 400 accent.on
+
+== R27.8  The same question is already open  [monsoon]
+   Asking twice brings the first one forward. There is never a second.
+   picture 420x220, the part that counts 24,49 372x122
+24,49 372x122 r14 surface.menu shadow @210,64
+44,69 32x32 r9 surface.hover @49,73
+51,76 18x18 icon arrow-u-up-left text.secondary
+88,69 205x19 "Put the desk back as it was?" 15/20 600 text.primary
+88,93 78.5x16 "Your files stay." 12/16 400 text.secondary
+227,125 70.5x28 r6 surface.hover @262,139
+239,131 46.5x16 "Not now" 12/16 400 text.primary
+303,125 73x28 r6 accent.base @340,139
+315,131 49x16 "Put back" 12/16 400 accent.on
+
+== R27.9  Something is not finished  [monsoon]
+   Before Save and eject, Shut down, Log out and Sleep. Lists only what would be lost. Wait leaves by itself when they are done.
+   picture 420x340, the part that counts 24,36 372x268
+24,36 372x268 r14 surface.menu shadow @28,170
+44,56 32x32 r9 surface.hover @49,60
+51,63 18x18 icon clock state.warn
+88,56 174x19 "3 things are not finished" 15/20 600 text.primary
+88,80 136.5x16 "Leaving now stops them." 12/16 400 text.secondary
+44,110 332x40 r8 surface.hover @64,115
+54,122 16x16 icon record text.secondary
+82,114.5 119.5x16 "Recording the screen" 12/16 500 text.primary
+82,131.5 93.5x14 "4:12, not saved yet" 11/14 400 text.secondary
+44,156 332x40 r8 surface.hover @64,161
+54,168 16x16 icon copy text.secondary
+82,160.5 161.5x16 "Copying this stick to Backup" 12/16 500 text.primary
+82,177.5 106x14 "61%, about 6 minutes" 11/14 400 text.secondary
+44,202 332x40 r8 surface.hover @64,207
+54,214 16x16 icon device-mobile text.secondary
+82,206.5 182x16 "Sending 3 files to Tanzir’s phone" 12/16 500 text.primary
+82,223.5 57x14 "11 of 48 MB" 11/14 400 text.secondary
+121.5,258 49x28 r6 surface.hover @146,272
+133.5,264 25x16 "Stay" 12/16 400 text.primary
+176,258 82.5x28 r6 surface.hover @217,272
+188,264 58.5x16 "Leave now" 12/16 400 state.stop
+265,258 111x28 r6 accent.base @320,272
+277,264 87x16 "Wait, then leave" 12/16 400 accent.on
+
+== R27.10  An app will not close  [monsoon]
+   Names it, and takes you to it. After 60 seconds nothing is forced.
+   picture 420x340, the part that counts 24,109 372x122
+24,109 372x122 r14 surface.menu shadow @210,124
+44,129 32x32 r9 surface.hover @49,133
+51,136 18x18 icon note-pencil state.warn
+88,129 159x19 "Kate is waiting for you" 15/20 600 text.primary
+88,153 265x16 "router-notes.md has changes that are not saved." 12/16 400 text.secondary
+132.5,185 49x28 r6 surface.hover @157,199
+144.5,191 25x16 "Stay" 12/16 400 text.primary
+187,185 100x28 r6 surface.hover @237,199
+199,191 76x16 "Close anyway" 12/16 400 state.stop
+293,185 83x28 r6 accent.base @335,199
+305,191 59x16 "Show Kate" 12/16 400 accent.on
+
+== R27.11  Waiting, then leaving  [monsoon]
+   The one window left. Stay is always there.
+   picture 420x340, the part that counts 24,100 372x140
+24,100 372x140 r14 surface.menu shadow @210,170
+44,120 32x32 r9 surface.hover @49,124
+51,127 18x18 icon clock text.secondary
+88,120 209x19 "Leaving when these are done" 15/20 600 text.primary
+88,144 189.5x16 "Copying this stick to Backup, 84%." 12/16 400 text.secondary
+44,174 332x4 r2 line.strong
+44,174 279x4 r2 accent.base
+327.5,194 49x28 r6 accent.base @352,208
+339.5,200 25x16 "Stay" 12/16 400 accent.on
+
+== R27.12  A drive is in use  [monsoon]
+   Says what uses it. Never only “busy”.
+   picture 420x220, the part that counts 24,49 372x122
+24,49 372x122 r14 surface.menu shadow @210,64
+44,69 32x32 r9 surface.hover @49,73
+51,76 18x18 icon hard-drives state.warn
+88,69 227.5x19 "“Backup” can’t be taken out yet" 15/20 600 text.primary
+88,93 199x16 "Terminal is open in one of its folders." 12/16 400 text.secondary
+199,125 66.5x28 r6 surface.hover @232,139
+211,131 42.5x16 "Leave it" 12/16 400 text.primary
+271.5,125 104.5x28 r6 accent.base @324,139
+283.5,131 80.5x16 "Show Terminal" 12/16 400 accent.on
+
+== R27.13  The battery is nearly empty  [monsoon]
+   At 3%. Counts 60 seconds, then does it.
+   picture 420x220, the part that counts 24,49 372x122
+24,49 372x122 r14 surface.menu shadow @210,64
+44,69 32x32 r9 surface.hover @49,73
+51,76 18x18 icon battery-low state.stop
+88,69 185x19 "Saving and shutting down" 15/20 600 text.primary
+88,93 267x16 "The battery is at 3%. This happens in 48 seconds." 12/16 400 text.secondary
+196,125 98x28 r6 surface.hover @245,139
+208,131 74x16 "I plugged it in" 12/16 400 text.primary
+300,125 76x28 r6 accent.base @338,139
+312,131 52x16 "Do it now" 12/16 400 accent.on
+
+== R27.14  The power button was pressed  [monsoon]
+   Enter does the filled button, Escape closes. The same for Ctrl Alt Del. In Leave no trace the button says Shut down, and the line says Nothing is kept.
+   picture 420x220, the part that counts 24,49 372x122
+24,49 372x122 r14 surface.menu shadow @210,64
+44,69 32x32 r9 surface.hover @49,73
+51,76 18x18 icon power text.secondary
+88,69 117.5x19 "Leave the desk?" 15/20 600 text.primary
+88,93 108.5x16 "Everything is saved." 12/16 400 text.secondary
+153.5,125 51x28 r6 surface.hover @179,139
+165.5,131 27x16 "Lock" 12/16 400 text.primary
+210,125 55x28 r6 surface.hover @238,139
+222,131 31x16 "Sleep" 12/16 400 text.primary
+271.5,125 104.5x28 r6 accent.base @324,139
+283.5,131 80.5x16 "Save and eject" 12/16 400 accent.on
+
+== R27.15  Someone is calling  [monsoon]
+   Stays until it stops ringing. Answering happens on the phone.
+   picture 420x190, the part that counts 60,14 340x98
+60,14 340x98 r14 surface.menu shadow @80,63
+74,26 26x26 app phone
+110,26 83.5x17 "Rafi is calling" 13/18 600 text.primary
+364.5,28 21.5x14 "now" 11/14 400 text.tertiary
+110,46 97.5x16 "On Tanzir’s phone" 12/16 400 text.secondary
+110,72 64.5x28 r6 surface.hover @142,86
+122,78 40.5x16 "Silence" 12/16 400 text.primary
+180.5,72 144x28 r6 surface.hover @252,86
+192.5,78 120x16 "Reply with a message" 12/16 400 text.primary
+
+== R27.16  A phone asks to connect  [monsoon]
+   One you did not start. The code is the same on both, or it is not your phone.
+   picture 420x190, the part that counts 60,14 340x98
+60,14 340x98 r14 surface.menu shadow @80,63
+74,26 26x26 app phone
+110,26 163.5x17 "“Pixel 9” wants to connect" 13/18 600 text.primary
+364.5,28 21.5x14 "now" 11/14 400 text.tertiary
+110,46 135x16 "Check the phone shows" 12/16 400 text.secondary
+245,46 65x16 "4F2A 91C7" 12/16 400 mono text.primary
+310,46 2.5x16 "." 12/16 400 text.secondary
+110,72 74x28 r6 surface.hover @147,86
+122,78 50x16 "Not mine" 12/16 400 text.primary
+190,72 81.5x28 r6 surface.hover @231,86
+202,78 57.5x16 "It matches" 12/16 400 text.primary
+
+== R27.17  The phone wants to move the pointer  [monsoon]
+   Only when its switch is off in Phone and the phone tries it. Allow turns it on.
+   picture 420x190, the part that counts 60,14 340x98
+60,14 340x98 r14 surface.menu shadow @80,63
+74,26 26x26 app phone
+110,26 212x17 "Use Tanzir’s phone as a trackpad?" 13/18 600 text.primary
+364.5,28 21.5x14 "now" 11/14 400 text.tertiary
+110,46 207x16 "It can move the pointer and type here." 12/16 400 text.secondary
+110,72 70.5x28 r6 surface.hover @145,86
+122,78 46.5x16 "Not now" 12/16 400 text.primary
+186.5,72 54.5x28 r6 surface.hover @213,86
+198.5,78 30.5x16 "Allow" 12/16 400 text.primary
+
+== R27.18  A drive was plugged in  [monsoon]
+   Nothing opens by itself. In Touch nothing it says: Found, not opened.
+   picture 420x190, the part that counts 60,14 340x98
+60,14 340x98 r14 surface.menu shadow @80,63
+74,26 26x26 r7 surface.raised @94,29
+80,32 14x14 icon usb text.secondary
+110,26 99.5x17 "Kingston, 32 GB" 13/18 600 text.primary
+364.5,28 21.5x14 "now" 11/14 400 text.tertiary
+110,46 206x16 "Plugged in. Nothing on it was opened." 12/16 400 text.secondary
+110,72 53.5x28 r6 surface.hover @137,86
+122,78 29.5x16 "Open" 12/16 400 text.primary
+169.5,72 141.5x28 r6 surface.hover @240,86
+181.5,78 117.5x16 "Look, change nothing" 12/16 400 text.primary
+
+== R27.19  Headphones are here  [monsoon]
+   No buttons. Gone after 3 seconds.
+   picture 420x190, the part that counts 60,14 340x60
+60,14 340x60 r14 surface.menu shadow @230,21
+74,26 26x26 r7 surface.raised @94,29
+80,32 14x14 icon headphones text.secondary
+110,26 143.5x17 "Earbuds are connected" 13/18 600 text.primary
+364.5,28 21.5x14 "now" 11/14 400 text.tertiary
+110,46 154x16 "64%. Sound goes there now." 12/16 400 text.secondary
+
+== R27.20  Nothing is left to save to  [monsoon]
+   The stick is full, so a file could not land.
+   picture 420x190, the part that counts 60,14 340x98
+60,14 340x98 r14 surface.menu shadow @80,63
+74,26 26x26 r7 surface.raised @94,29
+80,32 14x14 icon warning state.stop
+110,26 94.5x17 "The stick is full" 13/18 600 text.primary
+364.5,28 21.5x14 "now" 11/14 400 text.tertiary
+110,46 268.5x16 "router-manual.pdf was not saved. It needs 18 MB." 12/16 400 text.secondary
+110,72 85.5x28 r6 surface.hover @153,86
+122,78 61.5x16 "Make room" 12/16 400 text.primary
+201.5,72 70.5x28 r6 surface.hover @236,86
+213.5,78 46.5x16 "Not now" 12/16 400 text.primary
+
+== R27.21  Padma  [padma]
+   picture 420x280, the part that counts 24,29 372x222
+24,29 372x222 r14 surface.menu shadow @210,96
+44,49 32x32 r9 surface.hover @49,53
+51,56 18x18 icon clock state.warn
+88,49 174x19 "3 things are not finished" 15/20 600 text.primary
+88,73 136.5x16 "Leaving now stops them." 12/16 400 text.secondary
+44,103 332x40 r8 surface.hover @64,108
+54,115 16x16 icon record text.secondary
+82,107.5 119.5x16 "Recording the screen" 12/16 500 text.primary
+82,124.5 93.5x14 "4:12, not saved yet" 11/14 400 text.secondary
+44,149 332x40 r8 surface.hover @64,154
+54,161 16x16 icon copy text.secondary
+82,153.5 161.5x16 "Copying this stick to Backup" 12/16 500 text.primary
+82,170.5 106x14 "61%, about 6 minutes" 11/14 400 text.secondary
+121.5,205 49x28 r6 surface.hover @146,219
+133.5,211 25x16 "Stay" 12/16 400 text.primary
+176,205 82.5x28 r6 surface.hover @217,219
+188,211 58.5x16 "Leave now" 12/16 400 state.stop
+265,205 111x28 r6 accent.base @320,219
+277,211 87x16 "Wait, then leave" 12/16 400 accent.on
+
+== R27.22  Jonaki  [jonaki]
+   picture 420x280, the part that counts 24,29 372x222
+24,29 372x222 r14 surface.menu shadow @210,96
+44,49 32x32 r9 surface.hover @49,53
+51,56 18x18 icon clock state.warn
+88,49 174x19 "3 things are not finished" 15/20 600 text.primary
+88,73 136.5x16 "Leaving now stops them." 12/16 400 text.secondary
+44,103 332x40 r8 surface.hover @64,108
+54,115 16x16 icon record text.secondary
+82,107.5 119.5x16 "Recording the screen" 12/16 500 text.primary
+82,124.5 93.5x14 "4:12, not saved yet" 11/14 400 text.secondary
+44,149 332x40 r8 surface.hover @64,154
+54,161 16x16 icon copy text.secondary
+82,153.5 161.5x16 "Copying this stick to Backup" 12/16 500 text.primary
+82,170.5 106x14 "61%, about 6 minutes" 11/14 400 text.secondary
+121.5,205 49x28 r6 surface.hover @146,219
+133.5,211 25x16 "Stay" 12/16 400 text.primary
+176,205 82.5x28 r6 surface.hover @217,219
+188,211 58.5x16 "Leave now" 12/16 400 state.stop
+265,205 111x28 r6 accent.base @320,219
+277,211 87x16 "Wait, then leave" 12/16 400 accent.on
+
+== R27.23  Neel  [neel]
+   picture 420x280, the part that counts 24,29 372x222
+24,29 372x222 r14 surface.menu shadow @210,96
+44,49 32x32 r9 surface.hover @49,53
+51,56 18x18 icon clock state.warn
+88,49 174x19 "3 things are not finished" 15/20 600 text.primary
+88,73 136.5x16 "Leaving now stops them." 12/16 400 text.secondary
+44,103 332x40 r8 surface.hover @64,108
+54,115 16x16 icon record text.secondary
+82,107.5 119.5x16 "Recording the screen" 12/16 500 text.primary
+82,124.5 93.5x14 "4:12, not saved yet" 11/14 400 text.secondary
+44,149 332x40 r8 surface.hover @64,154
+54,161 16x16 icon copy text.secondary
+82,153.5 161.5x16 "Copying this stick to Backup" 12/16 500 text.primary
+82,170.5 106x14 "61%, about 6 minutes" 11/14 400 text.secondary
+121.5,205 49x28 r6 surface.hover @146,219
+133.5,211 25x16 "Stay" 12/16 400 text.primary
+176,205 82.5x28 r6 surface.hover @217,219
+188,211 58.5x16 "Leave now" 12/16 400 state.stop
+265,205 111x28 r6 accent.base @320,219
+277,211 87x16 "Wait, then leave" 12/16 400 accent.on

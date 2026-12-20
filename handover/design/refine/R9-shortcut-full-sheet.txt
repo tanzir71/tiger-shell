@@ -1,0 +1,506 @@
+R9 Shortcut, the full sheet
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R9.1  Terminal, with a command typed  [monsoon]
+   It follows the word at the prompt. 6 tiles, 155 wide, 8 apart. The sheet is as tall as what is in it: never half empty.
+   picture 1312x424, the part that counts 156,24 1000x378
+156,24 1000x378 r12 surface.menu shadow
+172,39 22x22 app terminal
+204,40 40x19 "nmap" 15/20 600 text.primary
+254,42 59.5x16 "in Terminal" 12/16 400 text.tertiary
+506.5,36 137x28 r6 surface.hover @575,50
+518.5,42 113x16 "Keys and commands" 12/16 400 text.primary
+659.5,42 43x16 "My own" 12/16 400 text.secondary
+730.5,42 63.5x16 "Full manual" 12/16 400 text.secondary
+1072,43 14x14 icon push-pin text.secondary
+1110,41 32x18 r4 #eef3f8 9% @1126,50
+1116,43 20x14 "Esc" 11/14 400 mono text.secondary
+156,76 1000x1 line.hairline
+170,91 155x72 r10 surface.raised @179,100
+180,101 38.5x18 r4 #eef3f8 9% @199,110
+186,103 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+222.5,101 18.5x18 r4 #eef3f8 9% @232,110
+228.5,103 6.5x14 "R" 11/14 400 mono text.secondary
+311,103 4x14 "1" 11/14 400 text.tertiary
+180,137 79x16 "Search history" 12/16 400 text.primary
+333,91 155x72 r10 surface.raised @342,100
+343,101 38.5x18 r4 #eef3f8 9% @362,110
+349,103 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+385.5,101 18.5x18 r4 #eef3f8 9% @395,110
+391.5,103 6.5x14 "U" 11/14 400 mono text.secondary
+471,103 7x14 "2" 11/14 400 text.tertiary
+343,137 73x16 "Clear the line" 12/16 400 text.primary
+496,91 155x72 r10 surface.raised @505,100
+506,101 32x18 r4 #eef3f8 9% @522,110
+512,103 20x14 "Alt" 11/14 400 mono text.secondary
+542,101 18.5x18 r4 #eef3f8 9% @551,110
+548,103 6.5x14 "F" 11/14 400 mono text.secondary
+634.5,103 7x14 "3" 11/14 400 text.tertiary
+506,137 71.5x16 "Jump a word" 12/16 400 text.primary
+659,91 155x72 r10 surface.raised @668,100
+669,101 38.5x18 r4 #eef3f8 9% @688,110
+675,103 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+711.5,101 18.5x18 r4 #eef3f8 9% @721,110
+717.5,103 6.5x14 "C" 11/14 400 mono text.secondary
+797,103 7x14 "4" 11/14 400 text.tertiary
+669,137 36x16 "Stop it" 12/16 400 text.primary
+822,91 155x72 r10 surface.raised @831,100
+832,101 38.5x18 r4 #eef3f8 9% @851,110
+838,103 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+874.5,101 45x18 r4 #eef3f8 9% @897,110
+880.5,103 33x14 "Shift" 11/14 400 mono text.secondary
+923.5,101 18.5x18 r4 #eef3f8 9% @933,110
+929.5,103 6.5x14 "T" 11/14 400 mono text.secondary
+960,103 7x14 "5" 11/14 400 text.tertiary
+832,137 46.5x16 "New tab" 12/16 400 text.primary
+985,91 155x72 r10 surface.raised @994,100
+995,101 32x18 r4 #eef3f8 9% @1011,110
+1001,103 20x14 "Tab" 11/14 400 mono text.secondary
+1123.5,103 6.5x14 "6" 11/14 400 text.tertiary
+995,137 84x16 "Finish the word" 12/16 400 text.primary
+182,184 29x16 "nmap" 12/16 400 mono code.command
+218,184 21.5x16 "-sn" 12/16 400 mono code.flag
+247,184 65x16 "<network>" 12/16 400 mono code.value
+522,184 125.5x16 "Who is on this network" 12/16 400 text.secondary
+170,211 972x34 r6 accent.soft @656,215
+182,220 29x16 "nmap" 12/16 400 mono code.command
+218,220 21.5x16 "-sV" 12/16 400 mono code.flag
+247,220 57.5x16 "<device>" 12/16 400 mono code.value
+522,220 125x16 "What one device offers" 12/16 400 text.secondary
+996,220 81x16 "Put in Terminal" 12/16 400 accent.base
+1085,219 45x18 r4 #eef3f8 9% @1108,228
+1091,221 33x14 "Enter" 11/14 400 mono text.secondary
+182,256 29x16 "nmap" 12/16 400 mono code.command
+218,256 14.5x16 "-p" 12/16 400 mono code.flag
+239.5,256 65x16 "22,80,443" 12/16 400 mono code.value
+311.5,256 57.5x16 "<device>" 12/16 400 mono code.value
+522,256 127x16 "Check three doors only" 12/16 400 text.secondary
+182,292 29x16 "nmap" 12/16 400 mono code.command
+218,292 21.5x16 "-oN" 12/16 400 mono code.flag
+247,292 57.5x16 "scan.txt" 12/16 400 mono code.value
+311.5,292 57.5x16 "<device>" 12/16 400 mono code.value
+522,292 126x16 "Save the result to a file" 12/16 400 text.secondary
+182,328 29x16 "nmap" 12/16 400 mono code.command
+218,328 93.5x16 "--script-help" 12/16 400 mono code.flag
+319,328 43x16 "<name>" 12/16 400 mono code.value
+522,328 213.5x16 "Read what a script does before using it" 12/16 400 text.secondary
+156,365 1000x1 line.hairline
+172,377 261.5x14 "Enter puts the line in Terminal. It never runs by itself." 11/14 400 text.secondary
+1003,377 137x14 "From tldr-pages, CC BY 4.0" 11/14 400 text.tertiary
+
+== R9.2  An app with 12 keys  [monsoon]
+   Two rows. No arrows to page through. Pressing a tile, or 1 to 9, presses the key in the app and closes the sheet.
+   picture 1312x316, the part that counts 156,26 1000x268
+156,26 1000x268 r12 surface.menu shadow
+172,41 22x22 app files
+204,42 34x19 "Files" 15/20 600 text.primary
+506.5,38 137x28 r6 surface.hover @575,52
+518.5,44 113x16 "Keys and commands" 12/16 400 text.primary
+659.5,44 43x16 "My own" 12/16 400 text.secondary
+730.5,44 63.5x16 "Full manual" 12/16 400 text.secondary
+1072,45 14x14 icon push-pin text.secondary
+1110,43 32x18 r4 #eef3f8 9% @1126,52
+1116,45 20x14 "Esc" 11/14 400 mono text.secondary
+156,78 1000x1 line.hairline
+170,93 155x72 r10 surface.raised @179,102
+180,103 38.5x18 r4 #eef3f8 9% @199,112
+186,105 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+222.5,103 18.5x18 r4 #eef3f8 9% @232,112
+228.5,105 6.5x14 "N" 11/14 400 mono text.secondary
+311,105 4x14 "1" 11/14 400 text.tertiary
+180,139 71x16 "New window" 12/16 400 text.primary
+333,93 155x72 r10 surface.raised @342,102
+343,103 38.5x18 r4 #eef3f8 9% @362,112
+349,105 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+385.5,103 18.5x18 r4 #eef3f8 9% @395,112
+391.5,105 6.5x14 "T" 11/14 400 mono text.secondary
+471,105 7x14 "2" 11/14 400 text.tertiary
+343,139 46.5x16 "New tab" 12/16 400 text.primary
+496,93 155x72 r10 surface.raised @505,102
+506,103 25x18 r4 #eef3f8 9% @519,112
+512,105 13x14 "F2" 11/14 400 mono text.secondary
+634.5,105 7x14 "3" 11/14 400 text.tertiary
+506,139 45x16 "Rename" 12/16 400 text.primary
+659,93 155x72 r10 surface.raised @668,102
+669,103 25x18 r4 #eef3f8 9% @682,112
+675,105 13x14 "F3" 11/14 400 mono text.secondary
+797,105 7x14 "4" 11/14 400 text.tertiary
+669,139 62x16 "Split in two" 12/16 400 text.primary
+822,93 155x72 r10 surface.raised @831,102
+832,103 38.5x18 r4 #eef3f8 9% @851,112
+838,105 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+874.5,103 18.5x18 r4 #eef3f8 9% @884,112
+880.5,105 6.5x14 "H" 11/14 400 mono text.secondary
+960,105 7x14 "5" 11/14 400 text.tertiary
+832,139 97.5x16 "Show hidden files" 12/16 400 text.primary
+985,93 155x72 r10 surface.raised @994,102
+995,103 38.5x18 r4 #eef3f8 9% @1014,112
+1001,105 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+1037.5,103 18.5x18 r4 #eef3f8 9% @1047,112
+1043.5,105 6.5x14 "F" 11/14 400 mono text.secondary
+1123.5,105 6.5x14 "6" 11/14 400 text.tertiary
+995,139 95.5x16 "Find in this folder" 12/16 400 text.primary
+170,173 155x72 r10 surface.raised @179,182
+180,183 32x18 r4 #eef3f8 9% @196,192
+186,185 20x14 "Alt" 11/14 400 mono text.secondary
+216,183 25x18 r4 #eef3f8 9% @228,192
+222,185 13x14 "Up" 11/14 400 mono text.secondary
+309,185 6x14 "7" 11/14 400 text.tertiary
+180,219 74x16 "Up one folder" 12/16 400 text.primary
+333,173 155x72 r10 surface.raised @342,182
+343,183 38.5x18 r4 #eef3f8 9% @362,192
+349,185 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+385.5,183 18.5x18 r4 #eef3f8 9% @395,192
+391.5,185 6.5x14 "L" 11/14 400 mono text.secondary
+471.5,185 6.5x14 "8" 11/14 400 text.tertiary
+343,219 63x16 "Type a path" 12/16 400 text.primary
+496,173 155x72 r10 surface.raised @505,182
+506,183 32x18 r4 #eef3f8 9% @522,192
+512,185 20x14 "Del" 11/14 400 mono text.secondary
+634.5,185 6.5x14 "9" 11/14 400 text.tertiary
+506,219 64x16 "Move to bin" 12/16 400 text.primary
+659,173 155x72 r10 surface.raised @668,182
+669,183 25x18 r4 #eef3f8 9% @682,192
+675,185 13x14 "F4" 11/14 400 mono text.secondary
+669,219 73.5x16 "Terminal here" 12/16 400 text.primary
+822,173 155x72 r10 surface.raised @831,182
+832,183 38.5x18 r4 #eef3f8 9% @851,192
+838,185 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+874.5,183 18.5x18 r4 #eef3f8 9% @884,192
+880.5,185 6.5x14 "Z" 11/14 400 mono text.secondary
+832,219 29x16 "Undo" 12/16 400 text.primary
+985,173 155x72 r10 surface.raised @994,182
+995,183 32x18 r4 #eef3f8 9% @1011,192
+1001,185 20x14 "Alt" 11/14 400 mono text.secondary
+1031,183 45x18 r4 #eef3f8 9% @1053,192
+1037,185 33x14 "Enter" 11/14 400 mono text.secondary
+995,219 56.5x16 "Properties" 12/16 400 text.primary
+156,257 1000x1 line.hairline
+172,269 260.5x14 "Files is in front. Keys go to it when this sheet closes." 11/14 400 text.secondary
+
+== R9.3  More than 12  [monsoon]
+   11 tiles, then one that says how many are left. Pressing it opens the sheet to four rows.
+   picture 1312x316, the part that counts 156,26 1000x268
+156,26 1000x268 r12 surface.menu shadow
+172,41 22x22 app wireshark
+204,42 73.5x19 "Wireshark" 15/20 600 text.primary
+506.5,38 137x28 r6 surface.hover @575,52
+518.5,44 113x16 "Keys and commands" 12/16 400 text.primary
+659.5,44 43x16 "My own" 12/16 400 text.secondary
+730.5,44 63.5x16 "Full manual" 12/16 400 text.secondary
+1072,45 14x14 icon push-pin text.secondary
+1110,43 32x18 r4 #eef3f8 9% @1126,52
+1116,45 20x14 "Esc" 11/14 400 mono text.secondary
+156,78 1000x1 line.hairline
+170,93 155x72 r10 surface.raised @179,102
+180,103 38.5x18 r4 #eef3f8 9% @199,112
+186,105 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+222.5,103 18.5x18 r4 #eef3f8 9% @232,112
+228.5,105 6.5x14 "E" 11/14 400 mono text.secondary
+180,139 69x16 "Start or stop" 12/16 400 text.primary
+333,93 155x72 r10 surface.raised @342,102
+343,103 38.5x18 r4 #eef3f8 9% @362,112
+349,105 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+385.5,103 18.5x18 r4 #eef3f8 9% @395,112
+391.5,105 6.5x14 "F" 11/14 400 mono text.secondary
+343,139 74x16 "Find a packet" 12/16 400 text.primary
+496,93 155x72 r10 surface.raised @505,102
+506,103 38.5x18 r4 #eef3f8 9% @525,112
+512,105 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+548.5,103 18.5x18 r4 #eef3f8 9% @558,112
+554.5,105 6.5x14 "G" 11/14 400 mono text.secondary
+506,139 80x16 "Go to a packet" 12/16 400 text.primary
+659,93 155x72 r10 surface.raised @668,102
+669,103 38.5x18 r4 #eef3f8 9% @688,112
+675,105 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+711.5,103 18.5x18 r4 #eef3f8 9% @721,112
+717.5,105 6.5x14 "M" 11/14 400 mono text.secondary
+669,139 38.5x16 "Mark it" 12/16 400 text.primary
+822,93 155x72 r10 surface.raised @831,102
+832,103 38.5x18 r4 #eef3f8 9% @851,112
+838,105 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+874.5,103 18.5x18 r4 #eef3f8 9% @884,112
+880.5,105 6.5x14 "/" 11/14 400 mono text.secondary
+832,139 51.5x16 "Filter box" 12/16 400 text.primary
+985,93 155x72 r10 surface.raised @994,102
+995,103 34.5x18 r4 #eef3f8 9% @1012,112
+999,105 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+1031.5,103 28x18 r4 #eef3f8 9% @1045,112
+1035.5,105 20x14 "Alt" 11/14 400 mono text.secondary
+1061,103 41x18 r4 #eef3f8 9% @1082,112
+1065,105 33x14 "Shift" 11/14 400 mono text.secondary
+1104,103 14.5x18 r4 #eef3f8 9% @1112,112
+1108,105 6.5x14 "T" 11/14 400 mono text.secondary
+995,139 81.5x16 "Follow the talk" 12/16 400 text.primary
+170,173 155x72 r10 surface.raised @179,182
+180,183 38.5x18 r4 #eef3f8 9% @199,192
+186,185 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+222.5,183 18.5x18 r4 #eef3f8 9% @232,192
+228.5,185 6.5x14 "K" 11/14 400 mono text.secondary
+180,219 78.5x16 "Choose a card" 12/16 400 text.primary
+333,173 155x72 r10 surface.raised @342,182
+343,183 38.5x18 r4 #eef3f8 9% @362,192
+349,185 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+385.5,183 18.5x18 r4 #eef3f8 9% @395,192
+391.5,185 6.5x14 "S" 11/14 400 mono text.secondary
+343,219 27x16 "Save" 12/16 400 text.primary
+496,173 155x72 r10 surface.raised @505,182
+506,183 38.5x18 r4 #eef3f8 9% @525,192
+512,185 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+548.5,183 18.5x18 r4 #eef3f8 9% @558,192
+554.5,185 6.5x14 "+" 11/14 400 mono text.secondary
+506,219 60.5x16 "Larger text" 12/16 400 text.primary
+659,173 155x72 r10 surface.raised @668,182
+669,183 38.5x18 r4 #eef3f8 9% @688,192
+675,185 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+711.5,183 45x18 r4 #eef3f8 9% @734,192
+717.5,185 33x14 "Right" 11/14 400 mono text.secondary
+669,219 84.5x16 "Next in the talk" 12/16 400 text.primary
+822,173 155x72 r10 surface.raised @831,182
+832,183 38.5x18 r4 #eef3f8 9% @851,192
+838,185 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+874.5,183 18.5x18 r4 #eef3f8 9% @884,192
+880.5,185 6.5x14 "T" 11/14 400 mono text.secondary
+832,219 82.5x16 "Time from here" 12/16 400 text.primary
+985,173 155x72 r10 surface.raised @994,209
+1041,201 43x16 "13 more" 12/16 400 accent.base
+156,257 1000x1 line.hairline
+172,269 288x14 "Wireshark is in front. Keys go to it when this sheet closes." 11/14 400 text.secondary
+
+== R9.4  No sheet for this app  [monsoon]
+   Offers the desk’s own keys and your own list. The title is the app, never just “Desk”.
+   picture 1312x228, the part that counts 156,21 1000x185
+156,21 1000x185 r12 surface.menu shadow
+172,36 22x22 r6 surface.hover @175,39
+176.5,40.5 13x13 icon squares-four text.secondary
+204,37 47.5x19 "Ghidra" 15/20 600 text.primary
+506.5,33 137x28 r6 surface.hover @575,47
+518.5,39 113x16 "Keys and commands" 12/16 400 text.primary
+659.5,39 43x16 "My own" 12/16 400 text.secondary
+730.5,39 63.5x16 "Full manual" 12/16 400 text.secondary
+1072,40 14x14 icon push-pin text.secondary
+1110,38 32x18 r4 #eef3f8 9% @1126,47
+1116,40 20x14 "Esc" 11/14 400 mono text.secondary
+156,73 1000x1 line.hairline
+182,104 166x19 "No sheet for Ghidra yet" 15/20 600 text.primary
+182,126 308x16 "Its own help lists every key. You can also start a list here." 12/16 400 text.secondary
+182,154 114.5x28 r6 accent.base @239,168
+194,160 90.5x16 "Add my own line" 12/16 400 accent.on
+302.5,154 133x28 r6 surface.hover @369,168
+314.5,160 109x16 "See the desk’s keys" 12/16 400 text.primary
+
+== R9.5  An unknown command  [monsoon]
+   picture 1312x228, the part that counts 156,21 1000x185
+156,21 1000x185 r12 surface.menu shadow
+172,36 22x22 app terminal
+204,37 40x19 "nmpa" 15/20 600 text.primary
+254,39 59.5x16 "in Terminal" 12/16 400 text.tertiary
+506.5,33 137x28 r6 surface.hover @575,47
+518.5,39 113x16 "Keys and commands" 12/16 400 text.primary
+659.5,39 43x16 "My own" 12/16 400 text.secondary
+730.5,39 63.5x16 "Full manual" 12/16 400 text.secondary
+1072,40 14x14 icon push-pin text.secondary
+1110,38 32x18 r4 #eef3f8 9% @1126,47
+1116,40 20x14 "Esc" 11/14 400 mono text.secondary
+156,73 1000x1 line.hairline
+182,104 158.5x19 "Nothing about “nmpa”" 15/20 600 text.primary
+182,126 168x16 "The closest command is nmap." 12/16 400 text.secondary
+182,154 89x28 r6 accent.base @226,168
+194,160 65x16 "Show nmap" 12/16 400 accent.on
+
+== R9.6  Empty  [monsoon]
+   picture 1312x262, the part that counts 156,18 1000x222
+156,18 1000x222 r12 surface.menu shadow
+172,33 22x22 app terminal
+204,34 40x19 "nmap" 15/20 600 text.primary
+254,36 59.5x16 "in Terminal" 12/16 400 text.tertiary
+518.5,36 113x16 "Keys and commands" 12/16 400 text.secondary
+647.5,30 67x28 r6 surface.hover @681,44
+659.5,36 43x16 "My own" 12/16 400 text.primary
+730.5,36 63.5x16 "Full manual" 12/16 400 text.secondary
+1072,37 14x14 icon push-pin text.secondary
+1110,35 32x18 r4 #eef3f8 9% @1126,44
+1116,37 20x14 "Esc" 11/14 400 mono text.secondary
+156,70 1000x1 line.hairline
+182,101 195.5x19 "Keep the lines you use here" 15/20 600 text.primary
+182,123 346.5x16 "They are saved on this desk as plain text. Leave passwords out." 12/16 400 text.secondary
+182,151 78.5x28 r6 accent.base @221,165
+194,157 54.5x16 "Add a line" 12/16 400 accent.on
+156,203 1000x1 line.hairline
+985,215 155x14 "~/.config/tiger-shell/mine.yaml" 11/14 400 text.tertiary
+
+== R9.7  Adding one  [monsoon]
+   Two fields in the place of a row. The line from the prompt is filled in already.
+   picture 1312x318, the part that counts 156,22 1000x274
+156,22 1000x274 r12 surface.menu shadow
+172,37 22x22 app terminal
+204,38 40x19 "nmap" 15/20 600 text.primary
+254,40 59.5x16 "in Terminal" 12/16 400 text.tertiary
+518.5,40 113x16 "Keys and commands" 12/16 400 text.secondary
+647.5,34 67x28 r6 surface.hover @681,48
+659.5,40 43x16 "My own" 12/16 400 text.primary
+730.5,40 63.5x16 "Full manual" 12/16 400 text.secondary
+1072,41 14x14 icon push-pin text.secondary
+1110,39 32x18 r4 #eef3f8 9% @1126,48
+1116,41 20x14 "Esc" 11/14 400 mono text.secondary
+156,74 1000x1 line.hairline
+170,89 972x112 r10 surface.raised @174,145
+182,101 62.5x14 "What it does" 11/14 400 text.tertiary
+182,119 280x32 r6 surface.hover @322,135
+192,126 122.5x17 "Quick look at the lab" 13/18 400 text.primary
+315.5,127 2x16 accent.base
+470,101 39x14 "The line" 11/14 400 text.tertiary
+470,119 660x32 r6 surface.hover @800,135
+480,126 179.5x17 "nmap -sn 192.168.1.0/24" 13/18 400 mono text.primary
+182,167 168.5x16 "One line, up to 600 characters." 12/16 400 text.secondary
+1011,161 62x28 r6 surface.hover @1042,175
+1023,167 38x16 "Cancel" 12/16 400 text.primary
+1079,161 51x28 r6 accent.base @1105,175
+1091,167 27x16 "Save" 12/16 400 accent.on
+182,222 29x16 "nmap" 12/16 400 mono code.command
+218,222 21.5x16 "-sV" 12/16 400 mono code.flag
+247,222 79x16 "--top-ports" 12/16 400 mono code.flag
+333,222 14.5x16 "20" 12/16 400 mono code.value
+355,222 43x16 "pi-lab" 12/16 400 mono code.value
+522,222 97.5x16 "What pi-lab offers" 12/16 400 text.secondary
+1116,223 14x14 icon trash text.tertiary
+156,259 1000x1 line.hairline
+172,271 63x14 "3 of 50 lines" 11/14 400 text.secondary
+985,271 155x14 "~/.config/tiger-shell/mine.yaml" 11/14 400 text.tertiary
+
+== R9.8  Removing one, and a line that looks like a password  [monsoon]
+   The row asks. The amber line appears while typing, and does not stop you.
+   picture 1312x268, the part that counts 156,22 1000x224
+156,22 1000x224 r12 surface.menu shadow
+172,37 22x22 app terminal
+204,38 40x19 "nmap" 15/20 600 text.primary
+254,40 59.5x16 "in Terminal" 12/16 400 text.tertiary
+518.5,40 113x16 "Keys and commands" 12/16 400 text.secondary
+647.5,34 67x28 r6 surface.hover @681,48
+659.5,40 43x16 "My own" 12/16 400 text.primary
+730.5,40 63.5x16 "Full manual" 12/16 400 text.secondary
+1072,41 14x14 icon push-pin text.secondary
+1110,39 32x18 r4 #eef3f8 9% @1126,48
+1116,41 20x14 "Esc" 11/14 400 mono text.secondary
+156,74 1000x1 line.hairline
+170,89 972x34 r6 accent.soft @656,93
+182,98 29x16 "nmap" 12/16 400 mono code.command
+218,98 21.5x16 "-sn" 12/16 400 mono code.flag
+247,98 101x16 "192.168.1.0/24" 12/16 400 mono code.value
+522,98 113x16 "Quick look at the lab" 12/16 400 text.secondary
+996,98 81x16 "Put in Terminal" 12/16 400 accent.base
+1085,97 45x18 r4 #eef3f8 9% @1108,106
+1091,99 33x14 "Enter" 11/14 400 mono text.secondary
+170,127 972x34 r6 surface.raised @656,131
+182,136 160.5x16 "Remove “What pi-lab offers”?" 12/16 400 text.primary
+1012,130 68.5x28 r6 surface.hover @1046,144
+1024,136 44.5x16 "Remove" 12/16 400 state.stop
+1086.5,130 51.5x28 r6 surface.hover @1112,144
+1098.5,136 27.5x16 "Keep" 12/16 400 text.primary
+182,174 14x14 icon warning state.warn
+204,173 421x16 "That line has a word after --password. Anyone who opens this file can read it." 12/16 400 state.warn
+156,209 1000x1 line.hairline
+172,221 63x14 "3 of 50 lines" 11/14 400 text.secondary
+985,221 155x14 "~/.config/tiger-shell/mine.yaml" 11/14 400 text.tertiary
+
+== R9.9  How it opens  [monsoon]
+   In Terminal with Super /, or from See them in the small panel, R28.11. Elsewhere from All, when there are more than 12 keys.
+   picture 400x90, the part that counts 128,52 143x24
+164,83 72x3 r2 text.primary
+128.5,52 143x24 r6 surface.menu shadow @137,64
+136.5,56 47.5x16 "Shortcut" 12/16 400 text.primary
+192,55 45x18 r4 #eef3f8 9% @214,64
+198,57 33x14 "Super" 11/14 400 mono text.secondary
+245,55 18.5x18 r4 #eef3f8 9% @254,64
+251,57 6.5x14 "/" 11/14 400 mono text.secondary
+
+== R9.10  With the dock under it  [monsoon]
+   The sheet opens above the dock, 8 px away. If there is no room it covers the dock.
+   picture 888x160, the part that counts 44,24 800x126
+120,92 648x58 r18 surface.bar @124,121
+132,99 44x44 app files
+190,99 44x44 app browser
+248,99 44x44 app terminal
+268,145 4x4 r2 text.primary
+306,99 44x44 app toolbox
+364,99 44x44 app wireshark
+422,99 44x44 app burpsuite
+480,99 44x44 app watch
+538,99 44x44 app ingle
+596,99 44x44 app slate
+654,99 44x44 app vault
+712,99 44x44 app phone
+44,24 800x60 r14 surface.menu shadow @444,54
+
+== R9.11  Padma  [padma]
+   picture 1312x316, the part that counts 156,24 1000x270
+156,24 1000x270 r12 surface.menu shadow
+172,39 22x22 app terminal
+204,40 40x19 "nmap" 15/20 600 text.primary
+254,42 59.5x16 "in Terminal" 12/16 400 text.tertiary
+506.5,36 137x28 r6 surface.hover @575,50
+518.5,42 113x16 "Keys and commands" 12/16 400 text.primary
+659.5,42 43x16 "My own" 12/16 400 text.secondary
+730.5,42 63.5x16 "Full manual" 12/16 400 text.secondary
+1072,43 14x14 icon push-pin text.secondary
+1110,41 32x18 r4 #101a21 9% @1126,50
+1116,43 20x14 "Esc" 11/14 400 mono text.secondary
+156,76 1000x1 line.hairline
+170,91 155x72 r10 surface.raised @179,100
+180,101 38.5x18 r4 #101a21 9% @199,110
+186,103 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+222.5,101 18.5x18 r4 #101a21 9% @232,110
+228.5,103 6.5x14 "R" 11/14 400 mono text.secondary
+311,103 4x14 "1" 11/14 400 text.tertiary
+180,137 79x16 "Search history" 12/16 400 text.primary
+333,91 155x72 r10 surface.raised @342,100
+343,101 38.5x18 r4 #101a21 9% @362,110
+349,103 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+385.5,101 18.5x18 r4 #101a21 9% @395,110
+391.5,103 6.5x14 "U" 11/14 400 mono text.secondary
+471,103 7x14 "2" 11/14 400 text.tertiary
+343,137 73x16 "Clear the line" 12/16 400 text.primary
+496,91 155x72 r10 surface.raised @505,100
+506,101 32x18 r4 #101a21 9% @522,110
+512,103 20x14 "Alt" 11/14 400 mono text.secondary
+542,101 18.5x18 r4 #101a21 9% @551,110
+548,103 6.5x14 "F" 11/14 400 mono text.secondary
+634.5,103 7x14 "3" 11/14 400 text.tertiary
+506,137 71.5x16 "Jump a word" 12/16 400 text.primary
+659,91 155x72 r10 surface.raised @668,100
+669,101 38.5x18 r4 #101a21 9% @688,110
+675,103 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+711.5,101 18.5x18 r4 #101a21 9% @721,110
+717.5,103 6.5x14 "C" 11/14 400 mono text.secondary
+797,103 7x14 "4" 11/14 400 text.tertiary
+669,137 36x16 "Stop it" 12/16 400 text.primary
+822,91 155x72 r10 surface.raised @831,100
+832,101 38.5x18 r4 #101a21 9% @851,110
+838,103 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+874.5,101 45x18 r4 #101a21 9% @897,110
+880.5,103 33x14 "Shift" 11/14 400 mono text.secondary
+923.5,101 18.5x18 r4 #101a21 9% @933,110
+929.5,103 6.5x14 "T" 11/14 400 mono text.secondary
+960,103 7x14 "5" 11/14 400 text.tertiary
+832,137 46.5x16 "New tab" 12/16 400 text.primary
+985,91 155x72 r10 surface.raised @994,100
+995,101 32x18 r4 #101a21 9% @1011,110
+1001,103 20x14 "Tab" 11/14 400 mono text.secondary
+1123.5,103 6.5x14 "6" 11/14 400 text.tertiary
+995,137 84x16 "Finish the word" 12/16 400 text.primary
+182,184 29x16 "nmap" 12/16 400 mono code.command
+218,184 21.5x16 "-sn" 12/16 400 mono code.flag
+247,184 65x16 "<network>" 12/16 400 mono code.value
+522,184 125.5x16 "Who is on this network" 12/16 400 text.secondary
+170,211 972x34 r6 accent.soft @656,215
+182,220 29x16 "nmap" 12/16 400 mono code.command
+218,220 21.5x16 "-sV" 12/16 400 mono code.flag
+247,220 57.5x16 "<device>" 12/16 400 mono code.value
+522,220 125x16 "What one device offers" 12/16 400 text.secondary
+996,220 81x16 "Put in Terminal" 12/16 400 accent.base
+1085,219 45x18 r4 #101a21 9% @1108,228
+1091,221 33x14 "Enter" 11/14 400 mono text.secondary
+156,257 1000x1 line.hairline
+172,269 261.5x14 "Enter puts the line in Terminal. It never runs by itself." 11/14 400 text.secondary
+1003,269 137x14 "From tldr-pages, CC BY 4.0" 11/14 400 text.tertiary

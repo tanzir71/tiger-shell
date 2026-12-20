@@ -1,0 +1,464 @@
+R20 Small screens and large text
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R20.1  What grows and what does not  [monsoon]
+   These replace “multiply everything”. They keep the desk recognisable.
+   picture 1280x331, the part that counts 0,0 1280x331
+0,0 1280x331 r12 surface.window @4,166
+22,21 23.5x16 "Text" 12/16 500 text.primary
+258,21 272.5x16 "Every size times 1.5, except titles: 20 becomes 28" 12/16 400 text.secondary
+22,48 1236x1 line.hairline
+22,60 31x16 "Rows" 12/16 500 text.primary
+258,60 209x16 "Two text lines plus 10. One line plus 18" 12/16 400 text.secondary
+22,87 1236x1 line.hairline
+22,99 30x16 "Icons" 12/16 500 text.primary
+258,99 180.5x16 "16 becomes 20. App tiles stay 44" 12/16 400 text.secondary
+22,126 1236x1 line.hairline
+22,138 132.5x16 "Corners, gaps, shadows" 12/16 500 text.primary
+258,138 76x16 "Never change" 12/16 400 text.secondary
+22,165 1236x1 line.hairline
+22,177 39.5x16 "Widths" 12/16 500 text.primary
+258,177 237x16 "Up to the screen less 64. Popups up to 502" 12/16 400 text.secondary
+22,204 1236x1 line.hairline
+22,216 49.5x16 "Sidebars" 12/16 500 text.primary
+258,216 390x16 "Go behind a Menu button when the window is under 1240 wide at 150%" 12/16 400 text.secondary
+22,243 1236x1 line.hairline
+22,255 90x16 "The main button" 12/16 500 text.primary
+258,255 187x16 "Stays in a foot that does not scroll" 12/16 400 text.secondary
+22,282 1236x1 line.hairline
+22,294 53.5x16 "A cut row" 12/16 500 text.primary
+258,294 255x16 "Always shows half a line, so you know to scroll" 12/16 400 text.secondary
+
+== R20.2  Launcher  [monsoon]
+   1160 wide, 560 high, 38 under the bar. The list takes the extra width.
+   picture 1280x720, the part that counts 0,0 1280x720
+0,0 1280x38 surface.bar @320,19
+12,10 18x18 icon x text.primary
+50,7 39.5x23 "Kate" 18/24 600 text.primary
+109.5,7 29.5x23 "File" 18/24 400 text.primary
+158.5,7 31.5x23 "Edit" 18/24 400 text.primary
+1016,4 34x30 r6 surface.hover @1018,19
+1024,10 18x18 icon scan text.primary
+1062,9.5 19x19 icon usb state.ok
+1093,9 20x20 icon wifi-high text.primary
+1125,9 20x20 icon bluetooth text.primary
+1157,8.5 21x21 icon battery-high text.primary
+1190,9 20x20 icon sidebar-simple text.primary
+1222,7 43x23 "17:46" 18/24 500 text.primary
+568.5,4 143x30 r15 #060708 @577,19
+584.5,7 79.5x23 "Home lab" 18/24 500 text.primary
+672,8 9.5x21 "3" 16/24 400 mono #8494a5
+689.5,15 8x8 r4 accent.base @694,19
+60,76 1160x560 r12 surface.menu shadow
+80,99 20x20 icon magnifying-glass text.secondary
+114,94.5 227x28 "what is on my network" 22/29 400 text.primary
+342,97 2x24 accent.base
+1155,97 45x24 r4 #eef3f8 9% @1178,109
+1163,98 29x21 "Esc" 16/20 400 mono text.secondary
+60,142 1160x1 line.hairline
+84,154 86x22 "Best match" 16.5/21 400 text.tertiary
+70,178 485x60 r6 accent.soft @482,208
+84,191 34x34 app toolbox
+132,184.5 149.5x26 "Map my network" 19.5/26 400 text.primary
+132,209.5 267x22 "Lists every device, changes nothing" 16.5/21 400 text.secondary
+489.5,196.5 52x22 "Recipe" 16.5/21 400 text.tertiary
+84,247 39.5x22 "Tools" 16.5/21 400 text.tertiary
+84,284 34x34 r8 surface.raised @113,301
+92,292 18x18 icon terminal text.secondary
+132,277.5 54x26 "Nmap" 19.5/26 400 text.primary
+132,302.5 278x22 "Asks which devices are on a network" 16.5/21 400 text.secondary
+510.5,289.5 31x22 "Tool" 16.5/21 400 text.tertiary
+84,344 34x34 r8 surface.raised @113,361
+92,352 18x18 icon terminal text.secondary
+132,337.5 79.5x26 "arp-scan" 19.5/26 400 text.primary
+132,362.5 252.5x22 "Lists every device on the network" 16.5/21 400 text.secondary
+510.5,349.5 31x22 "Tool" 16.5/21 400 text.tertiary
+84,400 33x22 "Also" 16.5/21 400 text.tertiary
+84,437 34x34 r8 surface.raised @113,454
+92,445 18x18 icon cards-three text.secondary
+132,430.5 186.5x26 "Nmap, find live hosts" 19.5/26 400 text.primary
+132,455.5 49.5x22 "4 lines" 16.5/21 400 text.secondary
+447.5,442.5 93.5x22 "Cheat-sheet" 16.5/21 400 text.tertiary
+84,497 34x34 r8 surface.raised @113,514
+92,505 18x18 icon wifi-high text.secondary
+132,490.5 47x26 "Wi-Fi" 19.5/26 400 text.primary
+132,515.5 70.5x22 "Home 5G" 16.5/21 400 text.secondary
+487,502.5 54x22 "Setting" 16.5/21 400 text.tertiary
+590,162 220.5x36 "Map my network" 28/35 600 text.primary
+590,212 573.5x52 "Asks every address on your network if anyone is home, then lists who answered." 19.5/26 400 text.secondary
+590,278 606x51 r6 surface.terminal @893,304
+604,292 43x23 "nmap" 18/27 400 mono code.command
+658,292 32.5x23 "-sn" 18/27 400 mono code.flag
+701.5,292 151x23 "192.168.1.0/24" 18/27 400 mono code.value
+590,346 18x18 icon shield-check state.ok
+615,343 86x23 "Only looks" 18/24 400 state.ok
+719,346 18x18 icon clock text.secondary
+744,343 25x23 "3 s" 18/24 400 text.secondary
+787,346 18x18 icon lock-simple text.secondary
+812,343 79.5x23 "No admin" 18/24 400 text.secondary
+590,381 153.5x38 r6 accent.base @667,400
+606,388 121.5x23 "Put in Terminal" 18/24 400 accent.on
+751.5,381 131.5x38 r6 surface.raised @817,400
+767.5,388 99.5x23 "Open recipe" 18/24 400 text.primary
+
+== R20.3  Control centre with a notice  [monsoon]
+   502 wide. The middle scrolls, and the foot stays. The notice sits 8 px to its left.
+   picture 1280x720, the part that counts 0,0 1280x720
+0,0 1280x38 surface.bar @320,19
+12,10 18x18 icon x text.primary
+50,7 44.5x23 "Desk" 18/24 600 text.primary
+1016,4 34x30 r6 surface.hover @1018,19
+1024,10 18x18 icon scan text.primary
+1062,9.5 19x19 icon usb state.ok
+1093,9 20x20 icon wifi-high text.primary
+1125,9 20x20 icon bluetooth text.primary
+1157,8.5 21x21 icon battery-high text.primary
+1190,9 20x20 icon sidebar-simple text.primary
+1222,7 43x23 "17:46" 18/24 500 text.primary
+568.5,4 143x30 r15 #060708 @577,19
+584.5,7 79.5x23 "Home lab" 18/24 500 text.primary
+672,8 9.5x21 "3" 16/24 400 mono #8494a5
+689.5,15 8x8 r4 accent.base @694,19
+766,46 502x628 r14 surface.menu shadow
+780,60 232x68 r12 accent.soft @838,94
+792,75 38x38 r19 accent.base @824,94
+801.5,84.5 19x19 icon wifi-high accent.on
+842,71.5 44x23 "Wi-Fi" 18/24 500 text.primary
+842,94.5 70.5x22 "Home 5G" 16.5/21 400 text.secondary
+1022,60 232x68 r12 accent.soft @1080,94
+1034,75 38x38 r19 accent.base @1066,94
+1043.5,84.5 19x19 icon bluetooth accent.on
+1084,71.5 82.5x23 "Bluetooth" 18/24 500 text.primary
+1084,94.5 108.5x22 "Tanzir’s phone" 16.5/21 400 text.secondary
+780,138 232x68 r12 surface.raised @838,172
+792,153 38x38 r19 surface.hover @824,172
+801.5,162.5 19x19 icon shield-check text.secondary
+842,149.5 37x23 "VPN" 18/24 500 text.primary
+842,172.5 23.5x22 "Off" 16.5/21 400 text.secondary
+1022,138 232x68 r12 surface.raised @1080,172
+1034,153 38x38 r19 surface.hover @1066,172
+1043.5,162.5 19x19 icon microphone text.secondary
+1084,149.5 99x23 "Microphone" 18/24 500 text.primary
+1084,172.5 22x22 "On" 16.5/21 400 text.secondary
+780,216 474x120 r12 surface.raised @784,276
+794,230 95.5x23 "Wi-Fi cards" 18/24 500 text.primary
+1176.5,230 63.5x23 "Change" 18/24 400 accent.base
+794,266 20x20 icon wifi-high state.ok
+826,264 57x23 "Built in" 18/24 400 text.primary
+1191.5,264.5 48.5x22 "Online" 16.5/21 400 text.secondary
+794,300 20x20 icon broadcast text.secondary
+826,298 105x23 "USB adapter" 18/24 400 text.primary
+1129,298.5 111x22 "Not connected" 16.5/21 400 text.secondary
+780,346 474x100 r12 surface.raised @784,396
+794,362 20x20 icon usb state.ok
+822,360 80.5x23 "This stick" 18/24 500 text.primary
+1189,360 51x23 "Saved" 18/24 400 state.ok
+794,394 446x4 r2 line.strong
+794,394 142.5x4 r2 accent.base
+794,408.5 128.5x22 "19 of 60 GB used" 16.5/21 400 text.secondary
+1136,408 104x23 "Make a copy" 18/24 400 accent.base
+780,456 474x94 r12 surface.raised @1017,503
+794,474 20x20 icon sun text.secondary
+828,480 412x8 r4 line.strong @1215,484
+828,480 255.5x8 r4 text.primary @956,484
+794,512 20x20 icon speaker-high text.secondary
+828,518 412x8 r4 line.strong @1034,522
+828,518 169x8 r4 text.primary @912,522
+766,619 502x1 line.hairline
+786,635 40x23 "Lock" 18/24 400 text.secondary
+844,635 47x23 "Sleep" 18/24 400 text.secondary
+1124,635 124x23 "Save and eject" 18/24 500 text.primary
+278,46 480x128 r14 surface.menu shadow @307,110
+294,60 34x34 app phone
+340,60 37.5x26 "Rafi" 19.5/26 600 text.primary
+710,61.5 32x22 "now" 16.5/21 400 text.tertiary
+340,88 279x23 "Did the router update go through?" 18/24 400 text.secondary
+340,122 78.5x38 r6 surface.hover @379,141
+356,129 46.5x23 "Reply" 18/24 400 text.primary
+
+== R20.4  Toolbox, a tool chosen  [monsoon]
+   The sidebar is behind Menu. Today that button says Jobs, though Learn and Find are in it too.
+   picture 1280x720, the part that counts 0,0 1280x720
+0,0 1280x38 surface.bar @320,19
+12,10 18x18 icon x text.primary
+50,7 68x23 "Toolbox" 18/24 600 text.primary
+1016,4 34x30 r6 surface.hover @1018,19
+1024,10 18x18 icon scan text.primary
+1062,9.5 19x19 icon usb state.ok
+1093,9 20x20 icon wifi-high text.primary
+1125,9 20x20 icon bluetooth text.primary
+1157,8.5 21x21 icon battery-high text.primary
+1190,9 20x20 icon sidebar-simple text.primary
+1222,7 43x23 "17:46" 18/24 500 text.primary
+568.5,4 143x30 r15 #060708 @577,19
+584.5,7 79.5x23 "Home lab" 18/24 500 text.primary
+672,8 9.5x21 "3" 16/24 400 mono #8494a5
+689.5,15 8x8 r4 accent.base @694,19
+32,54 1216x628 r12 surface.window shadow
+32,54 1216x42 surface.sidebar @640,75
+46,63 66x23 "Toolbox" 18/24 500 text.primary
+1162.5,67.5 15x15 icon minus text.secondary
+1190.5,67.5 15x15 icon square text.secondary
+1218.5,67.5 15x15 icon x text.secondary
+56,120 96x38 r6 surface.raised @104,139
+68,130 18x18 icon list-bullets text.primary
+94,127 46x23 "Menu" 18/24 400 text.primary
+162,116 662x46 r6 surface.raised @493,122
+176,129 20x20 icon magnifying-glass text.secondary
+204,126 294.5x26 "find pages my site doesn’t link to" 19.5/26 400 text.primary
+499.5,127 2x24 accent.base
+56,175 511.5x36 "5 tools find pages a site doesn’t link to" 28/35 600 text.primary
+56,211 97x23 "Easiest first" 18/24 400 text.secondary
+56,249 768x74 r10 accent.soft @778,258
+72,261 33x26 "ffuf" 19.5/26 500 text.primary
+117,270.5 7x7 r4 accent.base @121,274
+129,270.5 7x7 r4 line.strong @133,274
+141,270.5 7x7 r4 line.strong @145,274
+72,287 226x23 "Tries names from a list, fast" 18/24 400 text.secondary
+733,274.5 75x22 "Start here" 16.5/21 400 state.ok
+72,337 84.5x26 "Gobuster" 19.5/26 500 text.primary
+168.5,346.5 7x7 r4 accent.base @172,350
+180.5,346.5 7x7 r4 line.strong @184,350
+192.5,346.5 7x7 r4 line.strong @196,350
+72,363 450.5x23 "Tries common page names and lists the ones that exist" 18/24 400 text.secondary
+751,350.5 57x22 "1 recipe" 16.5/21 400 text.tertiary
+72,413 85x26 "dirsearch" 19.5/26 500 text.primary
+169,422.5 7x7 r4 accent.base @173,426
+181,422.5 7x7 r4 line.strong @185,426
+193,422.5 7x7 r4 line.strong @197,426
+72,439 436.5x23 "Comes with its own list, so there is nothing to choose" 18/24 400 text.secondary
+72,489 105.5x26 "feroxbuster" 19.5/26 500 text.primary
+189.5,498.5 7x7 r4 accent.base @193,502
+201.5,498.5 7x7 r4 accent.base @205,502
+213.5,498.5 7x7 r4 line.strong @217,502
+72,515 313.5x23 "Follows each folder it finds, on its own" 18/24 400 text.secondary
+848,96 400x586 surface.sidebar @1224,166
+872,117 50x36 "ffuf" 28/35 600 text.primary
+1193,132 7x7 r4 accent.base
+1205,132 7x7 r4 line.strong
+1217,132 7x7 r4 line.strong
+872,167 351x47 "Finds pages a site doesn’t link to, by trying names from a list." 18/24 400 text.secondary
+872,229 352x78 r6 surface.terminal @1203,268
+886,243 43x23 "ffuf" 18/27 400 mono code.command
+940,243 21.5x23 "-u" 18/27 400 mono code.flag
+972.5,243 227x23 "http://127.0.0.1/FUZZ" 18/27 400 mono code.value
+886,270 21.5x23 "-w" 18/27 400 mono code.flag
+918.5,270 108x23 "common.txt" 18/27 400 mono code.value
+872,321 21.5x23 "-u" 18/24 400 mono code.flag
+920,321 253.5x47 "The address. FUZZ is the part it changes." 18/24 400 text.secondary
+872,375 21.5x23 "-w" 18/24 400 mono code.flag
+920,375 191.5x23 "The list of names to try." 18/24 400 text.secondary
+872,622 153.5x38 r6 accent.base @949,641
+888,629 121.5x23 "Put in Terminal" 18/24 400 accent.on
+1033.5,622 93.5x38 r6 surface.raised @1080,641
+1049.5,629 61.5x23 "Learn it" 18/24 400 text.primary
+
+== R20.5  Toolbox, the menu open  [monsoon]
+   Over the page, 360 wide. Escape or a press outside closes it.
+   picture 1280x720, the part that counts 0,0 1280x720
+0,0 1280x38 surface.bar @320,19
+12,10 18x18 icon x text.primary
+50,7 68x23 "Toolbox" 18/24 600 text.primary
+1016,4 34x30 r6 surface.hover @1018,19
+1024,10 18x18 icon scan text.primary
+1062,9.5 19x19 icon usb state.ok
+1093,9 20x20 icon wifi-high text.primary
+1125,9 20x20 icon bluetooth text.primary
+1157,8.5 21x21 icon battery-high text.primary
+1190,9 20x20 icon sidebar-simple text.primary
+1222,7 43x23 "17:46" 18/24 500 text.primary
+568.5,4 143x30 r15 #060708 @577,19
+584.5,7 79.5x23 "Home lab" 18/24 500 text.primary
+672,8 9.5x21 "3" 16/24 400 mono #8494a5
+689.5,15 8x8 r4 accent.base @694,19
+32,54 1216x628 r12 surface.window shadow
+32,54 1216x42 surface.sidebar @640,75
+46,63 66x23 "Toolbox" 18/24 500 text.primary
+1162.5,67.5 15x15 icon minus text.secondary
+1190.5,67.5 15x15 icon square text.secondary
+1218.5,67.5 15x15 icon x text.secondary
+56,120 96x38 r6 accent.soft
+68,130 18x18 icon list-bullets text.primary
+94,127 46x23 "Menu" 18/24 400 text.primary
+162,116 662x46 r6 surface.raised
+176,129 20x20 icon magnifying-glass text.secondary
+204,126 294.5x26 "find pages my site doesn’t link to" 19.5/26 400 text.primary
+499.5,127 2x24 accent.base
+56,175 511.5x36 "5 tools find pages a site doesn’t link to" 28/35 600 text.primary
+56,211 97x23 "Easiest first" 18/24 400 text.secondary
+56,249 768x74 r10 accent.soft
+72,261 33x26 "ffuf" 19.5/26 500 text.primary
+117,270.5 7x7 r4 accent.base
+129,270.5 7x7 r4 line.strong
+141,270.5 7x7 r4 line.strong
+72,287 226x23 "Tries names from a list, fast" 18/24 400 text.secondary
+733,274.5 75x22 "Start here" 16.5/21 400 state.ok
+72,337 84.5x26 "Gobuster" 19.5/26 500 text.primary
+168.5,346.5 7x7 r4 accent.base
+180.5,346.5 7x7 r4 line.strong
+192.5,346.5 7x7 r4 line.strong
+72,363 450.5x23 "Tries common page names and lists the ones that exist" 18/24 400 text.secondary
+751,350.5 57x22 "1 recipe" 16.5/21 400 text.tertiary
+72,413 85x26 "dirsearch" 19.5/26 500 text.primary
+169,422.5 7x7 r4 accent.base
+181,422.5 7x7 r4 line.strong
+193,422.5 7x7 r4 line.strong
+72,439 436.5x23 "Comes with its own list, so there is nothing to choose" 18/24 400 text.secondary
+72,489 105.5x26 "feroxbuster" 19.5/26 500 text.primary
+189.5,498.5 7x7 r4 accent.base
+201.5,498.5 7x7 r4 accent.base
+213.5,498.5 7x7 r4 line.strong
+72,515 313.5x23 "Follows each folder it finds, on its own" 18/24 400 text.secondary
+848,96 400x586 surface.sidebar
+872,117 50x36 "ffuf" 28/35 600 text.primary
+1193,132 7x7 r4 accent.base
+1205,132 7x7 r4 line.strong
+1217,132 7x7 r4 line.strong
+872,167 351x47 "Finds pages a site doesn’t link to, by trying names from a list." 18/24 400 text.secondary
+872,229 352x78 r6 surface.terminal
+886,243 43x23 "ffuf" 18/27 400 mono code.command
+940,243 21.5x23 "-u" 18/27 400 mono code.flag
+972.5,243 227x23 "http://127.0.0.1/FUZZ" 18/27 400 mono code.value
+886,270 21.5x23 "-w" 18/27 400 mono code.flag
+918.5,270 108x23 "common.txt" 18/27 400 mono code.value
+872,321 21.5x23 "-u" 18/24 400 mono code.flag
+920,321 253.5x47 "The address. FUZZ is the part it changes." 18/24 400 text.secondary
+872,375 21.5x23 "-w" 18/24 400 mono code.flag
+920,375 191.5x23 "The list of names to try." 18/24 400 text.secondary
+872,622 153.5x38 r6 accent.base
+888,629 121.5x23 "Put in Terminal" 18/24 400 accent.on
+1033.5,622 93.5x38 r6 surface.raised
+1049.5,629 61.5x23 "Learn it" 18/24 400 text.primary
+32,96 1216x586 #03080f 45% @640,389
+32,96 360x586 surface.sidebar shadow @212,612
+58,120 20x20 icon book-open text.secondary
+92,117 50x26 "Learn" 19.5/26 400 text.secondary
+44,152 336x44 r8 surface.hover @212,174
+58,164 20x20 icon magnifying-glass text.primary
+92,161 94x26 "Find a tool" 19.5/26 400 text.primary
+58,208 20x20 icon cards-three text.secondary
+92,205 71x26 "Recipes" 19.5/26 400 text.secondary
+58,252 20x20 icon flask text.secondary
+92,249 120x26 "Practice sites" 19.5/26 400 text.secondary
+58,297 47x22 "By job" 16.5/21 400 text.tertiary
+58,333 189.5x23 "Look around a network" 18/24 400 text.secondary
+58,377 123.5x23 "Test a web app" 18/24 400 text.secondary
+58,421 218.5x23 "Crack or check passwords" 18/24 400 text.secondary
+58,465 131x23 "Work with Wi-Fi" 18/24 400 text.secondary
+58,509 105x23 "Watch traffic" 18/24 400 text.secondary
+58,553 180.5x23 "Check for weak spots" 18/24 400 text.secondary
+
+== R20.6  A recipe  [monsoon]
+   Title to buttons without scrolling. The two buttons are in the foot.
+   picture 1280x720, the part that counts 0,0 1280x720
+0,0 1280x38 surface.bar @320,19
+12,10 18x18 icon x text.primary
+50,7 68x23 "Toolbox" 18/24 600 text.primary
+1016,4 34x30 r6 surface.hover @1018,19
+1024,10 18x18 icon scan text.primary
+1062,9.5 19x19 icon usb state.ok
+1093,9 20x20 icon wifi-high text.primary
+1125,9 20x20 icon bluetooth text.primary
+1157,8.5 21x21 icon battery-high text.primary
+1190,9 20x20 icon sidebar-simple text.primary
+1222,7 43x23 "17:46" 18/24 500 text.primary
+568.5,4 143x30 r15 #060708 @577,19
+584.5,7 79.5x23 "Home lab" 18/24 500 text.primary
+672,8 9.5x21 "3" 16/24 400 mono #8494a5
+689.5,15 8x8 r4 accent.base @694,19
+32,54 1216x628 r12 surface.window shadow
+32,54 1216x42 surface.sidebar @640,75
+46,63 66x23 "Toolbox" 18/24 500 text.primary
+1162.5,67.5 15x15 icon minus text.secondary
+1190.5,67.5 15x15 icon square text.secondary
+1218.5,67.5 15x15 icon x text.secondary
+60,116 96x38 r6 surface.raised @108,135
+72,126 18x18 icon list-bullets text.primary
+98,123 46x23 "Menu" 18/24 400 text.primary
+166,123 152x23 "Files and evidence" 18/24 400 text.secondary
+60,167 342x36 "Is this download genuine?" 28/35 600 text.primary
+60,205 391x26 "Reads the file and prints a code unique to it." 19.5/26 400 text.secondary
+60,245 117x23 "The download" 18/24 500 text.primary
+60,275 1056.5x46 r6 surface.raised @588,298
+74,288 20x20 icon file-text text.secondary
+102,285 282x26 "~/Downloads/router-update.bin" 19.5/26 400 text.primary
+1124.5,279 95.5x38 r6 surface.raised @1172,298
+1140.5,286 63.5x23 "Change" 18/24 400 text.primary
+60,335 1160x51 r6 surface.terminal @640,361
+74,349 97x23 "sha256sum" 18/27 400 mono code.command
+182,349 313x23 "~/Downloads/router-update.bin" 18/27 400 mono code.value
+60,400 97x23 "sha256sum" 18/24 400 mono code.command
+310,400 272x26 "Read the file and print its code" 19.5/26 400 text.primary
+310,426 584x23 "The code is 64 letters and numbers. One changed byte changes all of it." 18/24 400 text.secondary
+60,464 1160x1 line.hairline
+60,479 183.5x23 "router-update.bin" 18/24 400 mono code.value
+310,479 160x26 "The file you chose" 19.5/26 400 text.primary
+310,505 237.5x23 "18 MB, landed today at 17:30." 18/24 400 text.secondary
+32,615 1216x1 line.hairline
+60,640 18x18 icon shield-check state.ok
+85,637 86x23 "Only looks" 18/24 400 state.ok
+189,640 18x18 icon clock text.secondary
+214,637 84.5x23 "A moment" 18/24 400 text.secondary
+974,630 74.5x38 r6 surface.raised @1011,649
+990,637 42.5x23 "Copy" 18/24 400 text.primary
+1066.5,630 153.5x38 r6 accent.base @1143,649
+1082.5,637 121.5x23 "Put in Terminal" 18/24 400 accent.on
+
+== R20.7  Phone  [monsoon]
+   The left column becomes one strip. The switches are behind What it may do.
+   picture 1280x720, the part that counts 0,0 1280x720
+0,0 1280x38 surface.bar @320,19
+12,10 18x18 icon x text.primary
+50,7 54x23 "Phone" 18/24 600 text.primary
+1016,4 34x30 r6 surface.hover @1018,19
+1024,10 18x18 icon scan text.primary
+1062,9.5 19x19 icon usb state.ok
+1093,9 20x20 icon wifi-high text.primary
+1125,9 20x20 icon bluetooth text.primary
+1157,8.5 21x21 icon battery-high text.primary
+1190,9 20x20 icon sidebar-simple text.primary
+1222,7 43x23 "17:46" 18/24 500 text.primary
+568.5,4 143x30 r15 #060708 @577,19
+584.5,7 79.5x23 "Home lab" 18/24 500 text.primary
+672,8 9.5x21 "3" 16/24 400 mono #8494a5
+689.5,15 8x8 r4 accent.base @694,19
+32,54 1216x628 r12 surface.window shadow
+32,54 1216x42 surface.sidebar @640,75
+46,63 53x23 "Phone" 18/24 500 text.primary
+1162.5,67.5 15x15 icon minus text.secondary
+1190.5,67.5 15x15 icon square text.secondary
+1218.5,67.5 15x15 icon x text.secondary
+32,96 1216x76 surface.sidebar @640,105
+56,122 24x24 icon device-mobile text.secondary
+94,109 134.5x26 "Tanzir’s phone" 19.5/26 600 text.primary
+94,143 8x8 r4 state.ok @98,147
+110,135 295x23 "Near, 82%, over Bluetooth and Wi-Fi" 18/24 400 text.secondary
+976.5,115 155x38 r6 surface.hover @1054,134
+992.5,122 123x23 "What it may do" 18/24 400 text.primary
+1139,115 85x38 r6 surface.hover @1182,134
+1155,122 53x23 "Ring it" 18/24 400 text.primary
+56,193 61.5x23 "Arrivals" 18/24 400 text.secondary
+135.5,186 85.5x38 r6 surface.hover @178,205
+149.5,193 57.5x23 "Photos" 18/24 400 text.primary
+239,193 38.5x23 "Files" 18/24 400 text.secondary
+309.5,193 84x23 "Messages" 18/24 400 text.secondary
+425,193 63x23 "Notices" 18/24 400 text.secondary
+958.5,193 75x23 "2 chosen" 18/24 400 text.secondary
+1046,186 178x38 r6 accent.base @1135,205
+1062,193 146x23 "Keep on this stick" 18/24 400 accent.on
+314,372 18x18 r9 accent.base
+317.5,375.5 11x11 icon check accent.on
+608,372 18x18 r9 accent.base
+611.5,375.5 11x11 icon check accent.on
+56,412 1168x56 r8 surface.raised @640,419
+70,430 20x20 icon file-text text.secondary
+104,423 257.5x23 "router-manual.pdf to the phone" 18/24 400 text.primary
+104,453 926x4 r2 line.strong
+104,453 565x4 r2 accent.base
+1044,428.5 81x22 "11 of 18 MB" 16.5/21 400 text.secondary
+1139.5,421 70.5x38 r6 surface.hover @1175,440
+1155.5,428 38.5x23 "Stop" 18/24 400 text.primary
+56,600 1168x64 r10 surface.raised @126,632
+508.5,622 20x20 icon export text.secondary
+538.5,620 232.5x23 "Drop files here to send them" 18/24 400 text.secondary

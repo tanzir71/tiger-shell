@@ -1,0 +1,449 @@
+R23 What the bar opens
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R23.1  The month, and what you missed  [monsoon]
+   One popup, not Plasma’s two. Newest first, 4 at most, then Show all.
+   picture 428x506, the part that counts 36,14 372x453
+36,14 372x453 r14 surface.menu shadow @58,241
+56,32 161.5x19 "Saturday 19 December" 15/20 600 text.primary
+348,35 14x14 icon caret-left text.secondary
+374,35 14x14 icon caret-right text.secondary
+85,70 9.5x14 "M" 11/14 400 text.tertiary
+131,70 6x14 "T" 11/14 400 text.tertiary
+173,70 10.5x14 "W" 11/14 400 text.tertiary
+219,70 6x14 "T" 11/14 400 text.tertiary
+263,70 6.5x14 "F" 11/14 400 text.tertiary
+306.5,70 7x14 "S" 11/14 400 text.tertiary
+350.5,70 7x14 "S" 11/14 400 text.tertiary
+82.5,99 15.5x16 "30" 12/16 400 text.tertiary
+131.5,99 4.5x16 "1" 12/16 400 text.primary
+174.5,99 7.5x16 "2" 12/16 400 text.primary
+218.5,99 7.5x16 "3" 12/16 400 text.primary
+262.5,99 7.5x16 "4" 12/16 400 text.primary
+306,99 7.5x16 "5" 12/16 400 text.primary
+350.5,99 7x16 "6" 12/16 400 text.primary
+87,129 6.5x16 "7" 12/16 400 text.primary
+130.5,129 7.5x16 "8" 12/16 400 text.primary
+174.5,129 7x16 "9" 12/16 400 text.primary
+216,129 12.5x16 "10" 12/16 400 text.primary
+261.5,129 9x16 "11" 12/16 400 text.primary
+304,129 12x16 "12" 12/16 400 text.primary
+348,129 12x16 "13" 12/16 400 text.primary
+84,159 12x16 "14" 12/16 400 text.primary
+128,159 12x16 "15" 12/16 400 text.primary
+172,159 11.5x16 "16" 12/16 400 text.primary
+216.5,159 10.5x16 "17" 12/16 400 text.primary
+260,159 11.5x16 "18" 12/16 400 text.primary
+296,154 28x26 r6 accent.base @300,167
+304,159 11.5x16 "19" 12/16 400 accent.on
+346.5,159 15.5x16 "20" 12/16 400 text.primary
+84,189 12x16 "21" 12/16 400 text.primary
+126.5,189 15x16 "22" 12/16 400 text.primary
+170.5,189 14.5x16 "23" 12/16 400 text.primary
+215,189 14.5x16 "24" 12/16 400 text.primary
+258.5,189 15x16 "25" 12/16 400 text.primary
+302.5,189 14.5x16 "26" 12/16 400 text.primary
+347.5,189 13.5x16 "27" 12/16 400 text.primary
+82.5,219 14.5x16 "28" 12/16 400 text.primary
+126.5,219 14.5x16 "29" 12/16 400 text.primary
+170.5,219 15.5x16 "30" 12/16 400 text.primary
+216,219 12x16 "31" 12/16 400 text.primary
+263.5,219 4.5x16 "1" 12/16 400 text.tertiary
+306.5,219 7.5x16 "2" 12/16 400 text.tertiary
+350.5,219 7.5x16 "3" 12/16 400 text.tertiary
+50,252 344x136 r12 surface.raised @54,320
+62,264 71x16 "Earlier today" 12/16 500 text.primary
+352.5,264 29.5x16 "Clear" 12/16 400 accent.base
+66,295 22x22 app phone
+98,290.5 22.5x16 "Rafi" 12/16 500 text.primary
+98,307.5 170.5x14 "Did the router update go through?" 11/14 400 text.secondary
+351.5,299 26.5x14 "17:40" 11/14 400 text.tertiary
+66,343 22x22 app watch
+98,338.5 168x16 "A new device joined Home lab" 12/16 500 text.primary
+98,355.5 102x14 "You said you know it" 11/14 400 text.secondary
+354.5,347 24x14 "17:12" 11/14 400 text.tertiary
+50,398 344x55 r12 surface.raised @222,405
+62,417.5 16x16 icon bell text.secondary
+88,410 30.5x16 "Quiet" 12/16 500 text.primary
+88,427 15.5x14 "Off" 11/14 400 text.secondary
+352,416.5 30x18 r9 line.strong @375,426
+354,418.5 14x14 r7 text.primary @361,426
+
+== R23.2  Nothing missed, and quiet  [monsoon]
+   Quiet says when it ends. Pressing the line offers 1 hour, until morning, until I turn it off.
+   picture 428x506, the part that counts 36,14 372x357
+36,14 372x357 r14 surface.menu shadow @58,193
+56,32 161.5x19 "Saturday 19 December" 15/20 600 text.primary
+348,35 14x14 icon caret-left text.secondary
+374,35 14x14 icon caret-right text.secondary
+85,70 9.5x14 "M" 11/14 400 text.tertiary
+131,70 6x14 "T" 11/14 400 text.tertiary
+173,70 10.5x14 "W" 11/14 400 text.tertiary
+219,70 6x14 "T" 11/14 400 text.tertiary
+263,70 6.5x14 "F" 11/14 400 text.tertiary
+306.5,70 7x14 "S" 11/14 400 text.tertiary
+350.5,70 7x14 "S" 11/14 400 text.tertiary
+82.5,99 15.5x16 "30" 12/16 400 text.tertiary
+131.5,99 4.5x16 "1" 12/16 400 text.primary
+174.5,99 7.5x16 "2" 12/16 400 text.primary
+218.5,99 7.5x16 "3" 12/16 400 text.primary
+262.5,99 7.5x16 "4" 12/16 400 text.primary
+306,99 7.5x16 "5" 12/16 400 text.primary
+350.5,99 7x16 "6" 12/16 400 text.primary
+87,129 6.5x16 "7" 12/16 400 text.primary
+130.5,129 7.5x16 "8" 12/16 400 text.primary
+174.5,129 7x16 "9" 12/16 400 text.primary
+216,129 12.5x16 "10" 12/16 400 text.primary
+261.5,129 9x16 "11" 12/16 400 text.primary
+304,129 12x16 "12" 12/16 400 text.primary
+348,129 12x16 "13" 12/16 400 text.primary
+84,159 12x16 "14" 12/16 400 text.primary
+128,159 12x16 "15" 12/16 400 text.primary
+172,159 11.5x16 "16" 12/16 400 text.primary
+216.5,159 10.5x16 "17" 12/16 400 text.primary
+260,159 11.5x16 "18" 12/16 400 text.primary
+296,154 28x26 r6 accent.base @300,167
+304,159 11.5x16 "19" 12/16 400 accent.on
+346.5,159 15.5x16 "20" 12/16 400 text.primary
+84,189 12x16 "21" 12/16 400 text.primary
+126.5,189 15x16 "22" 12/16 400 text.primary
+170.5,189 14.5x16 "23" 12/16 400 text.primary
+215,189 14.5x16 "24" 12/16 400 text.primary
+258.5,189 15x16 "25" 12/16 400 text.primary
+302.5,189 14.5x16 "26" 12/16 400 text.primary
+347.5,189 13.5x16 "27" 12/16 400 text.primary
+82.5,219 14.5x16 "28" 12/16 400 text.primary
+126.5,219 14.5x16 "29" 12/16 400 text.primary
+170.5,219 15.5x16 "30" 12/16 400 text.primary
+216,219 12x16 "31" 12/16 400 text.primary
+263.5,219 4.5x16 "1" 12/16 400 text.tertiary
+306.5,219 7.5x16 "2" 12/16 400 text.tertiary
+350.5,219 7.5x16 "3" 12/16 400 text.tertiary
+50,252 344x40 r12 surface.raised @222,257
+62,264 153.5x16 "Nothing since you signed in." 12/16 400 text.secondary
+50,302 344x55 r12 surface.raised @222,309
+62,321.5 16x16 icon bell-slash text.secondary
+88,314 30.5x16 "Quiet" 12/16 500 text.primary
+88,331 156.5x14 "Until 18:46. Warnings still show." 11/14 400 text.secondary
+352,320.5 30x18 r9 accent.base @360,330
+366,322.5 14x14 r7 accent.on @373,330
+
+== R23.3  Padma  [padma]
+   picture 428x506, the part that counts 36,14 372x357
+36,14 372x357 r14 surface.menu shadow @58,193
+56,32 161.5x19 "Saturday 19 December" 15/20 600 text.primary
+348,35 14x14 icon caret-left text.secondary
+374,35 14x14 icon caret-right text.secondary
+85,70 9.5x14 "M" 11/14 400 text.tertiary
+131,70 6x14 "T" 11/14 400 text.tertiary
+173,70 10.5x14 "W" 11/14 400 text.tertiary
+219,70 6x14 "T" 11/14 400 text.tertiary
+263,70 6.5x14 "F" 11/14 400 text.tertiary
+306.5,70 7x14 "S" 11/14 400 text.tertiary
+350.5,70 7x14 "S" 11/14 400 text.tertiary
+82.5,99 15.5x16 "30" 12/16 400 text.tertiary
+131.5,99 4.5x16 "1" 12/16 400 text.primary
+174.5,99 7.5x16 "2" 12/16 400 text.primary
+218.5,99 7.5x16 "3" 12/16 400 text.primary
+262.5,99 7.5x16 "4" 12/16 400 text.primary
+306,99 7.5x16 "5" 12/16 400 text.primary
+350.5,99 7x16 "6" 12/16 400 text.primary
+87,129 6.5x16 "7" 12/16 400 text.primary
+130.5,129 7.5x16 "8" 12/16 400 text.primary
+174.5,129 7x16 "9" 12/16 400 text.primary
+216,129 12.5x16 "10" 12/16 400 text.primary
+261.5,129 9x16 "11" 12/16 400 text.primary
+304,129 12x16 "12" 12/16 400 text.primary
+348,129 12x16 "13" 12/16 400 text.primary
+84,159 12x16 "14" 12/16 400 text.primary
+128,159 12x16 "15" 12/16 400 text.primary
+172,159 11.5x16 "16" 12/16 400 text.primary
+216.5,159 10.5x16 "17" 12/16 400 text.primary
+260,159 11.5x16 "18" 12/16 400 text.primary
+296,154 28x26 r6 accent.base @300,167
+304,159 11.5x16 "19" 12/16 400 accent.on
+346.5,159 15.5x16 "20" 12/16 400 text.primary
+84,189 12x16 "21" 12/16 400 text.primary
+126.5,189 15x16 "22" 12/16 400 text.primary
+170.5,189 14.5x16 "23" 12/16 400 text.primary
+215,189 14.5x16 "24" 12/16 400 text.primary
+258.5,189 15x16 "25" 12/16 400 text.primary
+302.5,189 14.5x16 "26" 12/16 400 text.primary
+347.5,189 13.5x16 "27" 12/16 400 text.primary
+82.5,219 14.5x16 "28" 12/16 400 text.primary
+126.5,219 14.5x16 "29" 12/16 400 text.primary
+170.5,219 15.5x16 "30" 12/16 400 text.primary
+216,219 12x16 "31" 12/16 400 text.primary
+263.5,219 4.5x16 "1" 12/16 400 text.tertiary
+306.5,219 7.5x16 "2" 12/16 400 text.tertiary
+350.5,219 7.5x16 "3" 12/16 400 text.tertiary
+50,252 344x40 r12 surface.raised @222,257
+62,264 153.5x16 "Nothing since you signed in." 12/16 400 text.secondary
+50,302 344x55 r12 surface.raised @222,309
+62,321.5 16x16 icon bell text.secondary
+88,314 30.5x16 "Quiet" 12/16 500 text.primary
+88,331 15.5x14 "Off" 11/14 400 text.secondary
+352,320.5 30x18 r9 line.strong @375,330
+354,322.5 14x14 r7 text.primary @361,330
+
+== R23.4  In range  [monsoon]
+   The joined one first, then by strength. A lock means it has a password. An open one says what that means.
+   picture 428x384, the part that counts 36,14 372x314
+36,14 372x314 r14 surface.menu shadow @222,290
+56,30 37.5x19 "Wi-Fi" 15/20 600 text.primary
+358,31 30x18 r9 accent.base @366,40
+372,33 14x14 r7 accent.on @379,40
+50,62 344x222 r12 surface.raised @53,173
+56,68 332x42 r6 surface.hover @76,73
+64,81 16x16 icon wifi-high accent.base
+92,73.5 52x16 "Home 5G" 12/16 500 text.primary
+92,90.5 72x14 "Joined, strong" 11/14 400 text.secondary
+347.5,81 32.5x16 "Leave" 12/16 400 accent.base
+64,123 16x16 icon wifi-high text.secondary
+92,115.5 127.5x16 "Tanzir’s phone hotspot" 12/16 500 text.primary
+92,132.5 31x14 "Saved" 11/14 400 text.secondary
+368,125 12x12 icon lock-simple text.tertiary
+64,165 16x16 icon wifi-medium text.secondary
+92,165 62.5x16 "Cafe Guest" 12/16 500 text.primary
+368,167 12x12 icon lock-simple text.tertiary
+64,207 16x16 icon wifi-low text.secondary
+92,207 77x16 "TP-Link_2291" 12/16 500 text.primary
+368,209 12x12 icon lock-simple text.tertiary
+64,249 16x16 icon wifi-medium text.secondary
+92,241.5 66.5x16 "Airport Free" 12/16 500 text.primary
+92,258.5 224.5x14 "No password. Others can see what you send." 11/14 400 text.secondary
+56,296 68.5x16 "Connections" 12/16 400 accent.base
+291,296 97x16 "Join a hidden one" 12/16 400 accent.base
+
+== R23.5  Its password  [monsoon]
+   The row grows in place. Nothing opens on top.
+   picture 428x300, the part that counts 36,14 372x264
+36,14 372x264 r14 surface.menu shadow @40,146
+56,30 37.5x19 "Wi-Fi" 15/20 600 text.primary
+358,31 30x18 r9 accent.base @366,40
+372,33 14x14 r7 accent.on @379,40
+50,62 344x172 r12 surface.raised @54,182
+64,81 16x16 icon wifi-high text.secondary
+92,73.5 52x16 "Home 5G" 12/16 500 text.primary
+92,90.5 31x14 "Saved" 11/14 400 text.secondary
+56,110 332x76 r8 surface.hover @60,148
+68,120 16x16 icon wifi-high accent.base
+94,120 62.5x16 "Cafe Guest" 12/16 500 text.primary
+364,122 12x12 icon lock-simple text.tertiary
+68,144 254x32 r6 surface.hover @307,148
+78,152 2x16 accent.base
+81,151 58x17 "Password" 13/18 400 text.tertiary
+298,153 14x14 icon eye text.secondary
+328,146 48x28 r6 accent.base @352,160
+340,152 24x16 "Join" 12/16 400 accent.on
+64,199 16x16 icon wifi-low text.secondary
+92,199 77x16 "TP-Link_2291" 12/16 500 text.primary
+368,201 12x12 icon lock-simple text.tertiary
+56,246 68.5x16 "Connections" 12/16 400 accent.base
+291,246 97x16 "Join a hidden one" 12/16 400 accent.base
+
+== R23.6  Wrong password  [monsoon]
+   The words stay, so one letter can be mended. The eye shows them.
+   picture 428x322, the part that counts 36,14 372x288
+36,14 372x288 r14 surface.menu shadow @40,158
+56,30 37.5x19 "Wi-Fi" 15/20 600 text.primary
+358,31 30x18 r9 accent.base @366,40
+372,33 14x14 r7 accent.on @379,40
+50,62 344x196 r12 surface.raised @53,160
+64,81 16x16 icon wifi-high text.secondary
+92,73.5 52x16 "Home 5G" 12/16 500 text.primary
+92,90.5 31x14 "Saved" 11/14 400 text.secondary
+56,110 332x100 r8 surface.hover @222,140
+68,120 16x16 icon wifi-high accent.base
+94,120 62.5x16 "Cafe Guest" 12/16 500 text.primary
+364,122 12x12 icon lock-simple text.tertiary
+68,144 254x32 r6 surface.hover @307,148
+78,151 72.5x17 "mocha2026" 13/18 400 text.primary
+151.5,152 2x16 accent.base
+298,153 14x14 icon eye text.secondary
+328,146 48x28 r6 accent.base @352,160
+340,152 24x16 "Join" 12/16 400 accent.on
+68,184 231x16 "That password is not right. Check capitals." 12/16 400 state.warn
+64,223 16x16 icon wifi-low text.secondary
+92,223 77x16 "TP-Link_2291" 12/16 500 text.primary
+368,225 12x12 icon lock-simple text.tertiary
+56,270 68.5x16 "Connections" 12/16 400 accent.base
+291,270 97x16 "Join a hidden one" 12/16 400 accent.base
+
+== R23.7  Joining, and too slow  [monsoon]
+   After 15 seconds it says why that may be.
+   picture 428x280, the part that counts 36,14 372x246
+36,14 372x246 r14 surface.menu shadow @40,137
+56,30 37.5x19 "Wi-Fi" 15/20 600 text.primary
+358,31 30x18 r9 accent.base @366,40
+372,33 14x14 r7 accent.on @379,40
+50,62 344x154 r12 surface.raised @54,108
+64,81 16x16 icon wifi-high text.secondary
+92,73.5 52x16 "Home 5G" 12/16 500 text.primary
+92,90.5 31x14 "Saved" 11/14 400 text.secondary
+56,110 332x100 r8 surface.hover @222,140
+68,120 16x16 icon wifi-high accent.base
+94,120 62.5x16 "Cafe Guest" 12/16 500 text.primary
+364,122 12x12 icon lock-simple text.tertiary
+68,144 252x32 r6 surface.hover @305,148
+78,151 71.5x17 "mocha2027" 13/18 400 text.primary
+150.5,152 2x16 accent.base
+296,153 14x14 icon eye text.secondary
+326,146 50x28 r6 surface.hover @351,160
+338,152 26x16 "Stop" 12/16 400 text.primary
+68,184 191.5x16 "Still trying. The signal is weak here." 12/16 400 text.secondary
+56,228 68.5x16 "Connections" 12/16 400 accent.base
+291,228 97x16 "Join a hidden one" 12/16 400 accent.base
+
+== R23.8  It has a sign-in page  [monsoon]
+   Also a notice. The page opens in Browser, in a window of its own.
+   picture 428x240, the part that counts 36,14 372x188
+36,14 372x188 r14 surface.menu shadow @40,108
+56,30 37.5x19 "Wi-Fi" 15/20 600 text.primary
+358,31 30x18 r9 accent.base @366,40
+372,33 14x14 r7 accent.on @379,40
+50,62 344x96 r12 surface.raised @54,110
+56,68 332x42 r6 surface.hover @76,73
+64,81 16x16 icon wifi-x state.warn
+92,73.5 66.5x16 "Airport Free" 12/16 500 text.primary
+92,90.5 196x14 "Joined. Sign in on its page to go online." 11/14 400 text.secondary
+318.5,75 61.5x28 r6 surface.hover @349,89
+330.5,81 37.5x16 "Sign in" 12/16 400 text.primary
+64,123 16x16 icon wifi-high text.tertiary
+92,115.5 52x16 "Home 5G" 12/16 500 text.primary
+92,132.5 61.5x14 "Not in range" 11/14 400 text.secondary
+56,170 68.5x16 "Connections" 12/16 400 accent.base
+291,170 97x16 "Join a hidden one" 12/16 400 accent.base
+
+== R23.9  Off, or no card  [monsoon]
+   Off keeps the list’s place with one line.
+   picture 428x240, the part that counts 36,14 372x132
+36,14 372x132 r14 surface.menu shadow @222,106
+56,30 37.5x19 "Wi-Fi" 15/20 600 text.primary
+358,31 30x18 r9 line.strong @381,40
+360,33 14x14 r7 text.primary @367,40
+50,62 344x40 r12 surface.raised @222,67
+62,74 298.5x16 "Wi-Fi is off. Nothing can see this computer over the air." 12/16 400 text.secondary
+56,114 68.5x16 "Connections" 12/16 400 accent.base
+
+== R23.10  A hidden one  [monsoon]
+   picture 428x280, the part that counts 36,14 372x234
+36,14 372x234 r14 surface.menu shadow @40,131
+56,33 14x14 icon arrow-left text.secondary
+80,30 159x19 "Join a hidden network" 15/20 600 text.primary
+50,62 344x172 r12 surface.raised @54,148
+62,74 30x14 "Name" 11/14 400 text.tertiary
+62,92 320x32 r6 surface.hover @222,108
+72,100 2x16 accent.base
+75,99 105x17 "Exactly as written" 13/18 400 text.tertiary
+62,134 49x14 "Password" 11/14 400 text.tertiary
+62,152 320x32 r6 surface.hover @363,168
+72,159 155x17 "Leave empty if it has none" 13/18 400 text.tertiary
+334,194 48x28 r6 accent.base @358,208
+346,200 24x16 "Join" 12/16 400 accent.on
+
+== R23.11  Work or university  [monsoon]
+   Asks for both. Says whose password it is.
+   picture 428x300, the part that counts 36,14 372x260
+36,14 372x260 r14 surface.menu shadow @40,144
+56,33 14x14 icon arrow-left text.secondary
+80,30 63.5x19 "eduroam" 15/20 600 text.primary
+50,62 344x198 r12 surface.raised @54,161
+62,74 305.5x16 "Use your university name and password, not this stick’s." 12/16 400 text.secondary
+62,100 30x14 "Name" 11/14 400 text.tertiary
+62,118 320x32 r6 surface.hover @222,134
+72,126 2x16 accent.base
+75,125 126x17 "name@university.edu" 13/18 400 text.tertiary
+62,160 49x14 "Password" 11/14 400 text.tertiary
+62,178 320x32 r6 surface.hover @222,194
+334,220 48x28 r6 accent.base @358,234
+346,226 24x16 "Join" 12/16 400 accent.on
+
+== R23.12  Battery  [monsoon]
+   Opens from its icon.
+   picture 428x262, the part that counts 36,14 372x228
+36,14 372x228 r14 surface.menu shadow @40,128
+56,30 41.5x26 "82%" 20/26 600 text.primary
+107.5,35 98.5x16 "About 4 hours left" 12/16 400 text.secondary
+50,68 344x108 r12 surface.raised @222,100
+62,80 100.5x16 "How hard it works" 12/16 500 text.primary
+62,106 320x34 r8 surface.hover
+102,115 29.5x16 "Quiet" 12/16 400 text.secondary
+170.5,109 103.5x28 r6 line.strong @177,123
+196.5,115 51.5x16 "Balanced" 12/16 400 text.primary
+315.5,115 24x16 "Fast" 12/16 400 text.secondary
+62,150 162.5x14 "Quiet lasts about an hour longer." 11/14 400 text.secondary
+50,186 344x42 r12 surface.raised @222,191
+62,199 105x16 "Keep the screen on" 12/16 400 text.primary
+352,198 30x18 r9 line.strong @375,207
+354,200 14x14 r7 text.primary @361,207
+
+== R23.13  Adding headphones  [monsoon]
+   Replaces Plasma’s wizard. Starts looking at once.
+   picture 428x262, the part that counts 36,14 372x184
+36,14 372x184 r14 surface.menu shadow @40,106
+56,33 14x14 icon arrow-left text.secondary
+80,30 138x19 "Add with Bluetooth" 15/20 600 text.primary
+50,62 344x96 r12 surface.raised @54,110
+64,81 16x16 icon headphones accent.base
+92,73.5 111x16 "Sony WH-1000XM5" 12/16 500 text.primary
+92,90.5 63.5x14 "Headphones" 11/14 400 text.secondary
+334,75 46x28 r6 surface.hover @357,89
+346,81 22x16 "Add" 12/16 400 text.primary
+64,123 16x16 icon keyboard accent.base
+92,115.5 82.5x16 "Logitech K380" 12/16 500 text.primary
+92,132.5 47.5x14 "Keyboard" 11/14 400 text.secondary
+334,117 46x28 r6 surface.hover @357,131
+346,123 22x16 "Add" 12/16 400 text.primary
+56,168 238.5x16 "Hold its Bluetooth button until a light blinks." 12/16 400 text.secondary
+
+== R23.14  A keyboard with a code  [monsoon]
+   The only device that needs it.
+   picture 428x262, the part that counts 36,14 372x164
+36,14 372x164 r14 surface.menu shadow @40,96
+56,33 14x14 icon arrow-left text.secondary
+80,30 105.5x19 "Logitech K380" 15/20 600 text.primary
+50,62 344x76 r12 surface.raised @222,129
+62,74 206.5x16 "Type this on it, then press Enter there." 12/16 400 text.secondary
+62,100 84x26 "482 106" 20/26 500 mono text.primary
+56,148 141.5x16 "Waiting for the keyboard…" 12/16 400 text.secondary
+
+== R23.15  Where the sound goes  [monsoon]
+   A caret beside the volume bar in the control centre.
+   picture 428x262, the part that counts 36,14 372x200
+36,14 372x200 r14 surface.menu shadow @40,114
+56,33 14x14 icon arrow-left text.secondary
+80,30 46x19 "Sound" 15/20 600 text.primary
+50,62 344x138 r12 surface.raised @53,131
+64,81 16x16 icon speaker-high text.secondary
+92,81 62x16 "This laptop" 12/16 500 text.primary
+56,110 332x42 r6 surface.hover @76,115
+64,123 16x16 icon headphones accent.base
+92,115.5 46x16 "Earbuds" 12/16 500 text.primary
+92,132.5 22x14 "64%" 11/14 400 text.secondary
+366,124 14x14 icon check accent.base
+64,165 16x16 icon monitor text.secondary
+92,157.5 69x16 "DELL U2723" 12/16 500 text.primary
+92,174.5 54.5x14 "Over HDMI" 11/14 400 text.secondary
+
+== R23.16  Something is playing  [monsoon]
+   A card in the control centre, above the bars. It goes when the sound ends.
+   picture 428x140, the part that counts 36,14 372x84
+36,14 372x84 r14 surface.menu shadow @222,24
+50,28 344x56 r12 surface.raised @222,35
+62,40 32x32 app browser
+106,40.5 113x16 "Maker’s setup video" 12/16 500 text.primary
+106,57.5 41.5x14 "Browser" 11/14 400 text.secondary
+310,48 16x16 icon caret-left text.secondary
+338,48 16x16 icon play-fill text.primary
+366,48 16x16 icon caret-right text.secondary
+
+== R23.17  Icons from other apps  [monsoon]
+   Ingle, Vault and others. Under a caret at the left of the Wi-Fi icon, only if there are any.
+   picture 428x140, the part that counts 208,14 200x62
+208,14 200x62 r10 surface.menu shadow @212,45
+221,24 27x16 "Ingle" 12/16 400 text.primary
+362,25 33x14 "3 new" 11/14 400 mono text.tertiary
+221,50 28x16 "Vault" 12/16 400 text.primary
+355.5,51 39.5x14 "locked" 11/14 400 mono text.tertiary

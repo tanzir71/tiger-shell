@@ -1,0 +1,263 @@
+R17 Starting, signing in, locking, leaving
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R17.1  The four choices  [monsoon]
+   As 6.1. Icons 18, not 20. The sentence is always under the name.
+   picture 644x560, the part that counts 92,34 460x506
+296,34 52x52 icon x text.primary
+92,112 460x62 r10 #26292e @322,119
+108,134 18x18 icon usb #a8aaaf
+140,125 51.5x17 "My desk" 13/18 500 #ffffff
+140,145 281.5x16 "Everything you saved, locked with your passphrase." 12/16 400 #9ea3aa
+92,180 460x62 r10 #141619 90% @322,187
+108,202 18x18 icon eye-slash #a8aaaf
+140,193 89.5x17 "Leave no trace" 13/18 500 #e8ebef
+140,213 314.5x16 "Runs in memory. Forgets everything when you shut down." 12/16 400 #9ea3aa
+92,248 460x62 r10 #141619 90% @322,255
+108,270 18x18 icon fingerprint #a8aaaf
+140,261 86x17 "Touch nothing" 13/18 500 #e8ebef
+140,281 297x16 "For evidence. Never opens the drives of this computer." 12/16 400 #9ea3aa
+92,316 460x62 r10 #141619 90% @322,323
+108,338 18x18 icon gear-six #a8aaaf
+140,329 31x17 "More" 13/18 500 #e8ebef
+140,349 184.5x16 "Other ways to start, and installing" 12/16 400 #9ea3aa
+155.5,400 333x16 "Starts My desk in 42 seconds. Use the arrow keys to change." 12/16 400 #9ea3aa
+262.5,522 18.5x18 r4 line.hairline @272,531
+268.5,524 6.5x14 "E" 11/14 400 mono #d9dde1
+289,523 92x16 "Edit how it starts" 12/18 400 #9ea3aa
+
+== R17.2  More  [monsoon]
+   Today a GRUB error comes first. One line each, no icons, 34 high.
+   picture 644x560, the part that counts 92,34 460x506
+296,34 52x52 icon x text.primary
+252.5,111 138.5x19 "Other ways to start" 15/18 600 #e8ebef
+92,140 460x34 r8 #26292e @322,157
+108,148 87x17 "Forensic mode" 13/18 400 #ffffff
+92,178 460x34 r8 #141619 90% @322,195
+108,186 133.5x17 "Saved files, not locked" 13/18 400 #e8ebef
+92,216 460x34 r8 #141619 90% @322,233
+108,224 110.5x17 "Saved files, locked" 13/18 400 #e8ebef
+92,254 460x34 r8 #141619 90% @322,271
+108,262 165x17 "Install Kali on this computer" 13/18 400 #e8ebef
+92,292 460x34 r8 #141619 90% @322,309
+108,300 160.5x17 "Install with a screen reader" 13/18 400 #e8ebef
+92,330 460x34 r8 #141619 90% @322,347
+108,338 119x17 "More ways to install" 13/18 400 #e8ebef
+92,368 460x34 r8 #141619 90% @322,385
+108,376 172.5x17 "This computer’s own settings" 13/18 400 #e8ebef
+216.5,522 32x18 r4 line.hairline @233,531
+222.5,524 20x14 "Esc" 11/14 400 mono #d9dde1
+256.5,523 28x16 "Back" 12/18 400 #9ea3aa
+308.5,522 18.5x18 r4 line.hairline @318,531
+314.5,524 6.5x14 "E" 11/14 400 mono #d9dde1
+335,523 92x16 "Edit how it starts" 12/18 400 #9ea3aa
+
+== R17.3  Starting  [monsoon]
+   The tiger and one line. The line appears only after 5 seconds.
+   picture 428x250, the part that counts 91,88 246x74
+194,88 40x40 icon x text.primary
+91,146 246x16 "Starting. A USB 2 stick takes about a minute." 12/16 400 #9ea3aa
+
+== R17.4  The stick’s passphrase  [monsoon]
+   Names the stick, not a device path. Dots show as you type.
+   picture 428x250, the part that counts 74,57 280x136
+200,57 28x28 icon x text.primary
+130.5,101 167.5x19 "Unlock your saved files" 15/20 600 #e8ebef
+74,133 280x36 r8 #1b1e22 @214,151
+86,142 56.5x17 "••••••••" 13/18 400 #ffffff
+144.5,143 2x16 #ffffff
+89,177 250x16 "US keyboard. Press Esc to start without them." 12/16 400 #9ea3aa
+
+== R17.5  Wrong passphrase  [monsoon]
+   Counts down, and says what happens at 0.
+   picture 428x250, the part that counts 72,57 283x136
+200,57 28x28 icon x text.primary
+130.5,101 167.5x19 "Unlock your saved files" 15/20 600 #e8ebef
+74,133 280x36 r8 #1b1e22 @214,151
+86,143 2x16 #ffffff
+72.5,177 283x16 "That is not it. 2 tries left, then it starts without them." 12/16 400 state.warn
+
+== R17.6  Signing in  [monsoon]
+   Clock 64, date 15, no year. The field sits 72 below the date, not at the foot of the screen. The session list is gone: only Wayland is offered.
+   picture 644x380, the part that counts 192,44 436x322
+247,37 149.5x83 "17:46" 64/70 600 #ffffff
+243,114 158x19 "Saturday 19 December" 15/20 500 #ffffff
+287.5,212 24x24 r12 #090e14 70% @300,224
+296.5,217 6.5x14 "T" 11/18 600 text.primary
+319.5,215 37x17 "Tanzir" 13/18 500 #ffffff
+192,246 260x40 r10 #090e14 82% @322,251
+206,258 2x16 accent.base
+209,257 69x17 "Passphrase" 13/18 400 #9aa8b6
+417,251 30x30 r7 line.hairline @443,266
+425,259 14x14 icon arrow-right text.primary
+516,338 61x28 r8 #090e14 82% @520,352
+528,345 14x14 icon keyboard text.primary
+549,344 16x16 "US" 12/16 400 text.primary
+583,338 45x28 r8 #090e14 82% @586,352
+595,345 14x14 icon power text.primary
+
+== R17.7  Locked, after a key or a move  [monsoon]
+   Same clock, same place. Until then only the clock shows, with “Press any key” after 3 seconds.
+   picture 644x380, the part that counts 192,44 436x322
+247,37 149.5x83 "17:46" 64/70 600 #ffffff
+243,114 158x19 "Saturday 19 December" 15/20 500 #ffffff
+287.5,212 24x24 r12 #090e14 70% @300,224
+296.5,217 6.5x14 "T" 11/18 600 text.primary
+319.5,215 37x17 "Tanzir" 13/18 500 #ffffff
+192,246 260x40 r10 #090e14 82% @322,251
+206,258 2x16 accent.base
+209,257 69x17 "Passphrase" 13/18 400 #9aa8b6
+417,251 30x30 r7 line.hairline @443,266
+425,259 14x14 icon arrow-right text.primary
+567,338 61x28 r8 #090e14 82% @571,352
+579,345 14x14 icon keyboard text.primary
+600,344 16x16 "US" 12/16 400 text.primary
+
+== R17.8  Locked, at rest  [monsoon]
+   picture 644x380, the part that counts 243,44 158x196
+247,37 149.5x83 "17:46" 64/70 600 #ffffff
+243,114 158x19 "Saturday 19 December" 15/20 500 #ffffff
+272,212 99.5x28 r8 #090e14 82% @278,226
+284,218 75.5x16 "Press any key" 12/16 400 text.primary
+
+== R17.9  Wrong passphrase  [monsoon]
+   One line under the field. The field empties and keeps the cursor.
+   picture 644x380, the part that counts 192,44 260x278
+247,37 149.5x83 "17:46" 64/70 600 #ffffff
+243,114 158x19 "Saturday 19 December" 15/20 500 #ffffff
+287.5,212 24x24 r12 #090e14 70% @300,224
+296.5,217 6.5x14 "T" 11/18 600 text.primary
+319.5,215 37x17 "Tanzir" 13/18 500 #ffffff
+192,246 260x40 r10 #090e14 82% @322,251
+206,258 2x16 accent.base
+209,257 69x17 "Passphrase" 13/18 400 #9aa8b6
+417,251 30x30 r7 line.hairline @443,266
+425,259 14x14 icon arrow-right text.primary
+247.5,294 149x28 r8 #090e14 82% @388,308
+259.5,300 125x16 "That is not it. Try again." 12/16 400 state.warn
+
+== R17.10  Caps Lock, and another keyboard  [monsoon]
+   Shown before the mistake. Press the keyboard chip to change it.
+   picture 644x380, the part that counts 192,44 436x322
+247,37 149.5x83 "17:46" 64/70 600 #ffffff
+243,114 158x19 "Saturday 19 December" 15/20 500 #ffffff
+287.5,212 24x24 r12 #090e14 70% @300,224
+296.5,217 6.5x14 "T" 11/18 600 text.primary
+319.5,215 37x17 "Tanzir" 13/18 500 #ffffff
+192,246 260x40 r10 #090e14 82% @322,251
+206,257 28x17 "••••" 13/18 400 #ffffff
+235,258 2x16 accent.base
+417,251 30x30 r7 accent.base @443,266
+425,259 14x14 icon arrow-right accent.on
+256,294 132x28 r8 #090e14 82% @264,308
+268,301 14x14 icon arrow-fat-line-up state.warn
+289,300 87x16 "Caps Lock is on" 12/16 400 state.warn
+540,338 88x28 r8 #090e14 82% @545,352
+552,345 14x14 icon keyboard text.primary
+573,344 43x16 "Probhat" 12/16 400 text.primary
+
+== R17.11  Checking  [monsoon]
+   The button keeps its colour. The word changes if it takes more than a second.
+   picture 644x380, the part that counts 192,44 260x278
+247,37 149.5x83 "17:46" 64/70 600 #ffffff
+243,114 158x19 "Saturday 19 December" 15/20 500 #ffffff
+287.5,212 24x24 r12 #090e14 70% @300,224
+296.5,217 6.5x14 "T" 11/18 600 text.primary
+319.5,215 37x17 "Tanzir" 13/18 500 #ffffff
+192,246 260x40 r10 #090e14 82% @322,251
+206,257 56.5x17 "••••••••" 13/18 400 #ffffff
+417,251 30x30 r7 accent.base @443,266
+425,259 14x14 icon arrow-right accent.on
+280.5,294 82.5x28 r8 #090e14 82% @286,308
+292.5,300 58.5x16 "Checking…" 12/16 400 text.secondary
+
+== R17.12  Too many tries  [monsoon]
+   Says how long, and counts.
+   picture 644x380, the part that counts 210,44 224x230
+247,37 149.5x83 "17:46" 64/70 600 #ffffff
+243,114 158x19 "Saturday 19 December" 15/20 500 #ffffff
+287.5,212 24x24 r12 #090e14 70% @300,224
+296.5,217 6.5x14 "T" 11/18 600 text.primary
+319.5,215 37x17 "Tanzir" 13/18 500 #ffffff
+210,246 224x28 r8 #090e14 82% @223,249
+222,253 14x14 icon clock state.warn
+243,252 179x16 "Too many tries. Wait 28 seconds." 12/16 400 state.warn
+
+== R17.13  More than one person  [monsoon]
+   Only on an installed system with more than one account.
+   picture 644x380, the part that counts 168,44 308x294
+247,37 149.5x83 "17:46" 64/70 600 #ffffff
+243,114 158x19 "Saturday 19 December" 15/20 500 #ffffff
+168,212 96x74 r10 #090e14 82% @174,249
+200,222 32x32 r16 #ffffff 14% @216,238
+212,229 7.5x17 "T" 13/18 600 #ffffff
+199.5,260 33x16 "Tanzir" 12/16 400 #ffffff
+274,212 96x74 r10 #090e14 40% @280,249
+306,222 32x32 r16 #ffffff 14% @322,238
+317,229 9.5x17 "N" 13/18 600 #ffffff
+306,260 31.5x16 "Nadia" 12/16 400 #ffffff
+380,212 96x74 r10 #090e14 40% @386,249
+412,222 32x32 r16 #ffffff 14% @428,238
+423.5,229 8.5x17 "S" 13/18 600 #ffffff
+389,260 77.5x16 "Someone else" 12/16 400 #ffffff
+192,298 260x40 r10 #090e14 82% @322,303
+206,310 2x16 accent.base
+209,309 69x17 "Passphrase" 13/18 400 #9aa8b6
+417,303 30x30 r7 line.hairline @443,318
+425,311 14x14 icon arrow-right text.primary
+
+== R17.14  Notices while locked  [monsoon]
+   Counts only. No names, no words.
+   picture 644x380, the part that counts 16,44 436x322
+247,37 149.5x83 "17:46" 64/70 600 #ffffff
+243,114 158x19 "Saturday 19 December" 15/20 500 #ffffff
+287.5,212 24x24 r12 #090e14 70% @300,224
+296.5,217 6.5x14 "T" 11/18 600 text.primary
+319.5,215 37x17 "Tanzir" 13/18 500 #ffffff
+192,246 260x40 r10 #090e14 82% @322,251
+206,258 2x16 accent.base
+209,257 69x17 "Passphrase" 13/18 400 #9aa8b6
+417,251 30x30 r7 line.hairline @443,266
+425,259 14x14 icon arrow-right text.primary
+16,338 187.5x28 r8 #090e14 82% @27,341
+28,345 14x14 icon bell text.primary
+49,344 142.5x16 "2 messages, 1 from Watch" 12/16 400 text.primary
+
+== R17.15  Padma  [padma]
+   Clock and name in text.primary, without a shadow. The field stays dark, so it can be read on any wallpaper.
+   picture 644x380, the part that counts 192,44 436x322
+247,37 149.5x83 "17:46" 64/70 600 text.primary
+243,114 158x19 "Saturday 19 December" 15/20 500 text.primary
+287.5,212 24x24 r12 #090e14 70% @300,224
+296.5,217 6.5x14 "T" 11/18 600 #eef3f8
+319.5,215 37x17 "Tanzir" 13/18 500 text.primary
+192,246 260x40 r10 #090e14 82% @322,251
+206,258 2x16 accent.base
+209,257 69x17 "Passphrase" 13/18 400 #9aa8b6
+417,251 30x30 r7 #ffffff 10% @443,266
+425,259 14x14 icon arrow-right #eef3f8
+567,338 61x28 r8 #090e14 82% @571,352
+579,345 14x14 icon keyboard #eef3f8
+600,344 16x16 "US" 12/16 400 #eef3f8
+
+== R17.16  Saving  [monsoon]
+   Shows what it waits for if it takes more than 3 seconds.
+   picture 428x250, the part that counts 119,81 190x88
+200,81 28x28 icon x text.primary
+151.5,125 124.5x19 "Saving your work" 15/20 600 #e8ebef
+119,153 190x16 "Keep the stick in. Waiting for Slate." 12/16 400 #9ea3aa
+
+== R17.17  Safe to pull out  [monsoon]
+   Only after the last write. Then the computer turns off.
+   picture 428x250, the part that counts 123,81 182x88
+200,81 28x28 icon x text.primary
+123.5,125 180.5x19 "You can pull the stick out" 15/20 600 #e8ebef
+123,153 182.5x16 "This computer is turning itself off." 12/16 400 #9ea3aa
+
+== R17.18  The stick was pulled out too early  [monsoon]
+   Drawn from memory, so it works without the stick.
+   picture 428x250, the part that counts 64,75 300x100
+201,75 26x26 icon warning state.stop
+148.5,115 131x19 "Put the stick back" 15/20 600 #e8ebef
+81.5,143 264.5x32 "The desk lives on it. If it does not come back in a minute, hold the power button." 12/16 400 #9ea3aa

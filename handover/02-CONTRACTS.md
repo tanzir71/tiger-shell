@@ -1,6 +1,6 @@
 # Contracts
 
-Names and shapes that more than one part uses. Don't rename. Add new ones here in the same push.
+Names and shapes that more than one part uses. Don't rename. Add new ones here in the same push. What M10 to M12 add is at the end, under "Refinement": where it differs from a section above, it replaces it once its item is built.
 
 ## Names
 
@@ -326,3 +326,36 @@ A chip on a page: `<span data-feature="xray"></span>`. Feature words: `xray tool
 **Toolbox search order, on the website and on the desk.** Filter to the selected job first. Lowercase the query and split on whitespace. Every word must occur somewhere in the name, the description or any of the tool’s job titles or questions. Score each word once: two points for a name starting with that word, one for another match in the name, zero otherwise. Sort by total points descending, then the selected job’s starting tool, then levels 1, 2, 3, then supporting tools. Break ties by lowercase name in character order. An empty query gives everyone zero points.
 
 `tool-examples.json` maps package id to `[reviewed template, explanation of the program, limitation]`. Only an exact match with the entry’s `first` gets a command. Installation previews use that same set of packages. `State("tools")` returns `jobs` with counts, `tools` with `first` (filled or empty), `parts`, `limit`, `difficulty`, `instead`, `installed` (true, false or null if unknown) and `install`, and a list of `featured` ids. `Act("tools", "show", {"name": ...})` and `desk tool NAME` accept the package or displayed name. `Open("tool:ID", "learn")` sends `ShowWindow("toolbox:ID")` to open that tool’s question. Ordinary `ShowWindow("toolbox")` toggles the window.
+
+## Refinement
+
+Names fixed in advance for M10 to M12, so that items can be built in any order. When you build one, move its line up into the section it belongs to.
+
+| Item | Name | Shape |
+|---|---|---|
+| All | `handover/refine/states.json` | `states`: `{id, item, title, sheet, note, status, said, by, at, compared, points, ours, picture, numbers, size, part}`. `checks`: `{id, item, from, title, want, have, where, prove, status, said, by, at}`. Status is `todo`, `built`, `seen` or `skip`. Only `state.py` and `compare.py` write it |
+| M10-01 | `TIGER_STATES` | Path of a file in `tests/states/`. The QML bridge then answers from the file and never reaches the bus. Ignored unless `/.dockerenv` exists |
+| M10-02 | Colours `island.surface`, `island.ink`, `island.muted`, `island.chosen`, `state.record` | The same value in all four themes. In QML `islandSurface`, `stateRecord` |
+| M10-02 | `kit/Choice.qml`, `kit/Question.qml` | `Choice {model: [{id, title, text, why}], value; onPicked(id)}`. `Question {title, text, facts, actions: [{id, title, kind}], field; onAnswered(id, value)}`. `kind` is `main`, `stop` or empty. The first action is the cautious one and takes Escape |
+| M10-04 | `desk xray file PATH`, `Act("xray", "file", {path})` | Sets `{file}` for the window in front, until it closes. `State("xray")` adds `file` and `why` (`no-list`, `nothing-in-front`, empty) |
+| M10-05 | `themes/out/<id>/kvantum/Tiger<Name>/` | `Tiger<Name>.svg`, `Tiger<Name>.kvconfig`. Installed in `/usr/share/Kvantum/` |
+| M10-07 | `docs/data/tool-examples.json` | `{id: [template, what, limit, {token: words}]}`. The fourth part is optional and is read before `_WORDS` |
+| M10-08 | `asks` in `docs/data/tools.json` | `[{say, job, tools: [id, ...]}]`, best tool first. Used by the Toolbox, the launcher and the website |
+| M10-09 | `Put` with a half-typed line | `{ok: false, message, busy: true}`. The line is left alone |
+| M10-10 | `~/.local/share/tigershell/tools.json` | `{id: {asked: date, used: number, last: date}}`. Known is `asked` and `used` of 2 or more. `Act("tools", "asked", {id})` |
+| M10-12 | Recipe `needs` keys | Adds `network` (range of the marked connection), `device` (from Watch), `router`, `site` (a practice site, or one marked as yours). The service fills and checks all four. `undo` is required in every card |
+| M10-12 | `Act("recipes", "markSite", {url, mine})` | Kept as `sites` beside the marked networks |
+| M10-14 | Path steps | `why`: `{word: "what to say when it is missing"}`. `check` compares command lines by program, flags and values |
+| M10-15 | Area `leave` | `State("leave")` gives `busy`: `[{id, title, text}]`. `Act("leave", "eject" \| "off" \| "logout" \| "sleep" \| "wait", {anyway})`. `desk ui toggle leave` |
+| M10-16 | Polkit ids | `io.github.tanzir71.tigershell.practice`, `.watch`, `.login` |
+| M11-01 | `desk ui toggle shortcut`, `Act("cheats", "press", {target, id})` | Presses the keys of a listed row in the window `target`. Refused with a sentence when that window is no longer in front |
+| M11-02 | `~/.local/share/tigershell/shortcuts.json` | `{line: {place, opens, wait, press}, <app>: {enabled, keys: [{title, keys \| text \| open}]}}`. Only what the person changed |
+| M11-03 | `State("cheats")` | `known` is true for any command with a tldr page, a line in `tools.json` or a manual page |
+| M11-09 | Area `workspaces` | `State("workspaces")` gives `[{id, name, current, clips}]`. `Act("workspaces", "new" \| "name" \| "remove" \| "go", {id, name})` |
+| M11-12 to M11-14 | Widgets | `clock`, `network`, `bluetooth`, `power`, beside `island`, `xray`, `stick`, `control` |
+| M11-16 | Look-and-feel package | `io.github.tanzir71.tigershell.desktop`: the pill, the screen chooser and the lock screen. Falls back to Breeze for the rest |
+| M11-16 | Window switcher | `io.github.tanzir71.tigershell.switcher` |
+| M12-02 | Area `phonefiles` | `State("phonefiles")` gives `photos`, `files`, `messages`, `notices`, each with `items` and `why` when it can't |
+| M12-11, M12-12 | Stick helper actions | `clone DEVICE` and `restore FILE`, beside those in `desk/polkit/stick-storage`. `desk stick copy DEVICE`, `desk stick restore FILE` |
+| M12-17 | `signed` in `docs/data/android-release.json` | The download page shows a button only when `available` and `signed` are both true |
+| M12-19 | `State("clips").shelf` | `[{id, name, size, from, workspace, there}]`. Paths stay in the service |

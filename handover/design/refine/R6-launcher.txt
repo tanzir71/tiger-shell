@@ -1,0 +1,501 @@
+R6 The launcher
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R6.1  Just opened  [monsoon]
+   As tall as what is in it, up to 520. The top edge never moves. Nothing here is stored: the recent rows go when you log out.
+   picture 936x330, the part that counts 28,22 880x288
+28,22 880x288 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,41 2x18 accent.base
+77,40 219.5x19 "Find an app, setting, tool or note" 15/20 400 text.tertiary
+858,41 32x18 r4 #eef3f8 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+46,95 42.5x14 "Carry on" 11/14 400 text.tertiary
+36,113 864x42 r6 accent.soft @40,134
+46,121 26x26 app slate
+84,117.5 79x17 "Router report" 13/18 400 text.primary
+84,136.5 57.5x14 "Slate, 17:40" 11/14 400 text.secondary
+865.5,127 24.5x14 "Note" 11/14 400 text.tertiary
+46,163 26x26 app toolbox
+84,159.5 145x17 "See what a device offers" 13/18 400 text.primary
+84,178.5 76x14 "Last used 17:31" 11/14 400 text.secondary
+855.5,169 34.5x14 "Recipe" 11/14 400 text.tertiary
+46,209 51x14 "Try asking" 11/14 400 text.tertiary
+46,231 148x28 r6 surface.raised @120,245
+58,237 124x16 "what is on my network" 12/16 400 text.primary
+200,231 150.5x28 r6 surface.raised @275,245
+212,237 126.5x16 "recover deleted photos" 12/16 400 text.primary
+356.5,231 108x28 r6 surface.raised @410,245
+368.5,237 84x16 "turn off the mic" 12/16 400 text.primary
+28,275 880x1 line.hairline
+46,285 7x16 ">" 12/16 400 mono code.command
+59,285 64x16 "a command" 12/16 400 text.secondary
+141,285 7x16 "?" 12/16 400 mono code.command
+154.5,285 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,285 7x16 "=" 12/16 400 mono code.command
+258,285 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,285 7x16 "$" 12/16 400 mono code.command
+347.5,285 43.5x16 "settings" 12/16 400 text.secondary
+409.5,285 7x16 "@" 12/16 400 mono code.command
+422.5,285 34x16 "phone" 12/16 400 text.secondary
+
+== R6.2  Results, and what the chosen one does  [monsoon]
+   Nmap comes before arp-scan, as in 1.3. Facts have icons, and Only looks is state.ok. Every button is the one the recipe uses.
+   picture 936x564, the part that counts 28,22 880x520
+28,22 880x520 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,40 155x19 "what is on my network" 15/20 400 text.primary
+230,41 2x18 accent.base
+858,41 32x18 r4 #eef3f8 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+46,93 57.5x14 "Best match" 11/14 400 text.tertiary
+36,111 414x42 r6 accent.soft @425,116
+46,119 26x26 app toolbox
+84,115.5 99.5x17 "Map my network" 13/18 400 text.primary
+84,134.5 178x14 "Lists every device, changes nothing" 11/14 400 text.secondary
+405.5,125 34.5x14 "Recipe" 11/14 400 text.tertiary
+46,165 26x14 "Tools" 11/14 400 text.tertiary
+46,191 26x26 r7 surface.raised @66,194
+52,197 14x14 icon terminal text.secondary
+84,187.5 36x17 "Nmap" 13/18 400 text.primary
+84,206.5 337.5x14 "Asks which devices are on a network, and what each one is running" 11/14 400 text.secondary
+419.5,197 20.5x14 "Tool" 11/14 400 text.tertiary
+46,233 26x26 r7 surface.raised @66,236
+52,239 14x14 icon terminal text.secondary
+84,229.5 53x17 "arp-scan" 13/18 400 text.primary
+84,248.5 273.5x14 "Lists every device on the network you are plugged into" 11/14 400 text.secondary
+419.5,239 20.5x14 "Tool" 11/14 400 text.tertiary
+46,279 22x14 "Also" 11/14 400 text.tertiary
+46,305 26x26 r7 surface.raised @66,308
+52,311 14x14 icon cards-three text.secondary
+84,301.5 124.5x17 "Nmap, find live hosts" 13/18 400 text.primary
+84,320.5 33x14 "4 lines" 11/14 400 text.secondary
+377.5,311 62.5x14 "Cheat-sheet" 11/14 400 text.tertiary
+46,347 26x26 r7 surface.raised @66,350
+52,353 14x14 icon wifi-high text.secondary
+84,343.5 31x17 "Wi-Fi" 13/18 400 text.primary
+84,362.5 47x14 "Home 5G" 11/14 400 text.secondary
+404,353 36x14 "Setting" 11/14 400 text.tertiary
+46,389 26x26 r7 surface.raised @66,392
+52,395 14x14 icon file-md text.secondary
+84,385.5 68.5x17 "Devices.md" 13/18 400 text.primary
+84,404.5 79x14 "Home lab, 17:44" 11/14 400 text.secondary
+415.5,395 24.5x14 "Note" 11/14 400 text.tertiary
+481,97 156.5x26 "Map my network" 20/26 600 text.primary
+481,135 382.5x35 "Asks every address on your network if anyone is home, then lists who answered." 13/18 400 text.secondary
+481,183 405x38 r6 surface.terminal @683,202
+491,194 29x16 "nmap" 12/18 400 mono code.command
+527,194 21.5x16 "-sn" 12/18 400 mono code.flag
+555.5,194 101x16 "192.168.1.0/24" 12/18 400 mono code.value
+481,233 21.5x16 "-sn" 12/16 400 mono code.flag
+609,233 260.5x16 "Only check who is there. Do not test their ports." 12/16 400 text.secondary
+481,257 101x16 "192.168.1.0/24" 12/16 400 mono code.value
+609,257 173x16 "All 254 addresses on Home lab." 12/16 400 text.secondary
+481,286 14x14 icon shield-check state.ok
+500,285 57.5x16 "Only looks" 12/16 400 state.ok
+573.5,286 14x14 icon clock text.secondary
+592.5,285 52.5x16 "About 3 s" 12/16 400 text.secondary
+660.5,286 14x14 icon lock-simple text.secondary
+679.5,285 53x16 "No admin" 12/16 400 text.secondary
+481,315 105x28 r6 accent.base @533,329
+493,321 81x16 "Put in Terminal" 12/16 400 accent.on
+592,315 90.5x28 r6 surface.raised @637,329
+604,321 66.5x16 "Open recipe" 12/16 400 text.primary
+28,507 880x1 line.hairline
+46,517 7x16 ">" 12/16 400 mono code.command
+59,517 64x16 "a command" 12/16 400 text.secondary
+141,517 7x16 "?" 12/16 400 mono code.command
+154.5,517 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,517 7x16 "=" 12/16 400 mono code.command
+258,517 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,517 7x16 "$" 12/16 400 mono code.command
+347.5,517 43.5x16 "settings" 12/16 400 text.secondary
+409.5,517 7x16 "@" 12/16 400 mono code.command
+422.5,517 34x16 "phone" 12/16 400 text.secondary
+
+== R6.3  No match  [monsoon]
+   Corrects a near miss, then offers two other places. It never says “try a shorter phrase”.
+   picture 936x352, the part that counts 28,22 880x298
+28,22 880x298 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,40 61x19 "firmwear" 15/20 400 text.primary
+136,41 2x18 accent.base
+858,41 32x18 r4 #eef3f8 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+46,105 201x19 "Nothing is called “firmwear”" 15/20 600 text.primary
+46,127 186x16 "The closest word here is firmware." 12/16 400 text.secondary
+36,149 864x42 r6 accent.soft @40,170
+46,157 26x26 r7 surface.raised @66,160
+52,163 14x14 icon magnifying-glass text.secondary
+84,153.5 52.5x17 "firmware" 13/18 400 text.primary
+84,172.5 47.5x14 "12 results" 11/14 400 text.secondary
+863,163 27x14 "Enter" 11/14 400 text.tertiary
+46,199 26x26 app toolbox
+84,195.5 147x17 "Look for it in the Toolbox" 13/18 400 text.primary
+84,214.5 133x14 "396 tools, by what they do" 11/14 400 text.secondary
+46,241 26x26 app browser
+84,237.5 93x17 "Search the web" 13/18 400 text.primary
+84,256.5 77x14 "Opens Browser" 11/14 400 text.secondary
+28,285 880x1 line.hairline
+46,295 7x16 ">" 12/16 400 mono code.command
+59,295 64x16 "a command" 12/16 400 text.secondary
+141,295 7x16 "?" 12/16 400 mono code.command
+154.5,295 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,295 7x16 "=" 12/16 400 mono code.command
+258,295 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,295 7x16 "$" 12/16 400 mono code.command
+347.5,295 43.5x16 "settings" 12/16 400 text.secondary
+409.5,295 7x16 "@" 12/16 400 mono code.command
+422.5,295 34x16 "phone" 12/16 400 text.secondary
+
+== R6.4  The recipe needs something first  [monsoon]
+   The thing it needs is in the preview, not an error after pressing.
+   picture 936x306, the part that counts 28,22 880x265
+28,22 880x265 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,40 115x19 "map my network" 15/20 400 text.primary
+190,41 2x18 accent.base
+858,41 32x18 r4 #eef3f8 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+46,93 57.5x14 "Best match" 11/14 400 text.tertiary
+36,111 414x42 r6 accent.soft @425,116
+46,119 26x26 app toolbox
+84,115.5 99.5x17 "Map my network" 13/18 400 text.primary
+84,134.5 187x14 "Needs your network marked as yours" 11/14 400 text.secondary
+405.5,125 34.5x14 "Recipe" 11/14 400 text.tertiary
+46,165 26x14 "Tools" 11/14 400 text.tertiary
+46,191 26x26 r7 surface.raised @66,194
+52,197 14x14 icon terminal text.secondary
+84,187.5 36x17 "Nmap" 13/18 400 text.primary
+84,206.5 337.5x14 "Asks which devices are on a network, and what each one is running" 11/14 400 text.secondary
+419.5,197 20.5x14 "Tool" 11/14 400 text.tertiary
+481,97 156.5x26 "Map my network" 20/26 600 text.primary
+481,135 385.5x35 "This recipe asks other devices to answer, so it works on your own network only." 13/18 400 text.secondary
+481,183 405x51 r10 surface.raised @683,189
+493,200.5 16x16 icon wifi-high text.secondary
+519,193 52x16 "Home 5G" 12/16 500 text.primary
+519,210 110.5x14 "Is this network yours?" 11/14 400 text.secondary
+768,194.5 108x28 r6 surface.hover @822,209
+780,200.5 84x16 "Mark it as mine" 12/16 400 text.primary
+28,252 880x1 line.hairline
+46,262 7x16 ">" 12/16 400 mono code.command
+59,262 64x16 "a command" 12/16 400 text.secondary
+141,262 7x16 "?" 12/16 400 mono code.command
+154.5,262 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,262 7x16 "=" 12/16 400 mono code.command
+258,262 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,262 7x16 "$" 12/16 400 mono code.command
+347.5,262 43.5x16 "settings" 12/16 400 text.secondary
+409.5,262 7x16 "@" 12/16 400 mono code.command
+422.5,262 34x16 "phone" 12/16 400 text.secondary
+
+== R6.5  A tool that is not installed  [monsoon]
+   The word is Not installed, in the same place as the kind. The preview gives the install line.
+   picture 936x324, the part that counts 28,22 880x302
+28,22 880x302 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,40 24.5x19 "ffuf" 15/20 400 text.primary
+99.5,41 2x18 accent.base
+858,41 32x18 r4 #eef3f8 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+46,93 57.5x14 "Best match" 11/14 400 text.tertiary
+36,111 414x42 r6 accent.soft @425,116
+46,119 26x26 r7 surface.raised @66,122
+52,125 14x14 icon terminal text.secondary
+84,115.5 21x17 "ffuf" 13/18 400 text.primary
+84,134.5 165x14 "Finds pages a site doesn’t link to" 11/14 400 text.secondary
+376,125 64x14 "Not installed" 11/14 400 text.tertiary
+481,97 35.5x26 "ffuf" 20/26 600 text.primary
+526.5,102 90x16 "Not on this stick" 12/16 400 state.warn
+481,135 362x17 "Finds pages a site doesn’t link to, by trying names from a list." 13/18 400 text.secondary
+481,165 405x38 r6 surface.terminal @684,184
+491,176 29x16 "sudo" 12/18 400 mono code.command
+527,176 21.5x16 "apt" 12/18 400 mono code.value
+556,176 50.5x16 "install" 12/18 400 mono code.value
+613.5,176 29x16 "ffuf" 12/18 400 mono code.value
+481,216 14x14 icon download-simple text.secondary
+500,215 28.5x16 "9 MB" 12/16 400 text.secondary
+544.5,216 14x14 icon globe text.secondary
+563.5,215 81x16 "Needs internet" 12/16 400 text.secondary
+660.5,216 14x14 icon lock-simple text.secondary
+679.5,215 82.5x16 "Asks for admin" 12/16 400 text.secondary
+481,243 164x28 r6 accent.base @563,257
+493,249 140x16 "Put install line in Terminal" 12/16 400 accent.on
+651,243 112x28 r6 surface.raised @707,257
+663,249 88x16 "Open in Toolbox" 12/16 400 text.primary
+28,289 880x1 line.hairline
+46,299 7x16 ">" 12/16 400 mono code.command
+59,299 64x16 "a command" 12/16 400 text.secondary
+141,299 7x16 "?" 12/16 400 mono code.command
+154.5,299 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,299 7x16 "=" 12/16 400 mono code.command
+258,299 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,299 7x16 "$" 12/16 400 mono code.command
+347.5,299 43.5x16 "settings" 12/16 400 text.secondary
+409.5,299 7x16 "@" 12/16 400 mono code.command
+422.5,299 34x16 "phone" 12/16 400 text.secondary
+
+== R6.6  Still getting ready  [monsoon]
+   Typing works at once. This line shows only if the index takes longer than a second.
+   picture 936x196, the part that counts 28,22 880x154
+28,22 880x154 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,40 37x19 "wires" 15/20 400 text.primary
+112,41 2x18 accent.base
+858,41 32x18 r4 #eef3f8 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+46,101 16x16 icon clock text.tertiary
+72,101 380x16 "Reading 396 tools and your notes. This happens once after you log in." 12/16 400 text.secondary
+28,141 880x1 line.hairline
+46,151 7x16 ">" 12/16 400 mono code.command
+59,151 64x16 "a command" 12/16 400 text.secondary
+141,151 7x16 "?" 12/16 400 mono code.command
+154.5,151 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,151 7x16 "=" 12/16 400 mono code.command
+258,151 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,151 7x16 "$" 12/16 400 mono code.command
+347.5,151 43.5x16 "settings" 12/16 400 text.secondary
+409.5,151 7x16 "@" 12/16 400 mono code.command
+422.5,151 34x16 "phone" 12/16 400 text.secondary
+
+== R6.7  The desk service stopped  [monsoon]
+   Same words and button as everywhere else.
+   picture 936x204, the part that counts 28,22 880x169
+28,22 880x169 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,40 37x19 "wires" 15/20 400 text.primary
+112,41 2x18 accent.base
+858,41 32x18 r4 #eef3f8 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+46,108.5 16x16 icon warning state.warn
+72,99 155.5x17 "The desk service stopped" 13/18 500 text.primary
+72,118 342x16 "Your apps and files are fine. Search comes back when it starts." 12/16 400 text.secondary
+795.5,102.5 94.5x28 r6 accent.base @843,117
+807.5,108.5 70.5x16 "Start it again" 12/16 400 accent.on
+28,156 880x1 line.hairline
+46,166 7x16 ">" 12/16 400 mono code.command
+59,166 64x16 "a command" 12/16 400 text.secondary
+141,166 7x16 "?" 12/16 400 mono code.command
+154.5,166 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,166 7x16 "=" 12/16 400 mono code.command
+258,166 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,166 7x16 "$" 12/16 400 mono code.command
+347.5,166 43.5x16 "settings" 12/16 400 text.secondary
+409.5,166 7x16 "@" 12/16 400 mono code.command
+422.5,166 34x16 "phone" 12/16 400 text.secondary
+
+== R6.8  A command  [monsoon]
+   Colours as you type. Names each part it knows, and says if it needs admin.
+   picture 936x316, the part that counts 28,22 880x258
+28,22 880x258 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,40 9x19 ">" 15/20 500 mono code.command
+95,40 148x19 "nmap -sV 192.168.1.44" 15/20 400 text.primary
+244,41 2x18 accent.base
+858,41 32x18 r4 #eef3f8 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+46,97 844x38 r6 surface.terminal @468,116
+56,108 29x16 "nmap" 12/18 400 mono code.command
+92,108 21.5x16 "-sV" 12/18 400 mono code.flag
+121,108 86.5x16 "192.168.1.44" 12/18 400 mono code.value
+46,147 21.5x16 "-sV" 12/16 400 mono code.flag
+174,147 202x16 "Ask each open port what is behind it." 12/16 400 text.secondary
+46,172 14x14 icon broadcast state.warn
+65,171 107.5x16 "Touches one device" 12/16 400 state.warn
+188.5,172 14x14 icon lock-simple text.secondary
+207.5,171 53x16 "No admin" 12/16 400 text.secondary
+46,199 105x28 r6 accent.base @99,213
+58,205 81x16 "Put in Terminal" 12/16 400 accent.on
+28,245 880x1 line.hairline
+46,255 7x16 ">" 12/16 400 mono code.command
+59,255 64x16 "a command" 12/16 400 text.secondary
+141,255 7x16 "?" 12/16 400 mono code.command
+154.5,255 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,255 7x16 "=" 12/16 400 mono code.command
+258,255 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,255 7x16 "$" 12/16 400 mono code.command
+347.5,255 43.5x16 "settings" 12/16 400 text.secondary
+409.5,255 7x16 "@" 12/16 400 mono code.command
+422.5,255 34x16 "phone" 12/16 400 text.secondary
+
+== R6.9  Work it out  [monsoon]
+   Sums, sizes and networks. Enter copies the answer.
+   picture 936x250, the part that counts 28,22 880x204
+28,22 880x204 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,40 9x19 "=" 15/20 500 mono code.command
+95,40 94.5x19 "192.168.1.0/26" 15/20 400 text.primary
+190.5,41 2x18 accent.base
+858,41 32x18 r4 #eef3f8 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+46,99 127x26 "62 addresses" 20/26 600 text.primary
+46,127 194.5x16 "192.168.1.1 to 192.168.1.62" 12/16 400 mono text.secondary
+46,157 30x16 "Mask" 12/16 400 text.tertiary
+84,157 108x16 "255.255.255.192" 12/16 400 mono text.primary
+216,157 56.5x16 "Broadcast" 12/16 400 text.tertiary
+280.5,157 86.5x16 "192.168.1.63" 12/16 400 mono text.primary
+28,191 880x1 line.hairline
+46,201 7x16 ">" 12/16 400 mono code.command
+59,201 64x16 "a command" 12/16 400 text.secondary
+141,201 7x16 "?" 12/16 400 mono code.command
+154.5,201 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,201 7x16 "=" 12/16 400 mono code.command
+258,201 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,201 7x16 "$" 12/16 400 mono code.command
+347.5,201 43.5x16 "settings" 12/16 400 text.secondary
+409.5,201 7x16 "@" 12/16 400 mono code.command
+422.5,201 34x16 "phone" 12/16 400 text.secondary
+
+== R6.10  A setting  [monsoon]
+   Switches work right here. Enter flips the chosen one.
+   picture 936x238, the part that counts 28,22 880x190
+28,22 880x190 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,40 9x19 "$" 15/20 500 mono code.command
+95,40 29.5x19 "blue" 15/20 400 text.primary
+125.5,41 2x18 accent.base
+858,41 32x18 r4 #eef3f8 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+36,83 864x42 r6 accent.soft @848,88
+46,96 16x16 icon bluetooth text.secondary
+74,87.5 58x17 "Bluetooth" 13/18 400 text.primary
+74,106.5 72x14 "Tanzir’s phone" 11/14 400 text.secondary
+703,97 145x14 "desk set bluetooth off" 11/14 400 mono text.tertiary
+860,95 30x18 r9 accent.base @868,104
+874,97 14x14 r7 accent.on @881,104
+46,138 16x16 icon headphones text.secondary
+74,129.5 48.5x17 "Earbuds" 13/18 400 text.primary
+74,148.5 81.5x14 "Connected, 64%" 11/14 400 text.secondary
+860,137 30x18 r9 accent.base @868,146
+874,139 14x14 r7 accent.on @881,146
+28,177 880x1 line.hairline
+46,187 7x16 ">" 12/16 400 mono code.command
+59,187 64x16 "a command" 12/16 400 text.secondary
+141,187 7x16 "?" 12/16 400 mono code.command
+154.5,187 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,187 7x16 "=" 12/16 400 mono code.command
+258,187 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,187 7x16 "$" 12/16 400 mono code.command
+347.5,187 43.5x16 "settings" 12/16 400 text.secondary
+409.5,187 7x16 "@" 12/16 400 mono code.command
+422.5,187 34x16 "phone" 12/16 400 text.secondary
+
+== R6.11  The phone  [monsoon]
+   Only what this phone allows. With no phone paired, one row: Pair a phone.
+   picture 936x282, the part that counts 28,22 880x232
+28,22 880x232 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,40 9x19 "@" 15/20 500 mono code.command
+95,41 2x18 accent.base
+98,40 254.5x19 "Ring it, send a file, or type a message" 15/20 400 text.tertiary
+858,41 32x18 r4 #eef3f8 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+36,83 864x42 r6 accent.soft @468,88
+46,91 26x26 r7 surface.raised @66,94
+52,97 14x14 icon bell text.secondary
+84,94.5 115.5x17 "Ring Tanzir’s phone" 13/18 400 text.primary
+863,97 27x14 "Enter" 11/14 400 text.tertiary
+46,133 26x26 r7 surface.raised @66,136
+52,139 14x14 icon export text.secondary
+84,136.5 70x17 "Send a file…" 13/18 400 text.primary
+46,175 26x26 r7 surface.raised @66,178
+52,181 14x14 icon copy text.secondary
+84,171.5 113.5x17 "Send what I copied" 13/18 400 text.primary
+84,190.5 119.5x14 "nmap -sn 192.168.1.0/24" 11/14 400 text.secondary
+28,219 880x1 line.hairline
+46,229 7x16 ">" 12/16 400 mono code.command
+59,229 64x16 "a command" 12/16 400 text.secondary
+141,229 7x16 "?" 12/16 400 mono code.command
+154.5,229 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,229 7x16 "=" 12/16 400 mono code.command
+258,229 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,229 7x16 "$" 12/16 400 mono code.command
+347.5,229 43.5x16 "settings" 12/16 400 text.secondary
+409.5,229 7x16 "@" 12/16 400 mono code.command
+422.5,229 34x16 "phone" 12/16 400 text.secondary
+
+== R6.12  Padma  [padma]
+   picture 936x564, the part that counts 28,22 880x520
+28,22 880x520 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,40 155x19 "what is on my network" 15/20 400 text.primary
+230,41 2x18 accent.base
+858,41 32x18 r4 #101a21 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+46,93 57.5x14 "Best match" 11/14 400 text.tertiary
+36,111 414x42 r6 accent.soft @425,116
+46,119 26x26 app toolbox
+84,115.5 99.5x17 "Map my network" 13/18 400 text.primary
+84,134.5 178x14 "Lists every device, changes nothing" 11/14 400 text.secondary
+405.5,125 34.5x14 "Recipe" 11/14 400 text.tertiary
+46,165 26x14 "Tools" 11/14 400 text.tertiary
+46,191 26x26 r7 surface.raised @66,194
+52,197 14x14 icon terminal text.secondary
+84,187.5 36x17 "Nmap" 13/18 400 text.primary
+84,206.5 337.5x14 "Asks which devices are on a network, and what each one is running" 11/14 400 text.secondary
+419.5,197 20.5x14 "Tool" 11/14 400 text.tertiary
+46,233 26x26 r7 surface.raised @66,236
+52,239 14x14 icon terminal text.secondary
+84,229.5 53x17 "arp-scan" 13/18 400 text.primary
+84,248.5 273.5x14 "Lists every device on the network you are plugged into" 11/14 400 text.secondary
+419.5,239 20.5x14 "Tool" 11/14 400 text.tertiary
+46,279 22x14 "Also" 11/14 400 text.tertiary
+46,305 26x26 r7 surface.raised @66,308
+52,311 14x14 icon cards-three text.secondary
+84,301.5 124.5x17 "Nmap, find live hosts" 13/18 400 text.primary
+84,320.5 33x14 "4 lines" 11/14 400 text.secondary
+377.5,311 62.5x14 "Cheat-sheet" 11/14 400 text.tertiary
+46,347 26x26 r7 surface.raised @66,350
+52,353 14x14 icon wifi-high text.secondary
+84,343.5 31x17 "Wi-Fi" 13/18 400 text.primary
+84,362.5 47x14 "Home 5G" 11/14 400 text.secondary
+404,353 36x14 "Setting" 11/14 400 text.tertiary
+46,389 26x26 r7 surface.raised @66,392
+52,395 14x14 icon file-md text.secondary
+84,385.5 68.5x17 "Devices.md" 13/18 400 text.primary
+84,404.5 79x14 "Home lab, 17:44" 11/14 400 text.secondary
+415.5,395 24.5x14 "Note" 11/14 400 text.tertiary
+481,97 156.5x26 "Map my network" 20/26 600 text.primary
+481,135 382.5x35 "Asks every address on your network if anyone is home, then lists who answered." 13/18 400 text.secondary
+481,183 405x38 r6 surface.terminal @683,202
+491,194 29x16 "nmap" 12/18 400 mono code.command
+527,194 21.5x16 "-sn" 12/18 400 mono code.flag
+555.5,194 101x16 "192.168.1.0/24" 12/18 400 mono code.value
+481,233 21.5x16 "-sn" 12/16 400 mono code.flag
+609,233 260.5x16 "Only check who is there. Do not test their ports." 12/16 400 text.secondary
+481,257 101x16 "192.168.1.0/24" 12/16 400 mono code.value
+609,257 173x16 "All 254 addresses on Home lab." 12/16 400 text.secondary
+481,286 14x14 icon shield-check code.value
+500,285 57.5x16 "Only looks" 12/16 400 code.value
+573.5,286 14x14 icon clock text.secondary
+592.5,285 52.5x16 "About 3 s" 12/16 400 text.secondary
+660.5,286 14x14 icon lock-simple text.secondary
+679.5,285 53x16 "No admin" 12/16 400 text.secondary
+481,315 105x28 r6 accent.base @533,329
+493,321 81x16 "Put in Terminal" 12/16 400 accent.on
+592,315 90.5x28 r6 surface.raised @637,329
+604,321 66.5x16 "Open recipe" 12/16 400 text.primary
+28,507 880x1 line.hairline
+46,517 7x16 ">" 12/16 400 mono code.command
+59,517 64x16 "a command" 12/16 400 text.secondary
+141,517 7x16 "?" 12/16 400 mono code.command
+154.5,517 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,517 7x16 "=" 12/16 400 mono code.command
+258,517 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,517 7x16 "$" 12/16 400 mono code.command
+347.5,517 43.5x16 "settings" 12/16 400 text.secondary
+409.5,517 7x16 "@" 12/16 400 mono code.command
+422.5,517 34x16 "phone" 12/16 400 text.secondary

@@ -1,0 +1,476 @@
+R11 Arrivals
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R11.1  Arrivals, with something new  [monsoon]
+   The newest file gets a card with its buttons. Older ones are rows with one button each. The two marks show where a copy is.
+   picture 1312x706, the part that counts 116,22 1080x660
+116,22 1080x660 r12 surface.window shadow
+116,22 1080x36 surface.sidebar @656,40
+130,32 81x16 "Tanzir’s phone" 12/16 500 text.primary
+1112,34 12x12 icon minus text.secondary
+1140,34 12x12 icon square text.secondary
+1168,34 12x12 icon x text.secondary
+116,58 272x624 surface.sidebar @132,370
+227.5,107 49x26 "17:46" 20/24 600 #ffffff
+225.5,132 53x14 "Sat 19 Dec" 11/14 400 #ffffff
+207,306 90x17 "Tanzir’s phone" 13/18 600 text.primary
+218,332 6x6 r3 state.ok
+230,327 55.5x16 "Near, 82%" 12/16 400 text.primary
+171.5,345 160.5x14 "Linked over Bluetooth and Wi-Fi" 11/14 400 text.secondary
+136,383 16x16 icon keyboard accent.base
+164,375.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+164,392.5 91.5x14 "Controls this desk" 11/14 400 text.secondary
+338,382 30x18 r9 accent.base @346,391
+352,384 14x14 r7 accent.on @359,391
+136,423 16x16 icon microphone accent.base
+164,415.5 102x16 "Be my microphone" 12/16 400 text.primary
+164,432.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+338,422 30x18 r9 accent.base @346,431
+352,424 14x14 r7 accent.on @359,431
+136,463 16x16 icon copy accent.base
+164,455.5 98x16 "Share what I copy" 12/16 400 text.primary
+164,472.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,462 30x18 r9 accent.base @346,471
+352,464 14x14 r7 accent.on @359,471
+136,503 16x16 icon folder accent.base
+164,495.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+164,512.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+338,502 30x18 r9 accent.base @346,511
+352,504 14x14 r7 accent.on @359,511
+136,543 16x16 icon bell accent.base
+164,535.5 42x16 "Notices" 12/16 400 text.primary
+164,552.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,542 30x18 r9 accent.base @346,551
+352,544 14x14 r7 accent.on @359,551
+136,583 16x16 icon lightning accent.base
+164,575.5 95.5x16 "Quick commands" 12/16 400 text.primary
+164,592.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+338,582 30x18 r9 accent.base @346,591
+352,584 14x14 r7 accent.on @359,591
+136,638 59x28 r6 surface.hover @166,652
+148,644 35x16 "Ring it" 12/16 400 text.primary
+207,644 35.5x16 "Forget" 12/16 400 accent.base
+398,74 65x28 r6 surface.hover @430,88
+410,80 41x16 "Arrivals" 12/16 400 text.primary
+479,80 38.5x16 "Photos" 12/16 400 text.secondary
+545.5,80 25.5x16 "Files" 12/16 400 text.secondary
+599,80 56x16 "Messages" 12/16 400 text.secondary
+683,80 42x16 "Notices" 12/16 400 text.secondary
+983.5,81 14x14 icon shield-check state.ok
+1003.5,80 171x16 "214 files on both, checked 17:31" 12/16 400 text.secondary
+410,114 764x99 r12 surface.raised @792,164
+422,127.5 32x32 r8 surface.hover @449,144
+430,135.5 16x16 icon file-text accent.base
+466,126 128.5x17 "Lease agreement.pdf" 13/18 500 text.primary
+466,145 299.5x16 "Landed on the phone from WhatsApp, just now. 2.4 MB" 12/16 400 text.secondary
+1052.5,133.5 56x20 r6 accent.soft @1105,144
+1059.5,141 5x5 r3 accent.base
+1069.5,136.5 32x14 "Phone" 11/14 400 text.primary
+1112,133.5 50x20 r6 surface.hover @1115,144
+1119,141 5x5 r3 text.tertiary
+1129,136.5 26x14 "Stick" 11/14 400 text.tertiary
+422,173 96.5x28 r6 accent.base @470,187
+434,179 72.5x16 "Keep on both" 12/16 400 accent.on
+524.5,173 80.5x28 r6 surface.hover @565,187
+536.5,179 56.5x16 "Open here" 12/16 400 text.primary
+611,173 69.5x28 r6 surface.hover @646,187
+623,179 45.5x16 "Check it" 12/16 400 text.primary
+686.5,173 130.5x28 r6 surface.hover @752,187
+698.5,179 106.5x16 "Strip hidden details" 12/16 400 text.primary
+420,239 16x16 icon download-simple text.secondary
+448,230.5 103x17 "router-update.bin" 13/18 400 text.primary
+448,249.5 163x14 "On the stick from Browser, 17:30" 11/14 400 text.secondary
+930.5,237 56x20 r6 surface.hover @983,247
+937.5,244.5 5x5 r3 text.tertiary
+947.5,240 32x14 "Phone" 11/14 400 text.tertiary
+990,237 50x20 r6 accent.soft @993,247
+997,244.5 5x5 r3 accent.base
+1007,240 26x14 "Stick" 11/14 400 text.primary
+1060,233 104x28 r6 surface.raised @1112,247
+1072,239 80x16 "Copy to phone" 12/16 400 text.primary
+420,285 16x16 icon image text.secondary
+448,276.5 81.5x17 "IMG_2041.jpg" 13/18 400 text.primary
+448,295.5 165x14 "On the phone from Camera, 17:12" 11/14 400 text.secondary
+930.5,283 56x20 r6 accent.soft @983,293
+937.5,290.5 5x5 r3 accent.base
+947.5,286 32x14 "Phone" 11/14 400 text.primary
+990,283 50x20 r6 accent.soft @993,293
+997,290.5 5x5 r3 accent.base
+1007,286 26x14 "Stick" 11/14 400 text.primary
+1120,285 44x16 "On both" 12/16 400 state.ok
+420,331 16x16 icon image text.secondary
+448,322.5 152.5x17 "Screenshot, network map" 13/18 400 text.primary
+448,341.5 163x14 "On the stick from Capture, 16:58" 11/14 400 text.secondary
+930.5,329 56x20 r6 surface.hover @983,339
+937.5,336.5 5x5 r3 text.tertiary
+947.5,332 32x14 "Phone" 11/14 400 text.tertiary
+990,329 50x20 r6 accent.soft @993,339
+997,336.5 5x5 r3 accent.base
+1007,332 26x14 "Stick" 11/14 400 text.primary
+1060,325 104x28 r6 surface.raised @1112,339
+1072,331 80x16 "Copy to phone" 12/16 400 text.primary
+420,377 16x16 icon file-text text.secondary
+448,368.5 107.5x17 "Boarding pass.pdf" 13/18 400 text.primary
+448,387.5 151.5x14 "On the phone from Mail, 15:20" 11/14 400 text.secondary
+930.5,375 56x20 r6 accent.soft @983,385
+937.5,382.5 5x5 r3 accent.base
+947.5,378 32x14 "Phone" 11/14 400 text.primary
+990,375 50x20 r6 surface.hover @993,385
+997,382.5 5x5 r3 text.tertiary
+1007,378 26x14 "Stick" 11/14 400 text.tertiary
+1068,371 96.5x28 r6 surface.raised @1116,385
+1080,377 72.5x16 "Keep on both" 12/16 400 text.primary
+410,419 764x80 r12 surface.raised @414,459
+422,431 95.5x17 "Do it every time" 13/18 500 text.primary
+1132,431 30x18 r9 accent.base @1140,440
+1146,433 14x14 r7 accent.on @1153,440
+422,465 31.5x16 "When" 12/16 400 accent.base
+461.5,459 139x28 r6 surface.hover @470,462
+471.5,466 14x14 icon image text.secondary
+491.5,465 83x16 "A photo or PDF" 12/16 400 text.primary
+580.5,467 12x12 icon caret-down text.secondary
+608.5,465 46.5x16 "lands on" 12/16 400 text.secondary
+663.5,459 110x28 r6 surface.hover @670,462
+673.5,466 14x14 icon device-mobile text.secondary
+693.5,465 54x16 "My phone" 12/16 400 text.primary
+753.5,467 12x12 icon caret-down text.secondary
+781.5,465 25x16 "then" 12/16 400 accent.base
+814,459 190x28 r6 surface.hover @826,462
+824,466 14x14 icon usb text.secondary
+844,465 134x16 "Keep a copy on the stick" 12/16 400 text.primary
+984.5,467 12x12 icon caret-down text.secondary
+
+== R11.2  Still landing  [monsoon]
+   No buttons until it is whole. The size counts up.
+   picture 644x76, the part that counts 0,0 644x76
+0,0 644x76 r12 surface.window @322,9
+28,30 16x16 icon download-simple text.secondary
+56,21.5 89x17 "kali-2026.4.iso" 13/18 400 text.primary
+56,40.5 195.5x14 "On the stick from Browser, 1.2 of 4.1 GB" 11/14 400 text.secondary
+382.5,28 56x20 r6 surface.hover @435,38
+389.5,35.5 5x5 r3 text.tertiary
+399.5,31 32x14 "Phone" 11/14 400 text.tertiary
+442,28 50x20 r6 surface.hover @445,38
+449,35.5 5x5 r3 text.tertiary
+459,31 26x14 "Stick" 11/14 400 text.tertiary
+572,30 44x16 "Landing" 12/16 400 text.tertiary
+
+== R11.3  Copying to the other side  [monsoon]
+   picture 644x76, the part that counts 0,0 644x76
+0,0 644x76 r12 surface.window @322,9
+28,30 16x16 icon file-text text.secondary
+56,21.5 125.5x17 "Lease agreement.pdf" 13/18 400 text.primary
+56,40.5 269.5x14 "2.4 MB. The phone is making a fingerprint to compare." 11/14 400 text.secondary
+382.5,28 56x20 r6 accent.soft @435,38
+389.5,35.5 5x5 r3 accent.base
+399.5,31 32x14 "Phone" 11/14 400 text.primary
+442,28 50x20 r6 surface.hover @445,38
+449,35.5 5x5 r3 text.tertiary
+459,31 26x14 "Stick" 11/14 400 text.tertiary
+544.5,30 72x16 "Copying, 61%" 12/16 400 text.secondary
+
+== R11.4  On both, and proved  [monsoon]
+   Green only after both fingerprints match.
+   picture 644x76, the part that counts 0,0 644x76
+0,0 644x76 r12 surface.window @322,9
+28,30 16x16 icon image text.secondary
+56,21.5 81.5x17 "IMG_2041.jpg" 13/18 400 text.primary
+56,40.5 154x14 "Same fingerprint on both, 17:12" 11/14 400 text.secondary
+382.5,28 56x20 r6 accent.soft @435,38
+389.5,35.5 5x5 r3 accent.base
+399.5,31 32x14 "Phone" 11/14 400 text.primary
+442,28 50x20 r6 accent.soft @445,38
+449,35.5 5x5 r3 accent.base
+459,31 26x14 "Stick" 11/14 400 text.primary
+572,30 44x16 "On both" 12/16 400 state.ok
+
+== R11.5  The copies are different  [monsoon]
+   Neither is touched. The button shows both.
+   picture 644x76, the part that counts 0,0 644x76
+0,0 644x76 r12 surface.window @322,9
+28,30 16x16 icon file-text text.secondary
+56,21.5 55x17 "notes.md" 13/18 400 text.primary
+56,40.5 203x14 "Changed on the stick after it was copied" 11/14 400 state.warn
+382.5,28 56x20 r6 accent.soft @435,38
+389.5,35.5 5x5 r3 accent.base
+399.5,31 32x14 "Phone" 11/14 400 text.primary
+442,28 50x20 r6 accent.soft @445,38
+449,35.5 5x5 r3 accent.base
+459,31 26x14 "Stick" 11/14 400 text.primary
+542,24 74x28 r6 surface.raised @579,38
+554,30 50x16 "Compare" 12/16 400 text.primary
+
+== R11.6  Waiting for the phone  [monsoon]
+   It goes by itself when the phone is back.
+   picture 644x76, the part that counts 0,0 644x76
+0,0 644x76 r12 surface.window @322,9
+28,30 16x16 icon image text.secondary
+56,21.5 152.5x17 "Screenshot, network map" 13/18 400 text.primary
+56,40.5 130x14 "Waiting for Tanzir’s phone" 11/14 400 text.secondary
+382.5,28 56x20 r6 surface.hover @435,38
+389.5,35.5 5x5 r3 text.tertiary
+399.5,31 32x14 "Phone" 11/14 400 text.tertiary
+442,28 50x20 r6 accent.soft @445,38
+449,35.5 5x5 r3 accent.base
+459,31 26x14 "Stick" 11/14 400 text.primary
+566,24 50x28 r6 surface.raised @591,38
+578,30 26x16 "Stop" 12/16 400 text.primary
+
+== R11.7  Gone from here  [monsoon]
+   The row stays for a day, so it is not a mystery.
+   picture 644x76, the part that counts 0,0 644x76
+0,0 644x76 r12 surface.window @322,9
+28,30 16x16 icon file-text text.secondary
+56,21.5 61x17 "draft.docx" 13/18 400 text.primary
+56,40.5 169x14 "Moved or deleted in Files at 16:20" 11/14 400 text.secondary
+382.5,28 56x20 r6 accent.soft @435,38
+389.5,35.5 5x5 r3 accent.base
+399.5,31 32x14 "Phone" 11/14 400 text.primary
+442,28 50x20 r6 surface.hover @445,38
+449,35.5 5x5 r3 text.tertiary
+459,31 26x14 "Stick" 11/14 400 text.tertiary
+529,24 87x28 r6 surface.raised @573,38
+541,30 63x16 "Get it again" 12/16 400 text.primary
+
+== R11.8  Remove from here, when the phone has it  [monsoon]
+   The safe case says why it is safe.
+   picture 644x81, the part that counts 0,0 644x81
+0,0 644x81 r12 surface.window @322,10
+18,16 608x49 r10 surface.raised @54,22
+30,32.5 16x16 icon trash state.stop
+56,24 184.5x17 "Move IMG_2041.jpg to the bin?" 13/18 400 text.primary
+56,43 143x14 "The phone has the same file." 11/14 400 state.ok
+502.5,26.5 54x28 r6 surface.hover @530,41
+514.5,32.5 30x16 "Move" 12/16 400 state.stop
+566.5,26.5 51.5x28 r6 surface.hover @592,41
+578.5,32.5 27.5x16 "Keep" 12/16 400 text.primary
+
+== R11.9  Remove from here, when nobody else has it  [monsoon]
+   picture 644x81, the part that counts 0,0 644x81
+0,0 644x81 r12 surface.window @322,10
+18,16 608x49 r10 surface.raised @383,41
+30,32.5 16x16 icon trash state.stop
+56,24 208x17 "Move network-map.png to the bin?" 13/18 400 text.primary
+56,43 103x14 "This is the only copy." 11/14 400 state.warn
+388.5,26.5 104x28 r6 surface.hover @441,41
+400.5,32.5 80x16 "Copy to phone" 12/16 400 text.primary
+502.5,26.5 54x28 r6 surface.hover @530,41
+514.5,32.5 30x16 "Move" 12/16 400 state.stop
+566.5,26.5 51.5x28 r6 surface.hover @592,41
+578.5,32.5 27.5x16 "Keep" 12/16 400 text.primary
+
+== R11.10  Checking  [monsoon]
+   The line fills. The other buttons stay.
+   picture 644x147, the part that counts 0,0 644x147
+0,0 644x147 r12 surface.window @4,74
+18,16 608x115 r12 surface.raised @22,74
+30,29.5 32x32 r8 surface.hover @57,46
+38,37.5 16x16 icon file-text accent.base
+74,28 128.5x17 "Lease agreement.pdf" 13/18 500 text.primary
+74,47 187.5x16 "Looking for known threats. 2.4 MB" 12/16 400 text.secondary
+504.5,35.5 56x20 r6 surface.hover @557,46
+511.5,43 5x5 r3 text.tertiary
+521.5,38.5 32x14 "Phone" 11/14 400 text.tertiary
+564,35.5 50x20 r6 accent.soft @567,46
+571,43 5x5 r3 accent.base
+581,38.5 26x14 "Stick" 11/14 400 text.primary
+30,75 584x4 r2 line.strong
+30,75 257x4 r2 accent.base
+30,91 50x28 r6 surface.hover @55,105
+42,97 26x16 "Stop" 12/16 400 text.primary
+
+== R11.11  Nothing found  [monsoon]
+   Says what was checked, not “safe”.
+   picture 644x131, the part that counts 0,0 644x131
+0,0 644x131 r12 surface.window @4,66
+18,16 608x99 r12 surface.raised @322,66
+30,29.5 32x32 r8 surface.hover @57,46
+38,37.5 16x16 icon file-text accent.base
+74,28 128.5x17 "Lease agreement.pdf" 13/18 500 text.primary
+74,47 287x16 "No known threat found, 17:42. Fingerprint 9f2c 41d7…" 12/16 400 text.secondary
+504.5,35.5 56x20 r6 surface.hover @557,46
+511.5,43 5x5 r3 text.tertiary
+521.5,38.5 32x14 "Phone" 11/14 400 text.tertiary
+564,35.5 50x20 r6 accent.soft @567,46
+571,43 5x5 r3 accent.base
+581,38.5 26x14 "Stick" 11/14 400 text.primary
+30,75 80.5x28 r6 accent.base @70,89
+42,81 56.5x16 "Open here" 12/16 400 accent.on
+116.5,75 133.5x28 r6 surface.hover @184,89
+128.5,81 109.5x16 "Copy the fingerprint" 12/16 400 text.primary
+
+== R11.12  Something found  [monsoon]
+   The one red card in the app. Open is gone.
+   picture 644x131, the part that counts 0,0 644x131
+0,0 644x131 r12 surface.window @4,66
+18,16 608x99 r12 #2f272d @322,66
+30,29.5 32x32 r8 surface.hover @57,46
+38,37.5 16x16 icon warning state.stop
+74,28 188x17 "invoice-scan.exe looks harmful" 13/18 500 text.primary
+74,47 309.5x16 "ClamAV calls it Win.Trojan.Agent. It has not been opened." 12/16 400 text.secondary
+30,75 88x28 r6 surface.hover @74,89
+42,81 64x16 "Move to bin" 12/16 400 state.stop
+124,75 101x28 r6 surface.hover @175,89
+136,81 77x16 "Keep it closed" 12/16 400 text.primary
+237,81 70.5x16 "What is this?" 12/16 400 accent.base
+
+== R11.13  A program, not a document  [monsoon]
+   Asks for one look first. It never runs from here.
+   picture 644x131, the part that counts 0,0 644x131
+0,0 644x131 r12 surface.window @4,66
+18,16 608x99 r12 surface.raised @322,66
+30,29.5 32x32 r8 surface.hover @57,46
+38,37.5 16x16 icon terminal-window accent.base
+74,28 52x17 "setup.sh" 13/18 500 text.primary
+74,47 232x16 "This is a program. Read it before you run it." 12/16 400 text.secondary
+504.5,35.5 56x20 r6 surface.hover @557,46
+511.5,43 5x5 r3 text.tertiary
+521.5,38.5 32x14 "Phone" 11/14 400 text.tertiary
+564,35.5 50x20 r6 accent.soft @567,46
+571,43 5x5 r3 accent.base
+581,38.5 26x14 "Stick" 11/14 400 text.primary
+30,75 103.5x28 r6 accent.base @82,89
+42,81 79.5x16 "Read it in Kate" 12/16 400 accent.on
+139.5,75 69.5x28 r6 surface.hover @174,89
+151.5,81 45.5x16 "Check it" 12/16 400 text.primary
+
+== R11.14  Off  [monsoon]
+   One card under the list. With the switch off the sentence is still readable.
+   picture 644x112, the part that counts 0,0 644x112
+0,0 644x112 r12 surface.window @322,99
+18,16 608x80 r12 surface.raised @22,56
+30,28 95.5x17 "Do it every time" 13/18 500 text.primary
+584,28 30x18 r9 line.strong @607,37
+586,30 14x14 r7 text.primary @593,37
+30,62 31.5x16 "When" 12/16 400 accent.base
+69.5,56 139x28 r6 surface.hover @78,59
+79.5,63 14x14 icon image text.secondary
+99.5,62 83x16 "A photo or PDF" 12/16 400 text.primary
+188.5,64 12x12 icon caret-down text.secondary
+216.5,62 46.5x16 "lands on" 12/16 400 text.secondary
+271.5,56 110x28 r6 surface.hover @278,59
+281.5,63 14x14 icon device-mobile text.secondary
+301.5,62 54x16 "My phone" 12/16 400 text.primary
+361.5,64 12x12 icon caret-down text.secondary
+389.5,62 25x16 "then" 12/16 400 accent.base
+422,56 190x28 r6 surface.hover @434,59
+432,63 14x14 icon usb text.secondary
+452,62 134x16 "Keep a copy on the stick" 12/16 400 text.primary
+592.5,64 12x12 icon caret-down text.secondary
+
+== R11.15  Two rules for the same thing  [monsoon]
+   Says which one wins, before you save.
+   picture 644x148, the part that counts 0,0 644x148
+0,0 644x148 r12 surface.window @4,74
+18,16 608x116 r12 surface.raised @322,97
+30,33 95.5x17 "Do it every time" 13/18 500 text.primary
+495,28 51x28 r6 accent.base @520,42
+507,34 27x16 "Save" 12/16 400 accent.on
+552,28 62x28 r6 surface.hover @583,42
+564,34 38x16 "Cancel" 12/16 400 text.primary
+30,72 31.5x16 "When" 12/16 400 accent.base
+69.5,66 99x28 r6 surface.hover @75,80
+79.5,73 14x14 icon image text.secondary
+99.5,72 43x16 "A photo" 12/16 400 text.primary
+148.5,74 12x12 icon caret-down text.secondary
+176.5,72 46.5x16 "lands on" 12/16 400 text.secondary
+231,66 110x28 r6 surface.hover @237,69
+241,73 14x14 icon device-mobile text.secondary
+261,72 54x16 "My phone" 12/16 400 text.primary
+321,74 12x12 icon caret-down text.secondary
+349,72 25x16 "then" 12/16 400 accent.base
+382,66 116x28 r6 surface.hover @389,69
+392,73 14x14 icon usb text.secondary
+412,72 60x16 "Do nothing" 12/16 400 text.primary
+478,74 12x12 icon caret-down text.secondary
+30,104 374x16 "Your other rule, A photo or PDF, also covers photos. This one will win." 12/16 400 state.warn
+
+== R11.16  All your rules  [monsoon]
+   Drag to change the order. First match wins. 10 is the most.
+   picture 644x192, the part that counts 0,0 644x192
+0,0 644x192 r12 surface.window @4,96
+18,16 608x38 r8 surface.raised @322,21
+28,28 14x14 icon dots-six-vertical text.tertiary
+52,27 31.5x16 "When" 12/16 400 accent.base
+83.5,27 47.5x16 "a photo" 12/16 400 text.primary
+131,27 46.5x16 "lands on" 12/16 400 text.secondary
+177.5,27 59.5x16 "my phone" 12/16 400 text.primary
+237,27 25x16 "then" 12/16 400 accent.base
+262,27 136.5x16 "keep a copy on the stick" 12/16 400 text.primary
+588,26 30x18 r9 accent.base @596,35
+602,28 14x14 r7 accent.on @609,35
+18,58 608x38 r8 surface.raised @322,63
+28,70 14x14 icon dots-six-vertical text.tertiary
+52,69 31.5x16 "When" 12/16 400 accent.base
+83.5,69 38.5x16 "a PDF" 12/16 400 text.primary
+122,69 46.5x16 "lands on" 12/16 400 text.secondary
+169,69 54x16 "the stick" 12/16 400 text.primary
+222.5,69 25x16 "then" 12/16 400 accent.base
+247.5,69 43x16 "ask me" 12/16 400 text.primary
+588,68 30x18 r9 accent.base @596,77
+602,70 14x14 r7 accent.on @609,77
+18,100 608x38 r8 surface.raised @322,105
+28,112 14x14 icon dots-six-vertical text.tertiary
+52,111 31.5x16 "When" 12/16 400 accent.base
+83.5,111 32.5x16 "a file" 12/16 400 text.primary
+116,111 46.5x16 "lands on" 12/16 400 text.secondary
+162.5,111 59.5x16 "my phone" 12/16 400 text.primary
+222.5,111 25x16 "then" 12/16 400 accent.base
+247.5,111 61.5x16 "do nothing" 12/16 400 text.primary
+588,110 30x18 r9 line.strong @611,119
+590,112 14x14 r7 text.primary @597,119
+18,148 79.5x28 r6 surface.raised @58,162
+30,154 55.5x16 "Add a rule" 12/16 400 text.primary
+107.5,154 155x16 "Rules never delete anything." 12/16 400 text.tertiary
+
+== R11.17  A rule needs a phone  [monsoon]
+   picture 644x184, the part that counts 0,0 644x184
+0,0 644x184 r12 surface.window @4,92
+311,38 22x22 icon device-mobile text.tertiary
+191.5,70 261x17 "Rules work between this stick and a phone" 13/18 500 text.primary
+157,90 329.5x16 "Pair a phone first. Downloads still show up here without one." 12/16 400 text.secondary
+276,118 92.5x28 r6 surface.raised @322,132
+288,124 68.5x16 "Pair a phone" 12/16 400 text.primary
+
+== R11.18  Nothing has landed yet  [monsoon]
+   No “0 confirmed on both”.
+   picture 644x200, the part that counts 0,0 644x200
+0,0 644x200 r12 surface.window @4,100
+311,38 22x22 icon tray text.tertiary
+252,70 140.5x17 "Nothing has landed yet" 13/18 500 text.primary
+135,90 373.5x32 "Downloads, captures and files from the phone show up here, newest first." 12/16 400 text.secondary
+263,134 117.5x28 r6 surface.raised @322,148
+275,140 93.5x16 "Open Downloads" 12/16 400 text.primary
+
+== R11.19  Padma  [padma]
+   picture 644x185, the part that counts 0,0 644x185
+0,0 644x185 r12 surface.window @4,93
+18,16 608x99 r12 surface.raised @322,66
+30,29.5 32x32 r8 surface.hover @57,46
+38,37.5 16x16 icon file-text accent.base
+74,28 128.5x17 "Lease agreement.pdf" 13/18 500 text.primary
+74,47 299.5x16 "Landed on the phone from WhatsApp, just now. 2.4 MB" 12/16 400 text.secondary
+504.5,35.5 56x20 r6 accent.soft @557,46
+511.5,43 5x5 r3 accent.base
+521.5,38.5 32x14 "Phone" 11/14 400 text.primary
+564,35.5 50x20 r6 surface.hover @567,46
+571,43 5x5 r3 text.tertiary
+581,38.5 26x14 "Stick" 11/14 400 text.tertiary
+30,75 96.5x28 r6 accent.base @78,89
+42,81 72.5x16 "Keep on both" 12/16 400 accent.on
+132.5,75 80.5x28 r6 surface.hover @173,89
+144.5,81 56.5x16 "Open here" 12/16 400 text.primary
+219,75 69.5x28 r6 surface.hover @254,89
+231,81 45.5x16 "Check it" 12/16 400 text.primary
+28,139 16x16 icon download-simple text.secondary
+56,130.5 103x17 "router-update.bin" 13/18 400 text.primary
+56,149.5 163x14 "On the stick from Browser, 17:30" 11/14 400 text.secondary
+382.5,137 56x20 r6 surface.hover @435,147
+389.5,144.5 5x5 r3 text.tertiary
+399.5,140 32x14 "Phone" 11/14 400 text.tertiary
+442,137 50x20 r6 accent.soft @445,147
+449,144.5 5x5 r3 accent.base
+459,140 26x14 "Stick" 11/14 400 text.primary
+512,133 104x28 r6 surface.raised @564,147
+524,139 80x16 "Copy to phone" 12/16 400 text.primary

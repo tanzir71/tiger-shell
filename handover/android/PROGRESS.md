@@ -2,7 +2,7 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 19 of 23 built
+## Phone app: 19 of 28 built
 
 ### A1 Pairing (5 of 5)
 
@@ -68,6 +68,18 @@ Nothing was tested on the way here. All of it happens now.
 | A6-02 Every keyboard we promise | Paused | Verified Type screen layout, DeskKeyStrip, finished-text clipboard-paste protocol and Bangla rendering on emulator; needs physical-device testing with Gboard, SwiftKey and Ridmik into browser, notes and terminal |
 | A6-03 Large files and lost connections | Paused | Verified tiger-* wire protocol parity with desk tigerfiles.h/tigervoice.cpp, SHA-256 receipt rules and :desk unit tests; needs live 2 GB video, 200-photo batch, Wi-Fi-drop and full-storage tests with a paired desk |
 | A6-04 Permissions and privacy | Paused | Added explicit no-backup dataExtractionRules/backup_rules, audited 0 internet URLs and minimal emulator private storage (28 B settings + 1.4 KB identity); needs physical-device permission cycling, stolen-phone desk test and packet-capture check |
+
+### A7 Refine (0 of 5)
+
+The states the first pictures did not show, and a file that installs.
+
+| Item | State | Note |
+|---|---|---|
+| A7-01 Finding and pairing, in the desk's words | Planned |  |
+| A7-02 When the link is not all there | Planned |  |
+| A7-03 What the phone must allow | Planned |  |
+| A7-04 Sending, speaking, and Padma | Planned |  |
+| A7-05 An app that installs | Planned |  |
 
 ### Later, phone app
 

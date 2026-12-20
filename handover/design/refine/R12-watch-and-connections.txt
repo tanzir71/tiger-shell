@@ -1,0 +1,383 @@
+R12 Watch and Connections
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R12.1  A new device  [monsoon]
+   New ones are at the top, with an amber dot. Naming it is how you say you know it.
+   picture 900x546, the part that counts 20,20 860x470
+20,20 860x470 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 35.5x16 "Watch" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 272x434 surface.sidebar @24,273
+38,72 23x14 "New" 11/14 400 text.tertiary
+28,92 256x42 r6 accent.soft @43,97
+38,105 16x16 icon cpu text.secondary
+64,96.5 34.5x17 "pi-lab" 13/18 400 text.primary
+64,115.5 61x14 "Joined 17:12" 11/14 400 text.secondary
+267,109.5 7x7 r4 state.warn @270,113
+38,146 34.5x14 "Known" 11/14 400 text.tertiary
+38,179 16x16 icon network text.secondary
+64,170.5 40x17 "Router" 13/18 400 text.primary
+64,189.5 48x14 "Here now" 11/14 400 text.secondary
+38,223 16x16 icon device-mobile text.secondary
+64,214.5 85.5x17 "Tanzir’s phone" 13/18 400 text.primary
+64,233.5 48x14 "Here now" 11/14 400 text.secondary
+38,267 16x16 icon monitor text.secondary
+64,258.5 57x17 "studio-pc" 13/18 400 text.primary
+64,277.5 48x14 "Here now" 11/14 400 text.secondary
+38,311 16x16 icon file-text text.secondary
+64,302.5 40x17 "Printer" 13/18 400 text.primary
+64,321.5 97.5x14 "Last seen Thursday" 11/14 400 text.secondary
+38,441 53x16 "Home lab" 12/16 500 text.primary
+38,458 121.5x14 "Yours since 2 December" 11/14 400 text.secondary
+316,78 54.5x26 "pi-lab" 20/26 600 text.primary
+316,106 185x17 "A new device. It calls itself this." 13/18 400 text.secondary
+316,138 54x16 "First seen" 12/16 400 text.tertiary
+426,138 63x16 "Today, 17:12" 12/16 400 text.primary
+316,162 45x16 "Address" 12/16 400 text.tertiary
+426,162 86.5x16 "192.168.1.44" 12/16 400 mono text.primary
+316,186 47x16 "Made by" 12/16 400 text.tertiary
+426,186 69.5x16 "Raspberry Pi" 12/16 400 text.primary
+316,210 28x16 "Seen" 12/16 400 text.tertiary
+426,210 111.5x16 "3 times, last at 17:46" 12/16 400 text.primary
+316,240 59x16 "What is it?" 12/16 500 text.primary
+316,262 464x32 r6 surface.raised @548,290
+326,270 2x16 accent.base
+329,269 193.5x17 "Name it, like “Pi in the cupboard”" 13/18 400 text.tertiary
+786,264 70x28 r6 accent.base @821,278
+798,270 46x16 "I know it" 12/16 400 accent.on
+316,308 402.5x16 "Not yours? Change the Wi-Fi password. Then everything has to ask again." 12/16 400 text.secondary
+316,440 88x28 r6 surface.raised @360,454
+328,446 64x16 "Look closer" 12/16 400 text.primary
+416,446 46x16 "Forget it" 12/16 400 accent.base
+
+== R12.2  Nothing is new  [monsoon]
+   The resting state. It says when it last looked, so quiet reads as working.
+   picture 900x436, the part that counts 20,20 860x360
+20,20 860x360 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 35.5x16 "Watch" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 272x324 surface.sidebar @24,218
+38,78 34.5x14 "Known" 11/14 400 text.tertiary
+38,111 16x16 icon network text.secondary
+64,102.5 40x17 "Router" 13/18 400 text.primary
+64,121.5 48x14 "Here now" 11/14 400 text.secondary
+38,155 16x16 icon device-mobile text.secondary
+64,146.5 85.5x17 "Tanzir’s phone" 13/18 400 text.primary
+64,165.5 48x14 "Here now" 11/14 400 text.secondary
+38,199 16x16 icon monitor text.secondary
+64,190.5 57x17 "studio-pc" 13/18 400 text.primary
+64,209.5 48x14 "Here now" 11/14 400 text.secondary
+38,243 16x16 icon file-text text.secondary
+64,234.5 40x17 "Printer" 13/18 400 text.primary
+64,253.5 97.5x14 "Last seen Thursday" 11/14 400 text.secondary
+38,331 53x16 "Home lab" 12/16 500 text.primary
+38,348 121.5x14 "Yours since 2 December" 11/14 400 text.secondary
+575,176 22x22 icon shield-check text.tertiary
+494.5,208 183x19 "Nothing new on Home lab" 15/20 600 text.primary
+472.5,230 226.5x16 "5 devices, all known. Last looked at 17:46." 12/16 400 text.secondary
+
+== R12.3  Connected, not marked as yours  [monsoon]
+   One question. Nothing is asked of any device until the switch is on.
+   picture 900x376, the part that counts 20,20 860x300
+20,20 860x300 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 35.5x16 "Watch" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 272x264 surface.sidebar @156,188
+38,72 34.5x14 "Known" 11/14 400 text.tertiary
+38,96 64x16 "Nothing yet" 12/16 400 text.tertiary
+316,78 174.5x26 "Is Home 5G yours?" 20/26 600 text.primary
+316,106 514.5x35 "Watch tells you when something new joins a network you own. It never looks at anyone else’s." 13/18 400 text.secondary
+316,156 540x53 r10 surface.raised @348,183
+328,174.5 16x16 icon wifi-high text.secondary
+356,166 103.5x16 "I own this network" 12/16 500 text.primary
+356,183 204.5x16 "Or I have written permission to test it." 12/16 400 text.secondary
+816,173.5 30x18 r9 line.strong @839,183
+818,175.5 14x14 r7 text.primary @825,183
+
+== R12.4  No network  [monsoon]
+   Replaces “No single connection”.
+   picture 900x376, the part that counts 20,20 860x300
+20,20 860x300 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 35.5x16 "Watch" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 272x264 surface.sidebar @156,188
+38,72 34.5x14 "Known" 11/14 400 text.tertiary
+38,96 64x16 "Nothing yet" 12/16 400 text.tertiary
+575,132 22x22 icon wifi-slash text.tertiary
+531,164 110x19 "No network yet" 15/20 600 text.primary
+489,186 194x16 "Join one, and Watch starts by itself." 12/16 400 text.secondary
+523.5,216 125x28 r6 surface.raised @586,230
+535.5,222 101x16 "Open Connections" 12/16 400 text.primary
+
+== R12.5  Two networks at once  [monsoon]
+   Watches the one you choose. The bar icon names it.
+   picture 900x376, the part that counts 20,20 860x300
+20,20 860x300 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 35.5x16 "Watch" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 272x264 surface.sidebar @156,188
+38,72 34.5x14 "Known" 11/14 400 text.tertiary
+38,96 64x16 "Nothing yet" 12/16 400 text.tertiary
+316,78 311.5x26 "Which one should Watch look at?" 20/26 600 text.primary
+316,106 148.5x17 "You are on two networks." 13/18 400 text.secondary
+316,138 540x53 r10 surface.raised @348,165
+328,156.5 16x16 icon wifi-high text.secondary
+356,148 52x16 "Home 5G" 12/16 500 text.primary
+356,165 132.5x16 "Yours since 2 December" 12/16 400 text.secondary
+764,150.5 82x28 r6 surface.hover @805,165
+776,156.5 58x16 "Watch this" 12/16 400 text.primary
+316,197 540x53 r10 surface.raised @348,224
+328,215.5 16x16 icon network text.secondary
+356,207 33x16 "Wired" 12/16 500 text.primary
+356,224 113.5x16 "Not marked as yours" 12/16 400 text.secondary
+764,209.5 82x28 r6 surface.hover @805,224
+776,215.5 58x16 "Watch this" 12/16 400 text.primary
+
+== R12.6  Looking every 10 minutes  [monsoon]
+   Asks for admin once. While it waits, the switch is on and the line says so.
+   picture 900x476, the part that counts 20,20 860x400
+20,20 860x400 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 35.5x16 "Watch" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 272x364 surface.sidebar @24,238
+38,72 23x14 "New" 11/14 400 text.tertiary
+28,92 256x42 r6 accent.soft @43,97
+38,105 16x16 icon cpu text.secondary
+64,96.5 34.5x17 "pi-lab" 13/18 400 text.primary
+64,115.5 61x14 "Joined 17:12" 11/14 400 text.secondary
+267,109.5 7x7 r4 state.warn @270,113
+38,146 34.5x14 "Known" 11/14 400 text.tertiary
+38,179 16x16 icon network text.secondary
+64,170.5 40x17 "Router" 13/18 400 text.primary
+64,189.5 48x14 "Here now" 11/14 400 text.secondary
+38,223 16x16 icon device-mobile text.secondary
+64,214.5 85.5x17 "Tanzir’s phone" 13/18 400 text.primary
+64,233.5 48x14 "Here now" 11/14 400 text.secondary
+38,267 16x16 icon monitor text.secondary
+64,258.5 57x17 "studio-pc" 13/18 400 text.primary
+64,277.5 48x14 "Here now" 11/14 400 text.secondary
+38,311 16x16 icon file-text text.secondary
+64,302.5 40x17 "Printer" 13/18 400 text.primary
+64,321.5 97.5x14 "Last seen Thursday" 11/14 400 text.secondary
+38,371 53x16 "Home lab" 12/16 500 text.primary
+38,388 121.5x14 "Yours since 2 December" 11/14 400 text.secondary
+316,78 88.5x26 "Home lab" 20/26 600 text.primary
+316,106 440x17 "Watch hears most devices when they talk. Asking finds the quiet ones too." 13/18 400 text.secondary
+316,138 540x53 r10 surface.raised @348,165
+328,156.5 16x16 icon arrows-clockwise text.secondary
+356,148 119.5x16 "Ask every 10 minutes" 12/16 500 text.primary
+356,165 160x16 "Waiting for your passphrase…" 12/16 400 text.secondary
+816,155.5 30x18 r9 accent.base @824,165
+830,157.5 14x14 r7 accent.on @837,165
+316,205 412.5x16 "Each ask is one short message to every address. Nothing on them changes." 12/16 400 text.tertiary
+
+== R12.7  You moved to another network  [monsoon]
+   The list is put away, not mixed with the new one.
+   picture 900x376, the part that counts 20,20 860x300
+20,20 860x300 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 35.5x16 "Watch" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 272x264 surface.sidebar @156,188
+38,72 34.5x14 "Known" 11/14 400 text.tertiary
+38,96 64x16 "Nothing yet" 12/16 400 text.tertiary
+575,132 22x22 icon warning text.tertiary
+490.5,164 191.5x19 "You are on Cafe Guest now" 15/20 600 text.primary
+440.5,186 291x16 "The Home lab list is safe. It comes back when you do." 12/16 400 text.secondary
+515.5,216 140.5x28 r6 surface.raised @586,230
+527.5,222 116.5x16 "Is this one yours too?" 12/16 400 text.primary
+
+== R12.8  Everything in place  [monsoon]
+   Says when and how, not only that it is on.
+   picture 428x556, the part that counts 4,14 420x526
+4,14 420x526 r14 surface.menu shadow @214,277
+22,30 90.5x19 "Connections" 15/20 600 text.primary
+302,32 104x16 "Saved on this stick" 12/16 400 state.ok
+18,62 392x212 r12 surface.raised @22,168
+30,72 26.5x14 "Wi-Fi" 11/14 400 text.secondary
+333.5,72 65x14 "Join by itself" 11/14 400 text.secondary
+30,104 16x16 icon wifi-high accent.base
+58,96.5 52x16 "Home 5G" 12/16 500 text.primary
+58,113.5 119.5x14 "Joined by itself at 17:02" 11/14 400 text.secondary
+368,103 30x18 r9 accent.base @376,112
+382,105 14x14 r7 accent.on @389,112
+30,148 16x16 icon device-mobile accent.base
+58,140.5 127.5x16 "Tanzir’s phone hotspot" 12/16 500 text.primary
+58,157.5 144.5x14 "Takes over when Wi-Fi drops" 11/14 400 text.secondary
+368,147 30x18 r9 accent.base @376,156
+382,149 14x14 r7 accent.on @389,156
+30,192 16x16 icon wifi-high text.tertiary
+58,184.5 33.5x16 "Office" 12/16 500 text.primary
+58,201.5 61.5x14 "Not in range" 11/14 400 text.secondary
+368,191 30x18 r9 accent.base @376,200
+382,193 14x14 r7 accent.on @389,200
+30,236 16x16 icon warning state.warn
+58,228.5 62.5x16 "Cafe Guest" 12/16 500 text.primary
+58,245.5 139.5x14 "Same name, different router" 11/14 400 state.warn
+324,230 74x28 r6 surface.hover @361,244
+336,236 50x16 "Compare" 12/16 400 text.primary
+18,284 392x212 r12 surface.raised @22,390
+30,294 49x14 "Bluetooth" 11/14 400 text.secondary
+313,294 85x14 "Connect by itself" 11/14 400 text.secondary
+30,326 16x16 icon device-mobile accent.base
+58,318.5 81x16 "Tanzir’s phone" 12/16 500 text.primary
+58,335.5 90x14 "Near, on Wi-Fi too" 11/14 400 text.secondary
+368,325 30x18 r9 accent.base @376,334
+382,327 14x14 r7 accent.on @389,334
+30,370 16x16 icon headphones accent.base
+58,362.5 46x16 "Earbuds" 12/16 500 text.primary
+58,379.5 124x14 "Connected at 17:03, 64%" 11/14 400 text.secondary
+368,369 30x18 r9 accent.base @376,378
+382,371 14x14 r7 accent.on @389,378
+30,414 16x16 icon mouse text.secondary
+58,406.5 74x16 "Travel mouse" 12/16 500 text.primary
+58,423.5 183x14 "Needs one press on a new computer" 11/14 400 text.secondary
+368,413 30x18 r9 accent.base @376,422
+382,415 14x14 r7 accent.on @389,422
+30,458 16x16 icon plus text.secondary
+58,457.5 227x16 "Add headphones, a keyboard or a mouse" 12/16 500 text.primary
+386,460 12x12 icon caret-right text.tertiary
+22,509 14x14 icon shield-check state.ok
+44,508 318.5x16 "Leave no trace uses none of these and saves nothing new." 12/16 400 text.secondary
+
+== R12.9  First time  [monsoon]
+   Two short lists and a way to start each. No error words.
+   picture 428x556, the part that counts 4,14 420x306
+4,14 420x306 r14 surface.menu shadow @8,167
+22,30 90.5x19 "Connections" 15/20 600 text.primary
+306.5,32 99.5x16 "Nothing saved yet" 12/16 400 text.tertiary
+18,62 392x80 r12 surface.raised @22,102
+30,72 26.5x14 "Wi-Fi" 11/14 400 text.secondary
+30,104 16x16 icon wifi-high accent.base
+58,96.5 102x16 "Choose a network" 12/16 500 text.primary
+58,113.5 50x14 "4 in range" 11/14 400 text.secondary
+386,106 12x12 icon caret-right text.tertiary
+18,152 392x124 r12 surface.raised @22,214
+30,162 49x14 "Bluetooth" 11/14 400 text.secondary
+30,194 16x16 icon device-mobile accent.base
+58,186.5 69.5x16 "Pair a phone" 12/16 500 text.primary
+58,203.5 138x14 "For files, typing and notices" 11/14 400 text.secondary
+386,196 12x12 icon caret-right text.tertiary
+30,238 16x16 icon plus text.secondary
+58,237.5 227x16 "Add headphones, a keyboard or a mouse" 12/16 500 text.primary
+386,240 12x12 icon caret-right text.tertiary
+22,289 14x14 icon shield-check state.ok
+44,288 318.5x16 "Leave no trace uses none of these and saves nothing new." 12/16 400 text.secondary
+
+== R12.10  Comparing the two routers  [monsoon]
+   Opens in the place of the row. Old on the left, new on the right.
+   picture 428x556, the part that counts 4,14 420x352
+4,14 420x352 r14 surface.menu shadow @214,56
+22,30 90.5x19 "Connections" 15/20 600 text.primary
+302,32 104x16 "Saved on this stick" 12/16 400 state.ok
+18,62 392x260 r12 surface.raised @22,192
+30,72 26.5x14 "Wi-Fi" 11/14 400 text.secondary
+333.5,72 65x14 "Join by itself" 11/14 400 text.secondary
+30,104 16x16 icon warning state.warn
+58,96.5 62.5x16 "Cafe Guest" 12/16 500 text.primary
+58,113.5 139.5x14 "Same name, different router" 11/14 400 state.warn
+343,98 55x28 r6 surface.hover @370,112
+355,104 31x16 "Close" 12/16 400 text.primary
+30,134 368x180 r8 surface.hover @34,224
+118,144 90.5x14 "The one you know" 11/14 400 text.secondary
+252,144 41.5x14 "This one" 11/14 400 text.secondary
+42,166 34x14 "Router" 11/14 400 text.tertiary
+118,166 66x14 "a4:2b:…:19" 11/14 400 mono text.primary
+252,166 66x14 "e8:9f:…:c2" 11/14 400 mono state.warn
+42,189 36.5x14 "Locked" 11/14 400 text.tertiary
+118,188 19x16 "Yes" 12/16 400 text.primary
+252,188 15.5x16 "No" 12/16 400 state.warn
+42,213 31.5x14 "Signal" 11/14 400 text.tertiary
+118,212 29x16 "Good" 12/16 400 text.primary
+252,212 63.5x16 "Very strong" 12/16 400 text.primary
+42,236 342.5x32 "The old one was locked and this one is not. Leave it, unless the cafe tells you it changed." 12/16 400 text.secondary
+42,276 66.5x28 r6 accent.base @75,290
+54,282 42.5x16 "Leave it" 12/16 400 accent.on
+114.5,276 92.5x28 r6 surface.hover @161,290
+126.5,282 68.5x16 "Join anyway" 12/16 400 state.stop
+22,335 14x14 icon shield-check state.ok
+44,334 318.5x16 "Leave no trace uses none of these and saves nothing new." 12/16 400 text.secondary
+
+== R12.11  Leave no trace  [monsoon]
+   The saved list is there to read, not used.
+   picture 428x330, the part that counts 4,14 420x172
+4,14 420x172 r14 surface.menu shadow @8,100
+22,30 90.5x19 "Connections" 15/20 600 text.primary
+315,32 91x16 "Nothing is saved" 12/16 400 text.secondary
+18,62 392x80 r12 surface.raised @22,102
+30,72 26.5x14 "Wi-Fi" 11/14 400 text.secondary
+296,72 102x14 "Only for this session" 11/14 400 text.secondary
+30,104 16x16 icon wifi-high accent.base
+58,96.5 30x16 "Hotel" 12/16 500 text.primary
+58,113.5 200x14 "Joined at 17:02. Forgotten at shut down." 11/14 400 text.secondary
+22,155 14x14 icon shield-check state.ok
+44,154 310x16 "Saved networks are locked away until you start My desk." 12/16 400 text.secondary
+
+== R12.12  No Wi-Fi in this computer  [monsoon]
+   The group is gone. One line says what does work.
+   picture 428x330, the part that counts 4,14 420x262
+4,14 420x262 r14 surface.menu shadow @214,145
+22,30 90.5x19 "Connections" 15/20 600 text.primary
+302,32 104x16 "Saved on this stick" 12/16 400 state.ok
+18,62 392x80 r12 surface.raised @22,102
+30,72 29.5x14 "Wired" 11/14 400 text.secondary
+30,104 16x16 icon network accent.base
+58,96.5 61.5x16 "Connected" 12/16 500 text.primary
+58,113.5 58x14 "Since 17:02" 11/14 400 text.secondary
+18,152 392x80 r12 surface.raised @22,192
+30,162 49x14 "Bluetooth" 11/14 400 text.secondary
+30,194 16x16 icon plus text.secondary
+58,193.5 227x16 "Add headphones, a keyboard or a mouse" 12/16 500 text.primary
+386,196 12x12 icon caret-right text.tertiary
+22,245 14x14 icon shield-check state.ok
+44,244 339x16 "No Wi-Fi card here. A USB one works as soon as you plug it in." 12/16 400 text.secondary
+
+== R12.13  Padma  [padma]
+   picture 428x330, the part that counts 4,14 420x306
+4,14 420x306 r14 surface.menu shadow @8,167
+22,30 90.5x19 "Connections" 15/20 600 text.primary
+302,32 104x16 "Saved on this stick" 12/16 400 code.value
+18,62 392x124 r12 surface.raised @22,124
+30,72 26.5x14 "Wi-Fi" 11/14 400 text.secondary
+333.5,72 65x14 "Join by itself" 11/14 400 text.secondary
+30,104 16x16 icon wifi-high accent.base
+58,96.5 52x16 "Home 5G" 12/16 500 text.primary
+58,113.5 119.5x14 "Joined by itself at 17:02" 11/14 400 text.secondary
+368,103 30x18 r9 accent.base @376,112
+382,105 14x14 r7 surface.window @389,112
+30,148 16x16 icon warning state.warn
+58,140.5 62.5x16 "Cafe Guest" 12/16 500 text.primary
+58,157.5 139.5x14 "Same name, different router" 11/14 400 state.warn
+324,142 74x28 r6 surface.hover @361,156
+336,148 50x16 "Compare" 12/16 400 text.primary
+18,196 392x80 r12 surface.raised @22,236
+30,206 49x14 "Bluetooth" 11/14 400 text.secondary
+313,206 85x14 "Connect by itself" 11/14 400 text.secondary
+30,238 16x16 icon headphones accent.base
+58,230.5 46x16 "Earbuds" 12/16 500 text.primary
+58,247.5 124x14 "Connected at 17:03, 64%" 11/14 400 text.secondary
+368,237 30x18 r9 accent.base @376,246
+382,239 14x14 r7 surface.window @389,246
+22,289 14x14 icon shield-check code.value
+44,288 318.5x16 "Leave no trace uses none of these and saves nothing new." 12/16 400 text.secondary

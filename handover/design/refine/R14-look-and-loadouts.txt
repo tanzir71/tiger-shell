@@ -1,0 +1,365 @@
+R14 Look and Loadouts
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R14.1  Themes  [monsoon]
+   No window frame. 1120 wide, 14 above the dock, as tall as its content. Four themes in one row, changing the desk behind as you press.
+   picture 1312x330, the part that counts 96,26 1120x294
+96,26 1120x226 r14 surface.menu shadow @100,139
+112,40 67x28 r6 surface.hover @145,54
+124,46 43x16 "Themes" 12/16 400 text.primary
+195,46 55.5x16 "Wallpaper" 12/16 400 text.secondary
+278.5,46 47.5x16 "Text size" 12/16 400 text.secondary
+354,46 51x16 "Loadouts" 12/16 400 text.secondary
+969.5,46 64x16 "Next theme" 12/16 400 text.secondary
+1041.5,45 45x18 r4 #eef3f8 9% @1064,54
+1047.5,47 33x14 "Super" 11/14 400 mono text.secondary
+1090.5,45 45x18 r4 #eef3f8 9% @1113,54
+1096.5,47 33x14 "Shift" 11/14 400 mono text.secondary
+1139.5,45 18.5x18 r4 #eef3f8 9% @1149,54
+1145.5,47 6.5x14 "T" 11/14 400 mono text.secondary
+1168,45 32x18 r4 #eef3f8 9% @1184,54
+1174,47 20x14 "Esc" 11/14 400 mono text.secondary
+112,80 262x156 r10 accent.soft @116,205
+128,178 41x18 r6 #060a0e 72% @163,183
+134,183.5 7x7 r4 accent.base @137,187
+145,183.5 7x7 r4 code.flag @148,187
+156,183.5 7x7 r4 state.warn @159,187
+122,213 50.5x16 "Monsoon" 12/16 400 text.primary
+350,214 14x14 icon check accent.base
+403,178 41x18 r6 #ffffff @438,183
+409,183.5 7x7 r4 #0f6e86 @412,187
+420,183.5 7x7 r4 #6a4bb0 @423,187
+431,183.5 7x7 r4 #8f5d05 @434,187
+397,213 38.5x16 "Padma" 12/16 400 text.primary
+678,178 41x18 r6 #060a0e 72% @713,183
+684,183.5 7x7 r4 #dde86a @687,187
+695,183.5 7x7 r4 #8fd3c1 @698,187
+706,183.5 7x7 r4 #f1d9a0 @709,187
+672,213 36.5x16 "Jonaki" 12/16 400 text.primary
+953,178 41x18 r6 #060a0e 72% @988,183
+959,183.5 7x7 r4 #ffc46b @962,187
+970,183.5 7x7 r4 #a9c3ff @973,187
+981,183.5 7x7 r4 #9fe5cb @984,187
+947,213 25.5x16 "Neel" 12/16 400 text.primary
+332,262 648x58 r18 surface.bar @336,291
+344,269 44x44 app files
+364,315 4x4 r2 text.primary
+402,269 44x44 app browser
+460,269 44x44 app terminal
+518,269 44x44 app toolbox
+576,269 44x44 app wireshark
+634,269 44x44 app burpsuite
+692,269 44x44 app watch
+750,269 44x44 app ingle
+808,269 44x44 app slate
+866,269 44x44 app vault
+924,269 44x44 app phone
+
+== R14.2  Wallpaper  [monsoon]
+   All eight in one row, then one made for this stick. The theme’s own picture is first, so the same four are not shown twice in one view.
+   picture 1312x346, the part that counts 96,22 1120x314
+96,22 1120x246 r14 surface.menu shadow @656,194
+124,42 43x16 "Themes" 12/16 400 text.secondary
+183,36 79.5x28 r6 surface.hover @223,50
+195,42 55.5x16 "Wallpaper" 12/16 400 text.primary
+278.5,42 47.5x16 "Text size" 12/16 400 text.secondary
+354,42 51x16 "Loadouts" 12/16 400 text.secondary
+1168,41 32x18 r4 #eef3f8 9% @1184,50
+1174,43 20x14 "Esc" 11/14 400 mono text.secondary
+122,165 50.5x16 "Monsoon" 12/16 400 text.primary
+259,165 38.5x16 "Padma" 12/16 400 text.primary
+396,165 36.5x16 "Jonaki" 12/16 400 text.primary
+533,165 25.5x16 "Neel" 12/16 400 text.primary
+660,76 133x112 r10 accent.soft @663,132
+670,165 27x16 "Kash" 12/16 400 text.primary
+769,166 14x14 icon check accent.base
+807,165 38x16 "Shimul" 12/16 400 text.primary
+944,165 39.5x16 "Sundar" 12/16 400 text.primary
+1081,165 24x16 "Kalo" 12/16 400 text.primary
+112,200 589.5x52 r10 surface.raised @147,226
+126,218 16x16 icon usb text.secondary
+154,210.5 135.5x16 "Weave one for this stick" 12/16 500 text.primary
+154,227.5 258.5x14 "A picture no other stick has, in this theme’s colours." 11/14 400 text.secondary
+630.5,212 61x28 r6 surface.hover @661,226
+642.5,218 37x16 "Weave" 12/16 400 text.primary
+711.5,200 488.5x52 r10 surface.raised @956,206
+725.5,218 16x16 icon image text.secondary
+753.5,210.5 76x16 "Use your own" 12/16 500 text.primary
+753.5,227.5 145.5x14 "A picture from this computer." 11/14 400 text.secondary
+1117.5,212 72.5x28 r6 surface.hover @1154,226
+1129.5,218 48.5x16 "Choose…" 12/16 400 text.primary
+332,278 648x58 r18 surface.bar @336,307
+344,285 44x44 app files
+364,331 4x4 r2 text.primary
+402,285 44x44 app browser
+460,285 44x44 app terminal
+518,285 44x44 app toolbox
+576,285 44x44 app wireshark
+634,285 44x44 app burpsuite
+692,285 44x44 app watch
+750,285 44x44 app ingle
+808,285 44x44 app slate
+866,285 44x44 app vault
+924,285 44x44 app phone
+
+== R14.3  Text size  [monsoon]
+   Shows the real sizes. The whole desk changes as you press.
+   picture 1312x276, the part that counts 96,24 1120x242
+96,24 1120x174 r14 surface.menu shadow @100,111
+124,44 43x16 "Themes" 12/16 400 text.secondary
+195,44 55.5x16 "Wallpaper" 12/16 400 text.secondary
+266.5,38 71.5x28 r6 surface.hover @302,52
+278.5,44 47.5x16 "Text size" 12/16 400 text.primary
+354,44 51x16 "Loadouts" 12/16 400 text.secondary
+1168,43 32x18 r4 #eef3f8 9% @1184,52
+1174,45 20x14 "Esc" 11/14 400 mono text.secondary
+112,78 264.5x104 r10 accent.soft @244,130
+128,92 206x17 "Which devices are on my network?" 13/18 400 text.primary
+128,152 30x16 "100%" 12/16 400 text.secondary
+346.5,153 14x14 icon check accent.base
+386.5,78 264.5x104 r10 surface.raised @519,130
+402.5,93 222x18 "Which devices are on my network?" 14/20 400 text.primary
+402.5,152 26x16 "110%" 12/16 400 text.secondary
+661,78 264.5x104 r10 surface.raised @910,90
+677,92 181x43 "Which devices are on my network?" 16/22 400 text.primary
+677,152 29x16 "125%" 12/16 400 text.secondary
+935.5,78 264.5x104 r10 surface.raised @1184,90
+951.5,92 226x53 "Which devices are on my network?" 20/27 400 text.primary
+951.5,152 29.5x16 "150%" 12/16 400 text.secondary
+332,208 648x58 r18 surface.bar @336,237
+344,215 44x44 app files
+364,261 4x4 r2 text.primary
+402,215 44x44 app browser
+460,215 44x44 app terminal
+518,215 44x44 app toolbox
+576,215 44x44 app wireshark
+634,215 44x44 app burpsuite
+692,215 44x44 app watch
+750,215 44x44 app ingle
+808,215 44x44 app slate
+866,215 44x44 app vault
+924,215 44x44 app phone
+
+== R14.4  Weaving  [monsoon]
+   The card keeps its place and counts.
+   picture 428x72, the part that counts 0,0 428x72
+0,0 428x72 r12 surface.window @4,36
+10,10 408x52 r10 surface.raised @214,16
+24,28 16x16 icon usb text.secondary
+52,20.5 56x16 "Weaving…" 12/16 500 text.primary
+52,37.5 189.5x14 "About 20 seconds. You can close this." 11/14 400 text.secondary
+383,28 25x16 "40%" 12/16 400 text.secondary
+
+== R14.5  Woven  [monsoon]
+   picture 428x72, the part that counts 0,0 428x72
+0,0 428x72 r12 surface.window @4,36
+10,10 408x52 r10 surface.raised @214,16
+24,28 16x16 icon check text.secondary
+52,20.5 60x16 "Yours is on" 12/16 500 text.primary
+52,37.5 203.5x14 "Pattern 7F3A-22C1. No other stick has it." 11/14 400 text.secondary
+314,22 94x28 r6 surface.hover @361,36
+326,28 70x16 "Weave again" 12/16 400 text.primary
+
+== R14.6  Could not change it  [monsoon]
+   Says what is still true.
+   picture 428x72, the part that counts 0,0 428x72
+0,0 428x72 r12 surface.window @4,36
+10,10 408x52 r10 surface.raised @214,16
+24,28 16x16 icon warning text.secondary
+52,20.5 115x16 "Padma did not go on" 12/16 500 text.primary
+52,37.5 210.5x14 "Monsoon is still on. Nothing else changed." 11/14 400 text.secondary
+334,22 74x28 r6 surface.hover @371,36
+346,28 50x16 "Try again" 12/16 400 text.primary
+
+== R14.7  An app needs to be opened again  [padma]
+   One notice after a change, only if such an app is open.
+   picture 428x140, the part that counts 68,14 340x114
+68,14 340x114 r14 surface.menu shadow @88,71
+82,26 26x26 r7 surface.raised @102,29
+88,32 14x14 icon check code.value
+118,26 75x17 "Padma is on" 13/18 600 text.primary
+372.5,28 21.5x14 "now" 11/14 400 text.tertiary
+118,46 269x32 "Wireshark and Burp Suite change when you open them again." 12/16 400 text.secondary
+118,88 126.5x28 r6 surface.hover @181,102
+130,94 102.5x16 "Put Monsoon back" 12/16 400 text.primary
+
+== R14.8  Your desk now  [monsoon]
+   What a file would hold, in words. Save and open are the only two buttons.
+   picture 644x330, the part that counts 0,0 644x330
+0,0 644x330 r14 surface.window @4,165
+28,20 43x16 "Themes" 12/16 400 text.secondary
+99,20 55.5x16 "Wallpaper" 12/16 400 text.secondary
+182.5,20 47.5x16 "Text size" 12/16 400 text.secondary
+246,14 75x28 r6 surface.hover @284,28
+258,20 51x16 "Loadouts" 12/16 400 text.primary
+596,19 32x18 r4 #eef3f8 9% @612,28
+602,21 20x14 "Esc" 11/14 400 mono text.secondary
+16,54 151.5x19 "Your desk, as one file" 15/20 600 text.primary
+16,86 566x16 "Theme, dock order, keys, rules and what you have learnt. Never passwords, device names or commands." 12/16 400 text.secondary
+20,123 14x14 icon check accent.base
+46,122 37x16 "Theme" 12/16 400 text.primary
+573.5,122 50.5x16 "Monsoon" 12/16 400 text.primary
+20,155 14x14 icon check accent.base
+46,154 29x16 "Dock" 12/16 400 text.primary
+585.5,154 38.5x16 "11 apps" 12/16 400 text.primary
+20,187 14x14 icon check accent.base
+46,186 26x16 "Keys" 12/16 400 text.primary
+549,186 75x16 "2 of your own" 12/16 400 text.primary
+20,219 14x14 icon check accent.base
+46,218 65x16 "Arrival rules" 12/16 400 text.primary
+616.5,218 7.5x16 "2" 12/16 400 text.primary
+20,251 14x14 icon check accent.base
+46,250 35x16 "Learnt" 12/16 400 text.primary
+582,250 42x16 "14 tools" 12/16 400 text.primary
+16,286 73.5x28 r6 accent.base @53,300
+28,292 49.5x16 "Save as…" 12/16 400 accent.on
+95.5,286 83.5x28 r6 surface.raised @137,300
+107.5,292 59.5x16 "Open one…" 12/16 400 text.primary
+
+== R14.9  Opening someone else’s  [monsoon]
+   Old on the left, new on the right. Nothing has changed yet.
+   picture 644x266, the part that counts 0,0 644x266
+0,0 644x266 r14 surface.window @322,80
+28,20 43x16 "Themes" 12/16 400 text.secondary
+99,20 55.5x16 "Wallpaper" 12/16 400 text.secondary
+182.5,20 47.5x16 "Text size" 12/16 400 text.secondary
+246,14 75x28 r6 surface.hover @284,28
+258,20 51x16 "Loadouts" 12/16 400 text.primary
+596,19 32x18 r4 #eef3f8 9% @612,28
+602,21 20x14 "Esc" 11/14 400 mono text.secondary
+16,54 162.5x19 "3 things would change" 15/20 600 text.primary
+16,86 287x16 "From nadia-desk.toml. The rest is the same as yours." 12/16 400 text.secondary
+20,123 14x14 icon check accent.base
+46,122 37x16 "Theme" 12/16 400 text.primary
+208,122 50.5x16 "Monsoon" 12/16 400 text.tertiary
+598.5,122 25.5x16 "Neel" 12/16 400 text.primary
+20,155 14x14 icon check accent.base
+46,154 29x16 "Dock" 12/16 400 text.primary
+208,154 50.5x16 "Files first" 12/16 400 text.tertiary
+552.5,154 71.5x16 "Terminal first" 12/16 400 text.primary
+20,187 14x14 icon check accent.base
+46,186 74x16 "Launcher key" 12/16 400 text.primary
+208,186 70.5x16 "Super Space" 12/16 400 text.tertiary
+571.5,186 52.5x16 "Alt Space" 12/16 400 text.primary
+16,222 114.5x28 r6 accent.base @73,236
+28,228 90.5x16 "Change 3 things" 12/16 400 accent.on
+136.5,222 70.5x28 r6 surface.raised @171,236
+148.5,228 46.5x16 "Not now" 12/16 400 text.primary
+
+== R14.10  Some of it does not fit here  [monsoon]
+   Grey lines say why they are left out.
+   picture 644x266, the part that counts 0,0 644x266
+0,0 644x266 r14 surface.window @322,80
+28,20 43x16 "Themes" 12/16 400 text.secondary
+99,20 55.5x16 "Wallpaper" 12/16 400 text.secondary
+182.5,20 47.5x16 "Text size" 12/16 400 text.secondary
+246,14 75x28 r6 surface.hover @284,28
+258,20 51x16 "Loadouts" 12/16 400 text.primary
+596,19 32x18 r4 #eef3f8 9% @612,28
+602,21 20x14 "Esc" 11/14 400 mono text.secondary
+16,54 162.5x19 "2 things would change" 15/20 600 text.primary
+16,86 122.5x16 "From nadia-desk.toml." 12/16 400 text.secondary
+20,123 14x14 icon check accent.base
+46,122 37x16 "Theme" 12/16 400 text.primary
+208,122 50.5x16 "Monsoon" 12/16 400 text.tertiary
+598.5,122 25.5x16 "Neel" 12/16 400 text.primary
+20,155 14x14 icon check accent.base
+46,154 29x16 "Dock" 12/16 400 text.primary
+208,154 50.5x16 "Files first" 12/16 400 text.tertiary
+552.5,154 71.5x16 "Terminal first" 12/16 400 text.primary
+20,187 14x14 icon minus text.tertiary
+46,186 59x16 "Brightness" 12/16 400 text.primary
+208,186 124.5x16 "No screen control here" 12/16 400 text.tertiary
+584.5,186 39.5x16 "left out" 12/16 400 text.tertiary
+16,222 114.5x28 r6 accent.base @73,236
+28,228 90.5x16 "Change 2 things" 12/16 400 accent.on
+136.5,222 70.5x28 r6 surface.raised @172,236
+148.5,228 46.5x16 "Not now" 12/16 400 text.primary
+
+== R14.11  Not a loadout  [monsoon]
+   Names the line, for people who write them by hand.
+   picture 644x148, the part that counts 0,0 644x148
+0,0 644x148 r14 surface.window @4,74
+28,20 43x16 "Themes" 12/16 400 text.secondary
+99,20 55.5x16 "Wallpaper" 12/16 400 text.secondary
+182.5,20 47.5x16 "Text size" 12/16 400 text.secondary
+246,14 75x28 r6 surface.hover @284,28
+258,20 51x16 "Loadouts" 12/16 400 text.primary
+596,19 32x18 r4 #eef3f8 9% @612,28
+602,21 20x14 "Esc" 11/14 400 mono text.secondary
+16,56 16x16 icon warning state.warn
+42,54 153.5x19 "This file can’t be read" 15/20 600 text.primary
+42,76 408.5x16 "Line 4: “theme = purple”. The themes are monsoon, padma, jonaki and neel." 12/16 400 text.secondary
+16,104 117x28 r6 accent.base @75,118
+28,110 93x16 "Choose another…" 12/16 400 accent.on
+
+== R14.12  Changed, with a way back  [monsoon]
+   Undo stays until you close the sheet. After that: desk undo.
+   picture 644x108, the part that counts 0,0 644x108
+0,0 644x108 r14 surface.window @322,95
+28,20 43x16 "Themes" 12/16 400 text.secondary
+99,20 55.5x16 "Wallpaper" 12/16 400 text.secondary
+182.5,20 47.5x16 "Text size" 12/16 400 text.secondary
+246,14 75x28 r6 surface.hover @284,28
+258,20 51x16 "Loadouts" 12/16 400 text.primary
+596,19 32x18 r4 #eef3f8 9% @612,28
+602,21 20x14 "Esc" 11/14 400 mono text.secondary
+16,56 16x16 icon check state.ok
+42,54 126.5x19 "Changed 3 things" 15/20 600 text.primary
+42,76 158x16 "Your desk before this is kept." 12/16 400 text.secondary
+545,54 83x28 r6 surface.raised @586,68
+557,60 59x16 "Put it back" 12/16 400 text.primary
+
+== R14.13  Padma  [padma]
+   picture 1312x330, the part that counts 96,26 1120x294
+96,26 1120x226 r14 surface.menu shadow @100,139
+112,40 67x28 r6 surface.hover @145,54
+124,46 43x16 "Themes" 12/16 400 text.primary
+195,46 55.5x16 "Wallpaper" 12/16 400 text.secondary
+278.5,46 47.5x16 "Text size" 12/16 400 text.secondary
+354,46 51x16 "Loadouts" 12/16 400 text.secondary
+969.5,46 64x16 "Next theme" 12/16 400 text.secondary
+1041.5,45 45x18 r4 #101a21 9% @1064,54
+1047.5,47 33x14 "Super" 11/14 400 mono text.secondary
+1090.5,45 45x18 r4 #101a21 9% @1113,54
+1096.5,47 33x14 "Shift" 11/14 400 mono text.secondary
+1139.5,45 18.5x18 r4 #101a21 9% @1149,54
+1145.5,47 6.5x14 "T" 11/14 400 mono text.secondary
+1168,45 32x18 r4 #101a21 9% @1184,54
+1174,47 20x14 "Esc" 11/14 400 mono text.secondary
+128,178 41x18 r6 #060a0e 72% @163,183
+134,183.5 7x7 r4 #8fc1f0 @137,187
+145,183.5 7x7 r4 #c6b4f2 @148,187
+156,183.5 7x7 r4 #f0c274 @159,187
+122,213 50.5x16 "Monsoon" 12/16 400 text.primary
+387,80 262x156 r10 accent.soft @391,205
+403,178 41x18 r6 surface.window @438,183
+409,183.5 7x7 r4 accent.base @412,187
+420,183.5 7x7 r4 code.flag @423,187
+431,183.5 7x7 r4 state.warn @434,187
+397,213 38.5x16 "Padma" 12/16 400 text.primary
+625,214 14x14 icon check accent.base
+678,178 41x18 r6 #060a0e 72% @713,183
+684,183.5 7x7 r4 #dde86a @687,187
+695,183.5 7x7 r4 #8fd3c1 @698,187
+706,183.5 7x7 r4 #f1d9a0 @709,187
+672,213 36.5x16 "Jonaki" 12/16 400 text.primary
+953,178 41x18 r6 #060a0e 72% @988,183
+959,183.5 7x7 r4 #ffc46b @962,187
+970,183.5 7x7 r4 #a9c3ff @973,187
+981,183.5 7x7 r4 #9fe5cb @984,187
+947,213 25.5x16 "Neel" 12/16 400 text.primary
+332,262 648x58 r18 surface.bar @336,291
+344,269 44x44 app files
+364,315 4x4 r2 text.primary
+402,269 44x44 app browser
+460,269 44x44 app terminal
+518,269 44x44 app toolbox
+576,269 44x44 app wireshark
+634,269 44x44 app burpsuite
+692,269 44x44 app watch
+750,269 44x44 app ingle
+808,269 44x44 app slate
+866,269 44x44 app vault
+924,269 44x44 app phone

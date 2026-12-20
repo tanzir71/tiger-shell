@@ -1,0 +1,314 @@
+R22 More menus
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R22.1  A title bar  [monsoon]
+   Right-click, or Alt Space. The rows are Plasma’s, so one or two more may show. The shape is ours.
+   picture 300x250, the part that counts 24,20 236x184
+24,20 236x184 r10 surface.menu shadow @28,112
+37,30 49.5x16 "Minimise" 12/16 400 text.primary
+181,31 66x14 "Super Down" 11/14 400 mono text.tertiary
+37,56 77x16 "Fill the screen" 12/16 400 text.primary
+194,57 53x14 "Super Up" 11/14 400 mono text.tertiary
+37,83 14x14 icon check accent.base
+59,82 122.5x16 "Keep above the others" 12/16 400 text.primary
+37,107 210x1 line.hairline
+37,117 107x16 "Move to workspace" 12/16 400 text.primary
+235,119 12x12 icon caret-right text.tertiary
+37,143 59x16 "Arrange all" 12/16 400 text.primary
+174.5,144 72.5x14 "Super Enter" 11/14 400 mono text.tertiary
+37,168 210x1 line.hairline
+37,178 31x16 "Close" 12/16 400 text.primary
+207.5,179 39.5x14 "Alt F4" 11/14 400 mono text.tertiary
+
+== R22.2  A clip, in the clipboard  [monsoon]
+   Only what works on that clip. An image has no Put in Terminal.
+   picture 300x232, the part that counts 24,20 236x184
+24,20 236x184 r10 surface.menu shadow @28,112
+37,30 31x16 "Paste" 12/16 400 text.primary
+214,31 33x14 "Enter" 11/14 400 mono text.tertiary
+37,56 28.5x16 "Copy" 12/16 400 text.primary
+207.5,57 39.5x14 "Ctrl C" 11/14 400 mono text.tertiary
+37,82 81x16 "Put in Terminal" 12/16 400 text.primary
+37,107 210x1 line.hairline
+37,117 17.5x16 "Pin" 12/16 400 text.primary
+207.5,118 39.5x14 "Ctrl P" 11/14 400 mono text.tertiary
+37,143 124.5x16 "Send to Tanzir’s phone" 12/16 400 text.primary
+37,168 210x1 line.hairline
+37,178 44.5x16 "Remove" 12/16 400 text.primary
+227,179 20x14 "Del" 11/14 400 mono text.tertiary
+
+== R22.3  Terminal  [monsoon]
+   The two lines a beginner needs are at the top of the second group.
+   picture 300x232, the part that counts 24,20 250x184
+24,20 250x184 r10 surface.menu shadow @28,112
+37,30 28.5x16 "Copy" 12/16 400 text.primary
+182,31 79x14 "Ctrl Shift C" 11/14 400 mono text.tertiary
+37,56 31x16 "Paste" 12/16 400 text.primary
+182,57 79x14 "Ctrl Shift V" 11/14 400 mono text.tertiary
+37,81 224x1 line.hairline
+37,91 125x16 "Look up this command" 12/16 400 text.primary
+215,92 46x14 "Super /" 11/14 400 mono text.tertiary
+37,117 106x16 "Find in this window" 12/16 400 text.primary
+182,118 79x14 "Ctrl Shift F" 11/14 400 mono text.tertiary
+37,142 224x1 line.hairline
+37,152 46.5x16 "New tab" 12/16 400 text.primary
+182,153 79x14 "Ctrl Shift T" 11/14 400 mono text.tertiary
+37,178 53x16 "Split right" 12/16 400 text.primary
+182,179 79x14 "Ctrl Shift (" 11/14 400 mono text.tertiary
+
+== R22.4  Toolbox in the dock  [monsoon]
+   Its four places, then Plasma’s own two lines.
+   picture 300x232, the part that counts 24,20 216x175
+24,20 216x175 r10 surface.menu shadow @27,108
+37,31 14x14 icon book-open text.secondary
+59,30 31x16 "Learn" 12/16 400 text.primary
+37,57 14x14 icon magnifying-glass text.secondary
+59,56 57.5x16 "Find a tool" 12/16 400 text.primary
+37,83 14x14 icon cards-three text.secondary
+59,82 44x16 "Recipes" 12/16 400 text.primary
+37,109 14x14 icon flask text.secondary
+59,108 74x16 "Practice sites" 12/16 400 text.primary
+37,133 190x1 line.hairline
+37,144 14x14 icon check accent.base
+59,143 71x16 "Keep in dock" 12/16 400 text.primary
+37,169 31x16 "Close" 12/16 400 text.primary
+
+== R22.5  Phone in the dock  [monsoon]
+   With no phone paired: Pair a phone, alone.
+   picture 300x232, the part that counts 24,20 216x123
+24,20 216x123 r10 surface.menu shadow @27,82
+37,31 14x14 icon export text.secondary
+59,30 65x16 "Send a file…" 12/16 400 text.primary
+37,57 14x14 icon tray text.secondary
+59,56 73.5x16 "Open Arrivals" 12/16 400 text.primary
+37,83 14x14 icon bell text.secondary
+59,82 35x16 "Ring it" 12/16 400 text.primary
+37,107 190x1 line.hairline
+37,118 14x14 icon check accent.base
+59,117 71x16 "Keep in dock" 12/16 400 text.primary
+
+== R22.6  Words you have selected  [monsoon]
+   In any field of ours. Slate, Kate and Browser keep their own.
+   picture 300x160, the part that counts 24,20 200x123
+24,20 200x123 r10 surface.menu shadow @27,82
+37,30 19.5x16 "Cut" 12/16 400 text.primary
+171.5,31 39.5x14 "Ctrl X" 11/14 400 mono text.tertiary
+37,56 28.5x16 "Copy" 12/16 400 text.primary
+171.5,57 39.5x14 "Ctrl C" 11/14 400 mono text.tertiary
+37,82 31x16 "Paste" 12/16 400 text.primary
+171.5,83 39.5x14 "Ctrl V" 11/14 400 mono text.tertiary
+37,107 174x1 line.hairline
+37,117 51x16 "Select all" 12/16 400 text.primary
+171.5,118 39.5x14 "Ctrl A" 11/14 400 mono text.tertiary
+
+== R22.7  An app still sending its menu  [monsoon]
+   After half a second. After 3 seconds: “This app did not answer”.
+   picture 300x160, the part that counts 24,20 200x36
+24,20 200x36 r10 surface.menu shadow @27,38
+37,30 106.5x16 "Reading the menu…" 12/16 400 text.tertiary
+
+== R22.8  Keys in a menu  [monsoon]
+   Alt shows one underlined letter per row. Nothing is underlined before that.
+   picture 300x160, the part that counts 24,20 200x114
+24,20 200x114 r10 surface.menu shadow @28,77
+29,25 190x26 r6 accent.base @124,38
+37,30 9x16 "N" 12/16 400 accent.on
+46,30 62x16 "ew window" 12/16 400 accent.on
+37,56 9x16 "O" 12/16 400 text.primary
+46,56 58.5x16 "pen recent" 12/16 400 text.primary
+37,82 7.5x16 "P" 12/16 400 text.primary
+44.5,82 23.5x16 "aste" 12/16 400 text.primary
+37,108 8x16 "R" 12/16 400 text.primary
+45,108 37x16 "ename" 12/16 400 text.primary
+
+== R22.20  Right-click on the island  [monsoon]
+   One row per workspace, the current one ticked. Removing one moves its windows to the next. With one left, Remove is grey.
+   picture 420x236, the part that counts 110,5 200x212
+0,0 420x34 surface.bar @210,3
+133.5,5 153.5x24 r12 island.surface @264,17
+146.5,9 53x16 "Home lab" 12/16 500 island.ink
+211.5,10 46x14 "3 clips" 11/16 400 mono island.muted
+269.5,14 6x6 r3 accent.base
+110,42 200x175 r10 surface.menu shadow @113,130
+123,53 14x14 icon check accent.base
+145,52 52x16 "Home lab" 12/16 400 text.primary
+145,78 67.5x16 "Client: Delta" 12/16 400 text.primary
+145,104 45x16 "Reading" 12/16 400 text.primary
+123,129 174x1 line.hairline
+123,139 88x16 "New workspace" 12/16 400 text.primary
+123,165 98.5x16 "Rename this one…" 12/16 400 text.primary
+123,191 91x16 "Remove this one" 12/16 400 text.primary
+
+== R22.21  Naming one  [monsoon]
+   The island itself becomes the field. New workspace starts here too, with the words chosen.
+   picture 420x236, the part that counts 86,5 248x59
+0,0 420x34 surface.bar @210,3
+134.5,5 151.5x24 r12 island.surface @143,17
+147.5,9 69.5x16 "Client: Delta" 12/16 500 island.ink
+224.5,10 2x14 accent.base
+234.5,8 45x18 r6 island.chosen @257,17
+240.5,10 33x14 "Enter" 11/16 400 mono island.muted
+86,40 248x24 r6 surface.menu shadow @210,52
+94,44 232x16 "Up to 24 letters. Escape leaves it as it was." 12/16 400 text.primary
+
+== R22.9  Closed, and open  [monsoon]
+   Opens over its own row, with the current choice exactly where it was. Same menu as everywhere.
+   picture 300x190, the part that counts 0,0 300x190
+0,0 300x190 r12 surface.window @282,95
+20,20 76x16 "When it lands" 12/16 500 text.primary
+20,42 220x28 r6 accent.soft
+220,50 12x12 icon caret-up-down text.secondary
+15,38 230x88 r10 surface.menu shadow @18,82
+50,48 41x16 "Ask me" 12/16 400 text.primary
+20,69 220x26 r6 accent.base @24,82
+28,75 14x14 icon check accent.base
+50,74 134x16 "Keep a copy on the stick" 12/16 400 accent.on
+50,100 60x16 "Do nothing" 12/16 400 text.primary
+
+== R22.10  More than 8 choices  [monsoon]
+   A field on top, 8 rows, then it scrolls. Typing filters.
+   picture 300x230, the part that counts 0,0 300x230
+0,0 300x230 r12 surface.window @282,115
+20,20 53x16 "Keyboard" 12/16 500 text.primary
+20,42 220x28 r6 accent.soft
+220,50 12x12 icon caret-up-down text.secondary
+15,42 230x150 r10 surface.menu shadow @18,117
+20,47 220x32 r6 surface.raised @33,51
+30,56 14x14 icon magnifying-glass text.secondary
+52,54 22.5x17 "ban" 13/18 400 text.primary
+75.5,55 2x16 accent.base
+20,83 220x26 r6 accent.base @24,96
+28,88 81.5x16 "Bangla (Jatiya)" 12/16 400 accent.on
+28,114 83.5x16 "Bangla (Khipro)" 12/16 400 text.primary
+28,140 91x16 "Bangla (Probhat)" 12/16 400 text.primary
+28,166 82x16 "Bangla (Unijoy)" 12/16 400 text.primary
+
+== R22.11  Some can’t be chosen  [monsoon]
+   Grey, with the reason at the right, not in a tip.
+   picture 300x190, the part that counts 0,0 300x190
+0,0 300x190 r12 surface.window @282,95
+20,20 43.5x16 "Copy to" 12/16 500 text.primary
+20,42 220x28 r6 accent.soft
+220,50 12x12 icon caret-up-down text.secondary
+15,42 230x88 r10 surface.menu shadow @18,86
+20,47 220x26 r6 accent.base @152,50
+28,52 72x16 "Backup drive" 12/16 400 accent.on
+159.5,53 72.5x14 "412 GB free" 11/14 400 mono accent.on
+28,78 48.5x16 "Kingston" 12/16 400 text.tertiary
+172.5,79 59.5x14 "too small" 11/14 400 mono text.tertiary
+28,104 52x16 "This stick" 12/16 400 text.tertiary
+166,105 66x14 "same stick" 11/14 400 mono text.tertiary
+
+== R22.12  Nothing to choose  [monsoon]
+   One grey line. The button stays, so the row keeps its height.
+   picture 300x190, the part that counts 0,0 300x190
+0,0 300x190 r12 surface.window @150,95
+20,20 57.5x16 "Wi-Fi card" 12/16 500 text.primary
+20,42 220x28 r6 accent.soft
+220,50 12x12 icon caret-up-down text.secondary
+15,42 230x36 r10 surface.menu shadow @18,60
+28,52 193.5x16 "Plug a card in, and it shows up here" 12/16 400 text.tertiary
+
+== R22.13  Near the right edge  [monsoon]
+   The second menu opens to the left, still 4 px over and level with its row.
+   picture 440x190, the part that counts 114,30 316x123
+250,30 180x123 r10 surface.menu shadow @427,92
+263,40 29.5x16 "Open" 12/16 400 text.primary
+255,61 170x26 r6 accent.base @400,74
+263,66 56x16 "Open with" 12/16 400 accent.on
+405,68 12x12 icon caret-right text.tertiary
+263,91 154x1 line.hairline
+263,101 28.5x16 "Copy" 12/16 400 text.primary
+263,127 45x16 "Rename" 12/16 400 text.primary
+114,52 140x88 r10 surface.menu shadow @117,96
+127,62 25x16 "Kate" 12/16 400 text.primary
+127,88 28x16 "Slate" 12/16 400 text.primary
+127,114 38x16 "Firefox" 12/16 400 text.primary
+
+== R22.14  Near the bottom  [monsoon]
+   It opens upward from the pointer. Never half off the screen.
+   picture 424x190, the part that counts 40,41 180x123
+40,41 180x123 r10 surface.menu shadow @43,103
+53,51 29.5x16 "Open" 12/16 400 text.primary
+53,77 56x16 "Open with" 12/16 400 text.primary
+195,79 12x12 icon caret-right text.tertiary
+53,102 154x1 line.hairline
+53,112 28.5x16 "Copy" 12/16 400 text.primary
+45,133 170x26 r6 accent.base @49,146
+53,138 45x16 "Rename" 12/16 400 accent.on
+34,164 8x8 r4 #ffffff @38,168
+
+== R22.15  At 150% text  [monsoon]
+   Rows 38. The keys stay, in 16.
+   picture 400x190, the part that counts 24,24 330x124
+24,24 330x124 r10 surface.menu shadow @27,86
+41,36 106.5x23 "New window" 18/18 400 text.primary
+279.5,37 57.5x21 "Ctrl N" 16/18 400 mono text.tertiary
+29,67 320x38 r6 accent.base @189,72
+41,74 67.5x23 "Rename" 18/18 400 accent.on
+318,75 19x21 "F2" 16/18 400 mono accent.on
+41,112 96.5x23 "Move to bin" 18/18 400 text.primary
+308,113 29x21 "Del" 16/18 400 mono text.tertiary
+
+== R22.16  Browser, right-click  [monsoon]
+   GTK apps get our colours, corner 10 and row height from the GTK theme. The words are theirs.
+   picture 300x232, the part that counts 24,20 236x158
+24,20 236x158 r10 surface.menu shadow @27,99
+37,30 113x16 "Open link in new tab" 12/16 400 text.primary
+37,56 137.5x16 "Open link in new window" 12/16 400 text.primary
+37,81 210x1 line.hairline
+37,91 72.5x16 "Save link as…" 12/16 400 text.primary
+37,117 51.5x16 "Copy link" 12/16 400 text.primary
+37,142 210x1 line.hairline
+37,152 59x16 "Inspect (Q)" 12/16 400 text.primary
+
+== R22.17  VS Code and Ingle  [monsoon]
+   Electron draws its own. Its menu shows in the bar if it sends one. If not, the bar shows only its name.
+   picture 300x232, the part that counts 24,20 236x123
+24,20 236x123 r10 surface.menu shadow @27,82
+37,30 84x16 "Go to definition" 12/16 400 text.primary
+227,31 20x14 "F12" 11/14 400 mono text.tertiary
+37,56 87.5x16 "Rename symbol" 12/16 400 text.primary
+234,57 13x14 "F2" 11/14 400 mono text.tertiary
+37,81 210x1 line.hairline
+37,91 19.5x16 "Cut" 12/16 400 text.primary
+207.5,92 39.5x14 "Ctrl X" 11/14 400 mono text.tertiary
+37,117 28.5x16 "Copy" 12/16 400 text.primary
+207.5,118 39.5x14 "Ctrl C" 11/14 400 mono text.tertiary
+
+== R22.18  Title bar, Padma  [padma]
+   picture 300x250, the part that counts 24,20 236x184
+24,20 236x184 r10 surface.menu shadow @28,112
+37,30 49.5x16 "Minimise" 12/16 400 text.primary
+181,31 66x14 "Super Down" 11/14 400 mono text.tertiary
+37,56 77x16 "Fill the screen" 12/16 400 text.primary
+194,57 53x14 "Super Up" 11/14 400 mono text.tertiary
+37,83 14x14 icon check accent.base
+59,82 122.5x16 "Keep above the others" 12/16 400 text.primary
+37,107 210x1 line.hairline
+37,117 107x16 "Move to workspace" 12/16 400 text.primary
+235,119 12x12 icon caret-right text.tertiary
+37,143 59x16 "Arrange all" 12/16 400 text.primary
+174.5,144 72.5x14 "Super Enter" 11/14 400 mono text.tertiary
+37,168 210x1 line.hairline
+37,178 31x16 "Close" 12/16 400 text.primary
+207.5,179 39.5x14 "Alt F4" 11/14 400 mono text.tertiary
+
+== R22.19  Title bar, Jonaki  [jonaki]
+   picture 300x250, the part that counts 24,20 236x184
+24,20 236x184 r10 surface.menu shadow @28,112
+37,30 49.5x16 "Minimise" 12/16 400 text.primary
+181,31 66x14 "Super Down" 11/14 400 mono text.tertiary
+37,56 77x16 "Fill the screen" 12/16 400 text.primary
+194,57 53x14 "Super Up" 11/14 400 mono text.tertiary
+37,83 14x14 icon check accent.base
+59,82 122.5x16 "Keep above the others" 12/16 400 text.primary
+37,107 210x1 line.hairline
+37,117 107x16 "Move to workspace" 12/16 400 text.primary
+235,119 12x12 icon caret-right text.tertiary
+37,143 59x16 "Arrange all" 12/16 400 text.primary
+174.5,144 72.5x14 "Super Enter" 11/14 400 mono text.tertiary
+37,168 210x1 line.hairline
+37,178 31x16 "Close" 12/16 400 text.primary
+207.5,179 39.5x14 "Alt F4" 11/14 400 mono text.tertiary

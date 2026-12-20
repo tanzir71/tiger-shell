@@ -1,0 +1,664 @@
+R19 Shared parts
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R19.1  Monsoon  [monsoon]
+   One focus mark for everything: accent.soft behind, and a 2 px line inside the foot. Corners are 6 everywhere. Button corner 7 in the old table is replaced by 6.
+   picture 644x456, the part that counts 0,0 644x456
+0,0 644x456 r12 surface.window @4,228
+120,23 23x14 "Rest" 11/14 400 text.tertiary
+205.5,23 29.5x14 "Hover" 11/14 400 text.tertiary
+290.5,23 40.5x14 "Pressed" 11/14 400 text.tertiary
+376,23 30x14 "Focus" 11/14 400 text.tertiary
+461.5,23 15.5x14 "Off" 11/14 400 text.tertiary
+546.5,23 25x14 "Busy" 11/14 400 text.tertiary
+20,56 65.5x16 "Main button" 12/16 400 text.secondary
+120,50 51x28 r6 accent.base @145,64
+132,56 27x16 "Save" 12/16 400 accent.on
+205.5,50 51x28 r6 accent.base @231,64
+217.5,56 27x16 "Save" 12/16 400 accent.on
+290.5,50 51x28 r6 accent.base @316,64
+302.5,56 27x16 "Save" 12/16 400 accent.on
+376,50 51x28 r6 accent.base @402,64
+388,56 27x16 "Save" 12/16 400 accent.on
+384,76 35x2 accent.on
+461.5,50 51x28 r6 surface.raised @487,64
+473.5,56 27x16 "Save" 12/16 400 text.tertiary
+546.5,50 68.5x28 r6 surface.raised @581,64
+558.5,56 44.5x16 "Saving…" 12/16 400 text.tertiary
+20,100 36.5x16 "Button" 12/16 400 text.secondary
+120,94 52.5x28 r6 surface.raised @146,108
+132,100 28.5x16 "Copy" 12/16 400 text.primary
+205.5,94 52.5x28 r6 surface.hover @232,108
+217.5,100 28.5x16 "Copy" 12/16 400 text.primary
+290.5,94 52.5x28 r6 accent.soft @317,108
+302.5,100 28.5x16 "Copy" 12/16 400 text.primary
+376,94 52.5x28 r6 accent.soft @402,108
+388,100 28.5x16 "Copy" 12/16 400 text.primary
+384,120 36.5x2 text.primary
+461.5,94 52.5x28 r6 surface.raised @488,108
+473.5,100 28.5x16 "Copy" 12/16 400 text.tertiary
+546.5,94 76x28 r6 surface.raised @585,108
+558.5,100 52x16 "Copying…" 12/16 400 text.tertiary
+20,144 26x16 "Stop" 12/16 400 text.secondary
+120,138 60x28 r6 surface.raised @150,152
+132,144 36x16 "Delete" 12/16 400 state.stop
+205.5,138 60x28 r6 surface.hover @235,152
+217.5,144 36x16 "Delete" 12/16 400 state.stop
+290.5,138 60x28 r6 accent.soft @321,152
+302.5,144 36x16 "Delete" 12/16 400 state.stop
+376,138 60x28 r6 accent.soft @406,152
+388,144 36x16 "Delete" 12/16 400 state.stop
+384,164 44x2 state.stop
+461.5,138 60x28 r6 surface.raised @491,152
+473.5,144 36x16 "Delete" 12/16 400 text.tertiary
+546.5,138 77x28 r6 surface.raised @585,152
+558.5,144 53x16 "Deleting…" 12/16 400 text.tertiary
+20,188 23.5x16 "Link" 12/16 400 text.secondary
+126,188 42.5x16 "Change" 12/16 400 accent.base
+205.5,182 54.5x28 r6 surface.hover @233,196
+211.5,188 42.5x16 "Change" 12/16 400 accent.base
+290.5,182 54.5x28 r6 accent.soft @318,196
+296.5,188 42.5x16 "Change" 12/16 400 accent.base
+376,182 54.5x28 r6 accent.soft @403,196
+382,188 42.5x16 "Change" 12/16 400 accent.base
+384,208 38.5x2 accent.base
+461.5,188 42.5x16 "Change" 12/16 400 text.tertiary
+20,232 23.5x16 "Icon" 12/16 400 text.secondary
+126.5,232.5 15x15 icon magnifying-glass text.secondary
+212,226 28x28 r6 surface.hover @216,229
+218.5,232.5 15x15 icon magnifying-glass text.primary
+304,226 28x28 r6 accent.soft @308,229
+310.5,232.5 15x15 icon magnifying-glass text.primary
+396,226 28x28 r6 accent.soft @400,229
+402.5,232.5 15x15 icon magnifying-glass text.primary
+402,252 16x2 text.primary
+494.5,232.5 15x15 icon magnifying-glass text.tertiary
+20,276 19.5x16 "Tab" 12/16 400 text.secondary
+132,276 38.5x16 "Photos" 12/16 400 text.secondary
+205.5,270 62.5x28 r6 #eef3f8 5% @237,284
+217.5,276 38.5x16 "Photos" 12/16 400 text.secondary
+290.5,270 62.5x28 r6 surface.hover @322,284
+302.5,276 38.5x16 "Photos" 12/16 400 text.primary
+388,276 38.5x16 "Photos" 12/16 400 text.primary
+384,296 46.5x2 text.primary
+473.5,276 38.5x16 "Photos" 12/16 400 text.tertiary
+546.5,270 66x28 r6 surface.hover @580,284
+558.5,276 42x16 "Chosen" 12/16 400 text.primary
+20,320 37.5x16 "Switch" 12/16 400 text.secondary
+120,319 30x18 r9 line.strong @143,328
+122,321 14x14 r7 text.primary @129,328
+205.5,319 30x18 r9 accent.base @213,328
+219.5,321 14x14 r7 accent.on @226,328
+290.5,315 38x26 r6 accent.soft @296,318
+294.5,319 30x18 r9 accent.base @302,328
+308.5,321 14x14 r7 accent.on @316,328
+376,315 38x26 r6 accent.soft @408,318
+380,319 30x18 r9 line.strong @403,328
+382,321 14x14 r7 text.primary @389,328
+461.5,319 30x18 r9 line.strong @484,328
+463.5,321 14x14 r7 text.primary @470,328
+546.5,319 30x18 r9 accent.base @554,328
+560.5,321 14x14 r7 accent.on @568,328
+582.5,321 22.5x14 "Wait" 11/14 400 text.tertiary
+20,364 22.5x16 "Tick" 12/16 400 text.secondary
+120,364 16x16 r4 line.strong @128,372
+212,364 16x16 r4 accent.base
+214.5,366.5 11x11 icon check accent.on
+304,364 16x16 r4 accent.base @316,369
+308,371 8x2 accent.on
+396,364 16x16 r4 accent.base shadow
+398.5,366.5 11x11 icon check accent.on
+488,364 16x16 r4 line.strong @496,372
+20,408 32x16 "Slider" 12/16 400 text.secondary
+120,413 76x6 r3 line.strong
+120,413 44x6 r3 text.primary
+212,413 76x6 r3 line.strong
+212,413 44x6 r3 text.primary
+250,410 12x12 r6 accent.base @256,416
+304,413 76x6 r3 line.strong
+304,413 44x6 r3 accent.base
+342,410 12x12 r6 accent.base @348,416
+396,413 76x6 r3 line.strong
+396,413 44x6 r3 accent.base
+434,410 12x12 r6 accent.base shadow @440,416
+488,413 76x6 r3 line.strong
+488,413 44x6 r3 line.strong
+
+== R19.2  Padma  [padma]
+   A switch that is asking the system says Wait. It does not move until the change is true.
+   picture 644x456, the part that counts 0,0 644x456
+0,0 644x456 r12 surface.window @4,228
+120,23 23x14 "Rest" 11/14 400 text.tertiary
+205.5,23 29.5x14 "Hover" 11/14 400 text.tertiary
+290.5,23 40.5x14 "Pressed" 11/14 400 text.tertiary
+376,23 30x14 "Focus" 11/14 400 text.tertiary
+461.5,23 15.5x14 "Off" 11/14 400 text.tertiary
+546.5,23 25x14 "Busy" 11/14 400 text.tertiary
+20,56 65.5x16 "Main button" 12/16 400 text.secondary
+120,50 51x28 r6 accent.base @145,64
+132,56 27x16 "Save" 12/16 400 accent.on
+205.5,50 51x28 r6 accent.base @231,64
+217.5,56 27x16 "Save" 12/16 400 accent.on
+290.5,50 51x28 r6 accent.base @316,64
+302.5,56 27x16 "Save" 12/16 400 accent.on
+376,50 51x28 r6 accent.base @402,64
+388,56 27x16 "Save" 12/16 400 accent.on
+384,76 35x2 surface.window
+461.5,50 51x28 r6 surface.raised @487,64
+473.5,56 27x16 "Save" 12/16 400 text.tertiary
+546.5,50 68.5x28 r6 surface.raised @581,64
+558.5,56 44.5x16 "Saving…" 12/16 400 text.tertiary
+20,100 36.5x16 "Button" 12/16 400 text.secondary
+120,94 52.5x28 r6 surface.raised @146,108
+132,100 28.5x16 "Copy" 12/16 400 text.primary
+205.5,94 52.5x28 r6 surface.hover @232,108
+217.5,100 28.5x16 "Copy" 12/16 400 text.primary
+290.5,94 52.5x28 r6 accent.soft @317,108
+302.5,100 28.5x16 "Copy" 12/16 400 text.primary
+376,94 52.5x28 r6 accent.soft @402,108
+388,100 28.5x16 "Copy" 12/16 400 text.primary
+384,120 36.5x2 text.primary
+461.5,94 52.5x28 r6 surface.raised @488,108
+473.5,100 28.5x16 "Copy" 12/16 400 text.tertiary
+546.5,94 76x28 r6 surface.raised @585,108
+558.5,100 52x16 "Copying…" 12/16 400 text.tertiary
+20,144 26x16 "Stop" 12/16 400 text.secondary
+120,138 60x28 r6 surface.raised @150,152
+132,144 36x16 "Delete" 12/16 400 state.stop
+205.5,138 60x28 r6 surface.hover @235,152
+217.5,144 36x16 "Delete" 12/16 400 state.stop
+290.5,138 60x28 r6 accent.soft @321,152
+302.5,144 36x16 "Delete" 12/16 400 state.stop
+376,138 60x28 r6 accent.soft @406,152
+388,144 36x16 "Delete" 12/16 400 state.stop
+384,164 44x2 state.stop
+461.5,138 60x28 r6 surface.raised @491,152
+473.5,144 36x16 "Delete" 12/16 400 text.tertiary
+546.5,138 77x28 r6 surface.raised @585,152
+558.5,144 53x16 "Deleting…" 12/16 400 text.tertiary
+20,188 23.5x16 "Link" 12/16 400 text.secondary
+126,188 42.5x16 "Change" 12/16 400 accent.base
+205.5,182 54.5x28 r6 surface.hover @233,196
+211.5,188 42.5x16 "Change" 12/16 400 accent.base
+290.5,182 54.5x28 r6 accent.soft @318,196
+296.5,188 42.5x16 "Change" 12/16 400 accent.base
+376,182 54.5x28 r6 accent.soft @403,196
+382,188 42.5x16 "Change" 12/16 400 accent.base
+384,208 38.5x2 accent.base
+461.5,188 42.5x16 "Change" 12/16 400 text.tertiary
+20,232 23.5x16 "Icon" 12/16 400 text.secondary
+126.5,232.5 15x15 icon magnifying-glass text.secondary
+212,226 28x28 r6 surface.hover @216,229
+218.5,232.5 15x15 icon magnifying-glass text.primary
+304,226 28x28 r6 accent.soft @308,229
+310.5,232.5 15x15 icon magnifying-glass text.primary
+396,226 28x28 r6 accent.soft @400,229
+402.5,232.5 15x15 icon magnifying-glass text.primary
+402,252 16x2 text.primary
+494.5,232.5 15x15 icon magnifying-glass text.tertiary
+20,276 19.5x16 "Tab" 12/16 400 text.secondary
+132,276 38.5x16 "Photos" 12/16 400 text.secondary
+205.5,270 62.5x28 r6 #101a21 5% @237,284
+217.5,276 38.5x16 "Photos" 12/16 400 text.secondary
+290.5,270 62.5x28 r6 surface.hover @322,284
+302.5,276 38.5x16 "Photos" 12/16 400 text.primary
+388,276 38.5x16 "Photos" 12/16 400 text.primary
+384,296 46.5x2 text.primary
+473.5,276 38.5x16 "Photos" 12/16 400 text.tertiary
+546.5,270 66x28 r6 surface.hover @580,284
+558.5,276 42x16 "Chosen" 12/16 400 text.primary
+20,320 37.5x16 "Switch" 12/16 400 text.secondary
+120,319 30x18 r9 line.strong @143,328
+122,321 14x14 r7 text.primary @129,328
+205.5,319 30x18 r9 accent.base @213,328
+219.5,321 14x14 r7 surface.window @226,328
+290.5,315 38x26 r6 accent.soft @296,318
+294.5,319 30x18 r9 accent.base @302,328
+308.5,321 14x14 r7 surface.window @316,328
+376,315 38x26 r6 accent.soft @408,318
+380,319 30x18 r9 line.strong @403,328
+382,321 14x14 r7 text.primary @389,328
+461.5,319 30x18 r9 line.strong @484,328
+463.5,321 14x14 r7 text.primary @470,328
+546.5,319 30x18 r9 accent.base @554,328
+560.5,321 14x14 r7 surface.window @568,328
+582.5,321 22.5x14 "Wait" 11/14 400 text.tertiary
+20,364 22.5x16 "Tick" 12/16 400 text.secondary
+120,364 16x16 r4 line.strong @128,372
+212,364 16x16 r4 accent.base
+214.5,366.5 11x11 icon check accent.on
+304,364 16x16 r4 accent.base @316,369
+308,371 8x2 surface.window
+396,364 16x16 r4 accent.base shadow
+398.5,366.5 11x11 icon check accent.on
+488,364 16x16 r4 line.strong @496,372
+20,408 32x16 "Slider" 12/16 400 text.secondary
+120,413 76x6 r3 line.strong
+120,413 44x6 r3 text.primary
+212,413 76x6 r3 line.strong
+212,413 44x6 r3 text.primary
+250,410 12x12 r6 accent.base @256,416
+304,413 76x6 r3 line.strong
+304,413 44x6 r3 accent.base
+342,410 12x12 r6 accent.base @348,416
+396,413 76x6 r3 line.strong
+396,413 44x6 r3 accent.base
+434,410 12x12 r6 accent.base shadow @440,416
+488,413 76x6 r3 line.strong
+488,413 44x6 r3 line.strong
+
+== R19.3  Jonaki  [jonaki]
+   picture 644x456, the part that counts 0,0 644x456
+0,0 644x456 r12 surface.window @4,228
+120,23 23x14 "Rest" 11/14 400 text.tertiary
+205.5,23 29.5x14 "Hover" 11/14 400 text.tertiary
+290.5,23 40.5x14 "Pressed" 11/14 400 text.tertiary
+376,23 30x14 "Focus" 11/14 400 text.tertiary
+461.5,23 15.5x14 "Off" 11/14 400 text.tertiary
+546.5,23 25x14 "Busy" 11/14 400 text.tertiary
+20,56 65.5x16 "Main button" 12/16 400 text.secondary
+120,50 51x28 r6 accent.base @145,64
+132,56 27x16 "Save" 12/16 400 accent.on
+205.5,50 51x28 r6 accent.base @231,64
+217.5,56 27x16 "Save" 12/16 400 accent.on
+290.5,50 51x28 r6 accent.base @316,64
+302.5,56 27x16 "Save" 12/16 400 accent.on
+376,50 51x28 r6 accent.base @402,64
+388,56 27x16 "Save" 12/16 400 accent.on
+384,76 35x2 accent.on
+461.5,50 51x28 r6 surface.raised @487,64
+473.5,56 27x16 "Save" 12/16 400 text.tertiary
+546.5,50 68.5x28 r6 surface.raised @581,64
+558.5,56 44.5x16 "Saving…" 12/16 400 text.tertiary
+20,100 36.5x16 "Button" 12/16 400 text.secondary
+120,94 52.5x28 r6 surface.raised @146,108
+132,100 28.5x16 "Copy" 12/16 400 text.primary
+205.5,94 52.5x28 r6 surface.hover @232,108
+217.5,100 28.5x16 "Copy" 12/16 400 text.primary
+290.5,94 52.5x28 r6 accent.soft @317,108
+302.5,100 28.5x16 "Copy" 12/16 400 text.primary
+376,94 52.5x28 r6 accent.soft @402,108
+388,100 28.5x16 "Copy" 12/16 400 text.primary
+384,120 36.5x2 text.primary
+461.5,94 52.5x28 r6 surface.raised @488,108
+473.5,100 28.5x16 "Copy" 12/16 400 text.tertiary
+546.5,94 76x28 r6 surface.raised @585,108
+558.5,100 52x16 "Copying…" 12/16 400 text.tertiary
+20,144 26x16 "Stop" 12/16 400 text.secondary
+120,138 60x28 r6 surface.raised @150,152
+132,144 36x16 "Delete" 12/16 400 state.stop
+205.5,138 60x28 r6 surface.hover @235,152
+217.5,144 36x16 "Delete" 12/16 400 state.stop
+290.5,138 60x28 r6 accent.soft @321,152
+302.5,144 36x16 "Delete" 12/16 400 state.stop
+376,138 60x28 r6 accent.soft @406,152
+388,144 36x16 "Delete" 12/16 400 state.stop
+384,164 44x2 state.stop
+461.5,138 60x28 r6 surface.raised @491,152
+473.5,144 36x16 "Delete" 12/16 400 text.tertiary
+546.5,138 77x28 r6 surface.raised @585,152
+558.5,144 53x16 "Deleting…" 12/16 400 text.tertiary
+20,188 23.5x16 "Link" 12/16 400 text.secondary
+126,188 42.5x16 "Change" 12/16 400 accent.base
+205.5,182 54.5x28 r6 surface.hover @233,196
+211.5,188 42.5x16 "Change" 12/16 400 accent.base
+290.5,182 54.5x28 r6 accent.soft @318,196
+296.5,188 42.5x16 "Change" 12/16 400 accent.base
+376,182 54.5x28 r6 accent.soft @403,196
+382,188 42.5x16 "Change" 12/16 400 accent.base
+384,208 38.5x2 accent.base
+461.5,188 42.5x16 "Change" 12/16 400 text.tertiary
+20,232 23.5x16 "Icon" 12/16 400 text.secondary
+126.5,232.5 15x15 icon magnifying-glass text.secondary
+212,226 28x28 r6 surface.hover @216,229
+218.5,232.5 15x15 icon magnifying-glass text.primary
+304,226 28x28 r6 accent.soft @308,229
+310.5,232.5 15x15 icon magnifying-glass text.primary
+396,226 28x28 r6 accent.soft @400,229
+402.5,232.5 15x15 icon magnifying-glass text.primary
+402,252 16x2 text.primary
+494.5,232.5 15x15 icon magnifying-glass text.tertiary
+20,276 19.5x16 "Tab" 12/16 400 text.secondary
+132,276 38.5x16 "Photos" 12/16 400 text.secondary
+205.5,270 62.5x28 r6 #ebf3ee 5% @237,284
+217.5,276 38.5x16 "Photos" 12/16 400 text.secondary
+290.5,270 62.5x28 r6 surface.hover @322,284
+302.5,276 38.5x16 "Photos" 12/16 400 text.primary
+388,276 38.5x16 "Photos" 12/16 400 text.primary
+384,296 46.5x2 text.primary
+473.5,276 38.5x16 "Photos" 12/16 400 text.tertiary
+546.5,270 66x28 r6 surface.hover @580,284
+558.5,276 42x16 "Chosen" 12/16 400 text.primary
+20,320 37.5x16 "Switch" 12/16 400 text.secondary
+120,319 30x18 r9 line.strong @143,328
+122,321 14x14 r7 text.primary @129,328
+205.5,319 30x18 r9 accent.base @213,328
+219.5,321 14x14 r7 accent.on @226,328
+290.5,315 38x26 r6 accent.soft @296,318
+294.5,319 30x18 r9 accent.base @302,328
+308.5,321 14x14 r7 accent.on @316,328
+376,315 38x26 r6 accent.soft @408,318
+380,319 30x18 r9 line.strong @403,328
+382,321 14x14 r7 text.primary @389,328
+461.5,319 30x18 r9 line.strong @484,328
+463.5,321 14x14 r7 text.primary @470,328
+546.5,319 30x18 r9 accent.base @554,328
+560.5,321 14x14 r7 accent.on @568,328
+582.5,321 22.5x14 "Wait" 11/14 400 text.tertiary
+20,364 22.5x16 "Tick" 12/16 400 text.secondary
+120,364 16x16 r4 line.strong @128,372
+212,364 16x16 r4 accent.base
+214.5,366.5 11x11 icon check accent.on
+304,364 16x16 r4 accent.base @316,369
+308,371 8x2 accent.on
+396,364 16x16 r4 accent.base shadow
+398.5,366.5 11x11 icon check accent.on
+488,364 16x16 r4 line.strong @496,372
+20,408 32x16 "Slider" 12/16 400 text.secondary
+120,413 76x6 r3 line.strong
+120,413 44x6 r3 text.primary
+212,413 76x6 r3 line.strong
+212,413 44x6 r3 text.primary
+250,410 12x12 r6 accent.base @256,416
+304,413 76x6 r3 line.strong
+304,413 44x6 r3 accent.base
+342,410 12x12 r6 accent.base @348,416
+396,413 76x6 r3 line.strong
+396,413 44x6 r3 accent.base
+434,410 12x12 r6 accent.base shadow @440,416
+488,413 76x6 r3 line.strong
+488,413 44x6 r3 line.strong
+
+== R19.4  Neel  [neel]
+   picture 644x456, the part that counts 0,0 644x456
+0,0 644x456 r12 surface.window @4,228
+120,23 23x14 "Rest" 11/14 400 text.tertiary
+205.5,23 29.5x14 "Hover" 11/14 400 text.tertiary
+290.5,23 40.5x14 "Pressed" 11/14 400 text.tertiary
+376,23 30x14 "Focus" 11/14 400 text.tertiary
+461.5,23 15.5x14 "Off" 11/14 400 text.tertiary
+546.5,23 25x14 "Busy" 11/14 400 text.tertiary
+20,56 65.5x16 "Main button" 12/16 400 text.secondary
+120,50 51x28 r6 accent.base @145,64
+132,56 27x16 "Save" 12/16 400 accent.on
+205.5,50 51x28 r6 accent.base @231,64
+217.5,56 27x16 "Save" 12/16 400 accent.on
+290.5,50 51x28 r6 accent.base @316,64
+302.5,56 27x16 "Save" 12/16 400 accent.on
+376,50 51x28 r6 accent.base @402,64
+388,56 27x16 "Save" 12/16 400 accent.on
+384,76 35x2 accent.on
+461.5,50 51x28 r6 surface.raised @487,64
+473.5,56 27x16 "Save" 12/16 400 text.tertiary
+546.5,50 68.5x28 r6 surface.raised @581,64
+558.5,56 44.5x16 "Saving…" 12/16 400 text.tertiary
+20,100 36.5x16 "Button" 12/16 400 text.secondary
+120,94 52.5x28 r6 surface.raised @146,108
+132,100 28.5x16 "Copy" 12/16 400 text.primary
+205.5,94 52.5x28 r6 surface.hover @232,108
+217.5,100 28.5x16 "Copy" 12/16 400 text.primary
+290.5,94 52.5x28 r6 accent.soft @317,108
+302.5,100 28.5x16 "Copy" 12/16 400 text.primary
+376,94 52.5x28 r6 accent.soft @402,108
+388,100 28.5x16 "Copy" 12/16 400 text.primary
+384,120 36.5x2 text.primary
+461.5,94 52.5x28 r6 surface.raised @488,108
+473.5,100 28.5x16 "Copy" 12/16 400 text.tertiary
+546.5,94 76x28 r6 surface.raised @585,108
+558.5,100 52x16 "Copying…" 12/16 400 text.tertiary
+20,144 26x16 "Stop" 12/16 400 text.secondary
+120,138 60x28 r6 surface.raised @150,152
+132,144 36x16 "Delete" 12/16 400 state.stop
+205.5,138 60x28 r6 surface.hover @235,152
+217.5,144 36x16 "Delete" 12/16 400 state.stop
+290.5,138 60x28 r6 accent.soft @321,152
+302.5,144 36x16 "Delete" 12/16 400 state.stop
+376,138 60x28 r6 accent.soft @406,152
+388,144 36x16 "Delete" 12/16 400 state.stop
+384,164 44x2 state.stop
+461.5,138 60x28 r6 surface.raised @491,152
+473.5,144 36x16 "Delete" 12/16 400 text.tertiary
+546.5,138 77x28 r6 surface.raised @585,152
+558.5,144 53x16 "Deleting…" 12/16 400 text.tertiary
+20,188 23.5x16 "Link" 12/16 400 text.secondary
+126,188 42.5x16 "Change" 12/16 400 accent.base
+205.5,182 54.5x28 r6 surface.hover @233,196
+211.5,188 42.5x16 "Change" 12/16 400 accent.base
+290.5,182 54.5x28 r6 accent.soft @318,196
+296.5,188 42.5x16 "Change" 12/16 400 accent.base
+376,182 54.5x28 r6 accent.soft @403,196
+382,188 42.5x16 "Change" 12/16 400 accent.base
+384,208 38.5x2 accent.base
+461.5,188 42.5x16 "Change" 12/16 400 text.tertiary
+20,232 23.5x16 "Icon" 12/16 400 text.secondary
+126.5,232.5 15x15 icon magnifying-glass text.secondary
+212,226 28x28 r6 surface.hover @216,229
+218.5,232.5 15x15 icon magnifying-glass text.primary
+304,226 28x28 r6 accent.soft @308,229
+310.5,232.5 15x15 icon magnifying-glass text.primary
+396,226 28x28 r6 accent.soft @400,229
+402.5,232.5 15x15 icon magnifying-glass text.primary
+402,252 16x2 text.primary
+494.5,232.5 15x15 icon magnifying-glass text.tertiary
+20,276 19.5x16 "Tab" 12/16 400 text.secondary
+132,276 38.5x16 "Photos" 12/16 400 text.secondary
+205.5,270 62.5x28 r6 #f1f3ff 5% @237,284
+217.5,276 38.5x16 "Photos" 12/16 400 text.secondary
+290.5,270 62.5x28 r6 surface.hover @322,284
+302.5,276 38.5x16 "Photos" 12/16 400 text.primary
+388,276 38.5x16 "Photos" 12/16 400 text.primary
+384,296 46.5x2 text.primary
+473.5,276 38.5x16 "Photos" 12/16 400 text.tertiary
+546.5,270 66x28 r6 surface.hover @580,284
+558.5,276 42x16 "Chosen" 12/16 400 text.primary
+20,320 37.5x16 "Switch" 12/16 400 text.secondary
+120,319 30x18 r9 line.strong @143,328
+122,321 14x14 r7 text.primary @129,328
+205.5,319 30x18 r9 accent.base @213,328
+219.5,321 14x14 r7 accent.on @226,328
+290.5,315 38x26 r6 accent.soft @296,318
+294.5,319 30x18 r9 accent.base @302,328
+308.5,321 14x14 r7 accent.on @316,328
+376,315 38x26 r6 accent.soft @408,318
+380,319 30x18 r9 line.strong @403,328
+382,321 14x14 r7 text.primary @389,328
+461.5,319 30x18 r9 line.strong @484,328
+463.5,321 14x14 r7 text.primary @470,328
+546.5,319 30x18 r9 accent.base @554,328
+560.5,321 14x14 r7 accent.on @568,328
+582.5,321 22.5x14 "Wait" 11/14 400 text.tertiary
+20,364 22.5x16 "Tick" 12/16 400 text.secondary
+120,364 16x16 r4 line.strong @128,372
+212,364 16x16 r4 accent.base
+214.5,366.5 11x11 icon check accent.on
+304,364 16x16 r4 accent.base @316,369
+308,371 8x2 accent.on
+396,364 16x16 r4 accent.base shadow
+398.5,366.5 11x11 icon check accent.on
+488,364 16x16 r4 line.strong @496,372
+20,408 32x16 "Slider" 12/16 400 text.secondary
+120,413 76x6 r3 line.strong
+120,413 44x6 r3 text.primary
+212,413 76x6 r3 line.strong
+212,413 44x6 r3 text.primary
+250,410 12x12 r6 accent.base @256,416
+304,413 76x6 r3 line.strong
+304,413 44x6 r3 accent.base
+342,410 12x12 r6 accent.base @348,416
+396,413 76x6 r3 line.strong
+396,413 44x6 r3 accent.base
+434,410 12x12 r6 accent.base shadow @440,416
+488,413 76x6 r3 line.strong
+488,413 44x6 r3 line.strong
+
+== R19.5  Fields  [monsoon]
+   32 high, corner 6, surface.raised. Focus is the accent cursor. Nothing has an outline.
+   picture 644x309, the part that counts 0,0 644x309
+0,0 644x309 r12 surface.window @4,155
+20,18 23x14 "Rest" 11/14 400 text.tertiary
+20,37 292x32 r6 surface.raised @166,65
+30,44 102.5x17 "Name this device" 13/18 400 text.tertiary
+332,18 33x14 "Typing" 11/14 400 text.tertiary
+332,37 292x32 r6 surface.raised @478,65
+342,44 73.5x17 "Pi in the cup" 13/18 400 text.primary
+416.5,45 2x16 accent.base
+20,85 27x14 "Filled" 11/14 400 text.tertiary
+20,104 292x32 r6 surface.raised @166,132
+30,111 108x17 "Pi in the cupboard" 13/18 400 text.primary
+332,85 185.5x14 "Chosen by keyboard: text is selected" 11/14 400 text.tertiary
+332,104 292x32 r6 surface.raised @478,120
+342,111 108x18 accent.base @396,120
+342,111 108x17 "Pi in the cupboard" 13/18 400 accent.on
+20,152 235.5x14 "Needs fixing: amber line under it, no red border" 11/14 400 text.tertiary
+20,171 292x32 r6 surface.raised @166,199
+30,178 73.5x17 "Pi/cupboard" 13/18 400 text.primary
+104.5,179 2x16 accent.base
+20,208 142x16 "Names can’t have a slash." 12/16 400 state.warn
+332,152 15.5x14 "Off" 11/14 400 text.tertiary
+332,171 292x32 r6 surface.raised @478,187
+342,178 102.5x17 "Name this device" 13/18 400 text.tertiary
+20,240 135.5x14 "Search, with a way to clear" 11/14 400 text.tertiary
+20,259 292x32 r6 surface.raised @38,263
+30,268 14x14 icon magnifying-glass text.secondary
+52,266 52.5x17 "firmware" 13/18 400 text.primary
+105.5,267 2x16 accent.base
+291,269.5 11x11 icon x text.secondary
+332,240 145x14 "Bangla, in Noto Sans Bengali" 11/14 400 text.tertiary
+332,259 292x32 r6 surface.raised @478,275
+342,266 80.5x17 "রান্নাঘরের ফোন" 13/18 400 bangla text.primary
+
+== R19.6  Rows  [monsoon]
+   42 high with two lines, 30 with one. A button in a row shows on hover, unless it is the row’s main job.
+   picture 644x298, the part that counts 0,0 644x298
+0,0 644x298 r12 surface.window @4,149
+30,31 16x16 icon file-text text.secondary
+56,22.5 27x17 "Rest" 13/18 400 text.primary
+56,41.5 87.5x14 "router-update.bin" 11/14 400 text.secondary
+20,62 604x42 r6 surface.hover @24,83
+30,75 16x16 icon file-text text.secondary
+56,66.5 35x17 "Hover" 13/18 400 text.primary
+56,85.5 68x14 "surface.hover" 11/14 400 text.secondary
+560.5,69 53.5x28 r6 surface.raised @587,83
+572.5,75 29.5x16 "Open" 12/16 400 text.primary
+20,106 604x42 r6 accent.soft @588,111
+30,119 16x16 icon file-text accent.base
+56,110.5 45x17 "Chosen" 13/18 400 text.primary
+56,129.5 119.5x14 "accent.soft, accent icon" 11/14 400 text.secondary
+587,120 27x14 "Enter" 11/14 400 text.tertiary
+20,150 604x42 r6 accent.soft @619,171
+30,163 16x16 icon file-text accent.base
+56,154.5 35.5x17 "Focus" 13/18 400 text.primary
+56,173.5 178.5x14 "Chosen, with a 3 px mark at the left" 11/14 400 text.secondary
+20,158 3x26 r2 accent.base
+30,207 16x16 icon file-text text.tertiary
+56,198.5 18.5x17 "Off" 13/18 400 text.tertiary
+56,217.5 148x14 "Reason goes here, not in a tip" 11/14 400 text.secondary
+30,251 16x16 icon file-text text.secondary
+56,242.5 44.5x17 "Waiting" 13/18 400 text.primary
+56,261.5 69.5x14 "Nothing spins" 11/14 400 text.secondary
+542.5,251 72x16 "Copying, 61%" 12/16 400 text.secondary
+
+== R19.7  Nothing to show  [monsoon]
+   Icon 22 in text.tertiary, one line, one sentence, one button. Centred only when the whole pane is empty.
+   picture 644x326, the part that counts 0,0 644x326
+0,0 644x326 r12 surface.window @4,163
+155,34 22x22 icon tray text.tertiary
+115.5,66 101x17 "Nothing here yet" 13/18 500 text.primary
+96,86 140x16 "One line on how it fills up." 12/16 400 text.secondary
+108.5,114 115x28 r6 surface.raised @166,128
+120.5,120 91x16 "One way to start" 12/16 400 text.primary
+467,34 22x22 icon magnifying-glass text.tertiary
+402.5,66 151.5x17 "Nothing matches “zebra”" 13/18 500 text.primary
+382,86 192.5x16 "The nearest word, or another place." 12/16 400 text.secondary
+436.5,114 83x28 r6 surface.raised @478,128
+448.5,120 59x16 "Look there" 12/16 400 text.primary
+155,184 22x22 icon info text.tertiary
+94,216 144x17 "It needs something first" 13/18 500 text.primary
+84.5,236 162.5x16 "Say what, and do it from here." 12/16 400 text.secondary
+141,264 49.5x28 r6 accent.base @166,278
+153,270 25.5x16 "Do it" 12/16 400 accent.on
+467,184 22x22 icon warning state.warn
+434.5,216 87.5x17 "It did not work" 13/18 500 text.primary
+387.5,236 181x16 "What happened. What is still fine." 12/16 400 text.secondary
+441,264 74x28 r6 accent.base @478,278
+453,270 50x16 "Try again" 12/16 400 accent.on
+
+== R19.8  How long a wait looks  [monsoon]
+   The same clock for every window, popup and notice.
+   picture 644x216, the part that counts 0,0 644x216
+0,0 644x216 r12 surface.window @4,108
+20,24 64.5x16 "Under 0.2 s" 12/16 500 text.primary
+150,24 78x16 "Show nothing." 12/16 400 text.secondary
+20,54 50x16 "0.2 to 1 s" 12/16 500 text.primary
+150,54 235x16 "The pressed control says the verb: Saving…" 12/16 400 text.secondary
+20,84 44x16 "Over 1 s" 12/16 500 text.primary
+150,84 386x16 "A line of words where the result will be. Flat tiles if the shape is known." 12/16 400 text.secondary
+20,114 46.5x16 "Over 5 s" 12/16 500 text.primary
+150,114 305x16 "Say how long, if you know. Offer Stop if stopping is safe." 12/16 400 text.secondary
+20,144 52x16 "Over 10 s" 12/16 500 text.primary
+150,144 267.5x16 "Say what may be in the way, and one thing to try." 12/16 400 text.secondary
+20,174 33.5x16 "Never" 12/16 500 text.primary
+150,174 268x16 "Spinners, shimmer, a percentage that stands still." 12/16 400 text.secondary
+
+== R19.9  The service is down  [monsoon]
+   One card at the top of any window of ours. Never a raw message like “no answer within 5 s”.
+   picture 644x83, the part that counts 0,0 644x83
+0,0 644x83 r12 surface.window @322,10
+14,14 616x55 r10 surface.raised @51,42
+28,33.5 16x16 icon warning state.warn
+56,24 155.5x17 "The desk service stopped" 13/18 500 text.primary
+56,43 371.5x16 "Your apps and files are fine. This window comes back when it starts." 12/16 400 text.secondary
+525.5,27.5 94.5x28 r6 accent.base @573,42
+537.5,33.5 70.5x16 "Start it again" 12/16 400 accent.on
+
+== R19.10  Names on hover  [monsoon]
+   24 high, corner 6. At once on the bar and dock, after 400 ms in windows.
+   picture 644x80, the part that counts 0,0 644x80
+0,0 644x80 r12 surface.window @322,10
+20,18 71.5x24 r6 surface.menu shadow @56,30
+28,22 55.5x16 "Wireshark" 12/16 400 text.primary
+103.5,18 149x24 r6 surface.menu shadow @112,30
+111.5,22 53x16 "Clipboard" 12/16 400 text.primary
+172.5,21 45x18 r4 #eef3f8 9% @195,30
+178.5,23 33x14 "Super" 11/14 400 mono text.secondary
+225.5,21 18.5x18 r4 #eef3f8 9% @235,30
+231.5,23 6.5x14 "V" 11/14 400 mono text.secondary
+264.5,18 220x44 r6 surface.menu shadow @374,40
+272.5,24 186.5x32 "Two lines at most, 220 wide. For a name, not for help." 12/16 400 text.primary
+
+== R19.11  Scrollbars  [monsoon]
+   6 wide, corner 3, 3 from the edge. Shown while scrolling or when the pointer is near. No track.
+   picture 644x112, the part that counts 0,0 644x112
+0,0 644x112 r12 surface.window @4,56
+14,14 616x84 r8 surface.raised @322,88
+28,24 352.5x16 "A row is cut at the foot on purpose, so you can see there is more." 12/16 400 text.secondary
+28,56 235x16 "Never cut a row exactly between two rows." 12/16 400 text.secondary
+621,20 6x34 r3 line.strong
+
+== R19.12  Keys  [monsoon]
+   Super, never Meta. Arrows as words. One cap per key, 4 apart, 11 px mono.
+   picture 644x54, the part that counts 0,0 644x54
+0,0 644x54 r12 surface.window @322,6
+20,18 45x18 r4 #eef3f8 9% @43,27
+26,20 33x14 "Super" 11/14 400 mono text.secondary
+69,18 45x18 r4 #eef3f8 9% @92,27
+75,20 33x14 "Space" 11/14 400 mono text.secondary
+132,18 45x18 r4 #eef3f8 9% @155,27
+138,20 33x14 "Super" 11/14 400 mono text.secondary
+181,18 45x18 r4 #eef3f8 9% @204,27
+187,20 33x14 "Shift" 11/14 400 mono text.secondary
+230,18 18.5x18 r4 #eef3f8 9% @239,27
+236,20 6.5x14 "T" 11/14 400 mono text.secondary
+266.5,18 38.5x18 r4 #eef3f8 9% @286,27
+272.5,20 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+309,18 32x18 r4 #eef3f8 9% @325,27
+315,20 20x14 "Alt" 11/14 400 mono text.secondary
+345,18 25x18 r4 #eef3f8 9% @357,27
+351,20 13x14 "Up" 11/14 400 mono text.secondary
+388,18 45x18 r4 #eef3f8 9% @411,27
+394,20 33x14 "Print" 11/14 400 mono text.secondary
+451,18 45x18 r4 #eef3f8 9% @474,27
+457,20 33x14 "Enter" 11/14 400 mono text.secondary
+514,18 32x18 r4 #eef3f8 9% @530,27
+520,20 20x14 "Esc" 11/14 400 mono text.secondary

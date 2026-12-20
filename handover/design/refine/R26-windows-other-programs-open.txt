@@ -1,0 +1,425 @@
+R26 Windows that other programs open
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R26.1  The file is already there  [monsoon]
+   Files’ own window and words. Both dates show. Overwrite is red, and Rename is the main button.
+   picture 420x330, the part that counts 18,24 384x282
+18,24 384x282 r12 surface.window shadow
+18,24 384x36 surface.sidebar @210,28
+32,34 103x16 "File Already Exists" 12/16 500 text.primary
+374,36 12x12 icon x text.secondary
+36,78 270.5x17 "A file named “router-notes.md” already exists." 13/18 400 text.primary
+36,108 348x44 r8 surface.raised @57,113
+48,121 18x18 icon file-md text.secondary
+78,114.5 40x16 "Source" 12/16 500 text.primary
+78,131.5 26x14 "~/lab" 11/14 400 text.secondary
+314,123 58x14 "today 17:40" 11/14 400 text.tertiary
+36,158 348x44 r8 surface.raised @57,163
+48,171 18x18 icon file-md text.secondary
+78,164.5 64x16 "Destination" 12/16 500 text.primary
+78,181.5 68.5x14 "~/Documents" 11/14 400 text.secondary
+306.5,173 65.5x14 "12 December" 11/14 400 text.tertiary
+36,214 348x32 r6 surface.raised @210,242
+46,221 107x17 "router-notes 2.md" 13/18 400 text.primary
+164,262 62x28 r6 surface.raised @195,276
+176,268 38x16 "Cancel" 12/16 400 text.primary
+232,262 77x28 r6 surface.raised @270,276
+244,268 53x16 "Overwrite" 12/16 400 state.stop
+315,262 69x28 r6 accent.base @349,276
+327,268 45x16 "Rename" 12/16 400 accent.on
+
+== R26.2  Delete for good  [monsoon]
+   Only with Shift Del. The bin asks nothing.
+   picture 420x330, the part that counts 18,92 384x146
+18,92 384x146 r12 surface.window shadow
+18,92 384x36 surface.sidebar @210,96
+32,102 110.5x16 "Delete Permanently" 12/16 500 text.primary
+374,104 12x12 icon x text.secondary
+36,146 32x32 r9 surface.raised @41,150
+43,153 18x18 icon trash state.stop
+80,146 297.5x17 "Do you really want to permanently delete 3 items?" 13/18 400 text.primary
+184,194 62x28 r6 surface.raised @215,208
+196,200 38x16 "Cancel" 12/16 400 text.primary
+252,194 132x28 r6 surface.raised @318,208
+264,200 108x16 "Delete Permanently" 12/16 400 state.stop
+
+== R26.3  A script was opened  [monsoon]
+   Open is the main button. Files asks every time, so a downloaded script never just runs.
+   picture 420x330, the part that counts 30,76 360x178
+30,76 360x178 r12 surface.window shadow
+30,76 360x36 surface.sidebar @210,80
+44,86 99.5x16 "Open or Execute?" 12/16 500 text.primary
+362,88 12x12 icon x text.secondary
+48,130 32x32 r9 surface.raised @53,134
+55,137 18x18 icon file-text text.secondary
+92,130 221.5x17 "What do you wish to do with this file?" 13/18 400 text.primary
+92,150 46.5x16 "setup.sh" 12/16 400 text.secondary
+48,178 16x16 r4 line.strong @56,186
+72,178 118.5x16 "Remember my choice" 12/16 400 text.secondary
+176.5,210 62x28 r6 surface.raised @207,224
+188.5,216 38x16 "Cancel" 12/16 400 text.primary
+244.5,210 68x28 r6 surface.raised @278,224
+256.5,216 44x16 "Execute" 12/16 400 text.primary
+318.5,210 53.5x28 r6 accent.base @345,224
+330.5,216 29.5x16 "Open" 12/16 400 accent.on
+
+== R26.4  Which app should open it?  [monsoon]
+   The same list in Files, Browser and every app that uses the desktop portal.
+   picture 420x350, the part that counts 18,23 384x304
+18,23 384x304 r12 surface.window shadow
+18,23 384x36 surface.sidebar @210,27
+32,33 109x16 "Choose Application" 12/16 500 text.primary
+374,35 12x12 icon x text.secondary
+36,77 101.5x16 "capture-1742.pcap" 12/16 400 text.secondary
+36,105 348x32 r6 surface.raised @57,109
+46,114 14x14 icon magnifying-glass text.secondary
+68,112 42x17 "Search" 13/18 400 text.tertiary
+36,149 348x38 r6 accent.soft @210,168
+46,157 22x22 app wireshark
+80,159 60x17 "Wireshark" 13/18 400 text.primary
+46,197 22x22 app terminal
+80,199 50x17 "Terminal" 13/18 400 text.primary
+46,237 22x22 app files
+80,239 28x17 "Files" 13/18 400 text.primary
+262.5,283 62x28 r6 surface.raised @293,297
+274.5,289 38x16 "Cancel" 12/16 400 text.primary
+330.5,283 53.5x28 r6 accent.base @357,297
+342.5,289 29.5x16 "Open" 12/16 400 accent.on
+
+== R26.5  About a file  [monsoon]
+   One column, names on the left in text.secondary. Tabs look like ours.
+   picture 420x350, the part that counts 18,34 384x282
+18,34 384x282 r12 surface.window shadow
+18,34 384x36 surface.sidebar @210,38
+32,44 58x16 "Properties" 12/16 500 text.primary
+374,46 12x12 icon x text.secondary
+36,88 66.5x28 r6 surface.hover @69,102
+48,94 42.5x16 "General" 12/16 400 text.primary
+118.5,94 66.5x16 "Permissions" 12/16 400 text.secondary
+212.5,94 64.5x16 "Checksums" 12/16 400 text.secondary
+36,132 32.5x16 "Name" 12/16 400 text.secondary
+140,132 95x16 "router-update.bin" 12/16 400 text.primary
+36,158 26x16 "Type" 12/16 400 text.secondary
+140,158 51.5x16 "Unknown" 12/16 400 text.primary
+36,184 35.5x16 "Where" 12/16 400 text.secondary
+140,184 73x16 "~/Downloads" 12/16 400 text.primary
+36,210 23.5x16 "Size" 12/16 400 text.secondary
+140,210 43x16 "18.4 MB" 12/16 400 text.primary
+36,236 49.5x16 "Changed" 12/16 400 text.secondary
+140,236 64x16 "Today 17:38" 12/16 400 text.primary
+275.5,272 62x28 r6 surface.raised @307,286
+287.5,278 38x16 "Cancel" 12/16 400 text.primary
+343.5,272 40.5x28 r6 accent.base @364,286
+355.5,278 16.5x16 "OK" 12/16 400 accent.on
+
+== R26.6  It could not be done  [monsoon]
+   The sentence is the app’s own. Our red is only on the icon.
+   picture 420x350, the part that counts 42,100 336x150
+42,100 336x150 r12 surface.window shadow
+42,100 336x36 surface.sidebar @210,104
+56,110 27.5x16 "Error" 12/16 500 text.primary
+350,112 12x12 icon x text.secondary
+60,154 32x32 r9 surface.raised @65,158
+67,161 18x18 icon warning state.stop
+104,154 184x17 "Access denied to /etc/shadow." 13/18 400 text.primary
+104,174 111x16 "Could not write to it." 12/16 400 text.secondary
+319.5,206 40.5x28 r6 surface.raised @340,220
+331.5,212 16.5x16 "OK" 12/16 400 text.primary
+
+== R26.7  Close without saving?  [monsoon]
+   Save is the main button, Discard is red and stands apart.
+   picture 420x270, the part that counts 18,51 384x168
+18,51 384x168 r12 surface.window shadow
+18,51 384x36 surface.sidebar @210,55
+32,61 93x16 "Close Document" 12/16 500 text.primary
+374,63 12x12 icon x text.secondary
+36,105 32x32 r9 surface.raised @41,109
+43,112 18x18 icon floppy-disk-back text.secondary
+80,105 250.5x35 "The document “router-notes.md” has been modified." 13/18 400 text.primary
+80,143 283.5x16 "Do you want to save your changes or discard them?" 12/16 400 text.secondary
+36,175 66x28 r6 surface.raised @69,189
+48,181 42x16 "Discard" 12/16 400 state.stop
+265,175 62x28 r6 surface.raised @296,189
+277,181 38x16 "Cancel" 12/16 400 text.primary
+333,175 51x28 r6 accent.base @359,189
+345,181 27x16 "Save" 12/16 400 accent.on
+
+== R26.8  Hidden characters in what you pasted  [monsoon]
+   Several lines never run by themselves: the prompt waits for Enter. Hidden characters are the danger, so taking them out is the main button.
+   picture 420x270, the part that counts 18,60 384x150
+18,60 384x150 r12 surface.window shadow
+18,60 384x36 surface.sidebar @210,64
+32,70 79.5x16 "Confirm Paste" 12/16 500 text.primary
+374,72 12x12 icon x text.secondary
+36,114 32x32 r9 surface.raised @41,118
+43,121 18x18 icon warning state.warn
+80,114 297x35 "The text you’re trying to paste contains hidden control characters, do you want to filter them out?" 13/18 400 text.primary
+144,166 62x28 r6 surface.raised @175,180
+156,172 38x16 "Cancel" 12/16 400 text.primary
+212,166 93x28 r6 surface.raised @258,180
+224,172 69x16 "Paste as it is" 12/16 400 text.primary
+311,166 73x28 r6 accent.base @348,180
+323,172 49x16 "Filter out" 12/16 400 accent.on
+
+== R26.9  Something still runs in Terminal  [monsoon]
+   picture 420x270, the part that counts 42,60 336x150
+42,60 336x150 r12 surface.window shadow
+42,60 336x36 surface.sidebar @210,64
+56,70 80x16 "Close Window" 12/16 500 text.primary
+350,72 12x12 icon x text.secondary
+60,114 32x32 r9 surface.raised @65,118
+67,121 18x18 icon terminal-window text.secondary
+104,114 220x17 "“nmap” is still running in this window." 13/18 400 text.primary
+104,134 87.5x16 "Closing stops it." 12/16 400 text.secondary
+189.5,166 62x28 r6 surface.raised @221,180
+201.5,172 38x16 "Cancel" 12/16 400 text.primary
+257.5,166 102.5x28 r6 surface.raised @309,180
+269.5,172 78.5x16 "Close Window" 12/16 400 state.stop
+
+== R26.10  An app stopped answering  [monsoon]
+   After 5 seconds, over that window. Waiting is the main button.
+   picture 420x270, the part that counts 18,60 384x150
+18,60 384x150 r12 surface.window shadow
+18,60 384x36 surface.sidebar @210,64
+32,70 90x16 "Not Responding" 12/16 500 text.primary
+374,72 12x12 icon x text.secondary
+36,114 32x32 r9 surface.raised @41,118
+43,121 18x18 icon clock state.warn
+80,114 170x17 "Burp Suite is not responding." 13/18 400 text.primary
+80,134 220.5x16 "Terminating it loses what was not saved." 12/16 400 text.secondary
+251.5,166 78x28 r6 surface.raised @291,180
+263.5,172 54x16 "Terminate" 12/16 400 state.stop
+335.5,166 48.5x28 r6 accent.base @360,180
+347.5,172 24.5x16 "Wait" 12/16 400 accent.on
+
+== R26.11  An app closed by itself  [monsoon]
+   A notice of ours. Plasma’s crash window, with its lines of addresses, does not open.
+   picture 420x270, the part that counts 60,14 340x98
+60,14 340x98 r14 surface.menu shadow @80,63
+74,26 26x26 r7 surface.raised @94,29
+80,32 14x14 icon warning state.warn
+110,26 127x17 "Kate closed by itself" 13/18 600 text.primary
+364.5,28 21.5x14 "now" 11/14 400 text.tertiary
+110,46 268.5x16 "What you saved is safe. Open it again to carry on." 12/16 400 text.secondary
+110,72 86.5x28 r6 surface.hover @153,86
+122,78 62.5x16 "Open again" 12/16 400 text.primary
+202.5,72 110.5x28 r6 surface.hover @258,86
+214.5,78 86.5x16 "What happened" 12/16 400 text.primary
+
+== R26.12  Choose a colour, a font or a date  [monsoon]
+   Any small tool window: title bar, one column, buttons at the foot. No frames around groups.
+   picture 420x270, the part that counts 42,23 336x224
+42,23 336x224 r12 surface.window shadow
+42,23 336x36 surface.sidebar @210,27
+56,33 64.5x16 "Select Font" 12/16 500 text.primary
+350,35 12x12 icon x text.secondary
+70,82 69.5x16 "DejaVu Sans" 12/16 400 text.primary
+60,105 228x26 r6 accent.soft @174,118
+70,110 28.5x16 "Geist" 12/16 400 text.primary
+70,138 62.5x16 "Geist Mono" 12/16 400 text.primary
+70,166 57x16 "Noto Sans" 12/16 400 text.primary
+300,77 60x26 r6 accent.soft @330,90
+310,82 12.5x16 "10" 12/16 400 text.primary
+310,110 9x16 "11" 12/16 400 text.primary
+310,138 12x16 "12" 12/16 400 text.primary
+310,166 12x16 "14" 12/16 400 text.primary
+251.5,203 62x28 r6 surface.raised @283,217
+263.5,209 38x16 "Cancel" 12/16 400 text.primary
+319.5,203 40.5x28 r6 accent.base @340,217
+331.5,209 16.5x16 "OK" 12/16 400 accent.on
+
+== R26.13  To see your screen  [monsoon]
+   One window is chosen first, not the whole screen. The bar shows the red record mark for as long as it lasts.
+   picture 420x390, the part that counts 18,18 384x355
+18,17.5 384x355 r12 surface.window shadow
+18,17.5 384x36 surface.sidebar @210,22
+32,27.5 86x16 "Screen Sharing" 12/16 500 text.primary
+374,29.5 12x12 icon x text.secondary
+36,71.5 260.5x17 "Browser wants to see a window or a screen." 13/18 400 text.primary
+36,101.5 74.5x28 r6 surface.hover @73,116
+48,107.5 50.5x16 "Windows" 12/16 400 text.primary
+126.5,107.5 44.5x16 "Screens" 12/16 400 text.secondary
+36,141.5 170x143 r10 accent.soft @40,213
+44,245.5 70x16 "Practice site" 12/16 500 text.primary
+44,262.5 41.5x14 "Browser" 11/14 400 text.secondary
+214,141.5 170x143 r10 surface.raised @218,213
+222,245.5 29x16 "~/lab" 12/16 500 text.primary
+222,262.5 42.5x14 "Terminal" 11/14 400 text.secondary
+36,296.5 16x16 r4 line.strong @44,305
+60,296.5 202x16 "Allow again next time without asking" 12/16 400 text.secondary
+260,328.5 62x28 r6 surface.raised @291,343
+272,334.5 38x16 "Cancel" 12/16 400 text.primary
+328,328.5 56x28 r6 accent.base @356,343
+340,334.5 32x16 "Share" 12/16 400 accent.on
+
+== R26.14  To move the pointer and type  [monsoon]
+   Amber, because it can press anything. The default is no.
+   picture 420x370, the part that counts 18,102 384x166
+18,102 384x166 r12 surface.window shadow
+18,102 384x36 surface.sidebar @210,106
+32,112 88x16 "Remote Control" 12/16 500 text.primary
+374,114 12x12 icon x text.secondary
+36,156 32x32 r9 surface.raised @41,160
+43,163 18x18 icon mouse state.warn
+80,156 266x17 "KDE Connect wants to control this computer." 13/18 400 text.primary
+80,176 261.5x32 "It can move the pointer, press keys and read the clipboard." 12/16 400 text.secondary
+238,224 54.5x28 r6 surface.raised @265,238
+250,230 30.5x16 "Allow" 12/16 400 text.primary
+298.5,224 85.5x28 r6 accent.base @341,238
+310.5,230 61.5x16 "Don’t allow" 12/16 400 accent.on
+
+== R26.15  To use a shortcut  [monsoon]
+   Says who has it now, if someone does.
+   picture 420x390, the part that counts 42,81 336x228
+42,81 336x228 r12 surface.window shadow
+42,81 336x36 surface.sidebar @210,85
+56,91 94.5x16 "Global Shortcuts" 12/16 500 text.primary
+350,93 12x12 icon x text.secondary
+60,135 138.5x17 "Ingle wants these keys." 13/18 400 text.primary
+60,172 61x16 "Show Ingle" 12/16 400 text.primary
+292.5,171 45x18 r4 #eef3f8 9% @315,180
+298.5,173 33x14 "Super" 11/14 400 mono text.secondary
+341.5,171 18.5x18 r4 #eef3f8 9% @351,180
+347.5,173 6.5x14 "I" 11/14 400 mono text.secondary
+60,206 73.5x16 "Next account" 12/16 400 text.primary
+279,205 45x18 r4 #eef3f8 9% @302,214
+285,207 33x14 "Super" 11/14 400 mono text.secondary
+328,205 32x18 r4 #eef3f8 9% @344,214
+334,207 20x14 "Tab" 11/14 400 mono text.secondary
+60,233 166.5x16 "Super Tab is used by the desk." 12/16 400 state.warn
+183.5,265 70.5x28 r6 surface.raised @218,279
+195.5,271 46.5x16 "Not now" 12/16 400 text.primary
+259.5,265 100.5x28 r6 accent.base @310,279
+271.5,271 76.5x16 "Allow the first" 12/16 400 accent.on
+
+== R26.16  The password store  [monsoon]
+   The sign-in password opens it, so this shows only when that did not work.
+   picture 420x300, the part that counts 18,53 384x194
+18,53 384x194 r12 surface.window shadow
+18,53 384x36 surface.sidebar @210,57
+32,63 107.5x16 "KDE Wallet Service" 12/16 500 text.primary
+374,65 12x12 icon x text.secondary
+36,107 32x32 r9 surface.raised @41,111
+43,114 18x18 icon lock-key text.secondary
+80,107 272.5x17 "Browser wants to open the wallet “kdewallet”." 13/18 400 text.primary
+80,127 168.5x16 "Your saved passwords are in it." 12/16 400 text.secondary
+36,155 348x32 r6 surface.raised @363,159
+46,163 2x16 accent.base
+49,162 58x17 "Password" 13/18 400 text.tertiary
+360,164 14x14 icon eye text.secondary
+262.5,203 62x28 r6 surface.raised @293,217
+274.5,209 38x16 "Cancel" 12/16 400 text.primary
+330.5,203 53.5x28 r6 accent.base @357,217
+342.5,209 29.5x16 "Open" 12/16 400 accent.on
+
+== R26.17  A drive that is locked  [monsoon]
+   Also from its row in Files.
+   picture 420x300, the part that counts 18,53 384x194
+18,53 384x194 r12 surface.window shadow
+18,53 384x36 surface.sidebar @210,57
+32,63 71.5x16 "Unlock Drive" 12/16 500 text.primary
+374,65 12x12 icon x text.secondary
+36,107 32x32 r9 surface.raised @41,111
+43,114 18x18 icon hard-drives text.secondary
+80,107 113.5x17 "“Backup” is locked." 13/18 400 text.primary
+80,127 153x16 "412 GB, plugged in just now." 12/16 400 text.secondary
+36,155 348x32 r6 surface.raised @363,159
+46,163 2x16 accent.base
+49,162 69x17 "Passphrase" 13/18 400 text.tertiary
+360,164 14x14 icon eye text.secondary
+253.5,203 62x28 r6 surface.raised @284,217
+265.5,209 38x16 "Cancel" 12/16 400 text.primary
+321.5,203 62.5x28 r6 accent.base @353,217
+333.5,209 38.5x16 "Unlock" 12/16 400 accent.on
+
+== R26.18  A key file, or a signature  [monsoon]
+   From Terminal, git or ssh. Says which key.
+   picture 420x300, the part that counts 30,53 360x194
+30,53 360x194 r12 surface.window shadow
+30,53 360x36 surface.sidebar @210,57
+44,63 65x16 "Passphrase" 12/16 500 text.primary
+362,65 12x12 icon x text.secondary
+48,107 32x32 r9 surface.raised @53,111
+55,114 18x18 icon fingerprint text.secondary
+92,107 164.5x17 "Unlock the key id_ed25519." 13/18 400 text.primary
+92,127 157.5x16 "Asked by ssh, for github.com" 12/16 400 text.secondary
+48,155 324x32 r6 surface.raised @353,159
+58,163 2x16 accent.base
+61,162 69x17 "Passphrase" 13/18 400 text.tertiary
+348,164 14x14 icon eye text.secondary
+241.5,203 62x28 r6 surface.raised @272,217
+253.5,209 38x16 "Cancel" 12/16 400 text.primary
+309.5,203 62.5x28 r6 accent.base @341,217
+321.5,209 38.5x16 "Unlock" 12/16 400 accent.on
+
+== R26.19  Wi-Fi lost its password  [monsoon]
+   When nobody has the Wi-Fi list open. The same words as R23.6.
+   picture 420x300, the part that counts 18,53 384x194
+18,53 384x194 r12 surface.window shadow
+18,53 384x36 surface.sidebar @210,57
+32,63 29.5x16 "Wi-Fi" 12/16 500 text.primary
+374,65 12x12 icon x text.secondary
+36,107 32x32 r9 surface.raised @41,111
+43,114 18x18 icon wifi-high state.warn
+80,107 264x17 "“Home 5G” did not take the saved password." 13/18 400 text.primary
+80,127 170.5x16 "Someone may have changed it." 12/16 400 text.secondary
+36,155 348x32 r6 surface.raised @363,159
+46,163 2x16 accent.base
+49,162 58x17 "Password" 13/18 400 text.tertiary
+360,164 14x14 icon eye text.secondary
+260,203 70.5x28 r6 surface.raised @295,217
+272,209 46.5x16 "Not now" 12/16 400 text.primary
+336,203 48x28 r6 accent.base @360,217
+348,209 24x16 "Join" 12/16 400 accent.on
+
+== R26.20  Padma  [padma]
+   picture 420x240, the part that counts 18,36 384x168
+18,36 384x168 r12 surface.window shadow
+18,36 384x36 surface.sidebar @210,40
+32,46 93x16 "Close Document" 12/16 500 text.primary
+374,48 12x12 icon x text.secondary
+36,90 32x32 r9 surface.raised @41,94
+43,97 18x18 icon floppy-disk-back text.secondary
+80,90 250.5x35 "The document “router-notes.md” has been modified." 13/18 400 text.primary
+80,128 283.5x16 "Do you want to save your changes or discard them?" 12/16 400 text.secondary
+36,160 66x28 r6 surface.raised @69,174
+48,166 42x16 "Discard" 12/16 400 state.stop
+265,160 62x28 r6 surface.raised @296,174
+277,166 38x16 "Cancel" 12/16 400 text.primary
+333,160 51x28 r6 accent.base @359,174
+345,166 27x16 "Save" 12/16 400 accent.on
+
+== R26.21  Jonaki  [jonaki]
+   picture 420x240, the part that counts 18,36 384x168
+18,36 384x168 r12 surface.window shadow
+18,36 384x36 surface.sidebar @210,40
+32,46 93x16 "Close Document" 12/16 500 text.primary
+374,48 12x12 icon x text.secondary
+36,90 32x32 r9 surface.raised @41,94
+43,97 18x18 icon floppy-disk-back text.secondary
+80,90 250.5x35 "The document “router-notes.md” has been modified." 13/18 400 text.primary
+80,128 283.5x16 "Do you want to save your changes or discard them?" 12/16 400 text.secondary
+36,160 66x28 r6 surface.raised @69,174
+48,166 42x16 "Discard" 12/16 400 state.stop
+265,160 62x28 r6 surface.raised @296,174
+277,166 38x16 "Cancel" 12/16 400 text.primary
+333,160 51x28 r6 accent.base @359,174
+345,166 27x16 "Save" 12/16 400 accent.on
+
+== R26.22  Neel  [neel]
+   picture 420x240, the part that counts 18,36 384x168
+18,36 384x168 r12 surface.window shadow
+18,36 384x36 surface.sidebar @210,40
+32,46 93x16 "Close Document" 12/16 500 text.primary
+374,48 12x12 icon x text.secondary
+36,90 32x32 r9 surface.raised @41,94
+43,97 18x18 icon floppy-disk-back text.secondary
+80,90 250.5x35 "The document “router-notes.md” has been modified." 13/18 400 text.primary
+80,128 283.5x16 "Do you want to save your changes or discard them?" 12/16 400 text.secondary
+36,160 66x28 r6 surface.raised @69,174
+48,166 42x16 "Discard" 12/16 400 state.stop
+265,160 62x28 r6 surface.raised @296,174
+277,166 38x16 "Cancel" 12/16 400 text.primary
+333,160 51x28 r6 accent.base @359,174
+345,166 27x16 "Save" 12/16 400 accent.on

@@ -1,0 +1,901 @@
+R28 Shortcut
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R28.1  At rest  [monsoon]
+   72 by 3, text.tertiary, 4 above the edge. It does nothing and costs nothing until the pointer is on it.
+   picture 420x96, the part that counts 0,0 420x96
+174,89 72x3 r2 text.tertiary
+
+== R28.2  The pointer is on it  [monsoon]
+   88 by 4, text.primary. The panel opens after 120 ms, so passing over it opens nothing.
+   picture 420x96, the part that counts 0,88 420x4
+166,88 88x4 r2 text.primary
+
+== R28.3  It did something you can’t see  [monsoon]
+   Pressing keys from the line alone shows what was sent, for 1 second.
+   picture 420x96, the part that counts 145,58 130x24
+145,58 130x24 r6 surface.menu shadow @223,70
+153,64 12x12 icon check state.ok
+173,62 46.5x16 "New tab" 12/16 400 text.primary
+227.5,63 39.5x14 "Ctrl T" 11/14 400 mono text.tertiary
+166,88 88x4 r2 text.primary
+
+== R28.4  At the left, or the right  [monsoon]
+   Your choice. 12 from the side. The panel opens from the same end.
+   picture 420x96, the part that counts 0,0 420x96
+12,89 72x3 r2 text.tertiary
+
+== R28.5  With the dock  [monsoon]
+   The dock hides or shows as before. The line is under it, in the 10 px the dock leaves free.
+   picture 420x96, the part that counts 31,25 358x58
+31,25 358x58 r18 surface.bar @210,54
+43,32 44x44 app files
+63,78 4x4 r2 text.primary
+101,32 44x44 app browser
+159,32 44x44 app terminal
+217,32 44x44 app toolbox
+275,32 44x44 app slate
+333,32 44x44 app phone
+174,89 72x3 r2 text.tertiary
+
+== R28.6  Full screen  [monsoon]
+   Gone, with the bar and the dock. Super / still opens the panel.
+   picture 420x96, the part that counts 0,0 420x96
+
+== R28.7  Files  [monsoon]
+   528 wide, 3 in a row, tiles 164 by 46. Pressing a tile presses the keys in Files. Files stays in front the whole time.
+   picture 640x236, the part that counts 56,56 528x158
+56,56 528x158 r14 surface.menu shadow @60,135
+68,68 164x46 r8 surface.raised @222,74
+78,75.5 72x16 "New window" 12/16 500 text.primary
+78,92.5 39.5x14 "Ctrl N" 11/14 400 mono text.secondary
+238,68 164x46 r8 surface.raised @392,74
+248,75.5 47x16 "New tab" 12/16 500 text.primary
+248,92.5 39.5x14 "Ctrl T" 11/14 400 mono text.secondary
+408,68 164x46 r8 surface.raised @562,74
+418,75.5 46x16 "Rename" 12/16 500 text.primary
+418,92.5 13x14 "F2" 11/14 400 mono text.secondary
+68,120 164x46 r8 surface.raised @222,126
+78,127.5 63.5x16 "Split in two" 12/16 500 text.primary
+78,144.5 13x14 "F3" 11/14 400 mono text.secondary
+238,120 164x46 r8 surface.raised @392,126
+248,127.5 99.5x16 "Show hidden files" 12/16 500 text.primary
+248,144.5 39.5x14 "Ctrl H" 11/14 400 mono text.secondary
+408,120 164x46 r8 surface.raised @562,126
+418,127.5 98x16 "Find in this folder" 12/16 500 text.primary
+418,144.5 39.5x14 "Ctrl F" 11/14 400 mono text.secondary
+68,178 64.5x26 r6 surface.hover @129,191
+74,183 16x16 app files
+97,183 25.5x16 "Files" 12/16 400 text.primary
+142.5,184.5 13x13 icon x text.primary
+162.5,183 49.5x16 "The desk" 12/16 400 text.secondary
+487,183 29x16 "All 12" 12/16 400 text.secondary
+522,185 12x12 icon caret-up text.secondary
+552,184 14x14 icon note-pencil text.secondary
+276,228 88x4 r2 text.primary
+
+== R28.8  A tile was pressed  [monsoon]
+   Green keys and a tick for 600 ms. The panel stays, so you can press the next one.
+   picture 640x236, the part that counts 56,56 528x158
+56,56 528x158 r14 surface.menu shadow @60,135
+68,68 164x46 r8 surface.raised @222,74
+78,75.5 72x16 "New window" 12/16 500 text.primary
+78,92.5 39.5x14 "Ctrl N" 11/14 400 mono text.secondary
+238,68 164x46 r8 surface.raised @392,74
+248,75.5 47x16 "New tab" 12/16 500 text.primary
+248,92.5 39.5x14 "Ctrl T" 11/14 400 mono state.ok
+378,84 14x14 icon check state.ok
+408,68 164x46 r8 surface.raised @562,74
+418,75.5 46x16 "Rename" 12/16 500 text.primary
+418,92.5 13x14 "F2" 11/14 400 mono text.secondary
+68,120 164x46 r8 surface.raised @222,126
+78,127.5 63.5x16 "Split in two" 12/16 500 text.primary
+78,144.5 13x14 "F3" 11/14 400 mono text.secondary
+238,120 164x46 r8 surface.raised @392,126
+248,127.5 99.5x16 "Show hidden files" 12/16 500 text.primary
+248,144.5 39.5x14 "Ctrl H" 11/14 400 mono text.secondary
+408,120 164x46 r8 surface.raised @562,126
+418,127.5 98x16 "Find in this folder" 12/16 500 text.primary
+418,144.5 39.5x14 "Ctrl F" 11/14 400 mono text.secondary
+68,178 64.5x26 r6 surface.hover @129,191
+74,183 16x16 app files
+97,183 25.5x16 "Files" 12/16 400 text.primary
+142.5,184.5 13x13 icon x text.primary
+162.5,183 49.5x16 "The desk" 12/16 400 text.secondary
+487,183 29x16 "All 12" 12/16 400 text.secondary
+522,185 12x12 icon caret-up text.secondary
+552,184 14x14 icon note-pencil text.secondary
+276,228 88x4 r2 text.primary
+
+== R28.9  All 12  [monsoon]
+   The other six appear above. Nothing under the pointer moves. With more than 12, it opens the full sheet, R9.3.
+   picture 640x324, the part that counts 56,40 528x262
+56,40 528x262 r14 surface.menu shadow @60,171
+68,52 164x46 r8 surface.raised @222,58
+78,59.5 75.5x16 "Up one folder" 12/16 500 text.primary
+78,76.5 39.5x14 "Alt Up" 11/14 400 mono text.secondary
+238,52 164x46 r8 surface.raised @392,58
+248,59.5 64.5x16 "Type a path" 12/16 500 text.primary
+248,76.5 39.5x14 "Ctrl L" 11/14 400 mono text.secondary
+408,52 164x46 r8 surface.raised @562,58
+418,59.5 65.5x16 "Move to bin" 12/16 500 text.primary
+418,76.5 20x14 "Del" 11/14 400 mono text.secondary
+68,104 164x46 r8 surface.raised @222,110
+78,111.5 75.5x16 "Terminal here" 12/16 500 text.primary
+78,128.5 13x14 "F4" 11/14 400 mono text.secondary
+238,104 164x46 r8 surface.raised @392,110
+248,111.5 29.5x16 "Undo" 12/16 500 text.primary
+248,128.5 39.5x14 "Ctrl Z" 11/14 400 mono text.secondary
+408,104 164x46 r8 surface.raised @562,110
+418,111.5 58x16 "Properties" 12/16 500 text.primary
+418,128.5 59.5x14 "Alt Enter" 11/14 400 mono text.secondary
+68,156 164x46 r8 surface.raised @222,162
+78,163.5 72x16 "New window" 12/16 500 text.primary
+78,180.5 39.5x14 "Ctrl N" 11/14 400 mono text.secondary
+238,156 164x46 r8 surface.raised @392,162
+248,163.5 47x16 "New tab" 12/16 500 text.primary
+248,180.5 39.5x14 "Ctrl T" 11/14 400 mono text.secondary
+408,156 164x46 r8 surface.raised @562,162
+418,163.5 46x16 "Rename" 12/16 500 text.primary
+418,180.5 13x14 "F2" 11/14 400 mono text.secondary
+68,208 164x46 r8 surface.raised @222,214
+78,215.5 63.5x16 "Split in two" 12/16 500 text.primary
+78,232.5 13x14 "F3" 11/14 400 mono text.secondary
+238,208 164x46 r8 surface.raised @392,214
+248,215.5 99.5x16 "Show hidden files" 12/16 500 text.primary
+248,232.5 39.5x14 "Ctrl H" 11/14 400 mono text.secondary
+408,208 164x46 r8 surface.raised @562,214
+418,215.5 98x16 "Find in this folder" 12/16 500 text.primary
+418,232.5 39.5x14 "Ctrl F" 11/14 400 mono text.secondary
+68,266 64.5x26 r6 surface.hover @129,279
+74,271 16x16 app files
+97,271 25.5x16 "Files" 12/16 400 text.primary
+142.5,272.5 13x13 icon x text.primary
+162.5,271 49.5x16 "The desk" 12/16 400 text.secondary
+482,271 34x16 "Fewer" 12/16 400 text.secondary
+522,273 12x12 icon caret-down text.secondary
+552,272 14x14 icon note-pencil text.secondary
+276,316 88x4 r2 text.primary
+
+== R28.10  Opened with Super /  [monsoon]
+   The same panel, with numbers. 1 to 6 press the tile, Escape closes. In Terminal, Super / opens the full sheet, R9.1.
+   picture 640x324, the part that counts 56,144 528x158
+56,144 528x158 r14 surface.menu shadow @60,223
+68,156 164x46 r8 surface.raised @222,162
+78,163.5 72x16 "New window" 12/16 500 text.primary
+78,180.5 39.5x14 "Ctrl N" 11/14 400 mono text.secondary
+218,172 4x14 "1" 11/14 400 text.tertiary
+238,156 164x46 r8 surface.raised @392,162
+248,163.5 47x16 "New tab" 12/16 500 text.primary
+248,180.5 39.5x14 "Ctrl T" 11/14 400 mono text.secondary
+385,172 7x14 "2" 11/14 400 text.tertiary
+408,156 164x46 r8 surface.raised @562,162
+418,163.5 46x16 "Rename" 12/16 500 text.primary
+418,180.5 13x14 "F2" 11/14 400 mono text.secondary
+555.5,172 7x14 "3" 11/14 400 text.tertiary
+68,208 164x46 r8 surface.raised @222,214
+78,215.5 63.5x16 "Split in two" 12/16 500 text.primary
+78,232.5 13x14 "F3" 11/14 400 mono text.secondary
+215,224 7x14 "4" 11/14 400 text.tertiary
+238,208 164x46 r8 surface.raised @392,214
+248,215.5 99.5x16 "Show hidden files" 12/16 500 text.primary
+248,232.5 39.5x14 "Ctrl H" 11/14 400 mono text.secondary
+385,224 7x14 "5" 11/14 400 text.tertiary
+408,208 164x46 r8 surface.raised @562,214
+418,215.5 98x16 "Find in this folder" 12/16 500 text.primary
+418,232.5 39.5x14 "Ctrl F" 11/14 400 mono text.secondary
+555.5,224 6.5x14 "6" 11/14 400 text.tertiary
+68,266 64.5x26 r6 surface.hover @129,279
+74,271 16x16 app files
+97,271 25.5x16 "Files" 12/16 400 text.primary
+142.5,272.5 13x13 icon x text.primary
+162.5,271 49.5x16 "The desk" 12/16 400 text.secondary
+487,271 29x16 "All 12" 12/16 400 text.secondary
+522,273 12x12 icon caret-up text.secondary
+552,272 14x14 icon note-pencil text.secondary
+276,316 88x4 r2 text.primary
+
+== R28.11  Terminal  [monsoon]
+   One more row: the command at the prompt. Its examples open the full sheet, R9.1.
+   picture 640x290, the part that counts 56,62 528x206
+56,62 528x206 r14 surface.menu shadow @60,165
+68,74 504x38 r8 surface.raised @320,79
+80,85 29x16 "nmap" 12/16 400 mono code.command
+119,85 99x16 "5 ready lines for it" 12/16 400 text.secondary
+490.5,79 76.5x28 r6 surface.hover @529,93
+502.5,85 52.5x16 "See them" 12/16 400 text.primary
+68,122 164x46 r8 surface.raised @222,128
+78,129.5 81.5x16 "Search history" 12/16 500 text.primary
+78,146.5 39.5x14 "Ctrl R" 11/14 400 mono text.secondary
+238,122 164x46 r8 surface.raised @392,128
+248,129.5 75x16 "Clear the line" 12/16 500 text.primary
+248,146.5 39.5x14 "Ctrl U" 11/14 400 mono text.secondary
+408,122 164x46 r8 surface.raised @562,128
+418,129.5 73x16 "Jump a word" 12/16 500 text.primary
+418,146.5 33x14 "Alt F" 11/14 400 mono text.secondary
+68,174 164x46 r8 surface.raised @222,180
+78,181.5 37x16 "Stop it" 12/16 500 text.primary
+78,198.5 39.5x14 "Ctrl C" 11/14 400 mono text.secondary
+238,174 164x46 r8 surface.raised @392,180
+248,181.5 47x16 "New tab" 12/16 500 text.primary
+248,198.5 79x14 "Ctrl Shift T" 11/14 400 mono text.secondary
+408,174 164x46 r8 surface.raised @562,180
+418,181.5 86x16 "Finish the word" 12/16 500 text.primary
+418,198.5 20x14 "Tab" 11/14 400 mono text.secondary
+68,232 85.5x26 r6 surface.hover @148,245
+74,237 16x16 app terminal
+97,237 46.5x16 "Terminal" 12/16 400 text.primary
+163.5,238.5 13x13 icon x text.primary
+183.5,237 49.5x16 "The desk" 12/16 400 text.secondary
+487,237 29x16 "All 12" 12/16 400 text.secondary
+522,239 12x12 icon caret-up text.secondary
+552,238 14x14 icon note-pencil text.secondary
+276,282 88x4 r2 text.primary
+
+== R28.12  The desk’s own keys  [monsoon]
+   The tiger tab. The same six in every app.
+   picture 640x290, the part that counts 56,110 528x158
+56,110 528x158 r14 surface.menu shadow @60,189
+68,122 164x46 r8 surface.raised @222,128
+78,129.5 103.5x16 "Open the launcher" 12/16 500 text.primary
+78,146.5 72.5x14 "Super Space" 11/14 400 mono text.secondary
+238,122 164x46 r8 surface.raised @392,128
+248,129.5 97x16 "Arrange windows" 12/16 500 text.primary
+248,146.5 72.5x14 "Super Enter" 11/14 400 mono text.secondary
+408,122 164x46 r8 surface.raised @562,128
+418,129.5 57.5x16 "Find a clip" 12/16 500 text.primary
+418,146.5 46x14 "Super V" 11/14 400 mono text.secondary
+68,174 164x46 r8 surface.raised @222,180
+78,181.5 81x16 "Control centre" 12/16 500 text.primary
+78,198.5 46x14 "Super A" 11/14 400 mono text.secondary
+238,174 164x46 r8 surface.raised @392,180
+248,181.5 45.5x16 "Capture" 12/16 500 text.primary
+248,198.5 33x14 "Print" 11/14 400 mono text.secondary
+408,174 164x46 r8 surface.raised @562,180
+418,181.5 27.5x16 "Lock" 12/16 500 text.primary
+418,198.5 46x14 "Super L" 11/14 400 mono text.secondary
+74,237 16x16 app files
+97,237 25.5x16 "Files" 12/16 400 text.secondary
+136.5,232 85.5x26 r6 surface.hover @217,245
+142.5,238.5 13x13 icon x text.primary
+162.5,237 49.5x16 "The desk" 12/16 400 text.primary
+487,237 29x16 "All 12" 12/16 400 text.secondary
+522,239 12x12 icon caret-up text.secondary
+552,238 14x14 icon note-pencil text.secondary
+276,282 88x4 r2 text.primary
+
+== R28.13  No keys for this app yet  [monsoon]
+   The desk’s keys stand in. Add opens R28.20 with the app’s name filled in.
+   picture 640x262, the part that counts 56,77 528x163
+56,77 528x163 r14 surface.menu shadow @60,159
+68,89 504x47 r8 surface.raised @98,95
+80,104.5 16x16 icon keyboard text.secondary
+106,97 124.5x16 "No keys for Ghidra yet" 12/16 500 text.primary
+106,114 199x14 "Add the ones you use. It takes a minute." 11/14 400 text.secondary
+490,98.5 74.5x28 r6 surface.hover @527,113
+502,104.5 50.5x16 "Add keys" 12/16 400 text.primary
+68,146 164x46 r8 surface.raised @222,152
+78,153.5 103.5x16 "Open the launcher" 12/16 500 text.primary
+78,170.5 72.5x14 "Super Space" 11/14 400 mono text.secondary
+238,146 164x46 r8 surface.raised @392,152
+248,153.5 97x16 "Arrange windows" 12/16 500 text.primary
+248,170.5 72.5x14 "Super Enter" 11/14 400 mono text.secondary
+408,146 164x46 r8 surface.raised @562,152
+418,153.5 57.5x16 "Find a clip" 12/16 500 text.primary
+418,170.5 46x14 "Super V" 11/14 400 mono text.secondary
+74,210 14x14 icon app-window text.secondary
+95,209 36x16 "Ghidra" 12/16 400 text.secondary
+145,204 85.5x26 r6 surface.hover @226,217
+151,210.5 13x13 icon x text.primary
+171,209 49.5x16 "The desk" 12/16 400 text.primary
+552,210 14x14 icon note-pencil text.secondary
+276,254 88x4 r2 text.primary
+
+== R28.14  The first tile you press  [monsoon]
+   Asked once, by the panel itself. Until then the panel only shows keys.
+   picture 640x262, the part that counts 56,77 528x163
+56,77 528x163 r14 surface.menu shadow @60,159
+68,89 504x47 r8 surface.raised @98,95
+80,104.5 16x16 icon keyboard accent.base
+106,97 181.5x16 "Let Shortcut press keys for you?" 12/16 500 text.primary
+106,114 232x14 "Only the tile you press, only in the app in front." 11/14 400 text.secondary
+429.5,98.5 70.5x28 r6 surface.hover @464,113
+441.5,104.5 46.5x16 "Not now" 12/16 400 text.primary
+509.5,98.5 54.5x28 r6 accent.base @537,113
+521.5,104.5 30.5x16 "Allow" 12/16 400 accent.on
+68,146 164x46 r8 surface.raised @222,152
+78,153.5 72x16 "New window" 12/16 500 text.tertiary
+78,170.5 39.5x14 "Ctrl N" 11/14 400 mono text.tertiary
+238,146 164x46 r8 surface.raised @392,152
+248,153.5 47x16 "New tab" 12/16 500 text.tertiary
+248,170.5 39.5x14 "Ctrl T" 11/14 400 mono text.tertiary
+408,146 164x46 r8 surface.raised @562,152
+418,153.5 46x16 "Rename" 12/16 500 text.tertiary
+418,170.5 13x14 "F2" 11/14 400 mono text.tertiary
+68,204 64.5x26 r6 surface.hover @129,217
+74,209 16x16 app files
+97,209 25.5x16 "Files" 12/16 400 text.primary
+142.5,210.5 13x13 icon x text.primary
+162.5,209 49.5x16 "The desk" 12/16 400 text.secondary
+487,209 29x16 "All 12" 12/16 400 text.secondary
+522,211 12x12 icon caret-up text.secondary
+552,210 14x14 icon note-pencil text.secondary
+276,254 88x4 r2 text.primary
+
+== R28.15  The app went away  [monsoon]
+   Nothing is pressed if another window came to the front meanwhile.
+   picture 640x262, the part that counts 56,77 528x163
+56,77 528x163 r14 surface.menu shadow @60,159
+68,89 504x47 r8 surface.raised @98,95
+80,104.5 16x16 icon warning state.warn
+106,97 138x16 "Files is no longer in front" 12/16 500 text.primary
+106,114 108.5x14 "Nothing was pressed." 11/14 400 text.secondary
+480.5,98.5 83.5x28 r6 surface.hover @522,113
+492.5,104.5 59.5x16 "Show Files" 12/16 400 text.primary
+68,146 164x46 r8 surface.raised @222,152
+78,153.5 72x16 "New window" 12/16 500 text.tertiary
+78,170.5 39.5x14 "Ctrl N" 11/14 400 mono text.tertiary
+238,146 164x46 r8 surface.raised @392,152
+248,153.5 47x16 "New tab" 12/16 500 text.tertiary
+248,170.5 39.5x14 "Ctrl T" 11/14 400 mono text.tertiary
+408,146 164x46 r8 surface.raised @562,152
+418,153.5 46x16 "Rename" 12/16 500 text.tertiary
+418,170.5 13x14 "F2" 11/14 400 mono text.tertiary
+68,204 64.5x26 r6 surface.hover @129,217
+74,209 16x16 app files
+97,209 25.5x16 "Files" 12/16 400 text.primary
+142.5,210.5 13x13 icon x text.primary
+162.5,209 49.5x16 "The desk" 12/16 400 text.secondary
+487,209 29x16 "All 12" 12/16 400 text.secondary
+522,211 12x12 icon caret-up text.secondary
+552,210 14x14 icon note-pencil text.secondary
+276,254 88x4 r2 text.primary
+
+== R28.16  A password window is in front  [monsoon]
+   Known by its window: admin prompts, the password store, key files. Nothing is sent to a locked screen either.
+   picture 640x262, the part that counts 56,77 528x163
+56,77 528x163 r14 surface.menu shadow @60,159
+68,89 504x47 r8 surface.raised @98,95
+80,104.5 16x16 icon lock-simple text.secondary
+106,97 202.5x16 "Not while a password is being typed" 12/16 500 text.primary
+106,114 118.5x14 "Press the keys yourself." 11/14 400 text.secondary
+68,146 164x46 r8 surface.raised @222,152
+78,153.5 72x16 "New window" 12/16 500 text.tertiary
+78,170.5 39.5x14 "Ctrl N" 11/14 400 mono text.tertiary
+238,146 164x46 r8 surface.raised @392,152
+248,153.5 47x16 "New tab" 12/16 500 text.tertiary
+248,170.5 39.5x14 "Ctrl T" 11/14 400 mono text.tertiary
+408,146 164x46 r8 surface.raised @562,152
+418,153.5 46x16 "Rename" 12/16 500 text.tertiary
+418,170.5 13x14 "F2" 11/14 400 mono text.tertiary
+68,204 64.5x26 r6 surface.hover @129,217
+74,209 16x16 app files
+97,209 25.5x16 "Files" 12/16 400 text.primary
+142.5,210.5 13x13 icon x text.primary
+162.5,209 49.5x16 "The desk" 12/16 400 text.secondary
+487,209 29x16 "All 12" 12/16 400 text.secondary
+522,211 12x12 icon caret-up text.secondary
+552,210 14x14 icon note-pencil text.secondary
+276,254 88x4 r2 text.primary
+
+== R28.17  On a tile  [monsoon]
+   picture 420x190, the part that counts 24,20 200x123
+24,20 200x123 r10 surface.menu shadow @27,82
+37,30 52.5x16 "Change it" 12/16 400 text.primary
+37,56 105.5x16 "Move to the full list" 12/16 400 text.primary
+37,82 78x16 "Copy the keys" 12/16 400 text.primary
+37,107 174x1 line.hairline
+37,117 44.5x16 "Remove" 12/16 400 text.primary
+
+== R28.18  On the line  [monsoon]
+   picture 420x190, the part that counts 24,20 326x123
+24,20 200x123 r10 surface.menu shadow @27,82
+37,30 80x16 "Keys for Files…" 12/16 400 text.primary
+29,51 190x26 r6 accent.base @208,54
+37,56 91x16 "Where the line is" 12/16 400 accent.on
+199,58 12x12 icon caret-right text.tertiary
+37,82 88x16 "Hide for an hour" 12/16 400 text.primary
+37,107 174x1 line.hairline
+37,117 94.5x16 "Shortcut settings" 12/16 400 text.primary
+220,42 130x88 r10 surface.menu shadow @223,86
+255,52 22x16 "Left" 12/16 400 text.primary
+233,79 14x14 icon check accent.base
+255,78 37x16 "Middle" 12/16 400 text.primary
+255,104 29x16 "Right" 12/16 400 text.primary
+
+== R28.19  At the pointer  [monsoon]
+   With a side button of the mouse, if you switch that on. It opens up and to the right, and stays on the screen.
+   picture 420x190, the part that counts 44,18 358x158
+44,18 358x158 r14 surface.menu shadow @48,97
+56,30 164x46 r8 surface.raised @210,36
+66,37.5 72x16 "New window" 12/16 500 text.primary
+66,54.5 39.5x14 "Ctrl N" 11/14 400 mono text.secondary
+226,30 164x46 r8 surface.raised @380,36
+236,37.5 47x16 "New tab" 12/16 500 text.primary
+236,54.5 39.5x14 "Ctrl T" 11/14 400 mono text.secondary
+56,82 164x46 r8 surface.raised @210,88
+66,89.5 63.5x16 "Split in two" 12/16 500 text.primary
+66,106.5 13x14 "F3" 11/14 400 mono text.secondary
+226,82 164x46 r8 surface.raised @380,88
+236,89.5 99.5x16 "Show hidden files" 12/16 500 text.primary
+236,106.5 39.5x14 "Ctrl H" 11/14 400 mono text.secondary
+56,140 64.5x26 r6 surface.hover @117,153
+62,145 16x16 app files
+85,145 25.5x16 "Files" 12/16 400 text.primary
+130.5,146.5 13x13 icon x text.primary
+150.5,145 49.5x16 "The desk" 12/16 400 text.secondary
+370,146 14x14 icon note-pencil text.secondary
+34,176 8x8 r4 #ffffff @38,180
+
+== R28.20  One app  [monsoon]
+   Opens from the pencil, the launcher or a tile’s menu. Apps at the left, its keys at the right.
+   picture 852x560, the part that counts 26,20 800x520
+26,20 800x520 r12 surface.window shadow
+26,20 800x36 surface.sidebar @426,38
+40,30 49x16 "Shortcut" 12/16 500 text.primary
+742,32 12x12 icon minus text.secondary
+770,32 12x12 icon square text.secondary
+798,32 12x12 icon x text.secondary
+26,56 200x484 surface.sidebar @30,298
+34,64 184x32 r6 surface.hover @126,68
+44,70 20x20 app files
+74,72 25.5x16 "Files" 12/16 400 text.primary
+197,73 11x14 "12" 11/14 400 text.tertiary
+44,102 20x20 app terminal
+74,104 46.5x16 "Terminal" 12/16 400 text.secondary
+197,105 11x14 "14" 11/14 400 text.tertiary
+44,134 20x20 app browser
+74,136 45.5x16 "Browser" 12/16 400 text.secondary
+197,137 11x14 "12" 11/14 400 text.tertiary
+44,166 20x20 app wireshark
+74,168 55.5x16 "Wireshark" 12/16 400 text.secondary
+195,169 13x14 "24" 11/14 400 text.tertiary
+44,198 20x20 app burpsuite
+74,200 57x16 "Burp Suite" 12/16 400 text.secondary
+197,201 11x14 "12" 11/14 400 text.tertiary
+44,230 20x20 app slate
+74,232 28x16 "Slate" 12/16 400 text.secondary
+197,233 11x14 "12" 11/14 400 text.tertiary
+44,262 20x20 app ingle
+74,264 27x16 "Ingle" 12/16 400 text.secondary
+197,265 11x14 "12" 11/14 400 text.tertiary
+44,297 14x14 icon plus accent.base
+68,296 62x16 "Add an app" 12/16 400 accent.base
+44,479 16x16 icon keyboard text.secondary
+70,479 42.5x16 "The line" 12/16 400 text.secondary
+44,509 16x16 icon mouse text.secondary
+70,509 81.5x16 "Mouse buttons" 12/16 400 text.secondary
+250,76 44.5x26 "Files" 20/26 600 text.primary
+250,104 384x16 "The first six show when you point at the line. Drag to change the order." 12/16 400 text.secondary
+684,90 78x16 "Show for Files" 12/16 400 text.secondary
+772,89 30x18 r9 accent.base @780,98
+786,91 14x14 r7 accent.on @793,98
+260,134 39.5x14 "First six" 11/14 400 text.tertiary
+260,159 14x14 icon dots-six-vertical text.tertiary
+286,158 71x16 "New window" 12/16 400 text.primary
+705,157 38.5x18 r4 #eef3f8 9% @724,166
+711,159 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+747.5,157 18.5x18 r4 #eef3f8 9% @757,166
+753.5,159 6.5x14 "N" 11/14 400 mono text.secondary
+260,195 14x14 icon dots-six-vertical text.tertiary
+286,194 46.5x16 "New tab" 12/16 400 text.primary
+705,193 38.5x18 r4 #eef3f8 9% @724,202
+711,195 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+747.5,193 18.5x18 r4 #eef3f8 9% @757,202
+753.5,195 6.5x14 "T" 11/14 400 mono text.secondary
+250,220 552x36 r6 surface.hover @769,238
+260,231 14x14 icon dots-six-vertical text.tertiary
+286,230 45x16 "Rename" 12/16 400 text.primary
+741,229 25x18 r4 #eef3f8 9% @753,238
+747,231 13x14 "F2" 11/14 400 mono text.secondary
+778,231 14x14 icon trash text.tertiary
+260,267 14x14 icon dots-six-vertical text.tertiary
+286,266 62x16 "Split in two" 12/16 400 text.primary
+741,265 25x18 r4 #eef3f8 9% @753,274
+747,267 13x14 "F3" 11/14 400 mono text.secondary
+260,303 14x14 icon dots-six-vertical text.tertiary
+286,302 97.5x16 "Show hidden files" 12/16 400 text.primary
+705,301 38.5x18 r4 #eef3f8 9% @724,310
+711,303 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+747.5,301 18.5x18 r4 #eef3f8 9% @757,310
+753.5,303 6.5x14 "H" 11/14 400 mono text.secondary
+260,339 14x14 icon dots-six-vertical text.tertiary
+286,338 95.5x16 "Find in this folder" 12/16 400 text.primary
+705,337 38.5x18 r4 #eef3f8 9% @724,346
+711,339 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+747.5,337 18.5x18 r4 #eef3f8 9% @757,346
+753.5,339 6.5x14 "F" 11/14 400 mono text.secondary
+260,372 40.5x14 "The rest" 11/14 400 text.tertiary
+260,397 14x14 icon dots-six-vertical text.tertiary
+286,396 74x16 "Up one folder" 12/16 400 text.primary
+705,395 32x18 r4 #eef3f8 9% @721,404
+711,397 20x14 "Alt" 11/14 400 mono text.secondary
+741,395 25x18 r4 #eef3f8 9% @753,404
+747,397 13x14 "Up" 11/14 400 mono text.secondary
+260,433 14x14 icon dots-six-vertical text.tertiary
+286,432 63x16 "Type a path" 12/16 400 text.primary
+705,431 38.5x18 r4 #eef3f8 9% @724,440
+711,433 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+747.5,431 18.5x18 r4 #eef3f8 9% @757,440
+753.5,433 6.5x14 "L" 11/14 400 mono text.secondary
+250,472 98x28 r6 surface.raised @299,486
+262,479 14x14 icon plus text.primary
+282,478 54x16 "Add a key" 12/16 400 text.primary
+360,478 148.5x16 "Put the list back as it came" 12/16 400 accent.base
+
+== R28.21  Hover on a row  [monsoon]
+   The grip and the bin show on every row a pointer or the keyboard is on.
+   picture 436x92, the part that counts 0,0 436x92
+0,0 436x92 r12 surface.window @4,46
+10,10 416x36 r6 surface.hover @218,14
+20,21 14x14 icon dots-six-vertical text.tertiary
+46,20 45x16 "Rename" 12/16 400 text.primary
+365,19 25x18 r4 #eef3f8 9% @377,28
+371,21 13x14 "F2" 11/14 400 mono text.secondary
+402,21 14x14 icon trash text.tertiary
+20,57 14x14 icon dots-six-vertical text.tertiary
+46,56 62x16 "Split in two" 12/16 400 text.primary
+365,55 25x18 r4 #eef3f8 9% @377,64
+371,57 13x14 "F3" 11/14 400 mono text.secondary
+
+== R28.22  Adding a key  [monsoon]
+   Press the keys and they are written down. It can also type words or open a file, as Shortcut does on Windows.
+   picture 852x560, the part that counts 26,20 800x520
+26,20 800x520 r12 surface.window shadow
+26,20 800x36 surface.sidebar @426,38
+40,30 49x16 "Shortcut" 12/16 500 text.primary
+742,32 12x12 icon minus text.secondary
+770,32 12x12 icon square text.secondary
+798,32 12x12 icon x text.secondary
+26,56 200x484 surface.sidebar @30,298
+34,64 184x32 r6 surface.hover @126,68
+44,70 20x20 app files
+74,72 25.5x16 "Files" 12/16 400 text.primary
+197,73 11x14 "12" 11/14 400 text.tertiary
+44,102 20x20 app terminal
+74,104 46.5x16 "Terminal" 12/16 400 text.secondary
+197,105 11x14 "14" 11/14 400 text.tertiary
+44,134 20x20 app browser
+74,136 45.5x16 "Browser" 12/16 400 text.secondary
+197,137 11x14 "12" 11/14 400 text.tertiary
+44,166 20x20 app wireshark
+74,168 55.5x16 "Wireshark" 12/16 400 text.secondary
+195,169 13x14 "24" 11/14 400 text.tertiary
+44,198 20x20 app burpsuite
+74,200 57x16 "Burp Suite" 12/16 400 text.secondary
+197,201 11x14 "12" 11/14 400 text.tertiary
+44,230 20x20 app slate
+74,232 28x16 "Slate" 12/16 400 text.secondary
+197,233 11x14 "12" 11/14 400 text.tertiary
+44,262 20x20 app ingle
+74,264 27x16 "Ingle" 12/16 400 text.secondary
+197,265 11x14 "12" 11/14 400 text.tertiary
+44,297 14x14 icon plus accent.base
+68,296 62x16 "Add an app" 12/16 400 accent.base
+44,479 16x16 icon keyboard text.secondary
+70,479 42.5x16 "The line" 12/16 400 text.secondary
+44,509 16x16 icon mouse text.secondary
+70,509 81.5x16 "Mouse buttons" 12/16 400 text.secondary
+250,76 44.5x26 "Files" 20/26 600 text.primary
+250,104 384x16 "The first six show when you point at the line. Drag to change the order." 12/16 400 text.secondary
+250,134 552x118 r10 surface.raised @254,193
+264,148 62.5x14 "What it does" 11/14 400 text.tertiary
+264,166 296x32 r6 surface.hover @412,182
+274,173 60x17 "Compress" 13/18 400 text.primary
+568,148 24x14 "Keys" 11/14 400 text.tertiary
+568,166 220x32 r6 accent.soft @775,182
+578,174 2x16 accent.base
+588,173 115x17 "Press the keys now" 13/18 400 text.tertiary
+264,210 83x28 r6 surface.hover @306,224
+276,216 59x16 "Press keys" 12/16 400 text.primary
+363,216 62.5x16 "Type words" 12/16 400 text.secondary
+453.5,216 90.5x16 "Open something" 12/16 400 text.secondary
+669,210 62x28 r6 surface.hover @700,224
+681,216 38x16 "Cancel" 12/16 400 text.primary
+737,210 51x28 r6 surface.raised @763,224
+749,216 27x16 "Save" 12/16 400 text.tertiary
+260,266 39.5x14 "First six" 11/14 400 text.tertiary
+260,291 14x14 icon dots-six-vertical text.tertiary
+286,290 71x16 "New window" 12/16 400 text.primary
+705,289 38.5x18 r4 #eef3f8 9% @724,298
+711,291 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+747.5,289 18.5x18 r4 #eef3f8 9% @757,298
+753.5,291 6.5x14 "N" 11/14 400 mono text.secondary
+260,327 14x14 icon dots-six-vertical text.tertiary
+286,326 46.5x16 "New tab" 12/16 400 text.primary
+705,325 38.5x18 r4 #eef3f8 9% @724,334
+711,327 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+747.5,325 18.5x18 r4 #eef3f8 9% @757,334
+753.5,327 6.5x14 "T" 11/14 400 mono text.secondary
+260,363 14x14 icon dots-six-vertical text.tertiary
+286,362 45x16 "Rename" 12/16 400 text.primary
+741,361 25x18 r4 #eef3f8 9% @753,370
+747,363 13x14 "F2" 11/14 400 mono text.secondary
+260,399 14x14 icon dots-six-vertical text.tertiary
+286,398 62x16 "Split in two" 12/16 400 text.primary
+741,397 25x18 r4 #eef3f8 9% @753,406
+747,399 13x14 "F3" 11/14 400 mono text.secondary
+260,435 14x14 icon dots-six-vertical text.tertiary
+286,434 97.5x16 "Show hidden files" 12/16 400 text.primary
+705,433 38.5x18 r4 #eef3f8 9% @724,442
+711,435 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+747.5,433 18.5x18 r4 #eef3f8 9% @757,442
+753.5,435 6.5x14 "H" 11/14 400 mono text.secondary
+260,471 14x14 icon dots-six-vertical text.tertiary
+286,470 95.5x16 "Find in this folder" 12/16 400 text.primary
+705,469 38.5x18 r4 #eef3f8 9% @724,478
+711,471 26.5x14 "Ctrl" 11/14 400 mono text.secondary
+747.5,469 18.5x18 r4 #eef3f8 9% @757,478
+753.5,471 6.5x14 "F" 11/14 400 mono text.secondary
+
+== R28.23  Those keys are taken  [monsoon]
+   Said before saving. It does not stop you.
+   picture 436x120, the part that counts 0,0 436x120
+0,0 436x120 r12 surface.window @4,60
+10,10 416x100 r10 surface.raised @218,60
+24,24 230x32 r6 surface.hover @139,40
+34,31 60x17 "Compress" 13/18 400 text.primary
+262,24 150x32 r6 surface.hover @403,40
+272,32 86.5x16 "Ctrl Shift N" 12/18 400 mono text.primary
+24,75 14x14 icon info state.warn
+44,74 161.5x16 "Files uses this for New folder." 12/16 400 state.warn
+293,68 62x28 r6 surface.hover @324,82
+305,74 38x16 "Cancel" 12/16 400 text.primary
+361,68 51x28 r6 accent.base @387,82
+373,74 27x16 "Save" 12/16 400 accent.on
+
+== R28.24  Add an app  [monsoon]
+   Open apps first. An app we have a list for says so.
+   picture 852x560, the part that counts 26,20 800x520
+26,20 800x520 r12 surface.window shadow
+26,20 800x36 surface.sidebar @426,38
+40,30 49x16 "Shortcut" 12/16 500 text.primary
+742,32 12x12 icon minus text.secondary
+770,32 12x12 icon square text.secondary
+798,32 12x12 icon x text.secondary
+26,56 200x484 surface.sidebar @30,298
+44,70 20x20 app files
+74,72 25.5x16 "Files" 12/16 400 text.secondary
+197,73 11x14 "12" 11/14 400 text.tertiary
+44,102 20x20 app terminal
+74,104 46.5x16 "Terminal" 12/16 400 text.secondary
+197,105 11x14 "14" 11/14 400 text.tertiary
+44,134 20x20 app browser
+74,136 45.5x16 "Browser" 12/16 400 text.secondary
+197,137 11x14 "12" 11/14 400 text.tertiary
+44,166 20x20 app wireshark
+74,168 55.5x16 "Wireshark" 12/16 400 text.secondary
+195,169 13x14 "24" 11/14 400 text.tertiary
+44,198 20x20 app burpsuite
+74,200 57x16 "Burp Suite" 12/16 400 text.secondary
+197,201 11x14 "12" 11/14 400 text.tertiary
+44,230 20x20 app slate
+74,232 28x16 "Slate" 12/16 400 text.secondary
+197,233 11x14 "12" 11/14 400 text.tertiary
+44,262 20x20 app ingle
+74,264 27x16 "Ingle" 12/16 400 text.secondary
+197,265 11x14 "12" 11/14 400 text.tertiary
+44,297 14x14 icon plus accent.base
+68,296 62x16 "Add an app" 12/16 400 accent.base
+44,479 16x16 icon keyboard text.secondary
+70,479 42.5x16 "The line" 12/16 400 text.secondary
+44,509 16x16 icon mouse text.secondary
+70,509 81.5x16 "Mouse buttons" 12/16 400 text.secondary
+250,76 105.5x26 "Add an app" 20/26 600 text.primary
+250,104 265x16 "Choose one that is open, or any app on the stick." 12/16 400 text.secondary
+250,134 552x34 r6 surface.raised @526,138
+260,144 14x14 icon magnifying-glass text.secondary
+282,143 2x16 accent.base
+285,142 69.5x17 "Find an app" 13/18 400 text.tertiary
+250,182 552x44 r8 surface.raised @283,187
+260,192 24x24 r7 surface.hover @264,204
+268,197 8x14 "G" 11/14 600 text.primary
+296,188.5 37x16 "Ghidra" 12/16 500 text.primary
+296,205.5 51x14 "Open now" 11/14 400 text.secondary
+748,190 46x28 r6 surface.hover @771,204
+760,196 22x16 "Add" 12/16 400 text.primary
+260,238 24x24 r7 surface.hover @264,250
+268,243 8x14 "V" 11/14 600 text.primary
+296,234.5 48x16 "VS Code" 12/16 500 text.primary
+296,251.5 168x14 "Open now, 12 keys are ready for it" 11/14 400 text.secondary
+748,236 46x28 r6 surface.hover @771,250
+760,242 22x16 "Add" 12/16 400 text.primary
+260,284 24x24 r7 surface.hover @264,296
+268,289 8x14 "G" 11/14 600 text.primary
+296,280.5 30x16 "GIMP" 12/16 500 text.primary
+296,297.5 63.5x14 "On this stick" 11/14 400 text.secondary
+260,330 24x24 r7 surface.hover @264,342
+269,335 6.5x14 "T" 11/14 600 text.primary
+296,326.5 60x16 "Text Editor" 12/16 500 text.primary
+296,343.5 63.5x14 "On this stick" 11/14 400 text.secondary
+
+== R28.25  The line  [monsoon]
+   picture 852x560, the part that counts 26,20 800x520
+26,20 800x520 r12 surface.window shadow
+26,20 800x36 surface.sidebar @426,38
+40,30 49x16 "Shortcut" 12/16 500 text.primary
+742,32 12x12 icon minus text.secondary
+770,32 12x12 icon square text.secondary
+798,32 12x12 icon x text.secondary
+26,56 200x484 surface.sidebar @30,298
+44,70 20x20 app files
+74,72 25.5x16 "Files" 12/16 400 text.secondary
+197,73 11x14 "12" 11/14 400 text.tertiary
+44,102 20x20 app terminal
+74,104 46.5x16 "Terminal" 12/16 400 text.secondary
+197,105 11x14 "14" 11/14 400 text.tertiary
+44,134 20x20 app browser
+74,136 45.5x16 "Browser" 12/16 400 text.secondary
+197,137 11x14 "12" 11/14 400 text.tertiary
+44,166 20x20 app wireshark
+74,168 55.5x16 "Wireshark" 12/16 400 text.secondary
+195,169 13x14 "24" 11/14 400 text.tertiary
+44,198 20x20 app burpsuite
+74,200 57x16 "Burp Suite" 12/16 400 text.secondary
+197,201 11x14 "12" 11/14 400 text.tertiary
+44,230 20x20 app slate
+74,232 28x16 "Slate" 12/16 400 text.secondary
+197,233 11x14 "12" 11/14 400 text.tertiary
+44,262 20x20 app ingle
+74,264 27x16 "Ingle" 12/16 400 text.secondary
+197,265 11x14 "12" 11/14 400 text.tertiary
+44,297 14x14 icon plus accent.base
+68,296 62x16 "Add an app" 12/16 400 accent.base
+34,472 184x30 r6 surface.hover @126,487
+44,479 16x16 icon keyboard text.secondary
+70,479 42.5x16 "The line" 12/16 400 text.primary
+44,509 16x16 icon mouse text.secondary
+70,509 81.5x16 "Mouse buttons" 12/16 400 text.secondary
+250,76 73x26 "The line" 20/26 600 text.primary
+250,122.5 59x16 "Where it is" 12/16 500 text.primary
+250,139.5 190.5x14 "The panel opens from the same place." 11/14 400 text.secondary
+632,122 170x32 r8 surface.raised @683,125
+647,130 22x16 "Left" 12/16 400 text.secondary
+683,125 61x26 r6 line.strong @687,138
+695,130 37x16 "Middle" 12/16 400 text.primary
+758,130 29x16 "Right" 12/16 400 text.secondary
+250,172.5 80x16 "When it opens" 12/16 500 text.primary
+250,189.5 152.5x14 "Point at it, or only with Super /" 11/14 400 text.secondary
+671.5,172 130.5x32 r8 surface.raised
+674.5,175 52.5x26 r6 line.strong @678,188
+686.5,180 28.5x16 "Point" 12/16 400 text.primary
+741,180 46x16 "Key only" 12/16 400 text.secondary
+250,222.5 94x16 "How long to wait" 12/16 500 text.primary
+250,239.5 150.5x14 "Longer if it opens by accident." 11/14 400 text.secondary
+623,222 179x32 r8 surface.raised @748,225
+638,230 30x16 "Short" 12/16 400 text.secondary
+682,225 63.5x26 r6 line.strong @686,238
+694,230 39.5x16 "Normal" 12/16 400 text.primary
+760,230 27x16 "Long" 12/16 400 text.secondary
+250,272.5 91.5x16 "Let it press keys" 12/16 500 text.primary
+250,289.5 144x14 "Switch off to only read them." 11/14 400 text.secondary
+772,279 30x18 r9 accent.base @780,288
+786,281 14x14 r7 accent.on @793,288
+250,322.5 76.5x16 "Show the line" 12/16 500 text.primary
+250,339.5 127.5x14 "Super / works either way." 11/14 400 text.secondary
+772,329 30x18 r9 accent.base @780,338
+786,331 14x14 r7 accent.on @793,338
+
+== R28.26  Mouse buttons  [monsoon]
+   Off until you switch it on. Uses Plasma’s own button settings, so it is the same in every app.
+   picture 852x560, the part that counts 26,20 800x520
+26,20 800x520 r12 surface.window shadow
+26,20 800x36 surface.sidebar @426,38
+40,30 49x16 "Shortcut" 12/16 500 text.primary
+742,32 12x12 icon minus text.secondary
+770,32 12x12 icon square text.secondary
+798,32 12x12 icon x text.secondary
+26,56 200x484 surface.sidebar @30,298
+44,70 20x20 app files
+74,72 25.5x16 "Files" 12/16 400 text.secondary
+197,73 11x14 "12" 11/14 400 text.tertiary
+44,102 20x20 app terminal
+74,104 46.5x16 "Terminal" 12/16 400 text.secondary
+197,105 11x14 "14" 11/14 400 text.tertiary
+44,134 20x20 app browser
+74,136 45.5x16 "Browser" 12/16 400 text.secondary
+197,137 11x14 "12" 11/14 400 text.tertiary
+44,166 20x20 app wireshark
+74,168 55.5x16 "Wireshark" 12/16 400 text.secondary
+195,169 13x14 "24" 11/14 400 text.tertiary
+44,198 20x20 app burpsuite
+74,200 57x16 "Burp Suite" 12/16 400 text.secondary
+197,201 11x14 "12" 11/14 400 text.tertiary
+44,230 20x20 app slate
+74,232 28x16 "Slate" 12/16 400 text.secondary
+197,233 11x14 "12" 11/14 400 text.tertiary
+44,262 20x20 app ingle
+74,264 27x16 "Ingle" 12/16 400 text.secondary
+197,265 11x14 "12" 11/14 400 text.tertiary
+44,297 14x14 icon plus accent.base
+68,296 62x16 "Add an app" 12/16 400 accent.base
+44,479 16x16 icon keyboard text.secondary
+70,479 42.5x16 "The line" 12/16 400 text.secondary
+34,502 184x30 r6 surface.hover @207,517
+44,509 16x16 icon mouse text.secondary
+70,509 81.5x16 "Mouse buttons" 12/16 400 text.primary
+250,76 141x26 "Mouse buttons" 20/26 600 text.primary
+250,104 299.5x16 "For a mouse with extra buttons. The same in every app." 12/16 400 text.secondary
+772,89 30x18 r9 accent.base @780,98
+786,91 14x14 r7 accent.on @793,98
+250,140.5 68.5x16 "Back button" 12/16 500 text.primary
+250,157.5 86x14 "Side, nearest you" 11/14 400 text.secondary
+602,142 200x28 r6 surface.raised @790,145
+614,148 124.5x16 "Shortcut at the pointer" 12/16 400 text.primary
+782,150 12x12 icon caret-up-down text.secondary
+250,190.5 85.5x16 "Forward button" 12/16 500 text.primary
+250,207.5 97x14 "Side, furthest away" 11/14 400 text.secondary
+602,192 200x28 r6 surface.raised @790,195
+614,198 70.5x16 "Leave as it is" 12/16 400 text.primary
+782,200 12x12 icon caret-up-down text.secondary
+250,247.5 86x16 "Wheel, pressed" 12/16 500 text.primary
+602,242 200x28 r6 surface.raised @790,245
+614,248 70.5x16 "Leave as it is" 12/16 400 text.primary
+782,250 12x12 icon caret-up-down text.secondary
+250,292 552x47 r8 surface.raised @283,316
+262,307.5 16x16 icon info text.secondary
+288,300 201.5x16 "Press a button to see which one it is" 12/16 500 text.primary
+288,317 107x14 "Its row lights up here." 11/14 400 text.secondary
+
+== R28.27  Padma  [padma]
+   picture 640x200, the part that counts 56,20 528x158
+56,20 528x158 r14 surface.menu shadow @60,99
+68,32 164x46 r8 surface.raised @222,38
+78,39.5 72x16 "New window" 12/16 500 text.primary
+78,56.5 39.5x14 "Ctrl N" 11/14 400 mono text.secondary
+238,32 164x46 r8 surface.raised @392,38
+248,39.5 47x16 "New tab" 12/16 500 text.primary
+248,56.5 39.5x14 "Ctrl T" 11/14 400 mono text.secondary
+408,32 164x46 r8 surface.raised @562,38
+418,39.5 46x16 "Rename" 12/16 500 text.primary
+418,56.5 13x14 "F2" 11/14 400 mono text.secondary
+68,84 164x46 r8 surface.raised @222,90
+78,91.5 63.5x16 "Split in two" 12/16 500 text.primary
+78,108.5 13x14 "F3" 11/14 400 mono text.secondary
+238,84 164x46 r8 surface.raised @392,90
+248,91.5 99.5x16 "Show hidden files" 12/16 500 text.primary
+248,108.5 39.5x14 "Ctrl H" 11/14 400 mono text.secondary
+408,84 164x46 r8 surface.raised @562,90
+418,91.5 98x16 "Find in this folder" 12/16 500 text.primary
+418,108.5 39.5x14 "Ctrl F" 11/14 400 mono text.secondary
+68,142 64.5x26 r6 surface.hover @129,155
+74,147 16x16 app files
+97,147 25.5x16 "Files" 12/16 400 text.primary
+142.5,148.5 13x13 icon x text.primary
+162.5,147 49.5x16 "The desk" 12/16 400 text.secondary
+487,147 29x16 "All 12" 12/16 400 text.secondary
+522,149 12x12 icon caret-up text.secondary
+552,148 14x14 icon note-pencil text.secondary
+276,192 88x4 r2 text.primary
+
+== R28.28  Jonaki  [jonaki]
+   picture 640x200, the part that counts 56,20 528x158
+56,20 528x158 r14 surface.menu shadow @60,99
+68,32 164x46 r8 surface.raised @222,38
+78,39.5 72x16 "New window" 12/16 500 text.primary
+78,56.5 39.5x14 "Ctrl N" 11/14 400 mono text.secondary
+238,32 164x46 r8 surface.raised @392,38
+248,39.5 47x16 "New tab" 12/16 500 text.primary
+248,56.5 39.5x14 "Ctrl T" 11/14 400 mono text.secondary
+408,32 164x46 r8 surface.raised @562,38
+418,39.5 46x16 "Rename" 12/16 500 text.primary
+418,56.5 13x14 "F2" 11/14 400 mono text.secondary
+68,84 164x46 r8 surface.raised @222,90
+78,91.5 63.5x16 "Split in two" 12/16 500 text.primary
+78,108.5 13x14 "F3" 11/14 400 mono text.secondary
+238,84 164x46 r8 surface.raised @392,90
+248,91.5 99.5x16 "Show hidden files" 12/16 500 text.primary
+248,108.5 39.5x14 "Ctrl H" 11/14 400 mono text.secondary
+408,84 164x46 r8 surface.raised @562,90
+418,91.5 98x16 "Find in this folder" 12/16 500 text.primary
+418,108.5 39.5x14 "Ctrl F" 11/14 400 mono text.secondary
+68,142 64.5x26 r6 surface.hover @129,155
+74,147 16x16 app files
+97,147 25.5x16 "Files" 12/16 400 text.primary
+142.5,148.5 13x13 icon x text.primary
+162.5,147 49.5x16 "The desk" 12/16 400 text.secondary
+487,147 29x16 "All 12" 12/16 400 text.secondary
+522,149 12x12 icon caret-up text.secondary
+552,148 14x14 icon note-pencil text.secondary
+276,192 88x4 r2 text.primary
