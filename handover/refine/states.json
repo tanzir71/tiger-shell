@@ -9321,10 +9321,10 @@
    "title": "Two",
    "sheet": "Windows and other people’s apps: Arranging windows: Super and Enter. Shown small, 10 px gaps at real size",
    "note": "Halves.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Equal Padma halves, both 705 by 844. KWin reports x 10 and 725 with 10 px between. Diagram omits the native titles.",
    "by": "codex",
-   "at": "2026-12-20T22:21Z",
+   "at": "2026-12-20T22:23Z",
    "compared": "2026-12-20T22:22Z",
    "points": [
     4,
