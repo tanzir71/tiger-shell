@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**273 of 569 finished.** 268 to do, 28 built, not checked, 250 checked, 23 left out.
+**274 of 569 finished.** 268 to do, 27 built, not checked, 251 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-07 Other apps | 2 of 2 | - | - |
 | M11-08 The bar | 36 of 36 | - | - |
 | M11-09 The island, the clipboard and workspaces | 17 of 17 | - | - |
-| M11-10 The dock | 12 of 19 | R3.13-19 | - |
+| M11-10 The dock | 13 of 19 | R3.14-19 | - |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
 | M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
@@ -98,6 +98,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R3.10 Did not start** (2026-12-20, codex): Red failure dot. Fixture here and separate real service notice test with ten second expiry. Native dock handle.
 - **R3.11 Asking for you** (2026-12-20, codex): Qt attention request on a sample Ingle window gave amber badge and accent dot per brief. No flash.
 - **R3.12 Keyboard focus** (2026-12-20, codex): Keyboard navigation to Slate shows the blue 28 px focus stroke. Plasma rounds the edge.
+- **R3.13 Files held over it** (2026-12-20, codex): Held three local files over Phone, 24 px Send 3 files hint and hover backing. Cancelled before drop, simulated paired device.
 - **R1.29 Nothing copied** (2026-12-20, codex): Home lab alone on the near-black pill. 36 px Plasma panel and actual wallpaper.
 - **R1.30 Clips here** (2026-12-20, codex): Three clips, mono count and blue dot on a paired reachable phone fixture. Live background.
 - **R1.31 Just copied** (2026-12-20, codex): Check, Copied and truncated mono preview for 1.5 seconds. Actual local text from Klipper.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.42 Padma** (2026-12-20, codex): Light Padma panel, dark Files name, black island, green saved. Compact menu at 1280. Live desktop and tray.
 - **R1.43 Jonaki** (2026-12-20, codex): Dark green Jonaki bar with yellow live dot. Compact Files at 1280, real tray, time and desktop.
 - **R1.44 Neel** (2026-12-20, codex): Neel navy panel with amber dot and legible Files. Compact under 1400, live desktop and tray.
-- **R1.1 An app with many menus** (2026-12-20, codex): Kate name and menu stay left, centred island clear. Native compact menu below 1400 as agreed. Plasma fits 36px.
