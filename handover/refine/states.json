@@ -4513,10 +4513,10 @@
    "title": "More than 12",
    "sheet": "Shortcut, the full sheet: Keys and commands",
    "note": "11 tiles, then one that says how many are left. Pressing it opens the sheet to four rows.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Both rows and the last expansion tile line up. The installed Wireshark list has 15 entries so the count is 4 instead of 13. Keys and names reflect that list.",
    "by": "codex",
-   "at": "2026-12-20T18:06Z",
+   "at": "2026-12-20T18:07Z",
    "compared": "2026-12-20T18:06Z",
    "points": [
     31,
