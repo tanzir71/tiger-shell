@@ -2,12 +2,12 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**52 of 569 finished.** 505 to do, 12 built, not checked, 52 checked, 0 left out.
+**53 of 569 finished.** 505 to do, 11 built, not checked, 53 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
-| M10-03 Menus | 12 of 26 | R22.2-6, R22.8, R22.13-16, R22.18-19 | R22.7, R22.17 |
+| M10-03 Menus | 13 of 26 | R22.3-6, R22.8, R22.13-16, R22.18-19 | R22.7, R22.17 |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
@@ -71,6 +71,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R2.16 Jonaki** (2026-12-20, codex): Jonaki uses the green menu and yellow File tab on the same open Dolphin window. Plasma displays the app icons, order and shortcuts. Rename is not hovered in the grab.
 - **R2.17 Neel** (2026-12-20, codex): The same open menu now uses the Neel blue fill and orange active tab. The unhighlighted Rename and extra rows are from the live Files menu.
 - **R22.1 A title bar** (2026-12-20, codex): The title menu has Monsoon fill, 26 px rows and a divider before Close. KWin draws square outside corners in this session, adds icons and groups the secondary actions under More Actions.
+- **R22.2 A clip, in the clipboard** (2026-12-20, codex): With two real clipboard entries and the simulated phone, all six labels, two dividers and four mono hints line up in the 236 by 184 popup. The island is behind it instead of the wallpaper.
 - **R2.8 A file is chosen** (2026-12-20, codex): Dolphin with a selected file. Same seven rows, groups, fingerprint selection, two-line explanation and green fact. We ask for comparison with the maker's code without promising authenticity. The apparent extra height is the matching sidebar behind the 520 by 291 panel.
 - **R2.9 No file is chosen** (2026-12-20, codex): With only the folder selected, the file rows are grey, the folder command uses the actual home path and the foot gives the instruction and Needs a file. The lower-right edge overlaps Dolphin's matching fill.
 - **R2.10 A row that changes something** (2026-12-20, codex): Clicked Rename in the live panel. The amber warning and one-file change replace the green fact. The 26 px rows and two link buttons align within a pixel, with Files behind the panel.
@@ -99,4 +100,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R27.8 The same question is already open** (2026-12-20, unnamed): Same card. The state asks twice; the second ask brings the first forward instead of opening another, and the grab found exactly one new window. Black corners are the X11 test session, as in R27.2.
 - **R27.21 Padma** (2026-12-20, unnamed): Padma. Same: clock tile in amber, the two unfinished things as raised rows with their icons and progress, Stay, Leave now in red and Wait, then leave filled. The points that disagree are on button letters.
 - **R27.22 Jonaki** (2026-12-20, unnamed): Jonaki. Same: clock tile in amber, the two unfinished things as raised rows with their icons and progress, Stay, Leave now in red and Wait, then leave filled. The points that disagree are on button letters.
-- **R27.23 Neel** (2026-12-20, unnamed): Neel. Same: clock tile in amber, the two unfinished things as raised rows with their icons and progress, Stay, Leave now in red and Wait, then leave filled. The points that disagree are on button letters.
