@@ -13537,10 +13537,10 @@
    "title": "Nothing is left to save to",
    "sheet": "Questions of our own: The phone and other devices ask",
    "note": "The stick is full, so a file could not land.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same stop glyph, unsaved file with size and two buttons. All four samples pass. Software edges and shadow differ. Simulated capacity failure, no disk filled.",
    "by": "codex",
-   "at": "2026-12-20T21:47Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:48Z",
    "points": [
     4,
