@@ -18,6 +18,7 @@ Item {
     property var rows: []
     property var attempt: null
     signal finished(string problem)
+    onPoweredChanged: if (!powered && attempt) finish("")
     NM.AvailableDevices { id: devices }
     NM.EnabledConnections { id: switches }
     NM.NetworkStatus { id: status }
@@ -79,10 +80,13 @@ Item {
                   || b.strength - a.strength || Number(b.saved) - Number(a.saved) || a.name.localeCompare(b.name))
         rows = next.filter((r, i) => next.findIndex(other => other.id === r.id) === i)
         if (!attempt) return
-        const chosen = rows.find(r => attempt.hidden ? r.name === attempt.name : r.id === attempt.id)
+        const chosen = rows.find(r => attempt.hidden ? r.name === attempt.name && r.device === attempt.device : r.id === attempt.id)
         if (attempt.cancelled && chosen?.path) { leave(chosen); finish("") }
         else if (chosen?.active) finish("")
         else if (chosen?.busy && chosen.path) attempt.path = chosen.path
+        else if (attempt.path && chosen && !chosen.busy && attempt.started)
+            finish("Could not join. Check the connection and try again.")
+        if (attempt && chosen?.busy) attempt.started = true
     }
     function finish(message) {
         attempt = null

@@ -152,6 +152,11 @@ PlasmoidItem {
         font.family: "Geist"
         font.pixelSize: Math.round(13 * desk.scale)
         selectByMouse: true
+        cursorDelegate: Rectangle {
+            width: 2
+            color: root.accent
+            visible: input.activeFocus
+        }
         echoMode: secret && !root.reveal ? TextInput.Password : TextInput.Normal
         inputMethodHints: secret ? Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase : Qt.ImhNone
         readOnly: root.busy
@@ -172,7 +177,7 @@ PlasmoidItem {
                     anchors.centerIn: parent
                     width: Math.round(14 * desk.scale)
                     height: width
-                    glyph: root.reveal ? "eye-slash" : "eye"
+                    glyph: "eye"
                 }
             }
             onClicked: { root.reveal = !root.reveal; input.forceActiveFocus() }
@@ -432,13 +437,13 @@ PlasmoidItem {
                 id: hiddenFields
                 x: 12; y: 12; width: parent.width - 24
                 spacing: 4
-                Words { text: "Name"; color: root.muted; pixels: 11 }
+                Words { text: "Name"; color: root.muted; pixels: 11; Layout.preferredHeight: Math.round(14 * desk.scale) }
                 Field {
                     id: networkName
                     placeholderText: "Exactly as written"
                     onAccepted: hiddenSecret.forceActiveFocus()
                 }
-                Words { text: "Password"; color: root.muted; pixels: 11; Layout.topMargin: 6 }
+                Words { text: "Password"; color: root.muted; pixels: 11; Layout.topMargin: 6; Layout.preferredHeight: Math.round(14 * desk.scale) }
                 Field {
                     id: hiddenSecret
                     secret: true
