@@ -9478,10 +9478,10 @@
    "title": "Toolbox, the menu open",
    "sheet": "Small screens and large text: 1280 by 720, text at 150%",
    "note": "Over the page, 360 wide. Escape or a press outside closes it.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "360-wide navigation over the dimmed selection, with four fixed places and scrolling jobs. Seven of eight colour points agree. Job totals are live. Escape and a press outside both restored the chosen tool.",
    "by": "codex",
-   "at": "2026-12-20T16:04Z",
+   "at": "2026-12-20T16:06Z",
    "compared": "2026-12-20T16:05Z",
    "points": [
     7,
