@@ -3921,11 +3921,11 @@
    "title": "Padma",
    "sheet": "Toolbox: Padma",
    "note": "Cards and the search field are surface.raised, so the sidebar needs no line.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Padma shows six cards, progress by job and 14 known, with raised field and cards on white. Twelve of thirteen colour points agree. Suggestions and counts use real reviewed tools and saved progress.",
    "by": "codex",
-   "at": "2026-12-20T15:57Z",
-   "compared": "2026-12-20T15:56Z",
+   "at": "2026-12-20T16:00Z",
+   "compared": "2026-12-20T16:00Z",
    "points": [
     12,
     13
