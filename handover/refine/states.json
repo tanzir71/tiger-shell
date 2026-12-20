@@ -8856,10 +8856,10 @@
    "title": "A command that did not work",
    "sheet": "Windows and other people’s apps: Terminal",
    "note": "The line after it says the number in red, and what to press for help. Our zsh prompt draws this.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "All four colour points match. A missing demo command returned red 127, the full grey Super / hint and a new prompt after a blank line. The test uses an invented name and Konsole's own title.",
    "by": "codex",
-   "at": "2026-12-20T18:44Z",
+   "at": "2026-12-20T18:45Z",
    "compared": "2026-12-20T18:44Z",
    "points": [
     4,
