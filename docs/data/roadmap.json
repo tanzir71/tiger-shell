@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T18:53Z",
+ "updated": "2026-12-20T19:43Z",
  "milestones": [
   {
    "id": "M0",
@@ -1242,10 +1242,10 @@
      "summary": "Signal, battery, recording and the stick, each with its own picture.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "The bar keeps the active app’s name in view and shows when the screen is being recorded or the stick is nearly full.",
      "started": "2026-12-20T18:53Z",
-     "finished": "",
+     "finished": "2026-12-20T19:43Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T19:43Z",
+   "id": "M11-08",
+   "state": "done",
+   "text": "The bar keeps the active app’s name in view and shows when the screen is being recorded or the stick is nearly full.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T18:53Z",
    "id": "M11-07",
@@ -2228,13 +2235,6 @@
    "id": "M7-05",
    "state": "done",
    "text": "Lock, change themes, arrange windows or ring the desk from your phone, and approve screenshot requests on the desk",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T16:40Z",
-   "id": "M7-04",
-   "state": "done",
-   "text": "Dictate from a paired phone with SayDraft, cancel with Escape and keep recordings out of Downloads",
    "by": "codex"
   }
  ]
