@@ -8684,7 +8684,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T13:39Z",
-   "compared": "2026-12-20T13:38Z",
+   "compared": "2026-12-20T13:39Z",
    "points": [
     4,
     5
@@ -11841,11 +11841,11 @@
    "title": "Close without saving?",
    "sheet": "Windows that other programs open: Apps",
    "note": "Save is the main button, Discard is red and stands apart.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Monsoon. Kate's own Close Document question, drawn by the new Kvantum theme: title bar in surface.sidebar, body in surface.window, buttons 30 tall with corner 6 in surface.raised, no outlines and no blue glow, focus as the 2 px line in the foot. The rest is Kate's: its words in one paragraph, Breeze's warning triangle in place of the tile (the icon theme has no dialog icons; M10-06), and its buttons Cancel, Discard, Save in one row, because Discard has the No role, not Destructive, so no style can stand it apart or make it red. Kate marks this question as risky, so Cancel is its default and is the one filled, in accent.soft: Kvantum gives a default button the same words as every button, so accent.base with accent.on can't be had (01-DECISIONS). The colour points land on the body where the picture has buttons, because Kate's buttons sit higher.",
    "by": "",
    "at": "2026-12-20T13:39Z",
-   "compared": "2026-12-20T13:37Z",
+   "compared": "2026-12-20T13:39Z",
    "points": [
     1,
     5
@@ -11978,7 +11978,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T13:39Z",
-   "compared": "2026-12-20T13:38Z",
+   "compared": "2026-12-20T13:39Z",
    "points": [
     3,
     5
@@ -12189,7 +12189,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T13:39Z",
-   "compared": "2026-12-20T13:37Z",
+   "compared": "2026-12-20T13:39Z",
    "points": [
     2,
     5
@@ -12218,7 +12218,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T13:39Z",
-   "compared": "2026-12-20T13:37Z",
+   "compared": "2026-12-20T13:39Z",
    "points": [
     1,
     5
@@ -12247,7 +12247,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T13:39Z",
-   "compared": "2026-12-20T13:37Z",
+   "compared": "2026-12-20T13:39Z",
    "points": [
     1,
     5
