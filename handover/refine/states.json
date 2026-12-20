@@ -2990,10 +2990,10 @@
    "title": "It did not work",
    "sheet": "Notices and questions: When something is wrong",
    "note": "What happened, then what to do. Never the word error.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The local failure sample matches the two lines and Try again. KDE Connect does not give the desk the remote storage failure reason on a lost reply. Actual retry asks the person to check the phone and choose the file again.",
    "by": "codex",
-   "at": "2026-12-20T21:50Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:50Z",
    "points": [
     2,
