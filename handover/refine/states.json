@@ -6203,10 +6203,10 @@
    "title": "A program, not a document",
    "sheet": "Arrivals: Checking a file",
    "note": "Asks for one look first. It never runs from here.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Program warning, terminal icon, Read it in Kate and Check it agree. The lettering differs at the edges.",
    "by": "codex",
-   "at": "2026-12-20T23:33Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:40Z",
    "points": [
     6,
