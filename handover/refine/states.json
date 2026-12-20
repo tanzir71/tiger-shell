@@ -14775,10 +14775,10 @@
    "have": "The island shows the name, but nothing makes or names one, so everybody has a single \"Desktop 1\"",
    "where": "island main.qml, new areas/workspaces.py over org.kde.KWin.VirtualDesktopManager",
    "prove": "two workspaces keep separate clips after signing in again",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Fresh KWin, Klipper and desktop service session with saved settings and history showed only First workspace text in Home lab and Second workspace text in Client: Delta. Switching, renaming, removing and loadout undo also verified.",
    "by": "codex",
-   "at": "2026-12-20T19:59Z"
+   "at": "2026-12-20T20:00Z"
   },
   {
    "id": "F39",
