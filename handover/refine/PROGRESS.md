@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**119 of 569 finished.** 431 to do, 19 built, not checked, 113 checked, 6 left out.
+**120 of 569 finished.** 431 to do, 18 built, not checked, 114 checked, 6 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
-| M10-13 The recipe page | 16 of 19 | R8.15-17 | - |
+| M10-13 The recipe page | 17 of 19 | R8.16-17 | - |
 | M10-14 The learning path, with real tools | 0 of 9 | - | R7.13, R24.5, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 0 of 6 | - | R27.9-14 |
 | M10-16 Admin prompts that name their job | 0 of 7 | - | R5.12-17, F25 |
@@ -73,6 +73,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R8.12 In Terminal** (2026-12-20, codex): Three of four points agree. The green confirmation replaces the facts for six seconds after a successful Put reply. The file chip contains the absolute checked path.
 - **R8.13 Terminal has a half-typed line** (2026-12-20, codex): All four points agree. The half-typed reply gives the amber warning with Copy and Try again. The command includes the selected full path.
 - **R8.14 Asks for admin** (2026-12-20, codex): All four points agree. The installed local check is rkhunter. Its sudo row explains the need to read protected files, and its facts include the saved report and admin requirement.
+- **R8.15 A very long line** (2026-12-20, codex): Three of four points agree. A long command from the installed certificate card wraps between words with a two-character indent. The service retains the single unwrapped string for copy and placement.
 - **R8.1 A recipe about a file** (2026-12-20, codex): File card has picker, quoted preview, two-column parts, undo and a fixed action footer. Four of eight points agree. Uses the shared 216 sidebar in catalogue order and keeps actions in the foot as the brief requires.
 - **R8.2 No file yet** (2026-12-20, codex): All six points agree. Drop or choose, dimmed file placeholder and disabled actions. The foot explains what is missing.
 - **R8.3 That file is not there** (2026-12-20, codex): All six points agree. The inline amber suggestion offers Use it. No command is prepared until the person accepts a real path. Verified with a misspelled local file.
@@ -108,4 +109,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R26.1 The file is already there** (2026-12-20, codex): KIO shows the themed title, both dates and the rename field. Its own two side-by-side columns, full paths and file-size comparison make the window larger than the stacked example.
 - **R26.2 Delete for good** (2026-12-20, codex): Shift Delete brings up Delete Permanently with all three temporary files and a warning. Dolphin supplies the file list and confirmation checkbox. Both confirmation switches read back as set.
 - **R26.3 A script was opened** (2026-12-20, codex): Dolphin asked about setup.sh before running anything. It offers Launch, Cancel and Open with Kate in its own order with Cancel focused. The script setting reads alwaysAsk.
-- **R26.4 Which app should open it?** (2026-12-20, codex): Opening an unknown file brings up Choose Application with the desk palette and app icons. The KDE chooser lays out its own category grid, filter and default-app checkbox.
