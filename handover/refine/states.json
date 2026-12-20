@@ -9953,10 +9953,10 @@
    "title": "Near the right edge",
    "sheet": "More menus: At the edge of the screen",
    "note": "The second menu opens to the left, still 4 px over and level with its row.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "More Actions opens left of the highlighted row at the right edge. The full capture shows both surfaces. KWin uses a wider list of window commands and controls their placement.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:53Z",
    "points": [
     2,
