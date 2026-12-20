@@ -8,8 +8,10 @@ import "kit" as Kit
 
 Kit.Window {
     id: root
-    readonly property bool pairing: choosing || !current.paired
-    title: pairing ? "Pair a phone" : current.name
+    readonly property var arrivals: tabs.arrivalsPanel
+    property bool arrivalsOnly: false
+    readonly property bool pairing: choosing || (!current.paired && !arrivalsOnly)
+    title: pairing ? "Pair a phone" : current.name || "Arrivals"
     // Aurorae adds a 36 high title, 4 high bottom and 4 on each side.
     width: Math.min((pairing ? 852 : 1072) * Kit.Theme.scale, screen.desktopAvailableWidth - (pairing ? 32 : 72))
     height: Math.min((pairing ? setup.preferredHeight : 620) * Kit.Theme.scale,
@@ -61,8 +63,21 @@ Kit.Window {
         note = ""
         choosing = false
     }
+    function showArrivals() {
+        setup.reset()
+        choosing = false
+        arrivalsOnly = true
+        forgetId = ""
+        showPermissions = false
+        tabs.tab = 0
+        if (!visible) show()
+        else refresh()
+        raise()
+        requestActivate()
+    }
     function pair() {
         setup.reset()
+        arrivalsOnly = false
         pick("")
         choosing = true
         show()
@@ -73,6 +88,7 @@ Kit.Window {
     property bool chooseOnRefresh: false
     function chooseFiles() {
         setup.reset()
+        arrivalsOnly = false
         chooseOnRefresh = true
         choosing = false
         if (visible) refresh()
@@ -124,6 +140,7 @@ Kit.Window {
         if (visible) refresh()
         else {
             ++revision
+            arrivalsOnly = false
             chooseOnRefresh = false
             setup.reset()
             pick("")
@@ -152,7 +169,7 @@ Kit.Window {
     PhoneStatus {
         id: side
         host: root
-        visible: !root.pairing && (!root.compact || root.showPermissions)
+        visible: !!root.current.paired && !root.pairing && (!root.compact || root.showPermissions)
         width: !visible ? 0 : root.compact ? root.width : Math.round(268 * Kit.Theme.scale)
         height: root.height
     }

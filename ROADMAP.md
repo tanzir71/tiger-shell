@@ -196,7 +196,7 @@ The less common moments, and the last look at all of them.
 |---|---|---|
 | M12-01 Pairing | Built | Find phones by Wi-Fi or Bluetooth, compare the code and choose what to share |
 | M12-02 The phone's window | Built | Browse a paired phone’s files, photos, texts and notices, and keep selected copies in Downloads |
-| M12-03 Arrivals | Planned |  |
+| M12-03 Arrivals | Building now |  |
 | M12-04 The private start modes keep their word | Planned |  |
 | M12-05 Watch | Planned |  |
 | M12-06 Connections | Planned |  |

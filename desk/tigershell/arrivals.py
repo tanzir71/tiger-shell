@@ -86,7 +86,7 @@ def decision(rules, row):
     kinds = {"a photo or PDF": ("photo", "pdf"), "a photo": ("photo",), "a PDF": ("pdf",),
              "a screenshot": ("screenshot",), "a file": ("photo", "pdf", "screenshot", "file")}
     for rule in rules:
-        if row["source"] == rule["lands"] and row["kind"] in kinds[rule["when"]]:
+        if rule.get("enabled", True) and row["source"] == rule["lands"] and row["kind"] in kinds[rule["when"]]:
             return rule["do"]
     return "ask me"
 

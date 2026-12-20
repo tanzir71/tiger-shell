@@ -164,6 +164,8 @@ def _row(job):
 def _set(job, status, why=""):
     job.update(status=status, why=why)
     _host.Changed("phonefiles")
+    if job.get("arrival"):
+        _host.Changed("arrivals")
 
 
 async def _check(job):
@@ -257,6 +259,8 @@ def forget(key):
 
 
 def _queue(key, direction, entries, identity, open_here=False):
+    if not entries:
+        raise ControlError("Choose a file first.")
     if len(_jobs) + len(entries) > 256:
         raise ControlError("Finish the current transfers first.")
     for path, stamp in entries:
@@ -265,6 +269,18 @@ def _queue(key, direction, entries, identity, open_here=False):
                         "identity": identity, "status": "waiting", "progress": 0, "open": open_here}
     _changed.set()
     _host.Changed("phonefiles")
+    return token
+
+
+async def queue_arrival(key, path, stamp):
+    """A waiting Arrivals row uses the same delivery and cancellation as a drop."""
+    token = _queue(key, "to", [(path, stamp)], await _identity(key))
+    _jobs[token]["arrival"] = True
+    return token
+
+
+def queued(token):
+    return _jobs.get(token, {}).get("status", "")
 
 
 async def act(action, args):

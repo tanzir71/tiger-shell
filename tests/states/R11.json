@@ -1,0 +1,566 @@
+{
+ "shared": {
+  "window": "tests/states/ArrivalParts.qml",
+  "answers": {
+   "Act phone": {
+    "ok": true
+   },
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "galaxy",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Tanzir’s phone",
+      "links": [
+       "lan",
+       "bluetooth"
+      ],
+      "reachable": true,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": true,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true,
+      "battery": 82,
+      "type": "phone"
+     }
+    ],
+    "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   },
+   "Act phonefiles": {
+    "ok": true,
+    "items": []
+   },
+   "State xray": {
+    "active": false
+   },
+   "State capture": {},
+   "State front": {},
+   "State speech": {},
+   "State arrivals": {
+    "main": "galaxy",
+    "items": [
+     {
+      "id": "first",
+      "name": "Lease agreement.pdf",
+      "sha256": "9f2c41d711111111111111111111111111111111111111111111111111111111",
+      "source": "phone",
+      "kind": "pdf",
+      "origin": "WhatsApp",
+      "size": 2400000,
+      "when": "2026-12-20T17:45:00",
+      "stick": false,
+      "phone": true,
+      "confirmed": false,
+      "canRemove": false,
+      "status": ""
+     },
+     {
+      "id": "firmware",
+      "name": "router-update.bin",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "stick",
+      "kind": "file",
+      "origin": "Browser",
+      "size": 2400000,
+      "when": "2026-12-20T17:30:00",
+      "stick": true,
+      "phone": false,
+      "confirmed": false,
+      "canRemove": false,
+      "status": ""
+     },
+     {
+      "id": "camera",
+      "name": "IMG_2041.jpg",
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "source": "phone",
+      "kind": "photo",
+      "origin": "Camera",
+      "size": 2400000,
+      "when": "2026-12-20T17:12:00",
+      "stick": true,
+      "phone": true,
+      "confirmed": true,
+      "canRemove": true,
+      "status": "both",
+      "checked": "2026-12-20T17:12:00"
+     },
+     {
+      "id": "capture",
+      "name": "Screenshot, network map",
+      "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "source": "stick",
+      "kind": "screenshot",
+      "origin": "Capture",
+      "size": 2400000,
+      "when": "2026-12-20T16:58:00",
+      "stick": true,
+      "phone": false,
+      "confirmed": false,
+      "canRemove": false,
+      "status": ""
+     },
+     {
+      "id": "mail",
+      "name": "Boarding pass.pdf",
+      "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "source": "phone",
+      "kind": "pdf",
+      "origin": "Mail",
+      "size": 2400000,
+      "when": "2026-12-20T15:20:00",
+      "stick": false,
+      "phone": true,
+      "confirmed": false,
+      "canRemove": false,
+      "status": ""
+     }
+    ],
+    "rules": [
+     {
+      "when": "a photo or PDF",
+      "lands": "phone",
+      "do": "keep a copy on the stick"
+     }
+    ],
+    "kinds": [
+     "a photo or PDF",
+     "a photo",
+     "a PDF",
+     "a screenshot",
+     "a file"
+    ],
+    "checked": "2026-12-20T17:31:00",
+    "stripAvailable": true
+   }
+  }
+ },
+ "R11.1": {
+  "window": "phone",
+  "size": [
+   1080,
+   660
+  ]
+ },
+ "R11.2": {
+  "size": [
+   644,
+   76
+  ],
+  "open": "showPart(2)",
+  "wait": 0.5,
+  "answers": {
+   "State arrivals": {
+    "items": [
+     {
+      "id": "firmware",
+      "name": "kali-2026.4.iso",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "stick",
+      "kind": "file",
+      "origin": "Browser",
+      "size": 1200000000,
+      "when": "2026-12-20T17:30:00",
+      "stick": false,
+      "phone": false,
+      "confirmed": false,
+      "canRemove": false,
+      "status": "landing"
+     }
+    ]
+   }
+  }
+ },
+ "R11.3": {
+  "size": [
+   644,
+   76
+  ],
+  "open": "showPart(3)",
+  "wait": 0.5,
+  "answers": {
+   "State arrivals": {
+    "items": [
+     {
+      "id": "first",
+      "name": "Lease agreement.pdf",
+      "sha256": "9f2c41d711111111111111111111111111111111111111111111111111111111",
+      "source": "phone",
+      "kind": "pdf",
+      "origin": "WhatsApp",
+      "size": 2400000,
+      "when": "2026-12-20T17:45:00",
+      "stick": false,
+      "phone": true,
+      "confirmed": false,
+      "canRemove": false,
+      "status": "copying"
+     }
+    ]
+   }
+  }
+ },
+ "R11.4": {
+  "size": [
+   644,
+   76
+  ],
+  "open": "showPart(4)",
+  "wait": 0.5,
+  "answers": {
+   "State arrivals": {
+    "items": [
+     {
+      "id": "camera",
+      "name": "IMG_2041.jpg",
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "source": "phone",
+      "kind": "photo",
+      "origin": "Camera",
+      "size": 2400000,
+      "when": "2026-12-20T17:12:00",
+      "stick": true,
+      "phone": true,
+      "confirmed": true,
+      "canRemove": true,
+      "status": "both",
+      "checked": "2026-12-20T17:12:00"
+     }
+    ]
+   }
+  }
+ },
+ "R11.5": {
+  "size": [
+   644,
+   76
+  ],
+  "open": "showPart(5)",
+  "wait": 0.5,
+  "answers": {
+   "State arrivals": {
+    "items": [
+     {
+      "id": "firmware",
+      "name": "notes.md",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "stick",
+      "kind": "file",
+      "origin": "Browser",
+      "size": 2400000,
+      "when": "2026-12-20T17:30:00",
+      "stick": true,
+      "phone": false,
+      "confirmed": false,
+      "canRemove": false,
+      "status": "changed",
+      "other": "6666666666666666666666666666666666666666666666666666666666666666"
+     }
+    ]
+   }
+  }
+ },
+ "R11.6": {
+  "size": [
+   644,
+   76
+  ],
+  "open": "showPart(6)",
+  "wait": 0.5,
+  "answers": {
+   "State arrivals": {
+    "items": [
+     {
+      "id": "capture",
+      "name": "Screenshot, network map",
+      "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "source": "stick",
+      "kind": "screenshot",
+      "origin": "Capture",
+      "size": 2400000,
+      "when": "2026-12-20T16:58:00",
+      "stick": true,
+      "phone": false,
+      "confirmed": false,
+      "canRemove": false,
+      "status": "waiting"
+     }
+    ]
+   }
+  }
+ },
+ "R11.7": {
+  "size": [
+   644,
+   76
+  ],
+  "open": "showPart(7)",
+  "wait": 0.5,
+  "answers": {
+   "State arrivals": {
+    "items": [
+     {
+      "id": "camera",
+      "name": "draft.docx",
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "source": "phone",
+      "kind": "file",
+      "origin": "Camera",
+      "size": 2400000,
+      "when": "2026-12-20T17:12:00",
+      "stick": false,
+      "phone": true,
+      "confirmed": true,
+      "canRemove": false,
+      "status": "gone",
+      "checked": "2026-12-20T17:12:00",
+      "missing": 1797783600
+     }
+    ]
+   }
+  }
+ },
+ "R11.8": {
+  "size": [
+   644,
+   81
+  ],
+  "open": "showPart(8)",
+  "wait": 0.5,
+  "answers": {
+   "State arrivals": {
+    "items": [
+     {
+      "id": "camera",
+      "name": "IMG_2041.jpg",
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "source": "phone",
+      "kind": "photo",
+      "origin": "Camera",
+      "size": 2400000,
+      "when": "2026-12-20T17:12:00",
+      "stick": true,
+      "phone": true,
+      "confirmed": true,
+      "canRemove": true,
+      "status": "both",
+      "checked": "2026-12-20T17:12:00"
+     }
+    ]
+   }
+  }
+ },
+ "R11.9": {
+  "size": [
+   644,
+   81
+  ],
+  "open": "showPart(9)",
+  "wait": 0.5,
+  "answers": {
+   "State arrivals": {
+    "items": [
+     {
+      "id": "capture",
+      "name": "network-map.png",
+      "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "source": "stick",
+      "kind": "screenshot",
+      "origin": "Capture",
+      "size": 2400000,
+      "when": "2026-12-20T16:58:00",
+      "stick": true,
+      "phone": false,
+      "confirmed": false,
+      "canRemove": false,
+      "status": ""
+     }
+    ]
+   }
+  }
+ },
+ "R11.10": {
+  "size": [
+   644,
+   147
+  ],
+  "open": "showPart(10)",
+  "wait": 0.5,
+  "answers": {
+   "State arrivals": {
+    "items": [
+     {
+      "id": "first",
+      "name": "Lease agreement.pdf",
+      "sha256": "9f2c41d711111111111111111111111111111111111111111111111111111111",
+      "source": "stick",
+      "kind": "pdf",
+      "origin": "WhatsApp",
+      "size": 2400000,
+      "when": "2026-12-20T17:45:00",
+      "stick": true,
+      "phone": false,
+      "confirmed": false,
+      "canRemove": false,
+      "status": "checking"
+     }
+    ]
+   }
+  }
+ },
+ "R11.11": {
+  "size": [
+   644,
+   131
+  ],
+  "open": "showPart(11)",
+  "wait": 0.5,
+  "answers": {
+   "State arrivals": {
+    "items": [
+     {
+      "id": "first",
+      "name": "Lease agreement.pdf",
+      "sha256": "9f2c41d711111111111111111111111111111111111111111111111111111111",
+      "source": "stick",
+      "kind": "pdf",
+      "origin": "WhatsApp",
+      "size": 2400000,
+      "when": "2026-12-20T17:45:00",
+      "stick": true,
+      "phone": false,
+      "confirmed": false,
+      "canRemove": false,
+      "status": "",
+      "scan": "clear",
+      "detail": "17:42"
+     }
+    ]
+   }
+  }
+ },
+ "R11.12": {
+  "size": [
+   644,
+   131
+  ],
+  "open": "showPart(12)",
+  "wait": 0.5,
+  "answers": {
+   "State arrivals": {
+    "items": [
+     {
+      "id": "first",
+      "name": "invoice-scan.exe",
+      "sha256": "9f2c41d711111111111111111111111111111111111111111111111111111111",
+      "source": "stick",
+      "kind": "pdf",
+      "origin": "WhatsApp",
+      "size": 2400000,
+      "when": "2026-12-20T17:45:00",
+      "stick": true,
+      "phone": false,
+      "confirmed": false,
+      "canRemove": false,
+      "status": "",
+      "program": true,
+      "scan": "flagged",
+      "detail": "Win.Trojan.Agent"
+     }
+    ]
+   }
+  }
+ },
+ "R11.13": {
+  "size": [
+   644,
+   131
+  ],
+  "open": "showPart(13)",
+  "wait": 0.5,
+  "answers": {
+   "State arrivals": {
+    "items": [
+     {
+      "id": "first",
+      "name": "setup.sh",
+      "sha256": "9f2c41d711111111111111111111111111111111111111111111111111111111",
+      "source": "stick",
+      "kind": "pdf",
+      "origin": "WhatsApp",
+      "size": 2400000,
+      "when": "2026-12-20T17:45:00",
+      "stick": true,
+      "phone": false,
+      "confirmed": false,
+      "canRemove": false,
+      "status": "",
+      "program": true
+     }
+    ]
+   }
+  }
+ },
+ "R11.14": {
+  "size": [
+   644,
+   112
+  ],
+  "open": "showPart(14)",
+  "wait": 0.5
+ },
+ "R11.15": {
+  "size": [
+   644,
+   148
+  ],
+  "open": "showPart(15)",
+  "wait": 0.5
+ },
+ "R11.16": {
+  "size": [
+   644,
+   192
+  ],
+  "open": "showPart(16)",
+  "wait": 0.5
+ },
+ "R11.17": {
+  "size": [
+   644,
+   184
+  ],
+  "open": "showPart(17)",
+  "wait": 0.5
+ },
+ "R11.18": {
+  "size": [
+   644,
+   200
+  ],
+  "open": "showPart(18)",
+  "wait": 0.5
+ },
+ "R11.19": {
+  "size": [
+   644,
+   185
+  ],
+  "open": "showPart(19)",
+  "wait": 0.5,
+  "theme": "padma"
+ }
+}

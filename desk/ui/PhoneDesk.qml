@@ -15,12 +15,13 @@ Item {
     readonly property bool compact: host.compact
     readonly property var titles: ["Arrivals", "Photos", "Files", "Messages", "Notices"]
     property int tab: 0
+    readonly property var arrivalsPanel: arrivals
     readonly property string area: titles[tab].toLowerCase()
     readonly property bool media: tab === 1 || tab === 2
     readonly property bool offline: !phone.reachable
     readonly property bool disabledFiles: media && !offline && !phone.permissions?.files
     readonly property bool slow: phone.links?.length === 1 && phone.links[0] === "bluetooth"
-    readonly property bool confirming: (arrivals.visible && !!arrivals.confirming) || files.previewing
+    readonly property bool confirming: (arrivals.visible && (!!arrivals.confirming || arrivals.allRules)) || files.previewing
     readonly property bool mayDrop: media && !!phone.permissions?.files && !why
     readonly property string peer: host.visible && phone.paired ? phone.id : ""
     readonly property string contextKey: [peer, area, offline, disabledFiles, phone.permissions?.notices, folder].join("|")
@@ -134,7 +135,7 @@ Item {
     Rectangle {
         id: summary
         width: parent.width
-        visible: view.compact
+        visible: view.compact && !!view.peer
         height: visible ? Math.max(76, info.implicitHeight + 20) : 0
         color: Kit.Theme.surfaceSidebar
         RowLayout {
@@ -186,7 +187,7 @@ Item {
         anchors.leftMargin: view.compact ? 20 : 22
         anchors.rightMargin: view.compact ? 20 : view.width <= 660 ? 22 : 18
         anchors.bottomMargin: view.compact ? 14 : view.width <= 660 ? 18 : 14
-        spacing: 14
+        spacing: view.tab ? 14 : 12
         Item {
             id: head
             Layout.fillWidth: true
@@ -204,7 +205,11 @@ Item {
                         kind: "tab"
                         checked: view.tab === index
                         text: modelData
-                        onClicked: view.tab = index
+                        onClicked: {
+                            if (index && !view.peer) view.host.pair()
+                            else if (view.tab === 0 && index === 0) arrivals.allRules = !arrivals.allRules
+                            else view.tab = index
+                        }
                     }
                 }
             }
@@ -213,7 +218,24 @@ Item {
                 anchors.right: parent.right
                 y: head.wrap ? buttons.height + 4 : Math.round((buttons.height - height) / 2)
                 spacing: 6
-                Kit.Button { visible: !view.tab; text: "Pair a phone"; onClicked: view.host.pair() }
+                RowLayout {
+                    visible: view.tab === 0 && arrivals.total > 0 && !arrivals.allRules
+                    spacing: 6
+                    Kit.Icon { name: "shield-check"; edge: 14; tint: Kit.Theme.stateOk }
+                    Label { text: arrivals.summary }
+                    TapHandler { onTapped: arrivals.allRules = true }
+                }
+                Kit.Button {
+                    visible: !view.tab && !arrivals.total && !arrivals.allRules
+                    text: "Rules"
+                    onClicked: arrivals.allRules = true
+                }
+                Kit.Button {
+                    visible: !view.tab && (arrivals.allRules ? !!view.peer : !view.peer)
+                    text: "Pair a phone"
+                    onClicked: view.host.pair()
+                }
+                Kit.Button { visible: !view.tab && arrivals.allRules; text: "Done"; onClicked: arrivals.allRules = false }
                 Label { visible: view.tab === 4 && view.items.length > 0; text: view.items.length + " on the phone now" }
                 Label { visible: view.tab === 1 && view.chosen.length > 0; text: view.chosen.length + " chosen" }
                 Kit.Button {
@@ -236,9 +258,9 @@ Item {
             wrapMode: Text.Wrap
             color: view.host.failed ? Kit.Theme.stateStop : Kit.Theme.stateOk
         }
-        ArrivalList {
+        Arrivals {
             id: arrivals
-            embedded: true
+            viewModel: view
             visible: view.visible && view.tab === 0
             Layout.fillWidth: true
             Layout.fillHeight: true

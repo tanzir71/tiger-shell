@@ -1,6 +1,7 @@
 """Exercise phone decisions in an isolated home without a phone or a running desk."""
 import asyncio
 import json
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, call
 
@@ -85,6 +86,8 @@ def desk(monkeypatch, tmp_path):
     monkeypatch.setattr(arrivals, "_rows", [])
     monkeypatch.setattr(arrivals, "_roots", {tmp_path})
     monkeypatch.setattr(arrivals, "_offers", {})
+    monkeypatch.setattr(arrivals, "_pending", {})
+    monkeypatch.setattr(arrivals, "_scans", {})
     monkeypatch.setattr(arrivals, "run", Mock(side_effect=AssertionError("No system actions")))
     monkeypatch.setattr(loadout, "RULES", tmp_path / "rules.json")
     return host
@@ -165,6 +168,111 @@ def test_first_matching_rule_wins(desk, row):
     asyncio.run(arrivals._announce(row))
     desk.areas.call.assert_awaited_once_with("phone", "send", {"id": "one", "files": [row["path"]]})
     arrivals.run.assert_not_called()
+
+
+def test_disabled_rules_survive_and_do_not_match(desk, row):
+    first = {"when": "a photo", "lands": "stick", "do": "do nothing", "enabled": False}
+    other = {"when": "a file", "lands": "stick", "do": "keep a copy on the phone"}
+    loadout.write_rules([first, other])
+    assert loadout.read_rules() == [first, other]
+    assert files.decision(loadout.read_rules(), row) == other["do"]
+    with pytest.raises(ControlError):
+        loadout.validate_rules([first | {"enabled": "false"}])
+    with pytest.raises(ControlError):
+        loadout.validate_rules([first] * 11)
+
+
+def test_changed_copy_gets_no_removal_and_keeps_both_fingerprints(desk, row):
+    row["receipt"] = "one"
+    path = Path(row["path"])
+    path.write_bytes(b"changed")
+    asyncio.run(arrivals._finished(path, "", files.identity(path)))
+    public = asyncio.run(arrivals.state())["items"][0]
+    assert public["other"] == row["sha256"] != public["sha256"]
+    assert public["status"] == "changed" and not public["canRemove"]
+    assert "path" not in public and not public["confirmed"]
+    with pytest.raises(ControlError, match="fingerprint"):
+        asyncio.run(arrivals.act("remove", {"id": public["id"], "confirmed": True}))
+    assert path.read_bytes() == b"changed"
+    arrivals.run.assert_not_called()
+
+
+def test_gone_row_lasts_a_day(desk, row):
+    Path(row["path"]).unlink()
+    arrivals._expire(100)
+    assert arrivals._public(row, "one")["status"] == "gone"
+    arrivals._expire(86499)
+    assert row in arrivals._rows
+    arrivals._expire(86500)
+    assert not arrivals._rows
+
+
+def test_never_run_an_arriving_program(desk, row, monkeypatch):
+    path = Path(row["path"])
+    path.write_bytes(b"#!/bin/sh\n")
+    row["stamp"] = files.identity(path)
+    row["sha256"] = files.fingerprint(path, row["stamp"])
+    opener = Mock(return_value=SimpleNamespace(ok=True))
+    monkeypatch.setattr(arrivals, "launch", opener)
+    with pytest.raises(ControlError, match="Kate"):
+        asyncio.run(arrivals.act("open", {"id": row["id"]}))
+    opener.assert_not_called()
+    asyncio.run(arrivals.act("read", {"id": row["id"]}))
+    opener.assert_called_once_with(["kate", "--", str(path)])
+
+
+@pytest.mark.parametrize("code,expected", [(0, "clear"), (1, "flagged"), (2, "failed")])
+def test_check_results_are_bound_to_the_row(desk, row, monkeypatch, code, expected):
+    proc = SimpleNamespace(returncode=code, communicate=AsyncMock(return_value=(b"example: Test.Name FOUND\n", b"")))
+    monkeypatch.setattr(arrivals, "session", AsyncMock(return_value=proc))
+    monkeypatch.setattr(arrivals, "which", lambda name: name)
+    async def run():
+        await arrivals.act("check", {"id": row["id"]})
+        assert arrivals._public(row, "one")["status"] == "checking"
+        await arrivals._scans[row["id"]]
+        assert row["scan"] == expected
+        if code == 1:
+            assert row["detail"] == "Test.Name"
+            with pytest.raises(ControlError, match="closed"):
+                await arrivals.act("open", {"id": row["id"]})
+    asyncio.run(run())
+
+
+def test_cancel_only_the_active_scan(desk, row, monkeypatch):
+    started = asyncio.Event()
+    async def waiting():
+        started.set()
+        await asyncio.Event().wait()
+    proc = SimpleNamespace(returncode=None, communicate=waiting, kill=Mock(), wait=AsyncMock())
+    monkeypatch.setattr(arrivals, "session", AsyncMock(return_value=proc))
+    monkeypatch.setattr(arrivals, "which", lambda name: name)
+    async def run():
+        await arrivals.act("check", {"id": row["id"]})
+        task = arrivals._scans[row["id"]]
+        await started.wait()
+        await arrivals.act("stop", {"id": row["id"]})
+        await task
+        proc.kill.assert_called_once()
+        assert not arrivals._scans and "scan" not in row
+    asyncio.run(run())
+
+
+def test_strip_writes_a_separate_copy_and_never_replaces_it(desk, row, monkeypatch):
+    def clean(argv, timeout):
+        assert argv[0] == "mat2"
+        path = Path(argv[1])
+        path.with_suffix(".cleaned.jpg").write_bytes(b"clean")
+        return SimpleNamespace(ok=True)
+    monkeypatch.setattr(arrivals, "run", clean)
+    monkeypatch.setattr(arrivals, "which", lambda name: name)
+    asyncio.run(arrivals.act("strip", {"id": row["id"]}))
+    path = Path(row["path"])
+    target = path.with_suffix(".cleaned.jpg")
+    assert path.read_bytes() == b"sample" and target.read_bytes() == b"clean"
+    target.write_bytes(b"another copy")
+    with pytest.raises(ControlError, match="already"):
+        asyncio.run(arrivals.act("strip", {"id": row["id"]}))
+    assert target.read_bytes() == b"another copy"
 
 
 def test_away_phone_keeps_its_own_last_report(monkeypatch):

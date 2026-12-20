@@ -46,7 +46,9 @@ def validate_rules(rules):
     used = set()
     for n, rule in enumerate(rules, 1):
         prefix = f"arrivals.rules[{n}]."
-        _only(rule, ("when", "lands", "do"), prefix)
+        _only(rule, ("when", "lands", "do", "enabled"), prefix)
+        if type(rule.get("enabled", True)) is not bool:
+            raise ControlError(f"Use true or false for {prefix}enabled.")
         _choice(prefix + "when", rule.get("when"), KINDS)
         _choice(prefix + "lands", rule.get("lands"), DEVICES)
         copy = "keep a copy on the " + DEVICES[rule["lands"]]
@@ -163,7 +165,8 @@ def _display(table, value):
     if table in ("dock", "workspaces"):
         return ", ".join(value) or "no pinned apps"
     if table == "arrivals":
-        return "; ".join(f"when {r['when']} lands on the {r['lands']}, {r['do']}" for r in value) or "no rules"
+        return "; ".join(("" if r.get("enabled", True) else "off: ") +
+                         f"when {r['when']} lands on the {r['lands']}, {r['do']}" for r in value) or "no rules"
     if table == "learned":
         return f"{value} completed alone"
     return str(value)

@@ -28,7 +28,7 @@ QtObject {
     }
     readonly property ShortcutSettings shortcutSettings: ShortcutSettings {}
     readonly property Phone phone: Phone {}
-    readonly property Arrivals arrivals: Arrivals {}
+    readonly property var arrivals: phone.arrivals
     readonly property Watch watch: Watch {}
     readonly property Stick stick: Stick {}
     readonly property Leave leave: Leave {}
