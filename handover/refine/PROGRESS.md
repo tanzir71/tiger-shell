@@ -2,12 +2,12 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**50 of 569 finished.** 505 to do, 14 built, not checked, 50 checked, 0 left out.
+**51 of 569 finished.** 505 to do, 13 built, not checked, 51 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
-| M10-03 Menus | 10 of 26 | R2.17, R22.1-6, R22.8, R22.13-16, R22.18-19 | R22.7, R22.17 |
+| M10-03 Menus | 11 of 26 | R22.1-6, R22.8, R22.13-16, R22.18-19 | R22.7, R22.17 |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
@@ -69,6 +69,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R2.7 A file, with Open with** (2026-12-20, codex): Dolphin includes Show the command and Send to phone. Open With gives Kate and Other Application for the HTML file. The native Wayland popup leaves a gap despite the 4 px Kvantum overlap setting.
 - **R2.15 Padma** (2026-12-20, codex): Padma now has a light menu, dark type and teal File tab immediately after switching. Dolphin supplies the longer list and icons. The screenshot lacks Rename hover.
 - **R2.16 Jonaki** (2026-12-20, codex): Jonaki uses the green menu and yellow File tab on the same open Dolphin window. Plasma displays the app icons, order and shortcuts. Rename is not hovered in the grab.
+- **R2.17 Neel** (2026-12-20, codex): The same open menu now uses the Neel blue fill and orange active tab. The unhighlighted Rename and extra rows are from the live Files menu.
 - **R2.8 A file is chosen** (2026-12-20, codex): Dolphin with a selected file. Same seven rows, groups, fingerprint selection, two-line explanation and green fact. We ask for comparison with the maker's code without promising authenticity. The apparent extra height is the matching sidebar behind the 520 by 291 panel.
 - **R2.9 No file is chosen** (2026-12-20, codex): With only the folder selected, the file rows are grey, the folder command uses the actual home path and the foot gives the instruction and Needs a file. The lower-right edge overlaps Dolphin's matching fill.
 - **R2.10 A row that changes something** (2026-12-20, codex): Clicked Rename in the live panel. The amber warning and one-file change replace the green fact. The 26 px rows and two link buttons align within a pixel, with Files behind the panel.
@@ -99,4 +100,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R27.22 Jonaki** (2026-12-20, unnamed): Jonaki. Same: clock tile in amber, the two unfinished things as raised rows with their icons and progress, Stay, Leave now in red and Wait, then leave filled. The points that disagree are on button letters.
 - **R27.23 Neel** (2026-12-20, unnamed): Neel. Same: clock tile in amber, the two unfinished things as raised rows with their icons and progress, Stay, Leave now in red and Wait, then leave filled. The points that disagree are on button letters.
 - **R19.10 Names on hover** (2026-12-20, unnamed): Same three tips from the new kit/Tip.qml: 24 high, corner 6, menu fill with a small shadow, Super V caps inside, two lines at most within 220. The Toolbox, recipes, learning path and command boxes use it after 400 ms. Caps sit up to 1 px apart. The bar and dock tips are Plasma's and belong to M10-03.
-- **R19.11 Scrollbars** (2026-12-20, unnamed): Same card and bar from the new kit/ScrollBar.qml: 6 wide, corner 3, 3 from the edge, no track. It shows while the list moves or under the pointer; the gallery holds it on. Every list in desk/ui uses it now, also the three scroll views.
