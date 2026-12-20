@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T21:24Z",
+ "updated": "2026-12-20T21:52Z",
  "milestones": [
   {
    "id": "M0",
@@ -1326,10 +1326,10 @@
      "summary": "One thing that changes is one notice that changes.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "New notices stack under the bar, show transfer progress and let you reply or undo a change in place.",
      "started": "2026-12-20T21:24Z",
-     "finished": "",
+     "finished": "2026-12-20T21:52Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T21:52Z",
+   "id": "M11-15",
+   "state": "done",
+   "text": "New notices stack under the bar, show transfer progress and let you reply or undo a change in place.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T21:23Z",
    "id": "M11-14",
@@ -2228,13 +2235,6 @@
    "id": "M8-06",
    "state": "done",
    "text": "Open Help from the tiger menu to search and read all 32 manual pages without a connection.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:08Z",
-   "id": "M8-05",
-   "state": "done",
-   "text": "Choose a keyboard and theme, set up saving, connect your phone and try a search in the five-step welcome guide.",
    "by": "codex"
   }
  ]
