@@ -6319,10 +6319,10 @@
    "title": "A rule needs a phone",
    "sheet": "Arrivals: Rules",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The unpaired icon, two lines and Pair a phone agree. Software text edges differ.",
    "by": "codex",
-   "at": "2026-12-20T23:34Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:40Z",
    "points": [
     2,
