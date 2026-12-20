@@ -731,10 +731,10 @@
    "title": "Touch nothing",
    "sheet": "The bar: The stick, always in the same place",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Touch nothing fingerprint and drives stay closed hint, adjacent X-ray visible.",
    "by": "codex",
-   "at": "2026-12-20T19:38Z",
+   "at": "2026-12-20T19:42Z",
    "compared": "2026-12-20T19:41Z",
    "points": [
     2,
