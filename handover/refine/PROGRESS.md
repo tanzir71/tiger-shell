@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**220 of 569 finished.** 304 to do, 45 built, not checked, 198 checked, 22 left out.
+**221 of 569 finished.** 304 to do, 44 built, not checked, 199 checked, 22 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
-| M11-08 The bar | 12 of 36 | R1.13-28, R1.37-44 | - |
+| M11-08 The bar | 13 of 36 | R1.14-28, R1.37-44 | - |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
@@ -97,6 +97,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.10 Wired** (2026-12-20, codex): Wired monitor replaces wireless. Simulated tray item with native spacing.
 - **R1.11 Card is listening** (2026-12-20, codex): Amber listening adapter and its USB hint. Other icons in crop from the real tray.
 - **R1.12 VPN on** (2026-12-20, codex): Lock and Work VPN hint. Same colours with native neighbouring tray items.
+- **R1.13 Bluetooth on** (2026-12-20, codex): Bluetooth rune matches on a simulated Plasma tray item. Native hint spacing.
 - **R18.12 An empty folder** (2026-12-20, codex): Folder is empty sits centered on the dark pane, plain Places with no Recent or Remote. Native Dolphin supplies the dimmer words without an illustration and the real folder path stays in the title for X-ray.
 - **R18.14 As the administrator** (2026-12-20, codex): Amber root before the grey directory, blue command, matching 20 px lines and cursor in a real isolated administrator shell. whoami confirmed root, so output has fewer lines. Native caption remains.
 - **R18.15 A command that did not work** (2026-12-20, codex): All four colour points match. A missing demo command returned red 127, the full grey Super / hint and a new prompt after a blank line. The test uses an invented name and Konsole's own title.
@@ -124,4 +125,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R9.6 Empty** (2026-12-20, codex): Same empty message, warning, button and foot. The label is the actual private data location from the contract, and the current app is showing Git.
 - **R9.7 Adding one** (2026-12-20, codex): Two fields, save and cancel, 600 character hint and row fit the reference. Only a recognized command is prefilled to avoid collecting arguments. Names, count, limit and private path use the actual data contract.
 - **R9.8 Removing one, and a line that looks like a password** (2026-12-20, codex): Same in-row removal, amber warning, selection and key cap. Plain text lines are private to the account. There is a bin for masked lines and an Add link so the list can grow to the contracted 200.
-- **R9.9 How it opens** (2026-12-20, codex): Super and slash caps over the bright line. The dock is visible underneath on this desktop. Checked hover in keyboard mode and a real Terminal invocation.
