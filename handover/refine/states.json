@@ -2561,10 +2561,10 @@
    "title": "Nothing copied here yet",
    "sheet": "Popups from the bar: The clipboard, under the island",
    "note": "Two lines. It also says why passwords never show up.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Empty panel, workspace, two lines including Vault privacy and workspace footer. Native inset within two pixels.",
    "by": "codex",
-   "at": "2026-12-20T19:59Z",
+   "at": "2026-12-20T20:00Z",
    "compared": "2026-12-20T19:59Z",
    "points": [
     1,

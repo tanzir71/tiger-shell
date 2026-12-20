@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**253 of 569 finished.** 287 to do, 29 built, not checked, 230 checked, 23 left out.
+**254 of 569 finished.** 287 to do, 28 built, not checked, 231 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
 | M11-08 The bar | 36 of 36 | - | - |
-| M11-09 The island, the clipboard and workspaces | 9 of 17 | R4.11-15, R22.20-21, F38 | - |
+| M11-09 The island, the clipboard and workspaces | 10 of 17 | R4.12-15, R22.20-21, F38 | - |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
@@ -95,6 +95,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.35 Keyboard focus** (2026-12-20, codex): Tab reached the island on the native panel. Blue 2 px line inside the bottom edge. Live wallpaper.
 - **R1.36 No clipboard service** (2026-12-20, codex): Clips off beside the workspace with no spinner. Simulated missing clipboard, native bar height.
 - **R4.10 With clips** (2026-12-20, codex): 480 px black panel, 44 px rows and 12 px mono terminal clips, muted times and Super V. Live Klipper text and pin order, software shadow.
+- **R4.11 Nothing copied here yet** (2026-12-20, codex): Empty panel, workspace, two lines including Vault privacy and workspace footer. Native inset within two pixels.
 - **R1.27 Stick pulled out** (2026-12-20, codex): Red stick out warning with return hint. Native tray spacing.
 - **R1.28 Installed on a computer** (2026-12-20, codex): No stick chip for installed system. Actual wallpaper through panel.
 - **R1.37 Rest** (2026-12-20, codex): X-ray rests on dark fill. Live adjoining tray and wallpaper.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.18 Charging** (2026-12-20, codex): Charging battery green with bolt, simulated item. Plasma places the tip.
 - **R1.20 Screen recording** (2026-12-20, codex): Red recording and 0:42 with stop hint. Simulated capture, other tray items in crop.
 - **R1.21 Something is using the mic** (2026-12-20, codex): Red mic and SayDraft listening hint. Speech fixture, native tray at right.
-- **R1.22 Notices paused** (2026-12-20, codex): Slashed bell and Notices paused after invoking the Plasma quiet shortcut. Tray neighbours vary.
