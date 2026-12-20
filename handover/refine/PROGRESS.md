@@ -2,12 +2,12 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**41 of 569 finished.** 505 to do, 23 built, not checked, 41 checked, 0 left out.
+**42 of 569 finished.** 505 to do, 22 built, not checked, 42 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
-| M10-03 Menus | 1 of 26 | R2.1-7, R2.15-17, R22.1-6, R22.8, R22.13-16, R22.18-19 | R22.7, R22.17 |
+| M10-03 Menus | 2 of 26 | R2.2-7, R2.15-17, R22.1-6, R22.8, R22.13-16, R22.18-19 | R22.7, R22.17 |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
@@ -60,6 +60,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R2.1 The tiger** (2026-12-20, codex): All eight labels, 26 px rows, Lock shortcut and blue Save and eject above Shut down agree. Plasma rounds the outer frame and the software shadow is faint.
 - **R2.8 A file is chosen** (2026-12-20, codex): Dolphin with a selected file. Same seven rows, groups, fingerprint selection, two-line explanation and green fact. We ask for comparison with the maker's code without promising authenticity. The apparent extra height is the matching sidebar behind the 520 by 291 panel.
 - **R2.9 No file is chosen** (2026-12-20, codex): With only the folder selected, the file rows are grey, the folder command uses the actual home path and the foot gives the instruction and Needs a file. The lower-right edge overlaps Dolphin's matching fill.
 - **R2.10 A row that changes something** (2026-12-20, codex): Clicked Rename in the live panel. The amber warning and one-file change replace the green fact. The 26 px rows and two link buttons align within a pixel, with Files behind the panel.
@@ -99,4 +100,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R19.2 Padma** (2026-12-20, unnamed): Padma. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. The points that disagree sit on letters or JPEG edges in the picture (#ffcccb is the red of Delete, #dcfeff ringing beside Change), not on fills. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once.
 - **R19.3 Jonaki** (2026-12-20, unnamed): Jonaki. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. The points that disagree sit on letters or JPEG edges in the picture (#ffcccb is the red of Delete, #dcfeff ringing beside Change), not on fills. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once.
 - **R19.4 Neel** (2026-12-20, unnamed): Neel. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. The points that disagree sit on letters or JPEG edges in the picture (#ffcccb is the red of Delete, #dcfeff ringing beside Change), not on fills. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once.
-- **R19.1 Monsoon** (2026-12-20, unnamed): Monsoon. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once. Letters sit up to 1 px apart, and the gallery's corners show the wallpaper, not the sheet.

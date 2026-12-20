@@ -1150,10 +1150,10 @@
    "title": "The tiger",
    "sheet": "Menus and X-ray: Menus",
    "note": "Save and eject is the safe way out, so it is named first. No Restart here.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "All eight labels, 26 px rows, Lock shortcut and blue Save and eject above Shut down agree. Plasma rounds the outer frame and the software shadow is faint.",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:48Z",
    "points": [
     2,
@@ -1183,7 +1183,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:48Z",
+   "compared": "2026-12-20T14:52Z",
    "points": [
     1,
     2
@@ -1212,7 +1212,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:48Z",
+   "compared": "2026-12-20T14:53Z",
    "points": [
     1,
     1
@@ -1241,7 +1241,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:50Z",
+   "compared": "2026-12-20T14:54Z",
    "points": [
     2,
     2
@@ -1270,7 +1270,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:50Z",
+   "compared": "2026-12-20T14:54Z",
    "points": [
     1,
     1
@@ -1299,7 +1299,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:48Z",
+   "compared": "2026-12-20T14:53Z",
    "points": [
     1,
     1
@@ -1328,7 +1328,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:48Z",
+   "compared": "2026-12-20T14:53Z",
    "points": [
     2,
     3
@@ -1560,9 +1560,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:48Z",
+   "compared": "2026-12-20T14:53Z",
    "points": [
-    0,
+    1,
     2
    ],
    "ours": "tests/parity/refine/R2/R2.15.jpg",
@@ -1589,7 +1589,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:50Z",
+   "compared": "2026-12-20T14:53Z",
    "points": [
     1,
     2
@@ -1618,9 +1618,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:50Z",
+   "compared": "2026-12-20T14:53Z",
    "points": [
-    0,
+    1,
     2
    ],
    "ours": "tests/parity/refine/R2/R2.17.jpg",
@@ -9557,7 +9557,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:48Z",
+   "compared": "2026-12-20T14:52Z",
    "points": [
     1,
     1
@@ -9615,7 +9615,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:48Z",
+   "compared": "2026-12-20T14:52Z",
    "points": [
     1,
     1
@@ -9644,7 +9644,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:49Z",
+   "compared": "2026-12-20T14:53Z",
    "points": [
     1,
     1
@@ -9673,7 +9673,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:49Z",
+   "compared": "2026-12-20T14:53Z",
    "points": [
     1,
     1
@@ -9757,9 +9757,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:48Z",
+   "compared": "2026-12-20T14:52Z",
    "points": [
-    1,
+    2,
     2
    ],
    "ours": "tests/parity/refine/R22/R22.8.jpg",
@@ -9957,7 +9957,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:48Z",
+   "compared": "2026-12-20T14:53Z",
    "points": [
     2,
     3
@@ -9986,7 +9986,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:49Z",
+   "compared": "2026-12-20T14:53Z",
    "points": [
     1,
     3
