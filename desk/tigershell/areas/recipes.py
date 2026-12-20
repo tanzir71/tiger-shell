@@ -68,7 +68,11 @@ async def _current():
                 return None
         if not name or not active.get("Uuid") or not active.get("Id"):
             return None
-        candidates.append((owner, path, active["Uuid"], router, name, active["Id"]))
+        # A lease change also invalidates the previous preview and network permission.
+        config = objects.get(active.get("Ip4Config"), {}).get(net.NM + ".IP4Config", {})
+        addresses = net.properties(config).get("AddressData", [])
+        me = net.properties(addresses[0]).get("address", "") if addresses else ""
+        candidates.append((owner, path, active["Uuid"], router, name, active["Id"], me))
     return candidates[0] if len(candidates) == 1 else None
 
 
@@ -81,7 +85,7 @@ async def _refresh():
     if identity != _identity:
         _identity = identity
         _scope = {"token": uuid4().hex if identity else "", "mine": False,
-                  "name": identity[-1] if identity else "", "interface": identity[-2] if identity else ""}
+                  "name": identity[5] if identity else "", "interface": identity[4] if identity else ""}
         _host.Changed("recipes")
         _host.Changed("find")
         _watch_changed()
@@ -133,7 +137,7 @@ async def act(action, args):
             raise ControlError("The connection changed. Review the network first.")
         if card["group"] == "Practice" and "practice" not in _host.areas.modules:
             raise ControlError("Install the local practice service before using these cards.", 4)
-        line = recipes.prepare(card, args.get("value", ""), _scope["interface"])
+        line = recipes.prepare(card, args.get("value", ""), _scope["interface"], _identity[6] if _identity else "")
         if action == "preview":
             return {"ok": True, "line": line}
         if args.get("line") != line:

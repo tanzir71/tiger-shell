@@ -1,6 +1,7 @@
 id: what-starts-by-itself
 title: What starts by itself?
 group: This computer
+order: 3
 asks: List the system services enabled at startup. Programs that start when you sign in also appear under Autostart in System Settings.
 needs: {}
 command: systemctl list-unit-files --type=service --state=enabled
@@ -10,6 +11,7 @@ parts:
   - ["--state=enabled", Show services set to start automatically.]
 touches: System service settings
 changes: Nothing
+undo: Nothing to undo
 time: A moment
 admin: false
 mine_only: false

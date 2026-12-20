@@ -1,6 +1,7 @@
 id: start-a-practice-site
 title: Start a practice site
 group: Practice
+order: 1
 asks: Start DVWA on this computer. The desk checks the local address and opens the page when it answers.
 needs: {}
 command: desk set practice.start
@@ -9,6 +10,7 @@ parts:
   - [practice.start, Start the local practice service.]
 touches: This computer
 changes: Starts the practice site and opens a browser tab
+undo: Use Stop the practice site, then close the browser tab.
 time: A few seconds
 admin: true
 mine_only: false

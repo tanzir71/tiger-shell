@@ -16,6 +16,74 @@ from tigershell import paths, terminal
 from tigershell.controls import Controls, ControlError
 
 
+def test_recipe_order_and_undo():
+    from tigershell import recipes
+
+    cards = recipes.cards()
+    assert len(cards) == 24
+    assert all(row["undo"].strip() for row in cards.values())
+    for group in recipes.GROUPS:
+        order = [row["order"] for row in cards.values() if row["group"] == group]
+        assert order == list(range(1, len(order) + 1))
+    assert [row["id"] for row in cards.values() if row["group"] == "Practice"] == [
+        "start-a-practice-site", "test-a-form-there", "stop-the-practice-site"]
+    local = cards["check-my-wifi-password"]
+    assert not local["needs"] and not local["mine_only"]
+    assert recipes.prepare(local, "ignored", "") == 'systemd-ask-password "Wi-Fi password" | keepassxc-cli estimate'
+    assert recipes.prepare(cards["strip-hidden-details"], "/tmp/a b", "") == "mat2 '/tmp/a b'"
+
+
+def test_traffic_preview_uses_only_the_current_address(monkeypatch):
+    import asyncio
+    from tigershell import recipes as registry
+    from tigershell.areas import recipes
+
+    def props(**kwargs):
+        return {k: SimpleNamespace(value=v) for k, v in kwargs.items()}
+
+    nm = recipes.net.NM
+    config = props(AddressData=[props(address="192.0.2.10")])
+    objects = {
+        "/active": {nm + ".Connection.Active": props(State=2, Type="802-3-ethernet", Devices=["/dev"],
+                                                     Id="Test", Uuid="abc", Ip4Config="/config")},
+        "/dev": {nm + ".Device": props(Interface="eth0")},
+        "/config": {nm + ".IP4Config": config},
+    }
+
+    async def call(*args):
+        return ("owner",) if args[4] == "GetNameOwner" else (objects,)
+
+    async def unlocked(bus):
+        pass
+
+    monkeypatch.setattr(recipes, "_host", SimpleNamespace(bus=None, Changed=lambda area: None,
+                                                         areas=SimpleNamespace(modules={})))
+    monkeypatch.setattr(recipes, "_scope", dict(recipes._scope))
+    monkeypatch.setattr(recipes, "_identity", None)
+    monkeypatch.setattr(recipes.networks, "system_bus", lambda: SimpleNamespace(connected=True))
+    monkeypatch.setattr(recipes, "_call", call)
+    monkeypatch.setattr(recipes, "require_unlocked", unlocked)
+
+    async def check():
+        network = (await recipes.state())["network"]
+        args = {"id": "watch-my-own-traffic", "value": "192.0.2.99", "token": network["token"]}
+        with pytest.raises(ControlError):
+            await recipes.act("preview", args)
+        await recipes.act("mark", {"token": network["token"], "mine": True})
+        line = (await recipes.act("preview", args))["line"]
+        assert line == "sudo tcpdump -n -c 200 -i eth0 host 192.0.2.10"
+        config.update(props(AddressData=[props(address="192.0.2.11")]))
+        with pytest.raises(ControlError):
+            await recipes.act("put", {**args, "line": line})
+        assert not (await recipes.state())["network"]["mine"]
+        card = registry.cards()[args["id"]]
+        for address in ("", "invalid", "192.0.2.10 or host example", "0.0.0.0", "ff00::1"):
+            with pytest.raises(ControlError):
+                registry.prepare(card, "", "eth0", address)
+
+    asyncio.run(check())
+
+
 def test_kglobalaccel_actions():
     """KGlobalAccel 6.7 ignores NoDisplay entries in its private directory."""
     wanted = json.loads((paths.PLASMA / "config/shortcuts.json").read_text())

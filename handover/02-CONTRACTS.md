@@ -207,19 +207,23 @@ The KWin script `io.github.tanzir71.tigershell.front` sends `Act("front", "chang
 id: map-my-network
 title: Map my network
 group: On my network
+order: 1              # unique within its group
 asks: Read this computer’s routes.
 needs: {interface: Your active network connection}
 command: "ip route show dev {interface}"
 parts: [["ip", "Read network settings"], ["route show", "List the routes"], ["dev {interface}", "Use this connection"]]
 touches: Local routing table
 changes: Nothing
+undo: Nothing to undo
 time: About 3 s
 admin: false
 mine_only: true        # shown only for networks marked as yours
 next: [see-what-a-device-offers]
 ```
 
-Cards explain and place the line. They have no Run button in this version. `needs` is empty or has one key: `file` or `folder` (absolute path), `card` (adapter name), or `interface` (from NetworkManager). `State("recipes")` gives `network` (`token`, `name`, `interface`, `mine`), `groups`, `cards` and `practice`. Only one active wired or Wi-Fi connection can be marked. Its token expires when the connection, access point or desk session changes.
+Cards explain and place the line. They have no Run button in this version. Every card has an `undo` sentence and a positive `order` within its group. A card can request a `file` or `folder` (absolute path), a `card` (adapter name), or no input. For a marked connection, `interface` and the optional `me` (the primary local IPv4 address) come from NetworkManager. The service never accepts either value from the caller.
+
+`State("recipes")` gives `network` (`token`, `name`, `interface`, `mine`), `groups`, `cards` in reading order and `practice`. Only one active wired or Wi-Fi connection can be marked. Its token expires when the connection, local IPv4 address, access point or desk session changes.
 
 `Act("recipes", "mark", {token, mine})` sets permission for the displayed connection. `open` takes `id` and emits `ShowWindow("recipe:ID")`, also used by the launcher action `card`. `preview` takes `id`, `value` and `token` and returns `line`. `copy` and `put` take the same fields and `line`, which must match the recalculated preview. Network cards and links to them are filtered before leaving the service.
 

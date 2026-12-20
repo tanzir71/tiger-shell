@@ -1,6 +1,7 @@
 id: strip-hidden-details
 title: Strip hidden details
 group: Files and evidence
+order: 4
 asks: Make a cleaned copy of a supported file. Inspect it before sharing. Anything visible in the picture or document can still identify you.
 needs: {file: Full path to the file}
 command: mat2 {file}
@@ -9,6 +10,7 @@ parts:
   - ["{file}", Keep the original where it is.]
 touches: File and containing folder
 changes: Writes a cleaned copy beside the original
+undo: Remove the cleaned copy and keep the original file.
 time: Depends on file size
 admin: false
 mine_only: false

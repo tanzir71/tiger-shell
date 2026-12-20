@@ -1,6 +1,7 @@
 id: stop-the-practice-site
 title: Stop the practice site
 group: Practice
+order: 3
 asks: Shut down the practice service when you finish. Closing the browser tab alone leaves the site running.
 needs: {}
 command: desk set practice.stop
@@ -9,6 +10,7 @@ parts:
   - [practice.stop, Shut down the local practice service.]
 touches: This computer
 changes: Stops the practice site
+undo: Use Start a practice site to open it again.
 time: A few seconds
 admin: true
 mine_only: false

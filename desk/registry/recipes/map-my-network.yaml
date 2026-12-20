@@ -1,6 +1,7 @@
 id: map-my-network
 title: Map my network
 group: On my network
+order: 1
 asks: Read this computer’s routes. Look for the local address range and the default route to the router.
 needs: {interface: Your active network connection}
 command: ip route show dev {interface}
@@ -10,6 +11,7 @@ parts:
   - ["dev {interface}", Limit the list to the selected connection.]
 touches: Local routing table
 changes: Nothing
+undo: Nothing to undo
 time: A moment
 admin: false
 mine_only: true

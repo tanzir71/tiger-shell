@@ -1,16 +1,21 @@
 id: watch-my-own-traffic
 title: Watch my own traffic
 group: On my network
-asks: See how much data your computer sends and receives. Press Ctrl and C to stop watching.
-needs: {interface: Your active network connection}
-command: watch -n 2 ip -s link show dev {interface}
+order: 4
+asks: See where this computer sends traffic and what comes back. Press Ctrl+C to stop early. The addresses on screen can be private.
+needs: {interface: Your active network connection, me: This computer’s IPv4 address}
+command: sudo tcpdump -n -c 200 -i {interface} host {me}
 parts:
-  - [watch -n 2, Refresh the display every two seconds.]
-  - [ip -s link show, Read the totals for incoming and outgoing data.]
-  - ["dev {interface}", Show this connection only.]
-touches: Local byte and packet counts
+  - [sudo, Ask for permission to read traffic.]
+  - [tcpdump, Print a summary of each matching packet.]
+  - ["-n", Keep addresses and port numbers as numbers.]
+  - ["-c 200", Stop after 200 packets.]
+  - ["-i {interface}", Listen on the active connection.]
+  - ["host {me}", Only show packets to or from this computer’s IPv4 address.]
+touches: Traffic to and from this computer
 changes: Nothing
-time: Until you stop
-admin: false
+undo: Nothing to undo
+time: Until 200 packets arrive or you stop
+admin: true
 mine_only: true
 next: [who-is-this-computer-talking-to]

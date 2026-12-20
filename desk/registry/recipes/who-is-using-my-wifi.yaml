@@ -1,6 +1,7 @@
 id: who-is-using-my-wifi
 title: Who is using my Wi-Fi?
 group: On my network
+order: 3
 asks: Read the nearby addresses this computer already knows. For a full list of connected devices, check the router’s device list.
 needs: {interface: Your active network connection}
 command: ip neigh show dev {interface}
@@ -9,6 +10,7 @@ parts:
   - ["dev {interface}", Limit the records to this connection.]
 touches: Local address cache
 changes: Nothing
+undo: Nothing to undo
 time: A moment
 admin: false
 mine_only: true

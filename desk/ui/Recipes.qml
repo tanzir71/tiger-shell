@@ -23,8 +23,8 @@ Item {
     property var cards: []
     property var menu: []
     readonly property var card: cards.find(c => c.id === choice)
-    readonly property string field: card ? Object.keys(card.needs)[0] || "" : ""
-    readonly property bool needsInput: !!field && field !== "interface"
+    readonly property string field: card ? Object.keys(card.needs).find(k => k !== "interface" && k !== "me") || "" : ""
+    readonly property bool needsInput: !!field
 
     function back() {
         if (narrow && !choosing) choosing = true
@@ -299,6 +299,11 @@ Item {
                 }
                 Words {
                     text: root.card ? "Changes: " + root.card.changes + " · " + root.card.time : ""
+                    color: Kit.Theme.textSecondary
+                    font.pixelSize: Kit.Theme.label
+                }
+                Words {
+                    text: root.card?.undo || ""
                     color: Kit.Theme.textSecondary
                     font.pixelSize: Kit.Theme.label
                 }

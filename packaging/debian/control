@@ -50,7 +50,8 @@ Description: Colours, type, wallpapers and login artwork for Tiger Shell
 
 Package: tiger-shell-learn
 Architecture: all
-Depends: ${misc:Depends}, tiger-shell-core (= ${binary:Version}), tealdeer, man-db
+Depends: ${misc:Depends}, tiger-shell-core (= ${binary:Version}), tealdeer, man-db,
+ tcpdump, sudo, keepassxc, systemd
 Suggests: kali-linux-labs
 Description: Tiger Shell learning paths and offline command examples
  Includes Toolbox, reference pages and on-demand local practice units.

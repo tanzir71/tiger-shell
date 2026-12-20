@@ -13888,10 +13888,10 @@
    "have": "Counts bytes (ip -s link)",
    "where": "watch-my-own-traffic.yaml",
    "prove": "the line prints packets while a page loads",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-20T16:09Z"
   },
   {
    "id": "F8",
@@ -13930,10 +13930,10 @@
    "have": "Opens KeePassXC",
    "where": "check-my-wifi-password.yaml",
    "prove": "a weak and a strong word give different answers, and neither is in the history",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-20T16:09Z"
   },
   {
    "id": "F11",
@@ -14014,10 +14014,10 @@
    "have": "Cards say what they change, not how to take it back",
    "where": "every recipe, 02-CONTRACTS.md Recipe cards",
    "prove": "check finds an undo in all 24",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-20T16:09Z"
   },
   {
    "id": "F17",

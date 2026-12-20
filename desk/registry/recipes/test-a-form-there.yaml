@@ -1,6 +1,7 @@
 id: test-a-form-there
 title: Test a form there
 group: Practice
+order: 2
 asks: Open a form on the practice site. Leave a required field empty and submit. Look for a useful error beside the field. Try again with sample data.
 needs: {}
 command: desk practice open dvwa
@@ -9,6 +10,7 @@ parts:
   - [dvwa, Choose the practice page on this computer. Use made-up details in the form.]
 touches: The local practice site
 changes: Opens a browser tab
+undo: Close the browser tab when you finish.
 time: A few minutes
 admin: false
 mine_only: false

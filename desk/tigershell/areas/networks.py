@@ -328,8 +328,8 @@ async def watch():
             _dirty.set()
         elif message.member == "PropertiesChanged" and len(message.body) == 3:
             keys = {"Connected", "Paired", "Powered", "Blocked", "ActiveAccessPoint", "ActiveConnections",
-                    "Ssid", "HwAddress", "Unsaved", "Flags", "Alias"}
-            if keys.intersection(message.body[1]):
+                    "Ssid", "HwAddress", "Unsaved", "Flags", "Alias", "Ip4Config", "AddressData"}
+            if keys.intersection(message.body[1]) or keys.intersection(message.body[2]):
                 _dirty.set()
 
     _bus.add_message_handler(changed)

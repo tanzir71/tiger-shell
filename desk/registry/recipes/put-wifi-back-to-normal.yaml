@@ -1,6 +1,7 @@
 id: put-wifi-back-to-normal
 title: Put Wi-Fi back to normal
 group: This computer
+order: 6
 asks: Open Control centre to find the name of a card marked Listening. Check the name carefully before returning it to normal use.
 needs: {card: Wi-Fi card name shown in Control centre}
 command: desk set wifi.normal {card}
@@ -10,6 +11,7 @@ parts:
   - ["{card}", Choose the card to restore. The desk checks its current state.]
 touches: One Wi-Fi card
 changes: Returns the card to normal use
+undo: To listen again, choose the same Wi-Fi card in Control centre.
 time: A few seconds
 admin: true
 mine_only: false

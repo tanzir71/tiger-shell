@@ -1,6 +1,7 @@
 id: bring-back-deleted-files
 title: Bring back deleted files
 group: Files and evidence
+order: 6
 asks: Open a raw disk copy in PhotoRec. Choose a different drive for recovered files. Stop using the original until you have a copy.
 needs: {file: Full path to a raw disk image}
 command: photorec {file}
@@ -9,6 +10,7 @@ parts:
   - ["{file}", Work from the disk image you already made.]
 touches: Disk image and chosen output folder
 changes: Saves recovered copies when you start recovery
+undo: Remove only the recovered copies you no longer need. Keep the source image.
 time: Minutes to hours
 admin: false
 mine_only: false

@@ -1,6 +1,7 @@
 id: what-does-this-photo-say-about-me
 title: What does this photo say about me?
 group: Files and evidence
+order: 3
 asks: Look for location, date, camera and author details before sharing a picture.
 needs: {file: Full path to the photo}
 command: exiftool {file}
@@ -9,6 +10,7 @@ parts:
   - ["{file}", Supply the picture you plan to share.]
 touches: One picture
 changes: Nothing
+undo: Nothing to undo
 time: A moment
 admin: false
 mine_only: false

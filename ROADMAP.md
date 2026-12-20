@@ -158,7 +158,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-09 The tool's own column | Paused | F24 verified in real Konsole and Toolbox. Added a package watcher, temporary and offline warnings, file input, two-choice questions, comparison and retry actions. Checked 15 desktop views. The full set depends on unreviewed offensive examples. The install and comparison trials used local recovery tools and remain open, along with some spacing and action differences. |
 | M10-10 Learn, and what you know | Built | Learn remembers the tools you know, suggests what to try next and carries progress in your loadout. |
 | M10-11 The Toolbox in smaller windows | Built | Toolbox keeps search and navigation within reach in smaller windows and at larger text sizes. |
-| M10-12 Recipes that do what they say | Planned |  |
+| M10-12 Recipes that do what they say | Building now |  |
 | M10-13 The recipe page | Planned |  |
 | M10-14 The learning path, with real tools | Planned |  |
 | M10-15 Before you leave | Planned |  |
