@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**108 of 569 finished.** 432 to do, 29 built, not checked, 103 checked, 5 left out.
+**109 of 569 finished.** 431 to do, 29 built, not checked, 103 checked, 6 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
-| M10-13 The recipe page | 5 of 19 | R8.7-17, R20.6, R24.4 | R8.6 |
+| M10-13 The recipe page | 6 of 19 | R8.7-17, R20.6, R24.4 | - |
 | M10-14 The learning path, with real tools | 0 of 9 | - | R7.13, R24.5, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 0 of 6 | - | R27.9-14 |
 | M10-16 Admin prompts that name their job | 0 of 7 | - | R5.12-17, F25 |
@@ -60,6 +60,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Left out, and why
 
+- **R8.6 Yours, and ready**: The marked network view was exercised with local traffic, but the depicted network mapping recipe is still unavailable under M10-12. Not claiming that command as verified.
 - **R22.3 Terminal**: The shortened Konsole popup shows Copy, Paste, Find and Split View Left-Right. This build exposes New Tab only on the main window, File menu and dock, and has no session action for command lookup. Merging the main XML broke the native popup.
 - **R22.7 An app still sending its menu**: Plasma exports the menu when the app has supplied it. The applet has no loading state to display or capture. M10-03 permits this omission.
 - **R22.17 VS Code and Ingle**: VS Code and Ingle use their own Electron popups and are absent from the desk test image. M10-03 explicitly allows leaving out this comparison.
