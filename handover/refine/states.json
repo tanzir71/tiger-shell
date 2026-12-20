@@ -5408,10 +5408,10 @@
    "title": "The phone said no, or did not answer",
    "sheet": "Phone: Pairing",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Real timer and simulated expired request. Same no-answer row, icon, help and Ask again. Five colour samples agree. Live desk behind it.",
    "by": "codex",
-   "at": "2026-12-20T22:39Z",
+   "at": "2026-12-20T22:48Z",
    "compared": "2026-12-20T22:47Z",
    "points": [
     5,

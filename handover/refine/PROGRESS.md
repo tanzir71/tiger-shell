@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**365 of 569 finished.** 180 to do, 24 built, not checked, 330 checked, 35 left out.
+**366 of 569 finished.** 180 to do, 23 built, not checked, 331 checked, 35 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-15 Notices | 23 of 23 | - | - |
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
 | M11-17 Arranging windows | 8 of 8 | - | - |
-| M12-01 Pairing | 6 of 9 | R10.11-13 | - |
+| M12-01 Pairing | 7 of 9 | R10.11, R10.13 | - |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
@@ -101,6 +101,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R10.5 Looking** (2026-12-20, codex): Pair a phone, three numbered lines, looking status and editable desk name match. Native frame, live wallpaper and lighter software shadow.
 - **R10.6 Nothing after 30 seconds** (2026-12-20, codex): After the real 30 second timer, three questions, answers, Look again and Open the manual in the same places. Antialiasing and software shadow differ.
 - **R10.8 Bluetooth is off, or missing** (2026-12-20, codex): Turn on and the remaining Wi-Fi row match the off state. Also tested missing Bluetooth separately, which removes the group and shows the plain line per the brief. Names vary with discovery.
+- **R10.12 The phone said no, or did not answer** (2026-12-20, codex): Real timer and simulated expired request. Same no-answer row, icon, help and Ask again. Five colour samples agree. Live desk behind it.
 - **R18.20 One** (2026-12-20, codex): Padma, single window fills the work area with its title intact. KWin frame 10,46 1420 by 844. Full desktop saved because the 300 by 176 reference is a diagram. Live captions and panel differ.
 - **R18.21 Two** (2026-12-20, codex): Equal Padma halves, both 705 by 844. KWin reports x 10 and 725 with 10 px between. Diagram omits the native titles.
 - **R18.22 Three** (2026-12-20, codex): Newest app got the entire left half. Right column has two 705 by 417 frames with a 10 gap. Real bar and window titles appear in the full desktop view.
@@ -137,4 +138,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R5.11 Over a film or a full-screen window** (2026-12-20, codex): Same battery warning, words and both colours over a real full-screen Konsole. The background is the live window. Plasma reported Inhibited and kept the ordinary test notice off screen.
 - **R5.21 Padma** (2026-12-20, codex): Same two Padma notices, words, app and warning icons, buttons and spacing. Six of seven samples agree. Software glyph edges and shadow differ.
 - **R5.22 Jonaki** (2026-12-20, codex): Same Jonaki stack, all seven colours, words and button order. Only software edges, shadows and live wallpaper crop differ.
-- **R5.23 Neel** (2026-12-20, codex): Same Neel stack with matching words, icons and neutral buttons. The composited fill over the live wallpaper, shadow and software glyph edges differ.
