@@ -117,6 +117,7 @@ async def bluetooth(bus):
         kind = {"phone": "Phone", "audio-headset": "Headset", "audio-headphones": "Headphones",
                 "input-mouse": "Mouse", "input-keyboard": "Keyboard"}.get(icon, "Bluetooth device")
         rows.append({"id": adapter + "/" + remote, "kind": kind, "path": path,
+                     "charge": properties(interfaces.get(BLUEZ + ".Battery1", {})).get("Percentage"),
                      "name": device.get("Alias") or device.get("Name") or kind,
                      "active": device.get("Connected", False), "powered": host.get("Powered", False)})
     return rows

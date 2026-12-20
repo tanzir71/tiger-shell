@@ -1,0 +1,115 @@
+diff --git a/daemon/desktop_daemon.cpp b/daemon/desktop_daemon.cpp
+--- a/daemon/desktop_daemon.cpp
++++ b/daemon/desktop_daemon.cpp
+@@ -33,6 +33,12 @@
+     QTimer::singleShot(PairingHandler::pairingTimeoutMsec, notification, &KNotification::close);
+-    notification->setIconName(QStringLiteral("dialog-information"));
++    notification->setIconName(QStringLiteral("tiger-phone"));
+     notification->setComponentName(QStringLiteral("kdeconnect"));
+-    notification->setTitle(QStringLiteral("KDE Connect"));
+-    notification->setText(i18n("Pairing request from %1\nKey: %2", device->name().toHtmlEscaped(), device->verificationKey()));
++    const QString code = device->verificationKey();
++    notification->setTitle(i18n("“%1” wants to connect", device->name().toHtmlEscaped()));
++    notification->setText(i18n("Check the phone shows %1 %2.", code.left(4), code.mid(4)));
++    connect(device, &Device::pairStateChanged, notification, [device, notification] {
++        if (!device->isPairRequestedByPeer()) {
++            notification->close();
++        }
++    });
+     QString deviceId = device->id();
+@@ -47,7 +53,14 @@
+ 
+-    KNotificationAction *acceptAction = notification->addAction(i18n("Accept"));
+-    connect(acceptAction, &KNotificationAction::activated, device, &Device::acceptPairing);
+-
+-    KNotificationAction *rejectAction = notification->addAction(i18n("Reject"));
+-    connect(rejectAction, &KNotificationAction::activated, device, &Device::cancelPairing);
++    auto *reject = notification->addAction(i18n("Not mine"));
++    connect(reject, &KNotificationAction::activated, device, [device, code] {
++        if (device->isPairRequestedByPeer() && device->verificationKey() == code) {
++            device->cancelPairing();
++        }
++    });
++    auto *accept = notification->addAction(i18n("It matches"));
++    connect(accept, &KNotificationAction::activated, device, [device, code] {
++        if (code.size() == 8 && device->isPairRequestedByPeer() && device->verificationKey() == code) {
++            device->acceptPairing();
++        }
++    });
+ 
+diff --git a/plugins/telephony/telephonyplugin.cpp b/plugins/telephony/telephonyplugin.cpp
+--- a/plugins/telephony/telephonyplugin.cpp
++++ b/plugins/telephony/telephonyplugin.cpp
+@@ -12,2 +12,3 @@
+ #include <QDebug>
++#include <QProcess>
+ 
+@@ -30,4 +31,4 @@
+         type = QStringLiteral("callReceived");
+-        icon = QStringLiteral("call-start");
+-        content = i18n("Incoming call from %1", contactName);
++        icon = QStringLiteral("tiger-phone");
++        content = i18n("On %1", device()->name().toHtmlEscaped());
+     } else if (event == QLatin1String("missedCall")) {
+@@ -51,3 +52,3 @@
+ 
+-    if (!phoneThumbnail.isEmpty()) {
++    if (event != QLatin1String("ringing") && !phoneThumbnail.isEmpty()) {
+         QPixmap photo;
+@@ -59,3 +60,6 @@
+     m_currentCallNotification->setComponentName(QStringLiteral("kdeconnect"));
+-    m_currentCallNotification->setTitle(device()->name());
++    m_currentCallNotification->clearActions();
++    m_currentCallNotification->setTitle(event == QLatin1String("ringing")
++                                              ? i18n("%1 is calling", contactName.toHtmlEscaped())
++                                              : device()->name().toHtmlEscaped());
+     m_currentCallNotification->setText(content);
+@@ -63,5 +67,9 @@
+     if (event == QLatin1String("ringing")) {
+-        m_currentCallNotification->clearActions();
+-        KNotificationAction *muteAction = m_currentCallNotification->addAction(i18n("Mute Call"));
+-        connect(muteAction, &KNotificationAction::activated, this, &TelephonyPlugin::sendMutePacket);
++        auto *mute = m_currentCallNotification->addAction(i18n("Silence"));
++        connect(mute, &KNotificationAction::activated, this, &TelephonyPlugin::sendMutePacket);
++        auto *reply = m_currentCallNotification->addAction(i18n("Reply with a message"));
++        connect(reply, &KNotificationAction::activated, this, [this] {
++            // Open the composer for this phone. The person chooses and sends the message.
++            QProcess::startDetached(QStringLiteral("/usr/bin/kdeconnect-sms"), {QStringLiteral("--device"), device()->id()});
++        });
+     }
+diff --git a/core/device.h b/core/device.h
+--- a/core/device.h
++++ b/core/device.h
+@@ -130,2 +130,3 @@
+ Q_SIGNALS:
++    Q_SCRIPTABLE void inputRequested();
+     Q_SCRIPTABLE void pluginsChanged();
+diff --git a/core/device.cpp b/core/device.cpp
+--- a/core/device.cpp
++++ b/core/device.cpp
+@@ -8,2 +8,3 @@
+ 
++#include <QElapsedTimer>
+ #include <QSet>
+@@ -54,2 +55,3 @@
+     QSet<QString> m_supportedPlugins;
++    QElapsedTimer m_inputRequest;
+ };
+@@ -392,2 +394,9 @@
+         if (plugins.isEmpty()) {
++            // The disabled plugin must never receive the packet, even if the user later allows input.
++            if (np.type() == QLatin1String("kdeconnect.mousepad.request")
++                && (!d->m_inputRequest.isValid() || d->m_inputRequest.hasExpired(60000))
++                && !isPluginEnabled(QStringLiteral("kdeconnect_mousepad"))) {
++                d->m_inputRequest.start();
++                Q_EMIT inputRequested();
++            }
+             qWarning() << "discarding unsupported packet" << np.type() << "for" << name();
+diff --git a/plugins/share/shareplugin.cpp b/plugins/share/shareplugin.cpp
+--- a/plugins/share/shareplugin.cpp
++++ b/plugins/share/shareplugin.cpp
+@@ -125,3 +125,3 @@
+         const QUrl destination = getFileDestination(filename);
+-        if (destination.isEmpty()) {
++        if (destination.isEmpty() || TigerFiles::outOfSpace(this, destination, np)) {
+             return;

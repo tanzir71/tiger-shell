@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import stat
+from time import monotonic
 
 from dbus_fast import DBusError, Message, MessageType
 
@@ -26,6 +27,8 @@ _lock = asyncio.Lock()
 _dirty = asyncio.Event()
 _outgoing = {}
 _totals = {}
+_input_requests = {}
+_input_notices = {}
 _host = None
 PLUGINS = {"input": "mousepad", "clipboard": "clipboard", "files": "share",
            "notices": "sendnotifications", "microphone": "tigervoice", "ring": "findmyphone",
@@ -282,6 +285,44 @@ async def from_daemon(sender):
     return sender == await _call("/org/freedesktop/DBus", _DBUS, "GetNameOwner", "s", [BUS], destination=_DBUS)
 
 
+async def _input_prompts(data):
+    requests = _input_requests.copy()
+    _input_requests.clear()
+    for key, sender in requests.items():
+        with suppress(ControlError):
+            if not await from_daemon(sender):
+                continue
+            phone = _find(data, key, paired=True, online=True)
+            if phone["permissions"].get("input") is not False:
+                continue
+            for ident, (source, expiry) in list(_input_notices.items()):
+                if source == key or expiry <= monotonic():
+                    del _input_notices[ident]
+            ident = await _host.notice("phone", f"Use {phone['name']} as a trackpad?",
+                                       "It can move the pointer and type here.",
+                                       [{"id": "skip", "title": "Not now"}, {"id": "allow", "title": "Allow"}],
+                                       tag="input:" + key, timeout=15000)
+            _input_notices[ident] = (key, monotonic() + 15)
+
+
+async def _answer_input(args):
+    record = _input_notices.pop(args.get("id"), None)
+    if not record or monotonic() >= record[1]:
+        raise ControlError("That phone request has ended.")
+    if args.get("action") == "skip":
+        return {"ok": True, "message": "Left off."}
+    if args.get("action") != "allow":
+        raise ControlError("Check the phone request.")
+    key = record[0]
+    await require_unlocked(_host.bus)
+    data = await _snapshot()
+    device = _find(data, key, paired=True, online=True)
+    if device["permissions"].get("input") is not False or monotonic() >= record[1]:
+        raise ControlError("Check the trackpad switch in Phone.")
+    message = await _permission(data, {"id": key, "name": "input", "enabled": True})
+    return {"ok": True, "message": message}
+
+
 async def small_message(key, name, data):
     path = await authorized(key, "files")
     if not await _call(path + "/share", DEVICE + ".share", "sendTigerMessage", "say", [name, data]):
@@ -313,6 +354,14 @@ async def _transfer(action, data, args):
     _outgoing[share] = (phone["name"], _totals[share])
     try:
         await _call(share, DEVICE + ".share", "shareUrls", "as", [urls])
+    except ControlError:
+        # A lost response can also mean the phone received the file. Never resend automatically.
+        title = Path(args["files"][0]).name if len(urls) == 1 else "the files"
+        await _host.notice("phone", "Could not confirm sending " + title,
+                           "Check the phone first. If a file is missing, choose it again.",
+                           [{"id": "retry", "title": "Try again"}], icon="tiger-warning",
+                           tag="send:" + phone["id"])
+        raise
     finally:
         _dirty.set()
     if "arrivals" in _host.areas.modules:
@@ -353,6 +402,13 @@ async def _progress():
 
 
 async def act(action, args):
+    if action == "notice" and isinstance(args.get("id"), str):
+        if args.get("action") == "retry":
+            await require_unlocked(_host.bus)
+            _host.ShowWindow("phone.send")
+            return {"ok": True}
+        async with _lock:
+            return await _answer_input(args)
     if action == "list" and not args:
         return {"ok": True, **await state()}
     if action not in ("pair", "accept", "reject", "forget", "main", "permission", "ring", "send", "refresh"):
@@ -386,6 +442,10 @@ async def watch():
     def changed(message):
         if message.message_type != MessageType.SIGNAL:
             return
+        if message.interface == DEVICE and message.member == "inputRequested":
+            key = (message.path or "").rsplit("/", 1)[-1]
+            if _ID.fullmatch(key) and message.path == _path(key) and len(_input_requests) < 32:
+                _input_requests[key] = message.sender
         if ((message.interface == _DBUS and message.member == "NameOwnerChanged" and message.body[:1] == [BUS])
                 or (message.path or "").startswith(ROOT) and message.interface in
                 (DAEMON, DEVICE, DEVICE + ".battery", PROPERTIES)):
@@ -416,6 +476,7 @@ async def watch():
                 with suppress(ControlError, OSError, ValueError):
                     await _first_start()
                     data = await _snapshot()
+                    await _input_prompts(data)
                     if not _remembered() and data["main"]:
                         settings.write_private(_MAIN, data["main"] + "\n")
                     if (paths.STATE / "panels.json").exists():
@@ -428,6 +489,8 @@ async def watch():
             _dock_actions(False)
         _outgoing.clear()
         _totals.clear()
+        _input_requests.clear()
+        _input_notices.clear()
         _host.bus.remove_message_handler(changed)
         for rule in rules:
             with suppress(ControlError):

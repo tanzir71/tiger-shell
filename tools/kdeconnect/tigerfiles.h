@@ -3,6 +3,7 @@
 #include <QBuffer>
 #include <QDBusMessage>
 #include <QRegularExpression>
+#include <QStorageInfo>
 #include <QTimer>
 
 namespace TigerFiles
@@ -24,6 +25,26 @@ inline void arrived(SharePlugin *plugin, const QString &path)
     auto message = signal(plugin, QStringLiteral("FileArrived"));
     message << path;
     QDBusConnection::sessionBus().send(message);
+}
+
+inline bool outOfSpace(SharePlugin *plugin, const QUrl &destination, const NetworkPacket &packet)
+{
+    if (!destination.isLocalFile() || packet.payloadSize() <= 0) {
+        return false;
+    }
+    const QFileInfo target(destination.toLocalFile());
+    const QStorageInfo volume(target.absolutePath());
+    if (!volume.isValid() || !volume.isReady() || volume.bytesAvailable() < 0
+        || volume.bytesAvailable() >= packet.payloadSize()) {
+        return false;
+    }
+    auto message = signal(plugin, QStringLiteral("NotEnoughSpace"));
+    message << target.fileName() << qint64(packet.payloadSize());
+    QDBusConnection::sessionBus().send(message);
+    if (const auto stream = packet.payload()) {
+        stream->close();
+    }
+    return true;
 }
 
 inline void receive(SharePlugin *plugin, const QString &name, const NetworkPacket &packet)

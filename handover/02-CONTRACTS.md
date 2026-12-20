@@ -148,6 +148,10 @@ The Qt host creates each window once in `desk/ui/main.qml`. In a window use `imp
 
 `await host.notice(area, title, text, actions)` returns a notice id. `Notice` carries `{id, area, title, text, actions: [{id, title}]}`. Either notification surface can answer once with `Act("notice", id, {"action": choice})`. The originating area receives `act("notice", {"id": id, "action": choice})`.
 
+Keyword arguments to `notice` include `tag` for replacement, `timeout` in milliseconds (zero waits for a decision), `urgent`, `resident` and `icon`. Replacement keeps the Plasma window and issues a fresh action id. `await host.dismiss(tag)` withdraws it. The clock loads the shared `kit/Notice.qml` in Plasma 6.7's NotificationPopup through `NoticeStack.qml`. Plasma owns the job controls, replies, history, expiry and Quiet. The power widget calls `Act("power","low",{percent, minutes})` once when an unplugged battery falls to 15 percent or lower.
+
+KDE Connect's paired device emits `org.kde.kdeconnect.device.inputRequested()` when the disabled mousepad plugin drops an input request. No input is forwarded or replayed. Allow checks the requesting device and unlocked session again within 15 seconds. A transfer that exceeds the receiving volume's available space sends the targeted `org.kde.kdeconnect.device.share.NotEnoughSpace(s filename, x bytes)` signal to the desk before opening the file. Calls and incoming pairing questions remain in KDE Connect.
+
 ## Search results
 
 ### Toolbox progress

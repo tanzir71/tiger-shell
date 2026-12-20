@@ -26,6 +26,13 @@ PlasmoidItem {
             serverApplet.status = PlasmaCore.Types.HiddenStatus
     }
     onServerAppletChanged: Qt.callLater(hideDuplicate)
+    // Keep Plasma's popup windows, timers, history and inhibition. If its
+    // private applet module changes, only this optional styling falls back.
+    Loader {
+        active: !!root.serverApplet
+        property var bridge: desk
+        source: "NoticeStack.qml"
+    }
     Connections {
         target: root.serverApplet
         function onStatusChanged() { Qt.callLater(root.hideDuplicate) }

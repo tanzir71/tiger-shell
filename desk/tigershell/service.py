@@ -4,7 +4,7 @@ import json
 import logging
 from uuid import uuid4
 
-from dbus_fast import DBusError, Message, MessageType
+from dbus_fast import DBusError, Message, MessageType, Variant
 from dbus_fast.service import ServiceInterface, method, signal
 
 from .areas import Areas
@@ -36,6 +36,8 @@ class Desk(ServiceInterface):
         self.notifications = None
         self.notice_actions = {}
         self.notification_ids = {}
+        self.notice_tags = {}
+        self.notice_lock = asyncio.Lock()
         self.pending = set()
         self.kwin = None
         self.states = from_environment()
@@ -263,6 +265,9 @@ class Desk(ServiceInterface):
                 del self.notification_ids[number]
 
     def _closed(self, number, reason):
+        for tag, current in list(self.notice_tags.items()):
+            if current == number:
+                del self.notice_tags[tag]
         key = self.notification_ids.pop(number, None)
         if key:
             self._discard(key)
@@ -284,14 +289,38 @@ class Desk(ServiceInterface):
             log.warning("Notification action failed: %s", error)
 
     def _forget_notifications(self):
+        self.notice_tags.clear()
+        self.notification_ids.clear()
         if self.notifications:
             self.notifications.off_action_invoked(self._clicked)
             self.notifications.off_notification_closed(self._closed)
             self.notifications = None
 
-    async def notice(self, area, title, text, actions=()):
-        """Send one notice through both channels, sharing single-use action identifiers."""
+    async def dismiss(self, tag):
+        async with self.notice_lock:
+            number = self.notice_tags.get(tag)
+            if number is None:
+                return
+            self._closed(number, 3)
+            try:
+                await asyncio.wait_for(self.notifications.call_close_notification(number), 3)
+            except (DBusError, OSError, EOFError):
+                self._forget_notifications()
+
+    async def notice(self, area, title, text, actions=(), *, tag="", icon="", timeout=6000,
+                     urgent=False, resident=False):
+        """Replace a tagged event in Plasma, issuing a fresh single-use action id each time."""
+        async with self.notice_lock:
+            return await self._notify(area, title, text, actions, tag, icon, timeout, urgent, resident)
+
+    async def _notify(self, area, title, text, actions, tag, icon, timeout, urgent, resident):
         key = uuid4().hex
+        previous = self.notice_tags.get(tag, 0)
+        if previous in self.notification_ids:
+            self._discard(self.notification_ids[previous])
+        icon = icon or {"arrivals": "org.kde.dolphin", "devices": "tiger-watch", "phone": "tiger-phone",
+                        "networks": "tiger-warning", "tools": "tiger-toolbox",
+                        "speech": "tiger-saydraft"}.get(area, "tiger-shell")
         buttons = [{"id": a["id"], "title": a["title"]} for a in actions]
         if buttons:
             while len(self.notice_actions) >= 128:
@@ -309,7 +338,13 @@ class Desk(ServiceInterface):
                         self.notifications.on_action_invoked(self._clicked)
                         self.notifications.on_notification_closed(self._closed)
                 flat = [field for button in buttons for field in (button["id"], button["title"])]
-                number = await self.notifications.call_notify("Tiger Shell", 0, "", title, text, flat, {}, -1)
+                hints = {"urgency": Variant("y", 2 if urgent else 1), "resident": Variant("b", resident)}
+                number = await self.notifications.call_notify("Tiger Shell", previous, icon, title, text,
+                                                               flat, hints, timeout)
+                if tag:
+                    while len(self.notice_tags) >= 128 and tag not in self.notice_tags:
+                        self.notice_tags.pop(next(iter(self.notice_tags)))
+                    self.notice_tags[tag] = number
                 if key in self.notice_actions:
                     self.notification_ids[number] = key
         except Exception:

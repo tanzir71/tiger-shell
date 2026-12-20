@@ -12,6 +12,14 @@ PlasmoidItem {
     toolTipMainText: "Battery " + battery.percent + "%"
     toolTipSubText: estimate
     Charge { id: battery }
+    // A single alert on crossing the threshold, including during a film.
+    readonly property bool low: battery.available && !battery.pluggedIn && battery.percent >= 0 && battery.percent <= 15
+    Timer {
+        running: root.low
+        interval: 1500
+        onTriggered: desk.act("power", "low", {percent: battery.percent,
+            minutes: Math.max(0, Math.round(battery.remaining / 60000))}, () => {})
+    }
     property var info: ({profiles: [], selected: "", awake: false})
     readonly property var bridge: desk
     property string error: ""

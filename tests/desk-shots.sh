@@ -19,7 +19,7 @@ if (( EUID == 0 )); then
     printf '%s\n' '#!/bin/bash' 'cd /src/desk' 'exec /usr/bin/python3 -Es -m tigershell.cli "$@"' > /usr/bin/desk
     chmod 755 /usr/bin/desk
     cp -r plasma/tigershell /usr/share/plasma/
-    install -Dm0644 ui/kit/ActionMenu.qml -t /usr/share/plasma/tigershell
+    install -Dm0644 ui/kit/ActionMenu.qml ui/kit/Notice.qml -t /usr/share/plasma/tigershell
     for widget in plasma/plasmoids/*; do
         cp -r "$widget" "/usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.${widget##*/}"
     done

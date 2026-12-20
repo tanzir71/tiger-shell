@@ -1,16 +1,20 @@
 """Report the writable filesystem used by this session, including a live overlay."""
 import asyncio
+import json
 import os
 from pathlib import Path
 import re
 import shutil
 
 from ..controls import ControlError
+from ..portal import require_unlocked
+from ..run import launch, run
 from ..stick import format_size, space_used, usage
 
 _host = None
 _medium = None
 _blocks = Path("/sys/dev/block")
+_media = {}
 
 
 def bind(host):
@@ -80,7 +84,86 @@ def state():
             **space, "mode": mode, "label": label, "text": f"{label}. {space['usage']}."}
 
 
+def _drive(device):
+    """Describe only the newly attached, unmounted USB filesystem. Never probe its files."""
+    if (device.get("ID_BUS") != "usb" or device.get("ID_FS_USAGE") != "filesystem"
+            or not re.fullmatch(r"/dev/[a-zA-Z0-9_-]+", device.device_node or "")):
+        return None
+    parent = device.find_parent("block", "disk") or device
+    model = device.get("ID_FS_LABEL") or device.get("ID_MODEL") or "USB drive"
+    model = "".join(c for c in model if c.isprintable()).replace("_", " ").strip()[:48] or "USB drive"
+    return (device.device_node, parent.attributes.asstring("diskseq"), device.get("ID_FS_UUID"),
+            device.get("ID_FS_TYPE"), model, int(device.attributes.asstring("size")) * 512)
+
+
+def _mounted(node):
+    result = run(["findmnt", "--json", "--source", node, "--output", "TARGET,OPTIONS"], timeout=3)
+    if result.code == 1:
+        return None
+    if not result.ok:
+        raise ControlError("Check the drive in Files.")
+    return json.loads(result.output)["filesystems"][0]
+
+
+async def _plugged(device):
+    drive = _drive(device)
+    if not drive or await asyncio.to_thread(_mounted, drive[0]):
+        return
+    node, _, _, _, label, size = drive
+    locked = (await asyncio.to_thread(state))["mode"] == "Touch nothing"
+    message = "Found, not opened." if locked else "Plugged in. Nothing on it was opened."
+    actions = [] if locked else [{"id": "open", "title": "Open"}]
+    actions.append({"id": "read", "title": "Look, change nothing"})
+    ident = await _host.notice("stick", f"{label}, {format_size(size)}", message, actions,
+                               tag="drive:" + node, icon="tiger-usb")
+    while len(_media) >= 32:
+        _media.pop(next(iter(_media)))
+    _media[ident] = drive
+
+
+def _open_drive(drive, readonly):
+    import pyudev
+
+    node, _, _, kind, _, _ = drive
+    # Device names can be reused immediately. Bind a click to this disk sequence and filesystem.
+    def check():
+        try:
+            current = _drive(pyudev.Devices.from_device_file(pyudev.Context(), node))
+        except pyudev.DeviceNotFoundError as exc:
+            raise ControlError("The drive is no longer connected.") from exc
+        if current != drive:
+            raise ControlError("The drive changed. Choose it in Files.")
+
+    check()
+    mount = _mounted(node)
+    if not mount:
+        command = ["udisksctl", "mount", "--block-device", node]
+        if readonly:
+            opts = {"ext3": ",noload", "ext4": ",noload", "xfs": ",norecovery", "btrfs": ",nologreplay"}
+            command.extend(["--options", "ro,nosuid,nodev,noexec" + opts.get(kind, "")])
+        if not run(command, timeout=30).ok:
+            raise ControlError("Could not open that drive. Check its format and permissions.")
+        check()
+        mount = _mounted(node)
+    if not mount or (readonly and "ro" not in mount["options"].split(",")):
+        raise ControlError("Could not open a read-only view of this drive.")
+    target = Path(mount["target"])
+    if not target.is_absolute() or not launch(["dolphin", target.as_uri()]).ok:
+        raise ControlError("Open the drive in Files.")
+
+
 async def act(action, args):
+    if action == "notice" and isinstance(args.get("id"), str):
+        drive = _media.pop(args["id"], None)
+        if not drive or args.get("action") not in ("read", "open"):
+            raise ControlError("Choose the drive again.")
+        try:
+            await require_unlocked(_host.bus)
+            await asyncio.to_thread(_open_drive, drive, args["action"] == "read")
+            return {"ok": True}
+        except (OSError, LookupError, ValueError, TypeError, ControlError) as exc:
+            await _host.notice("stick", "Could not open the drive", "Check the drive in Files.", icon="tiger-warning")
+            raise ControlError("Check the drive in Files.") from exc
     if args:
         raise ControlError("Review the stick in its own window.")
     if action == "usage":
@@ -104,13 +187,29 @@ async def watch():
     except (ImportError, OSError):
         await asyncio.Future()
     loop = asyncio.get_running_loop()
+    changes = asyncio.Queue(maxsize=32)
 
     def changed():
-        if monitor.poll(timeout=0) is not None and _medium is not None:
+        device = monitor.poll(timeout=0)
+        if device is not None and _medium is not None:
             _host.Changed("stick")
+        if device is not None and device.action in ("add", "remove") and not changes.full():
+            changes.put_nowait(device)
 
     loop.add_reader(monitor.fileno(), changed)
     try:
-        await asyncio.Future()
+        while True:
+            device = await changes.get()
+            try:
+                if device.action == "add":
+                    await _plugged(device)
+                elif device.device_node:
+                    for key, drive in list(_media.items()):
+                        if drive[0] == device.device_node:
+                            del _media[key]
+                            await _host.dismiss("drive:" + device.device_node)
+            except (ControlError, OSError, LookupError, ValueError, TypeError):
+                continue
     finally:
+        _media.clear()
         loop.remove_reader(monitor.fileno())

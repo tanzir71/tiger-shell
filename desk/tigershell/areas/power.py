@@ -46,6 +46,14 @@ async def _release():
 
 
 async def act(action, args):
+    if action == "low" and set(args) == {"percent", "minutes"}:
+        percent, minutes = args["percent"], args["minutes"]
+        if type(percent) is not int or not 0 <= percent <= 15 or type(minutes) is not int or minutes < 0:
+            raise ControlError("Check the battery level.")
+        estimate = f"About {minutes} minute{'s' if minutes != 1 else ''} left. " if minutes else ""
+        await _host.notice("power", f"Battery at {percent}%", estimate + "Plug in or save your work.",
+                           tag="battery", icon="tiger-battery-low", urgent=True)
+        return {"ok": True}
     try:
         return await _change(action, args)
     except (TimeoutError, OSError, EOFError) as exc:

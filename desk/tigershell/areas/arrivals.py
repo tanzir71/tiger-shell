@@ -18,7 +18,8 @@ from .. import arrivals as files, loadout, paths, settings
 from ..controls import ControlError
 from ..portal import require_unlocked
 from ..run import arguments, launch, run
-from . import phone
+from ..stick import format_size
+from . import phone, stick
 
 INDEX = paths.STATE / "arrivals.json"
 _SHARE = phone.DEVICE + ".share"
@@ -26,6 +27,7 @@ _DEVICE = re.compile(phone.ROOT + r"/devices/([A-Za-z0-9_]{1,64})/share")
 _lock = asyncio.Lock()
 _roots = set()
 _notices = {}
+_space_notice = None
 _offers = {}
 _rows = []
 _last = 0
@@ -201,7 +203,14 @@ async def _action(row, action, main):
 
 
 async def act(action, args):
+    global _space_notice
     notice = action == "notice"
+    if notice and _space_notice and args.get("id") == _space_notice:
+        _space_notice = None
+        if args.get("action") == "room":
+            await require_unlocked(_host.bus)
+            _host.ShowWindow("stick")
+        return {"ok": True}
     try:
         if action == "rules":
             await require_unlocked(_host.bus)
@@ -225,12 +234,14 @@ async def act(action, args):
         async with _lock:
             message = await _action(_row(key), action, main)
         if notice and action != "show":
-            await _host.notice("arrivals", "File check" if action == "check" else "Arrivals", message)
+            await _host.notice("arrivals", "File check" if action == "check" else "Arrivals", escape(message),
+                               tag="arrival:" + key, timeout=4000, icon="tiger-check")
         return {"ok": True, "message": message}
     except (ControlError, ValueError, OSError, TypeError, RecursionError) as error:
         problem = error if isinstance(error, ControlError) else ControlError("Check the folder and file permissions.", 1)
-        if notice:
-            await _host.notice("arrivals", "Check the file", str(problem))
+        if notice and isinstance(args.get("id"), str):
+            await _host.notice("arrivals", "Check the file", escape(str(problem)),
+                               tag="arrival:" + key, icon="tiger-warning")
         raise problem
 
 
@@ -250,11 +261,13 @@ async def _announce(row):
             pass
     if row["source"] == "stick":
         title = "Landed on the stick"
-        choices = [("send", "Send to phone"), ("open", "Open"), ("check", "Check it")]
+        choices = [("send", "Send to phone"), ("check", "Check it")]
     else:
         title = "Received from the phone" if row["path"] else "Landed on the phone"
         choices = ([("open", "Open")] if row["path"] else []) + [("keep", "Keep on both"), ("show", "Show")]
-    key = await _host.notice("arrivals", title, escape(row["name"]), [{"id": i, "title": t} for i, t in choices])
+    detail = escape(row["name"]) + ", " + format_size(row["size"])
+    key = await _host.notice("arrivals", title, detail, [{"id": i, "title": t} for i, t in choices],
+                             tag="arrival:" + row["id"], resident=row["source"] == "stick")
     while len(_notices) >= 128:
         _notices.pop(next(iter(_notices)))
     _notices[key] = (row["id"], main, [i for i, _ in choices])
@@ -273,6 +286,17 @@ async def _finished(path, peer, stamp):
             with suppress(ControlError):
                 await _message(peer, "receipt", row)
         await _announce(row)
+
+
+async def _no_space(name, size):
+    global _space_notice
+    if not files.normal(name) or size <= 0:
+        return
+    live = (await asyncio.to_thread(stick.state))["live"]
+    _space_notice = await _host.notice("arrivals", "The stick is full" if live else "The drive is full",
+                                       f"{escape(name)} was not saved. It needs {format_size(size)}.",
+                                       [{"id": "room", "title": "Make room"}, {"id": "later", "title": "Not now"}],
+                                       tag="storage-full", icon="tiger-warning", urgent=True, timeout=0)
 
 
 async def _incoming(peer, packet):
@@ -331,7 +355,8 @@ async def watch():
 
     def signal(message):
         if (message.message_type == MessageType.SIGNAL and message.interface == _SHARE
-                and (message.member, message.signature) in (("TigerMessage", "say"), ("FileArrived", "s"))
+                and (message.member, message.signature) in (("TigerMessage", "say"), ("FileArrived", "s"),
+                                                            ("NotEnoughSpace", "sx"))
                 and _DEVICE.fullmatch(message.path or "") and not queue.full()):
             queue.put_nowait(message)
 
@@ -345,6 +370,8 @@ async def watch():
                 await phone.authorized(peer, "files")
                 if message.member == "TigerMessage":
                     await _incoming(peer, files.parse(*message.body))
+                elif message.member == "NotEnoughSpace":
+                    await _no_space(*message.body)
                 else:
                     path = Path(message.body[0])
                     if path.parent not in _roots:

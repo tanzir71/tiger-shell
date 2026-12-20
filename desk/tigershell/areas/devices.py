@@ -154,9 +154,9 @@ async def _update(token, line, check, baseline):
     if not new or baseline:
         return
     label = current["name"] or current["maker"]
-    line = f"{label}, {address}." if label else f"{address}."
-    buttons = [{"id": "name", "title": "I know it"}, {"id": "look", "title": "Look closer"},
-               {"id": "skip", "title": "Not now"}]
+    line = (f"Calls itself {label}." if current["name"] else f"{label or address}.")
+    line += f" First seen {stamp[11:16]}."
+    buttons = [{"id": "name", "title": "I know it"}, {"id": "look", "title": "Look closer"}]
     key = await _host.notice("devices", "A new device joined " + _clean(_scope["name"]),
                              escape(line + (" " + _PRIVATE if private else "")), buttons)
     while len(_notices) >= 128:

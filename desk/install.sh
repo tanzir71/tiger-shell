@@ -58,7 +58,7 @@ apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-t
     qml6-module-org-kde-bluezqt power-profiles-daemon \
     kde-spectacle tesseract-ocr tesseract-ocr-eng tesseract-ocr-ben xdg-utils xdg-user-dirs \
     tealdeer man-db iproute2 kdeconnect libglib2.0-bin sound-theme-freedesktop ieee-data avahi-daemon arp-scan \
-    cryptsetup-bin fdisk util-linux e2fsprogs udev fcitx5 fcitx5-m17n m17n-db qt-style-kvantum
+    cryptsetup-bin fdisk util-linux e2fsprogs udev udisks2 fcitx5 fcitx5-m17n m17n-db qt-style-kvantum
 
 install -d "$lib" "$share" "$units"
 /usr/bin/python3 -I fetch_tldr.py "$share/tldr"
@@ -104,7 +104,7 @@ install -D -m 0644 sddm/tiger-shell.conf /etc/sddm.conf.d/tiger-shell.conf
 copy_tree plymouth/tiger-shell /usr/share/plymouth/themes/tiger-shell
 install -m 0644 ../docs/assets/brand/tiger-shell-128.png /usr/share/plymouth/themes/tiger-shell/tiger-shell.png
 copy_tree plasma/tigershell /usr/share/plasma/tigershell
-install -Dm0644 ui/kit/ActionMenu.qml -t /usr/share/plasma/tigershell
+install -Dm0644 ui/kit/ActionMenu.qml ui/kit/Notice.qml -t /usr/share/plasma/tigershell
 for widget in plasma/plasmoids/*; do
     copy_tree "$widget" "/usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.${widget##*/}"
 done

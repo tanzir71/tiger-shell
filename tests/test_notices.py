@@ -1,0 +1,134 @@
+"""Notice actions use only disposable doubles, never hardware or user data."""
+import asyncio
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
+
+import pytest
+
+from tigershell.areas import arrivals, networks, phone, power, stick
+from tigershell.controls import ControlError
+from tigershell.run import Result
+from tigershell.service import Desk
+
+
+def test_replace_retires_previous_actions_and_close_forgets_id():
+    async def check():
+        desk = Desk(Mock())
+        desk.notifications = Mock(call_notify=AsyncMock(return_value=19), call_close_notification=AsyncMock())
+        desk.areas.call = AsyncMock(return_value={"ok": True})
+        actions = [{"id": "skip", "title": "Not now"}]
+        first = await desk.notice("networks", "Compare", "Check", actions, tag="one", timeout=0,
+                                  urgent=True, resident=True)
+        second = await desk.notice("networks", "Changed", "Again", actions, tag="one")
+        calls = [c.args for c in desk.notifications.call_notify.call_args_list]
+        assert [c[1] for c in calls] == [0, 19]
+        assert calls[0][6]["urgency"].value == 2 and calls[0][7] == 0
+        assert calls[0][6]["resident"].value
+        assert first != second
+        with pytest.raises(ControlError):
+            await desk.act("notice", first, {"action": "skip"})
+        desk._clicked(19, "skip")
+        desk._clicked(19, "skip")
+        await asyncio.gather(*desk.pending)
+        desk.areas.call.assert_awaited_once_with("networks", "notice", {"id": second, "action": "skip"})
+        await desk.notice("networks", "Done", "Result", tag="one", timeout=4000)
+        assert desk.notifications.call_notify.call_args.args[1] == 19
+        await desk.dismiss("one")
+        desk.notifications.call_close_notification.assert_awaited_once_with(19)
+        assert not desk.notice_actions and not desk.notification_ids and not desk.notice_tags
+
+    asyncio.run(check())
+
+
+@pytest.fixture
+def host(monkeypatch):
+    host = SimpleNamespace(bus=Mock(), notice=AsyncMock(return_value="issued"), ShowWindow=Mock())
+    for area in (phone, power, arrivals, stick, networks):
+        monkeypatch.setattr(area, "_host", host, raising=False)
+    monkeypatch.setattr(phone, "_input_requests", {"one": ":1.3"})
+    monkeypatch.setattr(phone, "_input_notices", {})
+    monkeypatch.setattr(phone, "require_unlocked", AsyncMock())
+    monkeypatch.setattr(phone, "_permission", AsyncMock(return_value="Saved"))
+    return host
+
+
+@pytest.mark.parametrize("owner,paired,enabled", [(False, True, False), (True, False, False), (True, True, True),
+                                                (True, True, False)])
+def test_trackpad_prompt_only_for_a_live_disabled_plugin(host, monkeypatch, owner, paired, enabled):
+    data = {"devices": [{"name": "Test phone", "id": "one", "paired": paired, "reachable": True,
+                         "permissions": {"input": enabled}}]}
+    monkeypatch.setattr(phone, "from_daemon", AsyncMock(return_value=owner))
+    monkeypatch.setattr(phone, "_snapshot", AsyncMock(return_value=data))
+    asyncio.run(phone._input_prompts(data))
+    phone._permission.assert_not_awaited()
+    if not (owner and paired and not enabled):
+        host.notice.assert_not_awaited()
+        return
+    assert [b["title"] for b in host.notice.call_args.args[3]] == ["Not now", "Allow"]
+    request = {"id": "issued", "action": "allow"}
+    asyncio.run(phone.act("notice", request))
+    phone.require_unlocked.assert_awaited_once_with(host.bus)
+    phone._permission.assert_awaited_once_with(data, {"id": "one", "name": "input", "enabled": True})
+    with pytest.raises(ControlError):
+        asyncio.run(phone.act("notice", request))
+
+
+def test_stale_input_choice_cannot_enable_trackpad(host, monkeypatch):
+    phone._input_notices["expired"] = ("one", 0)
+    with pytest.raises(ControlError):
+        asyncio.run(phone.act("notice", {"id": "expired", "action": "allow"}))
+    phone._permission.assert_not_awaited()
+
+
+def test_drive_insertion_never_mounts_or_opens(host, monkeypatch):
+    monkeypatch.setattr(stick, "_media", {})
+    monkeypatch.setattr(stick, "_drive", lambda device: ("/dev/test", "9", "uuid", "ext4", "Demo", 32000000000))
+    monkeypatch.setattr(stick, "_mounted", lambda node: None)
+    monkeypatch.setattr(stick, "state", lambda: {"mode": "Touch nothing"})
+    monkeypatch.setattr(stick, "run", Mock(side_effect=AssertionError("must not mount")))
+    monkeypatch.setattr(stick, "launch", Mock(side_effect=AssertionError("must not open")))
+    asyncio.run(stick._plugged(None))
+    _, title, text, buttons = host.notice.call_args.args
+    assert (title, text) == ("Demo, 32 GB", "Found, not opened.")
+    assert [b["id"] for b in buttons] == ["read"]
+
+
+def test_readonly_drive_refuses_reuse_and_writable_mount(host, monkeypatch):
+    import pyudev
+    drive = ("/dev/test", "9", "uuid", "ext4", "Demo", 32000000000)
+    monkeypatch.setattr(pyudev.Devices, "from_device_file", Mock(return_value=None))
+    monkeypatch.setattr(stick, "_drive", lambda device: None)
+    monkeypatch.setattr(stick, "run", Mock(return_value=Result(0, "", "")))
+    monkeypatch.setattr(stick, "launch", Mock(return_value=Result(0, "", "")))
+    with pytest.raises(ControlError):
+        stick._open_drive(drive, True)
+    stick.run.assert_not_called()
+    monkeypatch.setattr(stick, "_drive", lambda device: drive)
+    monkeypatch.setattr(stick, "_mounted", Mock(side_effect=[None, {"options": "rw,nosuid"}]))
+    with pytest.raises(ControlError):
+        stick._open_drive(drive, True)
+    assert stick.run.call_args.args[0][-1] == "ro,nosuid,nodev,noexec,noload"
+    stick.launch.assert_not_called()
+
+
+def test_storage_warning_and_make_room(host, monkeypatch):
+    monkeypatch.setattr(stick, "state", lambda: {"live": True})
+    monkeypatch.setattr(arrivals, "require_unlocked", AsyncMock())
+    monkeypatch.setattr(arrivals, "_space_notice", None)
+    asyncio.run(arrivals._no_space("document.pdf", 18000000))
+    assert host.notice.call_args.args[1:3] == ("The stick is full", "document.pdf was not saved. It needs 18 MB.")
+    assert host.notice.call_args.kwargs["urgent"]
+    asyncio.run(arrivals.act("notice", {"id": "issued", "action": "room"}))
+    host.ShowWindow.assert_called_once_with("stick")
+
+
+def test_headphone_route_and_battery_are_observed(host, monkeypatch):
+    monkeypatch.setattr(networks, "run", Mock(return_value=Result(0, "bluez_output.00_11_22_33_44_55", "")))
+    asyncio.run(networks._headphones({"name": "Earbuds", "id": "local/00:11:22:33:44:55", "charge": 64}))
+    assert host.notice.call_args.args[2] == "64%. Sound goes there now."
+    assert host.notice.call_args.kwargs["timeout"] == 3000
+    asyncio.run(networks._headphones({"name": "Headphones", "id": "local/other"}))
+    assert host.notice.call_args.args[2] == "Choose them in Sound."
+    asyncio.run(power.act("low", {"percent": 12, "minutes": 25}))
+    assert host.notice.call_args.args[2] == "About 25 minutes left. Plug in or save your work."
+    assert host.notice.call_args.kwargs["urgent"]

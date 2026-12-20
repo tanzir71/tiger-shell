@@ -1,7 +1,6 @@
 """Bind automatic Wi-Fi connections to previously approved routers."""
 import asyncio
 from copy import deepcopy
-import html
 import json
 from time import time
 
@@ -21,6 +20,7 @@ _dirty = asyncio.Event()
 _asked = set()
 _attempted = set()
 _connected = set()
+_audio_ready = False
 _notices = {}
 _snapshot = None
 _portal_notice = None
@@ -112,9 +112,11 @@ async def _warn(profile, router):
     if pair in _asked:
         return
     _asked.add(pair)
-    text = f"{html.escape(profile['name'])} is using a different router ({router}). Connect only if you recognize it."
-    key = await _host.notice("networks", "Same Wi-Fi name, different router", text,
-                             [{"id": "connect", "title": "Connect"}, {"id": "skip", "title": "Not now"}])
+    text = "The name matches one you saved, but the router does not. Someone may be copying it."
+    key = await _host.notice("networks", profile["name"] + " has a different router", text,
+                             [{"id": "skip", "title": "Not now"}, {"id": "compare", "title": "Compare"},
+                              {"id": "connect", "title": "Connect"}], tag="router:" + profile["id"],
+                             timeout=0, urgent=True, resident=True)
     while len(_notices) >= 64:
         _notices.pop(next(iter(_notices)))
     _notices[key] = pair
@@ -134,17 +136,30 @@ async def _load_live():
         profiles = []
         available = False
         errors.append("Open NetworkManager to check Wi-Fi.")
+    bluetooth_available = True
     try:
         devices = await net.bluetooth(_bus)
     except (ControlError, TimeoutError):
+        bluetooth_available = False
         devices = []
         errors.append("Bluetooth is unavailable.")
-    return profiles, devices, errors, available
+    return profiles, devices, errors, available, bluetooth_available
+
+
+async def _headphones(device):
+    current = await asyncio.to_thread(run, ["wpctl", "inspect", "@DEFAULT_AUDIO_SINK@"], timeout=3)
+    charge = device.get("charge")
+    text = f"{charge}%. " if type(charge) is int and 0 <= charge <= 100 else ""
+    address = device["id"].split("/")[-1].upper()
+    playing = current.ok and address in current.output.upper().replace("_", ":")
+    text += "Sound goes there now." if playing else "Choose them in Sound."
+    await _host.notice("networks", device["name"] + " are connected", text,
+                       tag="headphones", icon="tiger-headphones", timeout=3000)
 
 
 async def _refresh():
-    global _previous, _snapshot
-    profiles, devices, errors, available = await _load_live()
+    global _previous, _snapshot, _audio_ready
+    profiles, devices, errors, available, bluetooth_available = await _load_live()
     session = stick.state()
     temporary = session["live"] and not session["saved"]
     data = deepcopy(_prefs)
@@ -202,6 +217,8 @@ async def _refresh():
         if device["active"]:
             if uid not in _connected:
                 prefs["last"] = int(time())
+                if _audio_ready and device["kind"] in ("Headset", "Headphones"):
+                    await _headphones(device)
             _attempted.add(uid)
         elif device["powered"] and prefs["auto"] and uid not in _attempted:
             _attempted.add(uid)
@@ -212,8 +229,10 @@ async def _refresh():
         paired.append({"id": uid, "kind": device["kind"], "name": device["name"],
                        "active": device["active"], "auto": prefs["auto"], "last": net.last_used(prefs["last"])})
     _attempted.intersection_update(powered)
-    _connected.clear()
-    _connected.update(d["id"] for d in devices if d["active"])
+    if bluetooth_available:
+        _audio_ready = True
+        _connected.clear()
+        _connected.update(d["id"] for d in devices if d["active"])
     _save(data)
     summary = [f"{row['name']}: {'Connected' if row['active'] else row['last']}" for row in wifi + paired]
     _snapshot = {"wifi": wifi, "devices": paired, "vpns": vpns, "temporary": temporary,
@@ -233,16 +252,25 @@ async def _change(action, args):
     if action == "notice":
         key = args.get("id")
         pair = _notices.pop(key, None) if isinstance(key, str) else None
-        if not pair or args.get("action") not in ("connect", "skip"):
+        if not pair or args.get("action") not in ("connect", "compare", "skip"):
             raise ControlError("This router notice has expired.")
-        if args["action"] == "skip":
+        if args["action"] in ("skip", "compare"):
+            name = next((row["name"] for row in (_snapshot or {}).get("wifi", []) if row["id"] == pair[0]), "Wi-Fi")
+            if args["action"] == "compare":
+                _host.ShowWindow("connections")
+                message = "Compare the saved router with " + pair[1] + "."
+            else:
+                message = "Left alone. The desk will ask again next time."
+            await _host.notice("networks", name + " has a different router", message,
+                               tag="router:" + pair[0], timeout=4000, icon="tiger-check")
             return
+        await _host.dismiss("router:" + pair[0])
         action, args = "connect", {"id": pair[0], "router": pair[1]}
     uid = args.get("id")
     if not isinstance(uid, str):
         raise ControlError("Choose a saved connection.")
     await require_unlocked(_host.bus)
-    profiles, devices, _, _ = await _load_live()
+    profiles, devices, _, _, _ = await _load_live()
     data = deepcopy(_prefs)
     value = args.get("enabled")
     if action in {"auto", "bluetooth", "spare"} and type(value) is not bool:
