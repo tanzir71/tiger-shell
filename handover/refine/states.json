@@ -12457,10 +12457,10 @@
    "title": "The same question is already open",
    "sheet": "Questions of our own: The shape of every question of ours",
    "note": "Asking twice brings the first one forward. There is never a second.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same card. The state asks twice; the second ask brings the first forward instead of opening another, and the grab found exactly one new window. Black corners are the X11 test session, as in R27.2.",
    "by": "",
-   "at": "2026-12-20T12:45Z",
+   "at": "2026-12-20T12:46Z",
    "compared": "2026-12-20T12:45Z",
    "points": [
     1,
