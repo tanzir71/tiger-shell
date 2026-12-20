@@ -13857,10 +13857,10 @@
    "title": "The line",
    "sheet": "Shortcut: Settings: a window of its own, called Shortcut",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same five preferences and right-aligned controls. Choice backgrounds now use line.strong. The installed solid tokens differ slightly from the overlaid sample. Also tested Key only in Files.",
    "by": "codex",
-   "at": "2026-12-20T17:49Z",
+   "at": "2026-12-20T17:52Z",
    "compared": "2026-12-20T17:52Z",
    "points": [
     9,
