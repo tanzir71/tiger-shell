@@ -203,6 +203,8 @@ Shortcut opens on `desk ui toggle shortcut`. Terminal and `desk ui toggle cheats
 
 KWin reports `fullScreen` on `front.changed` and sends `front.point` with screen-relative `{x, y}` on activation of `Tiger Shell Shortcut at Pointer`. The service emits `ShowWindow("shortcut.point:X,Y")`.
 
+The launcher entry `desk:shortcut` opens the editor via `ShowWindow("shortcut.settings")`. `lists` includes `pinned` for apps shown in the sidebar. `apps` lists open apps before installed ones. `Act("cheats", "mouse", {key, value})` accepts `enabled`, `back`, `forward` and `middle` with boolean values under `line.mouse`. All default to false. When active, Plasma's `kcminputrc` group `[ButtonRebinds][Mouse]` uses `ExtraButton1`, `ExtraButton2` or `MiddleButton` with `Key,Meta+Ctrl+/`. This separate binding opens at the pointer while Super and / keeps its numbered view. A conflict leaves the other binding in place. Switching off or running `desk setup --undo` releases the assignments that still belong to Shortcut.
+
 The KWin script `io.github.tanzir71.tigershell.front` sends `Act("front", "changed", {"resourceClass": string, "title": string, "pid": number})`. The service accepts it only from the connection that holds `org.kde.KWin`, because `Type`, `Put` and dictation trust it; any other caller gets `Error.Failed`. `State("front")` returns these fields plus `recent`, up to ten windows in memory, newest first. The state folder holds `keyboard.token` and `portal-<app id>` markers for permissions granted at installation. Only the two named apps `io.github.tanzir71.tigershell` and `org.kde.kdeconnect.daemon` are offered remembered permission. The clipboard portal serves all restored MIME types until the next copy.
 
 ## Recipe cards: `desk/registry/recipes/*.yaml`

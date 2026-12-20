@@ -1,0 +1,13 @@
+# https://docs.kde.org/trunk_kf6/en/gwenview/gwenview/keybindings.html
+- {keys: "Space", title: "Next image"}
+- {keys: "Backspace", title: "Previous image"}
+- {keys: "Ctrl+Shift+F", title: "Full screen"}
+- {keys: "F4", title: "Show sidebar"}
+- {keys: "Ctrl+B", title: "Thumbnail strip"}
+- {keys: "Esc", title: "Browse images"}
+- {keys: "Alt+Up", title: "Up one folder"}
+- {keys: "F6", title: "Type a path"}
+- {keys: "Ctrl+R", title: "Rotate right"}
+- {keys: "Ctrl+Shift+R", title: "Rotate left"}
+- {keys: "Shift+C", title: "Crop"}
+- {keys: "Ctrl+S", title: "Save"}

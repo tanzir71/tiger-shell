@@ -28,13 +28,14 @@ _KEYS = {"Left": 0xff51, "Up": 0xff52, "Right": 0xff53, "Down": 0xff54, "Home": 
 
 def chords(sequence):
     """Validate the entire one- or two-step shortcut before pressing anything."""
-    if not isinstance(sequence, str) or sequence.count(",") > 1:
+    parts = re.split(r"(?<!\+),\s*", sequence) if isinstance(sequence, str) else []
+    if not 1 <= len(parts) <= 2:
         raise ControlError("Choose a shortcut with one or two steps.")
     steps = []
-    for part in sequence.split(","):
+    for part in parts:
         *mods, key = part.strip().split("+")
         symbol = _KEYS.get(key)
-        if re.fullmatch(r"[a-zA-Z0-9./;='\[\]\\\x60-]", key):
+        if re.fullmatch(r"[a-zA-Z0-9,./;='\[\]\\\x60-]", key):
             symbol = ord(key.lower())
         if not symbol or any(m not in _MODIFIERS for m in mods):
             raise ControlError("This shortcut contains an unknown key.")

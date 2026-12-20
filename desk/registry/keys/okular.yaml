@@ -1,0 +1,13 @@
+# https://docs.kde.org/stable_kf6/en/okular/okular/okular.pdf
+- {keys: "Ctrl+O", title: "Open document"}
+- {keys: "Ctrl+F", title: "Find text"}
+- {keys: "Ctrl+G", title: "Go to page"}
+- {keys: "Ctrl+B", title: "Toggle bookmark"}
+- {keys: "Ctrl+Shift+F", title: "Full screen"}
+- {keys: "Ctrl+Shift+P", title: "Present slides"}
+- {keys: "Ctrl+Home", title: "First page"}
+- {keys: "Ctrl+End", title: "Last page"}
+- {keys: "Ctrl+4", title: "Select text"}
+- {keys: "Ctrl+6", title: "Magnifier"}
+- {keys: "Ctrl+P", title: "Print"}
+- {keys: "Ctrl+1", title: "Browse pages"}

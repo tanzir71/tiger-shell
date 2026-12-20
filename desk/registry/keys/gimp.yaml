@@ -1,0 +1,13 @@
+# https://docs.gimp.org/3.0/pdf/gimp-keys-en.pdf
+- {keys: "Ctrl+N", title: "New image"}
+- {keys: "Ctrl+O", title: "Open image"}
+- {keys: "Ctrl+Alt+O", title: "Open as layers"}
+- {keys: "Shift+C", title: "Crop"}
+- {keys: "Ctrl+S", title: "Save project"}
+- {keys: "Ctrl+Shift+E", title: "Export as"}
+- {keys: "Ctrl+Shift+V", title: "Image from clipboard"}
+- {keys: "Ctrl+Shift+S", title: "Save as"}
+- {keys: "Ctrl+E", title: "Export again"}
+- {keys: "Ctrl+Z", title: "Undo"}
+- {keys: "Ctrl+Y", title: "Redo"}
+- {keys: "Ctrl+P", title: "Print"}

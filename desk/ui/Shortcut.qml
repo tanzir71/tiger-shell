@@ -283,7 +283,9 @@ Kit.Panel {
         LayerShell.Window.anchors: root.anchor
         LayerShell.Window.margins.left: root.place === "left" ? 12 : 0
         LayerShell.Window.margins.right: root.place === "right" ? 12 : 0
-        LayerShell.Window.layer: LayerShell.Window.LayerTop
+        // Plasma's transparent dock padding can otherwise win the first
+        // hover when it starts after this window. The line is only 10 px tall.
+        LayerShell.Window.layer: LayerShell.Window.LayerOverlay
         LayerShell.Window.exclusionZone: -1
         LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
         LayerShell.Window.activateOnShow: false

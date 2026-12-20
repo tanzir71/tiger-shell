@@ -171,7 +171,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | Item | State | Note |
 |---|---|---|
 | M11-01 Shortcut presses the keys | Built | Point below the dock or press Super and / to see shortcuts and use one in the app in front. |
-| M11-02 Shortcut's own window | Planned |  |
+| M11-02 Shortcut's own window | Building now |  |
 | M11-03 The full sheet, with every command | Planned |  |
 | M11-04 The launcher | Planned |  |
 | M11-05 The window frame | Planned |  |

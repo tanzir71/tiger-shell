@@ -1,0 +1,13 @@
+# https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf
+- {keys: "Ctrl+Shift+P", title: "Command palette"}
+- {keys: "Ctrl+P", title: "Find a file"}
+- {keys: "Ctrl+Shift+F", title: "Search across files"}
+- {keys: "Ctrl+G", title: "Go to a line"}
+- {keys: "Ctrl+B", title: "Show the sidebar"}
+- {keys: "Ctrl+`", title: "Terminal panel"}
+- {keys: "Ctrl+S", title: "Save"}
+- {keys: "Ctrl+F", title: "Find here"}
+- {keys: "Ctrl+H", title: "Replace here"}
+- {keys: "Ctrl+/", title: "Toggle line comment"}
+- {keys: "Ctrl+Shift+N", title: "New window"}
+- {keys: "Ctrl+K, Ctrl+S", title: "Edit shortcuts"}

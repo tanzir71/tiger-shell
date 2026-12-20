@@ -1,0 +1,13 @@
+# /usr/share/keepassxc/docs/KeePassXC_KeyboardShortcuts.html
+- {keys: "Ctrl+O", title: "Open database"}
+- {keys: "Ctrl+S", title: "Save database"}
+- {keys: "Ctrl+N", title: "Add entry"}
+- {keys: "Ctrl+E", title: "Edit entry"}
+- {keys: "Ctrl+L", title: "Lock this database"}
+- {keys: "Ctrl+Shift+L", title: "Lock all databases"}
+- {keys: "Ctrl+Shift+R", title: "View reports"}
+- {keys: "Ctrl+Shift+N", title: "New database"}
+- {keys: "Ctrl+Shift+S", title: "Save as"}
+- {keys: "Ctrl+D", title: "Duplicate entry"}
+- {keys: "Ctrl+W", title: "Close database"}
+- {keys: "Ctrl+F", title: "Find an entry"}

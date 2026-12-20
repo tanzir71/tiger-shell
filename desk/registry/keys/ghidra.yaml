@@ -1,0 +1,13 @@
+# https://github.com/NationalSecurityAgency/ghidra/blob/master/GhidraDocs/CheatSheet.html
+- {keys: "Ctrl+O", title: "Open project"}
+- {keys: "Ctrl+N", title: "New project"}
+- {keys: "Ctrl+S", title: "Save"}
+- {keys: "Alt+Left", title: "Go back"}
+- {keys: "Alt+Right", title: "Go forward"}
+- {keys: "Ctrl+B", title: "Show bookmarks"}
+- {keys: "Ctrl+Alt+B", title: "Next bookmark"}
+- {keys: "Ctrl+Z", title: "Undo"}
+- {keys: "Ctrl+Shift+Z", title: "Redo"}
+- {keys: "F1", title: "Help on this action"}
+- {keys: "F4", title: "Set key on action"}
+- {keys: "Ctrl+W", title: "Close project"}

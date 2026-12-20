@@ -18,10 +18,17 @@ from ..portal import Keyboard, chords, require_unlocked
 from ..run import launch, run
 from . import front
 
-_NAMES = {"konsole": "Terminal", "dolphin": "Files", "firefox": "Firefox", "wireshark": "Wireshark",
-          "burpsuite": "Burp Suite", "kate": "Kate", "slate": "Slate", "ingle": "Ingle", "desk": "Desk"}
+_NAMES = {"dolphin": "Files", "konsole": "Terminal", "firefox": "Browser", "wireshark": "Wireshark",
+          "burpsuite": "Burp Suite", "slate": "Slate", "ingle": "Ingle", "kate": "Kate", "desk": "Desk",
+          "code": "VS Code", "keepassxc": "KeePassXC", "okular": "Okular", "gwenview": "Gwenview",
+          "gimp": "GIMP", "ghidra": "Ghidra", "chromium": "Chromium", "spectacle": "Spectacle"}
+_SIDEBAR = {"konsole", "dolphin", "firefox", "wireshark", "burpsuite", "slate", "ingle"}
 _ALIASES = {"firefox-esr": "firefox", "burp-startburp": "burpsuite", "burp": "burpsuite",
-            "slate-desktop": "slate", "com.slate.workspace": "slate"}
+            "slate-desktop": "slate", "com.slate.workspace": "slate", "code-oss": "code",
+            "visual-studio-code": "code", "com.visualstudio.code": "code", "code-url-handler": "code",
+            "ghidra-ghidra": "ghidra", "kali-ghidra": "ghidra", "kali-burpsuite": "burpsuite",
+            "ghidra-ghidrarun": "ghidra", "gimp-3.0": "gimp", "gimp-2.10": "gimp",
+            "chromium-browser": "chromium"}
 _MINE = paths.STATE / "mine.yaml"
 _CACHE = paths.SHARE / "tldr"
 _host = None
@@ -35,7 +42,7 @@ def bind(host):
     _keyboard = Keyboard(host.bus)
 
 
-@lru_cache(maxsize=9)
+@lru_cache(maxsize=len(_NAMES))
 def _keys(app):
     path = paths.REGISTRY / "keys" / f"{app}.yaml"
     rows = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -66,12 +73,16 @@ def _word():
     return value if re.fullmatch(r"[a-z][a-z0-9.+-]*", value) and value in _supported() else ""
 
 
-def _context():
-    window = front.behind_panel()
-    key = window.get("resourceClass", "").casefold().removesuffix(".desktop")
+def _app_id(key):
     name = _ALIASES.get(key, key.split(".")[-1])
     name = _ALIASES.get(name, name)
-    app = name if name in _NAMES else key if key and key != "line" and key in shortcuts.preferences() else "desk"
+    return name if name in _NAMES else key
+
+
+def _context():
+    window = front.behind_panel()
+    key = _app_id(window.get("resourceClass", "").casefold().removesuffix(".desktop"))
+    app = key if key in _NAMES or key and key != "line" and key in shortcuts.preferences() else "desk"
     return app, _word() if app == "konsole" else "", window.get("pid", 0)
 
 
@@ -128,7 +139,7 @@ def _names(data):
 def _lists(data):
     names = _names(data)
     return [{"app": key, "name": names[key], "enabled": data.get(key, {}).get("enabled", True),
-             "keys": _rows(key, data)} for key in dict.fromkeys(["dolphin", "konsole", *names])]
+             "pinned": key in _SIDEBAR or key in data, "keys": _rows(key, data)} for key in names]
 
 
 def _apps(recent):
@@ -141,12 +152,16 @@ def _apps(recent):
                 choices[key] = key.split(".")[-1].capitalize()
     running = set(choices)
     for entry in sorted(_desktop_files(), key=lambda e: e.title.casefold()):
-        choices[entry.id[4:].casefold()] = entry.title
+        key = entry.id[4:].casefold()
+        if key.startswith("io.github.tanzir71.tigershell.") and _app_id(key) not in _NAMES:
+            continue
+        choices[key] = entry.title
     result = []
+    seen = {"line"}
     for key, title in choices.items():
-        short = _ALIASES.get(key, key.split(".")[-1])
-        app = short if short in _NAMES else key
-        if re.fullmatch(r"[a-z0-9_][a-z0-9_.-]{0,126}", app):
+        app = _app_id(key)
+        if app not in seen and re.fullmatch(r"[a-z0-9_][a-z0-9_.-]{0,126}", app):
+            seen.add(app)
             result.append(dict(app=app, name=_NAMES.get(app, title), running=key in running,
                                count=len(_keys(app)) if app in _NAMES else 0))
     return result
@@ -364,7 +379,7 @@ def _personal(action, args):
 
 
 async def act(action, args):
-    edits = ("allow", "place", "move", "deleteKey", "saveKey", "order", "enable", "restore", "line")
+    edits = ("allow", "place", "move", "deleteKey", "saveKey", "order", "enable", "restore", "line", "mouse")
     if action not in (*edits, "mine", "add", "remove", "manual", "put", "press", "show", "lists", "apps"):
         raise ControlError("Choose an action from Shortcut.")
     try:
@@ -378,6 +393,8 @@ async def act(action, args):
             return {"ok": True, "apps": await asyncio.to_thread(_apps, front.state()["recent"])}
         if action in edits:
             async with _lock:
+                if action == "mouse":
+                    return await shortcuts.mouse(_host.bus, args.get("key"), args.get("value"))
                 return _preference(action, args)
         if action == "show":
             key = args.get("target")

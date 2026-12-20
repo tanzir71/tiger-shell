@@ -46,7 +46,14 @@ QtObject {
         target: desk
         function onShowWindow(name) {
             if (name === "shortcut") host.shortcut.openByKey()
+            else if (name === "shortcut.settings") {
+                host.shortcut.hide()
+                Kit.Theme.call("State", ["cheats"], data => {
+                    if (data.ok !== false) host.shortcutSettings.edit(data, null)
+                })
+            }
             else if (name.startsWith("shortcut.point:")) {
+                if (host.shortcutSettings.testingMouse && host.shortcutSettings.identifyMapped()) return
                 const xy = name.split(":")[1].split(",")
                 host.shortcut.point(Number(xy[0]), Number(xy[1]))
             }

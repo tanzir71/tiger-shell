@@ -428,6 +428,120 @@ def test_shortcut_settings_and_pictured_actions(monkeypatch, tmp_path):
     assert States.local("Act", ["cheats", "lists", "{}"], {"from": "desk"}) == "cheats"
 
 
+def test_extra_shortcuts_and_open_app_order(monkeypatch):
+    from tigershell import find, portal
+    from tigershell.areas import cheats
+
+    for name in ("code", "keepassxc", "okular", "gwenview", "gimp", "ghidra", "chromium", "spectacle"):
+        items = cheats._rows(name, {})
+        assert len({row["keys"] for row in items}) == 12
+    assert portal.chords("Ctrl+,") == [[0xffe3, ord(",")]]
+    assert len(portal.chords("Ctrl+K, Ctrl+S")) == 2
+    monkeypatch.setattr(find, "_desktop_files", lambda: [
+        SimpleNamespace(id="app:gimp", title="GIMP"), SimpleNamespace(id="app:code", title="VS Code"),
+        SimpleNamespace(id="app:org.kde.okular", title="Okular")])
+    choices = cheats._apps([dict(resourceClass=key) for key in
+                            ("code-oss", "pinentry", "org.kde.okular", "gimp-3.0", "org.kde.okular")])
+    assert [row["app"] for row in choices] == ["code", "okular", "gimp"]
+    assert all(row["running"] and row["count"] == 12 for row in choices)
+    assert cheats._apps([dict(resourceClass="custom")])[0]["app"] == "custom"
+
+
+def test_shortcut_changes_restore_and_personal_actions(monkeypatch, tmp_path):
+    from tigershell import shortcuts
+    from tigershell.areas import cheats, front
+
+    monkeypatch.setattr(shortcuts, "PREFERENCES", tmp_path / "shortcuts.json")
+    target = dict(resourceClass="org.example.office", window="w", pid=99)
+    monkeypatch.setattr(front, "state", lambda: target)
+    monkeypatch.setattr(front, "behind_panel", lambda: target)
+    monkeypatch.setattr(cheats, "require_unlocked", AsyncMock())
+    send = AsyncMock()
+    monkeypatch.setattr(cheats, "_host", SimpleNamespace(bus=None, typing=SimpleNamespace(send=send)))
+    launch = Mock(return_value=SimpleNamespace(ok=True))
+    monkeypatch.setattr(cheats, "launch", launch)
+
+    def act(action, **args):
+        return asyncio.run(cheats.act(action, dict(args, app="org.example.office", name="Writer")))
+
+    def rows():
+        return asyncio.run(cheats.state())["keys"]
+
+    act("saveKey", row={"title": "Greeting", "text": "Hello world"})
+    act("saveKey", row={"title": "Start page", "open": "https://example.org/"})
+    act("saveKey", row={"title": "Search", "keys": "Ctrl+F"})
+    act("line", key="place", value="right")
+    act("allow", target="w")
+    assert shortcuts.PREFERENCES.stat().st_mode & 0o777 == 0o600
+    key, web, words = rows()
+    act("order", id=words["id"], index=0)
+    assert rows()[0]["title"] == "Greeting"
+    act("press", id=words["id"], target="w")
+    send.assert_awaited_once_with("Hello world", False, expected="w")
+    act("press", id=web["id"], target="w")
+    launch.assert_called_once_with(["xdg-open", "https://example.org/"])
+    act("deleteKey", id=key["id"])
+    with pytest.raises(ControlError):
+        act("press", id=key["id"], target="w")
+    document = tmp_path / "Two words.txt"
+    document.write_text("A note.")
+    act("saveKey", id=web["id"], row={"title": "Note", "open": str(document)})
+    act("press", id=rows()[1]["id"], target="w")
+    launch.assert_called_with(["xdg-open", document.as_uri()])
+    document.chmod(0o700)
+    with pytest.raises(ControlError):
+        act("press", id=rows()[1]["id"], target="w")
+    for invalid in ({"text":"abc", "keys":"F1"}, {"open":"file:///tmp/bad"}, {"open":"relative"},
+                    {"text":"an accidental return\n"}, {"keys":"Ctrl+"}):
+        with pytest.raises(ControlError):
+            act("saveKey", row=dict(invalid, title="Bad"))
+    act("restore")
+    assert shortcuts.preferences() == {"line": {"place": "right", "press": True}}
+
+
+def test_mouse_shortcuts_conflict_and_restore(monkeypatch, tmp_path):
+    from tigershell import shortcuts
+    from tigershell.run import Result
+
+    monkeypatch.setattr(shortcuts, "PREFERENCES", tmp_path / "shortcuts.json")
+    config = {"BackButton": "Key,Alt+Left"}
+    pointer = AsyncMock(return_value=True)
+    monkeypatch.setattr(shortcuts, "_pointer", pointer)
+
+    def call(argv):
+        key = argv[argv.index("--key") + 1]
+        if argv[0] == "kwriteconfig6":
+            assert "--notify" in argv
+            if argv[-1] == "--delete":
+                config.pop(key)
+            else:
+                config[key] = argv[-1]
+        return Result(0, config.get(key, ""), "")
+
+    monkeypatch.setattr(shortcuts, "run", call)
+    asyncio.run(shortcuts.mouse(None, "enabled", True))
+    with pytest.raises(ControlError, match="already"):
+        asyncio.run(shortcuts.mouse(None, "back", True))
+    assert config == {"BackButton":"Key,Alt+Left"}
+    pointer.assert_not_awaited()
+    config.clear()
+    asyncio.run(shortcuts.mouse(None, "back", True))
+    assert config["ExtraButton1"] == "Key,Meta+Ctrl+/"
+    pointer.assert_awaited_once_with(None, True)
+    config["ExtraButton1"] = "Key,Alt+Left"
+    asyncio.run(shortcuts.mouse(None, "enabled", False))
+    assert config == {"ExtraButton1":"Key,Alt+Left"}
+    pointer.assert_awaited_with(None, False)
+    config.clear()
+    with monkeypatch.context() as failed:
+        failed.setattr(shortcuts.settings, "write_private", Mock(side_effect=OSError()))
+        with pytest.raises(OSError):
+            asyncio.run(shortcuts.mouse(None, "enabled", True))
+    assert not config
+    assert not shortcuts.preferences()["line"]["mouse"]["enabled"]
+    pointer.assert_awaited_with(None, False)
+
+
 @pytest.mark.parametrize("session, before, after", [
     ("wayland", None, ""), ("wayland", "canberra-gtk-module", "canberra-gtk-module"),
     ("x11", None, "appmenu-gtk-module"), ("x11", "canberra-gtk-module", "canberra-gtk-module:appmenu-gtk-module"),

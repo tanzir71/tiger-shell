@@ -7,14 +7,20 @@ import "kit" as Kit
 Kit.Window {
     id: root
     title: "Shortcut"
+    escapeCloses: !capture.activeFocus
     width: Math.min(screen.desktopAvailableWidth, 800 * s)
     height: Math.min(screen.desktopAvailableHeight, 484 * s)
-    minimumWidth: Math.min(screen.desktopAvailableWidth, 670 * s)
+    minimumWidth: Math.min(screen.desktopAvailableWidth, 620 * s)
     minimumHeight: Math.min(screen.desktopAvailableHeight, 420 * s)
     readonly property real s: Kit.Theme.scale
+    readonly property bool compact: width < 735 * s
     property var lists: []
+    readonly property var sidebarApps: lists.filter(a => a.pinned || a.app === selected.app)
     property var apps: []
     property var line: ({})
+    property string lastButton: ""
+    readonly property var mouseSettings: line.mouse || ({})
+    readonly property bool testingMouse: visible && active && page === "mouse"
     property var selected: ({app:"dolphin",name:"Files",keys:[]})
     property string page: "keys"
     property string error: ""
@@ -25,6 +31,25 @@ Kit.Window {
     property string recorded: ""
     property int ticket: 0
     readonly property var duplicate: selected.keys.find(r => r.id !== original && r.keys === recorded)
+    function identify(button) {
+        lastButton = button
+        flash.restart()
+    }
+    function identifyMapped() {
+        const mapped = ["back", "forward", "middle"].filter(k => mouseSettings[k])
+        if (mapped.length !== 1) return false
+        identify(mapped[0])
+        return true
+    }
+    Timer { id: flash; interval: 750; onTriggered: root.lastButton = "" }
+    MouseArea {
+        anchors.fill: parent
+        z: 8
+        enabled: root.testingMouse
+        acceptedButtons: Qt.BackButton | Qt.ForwardButton | Qt.MiddleButton
+        onPressed: event => root.identify(event.button === Qt.BackButton ? "back" :
+                                          event.button === Qt.ForwardButton ? "forward" : "middle")
+    }
     function edit(sheet, row) {
         selected = sheet.unknown ? {app: sheet.className, name: sheet.unknown, keys: []} : sheet
         page = "keys"
@@ -52,7 +77,7 @@ Kit.Window {
         error = ""
         Kit.Theme.act("cheats", method, Object.assign({app: selected.app}, args), data => {
             root.writing = false
-            if (!data.ok) { root.error = data.message; return }
+            if (!data.ok) { root.error = data.message; root.refresh(); return }
             root.editing = false
             if (method === "restore") root.selected = Object.assign({}, root.selected, {keys: []})
             root.refresh()
@@ -65,6 +90,7 @@ Kit.Window {
         page = "keys"
     }
     function addApp() {
+        editing = false
         page = "apps"
         error = ""
         search.clear()
@@ -144,18 +170,19 @@ Kit.Window {
     }
     Rectangle {
         id: sidebar
-        width: Math.min(200 * root.s, root.width * .27)
+        width: Math.min(200 * root.s - 4, root.width * .263)
         height: root.height
         color: Kit.Theme.surfaceSidebar
         ColumnLayout {
             anchors.fill: parent; anchors.margins: 8 * root.s
+            anchors.leftMargin: 8 * root.s - 4
             spacing: 0
             ListView {
                 id: list
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
-                model: root.lists
+                model: root.sidebarApps
                 C.ScrollBar.vertical: Kit.ScrollBar {}
                 delegate: Nav {
                     required property var modelData
@@ -165,38 +192,57 @@ Kit.Window {
                     suffix: String(modelData.keys.length)
                     onClicked: root.choose(modelData)
                 }
-                footer: Nav { width: list.width; height: 32 * root.s; text: "Add an app"; glyph: "plus"; onClicked: root.addApp() }
+                footer: Nav { width: list.width; height: 32 * root.s; text: "Add an app"; glyph: "plus"; current: root.page === "apps"; onClicked: root.addApp() }
             }
-            Nav { text: "The line"; glyph: "keyboard"; current: root.page === "line"; onClicked: root.page = "line" }
+            Nav { text: "The line"; glyph: "keyboard"; current: root.page === "line"; onClicked: { root.error = ""; root.editing = false; root.page = "line" } }
+            Nav { text: "Mouse buttons"; glyph: "mouse"; current: root.page === "mouse"; onClicked: { root.error = ""; root.editing = false; root.page = "mouse" } }
         }
     }
     ColumnLayout {
         anchors.left: sidebar.right
         anchors.top: parent.top; anchors.bottom: parent.bottom; anchors.right: parent.right
-        anchors.margins: 24 * root.s
-        spacing: 10 * root.s
+        anchors.margins: 24 * root.s; anchors.topMargin: 18 * root.s
+        anchors.rightMargin: 24 * root.s - 4
+        anchors.bottomMargin: (root.page === "keys" && !root.editing ? 36 : 24) * root.s
+        spacing: 14 * root.s
         RowLayout {
             Layout.fillWidth: true
             ColumnLayout {
                 Layout.fillWidth: true
-                spacing: 2
+                spacing: 2 * root.s
                 Words {
                     Layout.fillWidth: true
                     font.pixelSize: 20 * root.s; font.weight: Font.DemiBold
-                    text: root.page === "apps" ? "Add an app" : root.page === "line" ? "The line" : root.selected.name
+                    text: root.page === "apps" ? "Add an app" : root.page === "line" ? "The line" :
+                          root.page === "mouse" ? "Mouse buttons" : root.selected.name
                 }
                 Words {
                     visible: root.page !== "line"
                     Layout.fillWidth: true
                     color: Kit.Theme.textSecondary
+                    wrapMode: Text.Wrap
                     text: root.page === "apps" ? "Choose one that is open, or any app on the stick." :
+                          root.page === "mouse" ? "For a mouse with extra buttons. The same in every app." :
                           "The first six show when you point at the line. Drag to change the order."
                 }
             }
             Kit.Switch {
+                visible: root.page === "mouse"
+                checked: root.mouseSettings.enabled === true
+                Accessible.name: "Use mouse buttons for Shortcut"
+                working: root.writing
+                onAsked: on => root.update("mouse", {key:"enabled", value:on})
+            }
+            Words {
+                visible: root.page === "keys" && !root.editing && !root.compact
+                text: "Show for " + root.selected.name
+                Layout.maximumWidth: 136 * root.s
+                color: Kit.Theme.textSecondary
+            }
+            Kit.Switch {
                 visible: root.page === "keys" && !root.editing
                 checked: root.selected.enabled !== false
-                text: "Show for " + root.selected.name
+                Accessible.name: "Show for " + root.selected.name
                 working: root.writing
                 onAsked: on => root.update("enable", {value: on})
             }
@@ -216,7 +262,8 @@ Kit.Window {
             id: applications
             visible: root.page === "apps"
             Layout.fillWidth: true; Layout.fillHeight: true; clip: true
-            model: root.apps.filter(a => a.name.toLowerCase().includes(search.text.toLowerCase()))
+            model: root.apps.filter(a => !root.lists.some(b => b.pinned && a.app === b.app) &&
+                                    a.name.toLowerCase().includes(search.text.toLowerCase()))
             C.ScrollBar.vertical: Kit.ScrollBar {}
             delegate: C.AbstractButton {
                 id: candidate
@@ -225,7 +272,8 @@ Kit.Window {
                 onClicked: {
                     const found = root.lists.find(a => a.app === modelData.app)
                     root.choose(found || Object.assign({}, modelData, {keys: []}))
-                    if (!found) root.begin(null)
+                    if (found) root.update("enable", {value: true})
+                    else root.begin(null)
                 }
                 background: Rectangle { color: candidate.hovered || candidate.visualFocus ? Kit.Theme.surfaceRaised : "transparent"; radius: 8 }
                 contentItem: RowLayout {
@@ -245,9 +293,61 @@ Kit.Window {
                                   (candidate.modelData.count ? ", " + candidate.modelData.count + " keys are ready for it" : "")
                         }
                     }
-                    Words { visible: candidate.hovered || candidate.visualFocus; text: "Add"; Layout.rightMargin: 16 }
+                    Kit.Button {
+                        text: "Add"; Layout.rightMargin: 8
+                        surface: Kit.Theme.surfaceHover
+                        onClicked: candidate.clicked()
+                    }
                 }
             }
+        }
+        ColumnLayout {
+            visible: root.page === "mouse"
+            Layout.fillHeight: true; Layout.fillWidth: true; spacing: 3 * root.s
+            Repeater {
+                model: [{key:"back", title:"Back button", note:"Side, nearest you"},
+                        {key:"forward", title:"Forward button", note:"Side, furthest away"},
+                        {key:"middle", title:"Wheel, pressed", note:""}]
+                delegate: Rectangle {
+                    id: buttonRow
+                    required property var modelData
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 47 * root.s
+                    radius: 8
+                    color: root.lastButton === modelData.key ? Kit.Theme.accentSoft : "transparent"
+                    Column {
+                        anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
+                        spacing: 1
+                        Words { text: buttonRow.modelData.title; font.weight: Font.Medium }
+                        Words {
+                            visible: !!text
+                            text: buttonRow.modelData.note
+                            font.pixelSize: Kit.Theme.caption; color: Kit.Theme.textSecondary
+                        }
+                    }
+                    Kit.Choice {
+                        anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
+                        Accessible.name: buttonRow.modelData.title
+                        width: 200 * root.s
+                        enabled: root.mouseSettings.enabled === true && !root.writing
+                        model: [{id:"off", title:"Leave as it is"}, {id:"point", title:"Shortcut at the pointer"}]
+                        value: root.mouseSettings[buttonRow.modelData.key] ? "point" : "off"
+                        onPicked: choice => root.update("mouse", {key:buttonRow.modelData.key, value:choice === "point"})
+                    }
+                }
+            }
+            Rectangle {
+                Layout.fillWidth: true; Layout.preferredHeight: 47 * root.s
+                Layout.topMargin: 10 * root.s
+                color: Kit.Theme.surfaceRaised; radius: 8
+                Kit.Icon { x: 12 * root.s; anchors.verticalCenter: parent.verticalCenter; name: "info"; tint: Kit.Theme.textSecondary }
+                Column {
+                    x: 38 * root.s; anchors.verticalCenter: parent.verticalCenter
+                    Words { text: "Press a button to see which one it is"; font.weight: Font.Medium }
+                    Words { text: "Its row lights up here."; color: Kit.Theme.textSecondary; font.pixelSize: Kit.Theme.caption }
+                }
+            }
+            Item { Layout.fillHeight: true }
         }
         ColumnLayout {
             visible: root.page === "line"
@@ -270,6 +370,7 @@ Kit.Window {
                         Words { text: setting.modelData.title; font.weight: Font.Medium }
                         Words { text: setting.modelData.note; color: Kit.Theme.textSecondary; font.pixelSize: Kit.Theme.caption }
                     }
+                    Item { Layout.fillWidth: true }
                     Rectangle {
                         visible: !!setting.modelData.choices
                         implicitWidth: segment.implicitWidth + 6; implicitHeight: 32 * root.s
@@ -301,25 +402,39 @@ Kit.Window {
         Rectangle {
             visible: root.page === "keys" && root.editing
             Layout.fillWidth: true
-            Layout.preferredHeight: editBox.implicitHeight + 24 * root.s
-            radius: 8
+            Layout.preferredHeight: editBox.implicitHeight + 28 * root.s
+            radius: 10
             color: Kit.Theme.surfaceRaised
             ColumnLayout {
                 id: editBox
-                x: 12 * root.s; y: x; width: parent.width - 2 * x
-                spacing: 8 * root.s
+                x: 14 * root.s; y: x; width: parent.width - 2 * x
+                spacing: 12 * root.s
                 RowLayout {
                     Layout.fillWidth: true; spacing: 8
                     ColumnLayout {
                         spacing: 3; Layout.fillWidth: true
-                        Words { text: "What it does"; color: Kit.Theme.textSecondary; font.pixelSize: Kit.Theme.caption }
-                        Kit.Field { id: label; Layout.fillWidth: true; maximumLength: 120; placeholderText: "Name the shortcut" }
+                        Words { visible: !root.compact; text: "What it does"; color: Kit.Theme.textTertiary; font.pixelSize: Kit.Theme.caption }
+                        Kit.Field {
+                            id: label
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                            maximumLength: 120; placeholderText: "Name the shortcut"
+                            background: Rectangle { radius: 6; color: Kit.Theme.surfaceHover }
+                            KeyNavigation.tab: root.kind === "keys" ? capture : value
+                        }
                     }
                     ColumnLayout {
-                        spacing: 3; Layout.fillWidth: true
-                        Words { text: root.kind === "keys" ? "Keys" : root.kind === "text" ? "Words" : "File or link"; color: Kit.Theme.textSecondary; font.pixelSize: Kit.Theme.caption }
+                        spacing: 3
+                        Layout.fillWidth: false
+                        Layout.minimumWidth: (root.compact ? 150 : 220) * root.s
+                        Layout.maximumWidth: Layout.minimumWidth
+                        Words { visible: !root.compact; text: root.kind === "keys" ? "Keys" : root.kind === "text" ? "Words" : "File or link"; color: Kit.Theme.textTertiary; font.pixelSize: Kit.Theme.caption }
                         Kit.Field {
                             id: capture
+                            Accessible.name: "Keys"
+                            background: Rectangle { radius: 6; color: capture.activeFocus ? Kit.Theme.accentSoft : Kit.Theme.surfaceHover }
+                            onActiveFocusChanged: chain.stop()
+                            Keys.onShortcutOverride: event => event.accepted = true
                             visible: root.kind === "keys"
                             Layout.fillWidth: true
                             placeholderText: "Press the keys now"
@@ -329,7 +444,10 @@ Kit.Window {
                             Keys.onPressed: event => {
                                 event.accepted = true
                                 if (event.isAutoRepeat || [Qt.Key_Control,Qt.Key_Meta,Qt.Key_Alt,Qt.Key_Shift].includes(event.key)) return
-                                if (event.key === Qt.Key_Return && !event.modifiers) { saveButton.forceActiveFocus(); return }
+                                if ((event.key === Qt.Key_Return || event.key === Qt.Key_Enter) && !event.modifiers) {
+                                    saveButton.forceActiveFocus()
+                                    return
+                                }
                                 const key = desk.keyName(event.key, event.modifiers)
                                 if (key) root.recorded = root.recorded && !root.recorded.includes(",") && chain.running ? root.recorded + ", " + key : key
                                 chain.restart()
@@ -338,6 +456,7 @@ Kit.Window {
                         }
                         Kit.Field {
                             id: value; visible: root.kind !== "keys"
+                            background: Rectangle { radius: 6; color: Kit.Theme.surfaceHover }
                             Layout.fillWidth: true; maximumLength: 2048
                             placeholderText: root.kind === "text" ? "What to type" : "Full path or web address"
                         }
@@ -346,6 +465,10 @@ Kit.Window {
                 RowLayout {
                     spacing: 4
                     Layout.fillWidth: true
+                    Kit.Icon {
+                        visible: root.kind === "keys" && !!root.duplicate
+                        name: "info"; edge: 14; tint: Kit.Theme.stateWarn
+                    }
                     Words {
                         Layout.fillWidth: true
                         visible: root.kind === "keys" && !!root.duplicate
@@ -359,11 +482,11 @@ Kit.Window {
                             required property var modelData
                             readonly property string mode: ["keys", "text", "open"][index]
                             text: modelData; kind: "segment"; checked: root.kind === mode
-                            leftPadding: 8; rightPadding: 8
+                            leftPadding: (root.compact ? 3 : 12) * root.s; rightPadding: leftPadding
                             onClicked: root.kind = mode
                         }
                     }
-                    Item { Layout.fillWidth: true; visible: !root.duplicate }
+                    Item { Layout.fillWidth: true; visible: root.kind !== "keys" || !root.duplicate }
                     Kit.Button { text: "Cancel"; surface: Kit.Theme.surfaceHover; onClicked: root.editing = false }
                     Kit.Button {
                         id: saveButton
@@ -387,10 +510,10 @@ Kit.Window {
                 required property var modelData
                 readonly property bool heading: index === 0 || index === 6
                 width: rows.width
-                height: (heading ? 56 : 36) * root.s
+                height: (heading ? index === 0 ? 50 : 58 : 36) * root.s
                 Words {
                     visible: line.heading
-                    x: 10; text: line.index ? "The rest" : "First six"
+                    x: 10 * root.s; text: line.index ? "The rest" : "First six"
                     font.pixelSize: Kit.Theme.caption; color: Kit.Theme.textTertiary
                 }
                 C.AbstractButton {
@@ -403,14 +526,15 @@ Kit.Window {
                     contentItem: RowLayout {
                         spacing: 8
                         Rectangle {
-                            Layout.preferredWidth: 24 * root.s
+                            Layout.preferredWidth: 28 * root.s
                             Layout.fillHeight: true
                             color: "transparent"
                             Grid {
-                                anchors.centerIn: parent; columns: 2; spacing: 2
+                                anchors.centerIn: parent; anchors.horizontalCenterOffset: 3 * root.s
+                                columns: 2; spacing: Math.round(2 * root.s)
                                 Repeater {
                                     model: 6
-                                    Rectangle { width: 2; height: 2; radius: 1; color: Kit.Theme.textTertiary }
+                                    Rectangle { width: Math.round(2 * root.s); height: width; radius: width / 2; color: Kit.Theme.textTertiary }
                                 }
                             }
                             MouseArea {
@@ -434,6 +558,7 @@ Kit.Window {
                             }
                         }
                         Kit.Button {
+                            implicitWidth: 28 * root.s
                             opacity: item.hovered || item.visualFocus || hovered || visualFocus ? 1 : 0
                             kind: "icon"; glyph: "trash"; Accessible.name: "Remove " + line.modelData.title
                             onClicked: root.update("deleteKey", {id: line.modelData.id})

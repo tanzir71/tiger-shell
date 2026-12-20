@@ -113,5 +113,119 @@
   "window": "shortcut",
   "reset": "shortcut.atPointer = false; shortcut.openPanel(false, false)",
   "theme": "jonaki"
+ },
+ "R28.20": {
+  "window": "shortcutSettings",
+  "size": [
+   800,
+   520
+  ],
+  "open": "shortcutSettings.edit({app:'dolphin', name:'Files', keys:[]},null)"
+ },
+ "R28.21": {
+  "window": "shortcutSettings",
+  "size": [
+   636,
+   520
+  ],
+  "open": "shortcutSettings.edit({app:'dolphin', name:'Files', keys:[]},null)"
+ },
+ "R28.22": {
+  "window": "shortcutSettings",
+  "size": [
+   800,
+   520
+  ],
+  "open": "shortcutSettings.edit({app:'dolphin', name:'Files', keys:[]},null); shortcutSettings.begin(null)",
+  "type": "Compress",
+  "then": "shortcutSettings.activeFocusItem.nextItemInFocusChain().forceActiveFocus()"
+ },
+ "R28.23": {
+  "window": "shortcutSettings",
+  "size": [
+   636,
+   520
+  ],
+  "open": "shortcutSettings.edit({app:'dolphin', name:'Files', keys:[]},null); shortcutSettings.begin(null)",
+  "type": "Compress",
+  "then": "shortcutSettings.recorded = 'Ctrl+Shift+N'"
+ },
+ "R28.24": {
+  "window": "shortcutSettings",
+  "size": [
+   800,
+   520
+  ],
+  "open": "shortcutSettings.edit({app:'dolphin', name:'Files', keys:[]},null); shortcutSettings.addApp()",
+  "answers": {
+   "Act cheats apps": {
+    "ok": true,
+    "apps": [
+     {
+      "app": "ghidra",
+      "name": "Ghidra",
+      "running": true
+     },
+     {
+      "app": "code",
+      "name": "VS Code",
+      "count": 12,
+      "running": true
+     },
+     {
+      "app": "gimp",
+      "name": "GIMP"
+     },
+     {
+      "app": "kate",
+      "name": "Text Editor"
+     }
+    ]
+   }
+  }
+ },
+ "R28.25": {
+  "window": "shortcutSettings",
+  "size": [
+   800,
+   520
+  ],
+  "open": "shortcutSettings.edit({app:'dolphin', name:'Files', keys:[]},null); shortcutSettings.page = 'line'",
+  "answers": {
+   "Act cheats lists": {
+    "from": "desk",
+    "change": {
+     "line": {
+      "press": true,
+      "mouse": {
+       "enabled": true,
+       "back": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "R28.26": {
+  "window": "shortcutSettings",
+  "size": [
+   800,
+   520
+  ],
+  "open": "shortcutSettings.edit({app:'dolphin', name:'Files', keys:[]},null); shortcutSettings.page = 'mouse'",
+  "answers": {
+   "Act cheats lists": {
+    "from": "desk",
+    "change": {
+     "line": {
+      "press": true,
+      "mouse": {
+       "enabled": true,
+       "back": true
+      }
+     }
+    }
+   }
+  }
  }
 }

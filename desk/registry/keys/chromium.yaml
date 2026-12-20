@@ -1,0 +1,13 @@
+# https://support.google.com/chrome/answer/157179?hl=en
+- {keys: "Ctrl+T", title: "New tab"}
+- {keys: "Ctrl+Shift+T", title: "Reopen a tab"}
+- {keys: "Ctrl+L", title: "Type an address"}
+- {keys: "Ctrl+F", title: "Find on this page"}
+- {keys: "Ctrl+Tab", title: "Next tab"}
+- {keys: "Ctrl+Shift+Tab", title: "Previous tab"}
+- {keys: "Ctrl+N", title: "New window"}
+- {keys: "Ctrl+Shift+N", title: "Private window"}
+- {keys: "Ctrl+Shift+B", title: "Bookmarks bar"}
+- {keys: "Ctrl+R", title: "Reload page"}
+- {keys: "F11", title: "Full screen"}
+- {keys: "Ctrl+W", title: "Close tab"}

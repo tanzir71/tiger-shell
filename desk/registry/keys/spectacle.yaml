@@ -1,0 +1,13 @@
+# /usr/share/doc/HTML/en/spectacle/index.docbook and /usr/share/applications/org.kde.spectacle.desktop
+- {keys: "Ctrl+N", title: "New screenshot"}
+- {keys: "Ctrl+C", title: "Copy capture"}
+- {keys: "Ctrl+S", title: "Save"}
+- {keys: "Ctrl+Shift+S", title: "Save as"}
+- {keys: "Meta+Shift+Print", title: "Select a region"}
+- {keys: "Meta+Print", title: "Active window"}
+- {keys: "Shift+Print", title: "All screens"}
+- {keys: "Meta+Ctrl+Print", title: "Window under pointer"}
+- {keys: "Meta+Shift+S", title: "Open Spectacle"}
+- {keys: "Meta+Shift+R", title: "Record a region"}
+- {keys: "Meta+Alt+R", title: "Record a screen"}
+- {keys: "Meta+Ctrl+R", title: "Record a window"}
