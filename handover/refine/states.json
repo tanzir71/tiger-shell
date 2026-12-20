@@ -10986,10 +10986,10 @@
    "title": "Part of a set",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "Says what it belongs to, and offers that one.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same package name, two sentences and one Go to Binwalk action, with no command. The live text wraps to the same lines. The action sits ten pixels higher.",
    "by": "codex",
-   "at": "2026-12-20T15:48Z",
+   "at": "2026-12-20T15:50Z",
    "compared": "2026-12-20T15:49Z",
    "points": [
     1,
