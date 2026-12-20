@@ -10130,10 +10130,10 @@
    "title": "Right-click on the island",
    "sheet": "More menus: The island’s menu: workspaces you name",
    "note": "One row per workspace, the current one ticked. Removing one moves its windows to the next. With one left, Remove is grey.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Three KWin names, current tick and three workspace actions with divider. Software shadow and native 2 px offset.",
    "by": "codex",
-   "at": "2026-12-20T19:59Z",
+   "at": "2026-12-20T20:00Z",
    "compared": "2026-12-20T19:59Z",
    "points": [
     2,
