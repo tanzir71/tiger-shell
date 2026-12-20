@@ -9753,10 +9753,10 @@
    "title": "Keys in a menu",
    "sheet": "More menus: Menus on the desk",
    "note": "Alt shows one underlined letter per row. Nothing is underlined before that.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The native title menu has no mnemonic underlines at rest. With Alt held its letters are underlined and the hovered row is blue. KWin supplies its own accelerator letters.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:52Z",
    "points": [
     2,
