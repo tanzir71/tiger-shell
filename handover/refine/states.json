@@ -5971,10 +5971,10 @@
    "title": "The copies are different",
    "sheet": "Arrivals: One row, through its life",
    "note": "Neither is touched. The button shows both.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Changed copy warning and Compare match, including the inactive Phone dot. Only text rendering differs.",
    "by": "codex",
-   "at": "2026-12-20T23:31Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:40Z",
    "points": [
     4,
