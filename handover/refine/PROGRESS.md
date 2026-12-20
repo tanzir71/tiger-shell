@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**276 of 569 finished.** 268 to do, 25 built, not checked, 253 checked, 23 left out.
+**277 of 569 finished.** 268 to do, 24 built, not checked, 254 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-07 Other apps | 2 of 2 | - | - |
 | M11-08 The bar | 36 of 36 | - | - |
 | M11-09 The island, the clipboard and workspaces | 17 of 17 | - | - |
-| M11-10 The dock | 15 of 19 | R3.16-19 | - |
+| M11-10 The dock | 16 of 19 | R3.17-19 | - |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
 | M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
@@ -101,6 +101,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R3.13 Files held over it** (2026-12-20, codex): Held three local files over Phone, 24 px Send 3 files hint and hover backing. Cancelled before drop, simulated paired device.
 - **R3.14 Sending** (2026-12-20, codex): Sending, 64% and 2 px progress track. Simulated nine files remaining of 25. Native adjacent tiles.
 - **R3.15 Package missing** (2026-12-20, codex): With the real launcher removed from a disposable desktop the fallback retained its name and 40% tile per brief. Plasma handle.
+- **R3.16 Hover, with two windows open** (2026-12-20, codex): After 400 ms two terminal titles and live activation ages appear without previews. Native small icon and surrounding tiles.
 - **R1.29 Nothing copied** (2026-12-20, codex): Home lab alone on the near-black pill. 36 px Plasma panel and actual wallpaper.
 - **R1.30 Clips here** (2026-12-20, codex): Three clips, mono count and blue dot on a paired reachable phone fixture. Live background.
 - **R1.31 Just copied** (2026-12-20, codex): Check, Copied and truncated mono preview for 1.5 seconds. Actual local text from Klipper.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.39 On** (2026-12-20, codex): Accent on open X-ray. Native font and adjacent tray.
 - **R1.40 Focus** (2026-12-20, codex): Keyboard focus shows the blue underline on X-ray. Native adjacent icons.
 - **R1.41 This app has no list yet** (2026-12-20, codex): Muted X-ray and no commands for Ingle tip. Test app state.
-- **R1.42 Padma** (2026-12-20, codex): Light Padma panel, dark Files name, black island, green saved. Compact menu at 1280. Live desktop and tray.
