@@ -142,6 +142,13 @@ The Qt host creates each window once in `desk/ui/main.qml`. In a window use `imp
 
 ## Search results
 
+The launcher, Toolbox and website read `stopWords` and `asks` from `docs/data/tools.json`.
+Each question has a sentence in `say` and an ordered list of package IDs in `tools`.
+Count distinct words after removing stop words and folding case and curly apostrophes.
+The first question with the largest overlap of at least two words supplies the suggestions.
+The launcher also keeps exact names and explicit intents ahead of these suggestions.
+The Toolbox applies the selected job and any filters to the results.
+
 ```json
 {"id": "tool:nmap", "kind": "Tool", "title": "nmap", "text": "Who is on this network",
  "icon": "tool", "score": 0.92,

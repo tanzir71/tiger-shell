@@ -1,11 +1,12 @@
 """Read the same catalogue as the website. Only reviewed examples reach the terminal."""
 import asyncio
+from collections import Counter
 from functools import lru_cache
 import json
 from pathlib import Path
 import re
 
-from .. import paths
+from .. import paths, recipes
 from ..controls import ControlError
 from ..run import run
 
@@ -73,16 +74,20 @@ def _read(catalogue_stamp, example_stamp):
             "id": key, "name": tool["name"], "does": tool["does"], "level": tool["level"],
             "difficulty": data["levels"][str(tool["level"])] or "Supports other tools",
             "start": tool["start"], "jobs": tool["jobs"], "first": line, "parts": parts,
-            "instead": choices, "limit": limit,
+            "instead": choices, "limit": limit, "home": tool.get("home", ""),
         }
-    return rows, jobs
+    return rows, jobs, data["stopWords"], data["asks"]
 
 
-def catalogue():
+def catalogue_data():
     try:
         return _read(_CATALOGUE.stat().st_mtime_ns, _EXAMPLES.stat().st_mtime_ns)
     except (OSError, KeyError, IndexError, TypeError, ValueError) as error:
         raise ControlError("Check the installed Toolbox catalogue and examples.", 4) from error
+
+
+def catalogue():
+    return catalogue_data()[:2]
 
 
 @lru_cache(maxsize=1)
@@ -108,9 +113,22 @@ def _availability(row, packages):
 
 
 def _snapshot():
-    rows, jobs = catalogue()
+    rows, jobs, stop, asks = catalogue_data()
     packages = _packages()
-    return {"jobs": jobs, "tools": [_availability(row, packages) for row in rows.values()],
+    try:
+        cards = recipes.cards()
+    except ControlError:
+        cards = {}
+    counts = Counter(card["command"].removeprefix("sudo ").split()[0] for card in cards.values())
+
+    def count(row):
+        program = row["first"].removeprefix("sudo ").partition(" ")[0] or row["id"]
+        return counts[program] + (counts["photorec"] if row["id"] == "testdisk" else 0)
+
+    manual = paths.DATA.parent / "manual/find-a-tool/index.html"
+    return {"jobs": jobs, "stopWords": stop, "asks": asks, "recipeCount": len(cards),
+            "manual": manual.as_uri() if manual.is_file() else "",
+            "tools": [{**_availability(row, packages), "recipes": count(row)} for row in rows.values()],
             "featured": [key for key in _FEATURED if key in rows]}
 
 

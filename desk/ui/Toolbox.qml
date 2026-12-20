@@ -34,8 +34,23 @@ Kit.Window {
     property var matches: []
     property var byId: ({})
     property var known: []
-    readonly property var selected: matches[results.currentIndex] || null
+    property var stopWords: []
+    property var questions: []
+    property int recipeCount: 0
+    property string manual: ""
+    property bool installedOnly: false
+    property bool readyOnly: false
+    property bool noAdmin: false
+    property var expanded: [1]
+    property string question: ""
+    property var terms: []
+    property var displayRows: []
+    readonly property var topic: jobs.find(j => j.id === root.job)
+    readonly property bool grouped: !!job && !query.text.trim()
+    readonly property var selected: displayRows[results.currentIndex]?.id ? displayRows[results.currentIndex] : null
     readonly property var first: matches[0] || null
+    readonly property int rowHeight: Math.round(52 * Kit.Theme.scale)
+    readonly property bool shortList: height < 415 * Kit.Theme.scale
     readonly property bool showMenu: !compact || menuOpen
     readonly property bool showDetail: !learning && selected !== null && (!narrow || detailOpen)
     readonly property bool showMain: !(compact && menuOpen) && !(narrow && showDetail)
@@ -54,6 +69,10 @@ Kit.Window {
             const topics = {}
             const lookup = {}
             root.jobs = data.jobs
+            root.stopWords = data.stopWords || []
+            root.questions = data.asks || []
+            root.recipeCount = data.recipeCount || 0
+            root.manual = data.manual || ""
             data.jobs.forEach(j => { topics[j.id] = j.title + " " + j.question })
             root.index = data.tools.map(function(tool) {
                 lookup[tool.id] = tool
@@ -100,23 +119,73 @@ Kit.Window {
         learning = true
         menuOpen = detailOpen = review = false
     }
+    function tokens(text) {
+        const words = text.toLowerCase().replace(/’/g, "'").split(/[\s,.!?]+/)
+        return words.filter((w, i) => w && !stopWords.includes(w) && words.indexOf(w) === i)
+    }
     function search(keep) {
-        const words = query.text.trim().toLowerCase().split(/\s+/).filter(Boolean)
+        terms = tokens(query.text)
+        let best = 1
+        let picks = []
+        question = ""
+        for (const q of questions) {
+            const count = tokens(q.say).filter(w => terms.includes(w)).length
+            if (count > best) {
+                best = count
+                picks = q.tools
+                question = q.say
+            }
+        }
         const rows = []
         for (const item of index) {
             const tool = item.tool
             if (job && !tool.jobs.includes(job)) continue
-            if (!words.every(w => item.text.includes(w))) continue
-            const score = words.reduce((n, w) => n + (item.name.startsWith(w) ? 2 : item.name.includes(w) ? 1 : 0), 0)
+            if (installedOnly && tool.installed !== true) continue
+            if (readyOnly && !tool.first) continue
+            if (noAdmin && (!tool.first || tool.first.startsWith("sudo "))) continue
+            if (picks.length ? !picks.includes(tool.id) : !terms.every(w => item.text.includes(w))) continue
+            const score = picks.length ? -picks.indexOf(tool.id) :
+                terms.reduce((n, w) => n + (item.name.startsWith(w) ? 2 : item.name.includes(w) ? 1 : 0), 0)
             rows.push({tool: tool, name: item.name, score: score,
                        level: job && tool.start === job ? 0 : tool.level || 4})
         }
         rows.sort((a, b) => b.score - a.score || a.level - b.level ||
                   (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
         matches = rows.map(item => item.tool)
-        results.currentIndex = matches.length ? Math.max(0, matches.findIndex(tool => tool.id === keep)) : -1
-        if (results.currentIndex > 0) results.positionViewAtIndex(results.currentIndex, ListView.Contain)
-        else results.positionViewAtBeginning()
+        arrange(keep)
+    }
+    function arrange(keep) {
+        let list = []
+        if (grouped && matches.length) {
+            const labels = ["Parts other tools need", "Start with these", "Then these", "When you know the job well"]
+            for (const level of [1, 2, 3, 0]) {
+                const tools = matches.filter(t => t.level === level)
+                if (!tools.length) continue
+                list.push({heading: labels[level], level: level, count: tools.length})
+                if (expanded.includes(level)) list = list.concat(tools)
+            }
+        } else list = matches
+        displayRows = list
+        let chosen = list.findIndex(t => t.id && t.id === keep)
+        if (chosen < 0) chosen = list.findIndex(t => !!t.id)
+        results.currentIndex = chosen
+        if (!keep || chosen < 0) results.positionViewAtBeginning()
+        else results.positionViewAtIndex(chosen, ListView.Contain)
+    }
+    function toggleGroup(level) {
+        const opening = !expanded.includes(level)
+        expanded = opening ? expanded.concat([level]) : expanded.filter(n => n !== level)
+        arrange(opening ? matches.find(t => t.level === level)?.id : selected?.id)
+        if (results.currentIndex < 0) query.forceActiveFocus()
+    }
+    function resetFilters() {
+        installedOnly = readyOnly = noAdmin = false
+        expanded = [1]
+    }
+    function example(text) {
+        browse("", false)
+        query.text = text
+        search("")
     }
     function browse(id, learn) {
         practiceOpen = false
@@ -124,6 +193,7 @@ Kit.Window {
         learning = learn
         review = detailOpen = menuOpen = false
         job = id
+        resetFilters()
         query.clear()
         search("")
         query.forceActiveFocus()
@@ -137,38 +207,87 @@ Kit.Window {
         }
         learning = menuOpen = false
         job = ""
+        resetFilters()
         query.text = tool.name
         search(id)
         choose(results.currentIndex, asLesson)
     }
     function choose(i, asLesson) {
-        if (!matches[i]) return
+        const entry = displayRows[i]
+        if (!entry) return
+        if (entry.heading) { toggleGroup(entry.level); return }
         results.currentIndex = i
         detailOpen = true
         review = asLesson
         if (narrow || review) Qt.callLater(detail.focusContent)
     }
     function move(step) {
-        if (!matches.length) return
+        if (!displayRows.length) return
         learning = review = false
-        results.currentIndex = (results.currentIndex + step + matches.length) % matches.length
-        results.positionViewAtIndex(results.currentIndex, ListView.Contain)
+        const current = results.currentIndex
+        const next = query.activeFocus && step > 0 ? 0 :
+                     (Math.max(0, current) + step + displayRows.length) % displayRows.length
+        results.currentIndex = next
+        results.positionViewAtIndex(next, ListView.Contain)
+        results.forceActiveFocus(Qt.TabFocusReason)
     }
     function headline() {
         const n = matches.length
-        // No matches show Kit.Empty instead of a heading.
+        if (grouped) return topic?.title || ""
         if (!n) return ""
-        if (!job && !query.text.trim()) return "All " + n + " tools"
-        if (n === 1) return "One match: " + first.name
-        const number = ["", "", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][n] || String(n)
-        return number + " tools do this." + (first.first && first.installed !== false ? " Start with " + first.name + "." : "")
+        if (question) return n + (n === 1 ? " tool to " : " tools to ") + question
+        if (!query.text.trim()) return "All " + n + " tools"
+        if (n === 1) return "One match for “" + query.text.trim() + "”"
+        return n + " tools match “" + query.text.trim() + "”"
+    }
+    function offer(index, x, y) {
+        const tool = displayRows[index]
+        if (!tool?.id) return
+        results.currentIndex = index
+        const options = []
+        if (tool.first) {
+            options.push({id: "put", label: tool.install ? "Put install line in Terminal" : "Put in Terminal"})
+            options.push({id: "copy", label: "Copy the line"})
+        }
+        options.push({id: "learn", label: "Learn it"})
+        if (tool.home?.startsWith("https://")) options.push({id: "web", label: "Open its website", divider: true})
+        if (manual) options.push({id: "manual", label: "Open the manual", divider: !options.some(o => o.divider)})
+        actions.actions = options
+        actions.popup(x, y)
+    }
+    function putCurrent() {
+        if (!selected?.first) { choose(results.currentIndex, false); return }
+        detailOpen = true
+        detail.put(selected.install || selected.first)
+    }
+    Kit.ActionMenu {
+        id: actions
+        paper: Kit.Theme.surfaceMenu
+        ink: Kit.Theme.textPrimary
+        muted: Kit.Theme.textTertiary
+        accent: Kit.Theme.accentBase
+        onAccent: Kit.Theme.accentOn
+        textScale: Kit.Theme.scale
+        edge: 224
+        actions: []
+        onChosen: action => {
+            if (!root.selected) return
+            if (action === "put") root.putCurrent()
+            else if (action === "copy") desk.copy(root.selected.first)
+            else if (action === "learn") root.choose(results.currentIndex, true)
+            else if (action === "web") Qt.openUrlExternally(root.selected.home)
+            else if (action === "manual") Qt.openUrlExternally(root.manual)
+        }
     }
     onVisibleChanged: if (visible) {
         refresh()
         if (page === "catalogue") query.forceActiveFocus()
-    }
+    } else actions.close()
     onCompactChanged: menuOpen = false
-    onSelectedChanged: if (selected) review = false
+    onSelectedChanged: {
+        actions.close()
+        if (selected) review = false
+    }
     Shortcut {
         sequence: "Escape"
         enabled: root.visible
@@ -179,6 +298,7 @@ Kit.Window {
             else if (root.page === "path") pathView.back()
             else if (root.review) root.review = false
             else if (root.narrow && root.detailOpen) root.detailOpen = false
+            else if (!query.activeFocus && root.page === "catalogue" && !root.learning) query.forceActiveFocus()
             else if (query.text) root.browse(root.job, false)
             else root.hide()
         }
@@ -243,7 +363,7 @@ Kit.Window {
             color: Kit.Theme.surfaceSidebar
             visible: root.showMenu
             Layout.fillHeight: true
-            Layout.preferredWidth: root.compact ? root.width : Math.round(214 * Kit.Theme.scale)
+            Layout.preferredWidth: root.compact ? root.width : Math.round(216 * Kit.Theme.scale)
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 8
@@ -267,7 +387,8 @@ Kit.Window {
                 }
                 Kit.Row {
                     Layout.fillWidth: true
-                    text: "Recipe cards"
+                    text: "Recipes"
+                    hint: root.recipeCount ? String(root.recipeCount) : ""
                     glyph: "cards-three"
                     implicitHeight: Kit.Theme.rowHeight + 4
                     onClicked: root.openRecipe("")
@@ -275,6 +396,7 @@ Kit.Window {
                 Kit.Row {
                     Layout.fillWidth: true
                     text: "Practice sites"
+                    hint: "2"
                     glyph: "flask"
                     implicitHeight: Kit.Theme.rowHeight + 4
                     onClicked: { root.menuOpen = false; root.practiceOpen = true }
@@ -298,7 +420,7 @@ Kit.Window {
                         required property var modelData
                         required property int index
                         width: topics.width
-                        height: Kit.Theme.rowHeight + 3
+                        height: Kit.Theme.rowHeight
                         text: modelData.title
                         hint: String(modelData.count)
                         typeSize: Kit.Theme.label
@@ -351,8 +473,17 @@ Kit.Window {
                     id: query
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
-                    Layout.preferredHeight: Math.max(42, Kit.Theme.listHeight)
-                    placeholderText: "Try “photo” or “wireless devices”"
+                    Layout.preferredHeight: Math.max(38, Kit.Theme.listHeight - 4)
+                    placeholderText: root.topic ? "Find inside " + root.topic.title : "Find a tool"
+                    Words {
+                        visible: !query.text && query.width > 380 * Kit.Theme.scale
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.right: parent.right
+                        anchors.rightMargin: 12
+                        text: "Plain words work"
+                        color: Kit.Theme.textTertiary
+                        font.pixelSize: Kit.Theme.caption
+                    }
                     maximumLength: 256
                     leftPadding: 38
                     Kit.Icon {
@@ -379,19 +510,36 @@ Kit.Window {
                 text: root.message
                 color: Kit.Theme.stateWarn
             }
-            Kit.Empty {
+            Rectangle {
                 visible: !!root.message && !root.index.length && !root.loading
                 Layout.fillWidth: true
-                Layout.topMargin: 40
-                failed: true
-                title: "The tool list did not load"
-                text: root.message + " Your tools are still installed."
-                action: "Try again"
-                onActed: root.refresh()
+                implicitHeight: failed.implicitHeight + 22
+                color: Kit.Theme.surfaceRaised
+                radius: 12
+                RowLayout {
+                    id: failed
+                    anchors.centerIn: parent
+                    width: parent.width - 28
+                    spacing: 12
+                    Kit.Icon { name: "warning"; tint: Kit.Theme.stateWarn }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 2
+                        Words { Layout.fillWidth: true; text: "The list of tools did not open"; font.weight: Font.Medium }
+                        Words {
+                            Layout.fillWidth: true
+                            color: Kit.Theme.textSecondary
+                            font.pixelSize: Kit.Theme.label
+                            text: "The tools still work in Terminal. Recipes work too."
+                        }
+                    }
+                    Kit.Button { text: "Try again"; surface: Kit.Theme.surfaceHover; onClicked: root.refresh() }
+                }
             }
+            Item { visible: !root.index.length && !root.loading; Layout.fillHeight: true }
             Flickable {
                 id: home
-                visible: root.learning
+                visible: root.learning && root.index.length > 0
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
@@ -432,17 +580,6 @@ Kit.Window {
                         onClicked: root.openPath()
                     }
                     Heading { text: "Tools to start with"; font.pixelSize: Kit.Theme.section }
-                    Kit.Wait {
-                        Layout.fillWidth: true
-                        running: root.waiting
-                        doing: "Looking up the tools"
-                        tiles: 3
-                        tileHeight: 86
-                        columns: featuredGrid.columns
-                        blocker: "The desk service may be busy with a long job. Its log says what it is doing."
-                        fix: "Ask again"
-                        onFixed: root.refresh()
-                    }
                     GridLayout {
                         id: featuredGrid
                         Layout.fillWidth: true
@@ -502,110 +639,183 @@ Kit.Window {
                     }
                 }
             }
-            Heading { text: root.headline(); visible: !root.learning && root.matches.length > 0 }
-            Words {
+            ColumnLayout {
+                visible: !root.learning && root.matches.length > 0 && (!root.shortList || root.grouped)
                 Layout.fillWidth: true
-                visible: !root.learning && root.matches.length > 0
-                color: Kit.Theme.textSecondary
-                text: root.job ? root.jobs.find(j => j.id === root.job)?.question || "" :
-                      query.text.trim() ? "Best matches first" : "Easiest first"
+                spacing: 2
+                Heading {
+                    text: root.headline()
+                    maximumLineCount: 2
+                    elide: Text.ElideRight
+                }
+                Words {
+                    visible: !root.shortList && (root.grouped || !!root.question)
+                    Layout.fillWidth: true
+                    font.pixelSize: Kit.Theme.label
+                    color: Kit.Theme.textSecondary
+                    text: root.grouped ? (root.topic?.question || "") + " " + root.matches.length + " tools, " +
+                          root.matches.filter(t => t.installed === true).length + " on this stick." :
+                          root.first ? "Start with " + root.first.name + "." : ""
+                }
+            }
+            Flow {
+                visible: !root.learning && !!root.job
+                Layout.fillWidth: true
+                Layout.preferredHeight: implicitHeight
+                spacing: 6
+                Repeater {
+                    model: [{key: "installedOnly", label: "On this stick"},
+                            {key: "readyOnly", label: "Has a ready line"}, {key: "noAdmin", label: "No admin"}]
+                    delegate: Kit.Button {
+                        required property var modelData
+                        text: modelData.label
+                        checked: root[modelData.key]
+                        glyph: checked ? "check" : ""
+                        onClicked: {
+                            root[modelData.key] = !root[modelData.key]
+                            root.search("")
+                        }
+                    }
+                }
             }
             Kit.Wait {
+                id: waitPanel
                 Layout.fillWidth: true
-                running: root.waiting && !root.learning
+                visible: running && stage >= 4
+                running: root.waiting
                 doing: "Looking up the tools"
-                tiles: 4
-                tileHeight: 58
                 blocker: "The desk service may be busy with a long job. Its log says what it is doing."
                 fix: "Ask again"
                 onFixed: root.refresh()
             }
-            Kit.Empty {
+            Column {
+                visible: root.waiting && waitPanel.stage >= 2
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                spacing: 2
+                Repeater {
+                    model: 4
+                    delegate: Item {
+                        width: parent.width
+                        height: root.rowHeight
+                        Row {
+                            anchors.verticalCenter: parent.verticalCenter
+                            x: 14
+                            spacing: 16
+                            Rectangle { width: 80; height: 10; radius: 5; color: Kit.Theme.surfaceRaised }
+                            Rectangle { width: Math.min(340, Math.max(0, parent.parent.width - 124)); height: 10; radius: 5; color: Kit.Theme.surfaceRaised }
+                        }
+                    }
+                }
+            }
+            Item { visible: root.waiting && waitPanel.stage < 2; Layout.fillHeight: true }
+            Flickable {
+                id: empty
                 visible: !root.learning && !root.matches.length && root.index.length > 0
                 Layout.fillWidth: true
-                Layout.topMargin: 40
-                glyph: "magnifying-glass"
-                title: query.text.trim() ? "Nothing matches “" + query.text.trim() + "”" : "No tools for this job"
-                text: query.text.trim() ? "Use fewer words, or a word for what you want to do." : "Choose a different job, or search all the tools."
-                action: query.text.trim() ? "Clear the search" : "Search all the tools"
-                onActed: root.browse(query.text.trim() ? root.job : "", false)
+                Layout.fillHeight: true
+                clip: true
+                contentWidth: width
+                contentHeight: suggestions.implicitHeight
+                C.ScrollBar.vertical: Kit.ScrollBar {}
+                ColumnLayout {
+                    id: suggestions
+                    width: empty.width
+                    spacing: 6
+                    Heading {
+                        text: root.job ? "No tools match these filters" : "No tool does “" + query.text.trim() + "”"
+                    }
+                    Words {
+                        Layout.fillWidth: true
+                        text: root.job ? "Try another filter or search all the tools." :
+                                         "Say what you want to happen, like “recover deleted photos”."
+                        color: Kit.Theme.textSecondary
+                        font.pixelSize: Kit.Theme.label
+                    }
+                    Kit.Button { visible: !!root.job; text: "Clear filters"; onClicked: root.browse(root.job, false) }
+                    Words {
+                        Layout.topMargin: 10
+                        text: "People often look for"
+                        color: Kit.Theme.textTertiary
+                        font.pixelSize: Kit.Theme.caption
+                    }
+                    Flow {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: implicitHeight
+                        spacing: 6
+                        Repeater {
+                            model: ["recover deleted photos", "read photo metadata", "record my desktop"]
+                            delegate: Kit.Button {
+                                required property string modelData
+                                text: modelData
+                                onClicked: root.example(modelData)
+                            }
+                        }
+                    }
+                }
             }
             ListView {
                 id: results
                 visible: !root.learning && root.matches.length > 0
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+                Layout.minimumHeight: 0
                 clip: true
-                model: root.matches
-                spacing: 8
+                model: root.displayRows
+                spacing: 2
                 keyNavigationEnabled: true
                 boundsBehavior: Flickable.StopAtBounds
                 C.ScrollBar.vertical: Kit.ScrollBar {}
-                delegate: C.AbstractButton {
-                    id: row
-                    required property int index
-                    required property var modelData
-                    readonly property var other: modelData.instead[0]
+                Keys.onRightPressed: {
+                    root.choose(currentIndex, false)
+                    if (root.selected) Qt.callLater(detail.focusContent)
+                }
+                Keys.onReturnPressed: root.putCurrent()
+                Keys.onEnterPressed: root.putCurrent()
+                delegate: ToolResult {
                     width: results.width
-                    height: Math.max(58, summary.implicitHeight + 16)
-                    focusPolicy: Qt.StrongFocus
-                    hoverEnabled: true
-                    Accessible.name: modelData.name + ". " + modelData.does + " " + modelData.difficulty
-                    background: Rectangle {
-                        radius: 10
-                        color: row.visualFocus || row.index === results.currentIndex ? Kit.Theme.accentSoft :
-                               row.hovered ? Kit.Theme.surfaceHover : Kit.Theme.surfaceRaised
-                    }
+                    terms: root.terms
+                    rowHeight: root.rowHeight
+                    expanded: root.expanded.includes(modelData.level)
+                    starter: root.job ? modelData.start === root.job : !!root.question && index === 0
                     onClicked: root.choose(index, false)
-                    Keys.onReturnPressed: click()
+                    onMenuRequested: (x, y) => root.offer(index, x, y)
                     onActiveFocusChanged: if (activeFocus) {
                         results.currentIndex = index
                         results.positionViewAtIndex(index, ListView.Contain)
                     }
-                    // Three columns as 2.6: the name, what it does well over its catch, then its level.
-                    RowLayout {
-                        id: summary
-                        width: row.width - 28
-                        x: 14
-                        anchors.verticalCenter: parent.verticalCenter
-                        spacing: 14
-                        Words {
-                            Layout.preferredWidth: Math.round(86 * Kit.Theme.scale)
-                            text: row.modelData.name
-                            font.weight: Font.Medium
-                            elide: Text.ElideRight
-                            wrapMode: Text.NoWrap
-                        }
-                        ColumnLayout {
-                            Layout.fillWidth: true
-                            spacing: 2
+                }
+            }
+            Flow {
+                visible: results.activeFocus && !!root.selected
+                Layout.fillWidth: true
+                Layout.preferredHeight: implicitHeight
+                spacing: 10
+                Repeater {
+                    model: [["Enter", root.selected?.first ? "Put in Terminal" : "Details"],
+                            ["Right", "Its buttons"], ["Esc", "Back to the box"]]
+                    delegate: Row {
+                        required property var modelData
+                        spacing: 6
+                        Rectangle {
+                            width: keyLabel.implicitWidth + 12
+                            height: keyLabel.implicitHeight + 4
+                            radius: 3
+                            color: Kit.Theme.surfaceRaised
                             Words {
-                                Layout.fillWidth: true
-                                text: row.modelData.does
-                                // One line as 2.6; a second at larger text sizes instead of cutting words.
-                                maximumLineCount: 2
-                                elide: Text.ElideRight
-                                wrapMode: Text.Wrap
-                            }
-                            Words {
-                                Layout.fillWidth: true
-                                color: Kit.Theme.textSecondary
-                                font.pixelSize: Kit.Theme.label
-                                text: row.modelData.limit || (row.other ? row.other.name + ": " + row.other.why : "")
-                                visible: !!text
-                                elide: Text.ElideRight
-                                wrapMode: Text.NoWrap
+                                id: keyLabel
+                                anchors.centerIn: parent
+                                font.family: Kit.Theme.mono
+                                font.pixelSize: Kit.Theme.caption
+                                text: modelData[0]
                             }
                         }
-                        Dots { level: row.modelData.level }
                         Words {
-                            text: row.modelData.installed === false ? "Missing" :
-                                  row.index === 0 && row.modelData.first ? "Start here" : row.modelData.difficulty
-                            color: row.modelData.installed === false ? Kit.Theme.stateWarn :
-                                   row.index === 0 && row.modelData.first ? Kit.Theme.accentBase : Kit.Theme.textTertiary
-                            font.pixelSize: Kit.Theme.label
-                            wrapMode: Text.NoWrap
-                            visible: summary.width > 360 * Kit.Theme.scale
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: modelData[1]
+                            font.pixelSize: Kit.Theme.caption
+                            color: Kit.Theme.textSecondary
                         }
                     }
                 }
@@ -615,7 +825,7 @@ Kit.Window {
             Layout.fillHeight: true
             Layout.preferredWidth: 250 * Kit.Theme.scale
             color: Kit.Theme.surfaceSidebar
-            visible: root.page === "catalogue" && root.learning && !root.compact
+            visible: root.page === "catalogue" && root.learning && root.index.length > 0 && !root.compact
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 20

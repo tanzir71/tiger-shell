@@ -1,5 +1,20 @@
 {
 "schema": 1,
+"stopWords": ["what","is","my","the","a","an","how","do","i","to","on","in","of","for","who","are","there","that","this","it","its","with","can","does","doesn't","don't","site's"],
+"asks": [
+{"say":"recover deleted photos","tools":["foremost","testdisk","autopsy"]},
+{"say":"restore lost partitions","tools":["testdisk"]},
+{"say":"read photo metadata","tools":["libimage-exiftool-perl","exiv2","exifprobe"]},
+{"say":"save a web page as a picture","tools":["cutycapt"]},
+{"say":"record my desktop","tools":["recordmydesktop"]},
+{"say":"write a report","tools":["dradis","faraday"]},
+{"say":"open a SQLite database","tools":["sqlitebrowser"]},
+{"say":"read an Access database","tools":["mdbtools"]},
+{"say":"look inside an APK","tools":["apktool","jadx"]},
+{"say":"inspect a local binary","tools":["radare2","ghidra"]},
+{"say":"check files for viruses","tools":["clamav"]},
+{"say":"compare similar files","tools":["ssdeep"]}
+],
 "source": "Kali rolling package index, 19 December 2026",
 "levels": {
 "0": "",

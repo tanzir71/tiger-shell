@@ -13,7 +13,9 @@ const node = (tag, text, cls = "") => {
   return el;
 };
 
-function catalogue({ tools, jobs, fill, levels }, examples) {
+function catalogue({ tools, jobs, fill, levels, stopWords = [], asks = [] }, examples) {
+  const terms = (s) => [...new Set(s.toLowerCase().replaceAll("’", "'").split(/[\s,.!?]+/)
+    .filter((w) => w && !stopWords.includes(w)))];
   const byId = new Map(tools.map((tool) => [tool.id, tool]));
   const all = { id: "", title: "Everything" };
   const groups = [all, ...jobs];
@@ -111,12 +113,23 @@ function catalogue({ tools, jobs, fill, levels }, examples) {
 
   let matches;
   function render() {
-    const words = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const words = terms(query.value);
+    let best = 1;
+    let picks = [];
+    for (const question of asks) {
+      const count = terms(question.say).filter((w) => words.includes(w)).length;
+      if (count > best) {
+        best = count;
+        picks = question.tools;
+      }
+    }
     const rank = (name) => words.reduce((score, word) =>
       score + (name.startsWith(word) ? 2 : name.includes(word) ? 1 : 0), 0);
-    matches = entries.filter((entry) => words.every((word) => entry.text.includes(word)));
+    matches = entries.filter((entry) => picks.length ? picks.includes(entry.tool.id)
+      : words.every((word) => entry.text.includes(word)));
     // Use the same character order as the offline catalogue, including punctuation.
-    matches.sort((a, b) => rank(b.name) - rank(a.name) || a.level - b.level ||
+    matches.sort((a, b) => picks.indexOf(a.tool.id) - picks.indexOf(b.tool.id) ||
+      rank(b.name) - rank(a.name) || a.level - b.level ||
       (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     $("title").textContent = `${current.title}, ${matches.length} ${matches.length === 1 ? "tool" : "tools"}`;
     $("order").textContent = words.length ? "Best matches first" : "Easiest first";

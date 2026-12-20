@@ -14,7 +14,6 @@ from . import paths
 from .controls import ControlError, Controls
 
 KINDS = ("Recipe", "Tool", "App", "Setting", "Cheat-sheet", "Sheet", "File")
-STOP = frozenset("what who is are there my the a an how do i to on".split())
 _ID = re.compile(r"[a-zA-Z0-9_.+-]+")
 _PLACES = (Path("/usr/share/applications"), Path("/usr/local/share/applications"),
            paths.STATE.parent / "applications", paths.SHARE / "apps")
@@ -183,6 +182,10 @@ class Index:
         self.grams = defaultdict(set)
         self.phrases = defaultdict(set)
         self.fallbacks = {}
+        from .areas.tools import catalogue_data
+        _, _, stop, asks = catalogue_data()
+        self.stop = frozenset(stop)
+        self.questions = [(self.terms(q["say"]), q["tools"]) for q in asks]
         for source in (_desktop_files(), _notes(), _catalogue()):
             for item in source:
                 self._add(item)
@@ -209,13 +212,17 @@ class Index:
         name = normal(item.title)
         self.names[item.id] = name
         for word in normal(" ".join((item.title, item.id.partition(":")[2], item.text, item.words))).split():
-            if word not in STOP:
+            if word not in self.stop:
                 self.tokens[word].add(item.id)
         for word in normal(" ".join((item.title, item.id.partition(":")[2], item.text))).split():
-            if word not in STOP:
+            if word not in self.stop:
                 self.own[word].add(item.id)
         for gram in _grams(name):
             self.grams[gram].add(item.id)
+
+    def terms(self, text):
+        words = text.casefold().replace("’", "'").split()
+        return set(normal(" ".join(w for w in words if w.strip(".,?!") not in self.stop)).split()) - self.stop
 
     def search(self, query, *, mine=False):
         if not isinstance(query, str) or len(query) > 256:
@@ -223,13 +230,18 @@ class Index:
         key = normal(query)
         if not key:
             return []
-        terms = set(key.split()) - STOP
+        terms = self.terms(query)
         scores = {}
         own = set()
         if terms:
             matches = set.intersection(*(self.tokens.get(term, set()) for term in terms))
             scores.update(dict.fromkeys(matches, .7))
             own = set.intersection(*(self.own.get(term, set()) for term in terms))
+            words, tools = max(self.questions, key=lambda q: len(terms & q[0]), default=(set(), ()))
+            if len(terms & words) >= 2:
+                for position, tool in enumerate(tools):
+                    if "tool:" + tool in self.entries:
+                        scores["tool:" + tool] = .84 - position * .001
         for phrase, targets in self.phrases.items():
             if " " + phrase + " " in " " + key + " ":
                 for target in targets:

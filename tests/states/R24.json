@@ -1,0 +1,19 @@
+{
+ "shared": {
+  "window": "toolbox",
+  "size": [1180, 690],
+  "theme": "monsoon",
+  "text": 100,
+  "reset": "toolbox.index = []; toolbox.page = 'catalogue'; toolbox.pending = ''; toolbox.message = ''; toolbox.browse('', false)",
+  "answers": {
+   "State tools": {"from": "desk", "change": {"tools": {"*": {"installed": true, "install": ""}}}},
+   "Put": {"ok": true, "message": "Done"}
+  }
+ },
+ "R24.1": {"open": "toolbox.browse('web', false)", "click": ["On this stick"]},
+ "R24.2": {"open": "toolbox.example('gobu')"},
+ "R24.18": {"size": [640, 366], "open": "toolbox.example('photo')", "then": "toolbox.offer(0, 220, 90)"},
+ "R24.19": {"size": [640, 366], "answers": {"State tools": null}, "wait": 0.5},
+ "R24.20": {"size": [640, 366], "answers": {"State tools": {"ok": false, "message": "The catalogue is unavailable."}}},
+ "R24.21": {"size": [640, 366], "open": "toolbox.example('photo')", "then": "toolbox.move(1)"}
+}
