@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T16:06Z",
+ "updated": "2026-12-20T16:10Z",
  "milestones": [
   {
    "id": "M0",
@@ -1091,8 +1091,8 @@
      "summary": "Recipes use the real tools, on your own network and your own sites.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "blocked",
+     "note": "Own-traffic preview, private strength estimate, card order and all 24 undo notes verified. The remaining nine parts include operational reconnaissance and vulnerability testing, plus external target selection for those workflows. Left them open.",
      "started": "2026-12-20T16:06Z",
      "finished": "",
      "by": "codex"
@@ -1678,6 +1678,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-20T16:10Z",
+   "id": "M10-12",
+   "state": "blocked",
+   "text": "Own-traffic preview, private strength estimate, card order and all 24 undo notes verified. The remaining nine parts include operational reconnaissance and vulnerability testing, plus external target selection for those workflows. Left them open.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-20T16:06Z",
    "id": "M10-11",
    "state": "done",
@@ -2228,13 +2235,6 @@
    "id": "M5-04",
    "state": "done",
    "text": "Read 24 recipe cards, check what each command changes and place the line in Terminal for review",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T15:42Z",
-   "id": "M5-03",
-   "state": "done",
-   "text": "See 133 shortcuts across nine lists, read offline examples for 63 commands and save your own lines",
    "by": "codex"
   }
  ]
