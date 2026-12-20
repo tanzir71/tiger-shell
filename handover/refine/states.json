@@ -13277,11 +13277,11 @@
    "title": "With the dock",
    "sheet": "Shortcut: The line",
    "note": "The dock hides or shows as before. The line is under it, in the 10 px the dock leaves free.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Six pinned apps at 44 pixels on a 58 high dock. KWin measures 78 high including two 10 pixel margins after the first theme change. The line has clear space above and below. Plasma rounds the dock ends by 2 pixels.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
-   "compared": "2026-12-20T17:34Z",
+   "at": "2026-12-20T17:36Z",
+   "compared": "2026-12-20T17:36Z",
    "points": [
     1,
     1

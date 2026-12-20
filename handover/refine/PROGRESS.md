@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**151 of 569 finished.** 396 to do, 22 built, not checked, 144 checked, 7 left out.
+**152 of 569 finished.** 396 to do, 21 built, not checked, 145 checked, 7 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-14 The learning path, with real tools | 1 of 9 | - | R7.13, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
-| M11-01 Shortcut presses the keys | 22 of 23 | R28.5 | - |
+| M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 0 of 11 | - | R28.20-26, F28, F29, F30, F31 |
 | M11-03 The full sheet, with every command | 0 of 14 | - | R9.1-11, F32, F33, F34 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
@@ -70,6 +70,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R28.5 With the dock** (2026-12-20, codex): Six pinned apps at 44 pixels on a 58 high dock. KWin measures 78 high including two 10 pixel margins after the first theme change. The line has clear space above and below. Plasma rounds the dock ends by 2 pixels.
 - **F26 Pressing a tile presses the keys** (2026-12-20, codex): With Files in front, chose New tab, approved the inline and keyboard prompts and saw a second Dolphin tab. Super plus slash then 2 added a third tab.
 - **F27 It asks once, and knows when not to** (2026-12-20, codex): The real first click waited for Allow. Automated tests denied unapproved delivery, five password prompt classes, a simulated locked screen and another window of the same process. No keys reached the mock until all checks passed.
 - **R28.1 At rest** (2026-12-20, codex): The 72 by 3 tertiary line is centred four pixels from the edge. The live dock is above it.
@@ -109,4 +110,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R8.2 No file yet** (2026-12-20, codex): All six points agree. Drop or choose, dimmed file placeholder and disabled actions. The foot explains what is missing.
 - **R8.3 That file is not there** (2026-12-20, codex): All six points agree. The inline amber suggestion offers Use it. No command is prepared until the person accepts a real path. Verified with a misspelled local file.
 - **R8.4 It is a folder** (2026-12-20, codex): All six points agree. The folder warning and disabled actions stay in place, with the reason beside them.
-- **R8.5 A file name with spaces** (2026-12-20, codex): Full absolute path with spaces quoted as one value in a picker chip. Four of six points agree. Retained the option terminator and full path for predictable handling in Terminal.
