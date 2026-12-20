@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T16:10Z",
+ "updated": "2026-12-20T16:28Z",
  "milestones": [
   {
    "id": "M0",
@@ -1103,10 +1103,10 @@
      "summary": "Why a button is off, what goes in the line, and how to undo it.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Search all 24 recipes, check the file or connection and see why a button is unavailable.",
      "started": "2026-12-20T16:10Z",
-     "finished": "",
+     "finished": "2026-12-20T16:28Z",
      "by": "codex"
     },
     {
@@ -1678,6 +1678,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-20T16:28Z",
+   "id": "M10-13",
+   "state": "done",
+   "text": "Search all 24 recipes, check the file or connection and see why a button is unavailable.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-20T16:10Z",
    "id": "M10-12",
    "state": "blocked",
@@ -2228,13 +2235,6 @@
    "id": "M5-05",
    "state": "done",
    "text": "Practise eight web app checks with examples, fill-in-the-blank notes and progress saved on your desk",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T15:48Z",
-   "id": "M5-04",
-   "state": "done",
-   "text": "Read 24 recipe cards, check what each command changes and place the line in Terminal for review",
    "by": "codex"
   }
  ]
