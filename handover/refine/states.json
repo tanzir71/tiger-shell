@@ -1506,10 +1506,10 @@
    "title": "Nothing in front",
    "sheet": "Menus and X-ray: When there is nothing to show",
    "note": "Shown when only the wallpaper is in front.",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": "",
+   "by": "codex",
+   "at": "2026-12-20T14:28Z",
    "compared": "2026-12-20T14:26Z",
    "points": [
     3,
