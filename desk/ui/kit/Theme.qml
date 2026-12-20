@@ -8,6 +8,12 @@ QtObject {
     readonly property bool serviceDown: !!desk.down
     readonly property bool restarting: !!desk.restarting
     readonly property color surfaceWindow: colours.surfaceWindow
+    // The same in every theme (tokens.json fixed): the island, and the dot of a recording.
+    readonly property color islandSurface: colours.islandSurface
+    readonly property color islandInk: colours.islandInk
+    readonly property color islandMuted: colours.islandMuted
+    readonly property color islandChosen: colours.islandChosen
+    readonly property color stateRecord: colours.stateRecord
     readonly property color surfaceSidebar: colours.surfaceSidebar
     readonly property color surfaceRaised: colours.surfaceRaised
     readonly property color surfaceMenu: colours.surfaceMenu

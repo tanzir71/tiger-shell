@@ -17,8 +17,15 @@ Window {
     title: "Parts"
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    width: 644
-    height: ({controls: 456, fields: 309, rows: 298, empty: 326, tips: 80, scroll: 112, down: 83, keys: 54})[page] || 456
+    width: page.startsWith("choice") ? 300 : page.startsWith("q") ? (page === "q7" ? 600 : 420) : 644
+    height: ({controls: 456, fields: 309, rows: 298, empty: 326, tips: 80, scroll: 112, down: 83, keys: 54,
+              choice10: 230, q3: 250, q4: 250, q5: 280, q6: 220, q7: 220, q21: 280})[page] ||
+            (page.startsWith("choice") ? 190 : 456)
+    // Each question page asks afresh.
+    onPageChanged: {
+        questionPage.active = false
+        questionPage.active = page.startsWith("q")
+    }
     function look(item, column) {
         if ("preview" in item && (column === "Hover" || column === "Focus")) item.preview = column.toLowerCase()
     }
@@ -26,6 +33,8 @@ Window {
         anchors.fill: parent
         radius: 12
         color: Kit.Theme.surfaceWindow
+        // The question pictures show the card on the wallpaper.
+        visible: !root.page.startsWith("q")
     }
     component Caption: Text {
         font.family: Kit.Theme.family
@@ -269,6 +278,76 @@ Window {
         y: 14
         width: root.width - 28
         visible: root.page === "down"
+    }
+
+    // Sheet R22.9-12: one drop-down list each. tests/states/R22.json opens its list from inside.
+    Item {
+        anchors.fill: parent
+        visible: root.page.startsWith("choice")
+        readonly property var sample: ({
+            choice9: {title: "When it lands", current: 1, items: ["Ask me", "Keep a copy on the stick", "Do nothing"]},
+            choice10: {title: "Keyboard", current: 6, items: ["Arabic", "Bangla (Jatiya)", "Bangla (Khipro)",
+                "Bangla (Probhat)", "Bangla (Unijoy)", "English (UK)", "English (US)", "French", "German", "Hindi", "Spanish"]},
+            choice11: {title: "Copy to", current: 0, items: [{id: "backup", title: "Backup drive", text: "412 GB free"},
+                {id: "kingston", title: "Kingston", why: "too small"}, {id: "stick", title: "This stick", why: "same stick"}]},
+            choice12: {title: "Wi-Fi card", current: -1, items: [], empty: "Plug a card in, and it shows up here"}
+        })[root.page] || {title: "", current: -1, items: []}
+        Text {
+            x: 20
+            y: 20
+            text: parent.sample.title
+            font.family: Kit.Theme.family
+            font.pixelSize: Kit.Theme.label
+            font.weight: Font.Medium
+            color: Kit.Theme.textPrimary
+        }
+        Kit.Choice {
+            x: 20
+            y: 42
+            visible: root.page.startsWith("choice")
+            model: parent.sample.items
+            currentIndex: parent.sample.current
+            emptyText: parent.sample.empty || ""
+            Accessible.name: parent.sample.title
+        }
+    }
+
+    // Sheet R27: the question window as each picture draws it, on the wallpaper. R27.1, R27.2 and R27.8 are
+    // asked by the real windows instead (tests/states/R27.json).
+    Loader {
+        id: questionPage
+        active: root.page.startsWith("q")
+        x: root.page === "q7" ? 36 : 24
+        y: ({q3: 64, q4: 64, q5: 29, q6: 49, q7: 22, q21: 29})[root.page] || 24
+        sourceComponent: Kit.Question {
+            Component.onCompleted: {
+                const back = {glyph: "arrow-u-up-left", title: "Put the desk back as it was?", text: "Your files stay.",
+                              actions: [{id: "no", title: "Not now"},
+                                        {id: "back", title: "Put back", kind: "main", verb: "Putting back\u2026"}]}
+                const samples = {
+                    q3: Object.assign({}, back, {doing: "Putting back the dock\u2026"}),
+                    q4: back,
+                    q5: Object.assign({}, back, {text: "4 things change. Your files stay.", factsTitle: "What changes", factsOpen: true,
+                                                 facts: ["Theme: Padma to Monsoon", "Dock: 14 apps to 11", "Text: 125% to 100%",
+                                                        "Shortcuts: 3 of yours go"]}),
+                    q6: {glyph: "note-pencil", title: "Keep your changes to this loadout?", text: "You moved 2 apps and changed the theme.",
+                         actions: [{id: "back", title: "Back"}, {id: "forget", title: "Forget them", kind: "stop", apart: true},
+                                   {id: "keep", title: "Keep", kind: "main"}]},
+                    q7: back,
+                    q21: {glyph: "clock", tone: "warn", title: "3 things are not finished", text: "Leaving now stops them.",
+                          rows: [{glyph: "record", title: "Recording the screen", text: "4:12, not saved yet"},
+                                 {glyph: "copy", title: "Copying this stick to Backup", text: "61%, about 6 minutes"}],
+                          actions: [{id: "stay", title: "Stay"}, {id: "leave", title: "Leave now", kind: "stop"},
+                                    {id: "wait", title: "Wait, then leave", kind: "main"}]}
+                }
+                set(samples[root.page] || back)
+                if (root.page === "q3") answer("back")
+                if (root.page === "q4") fail({title: "The dock could not be put back",
+                                              text: "Everything else is back. The dock file is in use.",
+                                              actions: [{id: "leave", title: "Leave it"},
+                                                        {id: "again", title: "Try again", kind: "main"}]})
+            }
+        }
     }
 
     Row {

@@ -21,6 +21,8 @@ In code, find data with `tigershell.paths`: it returns the installed folder, or 
 
 `themes/build.py` writes `themes/out/<id>/`. Each folder holds `Tiger<Name>.colors`, the Plasma style under `plasma/Tiger<Name>/`, `Tiger<Name>.colorscheme`, `Tiger<Name>.profile`, `gtk.css`, `slate.css` and `theme.json`. The latter maps camel-case keys (`surfaceWindow`, `accentBase`, etc.) to opaque `#rrggbb` values for QML.
 
+`tokens.json` `fixed` holds the colours that are the same in every theme: `island.surface` #08080A, `island.ink` #F4F7FA, `island.muted` #8D8E92, `island.chosen` #1C1D1F and `state.record` #FB5E33. `build.py` adds them to every `theme.json` (`islandSurface`, `islandInk`, `islandMuted`, `islandChosen`, `stateRecord`, also on `Theme` in QML). A local theme may leave them out.
+
 Window frames live in `plasma/aurorae/Tiger<Name>/`. In `kwinrc` the group `org.kde.kdecoration2` uses `library=org.kde.kwin.aurorae.v2`, `theme=__aurorae__svg__Tiger<Name>`, an empty `ButtonsOnLeft`, `ButtonsOnRight=IAX` and `BorderSize=Normal`. Normal keeps the frame's 4 px sides and bottom, in the window colour, which is room enough to round the bottom corners at 12: Aurorae cannot round the app itself.
 
 The icon theme is `TigerShell` for dark themes and `TigerShell-Light` for Padma. Tiger Shell app icons use `tiger-<app>`; Kali apps keep the names in their own desktop files. `icons/build.py` maps the aliases.
@@ -329,6 +331,17 @@ A chip on a page: `<span data-feature="xray"></span>`. Feature words: `xray tool
 
 `tool-examples.json` maps package id to `[reviewed template, explanation of the program, limitation]`. Only an exact match with the entry’s `first` gets a command. Installation previews use that same set of packages. `State("tools")` returns `jobs` with counts, `tools` with `first` (filled or empty), `parts`, `limit`, `difficulty`, `instead`, `installed` (true, false or null if unknown) and `install`, and a list of `featured` ids. `Act("tools", "show", {"name": ...})` and `desk tool NAME` accept the package or displayed name. `Open("tool:ID", "learn")` sends `ShowWindow("toolbox:ID")` to open that tool’s question. Ordinary `ShowWindow("toolbox")` toggles the window.
 
+## Shared parts: `desk/ui/kit/`
+
+Every window builds from these, so the same thing looks and behaves the same everywhere (sheet R19, R22, R27). `tests/states/Parts.qml` shows each one as its picture draws it.
+
+- `Choice {model, value; onPicked(id)}`: a drop-down list. `model` is a list of words or of `{id, title, text, why}`: `text` is said at the right, `why` greys the choice and says why beside it. From 9 choices a field on top filters, and 8 rows show before it scrolls. `emptyText` is the one grey line when there is nothing to choose. `currentIndex` and `currentText` work as in `ComboBox`
+- `Question {title, text, facts, actions: [{id, title, kind}], field; onAnswered(id, value)}`: `kind` is `main`, `stop` or empty. The first action is the cautious one and takes Escape; `main` takes Enter. At most three actions. `value` is what was typed in `field`, the caption of a field that must say `match` before `main` works. Also `glyph`, `tone` (`stop` or `warn`), `factsTitle` (the link that opens `facts`, closed at first) and `rows: [{glyph, title, text}]`. An action with `verb` waits in place, saying it; then call `finish()`, or `fail({title, text, actions})` to say what went wrong in the same window. An action with `apart` stands alone on the left
+- `ask(spec, done)` on `Window` and `Panel` shows one `Question` over the middle of that window, the window covered with 62% `surface.window`; `spec` holds the properties above, `done(id, value, question)` hears the answer. Asking again brings the first question forward. `asking` in `main.qml` (`kit/QuestionWindow.qml`) asks with nothing of ours in front
+- `Theme.serviceDown` is true while nothing owns the desk's bus name, or a reply says `down: true` (`TIGER_STATES` can). Every `Window` and `Panel` then shows `Down.qml` over everything, and calls its `refresh()` when the service is back. `desk.restart()` runs `systemctl --user start app-io.github.tanzir71.tigershell.service`
+- `Empty {glyph, failed, title, text, action, primary; onActed}` for nothing here, nothing matches, needs something first and did not work. `Wait {running, doing, usual, stoppable, blocker, fix, tiles}` is the clock for every wait; `Button {working, verb}` says its verb after 0.2 s
+- `Tip {text, keys}` names a part on hover after 400 ms. `ScrollBar`, `Tick`, `Key` (writes Super for Meta and Enter for Return), `Row {offer, status, preview}`, `Button {kind: "icon"}`
+
 ## Refinement
 
 Names fixed in advance for M10 to M12, so that items can be built in any order. When you build one, move its line up into the section it belongs to.
@@ -337,8 +350,6 @@ Names fixed in advance for M10 to M12, so that items can be built in any order. 
 |---|---|---|
 | All | `handover/refine/states.json` | `states`: `{id, item, title, sheet, note, status, said, by, at, compared, points, ours, picture, numbers, size, part}`. `checks`: `{id, item, from, title, want, have, where, prove, status, said, by, at}`. Status is `todo`, `built`, `seen` or `skip`. Only `state.py` and `compare.py` write it |
 | M10-01 | `TIGER_STATES` | Path of a file in `tests/states/`. The QML bridge then answers from the file and never reaches the bus. Ignored unless `/.dockerenv` exists |
-| M10-02 | Colours `island.surface`, `island.ink`, `island.muted`, `island.chosen`, `state.record` | The same value in all four themes. In QML `islandSurface`, `stateRecord` |
-| M10-02 | `kit/Choice.qml`, `kit/Question.qml` | `Choice {model: [{id, title, text, why}], value; onPicked(id)}`. `Question {title, text, facts, actions: [{id, title, kind}], field; onAnswered(id, value)}`. `kind` is `main`, `stop` or empty. The first action is the cautious one and takes Escape |
 | M10-04 | `desk xray file PATH`, `Act("xray", "file", {path})` | Sets `{file}` for the window in front, until it closes. `State("xray")` adds `file` and `why` (`no-list`, `nothing-in-front`, empty) |
 | M10-05 | `themes/out/<id>/kvantum/Tiger<Name>/` | `Tiger<Name>.svg`, `Tiger<Name>.kvconfig`. Installed in `/usr/share/Kvantum/` |
 | M10-07 | `docs/data/tool-examples.json` | `{id: [template, what, limit, {token: words}]}`. The fourth part is optional and is read before `_WORDS` |

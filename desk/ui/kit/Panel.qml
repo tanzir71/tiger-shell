@@ -6,6 +6,8 @@ Windows.Window {
     id: root
     property bool interactive: true
     property bool escapeCloses: true
+    // QuestionWindow.qml holds only its question, so nothing needs covering.
+    property bool covers: true
     property int edge: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorRight
     property int gap: 8
     property int leftGap: 0
@@ -31,6 +33,46 @@ Windows.Window {
         else show()
     }
     Rectangle { anchors.fill: parent; color: root.fill; radius: root.corner; z: -1 }
+    // One question at a time over the middle of this panel (R27.1): the window behind is covered with 62%
+    // surface.window, and the rest of the desk still works. Asking again brings the first one forward.
+    // done(id, value, question) hears the answer; see Question.qml for what to ask, finish() and fail().
+    property Item question: null
+    function ask(spec, done) {
+        if (question) {
+            if (!visible) show()
+            raise()
+            requestActivate()
+            question.forward()
+            return question
+        }
+        const made = asking.createObject(cover)
+        made.set(spec)
+        made.answered.connect((id, value) => { if (done) done(id, value, made) })
+        made.closed.connect(() => {
+            root.question = null
+            made.destroy()
+        })
+        question = made
+        return made
+    }
+    Rectangle {
+        id: cover
+        anchors.fill: parent
+        z: 900
+        visible: root.covers && root.question !== null
+        color: Qt.alpha(Theme.surfaceWindow, .62)
+        radius: root.corner
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            acceptedButtons: Qt.AllButtons
+            onWheel: wheel => wheel.accepted = true
+        }
+    }
+    Component {
+        id: asking
+        Question { anchors.centerIn: parent }
+    }
     // The service stopped: one card over the whole panel, as in Window.qml.
     Rectangle {
         anchors.fill: parent
@@ -58,7 +100,7 @@ Windows.Window {
         }
     }
     Shortcut {
-        enabled: root.visible && root.interactive && root.escapeCloses
+        enabled: root.visible && root.interactive && root.escapeCloses && !root.question
         sequence: "Escape"
         onActivated: root.hide()
     }

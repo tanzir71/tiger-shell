@@ -13,13 +13,12 @@
   "answers": {"State phone": {"desk": "Tiger Shell", "main": "", "wifi": true, "bluetooth": true,
                               "text": "No phone paired.", "devices": []}}
  },
- "R22.9": {"window": "arrivals", "open": "arrivals.editing = true", "inside": {"Choice": "popup.open()"}},
- "R22.10": {"window": "arrivals", "open": "arrivals.editing = true", "inside": {"Choice": "popup.open()"}},
- "R22.11": {"window": "arrivals", "open": "arrivals.editing = true", "inside": {"Choice": "popup.open()"}},
- "R22.12": {
-  "window": "arrivals",
-  "open": "arrivals.editing = true",
-  "inside": {"Choice": "popup.open()"},
-  "answers": {"State arrivals": {"items": [], "rules": [], "kinds": [], "text": "No new arrivals."}}
- }
+ "R22.9": {"window": "tests/states/Parts.qml", "open": "page = 'choice9'", "size": [300, 190],
+            "inside": {"Choice": "popup.open()"}},
+ "R22.10": {"window": "tests/states/Parts.qml", "open": "page = 'choice10'", "size": [300, 230],
+             "inside": {"Choice": "popup.open(); filter = 'ban'"}},
+ "R22.11": {"window": "tests/states/Parts.qml", "open": "page = 'choice11'", "size": [300, 190],
+             "inside": {"Choice": "popup.open()"}},
+ "R22.12": {"window": "tests/states/Parts.qml", "open": "page = 'choice12'", "size": [300, 190],
+             "inside": {"Choice": "popup.open()"}}
 }

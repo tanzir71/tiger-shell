@@ -1,4 +1,9 @@
 {
+  "islandSurface": "#08080a",
+  "islandInk": "#f4f7fa",
+  "islandMuted": "#8d8e92",
+  "islandChosen": "#1c1d1f",
+  "stateRecord": "#fb5e33",
   "surfaceBar": "#f9fafb",
   "surfaceMenu": "#fbfcfc",
   "surfaceWindow": "#ffffff",

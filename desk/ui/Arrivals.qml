@@ -107,23 +107,9 @@ Kit.Window {
             Accessible.name: parent.label + (parent.here ? ", present" : ", no known copy")
         }
     }
-    component Choice: C.ComboBox {
-        id: choice
-        font.family: Kit.Theme.family
-        font.pixelSize: Kit.Theme.label
+    // Sized to its words inside the sentence of a rule.
+    component Choice: Kit.Choice {
         implicitWidth: Math.max(108, contentItem.implicitWidth + 44)
-        implicitHeight: Kit.Theme.rowHeight + 6
-        palette.text: Kit.Theme.textPrimary
-        palette.buttonText: Kit.Theme.textPrimary
-        palette.windowText: Kit.Theme.textPrimary
-        palette.window: Kit.Theme.surfaceMenu
-        palette.base: Kit.Theme.surfaceMenu
-        palette.highlight: Kit.Theme.accentSoft
-        palette.highlightedText: Kit.Theme.textPrimary
-        background: Rectangle {
-            color: choice.visualFocus ? Kit.Theme.accentSoft : Kit.Theme.surfaceRaised
-            radius: 6
-        }
     }
     ColumnLayout {
         anchors.fill: parent

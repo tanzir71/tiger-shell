@@ -1,6 +1,7 @@
 import QtQuick
 import QtQml as Qml
 import "." as DeskUI
+import "kit" as Kit
 
 QtObject {
     id: host
@@ -15,6 +16,8 @@ QtObject {
     readonly property Arrivals arrivals: Arrivals {}
     readonly property Watch watch: Watch {}
     readonly property Stick stick: Stick {}
+    // Questions with no window of ours in front (R27.2).
+    readonly property Kit.QuestionWindow asking: Kit.QuestionWindow {}
     readonly property Welcome welcome: Welcome {
         onTryQuestion: host.launcher.tryQuestion()
     }

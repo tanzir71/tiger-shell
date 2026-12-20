@@ -5,10 +5,12 @@ C.TextField {
     id: field
     // A magnifier at the left and, once there are words, a way to clear them at the right (R19.5).
     property bool search: false
+    // A list's own filter clears with Escape and needs no button (Choice.qml, R22.10).
+    property bool clears: search
     implicitHeight: Math.max(32, Theme.body + 14)
     implicitWidth: 220
     leftPadding: search ? 32 : 10
-    rightPadding: search && text.length > 0 ? 30 : 10
+    rightPadding: clears && text.length > 0 ? 30 : 10
     selectByMouse: true
     focusPolicy: Qt.StrongFocus
     // Off: the same fill, fainter words (R19.5).
@@ -38,7 +40,7 @@ C.TextField {
         }
     }
     C.AbstractButton {
-        visible: field.search && field.text.length > 0
+        visible: field.clears && field.text.length > 0
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         width: 32

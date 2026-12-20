@@ -6,7 +6,8 @@ import QtQuick.Controls.Basic as C
 // A drop-down list (R22.9-12). It opens over its own row in the menu shape, the current choice lit.
 // From 9 choices a field on top filters as you type, and 8 rows show before it scrolls. A choice that
 // can't be taken is grey with its reason at the right, not in a tip. With nothing to choose, one grey line.
-// The model is a list of words, or of {text, detail, reason}: detail is said at the right, reason greys it.
+// The model is a list of words, or of {id, title, text, why}: text is said at the right, why greys it and says why.
+// value is the chosen id; picked(id) says a choice was made.
 C.ComboBox {
     id: control
     // The one grey line when there is nothing to choose.
@@ -14,27 +15,42 @@ C.ComboBox {
     // "focus" shows that look without the keyboard: tests/states/Parts.qml.
     property string preview: ""
     readonly property bool marked: visualFocus || preview === "focus"
-    readonly property var items: (model || []).map(item => typeof item === "object" ? item : {text: String(item)})
+    readonly property var items: (model || []).map(item => typeof item === "object" ?
+        {id: item.id ?? item.title, title: String(item.title ?? ""), text: item.text || "", why: item.why || ""} :
+        {id: String(item), title: String(item), text: "", why: ""})
+    property var value
+    signal picked(var id)
+    onValueChanged: {
+        const i = items.findIndex(item => item.id === value)
+        if (i >= 0 && i !== currentIndex) currentIndex = i
+    }
+    onCurrentIndexChanged: if (items[currentIndex] && items[currentIndex].id !== value) value = items[currentIndex].id
     readonly property bool filters: items.length > 8
     // A column for the tick is kept when the list is short and nothing in it is grey or has words at the right.
-    readonly property bool ticks: !filters && items.every(item => !item.reason && !item.detail)
+    readonly property bool ticks: !filters && items.every(item => !item.why && !item.text)
+    // What is typed in the field on top. Setting it also fills the field.
     property string filter: ""
-    readonly property var shown: items.map((item, i) => i).filter(i =>
-        !filter || items[i].text.toLowerCase().includes(filter.toLowerCase()))
+    function fits(item, words) { return !words || item.title.toLowerCase().includes(words.toLowerCase()) }
+    readonly property var shown: items.map((item, i) => i).filter(i => fits(items[i], filter))
     property int lit: -1
-    textRole: "text"
+    textRole: typeof (model || [])[0] === "object" ? "title" : ""
+    onModelChanged: filter = ""
+    onFilterChanged: {
+        if (filterField.text !== filter) filterField.text = filter
+        lit = items.findIndex(item => !item.why && fits(item, filter))
+    }
     implicitWidth: 220
     implicitHeight: 28
     leftPadding: 8
     rightPadding: 28
     font.family: Theme.family
     font.pixelSize: Theme.label
-    displayText: items.length ? (items[currentIndex] ? items[currentIndex].text : "") : ""
+    displayText: items[currentIndex] ? items[currentIndex].title : ""
     function step(by) {
         const at = shown.indexOf(lit)
         for (let n = 1; n <= shown.length; ++n) {
             const i = shown[(at + by * n + shown.length * n) % shown.length]
-            if (!items[i].reason) {
+            if (!items[i].why) {
                 lit = i
                 list.positionViewAtIndex(shown.indexOf(i), ListView.Contain)
                 return
@@ -42,13 +58,13 @@ C.ComboBox {
         }
     }
     function take(i) {
-        if (i < 0 || !items[i] || items[i].reason) return
+        if (i < 0 || !items[i] || items[i].why) return
         currentIndex = i
+        value = items[i].id
         activated(i)
+        picked(value)
         popup.close()
     }
-    Keys.onSpacePressed: popup.open()
-    Keys.onReturnPressed: popup.open()
     background: Rectangle {
         radius: 6
         color: control.marked || control.popup.visible ? Theme.accentSoft : Theme.surfaceRaised
@@ -75,13 +91,14 @@ C.ComboBox {
         padding: 5
         topPadding: 5
         bottomPadding: 5
-        implicitHeight: Math.min(column.implicitHeight, 5 + (control.filters ? 36 : 0) + 8 * 26) + 10
+        // Rows are 26; with nothing to show, one grey line as tall as a row.
+        implicitHeight: topPadding + bottomPadding + (control.filters ? 36 : 0) +
+                        Math.max(1, Math.min(control.shown.length, 8)) * 26
         modal: false
         focus: true
         closePolicy: C.Popup.CloseOnEscape | C.Popup.CloseOnPressOutside
         onAboutToShow: {
             control.filter = ""
-            filterField.text = ""
             control.lit = control.currentIndex
             list.positionViewAtIndex(Math.max(0, control.shown.indexOf(control.lit)), ListView.Contain)
         }
@@ -110,13 +127,11 @@ C.ComboBox {
                 width: parent.width
                 height: 32
                 search: true
+                clears: false
                 font.pixelSize: Theme.body
                 placeholderText: "Type to find"
                 Accessible.name: "Find a choice"
-                onTextEdited: {
-                    control.filter = text
-                    control.lit = control.shown.find(i => !control.items[i].reason) ?? -1
-                }
+                onTextEdited: control.filter = text
                 Keys.onDownPressed: control.step(1)
                 Keys.onUpPressed: control.step(-1)
                 Keys.onReturnPressed: control.take(control.lit)
@@ -152,14 +167,14 @@ C.ComboBox {
                 delegate: C.AbstractButton {
                     id: row
                     required property int modelData
-                    readonly property var item: control.items[modelData]
+                    readonly property var item: control.items[modelData] || ({title: "", text: "", why: ""})
                     readonly property bool on: control.lit === modelData
                     width: list.width
                     height: 26
-                    enabled: !item.reason
+                    enabled: !item.why
                     hoverEnabled: true
                     focusPolicy: Qt.NoFocus
-                    Accessible.name: item.text + (item.reason ? ", " + item.reason : item.detail ? ", " + item.detail : "")
+                    Accessible.name: item.title + (item.why ? ", " + item.why : item.text ? ", " + item.text : "")
                     onHoveredChanged: if (hovered && enabled) control.lit = modelData
                     onClicked: control.take(modelData)
                     background: Rectangle {
@@ -178,7 +193,7 @@ C.ComboBox {
                         x: control.ticks ? 30 : 8
                         width: parent.width - x - (side.visible ? side.implicitWidth + 16 : 8)
                         anchors.verticalCenter: parent.verticalCenter
-                        text: row.item.text
+                        text: row.item.title
                         textFormat: Text.PlainText
                         font: control.font
                         color: row.on ? Theme.accentOn : row.enabled ? Theme.textPrimary : Theme.textTertiary
@@ -189,7 +204,7 @@ C.ComboBox {
                         visible: text.length > 0
                         x: parent.width - implicitWidth - 8
                         anchors.verticalCenter: parent.verticalCenter
-                        text: row.item.reason || row.item.detail || ""
+                        text: row.item.why || row.item.text
                         textFormat: Text.PlainText
                         font.family: Theme.mono
                         font.pixelSize: Theme.caption

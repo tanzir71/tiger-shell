@@ -35,6 +35,12 @@ def _json(file):
     return json.loads(file.read_text(encoding="utf-8"))
 
 
+def fixed_colours():
+    """The colours that are the same in every theme, by their theme.json names (islandSurface, ...)."""
+    fixed = _json(paths.THEMES / "tokens.json").get("fixed", {})
+    return {re.sub(r"\.(.)", lambda m: m[1].upper(), k): v for k, v in fixed.items() if k != "about"}
+
+
 def _builtin(key):
     folder = _BUILT / key
     return Theme(key, "Tiger" + key.title(), _json(folder / "theme.json"),
@@ -65,8 +71,11 @@ def _custom(folder):
             pictures.append(file)
         else:
             raise ValueError("Keep only JSON, PNG and JPEG files in the theme folder.")
-    required = _builtin("monsoon").palette
-    if not isinstance(palette, dict) or set(palette) != set(required):
+    fixed = fixed_colours()
+    required = {k for k in _builtin("monsoon").palette if k not in fixed}
+    if isinstance(palette, dict):
+        palette = {k: v for k, v in palette.items() if k not in fixed}
+    if not isinstance(palette, dict) or set(palette) != required:
         raise ValueError("Use all the colour names in the supplied theme.json.")
     if any(not isinstance(v, str) or not re.fullmatch("#[a-fA-F0-9]{6}", v) for v in palette.values()):
         raise ValueError("Each theme colour must be #rrggbb.")

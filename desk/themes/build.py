@@ -368,7 +368,8 @@ def aurorae(root, name, colours, shape):
 def generate(theme, tokens, destination=None, frames=None):
     name = "Tiger" + theme["name"]
     out = destination or HERE / "out" / theme["id"]
-    raw = theme["colour"]
+    # The fixed colours come first, so a theme of its own may leave them out.
+    raw = {**{k: v for k, v in tokens.get("fixed", {}).items() if k != "about"}, **theme["colour"]}
     colours = {k: solid(value, raw["surface.window"]) for k, value in raw.items()}
     if check(name, colours):
         return False

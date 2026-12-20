@@ -6,6 +6,7 @@
 #   THEME_SHOTS="100 150"         every desk window and its states in each theme (tests/theme-windows.py)
 #   STATE_SHOTS="R22 R7"          every state a sheet of pictures draws: tests/states/R22.sh on the whole
 #                                 screen, tests/states/R7.json in our windows. handover/refine/COMPARE.md
+#   STATE_ONLY="R22.9 R27.1"      with STATE_SHOTS: only these pictures of our windows, and no whole-screen steps
 set -eu
 test -f /.dockerenv
 cd /src/desk
@@ -172,14 +173,17 @@ print(asyncio.run(invoke(Request("Act", ("states", "use", json.dumps({"id": sys.
     away
     windows=()
     for sheet in $STATE_SHOTS; do
-        [[ -f /src/tests/states/$sheet.sh ]] && source "/src/tests/states/$sheet.sh"
+        [[ -f /src/tests/states/$sheet.sh && -z ${STATE_ONLY:-} ]] && source "/src/tests/states/$sheet.sh"
         [[ -f /src/tests/states/$sheet.json ]] && windows+=("$sheet")
         [[ -f /src/tests/states/$sheet.sh || -f /src/tests/states/$sheet.json ]] || echo "No tests/states/$sheet.json or .sh"
     done
     if (( ${#windows[@]} )); then
         kill "$ui"
         for sheet in "${windows[@]}"; do
-            TIGER_DISPOSABLE_SESSION=1 python3 -Es /src/tests/theme-windows.py --states "$sheet" /out
+            only=()
+            for id in ${STATE_ONLY:-}; do [[ $id == "$sheet".* ]] && only+=("$id"); done
+            [[ ${STATE_ONLY:-} && ${#only[@]} -eq 0 ]] && continue
+            TIGER_DISPOSABLE_SESSION=1 python3 -Es /src/tests/theme-windows.py --states "$sheet" /out "${only[@]}"
         done
     fi
     exit

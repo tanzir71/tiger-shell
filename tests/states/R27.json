@@ -1,0 +1,29 @@
+{
+ "shared": {
+  "theme": "monsoon",
+  "text": 100
+ },
+ "R27.1": {
+  "window": "stick",
+  "size": [640, 380],
+  "open": "stick.ask({glyph: 'hard-drives', tone: 'stop', title: 'Erase \u201cBackup\u201d?', text: 'Everything on it goes: 188 GB in 4,210 files. Then this stick is copied onto it.', field: 'Type its name to go on', match: 'Backup', actions: [{id: 'keep', title: 'Keep it'}, {id: 'erase', title: 'Erase and copy', kind: 'main'}]})",
+  "type": "Back",
+  "field": "Question"
+ },
+ "R27.2": {
+  "window": "asking",
+  "open": "asking.ask({glyph: 'arrow-u-up-left', title: 'Put the desk back as it was?', text: 'The look, dock and shortcuts go back to the ones Tiger Shell came with. Your files stay.', actions: [{id: 'no', title: 'Not now'}, {id: 'back', title: 'Put back', kind: 'main', verb: 'Putting back\u2026'}]})"
+ },
+ "R27.3": {"window": "tests/states/Parts.qml", "open": "page = 'q3'", "size": [420, 250], "wait": 2},
+ "R27.4": {"window": "tests/states/Parts.qml", "open": "page = 'q4'", "size": [420, 250]},
+ "R27.5": {"window": "tests/states/Parts.qml", "open": "page = 'q5'", "size": [420, 280]},
+ "R27.6": {"window": "tests/states/Parts.qml", "open": "page = 'q6'", "size": [420, 220]},
+ "R27.7": {"window": "tests/states/Parts.qml", "open": "page = 'q7'", "size": [600, 220], "text": 150},
+ "R27.8": {
+  "window": "asking",
+  "open": "asking.ask({glyph: 'arrow-u-up-left', title: 'Put the desk back as it was?', text: 'Your files stay.', actions: [{id: 'no', title: 'Not now'}, {id: 'back', title: 'Put back', kind: 'main'}]}); asking.ask({title: 'A second question never shows'})"
+ },
+ "R27.21": {"window": "tests/states/Parts.qml", "open": "page = 'q21'", "size": [420, 280], "theme": "padma"},
+ "R27.22": {"window": "tests/states/Parts.qml", "open": "page = 'q21'", "size": [420, 280], "theme": "jonaki"},
+ "R27.23": {"window": "tests/states/Parts.qml", "open": "page = 'q21'", "size": [420, 280], "theme": "neel"}
+}

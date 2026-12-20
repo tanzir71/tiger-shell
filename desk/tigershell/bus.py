@@ -9,6 +9,7 @@ from . import paths, settings
 from .cli import BUS, INTERFACE, OBJECT
 
 UNIT = "app-io.github.tanzir71.tigershell.service"
+FIXED = ("islandSurface", "islandInk", "islandMuted", "islandChosen", "stateRecord")
 # The bus says one of these when nothing owns our name: the service stopped (R19.9).
 GONE = ("org.freedesktop.DBus.Error.ServiceUnknown", "org.freedesktop.DBus.Error.NameHasNoOwner",
         "org.freedesktop.DBus.Error.Disconnected")
@@ -84,6 +85,9 @@ class DeskBus(QObject):
         try:
             scale = settings.read().get("look", {}).get("textSize", 100)
             data = json.loads((paths.CONFIG / "theme.json").read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                # A theme chosen before the fixed colours existed takes them from the bundled one.
+                data = {**{k: self._default[k] for k in FIXED if k in self._default}, **data}
             if isinstance(data, dict) and data.keys() == self._default.keys():
                 colours = data
         except (OSError, ValueError, AttributeError):
