@@ -14075,10 +14075,10 @@
    "have": "tiger.zsh sets BUFFER whatever is there",
    "where": "desk/shell/tiger.zsh lines 59-69, desk/tigershell/terminal.py",
    "prove": "type half a line, press Put: the line is untouched and the window says why",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Typed echo keep into real Konsole and pressed Put in Toolbox. The full warning appeared, the edit and cursor were unchanged and only one shell stayed registered. The PTY regression also refused a focused prompt and accepted a cleared prompt.",
    "by": "codex",
-   "at": "2026-12-20T15:38Z"
+   "at": "2026-12-20T15:39Z"
   },
   {
    "id": "F25",
