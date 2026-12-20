@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**279 of 569 finished.** 268 to do, 22 built, not checked, 256 checked, 23 left out.
+**280 of 569 finished.** 268 to do, 21 built, not checked, 257 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-07 Other apps | 2 of 2 | - | - |
 | M11-08 The bar | 36 of 36 | - | - |
 | M11-09 The island, the clipboard and workspaces | 17 of 17 | - | - |
-| M11-10 The dock | 18 of 19 | R3.19 | - |
+| M11-10 The dock | 19 of 19 | - | - |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
 | M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
@@ -104,6 +104,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R3.16 Hover, with two windows open** (2026-12-20, codex): After 400 ms two terminal titles and live activation ages appear without previews. Native small icon and surrounding tiles.
 - **R3.17 1280 wide, 14 apps open** (2026-12-20, codex): 14 sample windows in 1280. 44 px tiles stay on a 58 px pitch with dots. Native panel handle.
 - **R3.18 Jonaki** (2026-12-20, codex): Green Jonaki and compact Watch label above 11 pins. Terminal currently in front. Plasma handle.
+- **R3.19 Neel** (2026-12-20, codex): Blue Neel and compact Watch hover name. Native task marker and panel handle.
 - **R1.29 Nothing copied** (2026-12-20, codex): Home lab alone on the near-black pill. 36 px Plasma panel and actual wallpaper.
 - **R1.30 Clips here** (2026-12-20, codex): Three clips, mono count and blue dot on a paired reachable phone fixture. Live background.
 - **R1.31 Just copied** (2026-12-20, codex): Check, Copied and truncated mono preview for 1.5 seconds. Actual local text from Klipper.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.28 Installed on a computer** (2026-12-20, codex): No stick chip for installed system. Actual wallpaper through panel.
 - **R1.37 Rest** (2026-12-20, codex): X-ray rests on dark fill. Live adjoining tray and wallpaper.
 - **R1.38 Hover** (2026-12-20, codex): Lighter hover on X-ray, same label and icon. Native adjoining tray.
-- **R1.39 On** (2026-12-20, codex): Accent on open X-ray. Native font and adjacent tray.
