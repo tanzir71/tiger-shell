@@ -12029,10 +12029,10 @@
    "title": "An app closed by itself",
    "sheet": "Windows that other programs open: Apps",
    "note": "A notice of ours. Plasma’s crash window, with its lines of addresses, does not open.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "All four colours, 340 by 98 panel, warning glyph, both actions and text match. Replayed DrKonqi socket packets because this host sends real crashes outside the container. The shadow is faint in software.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:14Z",
    "compared": "2026-12-20T15:12Z",
    "points": [
     4,
