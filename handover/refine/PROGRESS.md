@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**105 of 569 finished.** 432 to do, 32 built, not checked, 100 checked, 5 left out.
+**106 of 569 finished.** 432 to do, 31 built, not checked, 101 checked, 5 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
-| M10-13 The recipe page | 2 of 19 | R8.3-5, R8.7-17, R20.6, R24.4 | R8.6 |
+| M10-13 The recipe page | 3 of 19 | R8.4-5, R8.7-17, R20.6, R24.4 | R8.6 |
 | M10-14 The learning path, with real tools | 0 of 9 | - | R7.13, R24.5, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 0 of 6 | - | R27.9-14 |
 | M10-16 Admin prompts that name their job | 0 of 7 | - | R5.12-17, F25 |
@@ -70,6 +70,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R8.1 A recipe about a file** (2026-12-20, codex): File card has picker, quoted preview, two-column parts, undo and a fixed action footer. Four of eight points agree. Uses the shared 216 sidebar in catalogue order and keeps actions in the foot as the brief requires.
 - **R8.2 No file yet** (2026-12-20, codex): All six points agree. Drop or choose, dimmed file placeholder and disabled actions. The foot explains what is missing.
+- **R8.3 That file is not there** (2026-12-20, codex): All six points agree. The inline amber suggestion offers Use it. No command is prepared until the person accepts a real path. Verified with a misspelled local file.
 - **F7 Watch my own traffic** (2026-12-20, codex): In a network-isolated container the saved preview captured exactly 200 packets while a local test page loaded, contained the loopback server port and exited. The service ignored a caller address and invalidated the old preview on lease change.
 - **F10 Check my Wi-Fi password** (2026-12-20, codex): The actual password prompt in an isolated zsh PTY gave 4.585 and 79.209 bits for two synthetic samples. The command was in history. Neither input appeared in the terminal transcript, history or home files.
 - **F16 How to undo it** (2026-12-20, codex): The installed registry check loaded 24 cards, found a nonempty undo sentence for every card, and verified group and reading order. 115 tests passed.
@@ -107,4 +108,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R26.16 The password store** (2026-12-20, codex): A locked throw-away kdewallet prompted for the password with the same 194 px height. Native KDE uses a separate label, wallet icon and OK. The Kali PAM package includes auto_start, but this container has no password login.
 - **R22.19 Title bar, Jonaki** (2026-12-20, codex): The same title menu switches to the dark Jonaki green with light type and a thin divider. The five native KWin rows and shortcuts remain in their own order.
 - **R22.15 At 150% text** (2026-12-20, codex): The Monsoon menu scales to 329 px across at 150 percent. The long labels and shortcuts fit. Konsole draws its own shortcut font and sizes rows to the scaled type.
-- **R22.16 Browser, right-click** (2026-12-20, codex): Right-clicking the local link shows open, save and copy. Firefox ESR paints extra rows and a grey internal surface. Verified separately that a native GTK 3 entry uses the rounded Monsoon menu, 26 px rows and grey disabled Paste.
