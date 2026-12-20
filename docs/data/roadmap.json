@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T16:28Z",
+ "updated": "2026-12-20T16:31Z",
  "milestones": [
   {
    "id": "M0",
@@ -1115,8 +1115,8 @@
      "summary": "Eight steps with WhatWeb, ffuf, Burp Suite, sqlmap and Nuclei, on a practice site.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "blocked",
+     "note": "Finished path, review and practice controls, manual and safe step layout are in place. R7.13 was compared but remains open with F17–F23. The operational reconnaissance, vulnerability tests, custom checks and command feedback for those steps are outside this change.",
      "started": "2026-12-20T16:28Z",
      "finished": "",
      "by": "codex"
@@ -1678,6 +1678,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-20T16:31Z",
+   "id": "M10-14",
+   "state": "blocked",
+   "text": "Finished path, review and practice controls, manual and safe step layout are in place. R7.13 was compared but remains open with F17–F23. The operational reconnaissance, vulnerability tests, custom checks and command feedback for those steps are outside this change.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-20T16:28Z",
    "id": "M10-13",
    "state": "done",
@@ -2228,13 +2235,6 @@
    "id": "M5-06",
    "state": "done",
    "text": "Start DVWA or Juice Shop from Toolbox with a local address check and automatic shutdown when the desk closes",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T15:53Z",
-   "id": "M5-05",
-   "state": "done",
-   "text": "Practise eight web app checks with examples, fill-in-the-blank notes and progress saved on your desk",
    "by": "codex"
   }
  ]

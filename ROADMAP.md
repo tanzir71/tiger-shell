@@ -160,7 +160,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-11 The Toolbox in smaller windows | Built | Toolbox keeps search and navigation within reach in smaller windows and at larger text sizes. |
 | M10-12 Recipes that do what they say | Paused | Own-traffic preview, private strength estimate, card order and all 24 undo notes verified. The remaining nine parts include operational reconnaissance and vulnerability testing, plus external target selection for those workflows. Left them open. |
 | M10-13 The recipe page | Built | Search all 24 recipes, check the file or connection and see why a button is unavailable. |
-| M10-14 The learning path, with real tools | Building now |  |
+| M10-14 The learning path, with real tools | Paused | Finished path, review and practice controls, manual and safe step layout are in place. R7.13 was compared but remains open with F17–F23. The operational reconnaissance, vulnerability tests, custom checks and command feedback for those steps are outside this change. |
 | M10-15 Before you leave | Planned |  |
 | M10-16 Admin prompts that name their job | Planned |  |
 
