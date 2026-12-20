@@ -12092,10 +12092,10 @@
    "title": "The keyboard changed",
    "sheet": "Switching, keys and screens: Keys that change something: one pill, 8 under the island",
    "note": "The language in its own letters.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Bangla layout shows বাংলা in its own script with keyboard glyph in the short pill. Plasma rounds the panel height, small font edge differences.",
    "by": "codex",
-   "at": "2026-12-20T22:04Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:06Z",
    "points": [
     3,
