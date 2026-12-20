@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**236 of 569 finished.** 304 to do, 29 built, not checked, 213 checked, 23 left out.
+**237 of 569 finished.** 304 to do, 28 built, not checked, 214 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
-| M11-08 The bar | 28 of 36 | R1.37-44 | - |
+| M11-08 The bar | 29 of 36 | R1.38-44 | - |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
@@ -88,6 +88,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R1.27 Stick pulled out** (2026-12-20, codex): Red stick out warning with return hint. Native tray spacing.
 - **R1.28 Installed on a computer** (2026-12-20, codex): No stick chip for installed system. Actual wallpaper through panel.
+- **R1.37 Rest** (2026-12-20, codex): X-ray rests on dark fill. Live adjoining tray and wallpaper.
 - **R1.1 An app with many menus** (2026-12-20, codex): Kate name and menu stay left, centred island clear. Native compact menu below 1400 as agreed. Plasma fits 36px.
 - **R1.2 1280 wide at 150% text** (2026-12-20, codex): 1280 at 150 percent keeps the centre and time. Saved, X-ray and date yield in order. Real tray contents vary.
 - **R1.3 One of our own windows in front** (2026-12-20, codex): Toolbox name alone at left with no stale menus. Native panel adds two pixels.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R18.6 A name that is too long** (2026-12-20, codex): The long test caption showed the beginning, an ellipsis in the middle and the .bin ending before the Konsole suffix. The program supplies the name and Aurorae uses one ink.
 - **R18.7 Today** (2026-12-20, codex): Captured the old theme with real Files and Terminal. The 4 px sides and bottom were #10171f while the title was #151e28. Real Dolphin rows and an idle prompt differ from the frame diagram.
 - **R18.8 From now on** (2026-12-20, codex): Same windows and rounded bottoms, with #151e28 measured on title, sides and bottom. The ring is gone. The applications supply their own client contents and titles.
-- **R18.9 Padma** (2026-12-20, codex): Checked Padma on the same windows. Title and edges all measure #f3f6f7 against the much lighter terminal. The extra test folder, prompt and scroll mark are the applications' own.
