@@ -89,4 +89,28 @@ grab R10.26
 desk theme monsoon
 sleep 8
 key Escape
+sleep 1
+# Use the real tabs, folder navigation and Qt drag. Cancel before release.
+state Handset.photos;key super+shift+p;sleep 3;click 561 203;away;sleep 2;click 540 272;click 741 272;away;sleep 1;grab R10.1
+state Handset.root; sleep 1;click 622 203;away;sleep 1.6;grab R10-root
+state Handset.download;sleep .8;DISPLAY=:99 xdotool mousemove 600 279 click --repeat 2 --delay 110 1;away;sleep 1.6;click 531 359;away;sleep .8;grab R10.2
+state Handset.messages;sleep 1;click 692 203;away;sleep 1.6;grab R10.3
+state Handset.notices;sleep 1;click 771 203;away;sleep 1.6;grab R10.4
+state Handset.slow;sleep 1;click 560 204;away;sleep 1
+TIGER_DISPOSABLE_SESSION=1 python3 /src/tests/states/dock-window.py org.kde.dolphin "Test files" </dev/null >/tmp/drag-files.log 2>&1 &
+source_pid=$!
+sleep 2.5
+place org.kde.dolphin 24 290 270 180
+sleep 1.5
+DISPLAY=:99 xdotool mousemove 114 411 mousedown 1
+sleep .4
+for x in 121 148 200 284 390 485 545 650 716 880; do DISPLAY=:99 xdotool mousemove "$x" 412; sleep .15; done
+sleep 2
+grab R10.20
+DISPLAY=:99 xdotool key Escape mouseup 1
+away
+kill "$source_pid" || true
+sleep 1
+key Escape
+sleep 1
 state Bar.clear

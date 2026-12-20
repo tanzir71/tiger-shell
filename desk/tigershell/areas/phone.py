@@ -237,6 +237,8 @@ async def _pairing(action, data, args):
             return "Main phone saved."
         await _call(path, DEVICE, "unpair")
         _last_seen.pop(key, None)
+        if "phonefiles" in _host.areas.modules:
+            _host.areas.modules["phonefiles"].forget(key)
         if "speech" in _host.areas.modules:
             _host.areas.modules["speech"].revoke(key)
         if _remembered() == key:

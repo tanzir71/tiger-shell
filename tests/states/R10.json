@@ -1,0 +1,346 @@
+{
+ "shared": {
+  "window": "phone",
+  "size": [
+   920,
+   340
+  ],
+  "open": "phone.minimumHeight=300; phone.compact=false",
+  "theme": "monsoon",
+  "text": 100,
+  "answers": {
+   "Act phone": {
+    "ok": true
+   },
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "galaxy",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Tanzir’s phone",
+      "links": [
+       "lan",
+       "bluetooth"
+      ],
+      "reachable": true,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": true,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true,
+      "battery": 82,
+      "type": "phone"
+     }
+    ],
+    "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   },
+   "Act phonefiles": {
+    "ok": true
+   },
+   "Act phonefiles transfers": {
+    "ok": true,
+    "items": []
+   },
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [],
+    "why": ""
+   },
+   "Act phonefiles measure": {
+    "ok": true,
+    "size": "24 MB"
+   },
+   "State arrivals": {
+    "items": [],
+    "rules": [],
+    "kinds": []
+   }
+  }
+ },
+ "R10.14": {
+  "inside": {
+   "PhoneDesk": "tab=1;refresh()"
+  },
+  "answers": {
+   "Act phonefiles browse": null
+  }
+ },
+ "R10.15": {
+  "inside": {
+   "PhoneDesk": "tab=1;refresh()"
+  },
+  "answers": {
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "galaxy",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Tanzir’s phone",
+      "links": [],
+      "reachable": false,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": true,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true,
+      "battery": 82,
+      "type": "phone",
+      "lastSeen": {
+       "time": 1797783000,
+       "battery": 82,
+       "links": [
+        "lan"
+       ]
+      }
+     }
+    ],
+    "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   }
+  }
+ },
+ "R10.16": {
+  "inside": {
+   "PhoneDesk": "tab=2;refresh()"
+  },
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [],
+    "why": ""
+   },
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "galaxy",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Tanzir’s phone",
+      "links": [
+       "lan",
+       "bluetooth"
+      ],
+      "reachable": true,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": false,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true,
+      "battery": 82,
+      "type": "phone"
+     }
+    ],
+    "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   }
+  }
+ },
+ "R10.17": {
+  "inside": {
+   "PhoneDesk": "tab=1;refresh()"
+  },
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [],
+    "why": "Open KDE Connect on the phone and allow access to its folders."
+   }
+  }
+ },
+ "R10.18": {
+  "inside": {
+   "PhoneDesk": "tab=1;refresh()"
+  },
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [
+     {
+      "name": "sundar.jpg",
+      "id": "pic0",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/sundar.jpg",
+      "url": "file:///src/desk/wallpapers/sundar.jpg"
+     },
+     {
+      "name": "padma.jpg",
+      "id": "pic1",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/padma.jpg",
+      "url": "file:///src/desk/wallpapers/padma.jpg"
+     },
+     {
+      "name": "shimul.jpg",
+      "id": "pic2",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/shimul.jpg",
+      "url": "file:///src/desk/wallpapers/shimul.jpg"
+     }
+    ],
+    "why": ""
+   },
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "galaxy",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Tanzir’s phone",
+      "links": [
+       "bluetooth"
+      ],
+      "reachable": true,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": true,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true,
+      "battery": 82,
+      "type": "phone"
+     }
+    ],
+    "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   }
+  }
+ },
+ "R10.19": {
+  "inside": {
+   "PhoneDesk": "tab=2;refresh()"
+  },
+  "answers": {}
+ },
+ "R10.21": {
+  "inside": {
+   "PhoneDesk": "tab=1;refresh()"
+  },
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [
+     {
+      "name": "sundar.jpg",
+      "id": "pic0",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/sundar.jpg",
+      "url": "file:///src/desk/wallpapers/sundar.jpg"
+     },
+     {
+      "name": "padma.jpg",
+      "id": "pic1",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/padma.jpg",
+      "url": "file:///src/desk/wallpapers/padma.jpg"
+     },
+     {
+      "name": "shimul.jpg",
+      "id": "pic2",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/shimul.jpg",
+      "url": "file:///src/desk/wallpapers/shimul.jpg"
+     }
+    ],
+    "why": ""
+   },
+   "Act phonefiles transfers": {
+    "ok": true,
+    "items": [
+     {
+      "id": "manual",
+      "name": "router-manual.pdf",
+      "direction": "from",
+      "size": "18 MB",
+      "status": "moving",
+      "progress": 0.61,
+      "action": "stop",
+      "done": "11"
+     },
+     {
+      "id": "b",
+      "direction": "to",
+      "name": "label.jpg",
+      "status": "waiting",
+      "action": "stop",
+      "size": "2.5 MB",
+      "progress": 0
+     },
+     {
+      "id": "rack",
+      "name": "rack.jpg",
+      "direction": "from",
+      "size": "2 MB",
+      "time": 1797787860,
+      "status": "here",
+      "action": "show",
+      "progress": 1
+     },
+     {
+      "id": "c",
+      "name": "disk.img",
+      "status": "failed",
+      "direction": "from",
+      "size": "4 GB",
+      "action": "retry",
+      "why": "There is not enough space in Downloads.",
+      "progress": 0
+     },
+     {
+      "id": "d",
+      "name": "notes.md",
+      "status": "stopped",
+      "direction": "from",
+      "size": "10 KB",
+      "progress": 0
+     }
+    ]
+   }
+  },
+  "size": [
+   920,
+   664
+  ]
+ }
+}

@@ -3,9 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick as Q
 import QtQml as Qml
-import QtQuick.Layouts
 import QtQuick.Dialogs
-import QtQuick.Controls.Basic as C
 import "kit" as Kit
 
 Kit.Window {
@@ -20,14 +18,14 @@ Kit.Window {
     property var info: ({devices: [], desk: "", main: "", picture: ""})
     property string selected: ""
     property string forgetId: ""
-    readonly property bool compact: width / Kit.Theme.scale < 980 || height / Kit.Theme.scale < 590
+    property bool compact: width / Kit.Theme.scale < 980 || height / Kit.Theme.scale < 590
     property bool showPermissions: false
     readonly property var paired: info.devices.filter(d => d.paired)
     readonly property bool low: !!current.reachable && current.battery != null && current.battery <= 15 && !current.charging
     readonly property string lastTime: current.lastSeen?.time ? Qt.formatTime(new Date(current.lastSeen.time * 1000), "hh:mm") : ""
     readonly property string statusText: !current.reachable ? (lastTime ? "Away since " + lastTime : "Away")
         : "Near" + (current.battery == null ? "" : ", " + current.battery + "%") + (current.charging ? ", charging" : "")
-    escapeCloses: !forgetId && !showPermissions
+    escapeCloses: !forgetId && !showPermissions && !tabs.confirming
     Q.Shortcut {
         sequence: "Escape"
         enabled: root.visible && (!!root.forgetId || root.showPermissions)
@@ -104,7 +102,7 @@ Kit.Window {
                 return
             }
             if (setup.sync(data)) return
-            if (!root.current.id && !root.choosing)
+            if (!root.current.paired && !root.choosing)
                 root.selected = data.main || data.devices.find(d => d.paired)?.id || ""
         })
     }
@@ -120,19 +118,6 @@ Kit.Window {
             root.note = data.message
             root.refresh()
         })
-    }
-    function send(id, urls) {
-        const paths = []
-        for (const url of urls) {
-            const value = url.toString()
-            if (!value.startsWith("file:///")) {
-                failed = true
-                note = "Choose local files."
-                return
-            }
-            paths.push(decodeURIComponent(value.slice(7)))
-        }
-        change("send", {id: id, files: paths})
     }
     onVisibleChanged: {
         if (visible) refresh()
@@ -155,25 +140,8 @@ Kit.Window {
         property string recipient
         title: "Send files to the phone"
         fileMode: FileDialog.OpenFiles
-        onAccepted: root.send(recipient, selectedFiles)
+        onAccepted: if (root.selected === recipient) tabs.send(selectedFiles)
     }
-    component Label: Text {
-        Layout.fillWidth: true
-        color: Kit.Theme.textPrimary
-        textFormat: Text.PlainText
-        font.family: Kit.Theme.family
-        font.pixelSize: Kit.Theme.body
-        wrapMode: Text.Wrap
-    }
-    component Detail: Label {
-        font.pixelSize: Kit.Theme.label
-        color: Kit.Theme.textSecondary
-    }
-    component Title: Label {
-        font.pixelSize: Kit.Theme.title
-        font.weight: Font.DemiBold
-    }
-
     PairPhone {
         id: setup
         host: root
@@ -195,111 +163,17 @@ Kit.Window {
         text: "Done"
         onClicked: root.showPermissions = false
     }
-    Flickable {
-        visible: !root.pairing
+    PhoneDesk {
+        id: tabs
+        host: root
+        visible: root.visible && !root.pairing && !(root.compact && root.showPermissions)
         anchors.left: side.right
         anchors.top: parent.top
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.margins: root.current.paired ? 24 : 28
-        clip: true
-        contentHeight: body.implicitHeight
-        boundsBehavior: Flickable.StopAtBounds
-        C.ScrollBar.vertical: Kit.ScrollBar {}
-        ColumnLayout {
-            id: body
-            width: parent.width
-            spacing: 14
-            Title { text: "Your phone" }
-            Kit.Button {
-                text: "What it may do"
-                visible: root.compact
-                onClicked: root.showPermissions = true
-            }
-            ColumnLayout {
-                Layout.fillWidth: true
-                visible: !!root.current.paired
-                spacing: 12
-                RowLayout {
-                    Kit.Button {
-                        text: "Ring phone"
-                        glyph: "bell"
-                        enabled: !root.busy && !!root.current.reachable && !!root.current.permissions.ring
-                        onClicked: root.change("ring", {id: root.selected})
-                    }
-                    Kit.Button {
-                        text: "Make main phone"
-                        visible: !root.current.main
-                        enabled: !root.busy
-                        onClicked: root.change("main", {id: root.selected})
-                    }
-                }
-                Rectangle {
-                    Layout.fillWidth: true
-                    implicitHeight: share.implicitHeight + 32
-                    color: drop.containsDrag ? Kit.Theme.surfaceHover : Kit.Theme.accentSoft
-                    radius: 10
-                    DropArea {
-                        id: drop
-                        anchors.fill: parent
-                        enabled: root.canSend && !root.busy
-                        onDropped: function(event) {
-                            if (event.hasUrls) root.send(root.selected, event.urls)
-                        }
-                    }
-                    ColumnLayout {
-                        id: share
-                        anchors.centerIn: parent
-                        width: parent.width - 24
-                        spacing: 10
-                        Label {
-                            horizontalAlignment: Text.AlignHCenter
-                            text: !root.current.reachable ? "Connect your phone to send files." :
-                                root.canSend ? "Drop files here to send them to " + root.current.name + "." : "Turn on Files to send a copy."
-                        }
-                        Kit.Button {
-                            Layout.alignment: Qt.AlignHCenter
-                            text: "Choose files…"
-                            glyph: "folder"
-                            enabled: root.canSend && !root.busy
-                            onClicked: { picker.recipient = root.selected; picker.open() }
-                        }
-                    }
-                }
-                Kit.Button {
-                    text: "Arrivals"
-                    glyph: "file-text"
-                    onClicked: Kit.Theme.call("Toggle", ["arrivals"])
-                }
-            }
-            Detail {
-                visible: !!root.note
-                text: root.note
-                color: root.failed ? Kit.Theme.stateStop : Kit.Theme.textSecondary
-            }
-            RowLayout {
-                Label { text: "Phones"; font.pixelSize: Kit.Theme.section; font.weight: Font.DemiBold }
-                Kit.Button {
-                    text: "Pair a phone"
-                    enabled: !root.busy
-                    onClicked: root.pair()
-                }
-            }
-            Detail { visible: !root.info.devices.length; text: "No phones found yet." }
-            Repeater {
-                model: root.info.devices.filter(d => d.paired)
-                delegate: Kit.Row {
-                    required property var modelData
-                    Layout.fillWidth: true
-                    surface: Kit.Theme.surfaceRaised
-                    glyph: "device-mobile"
-                    text: modelData.name
-                    detail: (modelData.main ? "Main phone · " : modelData.paired ? "Paired · " : "") + root.link(modelData)
-                    selected: root.selected === modelData.id
-                    enabled: !root.busy
-                    onClicked: root.pick(modelData.id)
-                }
-            }
+        onChooseFiles: {
+            picker.recipient = root.selected
+            picker.open()
         }
     }
 }

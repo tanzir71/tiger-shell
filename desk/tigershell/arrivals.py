@@ -10,14 +10,21 @@ from . import paths
 from .controls import ControlError
 
 
-def directories():
-    from PySide6.QtCore import QSettings, QStandardPaths
+def download_folder():
+    from PySide6.QtCore import QStandardPaths
 
     home = Path.home()
     downloads = Path(QStandardPaths.writableLocation(QStandardPaths.DownloadLocation))
     if not downloads.is_absolute() or downloads in (home, Path("/")):
         downloads = home / "Downloads"
-    roots = {downloads.resolve()}
+    return downloads.resolve()
+
+
+def directories():
+    from PySide6.QtCore import QSettings
+
+    home = Path.home()
+    roots = {download_folder()}
     config = paths.CONFIG.parent / "kdeconnect"
     for file in config.glob("*/kdeconnect_share/config"):
         if file.is_symlink() or not file.is_file():

@@ -14,7 +14,10 @@
      {
       "id": "galaxy",
       "name": "Tanzir’s phone",
-      "links": ["lan","bluetooth"],
+      "links": [
+       "lan",
+       "bluetooth"
+      ],
       "reachable": true,
       "paired": true,
       "request": "",
@@ -34,6 +37,22 @@
      }
     ],
     "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   },
+   "Act phonefiles": {
+    "ok": true
+   },
+   "Act phonefiles transfers": {
+    "ok": true,
+    "items": []
+   },
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [],
+    "why": ""
+   },
+   "Act phonefiles measure": {
+    "ok": true,
+    "size": "24 MB"
    }
   }
  },
@@ -50,7 +69,10 @@
      {
       "id": "galaxy",
       "name": "Tanzir’s phone",
-      "links": ["lan","bluetooth"],
+      "links": [
+       "lan",
+       "bluetooth"
+      ],
       "reachable": true,
       "paired": true,
       "request": "",
@@ -105,7 +127,9 @@
       "lastSeen": {
        "time": 1797783000,
        "battery": 82,
-       "links": ["lan"]
+       "links": [
+        "lan"
+       ]
       }
      }
     ],
@@ -125,7 +149,10 @@
      {
       "id": "galaxy",
       "name": "Tanzir’s phone",
-      "links": ["lan","bluetooth"],
+      "links": [
+       "lan",
+       "bluetooth"
+      ],
       "reachable": true,
       "paired": true,
       "request": "",
@@ -146,7 +173,10 @@
      {
       "id": "pixel",
       "name": "Pixel 8",
-      "links": ["lan","bluetooth"],
+      "links": [
+       "lan",
+       "bluetooth"
+      ],
       "reachable": true,
       "paired": true,
       "request": "",
@@ -166,6 +196,448 @@
      }
     ],
     "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   }
+  }
+ },
+ "Handset.photos": {
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [
+     {
+      "name": "kash.jpg",
+      "id": "pic7",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/kash.jpg",
+      "url": "file:///src/desk/wallpapers/kash.jpg"
+     },
+     {
+      "name": "sundar.jpg",
+      "id": "pic1",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/sundar.jpg",
+      "url": "file:///src/desk/wallpapers/sundar.jpg"
+     },
+     {
+      "name": "padma.jpg",
+      "id": "pic2",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/padma.jpg",
+      "url": "file:///src/desk/wallpapers/padma.jpg"
+     },
+     {
+      "name": "shimul.jpg",
+      "id": "pic3",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/shimul.jpg",
+      "url": "file:///src/desk/wallpapers/shimul.jpg"
+     },
+     {
+      "name": "neel.jpg",
+      "id": "pic4",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/neel.jpg",
+      "url": "file:///src/desk/wallpapers/neel.jpg"
+     },
+     {
+      "name": "kalo.jpg",
+      "id": "pic5",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/kalo.jpg",
+      "url": "file:///src/desk/wallpapers/kalo.jpg"
+     },
+     {
+      "name": "jonaki.jpg",
+      "id": "pic6",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/jonaki.jpg",
+      "url": "file:///src/desk/wallpapers/jonaki.jpg"
+     },
+     {
+      "name": "monsoon.jpg",
+      "id": "pic0",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/monsoon.jpg",
+      "url": "file:///src/desk/wallpapers/monsoon.jpg"
+     }
+    ],
+    "why": ""
+   },
+   "Act phonefiles transfers": {
+    "ok": true,
+    "items": [
+     {
+      "id": "manual",
+      "name": "router-manual.pdf",
+      "direction": "from",
+      "size": "18 MB",
+      "status": "moving",
+      "progress": 0.61,
+      "action": "stop",
+      "done": "11"
+     },
+     {
+      "id": "rack",
+      "name": "rack.jpg",
+      "direction": "from",
+      "size": "2 MB",
+      "time": 1797787860,
+      "status": "here",
+      "action": "show",
+      "progress": 1
+     }
+    ]
+   }
+  }
+ },
+ "Handset.root": {
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [
+     {
+      "name": "Download",
+      "id": "root",
+      "directory": true,
+      "folder": "Download"
+     }
+    ],
+    "why": ""
+   }
+  }
+ },
+ "Handset.download": {
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [
+     {
+      "id": "download0",
+      "name": "WhatsApp Documents",
+      "directory": true,
+      "folder": "Download/WhatsApp Documents",
+      "image": false,
+      "size": "",
+      "date": 1797788400
+     },
+     {
+      "id": "download1",
+      "name": "Camera",
+      "directory": true,
+      "folder": "Download/Camera",
+      "image": false,
+      "size": "",
+      "date": 1797788400
+     },
+     {
+      "id": "download2",
+      "name": "Lease agreement.pdf",
+      "directory": false,
+      "folder": "",
+      "image": false,
+      "size": "2.4 MB",
+      "date": 1797788400
+     },
+     {
+      "id": "download3",
+      "name": "Boarding pass.pdf",
+      "directory": false,
+      "folder": "",
+      "image": false,
+      "size": "180 KB",
+      "date": 1797780000
+     },
+     {
+      "id": "download4",
+      "name": "label.jpg",
+      "directory": false,
+      "folder": "",
+      "image": true,
+      "size": "3.1 MB",
+      "date": 1797530000
+     },
+     {
+      "id": "download5",
+      "name": "Invoice 2291.pdf",
+      "directory": false,
+      "folder": "",
+      "image": false,
+      "size": "96 KB",
+      "date": 1797100000
+     }
+    ],
+    "why": ""
+   }
+  }
+ },
+ "Handset.off": {
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [],
+    "why": ""
+   },
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "galaxy",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Tanzir’s phone",
+      "links": [
+       "lan",
+       "bluetooth"
+      ],
+      "reachable": true,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": false,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true,
+      "battery": 82,
+      "type": "phone"
+     }
+    ],
+    "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   }
+  }
+ },
+ "Handset.permission": {
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [],
+    "why": "Open KDE Connect on the phone and allow access to its folders."
+   }
+  }
+ },
+ "Handset.slow": {
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [
+     {
+      "name": "sundar.jpg",
+      "id": "pic0",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/sundar.jpg",
+      "url": "file:///src/desk/wallpapers/sundar.jpg"
+     },
+     {
+      "name": "padma.jpg",
+      "id": "pic1",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/padma.jpg",
+      "url": "file:///src/desk/wallpapers/padma.jpg"
+     },
+     {
+      "name": "shimul.jpg",
+      "id": "pic2",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/shimul.jpg",
+      "url": "file:///src/desk/wallpapers/shimul.jpg"
+     }
+    ],
+    "why": ""
+   },
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "galaxy",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Tanzir’s phone",
+      "links": [
+       "bluetooth"
+      ],
+      "reachable": true,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": true,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true,
+      "battery": 82,
+      "type": "phone"
+     }
+    ],
+    "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   }
+  }
+ },
+ "Handset.progress": {
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [
+     {
+      "name": "sundar.jpg",
+      "id": "pic0",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/sundar.jpg",
+      "url": "file:///src/desk/wallpapers/sundar.jpg"
+     },
+     {
+      "name": "padma.jpg",
+      "id": "pic1",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/padma.jpg",
+      "url": "file:///src/desk/wallpapers/padma.jpg"
+     },
+     {
+      "name": "shimul.jpg",
+      "id": "pic2",
+      "image": true,
+      "preview": "file:///src/desk/wallpapers/shimul.jpg",
+      "url": "file:///src/desk/wallpapers/shimul.jpg"
+     }
+    ],
+    "why": ""
+   },
+   "Act phonefiles transfers": {
+    "ok": true,
+    "items": [
+     {
+      "id": "manual",
+      "name": "router-manual.pdf",
+      "direction": "from",
+      "size": "18 MB",
+      "status": "moving",
+      "progress": 0.61,
+      "action": "stop",
+      "done": "11"
+     },
+     {
+      "id": "b",
+      "direction": "to",
+      "name": "label.jpg",
+      "status": "waiting",
+      "action": "stop",
+      "size": "2.5 MB",
+      "progress": 0
+     },
+     {
+      "id": "rack",
+      "name": "rack.jpg",
+      "direction": "from",
+      "size": "2 MB",
+      "time": 1797787860,
+      "status": "here",
+      "action": "show",
+      "progress": 1
+     },
+     {
+      "id": "c",
+      "name": "disk.img",
+      "status": "failed",
+      "direction": "from",
+      "size": "4 GB",
+      "action": "retry",
+      "why": "There is not enough space in Downloads.",
+      "progress": 0
+     },
+     {
+      "id": "d",
+      "name": "notes.md",
+      "status": "stopped",
+      "direction": "from",
+      "size": "10 KB",
+      "progress": 0
+     }
+    ]
+   }
+  }
+ },
+ "Handset.messages": {
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [
+     {
+      "id": "1",
+      "name": "Rafi",
+      "text": "Yes, done at 17:40",
+      "date": 1797788460,
+      "sent": true
+     },
+     {
+      "id": "2",
+      "name": "Nadia",
+      "text": "See you at 8",
+      "date": 1797782520
+     },
+     {
+      "id": "3",
+      "name": "Grameenphone",
+      "text": "Your data pack ends…",
+      "date": 1797768900
+     }
+    ],
+    "why": "",
+    "thread": "1",
+    "conversation": [
+     {
+      "id": "1",
+      "name": "Rafi",
+      "text": "Did the router update go through?",
+      "date": 1797788460,
+      "sent": false
+     },
+     {
+      "id": "1",
+      "name": "Rafi",
+      "text": "Yes, done at 17:40",
+      "date": 1797788460,
+      "sent": true
+     }
+    ]
+   }
+  }
+ },
+ "Handset.notices": {
+  "answers": {
+   "Act phonefiles browse": {
+    "ok": true,
+    "items": [
+     {
+      "id": "1",
+      "name": "Rafi",
+      "app": "WhatsApp",
+      "text": "Did the router update go through?"
+     },
+     {
+      "id": "2",
+      "name": "Calendar",
+      "text": "Landlord visit, 18:30"
+     },
+     {
+      "id": "3",
+      "name": "Battery",
+      "text": "Full. You can unplug the phone."
+     }
+    ],
+    "why": ""
    }
   }
  }

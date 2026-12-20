@@ -98,11 +98,21 @@ Rectangle {
                 text: pane.phone.name || ""
             }
             Kit.Choice {
+                id: selector
                 visible: pane.many
                 anchors.horizontalCenter: parent.horizontalCenter
                 model: pane.host.paired.map(d => ({id: d.id, title: d.name, text: d.main ? "Main phone" : ""}))
                 currentIndex: pane.host.paired.findIndex(d => d.id === pane.host.selected)
-                width: Math.min(parent.width - 20, Math.max(120, contentItem.implicitWidth + 38))
+                font.weight: Font.Medium
+                rightPadding: 26
+                width: Math.min(parent.width - 20, Math.max(115, contentItem.implicitWidth + 34))
+                indicator: Kit.Icon {
+                    x: selector.width - width - 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    name: "caret-down"
+                    edge: 12
+                    tint: Kit.Theme.textSecondary
+                }
                 height: Math.round(26 * pane.unit)
                 onPicked: id => pane.host.pick(id)
             }
@@ -129,7 +139,7 @@ Rectangle {
         Column {
             id: toggles
             x: 16
-            y: identity.y + identity.height + 13
+            y: identity.y + Math.max(identity.height + 11, (pane.many ? 73 : 65) * pane.unit)
             width: pane.width - 36
             Repeater {
                 model: pane.host.switches
