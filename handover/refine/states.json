@@ -1266,10 +1266,10 @@
    "title": "A running app in the dock",
    "sheet": "Menus and X-ray: Menus",
    "note": "Its windows first. Opens 8 px above the dock.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "A running Terminal offers Open New Window, Unpin and Close in a rounded menu above the dock. Plasma uses separate window tiles and adds More and panel settings.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:54Z",
    "points": [
     1,
