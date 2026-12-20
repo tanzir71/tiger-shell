@@ -13335,10 +13335,10 @@
    "title": "Files",
    "sheet": "Shortcut: Point at the line: six keys for the app in front",
    "note": "528 wide, 3 in a row, tiles 164 by 46. Pressing a tile presses the keys in Files. Files stays in front the whole time.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Six 164 by 46 tiles on the 528 wide panel. Same labels, mono keys, Files tab, desk tab, All 12 and pencil. All eight colour checks pass. Transparent outside the panel in the window grab.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:31Z",
    "points": [
     8,
