@@ -4484,10 +4484,10 @@
    "title": "An app with 12 keys",
    "sheet": "Shortcut, the full sheet: Keys and commands",
    "note": "Two rows. No arrows to page through. Pressing a tile, or 1 to 9, presses the key in the app and closes the sheet.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The 12-entry Files fixture matches both six-tile rows, numbers, key caps, labels and footer. The real list also has six more entries. The cropped layer lacks the wallpaper and shadow.",
    "by": "codex",
-   "at": "2026-12-20T18:06Z",
+   "at": "2026-12-20T18:07Z",
    "compared": "2026-12-20T18:06Z",
    "points": [
     28,

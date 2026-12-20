@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**164 of 569 finished.** 373 to do, 32 built, not checked, 156 checked, 8 left out.
+**165 of 569 finished.** 373 to do, 31 built, not checked, 157 checked, 8 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
-| M11-03 The full sheet, with every command | 1 of 14 | R9.2-11, F34 | F32, F33 |
+| M11-03 The full sheet, with every command | 2 of 14 | R9.3-11, F34 | F32, F33 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
@@ -71,6 +71,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R9.2 An app with 12 keys** (2026-12-20, codex): The 12-entry Files fixture matches both six-tile rows, numbers, key caps, labels and footer. The real list also has six more entries. The cropped layer lacks the wallpaper and shadow.
 - **R28.20 One app** (2026-12-20, codex): Same 800 by 520 window, Files list, groups, active Rename row and footer. Totals reflect the installed lists, including previously supplied extra keys. KWin draws its own frame.
 - **R28.21 Hover on a row** (2026-12-20, codex): Both rows, grip dots, F2 and F3 caps and the bin on the hovered row match. All four samples pass. The crop is inside the live window.
 - **R28.22 Adding a key** (2026-12-20, codex): Same two inputs, recording cursor, three action choices, inactive Save and six rows below. Live list totals differ. Monsoon hover and soft tokens render darker than the mockup on the raised card.
@@ -110,4 +111,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R27.12 A drive is in use** (2026-12-20, codex): Same drive name, holder and two actions in the 372 px panel. The grab omits the wallpaper. Simulated a shell holding a drive. Physical drives were unavailable.
 - **R27.13 The battery is nearly empty** (2026-12-20, codex): Same low battery icon, seconds and both choices. The layer grab omits the background. Simulated discharging, reconnection and a single request after 60 seconds. No actual power event.
 - **R27.14 The power button was pressed** (2026-12-20, codex): Same button order, words and colours. Plasma assigned both Power Off and Ctrl Alt Del, and Escape dismissed the real window twice. The layer capture excludes the desktop.
-- **R24.5 A path is finished** (2026-12-20, codex): Quiet completion card, four outcomes and review link. Five of seven colour points agree. Shows the skills the installed course actually covers, opens Slate and suggests review without promising an automatic reminder or saved answers. Tested two independent answers per step and verified that reviewing preserves counts.
