@@ -2,13 +2,13 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**33 of 569 finished.** 528 to do, 8 built, not checked, 33 checked, 0 left out.
+**34 of 569 finished.** 528 to do, 7 built, not checked, 34 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
 | M10-03 Menus | 0 of 26 | R2.14 | R2.1-7, R2.15-17, R22.1-8, R22.13-19 |
-| M10-04 The X-ray panel | 0 of 7 | R2.8-13, R2.18 | - |
+| M10-04 The X-ray panel | 1 of 7 | R2.9-13, R2.18 | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
@@ -60,6 +60,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R2.8 A file is chosen** (2026-12-20, codex): Dolphin with a selected file. Same seven rows, groups, fingerprint selection, two-line explanation and green fact. We ask for comparison with the maker
 - **R18.17 Kate, and every KDE app** (2026-12-20, unnamed): Kate in the Kvantum theme with defaults.sh: no toolbar, address row or mini map, no Breeze frames, tabs as fills with corner 6, side icons 16, the editing area in the theme's own code colours (Tiger<Name>.theme: import and print in code.flag, the string in code.value, line numbers in text.tertiary), and only the line and the language at the foot, as Line 5, Column 1 and Python. A new window opens on Untitled, not the welcome page. Differs: the strip of side buttons is surface.window, since Kvantum treats Kate as a dialog; Kate's own back, forward and split buttons on the tab row, its bottom tool buttons and the file encoding at the foot (its words); our test opens the file with the cursor on line 5.
 - **R26.12 Choose a colour, a font or a date** (2026-12-20, unnamed): Qt's own Select Font window (the KDE platform theme gives no smaller one here): title bar, body in surface.window, lists with the chosen row as an accent.soft fill with corner 6, fields and the drop-down in surface.raised, Effects and Sample as titles over space with no group frame, Cancel and OK at the foot with OK at the right and filled as the default. Differs: Qt's window has more parts than the one drawn (style, size, effects, sample), so it is larger and the colour points for the buttons land on its body; OK is filled with accent.soft, not accent.base, as in R26.7.
 - **R26.22 Neel** (2026-12-20, unnamed): Neel. Kate's own Close Document question, drawn by the new Kvantum theme: title bar in surface.sidebar, body in surface.window, buttons 30 tall with corner 6 in surface.raised, no outlines and no blue glow, focus as the 2 px line in the foot. The rest is Kate's: its words in one paragraph, Breeze's warning triangle in place of the tile (the icon theme has no dialog icons; M10-06), and its buttons Cancel, Discard, Save in one row, because Discard has the No role, not Destructive, so no style can stand it apart or make it red. Kate marks this question as risky, so Cancel is its default and is the one filled, in accent.soft: Kvantum gives a default button the same words as every button, so accent.base with accent.on can't be had (01-DECISIONS). The colour points land on the body where the picture has buttons, because Kate's buttons sit higher.

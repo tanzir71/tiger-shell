@@ -1332,11 +1332,11 @@
    "title": "A file is chosen",
    "sheet": "Menus and X-ray: The X-ray panel",
    "note": "Groups are split by a hairline. The sentence and facts belong to the chosen row.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Dolphin with a selected file. Same seven rows, groups, fingerprint selection, two-line explanation and green fact. We ask for comparison with the maker",
    "by": "codex",
-   "at": "2026-12-20T14:28Z",
-   "compared": "2026-12-20T14:26Z",
+   "at": "2026-12-20T14:29Z",
+   "compared": "2026-12-20T14:29Z",
    "points": [
     2,
     2
@@ -1365,7 +1365,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:28Z",
-   "compared": "2026-12-20T14:26Z",
+   "compared": "2026-12-20T14:29Z",
    "points": [
     2,
     2
@@ -1394,7 +1394,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:28Z",
-   "compared": "2026-12-20T14:26Z",
+   "compared": "2026-12-20T14:29Z",
    "points": [
     2,
     2
@@ -1423,7 +1423,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:28Z",
-   "compared": "2026-12-20T14:26Z",
+   "compared": "2026-12-20T14:29Z",
    "points": [
     2,
     2
@@ -1452,7 +1452,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:28Z",
-   "compared": "2026-12-20T14:26Z",
+   "compared": "2026-12-20T14:29Z",
    "points": [
     2,
     2
@@ -1481,7 +1481,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:28Z",
-   "compared": "2026-12-20T14:26Z",
+   "compared": "2026-12-20T14:29Z",
    "points": [
     1,
     2
@@ -1510,7 +1510,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:28Z",
-   "compared": "2026-12-20T14:26Z",
+   "compared": "2026-12-20T14:29Z",
    "points": [
     3,
     3
@@ -1617,7 +1617,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:28Z",
-   "compared": "2026-12-20T14:26Z",
+   "compared": "2026-12-20T14:29Z",
    "points": [
     2,
     2
