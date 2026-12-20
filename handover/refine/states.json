@@ -4658,10 +4658,10 @@
    "title": "Removing one, and a line that looks like a password",
    "sheet": "Shortcut, the full sheet: My own",
    "note": "The row asks. The amber line appears while typing, and does not stop you.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same in-row removal, amber warning, selection and key cap. Plain text lines are private to the account. There is a bin for masked lines and an Add link so the list can grow to the contracted 200.",
    "by": "codex",
-   "at": "2026-12-20T18:06Z",
+   "at": "2026-12-20T18:07Z",
    "compared": "2026-12-20T18:06Z",
    "points": [
     3,
