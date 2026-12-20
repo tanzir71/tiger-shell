@@ -12758,10 +12758,10 @@
    "title": "An app will not close",
    "sheet": "Questions of our own: On the way out",
    "note": "Names it, and takes you to it. After 60 seconds nothing is forced.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The file name and three choices align. A real Kate edit was detected and KWin switched to a chosen window. Uses title, modal and response changes, so silent vetoes without a window are not named. Tested the 60 second expiry with a fake clock.",
    "by": "codex",
-   "at": "2026-12-20T16:48Z",
+   "at": "2026-12-20T16:49Z",
    "compared": "2026-12-20T16:49Z",
    "points": [
     4,
