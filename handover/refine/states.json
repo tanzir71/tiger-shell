@@ -5913,10 +5913,10 @@
    "title": "Copying to the other side",
    "sheet": "Arrivals: One row, through its life",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The share API reports handoff and the eventual fingerprint message. It gives no per-file percentage or indication that the phone is calculating a fingerprint, so the row says it is waiting.",
    "by": "codex",
-   "at": "2026-12-20T23:31Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:40Z",
    "points": [
     3,
