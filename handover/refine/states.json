@@ -11797,10 +11797,10 @@
    "title": "A script was opened",
    "sheet": "Windows that other programs open: Files",
    "note": "Open is the main button. Files asks every time, so a downloaded script never just runs.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Dolphin asked about setup.sh before running anything. It offers Launch, Cancel and Open with Kate in its own order with Cancel focused. The script setting reads alwaysAsk.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:14Z",
    "compared": "2026-12-20T15:11Z",
    "points": [
     4,
