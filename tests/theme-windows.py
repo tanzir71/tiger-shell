@@ -370,10 +370,20 @@ def states(sheet, out, only):
         wait(float(entry.get("wait", 1.5)))
         path = out / f"{picture}.png"
         box = (entry.get("screen") or where(target.title())) if display else None
+        if box and "hoverAt" in entry:
+            dx, dy = entry["hoverAt"]
+            subprocess.run(["xdotool", "mousemove", str(box[0] + dx), str(box[1] + dy)],
+                           env={**os.environ, "DISPLAY": display}, check=True)
+            wait(.35)
+        if box and "detailBox" in entry:
+            dx, dy, w, h = entry["detailBox"]
+            box = (box[0] + dx, box[1] + dy, w, h)
         if box is None or not grab_screen(display, box, path):
             if display:
                 print(f"{picture}: KWin gave no frame, so the picture has none", file=sys.stderr)
             target.grabWindow().save(str(path))
+        if display and "hoverAt" in entry:
+            subprocess.run(["xdotool", "mousemove", "0", "0"], env={**os.environ, "DISPLAY": display}, check=True)
         report[picture] = problems + inspect(target, target.grabWindow())
         for problem in problems:
             print(f"{picture}: {problem}", file=sys.stderr)

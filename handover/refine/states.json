@@ -13712,13 +13712,16 @@
    "title": "One app",
    "sheet": "Shortcut: Settings: a window of its own, called Shortcut",
    "note": "Opens from the pencil, the launcher or a tile’s menu. Apps at the left, its keys at the right.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same 800 by 520 window, Files list, groups, active Rename row and footer. Totals reflect the installed lists, including previously supplied extra keys. KWin draws its own frame.",
    "by": "codex",
-   "at": "2026-12-20T17:49Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T17:52Z",
+   "compared": "2026-12-20T17:51Z",
+   "points": [
+    17,
+    21
+   ],
+   "ours": "tests/parity/refine/R28/R28.20.jpg",
    "picture": "handover/design/refine/R28/R28.20.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13742,9 +13745,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:49Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:51Z",
+   "points": [
+    4,
+    4
+   ],
+   "ours": "tests/parity/refine/R28/R28.21.jpg",
    "picture": "handover/design/refine/R28/R28.21.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13768,9 +13774,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:49Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:52Z",
+   "points": [
+    12,
+    19
+   ],
+   "ours": "tests/parity/refine/R28/R28.22.jpg",
    "picture": "handover/design/refine/R28/R28.22.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13794,9 +13803,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:49Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:52Z",
+   "points": [
+    2,
+    6
+   ],
+   "ours": "tests/parity/refine/R28/R28.23.jpg",
    "picture": "handover/design/refine/R28/R28.23.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13820,9 +13832,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:49Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:52Z",
+   "points": [
+    10,
+    10
+   ],
+   "ours": "tests/parity/refine/R28/R28.24.jpg",
    "picture": "handover/design/refine/R28/R28.24.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13846,9 +13861,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:49Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:52Z",
+   "points": [
+    9,
+    12
+   ],
+   "ours": "tests/parity/refine/R28/R28.25.jpg",
    "picture": "handover/design/refine/R28/R28.25.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13872,9 +13890,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:49Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:52Z",
+   "points": [
+    9,
+    9
+   ],
+   "ours": "tests/parity/refine/R28/R28.26.jpg",
    "picture": "handover/design/refine/R28/R28.26.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [

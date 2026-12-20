@@ -116,6 +116,7 @@
  },
  "R28.20": {
   "window": "shortcutSettings",
+  "hoverAt": [300, 218],
   "size": [
    800,
    520
@@ -124,8 +125,10 @@
  },
  "R28.21": {
   "window": "shortcutSettings",
+  "hoverAt": [249, 217],
+  "detailBox": [182, 204, 436, 92],
   "size": [
-   636,
+   632,
    520
   ],
   "open": "shortcutSettings.edit({app:'dolphin', name:'Files', keys:[]},null)"
@@ -142,8 +145,9 @@
  },
  "R28.23": {
   "window": "shortcutSettings",
+  "detailBox": [182, 102, 436, 120],
   "size": [
-   636,
+   632,
    520
   ],
   "open": "shortcutSettings.edit({app:'dolphin', name:'Files', keys:[]},null); shortcutSettings.begin(null)",

@@ -203,7 +203,7 @@ Kit.Window {
         anchors.top: parent.top; anchors.bottom: parent.bottom; anchors.right: parent.right
         anchors.margins: 24 * root.s; anchors.topMargin: 18 * root.s
         anchors.rightMargin: 24 * root.s - 4
-        anchors.bottomMargin: (root.page === "keys" && !root.editing ? 36 : 24) * root.s
+        anchors.bottomMargin: (root.page === "keys" ? root.editing ? 46 : 36 : 24) * root.s
         spacing: 14 * root.s
         RowLayout {
             Layout.fillWidth: true
@@ -254,6 +254,7 @@ Kit.Window {
         Kit.Field {
             id: search
             visible: root.page === "apps"
+            Layout.preferredHeight: 34 * root.s
             placeholderText: "Find an app"
             search: true
             Layout.fillWidth: true
@@ -261,6 +262,7 @@ Kit.Window {
         ListView {
             id: applications
             visible: root.page === "apps"
+            spacing: 2 * root.s
             Layout.fillWidth: true; Layout.fillHeight: true; clip: true
             model: root.apps.filter(a => !root.lists.some(b => b.pinned && a.app === b.app) &&
                                     a.name.toLowerCase().includes(search.text.toLowerCase()))
@@ -275,7 +277,11 @@ Kit.Window {
                     if (found) root.update("enable", {value: true})
                     else root.begin(null)
                 }
-                background: Rectangle { color: candidate.hovered || candidate.visualFocus ? Kit.Theme.surfaceRaised : "transparent"; radius: 8 }
+                background: Rectangle {
+                    color: candidate.hovered || candidate.visualFocus || (applications.currentItem === candidate && search.activeFocus) ?
+                           Kit.Theme.surfaceRaised : "transparent"
+                    radius: 8
+                }
                 contentItem: RowLayout {
                     spacing: 10
                     Rectangle {
@@ -294,6 +300,7 @@ Kit.Window {
                         }
                     }
                     Kit.Button {
+                        visible: !!candidate.modelData.running || candidate.hovered || candidate.visualFocus || activeFocus
                         text: "Add"; Layout.rightMargin: 8
                         surface: Kit.Theme.surfaceHover
                         onClicked: candidate.clicked()
@@ -351,6 +358,7 @@ Kit.Window {
         }
         ColumnLayout {
             visible: root.page === "line"
+            Layout.topMargin: 5 * root.s
             Layout.fillHeight: true; Layout.fillWidth: true; spacing: 12 * root.s
             Repeater {
                 model: [
@@ -376,13 +384,18 @@ Kit.Window {
                         implicitWidth: segment.implicitWidth + 6; implicitHeight: 32 * root.s
                         color: Kit.Theme.surfaceRaised; radius: 8
                         Row {
-                            id: segment; anchors.centerIn: parent
+                            id: segment; anchors.centerIn: parent; spacing: 1
                             Repeater {
                                 model: setting.modelData.choices || []
                                 Kit.Button {
                                     required property var modelData
                                     required property int index
                                     kind: "segment"; text: modelData
+                                    implicitHeight: Math.round(26 * root.s)
+                                    background: Rectangle {
+                                        radius: 6
+                                        color: parent.checked ? Kit.Theme.lineStrong : parent.hovered ? Kit.Theme.surfaceHover : "transparent"
+                                    }
                                     checked: setting.modelData.values[index] === setting.value
                                     onClicked: root.update("line", {key: setting.modelData.key, value: setting.modelData.values[index]})
                                 }
@@ -440,6 +453,13 @@ Kit.Window {
                             placeholderText: "Press the keys now"
                             readOnly: true; text: root.recorded.replace(/Meta/g, "Super").replace(/\+/g, " ")
                             font.family: Kit.Theme.mono
+                            font.pixelSize: text ? Kit.Theme.label : Kit.Theme.body
+                            leftPadding: activeFocus && !text ? 20 : 10
+                            Rectangle {
+                                visible: capture.activeFocus && !capture.text
+                                x: 10; anchors.verticalCenter: parent.verticalCenter
+                                width: 2; height: Math.round(16 * root.s); color: Kit.Theme.accentBase
+                            }
                             Keys.priority: Keys.BeforeItem
                             Keys.onPressed: event => {
                                 event.accepted = true
