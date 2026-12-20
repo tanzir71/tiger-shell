@@ -2590,10 +2590,10 @@
    "title": "No match",
    "sheet": "Popups from the bar: The clipboard, under the island",
    "note": "Offers the one thing that helps.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Typed firmwear, no matches, Search every workspace. Real cross-workspace query found the other desktop. Native caret blinks.",
    "by": "codex",
-   "at": "2026-12-20T19:59Z",
+   "at": "2026-12-20T20:00Z",
    "compared": "2026-12-20T19:59Z",
    "points": [
     1,
