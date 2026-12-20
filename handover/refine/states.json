@@ -5594,10 +5594,10 @@
    "title": "Bluetooth only",
    "sheet": "Phone: Inside a tab, when it is not all there",
    "note": "Works, but says what is slow before you start.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Native fixture exercises the Bluetooth warning and small photos. KDE Connect 26.08.3 plugins/sftp/mounter.cpp requires a LAN address to mount. A fresh Bluetooth-only link gets Wi-Fi guidance instead.",
    "by": "codex",
-   "at": "2026-12-20T23:16Z",
+   "at": "2026-12-20T23:20Z",
    "compared": "2026-12-20T23:19Z",
    "points": [
     1,
