@@ -12312,10 +12312,10 @@
    "title": "The answer is being carried out",
    "sheet": "Questions of our own: The shape of every question of ours",
    "note": "The buttons wait in place. After a second, one line says what is happening.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same: Put back says Putting back… in place after 0.2 s, Not now waits grey, and after a second the sentence becomes Putting back the dock…. The wallpaper behind differs.",
    "by": "",
-   "at": "2026-12-20T12:45Z",
+   "at": "2026-12-20T12:46Z",
    "compared": "2026-12-20T12:45Z",
    "points": [
     4,
