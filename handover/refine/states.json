@@ -10847,10 +10847,10 @@
    "title": "It needs a file",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "The word file waits in the line. Drop one here, or choose.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same Binwalk prompt and two actions, Put disabled until a file is chosen. The command and 44 px chooser use the shared controls. The action row is sixteen pixels higher in this run.",
    "by": "codex",
-   "at": "2026-12-20T15:48Z",
+   "at": "2026-12-20T15:50Z",
    "compared": "2026-12-20T15:49Z",
    "points": [
     3,
