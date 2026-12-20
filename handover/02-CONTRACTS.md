@@ -223,9 +223,9 @@ next: [see-what-a-device-offers]
 
 Cards explain and place the line. They have no Run button in this version. Every card has an `undo` sentence and a positive `order` within its group. A card can request a `file` or `folder` (absolute path), a `card` (adapter name), or no input. For a marked connection, `interface` and the optional `me` (the primary local IPv4 address) come from NetworkManager. The service never accepts either value from the caller.
 
-`State("recipes")` gives `network` (`token`, `name`, `interface`, `mine`), `groups`, `cards` in reading order and `practice`. Only one active wired or Wi-Fi connection can be marked. Its token expires when the connection, local IPv4 address, access point or desk session changes.
+`State("recipes")` gives `network` (`token`, `name`, `interface`, `mine`, `options`), `groups`, `cards` in reading order, `locked` summaries without commands, and `practice`. With several connections, `select` takes the opaque `id` of one current option. It leaves both connections active and grants no permission. Only one active wired or Wi-Fi connection can be marked. Its token expires when the connection set, local IPv4 address, access point or desk session changes.
 
-`Act("recipes", "mark", {token, mine})` sets permission for the displayed connection. `open` takes `id` and emits `ShowWindow("recipe:ID")`, also used by the launcher action `card`. `preview` takes `id`, `value` and `token` and returns `line`. `copy` and `put` take the same fields and `line`, which must match the recalculated preview. Network cards and links to them are filtered before leaving the service.
+`Act("recipes", "mark", {token, mine})` sets permission for the displayed connection. `open` takes `id` and emits `ShowWindow("recipe:ID")`, also used by the launcher action `card`. `preview` takes `id`, `value` and `token` and returns `line`. Local files also return the checked `path` and `size` in bytes. A missing path may return a `suggestion` for the person to accept. `copy` and `put` take the same fields and `line`, which must match the recalculated preview. Network commands and links to them are filtered before leaving the service.
 
 ## Learning path: `desk/registry/paths/*.yaml`
 

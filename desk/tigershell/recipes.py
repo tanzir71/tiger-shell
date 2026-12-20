@@ -1,6 +1,9 @@
 """Read one card per file and prepare an editable, single-line preview."""
+from difflib import get_close_matches
 from functools import lru_cache
 from ipaddress import IPv4Address
+from itertools import islice
+import os
 from pathlib import Path
 import re
 import shlex
@@ -54,6 +57,38 @@ def cards():
         return _load(tuple((p, p.stat().st_mtime_ns) for p in sorted((paths.REGISTRY / "recipes").glob("*.yaml"))))
     except (ValueError, OSError, KeyError, TypeError, yaml.YAMLError) as error:
         raise ControlError("Check the installed recipe cards and their links.", 4) from error
+
+
+def file_value(value, folder=False):
+    """Check only the selected local path. Never silently replace a missing file."""
+    if not _text(value) or len(value) > 4096 or not value.startswith(("/", "~/")) or value.startswith("//"):
+        raise ControlError("Choose a local path starting with / or ~/.")
+    path = Path(value).expanduser()
+    try:
+        stat = path.stat()
+        if not folder and path.is_dir():
+            raise ControlError("That is a folder. Choose one file inside it.")
+        if not (path.is_dir() if folder else path.is_file()):
+            raise ControlError("Choose a folder." if folder else "Choose a regular file.")
+        if not os.access(path, os.R_OK):
+            raise ControlError("You do not have permission to read this path.")
+        return {"ok": True, "path": str(path), "size": stat.st_size}
+    except FileNotFoundError:
+        error = {"ok": False, "message": "No folder there." if folder else "No file there."}
+        try:
+            with os.scandir(path.parent) as items:
+                names = [item.name for item in islice(items, 256)
+                         if _text(item.name) and not item.name.startswith(".")
+                         and (item.is_dir(follow_symlinks=False) if folder else item.is_file(follow_symlinks=False))]
+            near = get_close_matches(path.name, names, n=1, cutoff=.72)
+            if near:
+                error.update(suggestion=str(path.with_name(near[0])))
+                error["message"] += " The nearest name is " + near[0] + "."
+        except OSError:
+            pass
+        return error
+    except OSError:
+        raise ControlError("Cannot read this path. Choose another one.") from None
 
 
 def prepare(card, value, interface, me=""):

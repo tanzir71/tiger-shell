@@ -1,0 +1,31 @@
+{
+ "shared": {
+  "window": "tests/states/Recipe.qml",
+  "theme": "monsoon",
+  "text": 100,
+  "size": [644, 278],
+  "open": "open('is-this-download-genuine')",
+  "answers": {
+   "State tools": {"from":"desk"},
+   "State learn": {"from":"desk"},
+   "State recipes": {"from":"desk"}
+  }
+ },
+ "R8.1": {"inside":{"RecipeDetail":"change('~/Downloads/router-update.bin')"},"answers":{"Act recipes preview":{"ok":true,"line":"sha256sum -- /tmp/Downloads/router-update.bin","size":18874368}},"window":"toolbox","size":[1000,600],"open":"toolbox.openRecipe('is-this-download-genuine')"},
+ "R8.2": {},
+ "R8.3": {"size":[644,300],"inside":{"RecipeDetail":"change('~/Downloads/router-updat.bin')"},"answers":{"Act recipes preview":{"ok":false,"message":"No file there. The nearest name is router-update.bin.","suggestion":"~/Downloads/router-update.bin"}}},
+ "R8.4": {"size":[644,300],"inside":{"RecipeDetail":"change('~/Downloads')"},"answers":{"Act recipes preview":{"ok":false,"message":"That is a folder. Choose one file inside it."}}},
+ "R8.5": {"inside":{"RecipeDetail":"change('~/Downloads/lease agreement.pdf')"},"answers":{"Act recipes preview":{"ok":true,"line":"sha256sum -- '/tmp/Downloads/lease agreement.pdf'","size":18874368}}},
+ "R8.6": {"size":[644,277],"open":"open('watch-my-own-traffic')","answers":{"State recipes":{"from":"desk","change":{"network":{"token":"home","name":"Home 5G","interface":"wlan0","mine":true,"options":[{"id":"a","name":"Home 5G","interface":"wlan0"},{"id":"b","name":"Wired","interface":"eth0"}]}}},"Act recipes preview":{"ok":true,"line":"sudo tcpdump -n -c 200 -i wlan0 host 192.0.2.4"}}},
+ "R8.7": {"size":[644,277],"open":"open('map-my-network')","answers":{"State recipes":{"from":"desk","change":{"network":{"token":"home","name":"Home 5G","interface":"wlan0","mine":false,"options":[]}}}}},
+ "R8.8": {"size":[644,277],"open":"open('map-my-network')","answers":{"State recipes":{"from":"desk","change":{"network":{}}}}},
+ "R8.9": {"size":[644,277],"open":"open('map-my-network')","answers":{"State recipes":{"from":"desk","change":{"network":{"options":[{"id":"a","name":"Home 5G","interface":"wlan0"},{"id":"b","name":"Wired","interface":"eth0"}]}}}}},
+ "R8.10": {"size":[644,277],"open":"open('map-my-network')","answers":{"State recipes":{"from":"desk","change":{"network":{"token":"guest","name":"Cafe Guest","interface":"wlan0","mine":false,"options":[]}}}},"inside":{"RecipeDetail":"previousNetwork = 'Home 5G'"}},
+ "R8.11": {"size":[644,208],"open":"open('watch-my-own-traffic')","answers":{"State recipes":{"from":"desk","change":{"network":{"token":"home","name":"Home 5G","interface":"wlan0","mine":true,"options":[{"id":"a","name":"Home 5G","interface":"wlan0"},{"id":"b","name":"Wired","interface":"eth0"}]}}},"Act recipes preview":{"ok":true,"line":"sudo tcpdump -n -c 200 -i wlan0 host 192.0.2.4"}}},
+ "R8.12": {"inside":{"RecipeDetail":"change('~/Downloads/router-update.bin')"},"answers":{"Act recipes preview":{"ok":true,"line":"sha256sum -- /tmp/Downloads/router-update.bin","size":18874368},"Act recipes put":{"ok":true}},"size":[644,208],"click":["Put in Terminal"]},
+ "R8.13": {"inside":{"RecipeDetail":"change('~/Downloads/router-update.bin')"},"answers":{"Act recipes preview":{"ok":true,"line":"sha256sum -- /tmp/Downloads/router-update.bin","size":18874368},"Act recipes put":{"ok":false,"message":"There is a half-typed line in Terminal. Finish or clear it first."}},"size":[644,208],"click":["Put in Terminal"]},
+ "R8.14": {"size":[644,335],"open":"open('is-anyone-hidden-in-here')","answers":{"Act recipes preview":{"ok":true,"line":"sudo rkhunter --check --sk"}}},
+ "R8.15": {"open":"open('is-its-encryption-current')","inside":{"RecipeDetail":"change('~/Downloads/verified/site-certificate.pem')"},"answers":{"Act recipes preview":{"ok":true,"line":"openssl x509 -in /tmp/Downloads/verified/site-certificate.pem -noout -dates -checkend 2592000","size":1268}},"size":[644,228]},
+ "R8.16": {"inside":{"RecipeDetail":"change('~/Downloads/router-update.bin')"},"answers":{"Act recipes preview":{"ok":true,"line":"sha256sum -- /tmp/Downloads/router-update.bin","size":18874368}},"theme":"padma"},
+ "R8.17": {"size":[644,277],"open":"open('map-my-network')","answers":{"State recipes":{"from":"desk","change":{"network":{"token":"home","name":"Home 5G","interface":"wlan0","mine":false,"options":[]}}}},"theme":"neel"}
+}

@@ -14,5 +14,6 @@
   }
  },
  "R20.4": {},
- "R20.5": {"then": "toolbox.menuOpen = true"}
+ "R20.5": {"then": "toolbox.menuOpen = true"},
+ "R20.6": {"inside":{"RecipeDetail":"change('~/Downloads/router-update.bin')"},"answers":{"State recipes":{"from":"desk"},"Act recipes preview":{"ok":true,"line":"sha256sum -- /tmp/Downloads/router-update.bin","size":18874368}},"open":"toolbox.openRecipe('is-this-download-genuine')"}
 }

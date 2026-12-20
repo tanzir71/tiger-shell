@@ -33,6 +33,7 @@
       "metacam": {"asked": "2026-12-20", "last": "", "used": 0},
       "parted": {"asked": "2026-12-20", "last": "2026-12-19", "used": 1}
      }}}}},
+ "R24.4": {"open": "toolbox.openRecipe('')", "answers": {"State recipes": {"from": "desk"}}},
  "R24.6": {
   "size": [1180, 470], "open": "toolbox.visit('testdisk', false)", "click": ["Put install line"],
   "answers": {"State tools": {"from": "desk", "change": {"offline": false, "tools": {"testdisk": {"installed": false, "install": "sudo apt install testdisk"}}}}}

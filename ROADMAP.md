@@ -159,7 +159,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-10 Learn, and what you know | Built | Learn remembers the tools you know, suggests what to try next and carries progress in your loadout. |
 | M10-11 The Toolbox in smaller windows | Built | Toolbox keeps search and navigation within reach in smaller windows and at larger text sizes. |
 | M10-12 Recipes that do what they say | Paused | Own-traffic preview, private strength estimate, card order and all 24 undo notes verified. The remaining nine parts include operational reconnaissance and vulnerability testing, plus external target selection for those workflows. Left them open. |
-| M10-13 The recipe page | Planned |  |
+| M10-13 The recipe page | Building now |  |
 | M10-14 The learning path, with real tools | Planned |  |
 | M10-15 Before you leave | Planned |  |
 | M10-16 Admin prompts that name their job | Planned |  |

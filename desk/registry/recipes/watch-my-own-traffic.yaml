@@ -15,7 +15,7 @@ parts:
 touches: Traffic to and from this computer
 changes: Nothing
 undo: Nothing to undo
-time: Until 200 packets arrive or you stop
+time: 200 packets or Ctrl+C
 admin: true
 mine_only: true
 next: [who-is-this-computer-talking-to]

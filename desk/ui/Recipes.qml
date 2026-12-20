@@ -9,109 +9,110 @@ import "kit" as Kit
 Item {
     id: root
     required property bool active
+    required property bool compact
+    required property Item navHost
     signal leave()
-    readonly property bool narrow: width < 760 * Kit.Theme.scale
-    property bool choosing: false
-    property bool busy: false
+    signal menu()
+    signal dismiss()
     property int requestId: 0
-    property int previewId: 0
-    property string wanted: ""
     property string choice: ""
-    property string line: ""
-    property string message: ""
-    property var network: ({name: "", mine: false, token: ""})
+    property string group: ""
+    property string error: ""
+    property var network: ({})
+    property var groups: []
     property var cards: []
-    property var menu: []
-    readonly property var card: cards.find(c => c.id === choice)
-    readonly property string field: card ? Object.keys(card.needs).find(k => k !== "interface" && k !== "me") || "" : ""
-    readonly property bool needsInput: !!field
-
+    property bool practice: false
+    readonly property bool choosing: !choice
+    readonly property var card: cards.find(c => c.id === choice) || null
+    readonly property var rows: {
+        let result = []
+        for (const g of groups) {
+            const items = cards.filter(c => c.group === g)
+            if (items.length) result = result.concat([{title: g}], items)
+        }
+        return result
+    }
+    readonly property var matches: {
+        const terms = search.text.trim().toLowerCase().split(/\s+/)
+        return cards.filter(c => (!group || group === c.group) &&
+            terms.every(t => [c.title, c.asks, c.group].join(" ").toLowerCase().includes(t)))
+    }
+    function glyph(group) {
+        return ({"Files and evidence": "file-text", "This computer": "hard-drives",
+                 "On my network": "network", "Websites": "book-open", "Practice": "flask"})[group] || "cards-three"
+    }
+    function icon(item) {
+        return ({"is-this-download-genuine": "fingerprint", "bring-back-deleted-files": "arrow-u-up-left",
+                 "copy-a-drive-exactly": "hard-drives", "strip-hidden-details": "eye-slash",
+                 "what-does-this-photo-say-about-me": "image", "is-anyone-hidden-in-here": "detective",
+                 "make-room-on-the-stick": "usb", "put-wifi-back-to-normal": "wifi-high",
+                 "what-is-listening": "broadcast", "what-starts-by-itself": "power",
+                 "who-is-this-computer-talking-to": "share-network", "check-my-wifi-password": "lock-key",
+                 "watch-my-own-traffic": "eye", "who-is-using-my-wifi": "wifi-high"})[item.id] || glyph(item.group)
+    }
+    function find() {
+        openCard("")
+        search.forceActiveFocus()
+        search.selectAll()
+    }
     function back() {
-        if (narrow && !choosing) choosing = true
+        if (choice) {
+            const old = choice
+            openCard("")
+            list.currentIndex = matches.findIndex(c => c.id === old)
+            list.forceActiveFocus()
+        } else if (search.text) search.clear()
+        else if (group) group = ""
         else leave()
     }
     function openCard(id) {
-        wanted = id || "is-this-download-genuine"
-        choosing = narrow && !id
-        if (active) refresh()
+        dismiss()
+        choice = id
+        error = ""
+        if (!id) {
+            if (active) search.forceActiveFocus()
+        } else {
+            const i = rows.findIndex(r => r.id === id)
+            if (i >= 0) browser.positionViewAtIndex(i, ListView.Contain)
+        }
+        if (active && !cards.length) refresh()
     }
     function refresh() {
         const ticket = ++requestId
         Kit.Theme.call("State", ["recipes"], function(data) {
             if (ticket !== root.requestId || !root.active) return
             if (data.ok === false) {
-                root.cards = root.menu = []
-                root.network = {name: "", mine: false, token: ""}
-                root.message = data.message
-                root.line = ""
+                root.cards = []
+                root.network = {}
+                root.error = data.message
                 return
             }
-            const rows = []
-            const icons = ["network", "file-text", "hard-drives", "book-open", "flask"]
-            data.groups.forEach(function(group, i) {
-                const members = data.cards.filter(c => c.group === group)
-                if (!members.length) return
-                rows.push({title: group})
-                members.forEach(c => rows.push({id: c.id, title: c.title, glyph: icons[i]}))
-            })
-            const requested = root.wanted || root.choice
-            const found = data.cards.find(c => c.id === requested)
-            const reset = root.wanted || !found || (found.mine_only && data.network.token !== root.network.token)
+            const previous = root.network
+            const hadNetwork = root.card?.mine_only && previous.mine && previous.token
             root.network = data.network
-            root.cards = data.cards
-            root.menu = rows
-            root.wanted = ""
-            if (reset) {
-                root.selectCard(found ? requested : "is-this-download-genuine")
-                if (requested && !found) root.message = "This card is no longer available on the current connection."
+            root.groups = data.groups
+            root.practice = !!data.practice
+            root.cards = data.cards.concat((data.locked || []).map(c => Object.assign({locked: true}, c)))
+                .sort((a,b) => data.groups.indexOf(a.group) - data.groups.indexOf(b.group) || a.order - b.order)
+            root.error = ""
+            if (root.choice && !root.card) {
+                root.choice = ""
+                root.error = "This recipe is no longer installed."
+            }
+            if (hadNetwork && previous.token !== data.network.token && root.card?.mine_only)
+                detail.previousNetwork = previous.name
+            if (root.card) {
+                const i = root.rows.findIndex(r => r.id === root.choice)
+                if (i >= 0) browser.positionViewAtIndex(i, ListView.Contain)
             }
         })
     }
-    function selectCard(id) {
-        choice = id
-        message = ""
-        input.clear()
-        details.contentY = 0
-        const i = menu.findIndex(r => r.id === id)
-        if (i >= 0) browser.positionViewAtIndex(i, ListView.Contain)
-        preview()
-        if (needsInput && !choosing) input.forceActiveFocus()
-    }
-    function preview() {
-        delay.stop()
-        line = ""
-        const ticket = ++previewId
-        if (!card || (needsInput && !input.text)) return
-        Kit.Theme.act("recipes", "preview", {id: choice, token: network.token, value: input.text}, function(data) {
-            if (ticket !== root.previewId || !root.active) return
-            if (data.ok) root.line = data.line
-            else root.message = data.message
-        })
-    }
-    function act(action) {
-        if (busy) return
-        busy = true
-        const ticket = previewId
-        const args = action === "mark" ? {mine: !network.mine, token: network.token} :
-                     {id: choice, value: input.text, token: network.token, line: line}
-        Kit.Theme.act("recipes", action, args, function(data) {
-            root.busy = false
-            if (!root.active) return
-            if (ticket === root.previewId) root.message = data.message
-            if (action === "mark" || !data.ok) root.refresh()
-        })
-    }
-    Timer { id: delay; interval: 230; onTriggered: root.preview() }
     onActiveChanged: {
         if (active) refresh()
         else {
             ++requestId
-            ++previewId
-            delay.stop()
-            input.clear()
-            wanted = choice
-            line = choice = message = ""
-            menu = cards = []
+            cards = []
+            network = {}
         }
     }
     Qml.Connections {
@@ -120,217 +121,173 @@ Item {
             if (root.active && (area === "recipes" || area === "practice")) root.refresh()
         }
     }
-    component Words: Text {
-        Layout.fillWidth: true
-        Layout.minimumWidth: 0
-        textFormat: Text.PlainText
-        font.family: Kit.Theme.family
-        font.pixelSize: Kit.Theme.body
-        color: Kit.Theme.textPrimary
-        wrapMode: Text.Wrap
-    }
-    RowLayout {
+    ColumnLayout {
+        parent: root.navHost
+        visible: root.active && !root.choosing
         anchors.fill: parent
-        spacing: 0
-        Rectangle {
-            visible: !root.narrow || root.choosing
-            Layout.fillHeight: true
-            Layout.preferredWidth: root.narrow ? root.width : 264 * Kit.Theme.scale
-            color: Kit.Theme.surfaceSidebar
-            ColumnLayout {
-                anchors.fill: parent
-                anchors.margins: 10
-                Kit.Row {
-                    Layout.fillWidth: true
-                    glyph: "arrow-left"
-                    text: "Toolbox"
-                    implicitHeight: Kit.Theme.rowHeight + 6
-                    onClicked: root.leave()
-                }
-                ListView {
-                    id: browser
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    clip: true
-                    model: root.menu
-                    boundsBehavior: Flickable.StopAtBounds
-                    C.ScrollBar.vertical: Kit.ScrollBar {}
-                    delegate: Kit.Row {
-                        required property var modelData
-                        required property int index
-                        width: browser.width
-                        height: Kit.Theme.rowHeight + (enabled ? 5 : 12)
-                        text: modelData.title
-                        enabled: !!modelData.id
-                        typeSize: enabled ? Kit.Theme.label : Kit.Theme.caption
-                        selected: modelData.id === root.choice
-                        glyph: modelData.glyph || ""
-                        Kit.Tip { text: modelData.title; visible: parent.hovered || parent.visualFocus }
-                        onActiveFocusChanged: if (activeFocus) browser.positionViewAtIndex(index, ListView.Contain)
-                        onClicked: { root.choosing = false; root.selectCard(modelData.id) }
-                    }
-                }
-                Words { visible: !root.menu.length; text: root.message }
-                Kit.Button {
-                    Layout.fillWidth: true
-                    text: "Network permission"
-                    glyph: "shield-check"
-                    onClicked: {
-                        root.choosing = false
-                        details.contentY = 0
-                        permission.forceActiveFocus()
-                    }
-                }
-            }
-        }
-        Flickable {
-            id: details
-            visible: !root.narrow || !root.choosing
-            Layout.fillHeight: true
+        anchors.margins: 8
+        spacing: 6
+        Kit.Row {
             Layout.fillWidth: true
-            Layout.minimumWidth: 0
+            glyph: "arrow-left"
+            text: "Recipes"
+            onClicked: root.back()
+        }
+        ListView {
+            id: browser
+            Layout.fillWidth: true
+            Layout.fillHeight: true
             clip: true
-            contentWidth: width
-            contentHeight: body.implicitHeight + 2 * body.y
+            model: root.rows
             boundsBehavior: Flickable.StopAtBounds
             C.ScrollBar.vertical: Kit.ScrollBar {}
-            ColumnLayout {
-                id: body
-                x: root.narrow ? 16 : 30
-                y: x
-                width: details.width - 2 * x
-                spacing: 14
-                Kit.Button {
-                    visible: root.narrow
-                    text: "Recipe cards"
-                    glyph: "arrow-left"
-                    onClicked: root.choosing = true
+            delegate: Kit.Row {
+                required property var modelData
+                required property int index
+                width: browser.width
+                height: Math.round((enabled ? 28 : 34) * Kit.Theme.scale)
+                text: ({"what-does-this-photo-say-about-me": "What does this photo say?",
+                        "who-is-this-computer-talking-to": "Who is it talking to?"})[modelData.id] || modelData.title
+                Accessible.name: modelData.title
+                enabled: !!modelData.id
+                typeSize: enabled ? Kit.Theme.label : Kit.Theme.caption
+                selected: modelData.id === root.choice
+                glyph: enabled ? root.icon(modelData) : ""
+                Kit.Tip { text: modelData.title; visible: parent.hovered || parent.visualFocus }
+                onActiveFocusChanged: if (activeFocus) browser.positionViewAtIndex(index, ListView.Contain)
+                onClicked: root.openCard(modelData.id)
+            }
+        }
+    }
+    ColumnLayout {
+        anchors.fill: parent
+        anchors.margins: root.width < 500 ? 14 : 24
+        spacing: 14
+        visible: root.choosing || !!root.error
+        RowLayout {
+            Layout.fillWidth: true
+            Kit.Button { visible: root.compact; text: "Menu"; onClicked: root.menu() }
+            Kit.Field {
+                id: search
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+                Layout.preferredHeight: Math.max(38, Kit.Theme.listHeight - 4)
+                search: true
+                placeholderText: "Find a recipe"
+                Keys.onDownPressed: { list.currentIndex = 0; list.forceActiveFocus() }
+                onAccepted: if (root.matches.length) root.openCard(root.matches[0].id)
+                Text {
+                    visible: !search.text && search.width > 380 * Kit.Theme.scale
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.right: parent.right
+                    anchors.rightMargin: 12
+                    text: "Plain words work"
+                    color: Kit.Theme.textTertiary
+                    font.family: Kit.Theme.family
+                    font.pixelSize: Kit.Theme.caption
                 }
-                Words {
-                    text: root.card?.title || "Recipe cards"
-                    font.pixelSize: Kit.Theme.title
-                    font.weight: Font.DemiBold
-                }
-                Words { text: root.card?.asks || ""; color: Kit.Theme.textSecondary }
-                Rectangle {
-                    Layout.fillWidth: true
-                    radius: 6
-                    color: Kit.Theme.surfaceRaised
-                    implicitHeight: scope.implicitHeight + 20
-                    RowLayout {
-                        id: scope
-                        x: 12
-                        y: 10
-                        width: parent.width - 24
-                        spacing: 12
-                        Kit.Icon { name: "shield-check"; tint: root.network.mine ? Kit.Theme.stateOk : Kit.Theme.textSecondary }
-                        ColumnLayout {
-                            Layout.fillWidth: true
-                            Words {
-                                text: root.network.token ? root.network.name + " · " + root.network.interface :
-                                      "Connect to one Wi-Fi or wired network to see network cards."
-                                font.pixelSize: Kit.Theme.label
-                                font.weight: Font.DemiBold
-                            }
-                            Words {
-                                id: statement
-                                visible: !!root.network.token
-                                text: "I own this network, or have written permission to test it."
-                                color: Kit.Theme.textSecondary
-                                font.pixelSize: Kit.Theme.label
-                            }
-                        }
-                        Kit.Switch {
-                            id: permission
-                            visible: !!root.network.token
-                            working: root.busy
-                            checked: root.network.mine
-                            Accessible.name: statement.text
-                            onAsked: root.act("mark")
-                        }
-                    }
-                }
-                Words { visible: root.needsInput; text: root.card?.needs[root.field] || "" }
-                Kit.Field {
-                    id: input
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    visible: root.needsInput
-                    maximumLength: 4096
-                    placeholderText: root.field === "card" ? "Card name" : "Paste the full path here"
-                    Accessible.name: root.card?.needs[root.field] || ""
-                    onTextEdited: {
-                        ++root.previewId
-                        root.line = root.message = ""
-                        delay.restart()
-                    }
-                    onAccepted: root.preview()
-                }
-                Kit.Command {
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    visible: !!root.card
-                    enabled: false
-                    line: root.line || root.card?.command || ""
-                }
+            }
+        }
+        Column {
+            Layout.fillWidth: true
+            visible: root.height > 350 * Kit.Theme.scale || !!root.error
+            spacing: 4
+            Text {
+                text: "Recipes"
+                font.family: Kit.Theme.family
+                font.pixelSize: Kit.Theme.title
+                font.weight: Font.DemiBold
+                color: Kit.Theme.textPrimary
+            }
+            Text {
+                width: parent.width
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                text: root.error || "A ready line for a job you can name. You read it, then you run it."
+                font.family: Kit.Theme.family
+                font.pixelSize: Kit.Theme.label
+                color: root.error ? Kit.Theme.stateWarn : Kit.Theme.textSecondary
+            }
+            Kit.Button { visible: !!root.error; text: "Try again"; onClicked: root.refresh() }
+        }
+        Flickable {
+            id: filters
+            Layout.fillWidth: true
+            Layout.preferredHeight: chips.implicitHeight
+            contentWidth: chips.implicitWidth
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            Row {
+                id: chips
+                spacing: 6
                 Repeater {
-                    model: root.card?.parts || []
-                    delegate: GridLayout {
-                        id: part
-                        required property var modelData
-                        Layout.fillWidth: true
-                        columns: width > 475 * Kit.Theme.scale ? 2 : 1
-                        rowSpacing: 5
-                        columnSpacing: 18
-                        Words {
-                            Layout.preferredWidth: 168 * Kit.Theme.scale
-                            Layout.fillWidth: part.columns === 1
-                            text: part.modelData[0]
-                            font.family: Kit.Theme.mono
-                            color: Kit.Theme.codeFlag
-                        }
-                        Words { text: part.modelData[1] }
-                    }
-                }
-                Words {
-                    color: Kit.Theme.stateWarn
-                    font.pixelSize: Kit.Theme.label
-                    text: root.card ? "Touches: " + root.card.touches + (root.card.admin ? " · Needs administrator permission" : "") : ""
-                }
-                Words {
-                    text: root.card ? "Changes: " + root.card.changes + " · " + root.card.time : ""
-                    color: Kit.Theme.textSecondary
-                    font.pixelSize: Kit.Theme.label
-                }
-                Words {
-                    text: root.card?.undo || ""
-                    color: Kit.Theme.textSecondary
-                    font.pixelSize: Kit.Theme.label
-                }
-                RowLayout {
-                    Layout.fillWidth: true
-                    enabled: !!root.line && !root.busy
-                    Kit.Button { text: "Copy"; onClicked: root.act("copy") }
-                    Kit.Button { text: "Put in Terminal"; kind: "primary"; onClicked: root.act("put") }
-                }
-                Words {
-                    text: root.message || "Read the line in Terminal. You decide when to press Enter."
-                    color: root.message ? Kit.Theme.accentBase : Kit.Theme.textSecondary
-                    font.pixelSize: Kit.Theme.label
-                }
-                Words { visible: !!root.card?.next.length; text: "Try next"; font.weight: Font.DemiBold }
-                Repeater {
-                    model: root.card?.next || []
-                    delegate: Kit.Row {
+                    model: [""].concat(root.groups)
+                    delegate: Kit.Button {
                         required property string modelData
-                        Layout.fillWidth: true
-                        implicitHeight: Kit.Theme.rowHeight + 4
-                        glyph: "caret-right"
-                        text: root.cards.find(c => c.id === modelData)?.title || ""
-                        onClicked: root.selectCard(modelData)
+                        text: ({"Files and evidence": "Your files", "On my network": "Your network",
+                                "Websites": "A website"})[modelData] || modelData || "All " + root.cards.length
+                        checked: root.group === modelData
+                        glyph: checked ? "check" : ""
+                        onClicked: root.group = modelData
+                        onActiveFocusChanged: if (activeFocus)
+                            filters.contentX = Math.max(0, Math.min(x, filters.contentWidth - filters.width))
                     }
                 }
             }
         }
+        ListView {
+            id: list
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.minimumHeight: 0
+            clip: true
+            spacing: 2
+            model: root.matches
+            boundsBehavior: Flickable.StopAtBounds
+            C.ScrollBar.vertical: Kit.ScrollBar {}
+            Keys.onReturnPressed: if (currentIndex >= 0) root.openCard(root.matches[currentIndex].id)
+            Keys.onUpPressed: {
+                if (currentIndex <= 0) search.forceActiveFocus()
+                else decrementCurrentIndex()
+            }
+            delegate: Kit.Row {
+                required property var modelData
+                width: list.width
+                height: Math.round(52 * Kit.Theme.scale)
+                selected: ListView.isCurrentItem
+                corner: 10
+                inset: 14
+                text: modelData.title
+                detail: modelData.asks.includes(". ") ?
+                        modelData.asks.slice(0, modelData.asks.indexOf(". ") + 1) : modelData.asks
+                hint: width > 510 * Kit.Theme.scale ? modelData.time + "  ›" : ""
+                glyph: root.icon(modelData)
+                Kit.Tip { text: modelData.asks; visible: parent.hovered || parent.visualFocus }
+                onClicked: root.openCard(modelData.id)
+            }
+            Text {
+                width: parent.width
+                visible: !root.matches.length && !!root.cards.length
+                text: "No recipes match. Try fewer words or choose All."
+                wrapMode: Text.Wrap
+                font.family: Kit.Theme.family
+                font.pixelSize: Kit.Theme.body
+                color: Kit.Theme.textSecondary
+            }
+        }
+    }
+    RecipeDetail {
+        id: detail
+        anchors.fill: parent
+        visible: !root.choosing && !!root.card
+        compact: root.compact
+        card: root.card
+        network: root.network
+        practice: root.practice
+        cards: root.cards
+        onMenu: root.menu()
+        onBack: root.back()
+        onVisit: id => root.openCard(id)
+        onRefresh: root.refresh()
     }
 }

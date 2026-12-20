@@ -12,6 +12,8 @@ from . import networks
 _host = None
 _lock = asyncio.Lock()
 _identity = None
+_options = {}
+_selected = ""
 _scope = {"token": "", "name": "", "interface": "", "mine": False}
 _dirty = asyncio.Event()
 
@@ -45,7 +47,7 @@ async def connection():
                 "router": _identity[3]}
 
 
-async def _current():
+async def _candidates():
     bus = networks.system_bus()
     if not bus or not bus.connected:
         return None
@@ -73,16 +75,21 @@ async def _current():
         addresses = net.properties(config).get("AddressData", [])
         me = net.properties(addresses[0]).get("address", "") if addresses else ""
         candidates.append((owner, path, active["Uuid"], router, name, active["Id"], me))
-    return candidates[0] if len(candidates) == 1 else None
+    return candidates
 
 
 async def _refresh():
-    global _identity, _scope
+    global _identity, _scope, _options, _selected
     try:
-        identity = await _current()
+        candidates = await _candidates() or []
     except (ControlError, OSError, TimeoutError, KeyError, TypeError, ValueError):
-        identity = None
-    if identity != _identity:
+        candidates = []
+    changed = set(candidates) != set(_options.values())
+    if changed:
+        _options = {uuid4().hex: candidate for candidate in candidates}
+        _selected = ""
+    identity = candidates[0] if len(candidates) == 1 else _options.get(_selected)
+    if changed or identity != _identity:
         _identity = identity
         _scope = {"token": uuid4().hex if identity else "", "mine": False,
                   "name": identity[5] if identity else "", "interface": identity[4] if identity else ""}
@@ -97,9 +104,17 @@ def _visible(card):
 
 async def _snapshot():
     cards = await asyncio.to_thread(recipes.cards)
-    return {"network": dict(_scope), "groups": recipes.GROUPS, "practice": "practice" in _host.areas.modules,
-            "cards": [{**c, "next": [k for k in c["next"] if _visible(cards[k])]}
-                      for c in cards.values() if _visible(c)]}
+    options = [{"id": key, "name": row[5], "interface": row[4]} for key, row in _options.items()]
+    return listing(cards, {**_scope, "options": options}, "practice" in _host.areas.modules)
+
+
+def listing(cards, network, practice):
+    allowed = {k for k, c in cards.items() if not c["mine_only"] or network.get("mine")}
+    return {"network": network, "groups": list(recipes.GROUPS), "practice": practice,
+            "locked": [{k: c[k] for k in ("id", "title", "group", "asks", "order", "time", "mine_only")}
+                       for key, c in cards.items() if key not in allowed],
+            "cards": [{**c, "next": [k for k in c["next"] if k in allowed]}
+                      for key, c in cards.items() if key in allowed]}
 
 
 async def state():
@@ -109,10 +124,18 @@ async def state():
 
 
 async def act(action, args):
+    global _selected
     async with _lock:
-        if action in ("mark", "put", "copy"):
+        if action in ("mark", "put", "copy", "select", "preview"):
             await require_unlocked(_host.bus)
         await _refresh()
+        if action == "select":
+            key = args.get("id")
+            if not isinstance(key, str) or key not in _options or len(_options) < 2:
+                raise ControlError("The connections changed. Choose a network again.")
+            _selected = key
+            await _refresh()
+            return {"ok": True, **await _snapshot()}
         if action == "mark":
             if not _scope["token"] or args.get("token") != _scope["token"] or type(args.get("mine")) is not bool:
                 raise ControlError("The connection changed. Check its name before marking it.")
@@ -137,9 +160,16 @@ async def act(action, args):
             raise ControlError("The connection changed. Review the network first.")
         if card["group"] == "Practice" and "practice" not in _host.areas.modules:
             raise ControlError("Install the local practice service before using these cards.", 4)
-        line = recipes.prepare(card, args.get("value", ""), _scope["interface"], _identity[6] if _identity else "")
+        value = args.get("value", "")
+        info = {}
+        if {"file", "folder"}.intersection(card["needs"]):
+            info = await asyncio.to_thread(recipes.file_value, value, "folder" in card["needs"])
+            if not info["ok"]:
+                return info
+            value = info["path"]
+        line = recipes.prepare(card, value, _scope["interface"], _identity[6] if _identity else "")
         if action == "preview":
-            return {"ok": True, "line": line}
+            return {"ok": True, "line": line, **info}
         if args.get("line") != line:
             raise ControlError("The line changed. Read the preview again.")
         if card["mine_only"] and _dirty.is_set():

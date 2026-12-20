@@ -60,6 +60,8 @@ def test_traffic_preview_uses_only_the_current_address(monkeypatch):
                                                          areas=SimpleNamespace(modules={})))
     monkeypatch.setattr(recipes, "_scope", dict(recipes._scope))
     monkeypatch.setattr(recipes, "_identity", None)
+    monkeypatch.setattr(recipes, "_options", {})
+    monkeypatch.setattr(recipes, "_selected", "")
     monkeypatch.setattr(recipes.networks, "system_bus", lambda: SimpleNamespace(connected=True))
     monkeypatch.setattr(recipes, "_call", call)
     monkeypatch.setattr(recipes, "require_unlocked", unlocked)
@@ -76,12 +78,43 @@ def test_traffic_preview_uses_only_the_current_address(monkeypatch):
         with pytest.raises(ControlError):
             await recipes.act("put", {**args, "line": line})
         assert not (await recipes.state())["network"]["mine"]
+        objects["/second"] = {nm + ".Connection.Active": props(State=2, Type="802-3-ethernet", Devices=["/dev2"],
+                                                                Id="Second", Uuid="def")}
+        objects["/dev2"] = {nm + ".Device": props(Interface="eth1")}
+        snap = await recipes.state()
+        assert not snap["network"]["token"]
+        assert len(snap["network"]["options"]) == 2
+        assert snap["locked"] and all("command" not in row for row in snap["locked"])
+        selected = snap["network"]["options"][1]["id"]
+        result = await recipes.act("select", {"id": selected})
+        assert result["network"]["name"] == "Second" and not result["network"]["mine"]
+        del objects["/second"]
+        with pytest.raises(ControlError):
+            await recipes.act("select", {"id": selected})
         card = registry.cards()[args["id"]]
         for address in ("", "invalid", "192.0.2.10 or host example", "0.0.0.0", "ff00::1"):
             with pytest.raises(ControlError):
                 registry.prepare(card, "", "eth0", address)
 
     asyncio.run(check())
+
+
+def test_recipe_files(tmp_path, monkeypatch):
+    from tigershell import recipes
+
+    monkeypatch.setenv("HOME", str(tmp_path))
+    download = tmp_path / "lease agreement.pdf"
+    download.write_bytes(b"sample")
+    result = recipes.file_value("~/lease agreement.pdf")
+    assert result["ok"] and result["size"] == 6 and result["path"] == str(download)
+    wrong = recipes.file_value("~/lease agrement.pdf")
+    assert not wrong["ok"] and wrong["suggestion"] == str(download)
+    with pytest.raises(ControlError, match="folder"):
+        recipes.file_value(str(tmp_path))
+    with pytest.raises(ControlError):
+        recipes.file_value("//host/share")
+    download.unlink()
+    assert not recipes.file_value(result["path"])["ok"]
 
 
 def test_kglobalaccel_actions():

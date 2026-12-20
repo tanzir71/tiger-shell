@@ -161,6 +161,7 @@ Kit.Window {
     function openRecipe(id) {
         practiceOpen = false
         menuOpen = false
+        learning = showingKnown = confirmingReset = false
         pending = ""
         page = "recipes"
         if (!visible) show()
@@ -385,6 +386,11 @@ Kit.Window {
         sequence: "Ctrl+F"
         enabled: root.visible
         onActivated: {
+            if (root.page === "recipes" && !root.practiceOpen) {
+                root.menuOpen = false
+                recipes.find()
+                return
+            }
             root.practiceOpen = false
             root.page = "catalogue"
             root.showingKnown = root.confirmingReset = false
@@ -457,13 +463,6 @@ Kit.Window {
             }
         }
     }
-    Recipes {
-        id: recipes
-        anchors.fill: parent
-        visible: root.page === "recipes"
-        active: root.visible && visible
-        onLeave: root.browse("", true)
-    }
     Practice {
         anchors.fill: parent
         visible: root.practiceOpen
@@ -488,7 +487,7 @@ Kit.Window {
     }
     RowLayout {
         id: columns
-        visible: root.page !== "recipes" && !root.practiceOpen
+        visible: !root.practiceOpen
         anchors.fill: parent
         spacing: 0
         Rectangle {
@@ -499,6 +498,7 @@ Kit.Window {
             Layout.preferredWidth: Math.round(216 * Kit.Theme.scale)
             ColumnLayout {
                 parent: root.compact ? navigation.contentItem : sidebar
+                visible: root.page !== "recipes" || recipes.choosing
                 anchors.fill: parent
                 anchors.margins: 8
                 anchors.topMargin: 12
@@ -516,12 +516,13 @@ Kit.Window {
                     text: "Find a tool"
                     glyph: "magnifying-glass"
                     implicitHeight: Math.round(30 * Kit.Theme.scale)
-                    selected: !root.learning && !root.job
+                    selected: root.page === "catalogue" && !root.learning && !root.job
                     onClicked: root.browse("", false)
                 }
                 Kit.Row {
                     Layout.fillWidth: true
                     text: "Recipes"
+                    selected: root.page === "recipes"
                     hint: root.recipeCount ? String(root.recipeCount) : ""
                     glyph: "cards-three"
                     implicitHeight: Math.round(30 * Kit.Theme.scale)
@@ -559,7 +560,7 @@ Kit.Window {
                         hint: String(modelData.count)
                         typeSize: Kit.Theme.label
                         ink: selected ? Kit.Theme.textPrimary : Kit.Theme.textSecondary
-                        selected: modelData.id === root.job
+                        selected: root.page === "catalogue" && modelData.id === root.job
                         Accessible.description: modelData.question + " " + hint + " tools"
                         Kit.Tip { text: modelData.title; visible: parent.hovered || parent.visualFocus }
                         onActiveFocusChanged: if (activeFocus) topics.positionViewAtIndex(index, ListView.Contain)
@@ -576,6 +577,20 @@ Kit.Window {
                     font.pixelSize: Kit.Theme.caption
                 }
             }
+        }
+        Recipes {
+            id: recipes
+            visible: root.page === "recipes"
+            active: root.visible && visible
+            compact: root.compact
+            navHost: root.compact ? navigation.contentItem : sidebar
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.minimumWidth: 0
+            Layout.minimumHeight: 0
+            onMenu: root.menuOpen = true
+            onDismiss: root.menuOpen = false
+            onLeave: root.browse("", true)
         }
         LearningPath {
             id: pathView

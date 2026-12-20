@@ -11,7 +11,7 @@ from pathlib import Path
 import sys
 
 # Areas whose answer is read from the desk's own files, so a state file can start from it and change a little.
-LOCAL = ("tools", "learn")
+LOCAL = ("tools", "learn", "recipes")
 UNAVAILABLE = {"ok": False, "message": "The desk service is unavailable."}
 
 
@@ -114,6 +114,12 @@ class States:
         from .controls import ControlError
         module = __import__(f"tigershell.areas.{area}", fromlist=["state"])
         try:
+            if area == "recipes":
+                if method != "State":
+                    raise ValueError("Give recipe actions a test answer.")
+                from .recipes import cards
+                change = value.get("change", {})
+                return merge(module.listing(cards(), change.get("network", {}), True), change)
             if method == "Act":
                 self.cache.pop(area, None)
                 return merge(asyncio.run(_wait(module.act(args[1], json.loads(args[2])))), value.get("change", {}))
