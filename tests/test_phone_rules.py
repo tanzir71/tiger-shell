@@ -310,6 +310,44 @@ def test_strip_writes_a_separate_copy_and_never_replaces_it(desk, row, monkeypat
     assert target.read_bytes() == b"another copy"
 
 
+def test_passive_phone_reads_do_not_start_the_daemon(desk, monkeypatch):
+    bus = SimpleNamespace(call=AsyncMock(return_value=SimpleNamespace(
+        body=[False], message_type=phone.MessageType.METHOD_RETURN)))
+    monkeypatch.setattr(phone, "_host", SimpleNamespace(bus=bus))
+    assert asyncio.run(phone.state())["devices"] == []
+    assert [c.args[0].member for c in bus.call.await_args_list] == ["NameHasOwner"]
+    asyncio.run(phone._call(phone.ROOT, phone.DAEMON, "linkProviders"))
+    assert bus.call.await_args.args[0].flags & phone.MessageFlag.NO_AUTOSTART
+    asyncio.run(phone._call("/org/freedesktop/FileManager1", "org.freedesktop.FileManager1",
+                            "ShowItems", destination="org.freedesktop.FileManager1"))
+    assert bus.call.await_args.args[0].flags == phone.MessageFlag.NONE
+
+
+@pytest.mark.parametrize("options", ["boot=live noautomount noswap", "boot=live", "boot=live persistence"])
+def test_open_phone_waits_for_unlock_and_preserves_later_bluetooth_choice(desk, monkeypatch, tmp_path, options):
+    cmdline = tmp_path / "cmdline"
+    cmdline.write_text(options)
+    monkeypatch.setattr(phone, "_CMDLINE", cmdline)
+    monkeypatch.setattr(phone, "_BLUETOOTH", tmp_path / "configured")
+    monkeypatch.setattr(phone.paths, "runtime", lambda: tmp_path)
+    monkeypatch.setattr(phone, "_host", desk)
+    monkeypatch.setattr(phone, "require_unlocked", AsyncMock(side_effect=[ControlError("locked"), None, None]))
+    monkeypatch.setattr(phone, "_dirty", asyncio.Event())
+    monkeypatch.setattr(phone, "_call", AsyncMock(side_effect=[
+        False, 1, ["Bluetooth|bluetooth|disabled"], None, ["Bluetooth|bluetooth|enabled"], True]))
+    marker = tmp_path / "phone-requested"
+    with pytest.raises(ControlError, match="locked"):
+        asyncio.run(phone.act("open", {}))
+    assert not marker.exists() and not phone._BLUETOOTH.exists()
+    phone._call.assert_not_called()
+    for _ in range(2):
+        assert asyncio.run(phone.act("open", {}))["ok"]
+    assert marker.exists() == ("noautomount" in options)
+    assert phone._BLUETOOTH.exists()
+    assert [c.args[2] for c in phone._call.await_args_list] == [
+        "NameHasOwner", "StartServiceByName", "linkProviders", "setLinkProviderState", "linkProviders", "NameHasOwner"]
+
+
 def test_away_phone_keeps_its_own_last_report(monkeypatch):
     monkeypatch.setattr(phone, "_last_seen", {})
     monkeypatch.setattr(phone, "time", lambda: 700)

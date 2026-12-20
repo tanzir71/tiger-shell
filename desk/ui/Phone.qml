@@ -91,10 +91,20 @@ Kit.Window {
         arrivalsOnly = false
         chooseOnRefresh = true
         choosing = false
-        if (visible) refresh()
+        if (visible) startPhone()
         else show()
         raise()
         requestActivate()
+    }
+    function startPhone() {
+        Kit.Theme.act("phone", "open", {}, result => {
+            if (!root.visible || root.arrivalsOnly) return
+            if (!result.ok) {
+                root.failed = true
+                root.note = result.message
+                root.chooseOnRefresh = false
+            } else root.refresh()
+        })
     }
     function refresh() {
         const version = ++revision
@@ -137,7 +147,10 @@ Kit.Window {
         })
     }
     onVisibleChanged: {
-        if (visible) refresh()
+        if (visible) {
+            if (arrivalsOnly) refresh()
+            else if (!choosing) startPhone()
+        }
         else {
             ++revision
             arrivalsOnly = false

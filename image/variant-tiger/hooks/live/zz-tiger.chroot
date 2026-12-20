@@ -5,5 +5,11 @@ test -f /etc/skel/.config/autostart/io.github.tanzir71.tigershell.desktop
 test -x /usr/lib/tigershell/first-login
 test -f /usr/share/wayland-sessions/plasma.desktop
 test -f /etc/cryptsetup-initramfs/conf-hook
+test -x /usr/lib/tigershell/phone-start
+for entry in /etc/xdg/autostart/org.kde.kdeconnect.daemon.desktop \
+             /usr/share/dbus-1/services/org.kde.kdeconnect.service; do
+    sed -i 's|^Exec=/usr/bin/kdeconnectd$|Exec=/usr/lib/tigershell/phone-start|' "$entry"
+    grep -qx 'Exec=/usr/lib/tigershell/phone-start' "$entry"
+done
 plymouth-set-default-theme tiger-shell
 update-initramfs -u -k all

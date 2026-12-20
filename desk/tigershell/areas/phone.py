@@ -7,7 +7,7 @@ import re
 import stat
 from time import monotonic, time
 
-from dbus_fast import DBusError, Message, MessageType
+from dbus_fast import DBusError, Message, MessageFlag, MessageType
 
 from .. import paths, settings
 from ..controls import ControlError
@@ -21,6 +21,7 @@ PROPERTIES = "org.freedesktop.DBus.Properties"
 _DBUS = "org.freedesktop.DBus"
 _MAIN = paths.CONFIG / "main-phone"
 _BLUETOOTH = paths.CONFIG / "phone-bluetooth-configured"
+_CMDLINE = Path("/proc/cmdline")
 _ID = re.compile(r"[A-Za-z0-9_]{1,64}")
 _CODE = re.compile(r"[0-9A-F]{8}")
 _lock = asyncio.Lock()
@@ -51,8 +52,10 @@ def _path(key):
 
 async def _call(path, interface, method, signature="", body=None, *, destination=BUS):
     try:
+        # Status readers include the bar, search and the actions watcher. None is a request to start Phone.
+        flags = MessageFlag.NO_AUTOSTART if destination == BUS else MessageFlag.NONE
         msg = Message(destination=destination, path=path, interface=interface, member=method,
-                      signature=signature, body=body or [])
+                      signature=signature, body=body or [], flags=flags)
         reply = await asyncio.wait_for(_host.bus.call(msg), 5)
         if not reply or reply.message_type == MessageType.ERROR:
             raise ControlError("KDE Connect could not complete that request. Check the phone link.", 4)
@@ -86,6 +89,20 @@ async def _first_start():
         if not (await _providers()).get("bluetooth", ("", "", False))[2]:
             return
     settings.write_private(_BLUETOOTH, "1\n")
+
+
+async def _running():
+    return await _call("/org/freedesktop/DBus", _DBUS, "NameHasOwner", "s", [BUS], destination=_DBUS)
+
+
+async def _open():
+    if "noautomount" in _CMDLINE.read_text(encoding="utf-8", errors="replace").split():
+        # The image also gates XDG and D-Bus activation. This permission lasts for this login only.
+        settings.write_private(paths.runtime() / "phone-requested", "1\n")
+    if not await _running():
+        await _call("/org/freedesktop/DBus", _DBUS, "StartServiceByName", "su", [BUS, 0], destination=_DBUS)
+    await _first_start()
+    _dirty.set()
 
 
 def _label(value):
@@ -219,6 +236,11 @@ def _describe(data):
 async def state():
     async with _lock:
         try:
+            if not await _running():
+                return {"desk": "", "main": "", "wifi": False, "bluetooth": False, "devices": [],
+                        "sending": {}, "text": "Open Phone to look for devices.",
+                        "picture": (paths.WALLPAPERS / "sundar.jpg").as_uri(),
+                        "manual": (paths.DATA.parent / "manual/connect-your-phone/index.html").as_uri()}
             data = await _snapshot()
             return {**data, "text": _describe(data), "sending": transfer_status()}
         except (OSError, ValueError) as error:
@@ -465,7 +487,7 @@ async def act(action, args):
     if action == "list" and not args:
         return {"ok": True, **await state()}
     if action not in ("pair", "accept", "reject", "forget", "main", "permission", "ring", "send", "refresh",
-                      "finish", "rename", "bluetooth"):
+                      "finish", "rename", "bluetooth", "open"):
         raise ControlError("Choose a phone and a pairing action.")
     async with _lock:
         try:
@@ -473,6 +495,10 @@ async def act(action, args):
             if action == "pair" and not args:
                 _host.ShowWindow("phone:pair")
                 return {"ok": True, "message": "Choose a phone and compare the code on both screens."}
+            if action in ("open", "refresh"):
+                await _open()
+                if action == "open":
+                    return {"ok": True}
             if action == "rename":
                 message = await _rename(args.get("name"))
                 _dirty.set()
@@ -544,7 +570,6 @@ async def watch():
             async with _lock:
                 await _progress()
                 with suppress(ControlError, OSError, ValueError):
-                    await _first_start()
                     data = await _snapshot()
                     await _input_prompts(data)
                     if not _remembered() and data["main"]:

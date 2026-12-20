@@ -1,0 +1,10 @@
+#!/bin/sh
+# The live image uses this for both XDG autostart and session bus activation.
+set -eu
+read -r options < /proc/cmdline || exit 1
+case " $options " in
+    *" noautomount "*)
+        [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -f "$XDG_RUNTIME_DIR/tigershell/phone-requested" ] || exit 0
+        ;;
+esac
+exec /usr/bin/kdeconnectd
