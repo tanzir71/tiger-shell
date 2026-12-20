@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**82 of 569 finished.** 487 to do, 0 built, not checked, 78 checked, 4 left out.
+**83 of 569 finished.** 486 to do, 0 built, not checked, 78 checked, 5 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-03 Menus | 26 of 26 | - | - |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
-| M10-06 What Files, Plasma and other programs ask | 16 of 17 | - | R26.19 |
+| M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
 | M10-08 Find a tool | 0 of 9 | - | R7.3-4, R24.1-2, R24.18-21, F3 |
 | M10-09 The tool's own column | 0 of 21 | - | R7.5-12, R24.6-17, F24 |
@@ -64,6 +64,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R22.7 An app still sending its menu**: Plasma exports the menu when the app has supplied it. The applet has no loading state to display or capture. M10-03 permits this omission.
 - **R22.17 VS Code and Ingle**: VS Code and Ingle use their own Electron popups and are absent from the desk test image. M10-03 explicitly allows leaving out this comparison.
 - **R26.17 A drive that is locked**: The isolated test container has no loop block device. The locked-drive question needs a real device path and UDisks. M10-06 allows skipping it.
+- **R26.19 Wi-Fi lost its password**: The isolated session exposes loopback only, no wireless interface and no NetworkManager mock with a wireless device. The device exception in M10-06 applies.
 
 ## Checked last
 
