@@ -1142,10 +1142,10 @@
    "title": "This app has no list yet",
    "sheet": "The bar: The X-ray chip",
    "note": "No fill. Pressing still opens the panel and says why.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Muted X-ray and no commands for Ingle tip. Test app state.",
    "by": "codex",
-   "at": "2026-12-20T19:38Z",
+   "at": "2026-12-20T19:43Z",
    "compared": "2026-12-20T19:41Z",
    "points": [
     2,
