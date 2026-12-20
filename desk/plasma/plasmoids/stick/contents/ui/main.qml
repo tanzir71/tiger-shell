@@ -50,25 +50,32 @@ PlasmoidItem {
         return names[id] || String(tasks.data(index, TaskManager.AbstractTasksModel.AppName) || "")
     }
     property string detail: ""
-    property bool confirmOff: false
+    property string confirmOff: ""
     property bool working: false
     property int request: 0
     onExpandedChanged: {
         if (!root.expanded) {
             request++
-            working = confirmOff = false
+            working = false
+            confirmOff = ""
             detail = ""
         }
     }
 
     function choose(control: string) {
         if (working) return
-        if (control === "power.off" && !confirmOff) {
-            confirmOff = true
-            detail = "Save your open files first. Press Shut down, then wait for the computer to turn off before removing the stick."
+        if (control === "look") {
+            root.expanded = false
+            desk.call("Toggle", ["look"], () => {})
             return
         }
-        confirmOff = false
+        if ((control === "power.off" || control === "eject") && confirmOff !== control) {
+            confirmOff = control
+            detail = "Save your open files first. Press again, then wait for the computer to turn off before removing the stick."
+            return
+        }
+        confirmOff = ""
+        if (control === "eject") control = "power.off"
         const about = control === "stick.space"
         const ticket = ++request
         const intro = about ? "Tiger Shell on Kali Linux\n" : ""
@@ -131,71 +138,96 @@ PlasmoidItem {
         implicitHeight: 1
         color: Qt.alpha(desk.ink, .1)
     }
-    fullRepresentation: ColumnLayout {
+    fullRepresentation: Item {
+        id: panel
         // 8 under the bar, every corner round, like the control centre.
         readonly property var popup: Window.window
         onPopupChanged: if (popup && popup.margin !== undefined) popup.margin = 8
-        spacing: 0
-        Layout.preferredWidth: Math.round(220 * desk.scale)
-        Layout.preferredHeight: implicitHeight
-        Repeater {
-            model: [
-                {label: "About this stick", control: "stick.space"},
-                {label: "Storage and copies", control: "stick.backup"},
-                {label: "Help", control: "desk.help"},
-                {label: "Settings", control: "desk.settings"},
-                {label: "Lock", control: "power.lock", group: true},
-                {label: "Sleep", control: "power.sleep"},
-                {label: "Save and eject", control: "power.off"}
-            ]
-            delegate: ColumnLayout {
-                id: entry
-                required property var modelData
-                Layout.fillWidth: true
-                spacing: 0
-                Hairline { visible: !!entry.modelData.group }
-                QQC2.AbstractButton {
-                    id: row
-                    readonly property bool danger: root.confirmOff && entry.modelData.control === "power.off"
+        // Plasma adds the 14 px dialog inset. Keep five of those pixels around the menu rows.
+        readonly property int inset: popup?.leftPadding ?? 14
+        Layout.preferredWidth: Math.round(216 * desk.scale) - 2 * inset
+        Layout.preferredHeight: rows.implicitHeight + 10 - 2 * inset
+        Layout.minimumWidth: Layout.preferredWidth
+        Layout.maximumWidth: Layout.preferredWidth
+        Layout.minimumHeight: Layout.preferredHeight
+        Layout.maximumHeight: Layout.preferredHeight
+        ColumnLayout {
+            id: rows
+            x: 5 - panel.inset
+            y: 5 - panel.inset
+            width: panel.width - 2 * x
+            spacing: 0
+            Repeater {
+                model: [
+                    {label: "About this stick", control: "stick.space"},
+                    {label: "Storage and copies", control: "stick.backup"},
+                    {label: "Look", control: "look"},
+                    {label: "Settings", control: "desk.settings"},
+                    {label: "Lock", control: "power.lock", group: true, key: "Super L"},
+                    {label: "Sleep", control: "power.sleep"},
+                    {label: "Save and eject", control: "eject", group: true},
+                    {label: "Shut down", control: "power.off"}
+                ]
+                delegate: ColumnLayout {
+                    id: entry
+                    required property var modelData
                     Layout.fillWidth: true
-                    implicitHeight: Math.round(26 * desk.scale)
-                    leftPadding: 10
-                    rightPadding: 10
-                    hoverEnabled: true
-                    focusPolicy: Qt.StrongFocus
-                    enabled: !root.working
-                    text: danger ? "Shut down" : entry.modelData.label
-                    Accessible.name: text
-                    Keys.onReturnPressed: click()
-                    background: Rectangle {
-                        radius: 6
-                        color: row.down ? desk.chosen : row.hovered || row.visualFocus ? Qt.alpha(desk.ink, .07) : "transparent"
+                    spacing: 0
+                    Hairline { visible: !!entry.modelData.group }
+                    QQC2.AbstractButton {
+                        id: row
+                        readonly property bool danger: root.confirmOff === entry.modelData.control
+                        readonly property bool lit: hovered || visualFocus || down
+                        Layout.fillWidth: true
+                        implicitHeight: Math.round(26 * desk.scale)
+                        leftPadding: 8
+                        rightPadding: 8
+                        hoverEnabled: true
+                        focusPolicy: Qt.StrongFocus
+                        enabled: !root.working
+                        text: danger ? "Confirm " + entry.modelData.label.toLowerCase() : entry.modelData.label
+                        Accessible.name: text
+                        Keys.onReturnPressed: click()
+                        Keys.onDownPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
+                        Keys.onUpPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
+                        background: Rectangle {
+                            radius: 6
+                            color: row.lit ? desk.accent : "transparent"
+                        }
+                        contentItem: Text {
+                            text: row.text
+                            textFormat: Text.PlainText
+                            font.family: "Geist"
+                            font.pixelSize: Math.round(12 * desk.scale)
+                            color: row.lit ? desk.onAccent : row.danger ? Kirigami.Theme.negativeTextColor : row.enabled ? desk.ink : desk.muted
+                            verticalAlignment: Text.AlignVCenter
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                anchors.right: parent.right
+                                text: entry.modelData.key || ""
+                                font.family: "Geist Mono"
+                                font.pixelSize: Math.round(11 * desk.scale)
+                                color: row.lit ? desk.onAccent : desk.muted
+                            }
+                        }
+                        onClicked: root.choose(entry.modelData.control)
                     }
-                    contentItem: Text {
-                        text: row.text
-                        textFormat: Text.PlainText
-                        font.family: "Geist"
-                        font.pixelSize: Math.round(12 * desk.scale)
-                        color: row.danger ? Kirigami.Theme.negativeTextColor : row.enabled ? desk.ink : desk.muted
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                    onClicked: root.choose(entry.modelData.control)
                 }
             }
-        }
-        Hairline { visible: root.detail.length > 0 }
-        Text {
-            Layout.fillWidth: true
-            leftPadding: 10
-            rightPadding: 10
-            bottomPadding: 4
-            visible: root.detail.length > 0
-            text: root.detail
-            textFormat: Text.PlainText
-            wrapMode: Text.Wrap
-            font.family: "Geist"
-            font.pixelSize: Math.round(12 * desk.scale)
-            color: desk.muted
+            Hairline { visible: root.detail.length > 0 }
+            Text {
+                Layout.fillWidth: true
+                leftPadding: 10
+                rightPadding: 10
+                bottomPadding: 4
+                visible: root.detail.length > 0
+                text: root.detail
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                font.family: "Geist"
+                font.pixelSize: Math.round(12 * desk.scale)
+                color: desk.muted
+            }
         }
     }
 }

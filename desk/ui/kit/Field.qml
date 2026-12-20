@@ -12,6 +12,42 @@ C.TextField {
     leftPadding: search ? 32 : 10
     rightPadding: clears && text.length > 0 ? 30 : 10
     selectByMouse: true
+    persistentSelection: edits.visible
+    Keys.onMenuPressed: edits.popup(cursorRectangle.x, cursorRectangle.y + cursorRectangle.height)
+    Keys.onPressed: event => {
+        if (event.key === Qt.Key_F10 && event.modifiers & Qt.ShiftModifier) {
+            edits.popup(field.cursorRectangle.x, field.cursorRectangle.y + field.cursorRectangle.height)
+            event.accepted = true
+        }
+    }
+    TapHandler {
+        acceptedButtons: Qt.RightButton
+        onTapped: point => edits.popup(point.position.x, point.position.y)
+    }
+    ActionMenu {
+        id: edits
+        paper: Theme.surfaceMenu
+        ink: Theme.textPrimary
+        muted: Theme.textTertiary
+        accent: Theme.accentBase
+        onAccent: Theme.accentOn
+        textScale: Theme.scale
+        readonly property bool privateText: field.echoMode !== TextInput.Normal
+        readonly property bool selected: field.selectionEnd !== field.selectionStart
+        actions: [
+            {id: "cut", label: "Cut", key: "Ctrl X", disabled: !selected || privateText || field.readOnly},
+            {id: "copy", label: "Copy", key: "Ctrl C", disabled: !selected || privateText},
+            {id: "paste", label: "Paste", key: "Ctrl V", disabled: field.readOnly || !field.canPaste},
+            {id: "all", label: "Select all", key: "Ctrl A", divider: true, disabled: !field.length}
+        ]
+        onChosen: action => {
+            field.forceActiveFocus()
+            if (action === "cut") field.cut()
+            else if (action === "copy") field.copy()
+            else if (action === "paste") field.paste()
+            else field.selectAll()
+        }
+    }
     focusPolicy: Qt.StrongFocus
     // Off: the same fill, fainter words (R19.5).
     color: enabled ? Theme.textPrimary : Theme.textTertiary

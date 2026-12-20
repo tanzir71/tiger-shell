@@ -52,17 +52,36 @@ Kit.Window {
         requestActivate()
         change("refresh", {})
     }
+    property bool chooseOnRefresh: false
+    function chooseFiles() {
+        chooseOnRefresh = true
+        choosing = false
+        if (visible) refresh()
+        else show()
+        raise()
+        requestActivate()
+    }
     function refresh() {
         const version = ++revision
         Kit.Theme.call("State", ["phone"], function(data) {
             if (version !== root.revision) return
             if (data.ok === false) {
+                root.chooseOnRefresh = false
                 root.info = {devices: [], desk: "", main: "", picture: ""}
                 root.failed = true
                 root.note = data.message
                 return
             }
             root.info = data
+            if (root.chooseOnRefresh) {
+                root.chooseOnRefresh = false
+                root.pick(data.main)
+                if (root.canSend) {
+                    picker.recipient = data.main
+                    picker.open()
+                } else root.note = "Choose a connected phone with Files turned on."
+                return
+            }
             const incoming = data.devices.find(d => d.request)
             if (!root.current.id || (!root.current.paired && !root.current.request && incoming)) {
                 root.selected = incoming ? incoming.id : root.choosing ? "" : data.main
@@ -100,6 +119,7 @@ Kit.Window {
         if (visible) refresh()
         else {
             ++revision
+            chooseOnRefresh = false
             pick("")
             info = {devices: [], desk: "", main: "", picture: ""}
         }

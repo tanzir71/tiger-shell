@@ -6,3 +6,9 @@ Icon=tiger-phone
 Exec=desk app phone
 Terminal=false
 Categories=Network;
+Actions=Pair;
+
+[Desktop Action Pair]
+Name=Pair a phone
+Icon=tiger-device-mobile
+Exec=desk phone pair

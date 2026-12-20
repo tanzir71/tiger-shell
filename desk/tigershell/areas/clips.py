@@ -121,7 +121,7 @@ async def state():
 
 async def act(action, args):
     key = args.get("id")
-    if action not in ("pin", "copy", "paste") or not isinstance(key, str):
+    if action not in ("pin", "copy", "paste", "put", "send") or not isinstance(key, str):
         raise ControlError("Select a clip first.")
     await require_unlocked(_host.bus)
     async with _lock:
@@ -145,6 +145,14 @@ async def act(action, args):
                 return {"ok": True, "message": "Copied"}
         except (OSError, ValueError, TimeoutError, KeyError) as error:
             raise ControlError("Could not update the clipboard. Check Klipper and try again.", 1) from error
+    if action == "put":
+        return await _host.dispatch(Request("Put", (text,), 2))
+    if action == "send":
+        phone = _host.areas.modules.get("phone")
+        if not phone:
+            raise ControlError("Open Phone and check the connection.", 4)
+        await phone.share_clip(args.get("phone"), text)
+        return {"ok": True, "message": "Sent to KDE Connect."}
     target = args.get("target")
     if type(target) is not int or target != data["target"]:
         raise ControlError("Select the window to paste into and try again.", 1)

@@ -149,6 +149,25 @@ async def _snapshot():
             "wifi": providers.get("lan", ("", "", False))[2]}
 
 
+def _dock_actions(paired):
+    """Plasma reads desktop actions from disk. Keep the system launcher for unpaired users."""
+    name = "io.github.tanzir71.tigershell.phone.desktop"
+    original = Path("/usr/share/applications") / name
+    override = paths.STATE.parent / "applications" / name
+    marker = "# Tiger Shell paired phone menu\n"
+    if not original.is_file() or override.is_symlink():
+        return
+    previous = override.read_text(encoding="utf-8") if override.exists() else None
+    if previous is not None and not previous.startswith(marker):
+        return  # A personal launcher always wins.
+    if not paired:
+        override.unlink(missing_ok=True)
+        return
+    menu = marker + (paths.PLASMA / "menus/paired-phone.desktop").read_text(encoding="utf-8")
+    if previous != menu:
+        settings.write_private(override, menu)
+
+
 def _find(data, key, *, paired=False, online=False):
     phone = next((row for row in data["devices"] if row["id"] == key), None)
     if not phone or (paired and not phone["paired"]):
@@ -267,6 +286,12 @@ async def small_message(key, name, data):
         raise ControlError("The phone could not take the message. Check the connection.", 4)
 
 
+async def share_clip(key, text):
+    """Send a selected clip only to the named paired phone with sharing enabled."""
+    path = await authorized(key, "files")
+    await _call(path + "/share", DEVICE + ".share", "shareText", "s", [text])
+
+
 async def _transfer(action, data, args):
     phone = _find(data, args.get("id", data["main"]), paired=True, online=True)
     path = _path(phone["id"])
@@ -338,14 +363,17 @@ async def watch():
             async with _lock:
                 with suppress(ControlError, OSError, ValueError):
                     await _first_start()
-                    if not _remembered():
-                        data = await _snapshot()
-                        if data["main"]:
-                            settings.write_private(_MAIN, data["main"] + "\n")
+                    data = await _snapshot()
+                    if not _remembered() and data["main"]:
+                        settings.write_private(_MAIN, data["main"] + "\n")
+                    if (paths.STATE / "panels.json").exists():
+                        await asyncio.to_thread(_dock_actions, any(d["paired"] for d in data["devices"]))
             _host.Changed("phone")
             if "commands" in _host.areas.modules:
                 _host.areas.modules["commands"].refresh()
     finally:
+        with suppress(OSError, ValueError):
+            _dock_actions(False)
         _host.bus.remove_message_handler(changed)
         for rule in rules:
             with suppress(ControlError):

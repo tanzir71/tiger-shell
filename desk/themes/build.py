@@ -1,4 +1,7 @@
-"""Generate the committed desktop theme files from tokens.json. Standard library only."""
+"""Generate the committed desktop theme files from tokens.json. Pillow draws the popup shadow."""
+from base64 import b64encode
+from functools import lru_cache
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -96,7 +99,36 @@ def scheme(name, c, apps=False):
     return ini(sections)
 
 
-def frame(colour, radius, margins=None):
+@lru_cache(maxsize=4)
+def popup_shadow(radius):
+    """One blurred tile, sliced for KWindowShadow. Offset the 36 px spread 14 px below the popup."""
+    from PIL import Image, ImageDraw, ImageFilter
+    spread = 36
+    side = 2 * (spread + radius) + 16
+    size = side + 2 * spread
+    mask = Image.new("L", (size, size))
+    ImageDraw.Draw(mask).rounded_rectangle((spread, spread, size - spread - 1, size - spread - 1),
+                                           radius, fill=82)
+    image = Image.new("RGBA", mask.size, "#03080f")
+    image.putalpha(mask.filter(ImageFilter.GaussianBlur(18)))
+    edges = (0, size // 2 - 8, size // 2 + 8, size)
+    parts = []
+    for y, vertical in enumerate(("top", "", "bottom")):
+        for x, horizontal in enumerate(("left", "", "right")):
+            if not vertical and not horizontal:
+                continue
+            tile = image.crop((edges[x], edges[y], edges[x + 1], edges[y + 1]))
+            stream = BytesIO()
+            tile.save(stream, "PNG")
+            encoded = b64encode(stream.getvalue()).decode("ascii")
+            parts.append(f'  <image id="shadow-{vertical}{horizontal}" x="{edges[x]}" y="{edges[y]}" '
+                         f'width="{tile.width}" height="{tile.height}" xlink:href="data:image/png;base64,{encoded}"/>')
+    for name, width, height in (("top", 1, 22), ("bottom", 1, 50), ("left", 36, 1), ("right", 36, 1)):
+        parts.append(f'  <rect id="shadow-hint-{name}-margin" width="{width}" height="{height}" fill-opacity="0"/>')
+    return size, parts
+
+
+def frame(colour, radius, margins=None, shadow=False):
     """A flat FrameSvg. Plasma stretches the centre and edges, keeping each corner at 1:1.
 
     Plasma insets content by the corner size unless margin hints say otherwise. `margins` maps a
@@ -107,6 +139,11 @@ def frame(colour, radius, margins=None):
     copies = margins or {"": None}
     opacity = f' fill-opacity="{int(colour[7:9], 16) / 255:.3f}"' if len(colour) == 9 else ""
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{end + 16}" height="{end * len(copies)}">']
+    if shadow:
+        size, tiles = popup_shadow(radius)
+        parts[0] = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+                    f'width="{size}" height="{size + end}">')
+        parts.extend(['  <g transform="translate(0 %d)">' % end, *tiles, '  </g>'])
     for row, (prefix, margin) in enumerate(copies.items()):
         p = prefix + "-" if prefix else ""
         parts.append(f'  <g fill="{colour[:7]}"{opacity} transform="translate(0 {row * end})">')
@@ -148,7 +185,7 @@ def plasma(out, name, colours, kde, radii, bar):
     for file, token, radius in (("widgets/background", "surface.raised", radii["tile"]),
                                 ("dialogs/background", "surface.menu", radii["panel"]),
                                 ("widgets/tooltip", "surface.menu", radii["control"])):
-        write(root / f"{file}.svg", frame(colours[token], radius))
+        write(root / f"{file}.svg", frame(colours[token], radius, shadow=file == "dialogs/background"))
     write(root / "widgets/tasks.svg", tasks(colours))
     write(root / "widgets/tabbar.svg",
           clear([f"{side}-active-tab" for side in ("north", "south", "east", "west")] + ["active-tab"]))
@@ -615,8 +652,8 @@ def kvantum_config(name, c, radii, depth, dialogs=True):
             "respect_DE": "true", "x11drag": "menubar_and_primary_toolbar", "alt_mnemonic": "true",
             "composite": "true", "translucent_windows": "false", "blurring": "false", "popup_blurring": "false",
             "animate_states": "false", "no_inactiveness": "true", "menu_shadow_depth": depth,
-            "tooltip_shadow_depth": 4, "spread_menuitems": "true", "menu_separator_height": 11,
-            "submenu_overlap": 0, "scroll_width": 10, "scroll_min_extent": 36, "scroll_arrows": "false",
+            "tooltip_shadow_depth": 4, "spread_menuitems": "true", "menu_separator_height": 9,
+            "submenu_overlap": 4, "scroll_width": 10, "scroll_min_extent": 36, "scroll_arrows": "false",
             "transient_scrollbar": "true", "transient_groove": "false", "slider_width": 4,
             "slider_handle_width": 16, "slider_handle_length": 16, "check_size": 16, "progressbar_thickness": 6,
             "spread_progressbar": "true", "splitter_width": 6, "combo_as_lineedit": "true", "combo_menu": "true",
@@ -716,7 +753,7 @@ def kvantum_config(name, c, radii, depth, dialogs=True):
         "MenuItem": {"inherits": "PanelButtonCommand", "frame": "true", "frame.element": "menuitem",
                      "interior.element": "menuitem", "indicator.element": "menuitem", "indicator.size": 14,
                      "focusFrame": "false", "min_height": radii.get("row", 26),
-                     "frame.top": r, "frame.bottom": r, "frame.left": r + 5, "frame.right": r + 5,
+                     "frame.top": r - 2, "frame.bottom": r - 2, "frame.left": r + 5, "frame.right": r + 5,
                      "text.margin.left": 2, "text.margin.right": 2, "text.focus.color": c["accent.on"],
                      "text.press.color": c["accent.on"], "text.toggle.color": c["accent.on"]},
         "MenuBarItem": {"inherits": "PanelButtonCommand", "frame.element": "menubaritem",
@@ -784,7 +821,30 @@ def generate(theme, tokens, destination=None, frames=None):
     shape = tokens["shape"]
     kvantum(out, name, colours, {**shape["radius"], "row": shape["row"]}, shape["shadow"]["colour"])
     editor(out, name, colours)
-    write(out / "gtk.css", "\n".join(f"@define-color {k} {colours[v]};" for k, v in GTK.items()))
+    gtk = "\n".join(f"@define-color {k} {colours[v]};" for k, v in GTK.items())
+    write(out / "gtk.css", gtk + """
+menu, .context-menu, popover.menu > contents {
+  background: @popover_bg_color;
+  color: @popover_fg_color;
+  border: none;
+  border-radius: 10px;
+  padding: 5px;
+  box-shadow: 0 14px 36px rgba(3, 8, 15, 0.32);
+}
+menuitem, .context-menu menuitem, popover.menu modelbutton {
+  min-height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  font: 12px Geist;
+}
+menuitem:hover, .context-menu menuitem:hover, popover.menu modelbutton:hover {
+  background: @accent_bg_color;
+  color: @accent_fg_color;
+}
+menuitem:disabled { color: @insensitive_fg_color; }
+menu separator { min-height: 1px; margin: 4px 8px; background: @borders; }
+""")
     css = "\n".join(f"  --{key}: {colours[value]};" for key, value in SLATE.items())
     write(out / "slate.css", ":root {\n" + css + "\n}")
     flat = {re.sub(r"\.(.)", lambda m: m[1].upper(), k): v for k, v in colours.items()}

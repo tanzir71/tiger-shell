@@ -27,7 +27,8 @@
         // The wallpaper shows through, as in the pictures, until a window touches the bar.
         bar.opacity = "adaptive";
         bar.addWidget(prefix + "stick");
-        bar.addWidget("org.kde.plasma.appmenu");
+        // Plasma exposes either the whole bar or a single menu of submenus.
+        configure(bar.addWidget("org.kde.plasma.appmenu"), {compactView: screenGeometry(bar.screen).width < 1400});
         bar.addWidget("org.kde.plasma.panelspacer");
         optional("island");
         bar.addWidget("org.kde.plasma.panelspacer");
@@ -45,7 +46,9 @@
                         "org.kde.plasma.vault", "org.kde.plasma.weather", "org.kde.kdeconnect",
                         "KDE Connect", "org.kde.discover.notifier", "KeePassXC"];
         configure(trayContents || tray, {
-            showAllItems: false, extraItems: visible, shownItems: visible, hiddenItems: hidden,
+            // Keep Klipper loaded behind the island. A hidden item alone has no /klipper bus object.
+            showAllItems: false, extraItems: visible.concat(["org.kde.plasma.clipboard"]),
+            shownItems: visible, hiddenItems: hidden,
             knownItems: visible.concat(hidden), iconOrder: visible, manualIconOrder: true
         });
         optional("control");
@@ -79,5 +82,14 @@
         dock.remove();
         throw error;
     }
+    // Keep the folder actions, desktop settings, display settings and terminal.
+    // Plasma reads these switches when loading the desktop containment.
+    const actions = new ConfigFile("plasma-org.kde.plasma.desktop-appletsrc", "ActionPlugins");
+    const menu = new ConfigFile(new ConfigFile(actions, "0"), "RightButton;NoModifier");
+    ["_lock_screen", "_run_command", "edit mode", "desktop edit mode", "add widgets",
+     "_add panel", "_logout", "manage activities"].forEach(function (name) {
+        menu.writeEntry(name, false);
+    });
+    menu.writeEntry("_open_terminal", true);
     old.forEach(function (panel) { panel.remove(); });
 })();

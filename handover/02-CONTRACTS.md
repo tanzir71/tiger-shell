@@ -81,6 +81,7 @@ desk stick | desk stick setup
 desk setup [--undo]            turn the desk on for this user, or go back to stock Kali
 desk app toolbox|watch|ingle|slate|vault|phone
 desk ui toggle launcher|toolbox|cheats|control|capture|phone|connections|look|arrivals|watch|stick|clips|welcome
+desk ui toggle toolbox.learn|toolbox.find|toolbox.recipes|toolbox.practice|phone.send
 desk xray [on|off]
 desk xray file PATH
 desk capture area|window|screen|record|text
@@ -353,6 +354,7 @@ Names fixed in advance for M10 to M12, so that items can be built in any order. 
 |---|---|---|
 | All | `handover/refine/states.json` | `states`: `{id, item, title, sheet, note, status, said, by, at, compared, points, ours, picture, numbers, size, part}`. `checks`: `{id, item, from, title, want, have, where, prove, status, said, by, at}`. Status is `todo`, `built`, `seen` or `skip`. Only `state.py` and `compare.py` write it |
 | M10-01 | `TIGER_STATES` | Path of a file in `tests/states/`. The QML bridge then answers from the file and never reaches the bus. Ignored unless `/.dockerenv` exists |
+| M10-03 | `Act("clips", "put" \| "send", {id, phone})` | Put places one line in Terminal. Send needs the named phone id and checks pairing and Files access. The dock uses `plasma/menus/paired-phone.desktop` as a personal launcher while paired. |
 | M10-04 | `desk xray file PATH`, `Act("xray", "file", {path})` | Sets `{file}` for the window in front, until it closes. `front.changed` includes `panel` for unnamed overlays. `State("xray")` adds `file` and `why` (`no-list`, `nothing-in-front`, empty) |
 | M10-07 | `docs/data/tool-examples.json` | `{id: [template, what, limit, {token: words}]}`. The fourth part is optional and is read before `_WORDS` |
 | M10-08 | `asks` in `docs/data/tools.json` | `[{say, job, tools: [id, ...]}]`, best tool first. Used by the Toolbox, the launcher and the website |

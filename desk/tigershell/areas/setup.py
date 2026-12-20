@@ -85,13 +85,19 @@ async def act(action, args):
                     if str(layout["serializationFormatVersion"]) != "1" or not isinstance(panels, list):
                         raise ValueError("Unknown Plasma layout")
                     settings.write_private(_backup, json.dumps(panels) + "\n")
-                await _plasma("evaluateScript", script, timeout=90)
+                before = await asyncio.to_thread(appearance.snapshot)
+                try:
+                    await _plasma("evaluateScript", script, timeout=90)
+                finally:
+                    await asyncio.to_thread(appearance.remember, before)
                 pending = await shortcuts.apply(_bus)
                 message = "Bar and dock installed. Use desk setup --undo to restore panels and shortcuts."
                 if pending:
                     message += " Check Settings → Shortcuts after signing in again: " + ", ".join(pending) + "."
                 return {"ok": True, "message": message}
             await shortcuts.restore(_bus)
+            from .phone import _dock_actions
+            await asyncio.to_thread(_dock_actions, False)
             message = "Restored shortcuts and appearance. No saved panels."
             if _backup.exists():
                 panels = json.loads(_backup.read_text(encoding="utf-8"))

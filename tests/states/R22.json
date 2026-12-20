@@ -9,6 +9,11 @@
   }
  },
  "R22.1": {},
+ "R22.2": {
+  "answers": {"State phone": {"main": "phone1", "devices": [
+   {"id": "phone1", "name": "Tanzir’s phone", "paired": true, "reachable": true, "permissions": {"files": true}}
+  ]}}
+ },
  "R22.5": {
   "answers": {"State phone": {"desk": "Tiger Shell", "main": "", "wifi": true, "bluetooth": true,
                               "text": "No phone paired.", "devices": []}}

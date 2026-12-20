@@ -29,6 +29,7 @@ done
 for key in font menuFont toolBarFont smallestReadableFont; do
     write kdeglobals General "$key" 'Geist,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
 done
+write kdeglobals General menuFont 'Geist,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
 write kdeglobals General fixed 'Geist Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
 write kdeglobals WM activeFont 'Geist,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1'
 decoration=org.kde.kdecoration2

@@ -66,6 +66,15 @@ Kit.Window {
             else root.search(root.selected?.id || "")
         })
     }
+    function openSection(section) {
+        if (section === "recipes") { openRecipe(""); return }
+        pending = ""
+        browse("", section === "learn")
+        practiceOpen = section === "practice"
+        show()
+        raise()
+        requestActivate()
+    }
     function openLesson(id) {
         practiceOpen = false
         page = "catalogue"

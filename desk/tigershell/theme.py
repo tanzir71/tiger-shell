@@ -246,9 +246,10 @@ def _apply(action, choice, login):
             raise ControlError("Choose 100, 110, 125 or 150 percent.")
         for key in ("font", "menuFont", "toolBarFont", "fixed"):
             font = "Geist Mono" if key == "fixed" else "Geist"
+            size = (9 if key == "menuFont" else 10) * choice / 100
             # Qt 6 reads a ten-field font string on the old weight scale, where 400 means Black.
             step(key, _config, "kdeglobals", ["General"], key,
-                 f"{font},{choice/10:g},-1,5,400,0,0,0,0,0,0,0,0,0,0,1")
+                 f"{font},{size:g},-1,5,400,0,0,0,0,0,0,0,0,0,0,1")
         step("Open apps", appearance.tell_apps, icons=False)
         look["textSize"] = choice
     elif not isinstance(choice, str):
@@ -263,9 +264,6 @@ def _apply(action, choice, login):
                     raise ControlError("Choose a supplied theme for the login screen.")
                 _install_custom(theme)
             name = theme.name
-            # Plasma redraws its bar pictures one change late. The colour change after it redraws them again.
-            step("Bar and dock", run, ["plasma-apply-desktoptheme", name])
-            step("Plasma colours", run, ["plasma-apply-colorscheme", name])
             for key, value in (("library", "org.kde.kwin.aurorae.v2"), ("theme", "__aurorae__svg__" + name),
                                ("ButtonsOnLeft", ""), ("ButtonsOnRight", "IAX"),
                                ("BorderSizeAuto", "false"), ("BorderSize", "Normal")):
@@ -279,6 +277,10 @@ def _apply(action, choice, login):
                 step("App widgets", run, ["kwriteconfig6", "--file", appearance.KVANTUM, "--group", "Applications",
                                           "--key", other + build.SIDE, "--delete"])
             step("App widgets", _config, appearance.KVANTUM, ["Applications"], name + build.SIDE, build.SIDE_APPS)
+            # Let the first palette notification load the new widget SVG, including KWin's title menu.
+            # Plasma redraws its bar pictures one change late. The colour change after it redraws them again.
+            step("Bar and dock", run, ["plasma-apply-desktoptheme", name])
+            step("Plasma colours", run, ["plasma-apply-colorscheme", name])
             step("Icons", appearance.tell_apps, fonts=False, style=True)
             for key, value in (("Auto Color Theme Selection", "false"), ("Color Theme", name)):
                 step("Text editor", _config, "katerc", ["KTextEditor Renderer"], key, value)

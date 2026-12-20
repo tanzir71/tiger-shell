@@ -49,11 +49,14 @@ for theme in Tiger{Monsoon,Padma,Jonaki,Neel}; do
     rm -f -- "/usr/share/color-schemes/$theme.colors" "/usr/share/konsole/$theme."{profile,colorscheme}
 done
 rm -rf -- /usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.{stick,island,xray,control}
-rm -f -- /usr/share/plasma/tigershell/Desk.qml
+rm -f -- /usr/share/plasma/tigershell/{Desk,ActionMenu}.qml
 rm -rf -- /usr/share/fonts/truetype/tigershell
 rm -f -- /usr/share/applications/io.github.tanzir71.tigershell.{toolbox,watch,ingle,slate,vault,phone}.desktop
 rm -f -- /usr/share/applications/io.github.tanzir71.tigershell{,.ui}.desktop
 rm -f -- /usr/share/kio/servicemenus/tiger-file.desktop
+if cmp -s /usr/share/kxmlgui5/konsole/sessionui.rc /usr/share/tigershell/plasma/menus/sessionui.rc; then
+    rm -f -- /usr/share/kxmlgui5/konsole/sessionui.rc
+fi
 rm -f -- /usr/share/kglobalaccel/io.github.tanzir71.tigershell.{launcher,clips,cheats,control,phone,capture}.desktop
 rm -f -- /usr/share/icons/hicolor/scalable/apps/tiger-shell.svg
 rm -rf -- /usr/share/icons/TigerShell{,-Light}

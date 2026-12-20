@@ -68,6 +68,7 @@ case $words[2] in
     if (( CURRENT == 3 )); then
       _values 'action' toggle
     else
-      _values 'window' launcher toolbox cheats control capture phone connections look arrivals watch stick clips welcome
+      _values 'window' launcher toolbox cheats control capture phone connections look arrivals watch stick clips welcome \
+        toolbox.learn toolbox.find toolbox.recipes toolbox.practice phone.send
     fi ;;
 esac

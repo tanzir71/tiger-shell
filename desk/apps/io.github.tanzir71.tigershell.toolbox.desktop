@@ -6,3 +6,24 @@ Icon=tiger-toolbox
 Exec=desk app toolbox
 Terminal=false
 Categories=Utility;
+Actions=Learn;Find;Recipes;Practice;
+
+[Desktop Action Learn]
+Name=Learn
+Icon=tiger-book-open
+Exec=desk ui toggle toolbox.learn
+
+[Desktop Action Find]
+Name=Find a tool
+Icon=tiger-magnifying-glass
+Exec=desk ui toggle toolbox.find
+
+[Desktop Action Recipes]
+Name=Recipes
+Icon=tiger-cards-three
+Exec=desk ui toggle toolbox.recipes
+
+[Desktop Action Practice]
+Name=Practice sites
+Icon=tiger-flask
+Exec=desk ui toggle toolbox.practice

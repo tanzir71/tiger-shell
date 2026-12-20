@@ -20,6 +20,7 @@ if (( KWIN_WIDTH < 1280 )); then
     return
 fi
 
+source /src/tests/states/R2-menus.sh
 desk xray on
 sleep 2
 grab R2.14

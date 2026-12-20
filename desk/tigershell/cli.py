@@ -13,7 +13,8 @@ BUS = "io.github.tanzir71.TigerShell"
 OBJECT = "/io/github/tanzir71/TigerShell"
 INTERFACE = BUS + ".Desk"
 WINDOWS = {"launcher": 4, "toolbox": 5, "cheats": 5, "control": 4, "capture": 4, "watch": 7, "stick": 8,
-           "phone": 7, "connections": 4, "look": 4, "arrivals": 7, "clips": 4, "welcome": 8}
+           "phone": 7, "connections": 4, "look": 4, "arrivals": 7, "clips": 4, "welcome": 8,
+           "toolbox.learn": 5, "toolbox.find": 5, "toolbox.recipes": 5, "toolbox.practice": 5, "phone.send": 7}
 HELP = """desk — control Tiger Shell from the terminal
   list [words]                 Find a setting
   get ID | set ID VALUE        Read or change it

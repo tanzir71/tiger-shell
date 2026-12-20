@@ -8,7 +8,9 @@ from .controls import ControlError
 from .run import run
 
 KVANTUM = "Kvantum/kvantum.kvconfig"
-FILES = ("kdeglobals", "kwinrc", "konsolerc", "kscreenlockerrc", "plasmarc", KVANTUM, "katerc")
+APPLETS = "plasma-org.kde.plasma.desktop-appletsrc"
+FILES = ("kdeglobals", "kwinrc", "konsolerc", "kscreenlockerrc", "plasmarc", KVANTUM, "katerc", "dolphinrc",
+         APPLETS)
 _GTK = ("gtk-3.0", "gtk-4.0")
 _IMPORT = '@import url("tiger-shell.css");'
 _IMAGE = "org.kde.image"
@@ -19,7 +21,7 @@ _OURS = re.compile(r"Tiger(Shell|Monsoon|Padma|Jonaki|Neel|Local[0-9a-f]{16})|/t
 _DECORATION = ("kwinrc", ("org.kde.kdecoration2",))
 _LABELS = {"kdeglobals": "colours, icons and text size", "kwinrc": "window frames", "konsolerc": "terminal profile",
            "kscreenlockerrc": "lock screen picture", "plasmarc": "Plasma style", KVANTUM: "widget theme",
-           "katerc": "text editor", "wallpaper": "wallpaper",
+           "katerc": "text editor", "dolphinrc": "Files", "wallpaper": "wallpaper", APPLETS: "desktop menu",
            "gtk-3.0": "GTK 3 colours", "gtk-4.0": "GTK 4 colours"}
 _READ = """print(JSON.stringify(desktops().map(function (d) {
     d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
@@ -82,6 +84,9 @@ def _read(name):
             continue
         if line.startswith("["):
             groups = tuple(_unescape(n) for n in _GROUP.findall(line) if not n.startswith("$")) or ("<default>",)
+            continue
+        # The same file holds the entire panel layout, managed separately by setup.
+        if name == APPLETS and groups != ("ActionPlugins", "0", "RightButton;NoModifier"):
             continue
         key, found, value = line.partition("=")
         key = key.strip()

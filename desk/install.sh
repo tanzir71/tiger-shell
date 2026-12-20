@@ -26,6 +26,12 @@ umask 022
 lib=/usr/lib/tigershell
 share=/usr/share/tigershell
 units=/usr/lib/systemd/user
+session=/usr/share/kxmlgui5/konsole/sessionui.rc
+if [[ -L $session || ( -e $session && ! -f $lib/.checkout-install ) ]] ||
+        { [[ -e $session ]] && ! cmp -s "$session" "$share/plasma/menus/sessionui.rc"; }; then
+    echo "Existing Konsole menu at $session. Keep a copy and move it before installing." >&2
+    exit 1
+fi
 if [[ ! -f $lib/.checkout-install ]]; then
     for target in "$lib" "$share" /usr/bin/desk /usr/share/zsh/vendor-completions/_desk /etc/zsh/zshrc.d/tiger.zsh \
                   /usr/share/kwin/scripts/io.github.tanzir71.tigershell.{front,arrange} "$units"/app-io.github.tanzir71.tigershell{,.ui}.service; do
@@ -96,11 +102,13 @@ install -D -m 0644 sddm/tiger-shell.conf /etc/sddm.conf.d/tiger-shell.conf
 copy_tree plymouth/tiger-shell /usr/share/plymouth/themes/tiger-shell
 install -m 0644 ../docs/assets/brand/tiger-shell-128.png /usr/share/plymouth/themes/tiger-shell/tiger-shell.png
 copy_tree plasma/tigershell /usr/share/plasma/tigershell
+install -Dm0644 ui/kit/ActionMenu.qml -t /usr/share/plasma/tigershell
 for widget in plasma/plasmoids/*; do
     copy_tree "$widget" "/usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.${widget##*/}"
 done
 install -D -m 0644 apps/*.desktop -t /usr/share/applications
 install -Dm0644 plasma/menus/tiger-file.desktop -t /usr/share/kio/servicemenus
+install -Dm0644 plasma/menus/sessionui.rc -t /usr/share/kxmlgui5/konsole
 install -D -m 0644 apps/kglobalaccel/*.desktop -t /usr/share/kglobalaccel
 install -D -m 0644 fonts/*.ttf -t /usr/share/fonts/truetype/tigershell
 install -D -m 0644 ../docs/assets/brand/tiger-shell.svg /usr/share/icons/hicolor/scalable/apps/tiger-shell.svg

@@ -26,6 +26,7 @@ PlasmoidItem {
     property int revision: 0
     property bool busy: false
     property int total: 0
+    property var recipient: null
     signal focusList()
     // The island and its panel are near-black in every theme, Padma too, as in 1.1, 4.1 and 5.2 to 5.4.
     // Their words stay light to match. Measured from 4.1.
@@ -41,7 +42,10 @@ PlasmoidItem {
                                   "org.kde.kate": "Kate", "code": "VS Code", "org.kde.kdeconnect.daemon": "Phone"})
     Tiger.Desk {
         id: desk
-        onChanged: area => { if (area === "clips") root.refresh() }
+        onChanged: area => {
+            if (area === "clips") root.refresh()
+            if (area === "phone" && root.expanded) root.phone()
+        }
         onShowWindow: name => { if (name === "clips") root.expanded = !root.expanded }
     }
     Klipper.HistoryModel { id: history }
@@ -74,6 +78,12 @@ PlasmoidItem {
         return date.toDateString() === new Date().toDateString() ? Qt.formatTime(date, "hh:mm")
                                                                  : Qt.formatDate(date, "d MMM")
     }
+    function phone() {
+        desk.state("phone", data => {
+            root.recipient = (data.devices || []).find(d => d.id === data.main && d.paired &&
+                                                      d.reachable && d.permissions?.files) || null
+        })
+    }
     function refresh() {
         const ticket = ++revision
         desk.state("clips", function(data) {
@@ -99,7 +109,8 @@ PlasmoidItem {
             const text = history.data(history.index(item.index, 0), Qt.DisplayRole)
             if (!text || (filter && !text.toLocaleLowerCase().includes(filter))) continue
             list.push({id: entry.id, index: item.index, pinned: entry.pinned, time: entry.time || 0,
-                       app: entry.app || "", text: text.slice(0, 320).replace(/\s+/g, " ")})
+                       app: entry.app || "", line: text.length <= 4096 && !/[\r\n\t]/.test(text),
+                       text: text.slice(0, 320).replace(/\s+/g, " ")})
         }
         total = count
         rows = list
@@ -117,6 +128,10 @@ PlasmoidItem {
             return
         }
         const args = {id: row.id}
+        if (action === "send") {
+            if (!recipient) return
+            args.phone = recipient.id
+        }
         if (action === "pin") args.pinned = !row.pinned
         if (action === "paste") {
             args.target = target
@@ -129,7 +144,7 @@ PlasmoidItem {
                 root.expanded = true
                 ++root.revision
                 root.message = result.message
-            } else if (action === "copy") root.expanded = false
+            } else if (action === "copy" || action === "put" || action === "send") root.expanded = false
         })
     }
     Component.onCompleted: refresh()
@@ -140,6 +155,7 @@ PlasmoidItem {
         query = ""
         rows = []
         if (root.expanded) {
+            phone()
             refresh()
             Qt.callLater(root.focusList)
         }
@@ -221,7 +237,8 @@ PlasmoidItem {
         readonly property real scale: desk.scale
         readonly property int shown: Math.max(1, Math.min(root.rows.length, 6))
         Layout.preferredWidth: Math.round(460 * scale)
-        Layout.preferredHeight: Math.round((81 + shown * 46 + 14) * scale)
+        // The six-row context menu lives inside this Wayland popup, including for a single clip.
+        Layout.preferredHeight: Math.round(Math.max(218, 81 + shown * 46 + 14) * scale)
         Layout.minimumWidth: Layout.preferredWidth
         Layout.minimumHeight: Layout.preferredHeight
         readonly property int position: root.rows.findIndex(row => row.id === root.selected)
@@ -363,6 +380,33 @@ PlasmoidItem {
                 font.pixelSize: Math.round(11 * panel.scale)
             }
         }
+        Tiger.ActionMenu {
+            id: actionsMenu
+            edge: 236
+            textScale: panel.scale
+            K.Theme.inherit: false
+            K.Theme.colorSet: K.Theme.Tooltip
+            paper: K.Theme.backgroundColor
+            ink: desk.ink
+            muted: desk.muted
+            accent: desk.accent
+            onAccent: desk.onAccent
+            property var clipRow: null
+            actions: [
+                {id: "paste", label: "Paste", key: "Enter", disabled: !root.target},
+                {id: "copy", label: "Copy", key: "Ctrl C"},
+                ...(clipRow?.line ? [{id: "put", label: "Put in Terminal"}] : []),
+                {id: "pin", label: clipRow?.pinned ? "Unpin" : "Pin", key: "Ctrl P", divider: true},
+                ...(root.recipient ? [{id: "send", label: "Send to " + root.recipient.name}] : []),
+                {id: "remove", label: "Remove", key: "Del", divider: true}
+            ]
+            onChosen: action => root.use(action, clipRow)
+            function showFor(row, point) {
+                clipRow = row
+                root.selected = row.id
+                popup(panel, point.x, point.y)
+            }
+        }
         ListView {
             id: list
             x: 10
@@ -383,7 +427,13 @@ PlasmoidItem {
             Keys.onReturnPressed: root.use("paste", panel.current)
             Keys.onEscapePressed: root.expanded = false
             Keys.onPressed: event => {
-                if (event.text.length === 1 && event.text >= " " && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier))) {
+                if (event.key === Qt.Key_Menu && panel.current) {
+                    actionsMenu.showFor(panel.current, list.currentItem.mapToItem(panel, 40, 22))
+                    event.accepted = true
+                } else if (event.modifiers & Qt.ControlModifier && [Qt.Key_C, Qt.Key_P].includes(event.key)) {
+                    root.use(event.key === Qt.Key_C ? "copy" : "pin", panel.current)
+                    event.accepted = true
+                } else if (event.text.length === 1 && event.text >= " " && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier))) {
                     panel.searching = true
                     root.query += event.text
                     search.forceActiveFocus()
@@ -407,6 +457,10 @@ PlasmoidItem {
                     list.forceActiveFocus()
                 }
                 onDoubleClicked: root.use("paste", modelData)
+                TapHandler {
+                    acceptedButtons: Qt.RightButton
+                    onTapped: point => actionsMenu.showFor(clip.modelData, clip.mapToItem(panel, point.position))
+                }
                 background: Rectangle {
                     radius: 8
                     color: clip.chosen ? root.chosen : clip.hovered ? root.hover : "transparent"

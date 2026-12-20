@@ -6,6 +6,7 @@ Switch 1.0 Switch.qml
 Slider 1.0 Slider.qml
 Row 1.0 Row.qml
 MenuItem 1.0 MenuItem.qml
+ActionMenu 1.0 ActionMenu.qml
 Field 1.0 Field.qml
 Tile 1.0 Tile.qml
 Key 1.0 Key.qml

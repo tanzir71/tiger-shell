@@ -41,11 +41,13 @@ mv "$core$lib/tigershell/areas/speech.py" "$apps$lib/tigershell/areas/"
 install -Dm0644 units/*.service -t "$core/usr/lib/systemd/user"
 install -Dm0644 apps/"$prefix"{,.ui}.desktop -t "$core/usr/share/applications"
 install -Dm0644 plasma/menus/tiger-file.desktop -t "$core/usr/share/kio/servicemenus"
+install -Dm0644 plasma/menus/sessionui.rc -t "$core/usr/share/kxmlgui5/konsole"
 install -Dm0644 shell/_desk "$core/usr/share/zsh/vendor-completions/_desk"
 install -Dm0644 shell/tiger.zsh "$core/etc/zsh/zshrc.d/tiger.zsh"
 install -Dm0644 plasma/config/tiger-shell.sh "$core/etc/xdg/plasma-workspace/env/tiger-shell.sh"
 install -Dm0644 apps/kglobalaccel/*.desktop -t "$core/usr/share/kglobalaccel"
 tree plasma/tigershell "$core/usr/share/plasma/tigershell"
+install -Dm0644 ui/kit/ActionMenu.qml -t "$core/usr/share/plasma/tigershell"
 for widget in plasma/plasmoids/*; do
     tree "$widget" "$core/usr/share/plasma/plasmoids/$prefix.${widget##*/}"
 done

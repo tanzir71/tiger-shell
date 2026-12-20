@@ -25,3 +25,24 @@
 @define-color warning_color #8f5d05;
 @define-color error_color #b93b32;
 @define-color destructive_color #b93b32;
+menu, .context-menu, popover.menu > contents {
+  background: @popover_bg_color;
+  color: @popover_fg_color;
+  border: none;
+  border-radius: 10px;
+  padding: 5px;
+  box-shadow: 0 14px 36px rgba(3, 8, 15, 0.32);
+}
+menuitem, .context-menu menuitem, popover.menu modelbutton {
+  min-height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  font: 12px Geist;
+}
+menuitem:hover, .context-menu menuitem:hover, popover.menu modelbutton:hover {
+  background: @accent_bg_color;
+  color: @accent_fg_color;
+}
+menuitem:disabled { color: @insensitive_fg_color; }
+menu separator { min-height: 1px; margin: 4px 8px; background: @borders; }

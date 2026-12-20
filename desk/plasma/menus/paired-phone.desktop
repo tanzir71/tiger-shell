@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=Phone
+Comment=Pair a phone or send files
+Icon=tiger-phone
+Exec=desk app phone
+Terminal=false
+Categories=Network;
+Actions=Send;Arrivals;Ring;
+
+[Desktop Action Send]
+Name=Send a file…
+Icon=tiger-export
+Exec=desk ui toggle phone.send
+
+[Desktop Action Arrivals]
+Name=Open Arrivals
+Icon=tiger-tray
+Exec=desk ui toggle arrivals
+
+[Desktop Action Ring]
+Name=Ring it
+Icon=tiger-bell
+Exec=desk phone ring

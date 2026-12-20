@@ -164,7 +164,7 @@ class Desk(ServiceInterface):
                 from .paths import UI, PLASMA
                 widget = {"control": "control", "clips": "island"}.get(window)
                 target = (PLASMA / "plasmoids" / widget / "metadata.json" if widget
-                          else UI / (window.title() + ".qml"))
+                          else UI / (window.split(".")[0].title() + ".qml"))
                 if not target.is_file():
                     raise ControlError(f"This comes with M{WINDOWS[window]}.", 4)
                 self.ShowWindow(window)
