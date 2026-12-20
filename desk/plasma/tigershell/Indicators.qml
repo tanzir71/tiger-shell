@@ -3,7 +3,6 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.notificationmanager as Notices
 import org.kde.pipewire.monitor as PipeWire
-import org.kde.plasma.private.battery as Battery
 import org.kde.plasma.private.volume 0.1 as Pulse
 
 RowLayout {
@@ -70,7 +69,6 @@ RowLayout {
     // Observe the desktop's media models. There is no microphone or screen capture here.
     PipeWire.MediaMonitor { id: screen; role: PipeWire.MediaRole.Screen }
     Pulse.SourceModel { id: sources }
-    Battery.BatteryControlModel { id: charge }
     Instantiator {
         id: streams
         model: Pulse.SourceOutputModel {}
@@ -164,13 +162,5 @@ RowLayout {
         ink: desk.muted
         hint: "Notices paused"
         onClicked: desk.call("Toggle", ["control"], () => {})
-    }
-    Text {
-        visible: charge.hasInternalBatteries && !charge.pluggedIn && charge.percent >= 0 && charge.percent <= 20
-        color: strip.bridge.warning
-        font.family: "Geist"
-        font.pixelSize: Math.round(12 * strip.bridge.scale)
-        text: charge.percent + "%"
-        Accessible.name: "Battery " + text
     }
 }

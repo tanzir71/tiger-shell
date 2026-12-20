@@ -54,6 +54,7 @@ def test_plasma_status_icon_names_resolve_in_both_themes():
         root = PLASMA.parent / "icons" / variant
         assert "scalable/status" in (root / "index.theme").read_text()
         for alias, glyph in {
+            "arrow-down": "caret-down", "arrow-up": "caret-up",
             "network-unavailable": "network-x", "network-wired-activated": "network",
             "network-wireless-signal-weak": "wifi-low", "network-wireless-80-limited": "wifi-x",
             "network-wireless-acquiring": "wifi-medium", "network-wireless-off": "wifi-slash",

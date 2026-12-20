@@ -21,6 +21,8 @@ ITEMS = {
     17: ("battery-080", "82%, about 4 hours"),
     18: ("battery-060-charging", "64%, charging"),
     19: ("battery-010", "12%, about 25 minutes"),
+    20: ("tiger-ingle", "Ingle"),
+    21: ("tiger-vault", "Vault"),
 }
 
 
@@ -28,18 +30,19 @@ class Item(ServiceInterface):
     def __init__(self, number):
         super().__init__("org.kde.StatusNotifierItem")
         self.icon, self.title = ITEMS[number]
+        self.application = number in (20, 21)
 
     @dbus_property(access=PropertyAccess.READ)
     def Id(self) -> "s":
-        return "tiger-tray-test"
+        return self.title if self.application else "tiger-tray-test"
 
     @dbus_property(access=PropertyAccess.READ)
     def Category(self) -> "s":
-        return "Hardware"
+        return "ApplicationStatus" if self.application else "Hardware"
 
     @dbus_property(access=PropertyAccess.READ)
     def Status(self) -> "s":
-        return "Active"
+        return "Passive" if self.application else "Active"
 
     @dbus_property(access=PropertyAccess.READ)
     def Title(self) -> "s":
@@ -47,11 +50,11 @@ class Item(ServiceInterface):
 
     @dbus_property(access=PropertyAccess.READ)
     def IconName(self) -> "s":
-        return self.icon + "-symbolic"
+        return self.icon if self.application else self.icon + "-symbolic"
 
     @dbus_property(access=PropertyAccess.READ)
     def ToolTip(self) -> "(sa(iiay)ss)":
-        return ["", [], self.title, ""]
+        return ["", [], self.title, {"Ingle": "3 new", "Vault": "locked"}.get(self.title, "")]
 
     @dbus_property(access=PropertyAccess.READ)
     def Menu(self) -> "o":

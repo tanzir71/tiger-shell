@@ -1,0 +1,12 @@
+{
+  "Devices.battery": {"answers":{
+    "State power":{"profiles":["power-saver","balanced","performance"],"selected":"balanced","awake":false},
+    "Act power awake":{"ok":true,"profiles":["power-saver","balanced","performance"],"selected":"balanced","awake":true}
+  }},
+  "Devices.add": {"answers":{
+    "Act pairing begin":{"ok":true,"ticket":"test"},
+    "Act pairing check":{"ok":true,"mode":"display","code":"482106"},
+    "Act pairing cancel":{"ok":true}
+  }},
+  "Devices.clear": {}
+}

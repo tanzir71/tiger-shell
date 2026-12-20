@@ -100,3 +100,84 @@ wifi_press -43 118
 sleep 2
 grab R23.11
 state Wifi.clear
+key alt+F4
+sleep .6
+
+# Recorded charge and nearby devices. The service answers with an inert pairing code.
+state Devices.battery
+wifi_press 64 17
+sleep .4
+grab R23.12
+key Escape
+sleep .5
+state Devices.add
+wifi_press 32 17
+wifi_press -80 166
+grab R23.13
+wifi_press 173 161
+sleep .7
+grab R23.14
+click 705 362
+state Devices.clear
+sleep .6
+
+# Exercise real Pulse and MPRIS clients, using only this container's virtual speakers and player.
+state Control.2
+pipewire >/tmp/audio.log 2>&1 </dev/null & sleep .6
+wireplumber >/tmp/session-audio.log 2>&1 </dev/null &
+pipewire-pulse >/tmp/pulse.log 2>&1 </dev/null &
+sleep 1
+speaker() {
+    pw-cli create-node adapter "{ factory.name=support.null-audio-sink node.name=$1 node.description=\"$2\" media.class=Audio/Sink object.linger=true audio.position=[ FL FR ] }"
+    sleep .55
+}
+speaker Speakers "This laptop"
+speaker Headphones Earbuds
+speaker MonitorHDMI "DELL U2723"
+sleep 1
+sink_id() {
+    wpctl status | grep -F "$1" | grep -oE '[0-9]+\.' | head -1 | tr -d .
+}
+wpctl set-default "$(sink_id 'This laptop')"
+wpctl set-volume "$(sink_id Earbuds)" 0.64
+
+key super+a
+sleep .7
+clock_press 1237 230
+clock_press 1003 161
+grab R23.15
+wpctl status | grep -E '\*.*Earbuds'
+key Escape
+sleep .45
+key Escape
+sleep .5
+TIGER_DISPOSABLE_SESSION=1 python3 -Es /src/tests/states/player.py >/tmp/player.log 2>&1 </dev/null &
+sleep 1.6
+key super+a
+away
+sleep .7
+grab R23.16
+clock_press 1210 237
+clock_press 1238 237
+grep -qx Playing /tmp/player.log
+grep -qx Stopped /tmp/player.log
+key Escape
+sleep .4
+state Control.clear
+
+# Plasma instantiates its configured tray containment when reloading the panel.
+plasmashell --replace >/tmp/repl.log 2>&1 </dev/null &
+sleep 7
+for item in 20 21; do
+    TIGER_DISPOSABLE_SESSION=1 python3 -Es /src/tests/states/tray-item.py "$item" </dev/null >/tmp/tray-"$item".log 2>&1 &
+done
+sleep 1.2
+state Wifi.4
+sleep .6
+wifi_x=$(grep -a 'WIFI_BUTTON [0-9]' /tmp/repl.log | tail -1 | awk '{print $NF}')
+[[ $wifi_x =~ ^[0-9]+$ ]] && ((wifi_x > 850 && wifi_x < 1160)) || exit 1
+wifi_press -30 17
+sleep 1
+grab R23.17
+key Escape
+state Wifi.clear

@@ -113,6 +113,8 @@ STATUS = "scalable/status"
 def status_icons():
     """Names requested by Plasma's network, Bluetooth, audio and battery widgets."""
     groups = {
+        "caret-down": ["arrow-down"],
+        "caret-up": ["arrow-up"],
         "wifi-high": ["network-wireless", "network-wireless-signal-excellent", "network-wireless-signal-good"],
         "wifi-low": ["network-wireless-signal-weak", "network-wireless-signal-none"],
         "wifi-medium": ["network-wireless-acquiring", "network-wireless-signal-ok", "network-wireless-available"],

@@ -49,7 +49,7 @@ for theme in Tiger{Monsoon,Padma,Jonaki,Neel}; do
     rm -rf -- "/usr/share/plasma/desktoptheme/$theme"
     rm -f -- "/usr/share/color-schemes/$theme.colors" "/usr/share/konsole/$theme."{profile,colorscheme}
 done
-rm -rf -- /usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.{stick,island,xray,control,clock,network,dockstyle}
+rm -rf -- /usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.{stick,island,xray,control,clock,network,dockstyle,power,bluetooth}
 rm -f -- /usr/share/plasma/tigershell/{Desk,ActionMenu}.qml
 rm -rf -- /usr/share/fonts/truetype/tigershell
 rm -f -- /usr/share/applications/io.github.tanzir71.tigershell.{toolbox,watch,ingle,slate,vault,phone}.desktop

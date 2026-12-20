@@ -36,6 +36,7 @@ Depends: ${misc:Depends}, tiger-shell-look (= ${binary:Version}),
  libkf6config-bin, systemsettings, kdialog,
  qdbus-qt6, pkexec, polkit-kde-agent-1, kscreen, libkscreen-bin, network-manager, plasma-nm, iw, bluez,
  plasma-pa, qml6-module-org-kde-pipewire, qml6-module-org-kde-notificationmanager,
+ qml6-module-org-kde-bluezqt, power-profiles-daemon,
  wireplumber, pipewire-bin, brightnessctl, upower, kde-spectacle, wl-clipboard,
  tesseract-ocr, tesseract-ocr-eng, tesseract-ocr-ben, xdg-utils, xdg-user-dirs,
  libglib2.0-bin, appmenu-gtk3-module, iproute2, cryptsetup-bin, fdisk, util-linux, e2fsprogs, udev

@@ -24,8 +24,10 @@ if (( EUID == 0 )); then
         cp -r "$widget" "/usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.${widget##*/}"
     done
     if [[ " ${STATE_SHOTS:-} " == *" R23 "* ]]; then
-        # Replace the hardware provider only in this isolated screenshot session.
+        # Replace hardware providers only in this isolated screenshot session.
         cp /src/tests/states/WifiSource.qml /usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.network/contents/ui/
+        cp /src/tests/states/Charge.qml /usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.power/contents/ui/
+        cp /src/tests/states/Radio.qml /usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.bluetooth/contents/ui/
     fi
     if [[ ${DESK_DEBUG:-} ]]; then
         sed -i 's|^    signal changed(string area)|    Timer { running: true; interval: 4000; repeat: true; onTriggered: console.warn("TIGERDEBUG", K.Theme.textColor, K.Theme.backgroundColor, bridge.ink, bridge.raised, bridge.parent, bridge.Window.window) }\n&|' /usr/share/plasma/tigershell/Desk.qml

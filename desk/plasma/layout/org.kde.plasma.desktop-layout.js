@@ -34,23 +34,26 @@
         bar.addWidget("org.kde.plasma.panelspacer");
         optional("xray");
 
-        bar.addWidget(prefix + "network");
         const tray = bar.addWidget("org.kde.plasma.systemtray");
         const trayContents = desktopById(tray.readConfig("SystrayContainmentId"));
-        const visible = ["org.kde.plasma.bluetooth", "org.kde.plasma.battery"];
+        const visible = [];
         const hidden = ["org.kde.plasma.volume", "org.kde.plasma.notifications",
                         "org.kde.plasma.clipboard", "org.kde.plasma.brightness",
                         "org.kde.plasma.devicenotifier", "org.kde.plasma.mediacontroller",
                         "org.kde.plasma.keyboardlayout", "org.kde.plasma.keyboardindicator",
                         "org.kde.plasma.printmanager", "org.kde.plasma.manage-inputmethod",
                         "org.kde.plasma.vault", "org.kde.plasma.weather", "org.kde.kdeconnect",
-                        "KDE Connect", "org.kde.discover.notifier", "KeePassXC"];
+                        "KDE Connect", "org.kde.discover.notifier", "KeePassXC", "Ingle", "Vault"];
         configure(trayContents || tray, {
             // Hidden items must still load to serve clipboard and notice requests.
             showAllItems: false, extraItems: visible.concat(["org.kde.plasma.clipboard", "org.kde.plasma.notifications"]),
             shownItems: visible, hiddenItems: hidden,
-            knownItems: visible.concat(hidden, ["org.kde.plasma.networkmanagement"]), iconOrder: visible, manualIconOrder: true
+            knownItems: visible.concat(hidden, ["org.kde.plasma.networkmanagement", "org.kde.plasma.bluetooth",
+                                                "org.kde.plasma.battery"]), iconOrder: visible, manualIconOrder: true
         });
+        bar.addWidget(prefix + "network");
+        bar.addWidget(prefix + "bluetooth");
+        bar.addWidget(prefix + "power");
         optional("control");
         bar.addWidget(prefix + "clock");
         // 1.1 ends the clock 15 from the screen's edge; the bar's own margin gives 9.

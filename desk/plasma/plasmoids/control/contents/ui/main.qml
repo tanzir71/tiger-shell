@@ -18,6 +18,11 @@ PlasmoidItem {
     property bool reading: false
     property bool again: false
     property bool confirming: false
+    property bool soundPage: false
+    Outputs {
+        id: outputs
+        onRowsChanged: if (!rows.length) root.soundPage = false
+    }
     property string message: ""
     property var waiting: ({})
     property var failed: ({})
@@ -49,6 +54,7 @@ PlasmoidItem {
         ++generation
         message = ""
         confirming = false
+        soundPage = false
         waiting = ({})
         failed = ({})
         if (root.expanded) refresh()
@@ -229,17 +235,24 @@ PlasmoidItem {
         readonly property real padLeft: popup?.leftPadding ?? 0
         readonly property real padRight: popup?.rightPadding ?? 0
         readonly property int popupWidth: Math.min(Screen.width - 24, Math.round(372 + 260 * (desk.scale - 1)))
-        readonly property int popupHeight: root.confirming ? Math.max(Math.round(134 * desk.scale), question.implicitHeight + 40)
+        readonly property int popupHeight: root.soundPage ? Math.min(Screen.height - 92, 40 + Math.round(34 * desk.scale) + outputs.rows.length * Math.round(42 * desk.scale))
+            : root.confirming ? Math.max(Math.round(134 * desk.scale), question.implicitHeight + 40)
             : Math.min(Screen.height - (root.large ? 92 : 80),
                        Math.max(110, 14 + groups.implicitHeight + foot.height + (root.large ? 68 : 0)))
         Layout.preferredWidth: popupWidth - padLeft - padRight
-        Layout.preferredHeight: popupHeight - padTop - padBottom
+        // The first asynchronous snapshot may arrive during Plasma's initial
+        // size negotiation. Apply the new hints after that layout pass.
+        property int measuredHeight: 110
+        onPopupHeightChanged: settle.restart()
+        Timer { id: settle; interval: 1; onTriggered: view.measuredHeight = view.popupHeight }
+        Layout.preferredHeight: measuredHeight - padTop - padBottom
         Layout.minimumWidth: Layout.preferredWidth
         Layout.minimumHeight: Layout.preferredHeight
         Layout.maximumWidth: Layout.preferredWidth
         Layout.maximumHeight: Layout.preferredHeight
         Keys.onEscapePressed: event => {
-            if (root.confirming) root.confirming = false
+            if (root.soundPage) root.soundPage = false
+            else if (root.confirming) root.confirming = false
             else if (root.message) root.message = ""
             else root.expanded = false
             event.accepted = true
@@ -262,6 +275,64 @@ PlasmoidItem {
             // Plasma can keep the previous frame until the next opening after a theme change.
             color: desk.palette.surfaceMenu || K.Theme.backgroundColor
             radius: 14
+            Item {
+                anchors.fill: parent
+                anchors.margins: 14
+                visible: root.soundPage
+                Tiger.PopupButton {
+                    id: soundBack
+                    bridge: desk
+                    x: 6
+                    width: parent.width - 12
+                    height: Math.round(24 * desk.scale)
+                    Accessible.name: "Back to Control Centre"
+                    onClicked: root.soundPage = false
+                    contentItem: RowLayout {
+                        spacing: 10
+                        Symbol { glyphName: "arrow-left"; Layout.preferredWidth: Math.round(14 * desk.scale) }
+                        Label { text: "Sound"; pixels: 15; font.weight: Font.DemiBold; Layout.fillWidth: true }
+                    }
+                }
+                Group {
+                    y: Math.round(34 * desk.scale)
+                    width: parent.width
+                    height: parent.height - y
+                    ListView {
+                        anchors.fill: parent
+                        anchors.margins: 6
+                        clip: true
+                        boundsBehavior: Flickable.StopAtBounds
+                        model: outputs.rows.length
+                        C.ScrollBar.vertical: C.ScrollBar { policy: C.ScrollBar.AsNeeded }
+                        delegate: Tiger.PopupButton {
+                            id: output
+                            required property int index
+                            readonly property var item: outputs.rows[index] || {}
+                            width: ListView.view.width
+                            height: Math.round(42 * desk.scale)
+                            horizontalPadding: 8
+                            bridge: desk
+                            filled: !!item.active
+                            Accessible.name: (item.name || "") + (item.active ? ", selected" : "")
+                            onClicked: outputs.select(item)
+                            contentItem: RowLayout {
+                                spacing: 12
+                                Symbol {
+                                    glyphName: output.item.glyph || "speaker-high"
+                                    color: output.item.active ? root.accent : root.secondary
+                                }
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 1
+                                    Label { Layout.fillWidth: true; text: output.item.name || ""; font.weight: Font.Medium }
+                                    Label { Layout.fillWidth: true; text: output.item.hint || ""; visible: !!text; pixels: 11; color: root.secondary }
+                                }
+                                Symbol { visible: !!output.item.active; glyphName: "check"; color: root.accent }
+                            }
+                        }
+                    }
+                }
+            }
             ColumnLayout {
                 id: question
                 visible: root.confirming
@@ -286,7 +357,7 @@ PlasmoidItem {
             }
             Flickable {
                 id: scroller
-                visible: !root.confirming
+                visible: !root.confirming && !root.soundPage
                 width: parent.width
                 height: parent.height - foot.height
                 contentWidth: width
@@ -525,6 +596,7 @@ PlasmoidItem {
                             }
                         }
                     }
+                    Playback { Layout.fillWidth: true; bridge: desk }
                     Group {
                         visible: root.panel.sliders.length > 0
                         implicitHeight: ranges.implicitHeight + 24
@@ -607,6 +679,15 @@ PlasmoidItem {
                                             }
                                         }
                                     }
+                                    Tiger.PopupButton {
+                                        visible: line.modelData === "sound.volume" && outputs.rows.length > 0
+                                        bridge: desk
+                                        implicitWidth: Math.round(16 * desk.scale)
+                                        implicitHeight: implicitWidth
+                                        Accessible.name: "Sound output"
+                                        contentItem: Symbol { glyphName: "caret-right" }
+                                        onClicked: { root.soundPage = true; soundBack.forceActiveFocus() }
+                                    }
                                 }
                             }
                         }
@@ -618,7 +699,7 @@ PlasmoidItem {
                 anchors.bottom: parent.bottom
                 width: parent.width
                 height: root.large ? 55 : 42
-                visible: !root.confirming
+                visible: !root.confirming && !root.soundPage
                 Rectangle {
                     visible: root.large || scroller.contentHeight > scroller.height
                     width: parent.width

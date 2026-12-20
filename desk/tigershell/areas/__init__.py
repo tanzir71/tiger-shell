@@ -13,7 +13,7 @@ MILESTONES = {
     "find": 4, "panel": 4, "xray": 4, "clips": 4, "capture": 4, "networks": 4,
     "tools": 5, "cheats": 5, "recipes": 5, "learn": 5, "practice": 5, "loadout": 6, "speech": 6,
     "phone": 7, "arrivals": 7, "commands": 7, "devices": 7, "stick": 8, "welcome": 8,
-    "leave": 10, "workspaces": 11,
+    "leave": 10, "workspaces": 11, "power": 11, "pairing": 11,
 }
 
 
@@ -72,7 +72,7 @@ class Areas:
             if inspect.isawaitable(value):
                 value = await value
             if action is not None and name not in ("find", "tools", "recipes") and (name, action) not in {
-                    ("networks", "vpn"), ("panel", "indicators"), ("xray", "show"), ("cheats", "mine"), ("cheats", "lists"),
+                    ("networks", "vpn"), ("panel", "indicators"), ("pairing", "check"), ("xray", "show"), ("cheats", "mine"), ("cheats", "lists"),
                     ("cheats", "apps"), ("cheats", "press"), ("stick", "usage"), ("clips", "search")}:
                 self.host.Changed(name)
             return value
