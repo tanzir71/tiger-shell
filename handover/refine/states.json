@@ -3979,10 +3979,10 @@
    "title": "No file yet",
    "sheet": "Recipes: Before there is a file",
    "note": "The line shows the word file. The buttons wait, and the field says what to do.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "All six points agree. Drop or choose, dimmed file placeholder and disabled actions. The foot explains what is missing.",
    "by": "codex",
-   "at": "2026-12-20T16:25Z",
+   "at": "2026-12-20T16:27Z",
    "compared": "2026-12-20T16:26Z",
    "points": [
     6,
