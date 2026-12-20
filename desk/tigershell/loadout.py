@@ -11,7 +11,7 @@ import tomllib
 from uuid import uuid4
 
 from . import learn, paths, settings, shortcuts, theme, tool_progress, wallpaper
-from .areas import setup, tools
+from .areas import setup, tools, workspaces
 from .controls import ControlError, _argument, _history
 
 RULES = paths.CONFIG / "arrival-rules.json"
@@ -102,7 +102,7 @@ def _shortcut(name, value):
 
 def validate(data, controls):
     allowed = {"look": ("theme", "wallpaper"), "dock": ("apps",), "keys": shortcuts.PORTABLE,
-               "controls": CONTROLS, "arrivals": ("rules",), "learned": _steps(),
+               "controls": CONTROLS, "arrivals": ("rules",), "learned": _steps(), "workspaces": ("names",),
                "tools": tools.catalogue()[0] if "tools" in data else ()}
     _only(data, ("tiger_shell", *allowed), "")
     if type(data.get("tiger_shell")) is not int or data["tiger_shell"] != 1:
@@ -119,6 +119,11 @@ def validate(data, controls):
         for name, value in look.items():
             if not re.fullmatch("[a-zA-Z0-9][a-zA-Z0-9 _-]{0,79}", value):
                 raise ControlError(f"Use a local name without paths in look.{name}.")
+    if "names" in data.get("workspaces", {}):
+        names = data["workspaces"]["names"]
+        if not isinstance(names, list) or not 1 <= len(names) <= workspaces.LIMIT:
+            raise ControlError("Use a list of 1 to 20 workspace names.")
+        data["workspaces"]["names"] = [workspaces.checked_name(name) for name in names]
     if "apps" in data.get("dock", {}):
         apps = data["dock"]["apps"]
         if not isinstance(apps, list) or len(apps) > len(setup.DOCK):
@@ -155,7 +160,7 @@ def validate(data, controls):
 def _display(table, value):
     if table == "tools":
         return ("Question answered" if value["asked"] else "Question open") + f", used {value['used']} times"
-    if table == "dock":
+    if table in ("dock", "workspaces"):
         return ", ".join(value) or "no pinned apps"
     if table == "arrivals":
         return "; ".join(f"when {r['when']} lands on the {r['lands']}, {r['do']}" for r in value) or "no rules"
@@ -199,6 +204,7 @@ class Loadout:
             for key in ("theme", "wallpaper"):
                 add("look", key, lambda: look[key])
         add("dock", "apps", lambda: self.bus(setup.dock()))
+        add("workspaces", "names", lambda: self.bus(workspaces.names()))
         for key in shortcuts.PORTABLE:
             add("keys", key, lambda: self.bus(shortcuts.portable(
                 self.host.bus, key, wanted.get("keys", {}).get(key), check=True)))
@@ -242,6 +248,10 @@ class Loadout:
         if implied:
             look["wallpaper"] = look["theme"]
         old, dates, _ = self.snapshot(desired)
+        if "names" in desired.get("workspaces", {}):
+            # A shorter portable list renames the first desktops and keeps any others.
+            names = desired["workspaces"]["names"]
+            names.extend(old["workspaces"]["names"][len(names):])
         if implied and (old["look"]["theme"] == look["theme"] or old["look"]["wallpaper"] == "mine"):
             look["wallpaper"] = old["look"]["wallpaper"]
         theme_changed = "theme" in look and old["look"]["theme"] != look["theme"]
@@ -249,10 +259,11 @@ class Loadout:
         lines = []
         labels = {"look": {"theme": "Theme", "wallpaper": "Wallpaper"}, "dock": {"apps": "Dock order"},
                   "arrivals": {"rules": "Arrival rules"}, "learned": _steps(),
+                  "workspaces": {"names": "Workspace names"},
                   "controls": {key: self.controls.entry(key)["title"] for key in CONTROLS}}
         if "tools" in desired:
             labels["tools"] = {name: row["name"] for name, row in tools.catalogue()[0].items()}
-        for table in ("look", "dock", "keys", "controls", "arrivals", "learned", "tools"):
+        for table in ("look", "dock", "keys", "controls", "arrivals", "learned", "tools", "workspaces"):
             for name, previous in old.get(table, {}).items():
                 value = desired[table][name]
                 if value == previous and not (theme_changed and name == "wallpaper"):
@@ -275,7 +286,7 @@ class Loadout:
         return {"ok": True, "review": token, "changes": plan[-1],
                 "text": "\n".join(plan[-1]) or "No settings would change."}
 
-    def _set(self, table, values, dates):
+    def _set(self, table, values, dates, added):
         if table == "look":
             for name in ("theme", "wallpaper"):
                 if name in values:
@@ -300,18 +311,20 @@ class Loadout:
             learn.import_progress(values, dates)
         elif table == "tools":
             tool_progress.restore(values)
+        elif table == "workspaces":
+            self.bus(workspaces.apply_names(values["names"], added))
 
-    def _apply(self, after, dates, touched):
-        for table in ("look", "dock", "keys", "controls", "arrivals", "learned", "tools"):
+    def _apply(self, after, dates, touched, added):
+        for table in ("look", "dock", "keys", "controls", "arrivals", "learned", "tools", "workspaces"):
             if after.get(table):
                 touched.append(table)
-                self._set(table, after[table], dates)
+                self._set(table, after[table], dates, added)
 
-    def _rollback(self, before, dates, touched):
+    def _rollback(self, before, dates, touched, added):
         failed = []
         for table in reversed(touched):
             try:
-                self._set(table, before[table], dates)
+                self._set(table, before[table], dates, added)
             except Exception:
                 failed.append(table)
         if failed:
@@ -322,6 +335,7 @@ class Loadout:
         if not review or time.monotonic() - review[0] > 300 or path != review[1]:
             raise ControlError("Review the loadout again before applying it.")
         touched = []
+        added = []
         try:
             with _history() as history:
                 plan = self.preview(path)
@@ -330,21 +344,25 @@ class Loadout:
                 _, before, after, dates, changes = plan
                 if not changes:
                     return {"ok": True, "message": "No settings would change."}
-                self._apply(after, {}, touched)
+                self._apply(after, {}, touched, added)
                 history.append({"what": "loadout", "from": before, "to": after, "dates": dates,
+                                "addedWorkspaces": added,
                                 "when": datetime.now(timezone.utc).isoformat(timespec="seconds")})
         except Exception:
             if touched:
-                self._rollback(before, dates, touched)
+                self._rollback(before, dates, touched, added)
             raise
         return {"ok": True, "message": "Applied. Use desk undo to restore your settings."}
 
     def restore(self, row):
         before = validate(row.get("from"), self.controls)
         current, dates, _ = self.snapshot(before)
+        if "workspaces" in before and current["workspaces"] != row["to"].get("workspaces"):
+            raise ControlError("The workspace list changed. Check the names before undoing this loadout.", 1)
         touched = []
+        added = list(row.get("addedWorkspaces", []))
         try:
-            self._apply(before, row.get("dates", {}), touched)
+            self._apply(before, row.get("dates", {}), touched, added)
         except Exception:
-            self._rollback(current, dates, touched)
+            self._rollback(current, dates, touched, added)
             raise

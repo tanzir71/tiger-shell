@@ -6,6 +6,7 @@ import QtQml.Models
 import QtQuick.Layouts
 import QtQuick.Controls as C
 import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PC
 import org.kde.kirigami as K
 import org.kde.plasma.private.clipboard as Klipper
@@ -14,8 +15,18 @@ import "../../../../tigershell" as Tiger
 PlasmoidItem {
     id: root
     preferredRepresentation: compactRepresentation
-    toolTipMainText: "Clipboard"
-    toolTipSubText: message || "Find copied text on this workspace"
+    toolTipMainText: ""
+    toolTipSubText: ""
+    property bool linked: false
+    property bool offline: false
+    property bool every: false
+    property string feedback: ""
+    property string copied: ""
+    property string latest: ""
+    property string editing: ""
+    property string editingId: ""
+    signal nameWorkspace(string action, string key, string name)
+    Timer { id: resetCopy; interval: 1500; onTriggered: root.copied = "" }
     property string workspace: ""
     property var entries: []
     property var rows: []
@@ -28,15 +39,12 @@ PlasmoidItem {
     property int total: 0
     property var recipient: null
     signal focusList()
-    // The island and its panel are near-black in every theme, Padma too, as in 1.1, 4.1 and 5.2 to 5.4.
-    // Their words stay light to match. Measured from 4.1.
-    readonly property color black: "#08080a"
-    readonly property color ink: "#f4f7fa"
-    readonly property color muted: "#8d8e92"
-    readonly property color faint: "#6e6f73"
-    readonly property color chosen: "#1c1d1f"
-    readonly property color hover: "#141518"
-    readonly property color pill: "#1a1b20"
+    readonly property color black: desk.palette.islandSurface || "#08080a"
+    readonly property color ink: desk.palette.islandInk || "#f4f7fa"
+    readonly property color muted: desk.palette.islandMuted || "#8d8e92"
+    readonly property color chosen: desk.palette.islandChosen || "#1c1d1f"
+    readonly property color hover: Qt.tint(black, Qt.alpha(ink, .055))
+    readonly property color pill: Qt.tint(black, Qt.alpha(ink, .085))
     readonly property var apps: ({"org.kde.konsole": "Terminal", "konsole": "Terminal", "org.kde.dolphin": "Files",
                                   "firefox-esr": "Browser", "firefox": "Browser", "org.keepassxc.KeePassXC": "Vault",
                                   "org.kde.kate": "Kate", "code": "VS Code", "org.kde.kdeconnect.daemon": "Phone"})
@@ -44,11 +52,29 @@ PlasmoidItem {
         id: desk
         onChanged: area => {
             if (area === "clips") root.refresh()
-            if (area === "phone" && root.expanded) root.phone()
+            if (area === "phone") root.phone()
+            if (area === "front") checkFit.restart()
         }
         onShowWindow: name => { if (name === "clips") root.expanded = !root.expanded }
     }
     Klipper.HistoryModel { id: history }
+    // A large exported menu can still exhaust the left spacer on a wide screen.
+    // Wait for Plasma to lay it out before asking for its compact form.
+    Timer {
+        id: checkFit
+        interval: 350
+        onTriggered: {
+            const chip = root.compactRepresentationItem
+            if (!chip || !chip.Window.window || chip.Window.window.width < 400) return
+            const centre = chip.mapToItem(null, chip.width / 2, 0).x
+            if (centre <= chip.Window.window.width / 2 + 2) return
+            const items = Plasmoid.containment?.applets || []
+            for (const item of items) {
+                if (item.pluginName === "org.kde.plasma.appmenu" && !item.configuration.compactView)
+                    item.configuration.compactView = true
+            }
+        }
+    }
     Instantiator {
         id: items
         model: history
@@ -80,20 +106,40 @@ PlasmoidItem {
     }
     function phone() {
         desk.state("phone", data => {
+            root.linked = (data.devices || []).some(d => d.paired && d.reachable)
             root.recipient = (data.devices || []).find(d => d.id === data.main && d.paired &&
                                                       d.reachable && d.permissions?.files) || null
         })
     }
     function refresh() {
         const ticket = ++revision
-        desk.state("clips", function(data) {
+        function receive(data) {
             if (ticket !== root.revision) return
+            root.offline = data.ok === false || !!data.offline
             root.entries = data.clips || []
-            root.workspace = data.workspace || "Clipboard"
+            const workspace = data.workspace || root.workspace || "Clipboard"
+            const top = root.entries.find(c => c.index === 0 && c.here !== false)
+            if (root.workspace !== workspace || data.message) root.copied = ""
+            if (top && root.workspace === workspace && !root.expanded && root.latest !== top.id
+                    && Math.abs(Date.now() / 1000 - top.time) < 2) {
+                const item = items.objectAt(0)
+                if (item && item.uuid === top.id && item.type === 2) {
+                    const text = history.data(history.index(0, 0), Qt.DisplayRole)
+                    if (text) root.flashCopy(text)
+                }
+            }
+            root.latest = top?.id || ""
+            root.workspace = workspace
             if (root.expanded && !root.target) root.target = data.target || 0
             root.message = data.message || ""
             root.rebuild()
-        })
+        }
+        if (every && expanded) desk.act("clips", "search", {}, receive)
+        else desk.state("clips", receive)
+    }
+    function flashCopy(text) {
+        copied = text.slice(0, 64).replace(/\s+/g, " ")
+        resetCopy.restart()
     }
     function rebuild() {
         const list = []
@@ -104,12 +150,13 @@ PlasmoidItem {
             const item = items.objectAt(entry.index)
             // Match the actual text UUID. Images, file lists and moved rows never become text clips.
             if (!item || item.type !== 2 || item.uuid !== entry.id) continue
-            ++count
+            if (entry.here !== false) ++count
             if (!expanded) continue
             const text = history.data(history.index(item.index, 0), Qt.DisplayRole)
             if (!text || (filter && !text.toLocaleLowerCase().includes(filter))) continue
             list.push({id: entry.id, index: item.index, pinned: entry.pinned, time: entry.time || 0,
-                       app: entry.app || "", line: text.length <= 4096 && !/[\r\n\t]/.test(text),
+                       other: entry.here === false ? entry.workspace : "", app: entry.app || "",
+                       line: text.length <= 4096 && !/[\r\n\t]/.test(text),
                        text: text.slice(0, 320).replace(/\s+/g, " ")})
         }
         total = count
@@ -120,14 +167,16 @@ PlasmoidItem {
         if (busy || !row || !expanded) return
         const item = items.objectAt(row.index)
         if (!item || item.uuid !== row.id || item.type !== 2) {
+            feedback = "That clip moved. Choose it again."
             refresh()
             return
         }
+        feedback = ""
         if (action === "remove") {
             history.remove(item.uuid)
             return
         }
-        const args = {id: row.id}
+        const args = {id: row.id, every: every}
         if (action === "send") {
             if (!recipient) return
             args.phone = recipient.id
@@ -142,23 +191,52 @@ PlasmoidItem {
             root.busy = false
             if (!result.ok) {
                 root.expanded = true
-                ++root.revision
-                root.message = result.message
-            } else if (action === "copy" || action === "put" || action === "send") root.expanded = false
+                root.feedback = result.message
+                root.refresh()
+            } else if (action === "copy" || action === "put" || action === "send") {
+                root.expanded = false
+                if (action === "copy") root.flashCopy(row.text)
+            }
         })
     }
-    Component.onCompleted: refresh()
-    onQueryChanged: rebuild()
+    Component.onCompleted: { refresh(); phone() }
+    onQueryChanged: {
+        if (!query.trim() && every) {
+            every = false
+            entries = []
+            refresh()
+        }
+        rebuild()
+    }
     onExpandedChanged: {
+        ++revision
+        copied = ""
+        feedback = ""
+        if (every) entries = []
+        every = false
         target = 0
         selected = ""
         query = ""
         rows = []
         if (root.expanded) {
+            editing = ""
             phone()
             refresh()
             Qt.callLater(root.focusList)
-        }
+        } else refresh()
+    }
+    function changeWorkspace(action, key, name) {
+        if (busy) return
+        busy = true
+        desk.act("workspaces", action, {id: key, name: name || ""}, result => {
+            root.busy = false
+            root.editing = ""
+            if (!result.ok) {
+                root.expanded = true
+                root.feedback = result.message
+            }
+            root.refresh()
+        })
     }
     component Glyph: K.Icon {
         property string name
@@ -191,28 +269,140 @@ PlasmoidItem {
     }
     compactRepresentation: PC.ToolButton {
         id: island
-        // 13 before the name, 12 between the parts and 11 after the dot, as in 4.1.
+        activeFocusOnTab: true
+        readonly property bool naming: root.editing !== ""
+        readonly property bool flashing: !naming && !!root.copied
         leftPadding: 13
-        rightPadding: 11
+        rightPadding: naming ? 6 : 11
         topPadding: 0
         bottomPadding: 0
         implicitWidth: line.implicitWidth + leftPadding + rightPadding
+        Layout.minimumWidth: implicitWidth
         Layout.preferredWidth: implicitWidth
+        onImplicitWidthChanged: checkFit.restart()
         Layout.preferredHeight: Math.min(30, Math.round(24 * desk.scale))
-        Accessible.name: root.workspace + ", " + countLabel.text
-        onClicked: root.expanded = !root.expanded
+        Accessible.name: root.workspace + (countLabel.visible ? ", " + countLabel.text : "")
+        onClicked: if (!naming) root.expanded = !root.expanded
+        Keys.onMenuPressed: places.openList()
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.RightButton
+            onPressed: places.openList()
+        }
+        WorkspaceMenu {
+            id: places
+            visualParent: island
+            bridge: desk
+            onOpening: { root.expanded = false; root.editing = ""; root.copied = "" }
+            onChoose: (action, key, name) => {
+                if (action === "new" || action === "name") root.nameWorkspace(action, key, name)
+                else root.changeWorkspace(action, key, "")
+            }
+        }
+        Connections {
+            target: root
+            function onNameWorkspace(action, key, name) {
+                root.editingId = key
+                root.editing = action
+                editor.text = name
+                Qt.callLater(function() {
+                    namingHint.requestActivate()
+                    helpLine.forceActiveFocus()
+                    editor.selectAll()
+                })
+            }
+        }
+        // Panel windows reject keyboard focus. Let the naming hint take focus
+        // and send the edit keys to the field in the panel.
+        PlasmaCore.Dialog {
+            id: namingHint
+            visualParent: island
+            location: PlasmaCore.Types.TopEdge
+            type: PlasmaCore.Dialog.PopupMenu
+            hideOnWindowDeactivate: true
+            backgroundHints: PlasmaCore.Dialog.NoBackground
+            visible: island.naming
+            onVisibleChanged: if (!visible && !root.busy) root.editing = ""
+            mainItem: Item {
+                id: helpLine
+                width: hintText.implicitWidth + 16
+                height: hintText.implicitHeight + 14
+                Keys.forwardTo: [editor]
+                Rectangle {
+                    anchors.fill: parent
+                    anchors.topMargin: 6
+                    color: desk.palette.surfaceMenu || desk.raised
+                    radius: 6
+                    Text {
+                        id: hintText
+                        anchors.centerIn: parent
+                        text: "Up to 24 letters. Escape leaves it as it was."
+                        font.family: "Geist"
+                        font.pixelSize: Math.round(12 * desk.scale)
+                        color: desk.ink
+                    }
+                }
+            }
+        }
         background: Rectangle {
             height: Math.min(30, Math.round(24 * desk.scale))
             anchors.verticalCenter: parent.verticalCenter
             radius: height / 2
-            color: island.visualFocus || island.hovered || root.expanded ? "#1d2126" : "#060708"
+            color: root.expanded || places.visible ? "#1d2126" : "#060708"
+            Rectangle {
+                visible: island.activeFocus && !island.naming
+                x: 14
+                width: parent.width - 28
+                height: 2
+                y: parent.height - 3
+                color: desk.accent
+            }
         }
         contentItem: RowLayout {
             id: line
-            spacing: 12
+            spacing: island.naming ? 8 : 12
+            TextInput {
+                id: editor
+                visible: island.naming
+                Layout.preferredWidth: Math.min(200, Math.max(74, implicitWidth + 4))
+                maximumLength: 24
+                cursorVisible: island.naming
+                persistentSelection: true
+                clip: true
+                color: root.ink
+                font.family: "Geist"
+                font.pixelSize: Math.round(12 * desk.scale)
+                selectionColor: desk.accent
+                selectedTextColor: desk.onAccent
+                Accessible.name: "Workspace name"
+                onAccepted: if (text.trim()) root.changeWorkspace(root.editing, root.editingId, text.trim())
+                Keys.onEscapePressed: root.editing = ""
+            }
+            C.AbstractButton {
+                visible: island.naming
+                focusPolicy: Qt.NoFocus
+                enabled: !!editor.text.trim()
+                background: Rectangle { radius: 6; color: root.chosen }
+                leftPadding: 6
+                rightPadding: 6
+                topPadding: 2
+                bottomPadding: 2
+                Accessible.name: "Save workspace name"
+                contentItem: Text {
+                    text: "Enter"
+                    color: root.muted
+                    font.family: "Geist Mono"
+                    font.pixelSize: Math.round(11 * desk.scale)
+                }
+                onClicked: editor.accepted()
+            }
+            Glyph { visible: island.flashing; name: "check"; color: desk.palette.stateOk || desk.ok }
             PC.Label {
-                Layout.maximumWidth: 140
-                text: root.workspace
+                visible: !island.naming
+                Layout.minimumWidth: 0
+                Layout.fillWidth: true
+                Layout.maximumWidth: desk.showXray ? 140 : 105
+                text: island.flashing ? "Copied" : root.workspace
                 textFormat: Text.PlainText
                 color: root.ink
                 font.family: "Geist"
@@ -222,26 +412,37 @@ PlasmoidItem {
             }
             PC.Label {
                 id: countLabel
-                visible: root.total > 0
-                text: !desk.showXray ? String(root.total) : root.total === 1 ? "1 clip" : root.total + " clips"
-                color: "#9aa3ad"
+                visible: !island.naming && (island.flashing || root.offline || root.total > 0)
+                Layout.maximumWidth: island.flashing ? 112 : implicitWidth
+                text: island.flashing ? root.copied : root.offline ? "clips off"
+                      : !desk.showXray ? String(root.total) : root.total === 1 ? "1 clip" : root.total + " clips"
+                textFormat: Text.PlainText
+                elide: Text.ElideRight
+                color: root.muted
                 font.family: "Geist Mono"
                 font.pixelSize: Math.round(11 * desk.scale)
             }
-            Rectangle { implicitHeight: 6; implicitWidth: 6; radius: 3; color: desk.accent }
+            Rectangle {
+                visible: root.linked && !island.flashing && !island.naming
+                implicitHeight: 6
+                implicitWidth: 6
+                radius: 3
+                color: desk.palette.accentLive || desk.accent
+            }
         }
     }
-    // The panel of 4.1 without its shelf, which this version does not have: near-black, round at 14,
-    // the workspace and search on top, then the clips. Enter pastes, Delete removes, typing searches.
     fullRepresentation: Item {
         id: panel
         readonly property real scale: desk.scale
-        readonly property int shown: Math.max(1, Math.min(root.rows.length, 6))
-        Layout.preferredWidth: Math.round(460 * scale)
-        // The six-row context menu lives inside this Wayland popup, including for a single clip.
-        Layout.preferredHeight: Math.round(Math.max(218, 81 + shown * 46 + 14) * scale)
+        readonly property int shown: Math.min(root.rows.length, 6)
+        readonly property int popupWidth: Math.round(480 * scale)
+        readonly property int popupHeight: Math.round(Math.max(actionsMenu.visible ? 218 : 158, 80 + shown * 46) * scale)
+        Layout.preferredWidth: popupWidth - padLeft - padRight
+        Layout.preferredHeight: popupHeight - padTop - padBottom
         Layout.minimumWidth: Layout.preferredWidth
         Layout.minimumHeight: Layout.preferredHeight
+        Layout.maximumWidth: Layout.preferredWidth
+        Layout.maximumHeight: Layout.preferredHeight
         readonly property int position: root.rows.findIndex(row => row.id === root.selected)
         readonly property var current: root.rows[position]
         property bool searching: false
@@ -282,38 +483,29 @@ PlasmoidItem {
         }
         RowLayout {
             id: header
-            x: 8
-            y: 12
-            width: parent.width - 20
-            height: 24
-            spacing: 4
-            Rectangle {
+            x: 20 - panel.padLeft
+            y: Math.round(13 * panel.scale) - panel.padTop
+            width: panel.popupWidth - 40
+            height: Math.round(24 * panel.scale)
+            spacing: 0
+            Text {
                 visible: !panel.searching
-                radius: 12
-                color: root.pill
-                implicitHeight: 24
-                implicitWidth: place.implicitWidth + 24
-                Text {
-                    id: place
-                    anchors.centerIn: parent
-                    text: root.workspace
-                    textFormat: Text.PlainText
-                    color: root.ink
-                    font.family: "Geist"
-                    font.pixelSize: Math.round(13 * panel.scale)
-                    font.weight: Font.Medium
-                }
+                Layout.fillWidth: true
+                text: root.workspace
+                textFormat: Text.PlainText
+                elide: Text.ElideRight
+                color: root.ink
+                font.family: "Geist"
+                font.pixelSize: Math.round(13 * panel.scale)
+                font.weight: Font.DemiBold
             }
             Rectangle {
                 visible: panel.searching
                 Layout.fillWidth: true
-                implicitHeight: 24
-                radius: 12
-                color: root.pill
+                implicitHeight: header.height
+                color: "transparent"
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: 10
-                    anchors.rightMargin: 10
                     spacing: 8
                     Glyph { name: "magnifying-glass" }
                     TextInput {
@@ -326,7 +518,7 @@ PlasmoidItem {
                         font.pixelSize: Math.round(13 * panel.scale)
                         clip: true
                         onTextEdited: root.query = text
-                        onAccepted: root.use("paste", panel.current)
+                        onAccepted: if (expandSearch.enabled && !list.count) expandSearch.clicked(); else root.use("paste", panel.current)
                         Keys.onUpPressed: panel.move(-1)
                         Keys.onDownPressed: panel.move(1)
                         Keys.onEscapePressed: {
@@ -337,13 +529,12 @@ PlasmoidItem {
                         Text {
                             visible: !search.text
                             text: "Search copied text"
-                            color: root.faint
+                            color: root.muted
                             font: search.font
                         }
                     }
                 }
             }
-            Item { Layout.fillWidth: true; visible: !panel.searching }
             Tool {
                 text: "Search"
                 glyph: "magnifying-glass"
@@ -354,36 +545,37 @@ PlasmoidItem {
                 }
             }
             Tool {
+                visible: !panel.searching
                 text: panel.current?.pinned ? "Unpin" : "Pin"
                 glyph: "push-pin"
                 lit: !!panel.current?.pinned
                 enabled: !!panel.current && !root.busy
                 onClicked: root.use("pin", panel.current)
             }
-        }
-        RowLayout {
-            x: 12
-            y: 57
-            width: parent.width - 24
             Text {
-                Layout.fillWidth: true
-                text: "Copied"
-                textFormat: Text.PlainText
-                elide: Text.ElideRight
-                color: root.muted
-                font.family: "Geist"
-                font.pixelSize: Math.round(12 * panel.scale)
-            }
-            Text {
+                leftPadding: 5
                 text: "Super V"
                 color: root.muted
                 font.family: "Geist Mono"
                 font.pixelSize: Math.round(11 * panel.scale)
             }
         }
+        Text {
+            x: header.x
+            width: header.width
+            y: panel.popupHeight - panel.padTop - Math.round(28 * panel.scale)
+            text: root.feedback || (root.query || root.total ? "Enter pastes. Delete removes. Type to search."
+                                                            : "Clips stay on this workspace.")
+            textFormat: Text.PlainText
+            elide: Text.ElideRight
+            color: root.feedback ? desk.palette.stateWarn || desk.warning : root.muted
+            font.family: "Geist"
+            font.pixelSize: Math.round(11 * panel.scale)
+        }
         Tiger.ActionMenu {
             id: actionsMenu
             edge: 236
+            onClosed: list.forceActiveFocus()
             textScale: panel.scale
             K.Theme.inherit: false
             K.Theme.colorSet: K.Theme.Tooltip
@@ -410,10 +602,10 @@ PlasmoidItem {
         }
         ListView {
             id: list
-            x: 10
-            y: 81
-            width: parent.width - 20
-            height: parent.height - y - 14
+            x: 10 - panel.padLeft
+            y: Math.round(44 * panel.scale) - panel.padTop
+            width: panel.popupWidth - 20
+            height: panel.popupHeight - panel.padTop - y - Math.round(36 * panel.scale)
             clip: true
             spacing: 2
             model: root.rows
@@ -448,7 +640,7 @@ PlasmoidItem {
                 readonly property bool chosen: root.selected === modelData.id
                 readonly property string glyph: root.kind(modelData)
                 width: list.width
-                height: 44
+                height: Math.round(46 * panel.scale) - list.spacing
                 focusPolicy: Qt.NoFocus
                 hoverEnabled: true
                 Accessible.name: modelData.text
@@ -471,6 +663,8 @@ PlasmoidItem {
                         x: 12
                         anchors.verticalCenter: parent.verticalCenter
                         name: clip.glyph
+                        implicitWidth: 16
+                        implicitHeight: 16
                     }
                     Column {
                         x: 39
@@ -483,12 +677,13 @@ PlasmoidItem {
                             textFormat: Text.PlainText
                             elide: Text.ElideRight
                             color: root.ink
-                            font.family: clip.glyph === "terminal" || clip.glyph === "hash" ? "Geist Mono" : "Geist"
-                            font.pixelSize: Math.round(13 * panel.scale)
+                            readonly property bool mono: clip.glyph === "terminal" || clip.glyph === "hash"
+                            font.family: mono ? "Geist Mono" : "Geist"
+                            font.pixelSize: Math.round((mono ? 12 : 13) * panel.scale)
                         }
                         Text {
                             width: parent.width
-                            text: root.appName(clip.modelData.app)
+                            text: clip.modelData.other || root.appName(clip.modelData.app)
                             textFormat: Text.PlainText
                             elide: Text.ElideRight
                             color: root.muted
@@ -503,7 +698,7 @@ PlasmoidItem {
                         anchors.rightMargin: 12
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.when(clip.modelData.time)
-                        color: root.faint
+                        color: root.muted
                         font.family: "Geist Mono"
                         font.pixelSize: Math.round(11 * panel.scale)
                     }
@@ -533,16 +728,46 @@ PlasmoidItem {
                     }
                 }
             }
+        }
+        Column {
+            visible: !list.count
+            x: header.x
+            width: header.width
+            y: Math.round(65 * panel.scale) - panel.padTop
+            spacing: 3
             Text {
-                anchors.centerIn: parent
-                width: parent.width - 40
+                width: parent.width
                 horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.Wrap
-                visible: !list.count
-                text: root.query ? "No clips match" : root.message || "Nothing copied on this workspace yet"
-                color: root.muted
+                text: root.message ? "Clipboard unavailable" : root.query ? "No clips match “" + root.query + "”"
+                                                                             : "Nothing copied on this workspace yet"
+                textFormat: Text.PlainText
+                elide: Text.ElideRight
+                color: root.ink
                 font.family: "Geist"
-                font.pixelSize: Math.round(12 * panel.scale)
+                font.weight: Font.Medium
+                font.pixelSize: Math.round(13 * panel.scale)
+            }
+            C.AbstractButton {
+                id: expandSearch
+                width: parent.width
+                enabled: !!root.query && !root.message && !root.every
+                text: root.message || (root.query ? (root.every ? "Searched every workspace" : "Search every workspace")
+                                           : "Copy something and it appears here. Passwords from the Vault never do.")
+                onClicked: {
+                    root.every = true
+                    search.forceActiveFocus()
+                    root.refresh()
+                }
+                contentItem: Text {
+                    text: expandSearch.text
+                    textFormat: Text.PlainText
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.Wrap
+                    color: expandSearch.enabled ? desk.palette.accentLive || desk.accent : root.muted
+                    font.family: "Geist"
+                    font.underline: expandSearch.visualFocus || expandSearch.hovered
+                    font.pixelSize: Math.round(12 * panel.scale)
+                }
             }
         }
     }

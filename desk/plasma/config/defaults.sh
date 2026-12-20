@@ -47,6 +47,19 @@ done
 write kdeglobals General menuFont 'Geist,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
 write kdeglobals General fixed 'Geist Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
 write kdeglobals WM activeFont 'Geist,9,-1,5,500,0,0,0,0,0,0,0,0,0,0,1'
+if ! grep -q '^\[Desktops\]' "$config/kwinrc" 2>/dev/null; then
+    write kwinrc Desktops Number 1
+    write kwinrc Desktops Name_1 Home
+elif [[ $config == "${XDG_CONFIG_HOME:-$HOME/.config}" &&
+        $(kreadconfig6 --file "$config/kwinrc" --group Desktops --key Number) == 1 &&
+        -z $(kreadconfig6 --file "$config/kwinrc" --group Desktops --key Name_1) ]]; then
+    # KWin already gave the new account its first desktop before packaged first login.
+    manager=org.kde.KWin.VirtualDesktopManager
+    first=$(qdbus6 org.kde.KWin /VirtualDesktopManager "$manager.current" 2>/dev/null || true)
+    if [[ -n $first && $first == "$(kreadconfig6 --file "$config/kwinrc" --group Desktops --key Id_1)" ]]; then
+        qdbus6 org.kde.KWin /VirtualDesktopManager "$manager.setDesktopName" "$first" Home
+    fi
+fi
 decoration=org.kde.kdecoration2
 write kwinrc "$decoration" library org.kde.kwin.aurorae.v2
 write kwinrc "$decoration" theme __aurorae__svg__TigerMonsoon

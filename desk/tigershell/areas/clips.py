@@ -12,17 +12,15 @@ from ..cli import Request
 from ..controls import ControlError
 from ..portal import _call, require_unlocked
 from ..typing import public_types
-from . import front
+from . import front, workspaces
 
 _KLIPPER = ("org.kde.klipper", "/klipper", "org.kde.klipper.klipper")
-_KWIN = ("org.kde.KWin", "/VirtualDesktopManager", "org.kde.KWin.VirtualDesktopManager")
-_PROPERTIES = "org.freedesktop.DBus.Properties"
 _FILE = paths.STATE / "clips.json"
 _lock = asyncio.Lock()
 _dirty = asyncio.Event()
 _host = None
 _meta = None
-_last = []
+_last = None
 _sequence = 0
 _processed = 0
 
@@ -35,15 +33,6 @@ def bind(host):
 def _identity(text):
     # Klipper's text UUID, used only for matching a row in its QML model.
     return sha1(text.encode("utf-8"), usedforsecurity=False).hexdigest()
-
-
-async def _desktop():
-    props, = await _call(_host.bus, *_KWIN[:2], _PROPERTIES, "GetAll", "s", [_KWIN[2]])
-    current = props["current"].value
-    for position, identity, title in props["desktops"].value:
-        if identity == current:
-            return identity, title or f"Desktop {position + 1}"
-    raise ControlError("The workspace changed. Open the clipboard again.", 1)
 
 
 def _load():
@@ -65,11 +54,30 @@ async def _save(data):
         _meta = data
 
 
-async def _read():
+async def counts():
+    async with _lock:
+        result = {}
+        for entry in (_meta or {}).values():
+            key = entry["desktop"]
+            result[key] = result.get(key, 0) + 1
+        return result
+
+
+async def move_workspace(key, target):
+    async with _lock:
+        data = _meta if _meta is not None else await asyncio.to_thread(_load)
+        await _save({k: ({**entry, "desktop": target["id"], "name": target["name"]}
+                         if entry["desktop"] == key else entry) for k, entry in data.items()})
+
+
+async def _read(every=False):
     global _meta, _last, _processed
     if _meta is None:
         _meta = await asyncio.to_thread(_load)
-    desktop, name = await _desktop()
+    places = await workspaces.desktops(_host.bus)
+    names = {row["id"]: row["name"] for row in places}
+    desktop = next(row["id"] for row in places if row["current"])
+    name = names[desktop]
     sequence = _sequence
     result = {"workspace": name, "clips": [], "target": front.behind_panel().get("pid", 0)}
     # Klipper excludes x-kde-passwordManagerHint=secret. Suppress the whole
@@ -78,9 +86,13 @@ async def _read():
         await public_types()
     except ControlError as error:
         _processed = sequence
-        result["message"] = str(error)
-        return result
-    menu, = await _call(_host.bus, *_KLIPPER, "getClipboardHistoryMenu")
+        if str(error).rstrip(".") != "Nothing is copied":
+            result["message"] = str(error)
+            return result
+    try:
+        menu, = await _call(_host.bus, *_KLIPPER, "getClipboardHistoryMenu")
+    except (ControlError, TimeoutError):
+        return {**result, "offline": True, "message": "Start Clipboard in Plasma’s system tray and try again."}
     ids = [_identity(text) if text else "" for text in menu]
     del menu
     if sequence != _sequence:
@@ -93,40 +105,48 @@ async def _read():
         if not key or key in data:
             continue
         entry = _meta.get(key)
-        if index == 0 and moved and sequence != _processed and not _host.typing.lock.locked():
+        if (index == 0 and moved and sequence != _processed and not _host.typing.lock.locked()
+                and (not entry or (_last and key not in _last))):
             entry = {"desktop": desktop, "name": name, "pinned": bool(entry and entry["pinned"]),
                      "time": int(time.time()), "app": front.behind_panel().get("resourceClass", "")[:256]}
         if not entry:
             # Older unknown entries have no verified workspace or private-offer check.
             continue
-        if entry["desktop"] == desktop:
-            entry = {**entry, "name": name}
+        if entry["desktop"] in names:
+            entry = {**entry, "name": names[entry["desktop"]]}
+        if entry["desktop"] == desktop or (every and entry["desktop"] in names):
             result["clips"].append({"id": key, "pinned": entry["pinned"], "index": index,
+                                    "workspace": entry["name"], "here": entry["desktop"] == desktop,
                                     "time": entry.get("time", 0), "app": entry.get("app", "")})
         data[key] = entry
-    await _save(data)
+    # Klipper can publish an empty model before restoring its on-disk history.
+    if ids or _last:
+        await _save(data)
     _last = ids
     _processed = sequence
     result["clips"].sort(key=lambda clip: not clip["pinned"])
     return result
 
 
-async def state():
+async def state(every=False):
     async with _lock:
         try:
-            return await _read()
+            return await _read(every=every)
         except (OSError, ValueError, KeyError, TimeoutError) as error:
             raise ControlError("Check clipboard history and workspace access in Plasma.", 4) from error
 
 
 async def act(action, args):
+    if action == "search":
+        await require_unlocked(_host.bus)
+        return await state(every=True)
     key = args.get("id")
     if action not in ("pin", "copy", "paste", "put", "send") or not isinstance(key, str):
         raise ControlError("Select a clip first.")
     await require_unlocked(_host.bus)
     async with _lock:
         try:
-            data = await _read()
+            data = await _read(every=args.get("every") is True)
             clip = next((c for c in data["clips"] if c["id"] == key), None)
             if not clip:
                 raise ControlError(data.get("message", "The clip moved. Choose it again."), 1)
@@ -165,7 +185,7 @@ async def watch():
     bus = _host.bus
     rules = [
         f"type='signal',sender='{name}',path='{path}',interface='{iface}'"
-        for name, path, iface in (_KLIPPER, _KWIN)
+        for name, path, iface in (_KLIPPER, workspaces.KWIN)
     ]
     rules.append("type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',"
                  "member='NameOwnerChanged',arg0='org.kde.klipper'")
@@ -176,7 +196,7 @@ async def watch():
             return
         if message.interface == _KLIPPER[2] and message.member == "clipboardHistoryUpdated":
             _sequence += 1
-        elif message.interface == _KWIN[2] and message.member in (
+        elif message.interface == workspaces.KWIN[2] and message.member in (
                 "currentChanged", "desktopDataChanged", "desktopCreated", "desktopRemoved"):
             pass
         elif message.member == "NameOwnerChanged" and message.body[:1] == [_KLIPPER[0]]:
@@ -202,6 +222,7 @@ async def watch():
             except ControlError:
                 pass  # Klipper may start after the desk or restart with Plasma.
             _host.Changed("clips")
+            _host.Changed("workspaces")
     finally:
         bus.remove_message_handler(changed)
         if bus.connected:

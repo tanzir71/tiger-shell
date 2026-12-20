@@ -404,7 +404,8 @@ Names fixed in advance for M10 to M12, so that items can be built in any order. 
 | M11-01 | `desk ui toggle shortcut`, `Act("cheats", "press", {target, id})` | Presses the keys of a listed row in the window `target`. Refused with a sentence when that window is no longer in front |
 | M11-02 | `~/.local/share/tigershell/shortcuts.json` | `{line: {place, opens, wait, press}, <app>: {enabled, keys: [{title, keys \| text \| open}]}}`. Only what the person changed |
 | M11-03 | `State("cheats")` | `known` is true for any command with a tldr page, a line in `tools.json` or a manual page |
-| M11-09 | Area `workspaces` | `State("workspaces")` gives `[{id, name, current, clips}]`. `Act("workspaces", "new" \| "name" \| "remove" \| "go", {id, name})` |
+| M11-09 | Area `workspaces` | `State("workspaces")` gives `[{id, name, current, clips}]`. `Act("workspaces", "new" \| "name" \| "remove" \| "go", {id, name})` uses KWin IDs and names up to 24 characters. Loadout `[workspaces]` takes `names` in order, keeping extra desktops. |
+| M11-09 | Clipboard search | `State("clips")` adds `offline` if Klipper is unavailable. `Act("clips", "search", {})` returns metadata across workspaces with `here` and `workspace`. Only this explicit search may pass `every: true` for clip actions. |
 | M11-12 to M11-14 | Widgets | `clock`, `network`, `bluetooth`, `power`, beside `island`, `xray`, `stick`, `control` |
 | M11-16 | Look-and-feel package | `io.github.tanzir71.tigershell.desktop`: the pill, the screen chooser and the lock screen. Falls back to Breeze for the rest |
 | M11-16 | Window switcher | `io.github.tanzir71.tigershell.switcher` |

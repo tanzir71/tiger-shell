@@ -178,7 +178,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-06 Files and Terminal | Built | Files opens with simpler Places, and Terminal marks finished tabs, shows errors and keeps recipe lines editable. |
 | M11-07 Other apps | Built | Firefox uses the desk title bar and tab colours. Firefox and Kate now share KDE’s file chooser. |
 | M11-08 The bar | Built | The bar keeps the active app’s name in view and shows when the screen is being recorded or the stick is nearly full. |
-| M11-09 The island, the clipboard and workspaces | Planned |  |
+| M11-09 The island, the clipboard and workspaces | Building now |  |
 | M11-10 The dock | Planned |  |
 | M11-11 The control centre | Planned |  |
 | M11-12 The clock | Planned |  |

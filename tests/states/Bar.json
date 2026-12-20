@@ -1,5 +1,8 @@
 {
  "Bar.clear": {},
+ "Bar.offline": {"answers": {"State clips": {"workspace": "Home lab", "offline": true,
+    "message": "Start Clipboard in Plasma’s system tray and try again.", "clips": []}}},
+ "Bar.moved": {"answers": {"Act clips pin": {"ok": false, "message": "That clip moved. Choose it again."}}},
  "Bar.11": {"answers": {"Act panel indicators": {"listening": "USB adapter"}}},
  "Bar.12": {"answers": {"State networks": {"vpns": [{"active": true, "name": "Work"}]}}},
  "Bar.14": {"answers": {"State phone": {"devices": [{"paired": true, "reachable": true, "links": ["bluetooth"], "name": "Tanzir’s phone"}]}}},

@@ -19,7 +19,7 @@ async def state():
 
 
 def changed(host):
-    for area in ("look", "controls", "panel", "learn", "tools", "arrivals", "xray"):
+    for area in ("look", "controls", "panel", "learn", "tools", "arrivals", "xray", "workspaces", "clips"):
         host.Changed(area)
 
 

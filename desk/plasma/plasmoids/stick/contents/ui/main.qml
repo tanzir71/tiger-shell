@@ -52,6 +52,8 @@ PlasmoidItem {
         }
     }
     onCompactChanged: Qt.callLater(sizeBar)
+    // Restore the full menu for the next app if the previous one ran out of space.
+    onFrontChanged: Qt.callLater(sizeBar)
     Connections {
         target: desk
         function onBarSpaceChanged() { Qt.callLater(root.sizeBar) }
