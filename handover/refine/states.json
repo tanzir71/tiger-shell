@@ -2471,10 +2471,10 @@
    "title": "Leave no trace",
    "sheet": "Popups from the bar: Waiting, failing, and the start modes",
    "note": "The stick card says it in one line. Save and eject becomes Shut down.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Temporary session, eye icon, shutdown warning and two sliders in order. Seven colour points agree. Qt rounds the two lines up a pixel.",
    "by": "codex",
-   "at": "2026-12-20T20:39Z",
+   "at": "2026-12-20T20:40Z",
    "compared": "2026-12-20T20:39Z",
    "points": [
     7,
