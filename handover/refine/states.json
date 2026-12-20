@@ -1804,13 +1804,16 @@
    "title": "Name on hover",
    "sheet": "The dock: The whole dock",
    "note": "12 px label, 24 high, corner 6, 8 px above the dock. It appears at once and never fades.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Eleven pins with 24 px Wireshark hover name and running dots. Native panel handle and wallpaper crop.",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R3/R3.1.jpg",
    "picture": "handover/design/refine/R3/R3.1.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -1834,9 +1837,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R3/R3.2.jpg",
    "picture": "handover/design/refine/R3/R3.2.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -1860,9 +1866,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R3/R3.3.jpg",
    "picture": "handover/design/refine/R3/R3.3.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -1886,9 +1895,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R3/R3.4.jpg",
    "picture": "handover/design/refine/R3/R3.4.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -1912,9 +1924,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R3/R3.5.jpg",
    "picture": "handover/design/refine/R3/R3.5.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -1938,9 +1953,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R3/R3.6.jpg",
    "picture": "handover/design/refine/R3/R3.6.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -1964,9 +1982,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R3/R3.7.jpg",
    "picture": "handover/design/refine/R3/R3.7.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -1990,9 +2011,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R3/R3.8.jpg",
    "picture": "handover/design/refine/R3/R3.8.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -2016,9 +2040,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R3/R3.9.jpg",
    "picture": "handover/design/refine/R3/R3.9.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -2042,9 +2069,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R3/R3.10.jpg",
    "picture": "handover/design/refine/R3/R3.10.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -2068,9 +2098,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R3/R3.11.jpg",
    "picture": "handover/design/refine/R3/R3.11.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -2094,9 +2127,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    0,
+    1
+   ],
+   "ours": "tests/parity/refine/R3/R3.12.jpg",
    "picture": "handover/design/refine/R3/R3.12.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -2120,9 +2156,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R3/R3.13.jpg",
    "picture": "handover/design/refine/R3/R3.13.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -2146,9 +2185,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R3/R3.14.jpg",
    "picture": "handover/design/refine/R3/R3.14.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -2172,9 +2214,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R3/R3.15.jpg",
    "picture": "handover/design/refine/R3/R3.15.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -2198,9 +2243,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R3/R3.16.jpg",
    "picture": "handover/design/refine/R3/R3.16.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -2224,9 +2272,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R3/R3.17.jpg",
    "picture": "handover/design/refine/R3/R3.17.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -2250,9 +2301,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R3/R3.18.jpg",
    "picture": "handover/design/refine/R3/R3.18.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
@@ -2276,9 +2330,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T20:21Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T20:21Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R3/R3.19.jpg",
    "picture": "handover/design/refine/R3/R3.19.jpg",
    "numbers": "handover/design/refine/R3-the-dock.txt",
    "size": [
