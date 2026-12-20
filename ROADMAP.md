@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 78 of 117 built
+## The desk: 79 of 117 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -164,7 +164,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-15 Before you leave | Built | Check what is still recording, copying or sending before you leave. You can wait for it to finish or stay at the desk. |
 | M10-16 Admin prompts that name their job | Paused | Nine installed Polkit actions verified with pkaction. Four Watch requests in a simulated 30 minutes used one helper, ended on EOF and refused a changed scope. Live auth needs a signed-in logind session. R5.12–16 compared with KDE 6.7.4 QuickAuthDialog.qml rendered read-only. policykitlistener.cpp ignores the policy icon. The agent supplies the lock icon, its own buttons and failure handling. R5.17 and F25 still need live verification. |
 
-### M11 Refine the desk (6 of 17)
+### M11 Refine the desk (7 of 17)
 
 Shortcut presses keys again, and every part of the desk has its quiet states.
 
@@ -178,7 +178,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-06 Files and Terminal | Built | Files opens with simpler Places, and Terminal marks finished tabs, shows errors and keeps recipe lines editable. |
 | M11-07 Other apps | Built | Firefox uses the desk title bar and tab colours. Firefox and Kate now share KDE’s file chooser. |
 | M11-08 The bar | Built | The bar keeps the active app’s name in view and shows when the screen is being recorded or the stick is nearly full. |
-| M11-09 The island, the clipboard and workspaces | Building now |  |
+| M11-09 The island, the clipboard and workspaces | Built | Right-click the middle of the bar to name a workspace. Super V finds its clips, even after you sign in again. |
 | M11-10 The dock | Planned |  |
 | M11-11 The control centre | Planned |  |
 | M11-12 The clock | Planned |  |

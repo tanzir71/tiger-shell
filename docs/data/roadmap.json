@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T19:43Z",
+ "updated": "2026-12-20T20:00Z",
  "milestones": [
   {
    "id": "M0",
@@ -1254,10 +1254,10 @@
      "summary": "Name your workspaces. Each one keeps its own clips.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Right-click the middle of the bar to name a workspace. Super V finds its clips, even after you sign in again.",
      "started": "2026-12-20T19:43Z",
-     "finished": "",
+     "finished": "2026-12-20T20:00Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T20:00Z",
+   "id": "M11-09",
+   "state": "done",
+   "text": "Right-click the middle of the bar to name a workspace. Super V finds its clips, even after you sign in again.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T19:43Z",
    "id": "M11-08",
@@ -2228,13 +2235,6 @@
    "id": "M7-06",
    "state": "done",
    "text": "See new devices on a network you own, recognise private addresses and save a name for each device in Watch",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T16:43Z",
-   "id": "M7-05",
-   "state": "done",
-   "text": "Lock, change themes, arrange windows or ring the desk from your phone, and approve screenshot requests on the desk",
    "by": "codex"
   }
  ]
