@@ -100,6 +100,7 @@ for widget in plasma/plasmoids/*; do
     copy_tree "$widget" "/usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.${widget##*/}"
 done
 install -D -m 0644 apps/*.desktop -t /usr/share/applications
+install -Dm0644 plasma/menus/tiger-file.desktop -t /usr/share/kio/servicemenus
 install -D -m 0644 apps/kglobalaccel/*.desktop -t /usr/share/kglobalaccel
 install -D -m 0644 fonts/*.ttf -t /usr/share/fonts/truetype/tigershell
 install -D -m 0644 ../docs/assets/brand/tiger-shell.svg /usr/share/icons/hicolor/scalable/apps/tiger-shell.svg

@@ -1,7 +1,7 @@
 """Asynchronous Qt bridge to the desk on the session bus."""
 import json
 
-from PySide6.QtCore import QObject, Property, Signal, Slot, SLOT, QProcess, QTimer
+from PySide6.QtCore import QObject, Property, Signal, Slot, SLOT, QProcess, QTimer, QUrl
 from PySide6.QtDBus import QDBusConnection, QDBusMessage, QDBusPendingCallWatcher, QDBusServiceWatcher
 from PySide6.QtGui import QGuiApplication
 
@@ -117,6 +117,10 @@ class DeskBus(QObject):
     @Slot(str)
     def copy(self, text):
         QGuiApplication.clipboard().setText(text)
+
+    @Slot(QUrl, result=str)
+    def localPath(self, url):
+        return url.toLocalFile() if url.isLocalFile() and not url.host() else ""
 
     @Slot(result=str)
     def firstLogin(self):

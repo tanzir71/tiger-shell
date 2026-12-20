@@ -62,6 +62,8 @@ write dolphinrc DetailsMode ExpandableFolders false
 write dolphinrc General ShowStatusBar Disabled
 write dolphinrc General GlobalViewProps true
 write dolphinrc General ShowSelectionToggle false
+# X-ray can resolve a folder from Dolphin's caption only when it is a full local path.
+write dolphinrc General ShowFullPathInTitlebar true
 views="$home/.local/share/dolphin/view_properties/global/.directory"
 install -d "$(dirname "$views")"
 for pair in Version=4 ViewMode=1 PreviewsShown=false \

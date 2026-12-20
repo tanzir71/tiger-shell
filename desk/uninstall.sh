@@ -53,6 +53,7 @@ rm -f -- /usr/share/plasma/tigershell/Desk.qml
 rm -rf -- /usr/share/fonts/truetype/tigershell
 rm -f -- /usr/share/applications/io.github.tanzir71.tigershell.{toolbox,watch,ingle,slate,vault,phone}.desktop
 rm -f -- /usr/share/applications/io.github.tanzir71.tigershell{,.ui}.desktop
+rm -f -- /usr/share/kio/servicemenus/tiger-file.desktop
 rm -f -- /usr/share/kglobalaccel/io.github.tanzir71.tigershell.{launcher,clips,cheats,control,phone,capture}.desktop
 rm -f -- /usr/share/icons/hicolor/scalable/apps/tiger-shell.svg
 rm -rf -- /usr/share/icons/TigerShell{,-Light}

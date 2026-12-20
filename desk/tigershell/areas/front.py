@@ -6,11 +6,29 @@ from ..controls import ControlError
 
 _recent = deque(maxlen=10)
 _activation = asyncio.Event()
+_files = {}
 _PANELS = {"", "plasmashell", "org.kde.plasmashell", "tiger shell", "io.github.tanzir71.tigershell.ui"}
 
 
 def behind_panel():
     return next((w for w in _recent if w["resourceClass"].casefold() not in _PANELS), {})
+
+
+def for_commands():
+    """Look through panels but stop at the wallpaper. Never use a PID as a window id."""
+    for w in _recent:
+        if w.get("desktop"):
+            break
+        if not w.get("panel") and w["resourceClass"].casefold() not in _PANELS:
+            return w, _files.get(w.get("window"), "")
+    return {}, ""
+
+
+def choose_file(path):
+    window = for_commands()[0].get("window")
+    if not window:
+        raise ControlError("Open a window in Files and choose a file there.", 1)
+    _files[window] = path
 
 
 async def return_to(pid):
@@ -44,13 +62,26 @@ def state():
 
 
 def act(action, args):
+    key = args.get("window", "")
+    if not isinstance(key, str) or len(key) > 80:
+        raise ControlError("Expected a window id.")
+    if action == "closed" and key:
+        _files.pop(key, None)
+        for old in list(_recent):
+            if old.get("window") == key:
+                _recent.remove(old)
+        _activation.set()
+        return {"ok": True, "message": "Updated"}
     name, title, pid = (args.get(k) for k in ("resourceClass", "title", "pid"))
     if (action != "changed" or not isinstance(name, str) or not isinstance(title, str)
             or type(pid) is not int or pid < 0):
         raise ControlError("Expected a window name, title and process number.")
     window = {"resourceClass": name[:256], "title": title[:512], "pid": pid}
+    if key:
+        window.update(window=key, desktop=args.get("desktop") is True, panel=args.get("panel") is True)
     if not _recent or window != _recent[0]:
-        if _recent and _recent[0]["pid"] == pid and _recent[0]["resourceClass"] == name:
+        if (_recent and _recent[0]["pid"] == pid and _recent[0]["resourceClass"] == name
+                and _recent[0].get("window", "") == key):
             _recent.popleft()
         _recent.appendleft(window)
         _activation.set()
@@ -63,3 +94,4 @@ async def watch():
         await asyncio.Future()
     finally:
         _recent.clear()
+        _files.clear()

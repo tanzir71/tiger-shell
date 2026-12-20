@@ -6,6 +6,7 @@ Windows.Window {
     id: root
     property bool interactive: true
     property bool escapeCloses: true
+    property bool showDownCard: true
     // QuestionWindow.qml holds only its question, so nothing needs covering.
     property bool covers: true
     property int edge: LayerShell.Window.AnchorTop | LayerShell.Window.AnchorRight
@@ -77,7 +78,7 @@ Windows.Window {
     Rectangle {
         anchors.fill: parent
         z: 1000
-        visible: Theme.serviceDown
+        visible: root.showDownCard && Theme.serviceDown
         color: root.fill
         radius: root.corner
         MouseArea {

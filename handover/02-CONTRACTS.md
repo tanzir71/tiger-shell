@@ -82,6 +82,7 @@ desk setup [--undo]            turn the desk on for this user, or go back to sto
 desk app toolbox|watch|ingle|slate|vault|phone
 desk ui toggle launcher|toolbox|cheats|control|capture|phone|connections|look|arrivals|watch|stick|clips|welcome
 desk xray [on|off]
+desk xray file PATH
 desk capture area|window|screen|record|text
 ```
 
@@ -134,7 +135,7 @@ Each installed module under `tigershell.areas` exports `state()`, `act(action, a
 
 The Qt host creates each window once in `desk/ui/main.qml`. In a window use `import "kit" as Kit`, `Kit.Theme.call(method, args, callback)` or `Kit.Theme.act(area, action, args, callback)`. The `desk` context object exposes `changed(area)`, `showWindow(name)`, `notice(record)` and `copy(text)`. `Kit.Icon` takes a `name` from `icons/ui/` without its suffix. `Kit.Command` takes a `line` and only copies it.
 
-`State("xray")` returns `enabled`, `text` (`on` or `off`), `app` and `rows` (title, command, explain, reads, changes). `Act("xray", "show", {})` reads the session switch. Use `Set("xray", "on" | "off")` for a change with undo. `Xray.qml` follows `Changed("xray")` and `Changed("front")`. The files in `registry/xray/` are previews only. `{file}` becomes `FILE`; `{folder}` becomes a shell-quoted local path when Dolphin shows it, or `FOLDER`.
+`State("xray")` returns `enabled`, `text` (`on` or `off`), `app`, `name`, `apps`, `window`, `file`, `why` and `rows` (title, command, preview, disabled reason, explain, reads, changes). `Act("xray", "show", {})` reads the session switch. Use `Set("xray", "on" | "off")` for a change with undo. `Xray.qml` follows `Changed("xray")` and `Changed("front")`. `Act("xray", "file", {path})` selects one absolute local file and opens the panel. KWin sends its internal id as `window` and the desktop flag as `desktop` on `front.changed`, then `front.closed` with the window id to forget its selection. The preview uses a short name. Copy and Put use the full, shell-quoted path. Neither executes it.
 
 `await host.notice(area, title, text, actions)` returns a notice id. `Notice` carries `{id, area, title, text, actions: [{id, title}]}`. Either notification surface can answer once with `Act("notice", id, {"action": choice})`. The originating area receives `act("notice", {"id": id, "action": choice})`.
 
@@ -352,7 +353,7 @@ Names fixed in advance for M10 to M12, so that items can be built in any order. 
 |---|---|---|
 | All | `handover/refine/states.json` | `states`: `{id, item, title, sheet, note, status, said, by, at, compared, points, ours, picture, numbers, size, part}`. `checks`: `{id, item, from, title, want, have, where, prove, status, said, by, at}`. Status is `todo`, `built`, `seen` or `skip`. Only `state.py` and `compare.py` write it |
 | M10-01 | `TIGER_STATES` | Path of a file in `tests/states/`. The QML bridge then answers from the file and never reaches the bus. Ignored unless `/.dockerenv` exists |
-| M10-04 | `desk xray file PATH`, `Act("xray", "file", {path})` | Sets `{file}` for the window in front, until it closes. `State("xray")` adds `file` and `why` (`no-list`, `nothing-in-front`, empty) |
+| M10-04 | `desk xray file PATH`, `Act("xray", "file", {path})` | Sets `{file}` for the window in front, until it closes. `front.changed` includes `panel` for unnamed overlays. `State("xray")` adds `file` and `why` (`no-list`, `nothing-in-front`, empty) |
 | M10-07 | `docs/data/tool-examples.json` | `{id: [template, what, limit, {token: words}]}`. The fourth part is optional and is read before `_WORDS` |
 | M10-08 | `asks` in `docs/data/tools.json` | `[{say, job, tools: [id, ...]}]`, best tool first. Used by the Toolbox, the launcher and the website |
 | M10-09 | `Put` with a half-typed line | `{ok: false, message, busy: true}`. The line is left alone |

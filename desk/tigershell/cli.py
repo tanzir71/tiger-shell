@@ -35,6 +35,7 @@ HELP = """desk — control Tiger Shell from the terminal
   app NAME                     Open a pinned Tiger Shell app
   ui toggle WINDOW             Open or close a panel
   xray [on|off]                Read the switch, show or hide commands
+  xray file PATH               Show commands for a file in this window
 Add --json for data. Press Tab in zsh to see choices."""
 
 
@@ -100,6 +101,8 @@ def parse(words: list[str]) -> Request:
         if args[1] not in WINDOWS:
             raise ControlError("Choose a window: " + ", ".join(WINDOWS) + ".")
         return Request("Toggle", (args[1],), WINDOWS[args[1]])
+    if cmd == "xray" and count == 2 and args[0] == "file" and args[1]:
+        return act("xray", "file", 4, path=str(Path(args[1]).expanduser().absolute()))
     if cmd == "xray" and (not args or args in (["on"], ["off"])):
         return act("xray", args[0] if args else "show", 4)
     raise ControlError(f"Check the arguments for desk {cmd}. Run desk for help.")

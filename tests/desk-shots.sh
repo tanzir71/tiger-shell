@@ -12,6 +12,7 @@ test -f /.dockerenv
 cd /src/desk
 if (( EUID == 0 )); then
     install -Dm0644 apps/*.desktop -t /usr/share/applications
+    install -Dm0644 plasma/menus/tiger-file.desktop -t /usr/share/kio/servicemenus
     install -Dm0644 apps/kglobalaccel/*.desktop -t /usr/share/kglobalaccel
     printf '%s\n' '#!/bin/bash' 'cd /src/desk' 'exec /usr/bin/python3 -Es -m tigershell.cli "$@"' > /usr/bin/desk
     chmod 755 /usr/bin/desk
@@ -288,8 +289,8 @@ PY
     done
     desk theme monsoon >/dev/null || echo 'theme failed monsoon'
     sleep 6
-    # 1.2: the X-ray panel open from its chip in the bar.
-    desk xray >/dev/null || echo 'xray failed'
+    # 1.2: ask for the panel. Bare "desk xray" only reads the switch for the control registry.
+    desk xray on >/dev/null || echo 'xray failed'
     sleep 5
     grab "$label-monsoon-xray-open"
     DISPLAY=:99 xdotool key Escape 2>/dev/null || true

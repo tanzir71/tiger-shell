@@ -33,7 +33,12 @@ case $words[2] in
         *) _values 'switch' on off ;;
       esac
     fi ;;
-  xray) _values 'switch' on off ;;
+  xray)
+    if (( CURRENT == 3 )); then
+      _values 'action' on off file
+    elif [[ $words[3] == file ]]; then
+      _files
+    fi ;;
   capture) _values 'mode' area window screen record text ;;
   practice)
     if (( CURRENT == 3 )); then

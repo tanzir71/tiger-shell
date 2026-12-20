@@ -983,11 +983,11 @@
      "summary": "The tiger menu, right-click menus and dock menus.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
+     "status": "doing",
      "note": "",
-     "started": "",
+     "started": "2026-12-20T14:18Z",
      "finished": "",
-     "by": ""
+     "by": "codex"
     },
     {
      "id": "M10-04",
@@ -995,11 +995,11 @@
      "summary": "The panel follows the file you chose, and says when it can't.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
+     "status": "doing",
      "note": "",
-     "started": "",
+     "started": "2026-12-20T14:18Z",
      "finished": "",
-     "by": ""
+     "by": "codex"
     },
     {
      "id": "M10-05",

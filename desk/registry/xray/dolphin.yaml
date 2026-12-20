@@ -1,11 +1,13 @@
 - {title: New folder, command: 'mkdir -- {folder}/"New folder"', explain: Makes a folder here and stops if that name exists., reads: Folder name, changes: One new folder}
-- {title: Open in Terminal, command: "konsole --workdir {folder}", explain: Opens a terminal in this folder., reads: Folder path, changes: A new window}
-- {title: Check fingerprint, command: "sha256sum -- {file}", explain: Compare this code with the SHA256 from the publisher., reads: Whole file, changes: Nothing}
-- {title: Show hidden files, command: "ls -A -- {folder}", explain: Includes names that begin with a dot., reads: Folder entries, changes: Nothing}
+- {title: Open in Terminal, command: "cd -- {folder}", explain: Moves the terminal to this folder., reads: Folder path, changes: Current folder}
+- {title: Check fingerprint, command: "sha256sum -- {file}", explain: "Reads the file and prints a code unique to it. Check that it matches the one on the maker’s site before opening the file.", reads: Whole file, changes: Nothing}
 - {title: File type, command: "file -- {file}", explain: Checks the contents to identify the format., reads: File header, changes: Nothing}
+- {title: Strip hidden details, command: "mat2 {file}", explain: Writes a cleaned copy beside the original. Check it before sharing., reads: Whole file, changes: One new file}
+- {title: Send to phone, command: "desk phone send {file}", explain: Sends a copy of this file to your paired phone., reads: Whole file, changes: A copy on your phone}
+- {title: Rename, command: "mv -i -- {file} {folder}/NEWNAME", explain: Gives the file a new name in the same folder. Asks before it replaces anything., reads: File name, changes: one file name}
+- {title: Show hidden files, command: "ls -A -- {folder}", explain: Includes names that begin with a dot., reads: Folder entries, changes: Nothing}
 - {title: Properties, command: "stat -- {file}", explain: Prints the owner and the size and dates of the file., reads: File information, changes: Nothing}
 - {title: Folder size, command: "du -sh -- {folder}", explain: Adds up space used by the folder and its contents., reads: Folder tree, changes: Nothing}
 - {title: Free space, command: "df -h -- {folder}", explain: Shows space left on the drive holding this folder., reads: Drive usage, changes: Nothing}
 - {title: Copy a file, command: "cp -i -- {file} COPY", explain: Choose a new name for COPY. Asks before replacing a file., reads: Source file, changes: Destination file}
-- {title: Rename, command: "mv -i -- {file} NEWNAME", explain: Choose NEWNAME. Asks before replacing a file., reads: File name, changes: File name or location}
 - {title: Open a folder, command: "dolphin {folder}", explain: Shows the folder in Files., reads: Folder entries, changes: A Files window}

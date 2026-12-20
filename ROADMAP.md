@@ -149,8 +149,8 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 |---|---|---|
 | M10-01 Every state on demand, and held against its picture | Built | Any screen can now be shown in a test without a phone, a weak signal or a full stick, and held against its picture: the test images are built from one file, and the Toolbox, the menus and the shared parts are the first sheets with every state on demand. |
 | M10-02 Shared parts, drop-down lists and the question window | Built | One shape everywhere for buttons, switches, ticks, sliders, fields, rows, tips, scroll bars and key caps. New drop-down lists that filter and say why a choice is grey, one question window that stays over its own window, one look for empty lists, waits and a stopped desk service, and keys that say Super instead of Meta. |
-| M10-03 Menus | Planned |  |
-| M10-04 The X-ray panel | Planned |  |
+| M10-03 Menus | Building now |  |
+| M10-04 The X-ray panel | Building now |  |
 | M10-05 One widget theme for every program's windows | Built | Files, Terminal and Kate now share the desk’s buttons, menus and lists across all four themes. Kate opens a blank document and uses the desk’s colours for code. |
 | M10-06 What Files, Plasma and other programs ask | Planned |  |
 | M10-07 Commands for every tool | Planned |  |
