@@ -3305,10 +3305,10 @@
    "title": "No match",
    "sheet": "The launcher: When the answer is not simply there",
    "note": "Corrects a near miss, then offers two other places. It never says “try a shorter phrase”.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "All three colour points agree. Same near spelling, three rows, app icons, Enter hint and footer. The local index has two firmware matches.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z",
+   "at": "2026-12-20T18:24Z",
    "compared": "2026-12-20T18:23Z",
    "points": [
     3,
