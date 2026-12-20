@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T22:24Z",
+ "updated": "2026-12-20T22:49Z",
  "milestones": [
   {
    "id": "M0",
@@ -1369,10 +1369,10 @@
      "summary": "Two lists, one code, and what to do when nothing is found.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Find phones by Wi-Fi or Bluetooth, compare the code and choose what to share",
      "started": "2026-12-20T22:24Z",
-     "finished": "",
+     "finished": "2026-12-20T22:49Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T22:49Z",
+   "id": "M12-01",
+   "state": "done",
+   "text": "Find phones by Wi-Fi or Bluetooth, compare the code and choose what to share",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T22:24Z",
    "id": "M11-17",
@@ -2228,13 +2235,6 @@
    "id": "M1-01",
    "state": "tested",
    "text": "The opening reached first contentful paint in 0.68 to 1.09 seconds on a simulated slow phone.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:25Z",
-   "id": "M9-01",
-   "state": "done",
-   "text": "Checked 38 pages from 320 to 1920 pixels, fixed keyboard and screen reader labels, and made every chapter reachable without scripts.",
    "by": "codex"
   }
  ]

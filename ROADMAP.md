@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 87 of 117 built
+## The desk: 88 of 117 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -188,13 +188,13 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-16 Alt Tab, keys and screens | Built | Switch windows with Alt+Tab, see volume and brightness under the bar, and preview where windows will land |
 | M11-17 Arranging windows | Built | Arrange respects each app’s minimum width and leaves older windows within reach |
 
-### M12 Refine phone and start (0 of 19)
+### M12 Refine phone and start (1 of 19)
 
 The less common moments, and the last look at all of them.
 
 | Item | State | Note |
 |---|---|---|
-| M12-01 Pairing | Building now |  |
+| M12-01 Pairing | Built | Find phones by Wi-Fi or Bluetooth, compare the code and choose what to share |
 | M12-02 The phone's window | Planned |  |
 | M12-03 Arrivals | Planned |  |
 | M12-04 The private start modes keep their word | Planned |  |
