@@ -4179,10 +4179,10 @@
    "title": "Two networks at once",
    "sheet": "Recipes: Recipes that touch a network",
    "note": "Never guesses. Choosing one does not turn the other off.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Both current connections appear without preselection. Five of seven samples agree. The buttons sit closer to the question and the line stays hidden. Service tests confirm choosing one grants no permission.",
    "by": "codex",
-   "at": "2026-12-20T16:25Z",
+   "at": "2026-12-20T16:27Z",
    "compared": "2026-12-20T16:27Z",
    "points": [
     5,
