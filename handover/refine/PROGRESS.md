@@ -2,11 +2,11 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**21 of 569 finished.** 542 to do, 6 built, not checked, 21 checked, 0 left out.
+**22 of 569 finished.** 542 to do, 5 built, not checked, 22 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
-| M10-02 Shared parts, drop-down lists and the question window | 21 of 27 | R27.6-8, R27.21-23 | - |
+| M10-02 Shared parts, drop-down lists and the question window | 22 of 27 | R27.7-8, R27.21-23 | - |
 | M10-03 Menus | 0 of 26 | - | R2.1-7, R2.14-17, R22.1-8, R22.13-19 |
 | M10-04 The X-ray panel | 0 of 7 | - | R2.8-13, R2.18 |
 | M10-05 One widget theme for every program's windows | 0 of 6 | - | R18.17, R26.7, R26.12, R26.20-22 |
@@ -69,6 +69,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R27.3 The answer is being carried out** (2026-12-20, unnamed): Same: Put back says Putting back… in place after 0.2 s, Not now waits grey, and after a second the sentence becomes Putting back the dock…. The wallpaper behind differs.
 - **R27.4 It did not work** (2026-12-20, unnamed): Same window after fail(): amber warning tile, what went wrong, what is still fine, Leave it and Try again.
 - **R27.5 More to read** (2026-12-20, unnamed): Same: What changes in accent with its caret, the four facts under it, and the answers moved down with them. Closed at first; this picture shows it open. The points that disagree are on button letters.
+- **R27.6 Three answers** (2026-12-20, unnamed): Same three answers: Forget them apart on the left in red, Back and Keep at the right, Keep filled. Escape is Back (the first action), Enter is Keep.
 - **R19.10 Names on hover** (2026-12-20, unnamed): Same three tips from the new kit/Tip.qml: 24 high, corner 6, menu fill with a small shadow, Super V caps inside, two lines at most within 220. The Toolbox, recipes, learning path and command boxes use it after 400 ms. Caps sit up to 1 px apart. The bar and dock tips are Plasma's and belong to M10-03.
 - **R19.11 Scrollbars** (2026-12-20, unnamed): Same card and bar from the new kit/ScrollBar.qml: 6 wide, corner 3, 3 from the edge, no track. It shows while the list moves or under the pointer; the gallery holds it on. Every list in desk/ui uses it now, also the three scroll views.
 - **R19.12 Keys** (2026-12-20, unnamed): Same caps, 4 apart and 18 between groups, 11 px mono. kit/Key.qml now turns KDE's Meta into Super and Return into Enter, so the gallery feeds it Meta and Return. The welcome screen, the island and the manual pages say Super too. The points that disagree are on the letters.
