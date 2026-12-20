@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T20:22Z",
+ "updated": "2026-12-20T20:41Z",
  "milestones": [
   {
    "id": "M0",
@@ -1278,10 +1278,10 @@
      "summary": "What this computer doesn't have isn't shown.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Control Centre names your connections, hides missing devices and keeps power controls in reach at large text sizes.",
      "started": "2026-12-20T20:22Z",
-     "finished": "",
+     "finished": "2026-12-20T20:41Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T20:41Z",
+   "id": "M11-11",
+   "state": "done",
+   "text": "Control Centre names your connections, hides missing devices and keeps power controls in reach at large text sizes.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T20:22Z",
    "id": "M11-10",
@@ -2228,13 +2235,6 @@
    "id": "M8-02",
    "state": "done",
    "text": "Pin the Kali snapshot and add the live image recipe with every Kali tool. The ISO has not been built yet.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T16:55Z",
-   "id": "M8-01",
-   "state": "done",
-   "text": "Add the Debian package builder, signed local package source and one-time setup for new Plasma accounts",
    "by": "codex"
   }
  ]

@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 80 of 117 built
+## The desk: 81 of 117 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -164,7 +164,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-15 Before you leave | Built | Check what is still recording, copying or sending before you leave. You can wait for it to finish or stay at the desk. |
 | M10-16 Admin prompts that name their job | Paused | Nine installed Polkit actions verified with pkaction. Four Watch requests in a simulated 30 minutes used one helper, ended on EOF and refused a changed scope. Live auth needs a signed-in logind session. R5.12–16 compared with KDE 6.7.4 QuickAuthDialog.qml rendered read-only. policykitlistener.cpp ignores the policy icon. The agent supplies the lock icon, its own buttons and failure handling. R5.17 and F25 still need live verification. |
 
-### M11 Refine the desk (8 of 17)
+### M11 Refine the desk (9 of 17)
 
 Shortcut presses keys again, and every part of the desk has its quiet states.
 
@@ -180,7 +180,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-08 The bar | Built | The bar keeps the active app’s name in view and shows when the screen is being recorded or the stick is nearly full. |
 | M11-09 The island, the clipboard and workspaces | Built | Right-click the middle of the bar to name a workspace. Super V finds its clips, even after you sign in again. |
 | M11-10 The dock | Built | The dock groups windows, shows their names on hover and marks apps that need attention. |
-| M11-11 The control centre | Building now |  |
+| M11-11 The control centre | Built | Control Centre names your connections, hides missing devices and keeps power controls in reach at large text sizes. |
 | M11-12 The clock | Planned |  |
 | M11-13 Wi-Fi | Planned |  |
 | M11-14 Battery, Bluetooth and sound | Planned |  |
