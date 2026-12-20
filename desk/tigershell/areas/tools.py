@@ -36,15 +36,20 @@ def _example(tool, examples, fill):
     example = examples.get(tool["id"])
     if not example or not tool["first"] or tool["first"] != example[0]:
         return "", [], ""
-    template, purpose, limit = example
+    template, purpose, limit, *extra = example
+    words = extra[0] if extra else {}
+    if len(extra) > 1 or not isinstance(words, dict) or not all(
+            token in template.split() and isinstance(value, str) and value.strip()
+            for token, value in words.items()):
+        raise ValueError("Check the explanations for " + tool["id"])
     parts = []
     program = 1 if template.startswith("sudo ") else 0
     for index, token in enumerate(template.split()):
-        display = fill[token[1:-1]] if token.startswith("{") else token
+        display = re.sub(r"\{(\w+)\}", lambda match: fill[match[1]], token)
         if index == program:
             explanation = purpose
-        elif token == "{file}" and tool["id"] == "yara":
-            explanation = "Replace FILE with a trusted YARA rule file."
+        elif token in words:
+            explanation = words[token]
         else:
             explanation = _WORDS[token]
         parts.append([display, explanation])

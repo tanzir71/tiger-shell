@@ -1,4 +1,5 @@
 {
+  "apktool": ["apktool d {file}", "Opens an Android app package for inspection.", "Decoding creates a folder. It cannot restore the original project.", {"d": "Decode the package into files you can read.", "{file}": "Replace FILE with the path to your own APK."}],
   "autopsy": ["autopsy", "Opens the disk investigation workspace.", "Needs a copy of a disk to examine."],
   "binwalk": ["binwalk {file}", "Lists the file types it recognizes inside one file.", "A matching pattern alone does not prove a file is intact."],
   "cabextract": ["cabextract -l {file}", "Reads a Microsoft Cabinet archive.", "Only works with Cabinet archives."],
@@ -6,6 +7,7 @@
   "clamav": ["clamscan -r {folder}", "Checks files for signs of malware.", "Results depend on the virus definitions installed here."],
   "clang": ["clang --version", "Identifies the installed C and C++ compiler.", "Compiling a project may also require its libraries."],
   "cutecom": ["cutecom", "Opens a serial terminal window.", "Needs access to the device’s serial port."],
+  "cutycapt": ["cutycapt --url={url} --out=page.png", "Saves a picture of a web page as WebKit displays it.", "The local practice site must be running. Only capture sites you own or may test.", {"--url={url}": "Load the practice page on this computer.", "--out=page.png": "Save the picture as page.png in the current folder."}],
   "ewf-tools": ["ewfinfo {file}", "Displays information about an EWF evidence file.", "This summary does not verify the whole disk copy."],
   "exifprobe": ["exifprobe {file}", "Describes the internal layout of a photo.", "Shows technical detail that can take time to read."],
   "exiv2": ["exiv2 {file}", "Shows a short summary of photo tags.", "A photo editor may already have removed the details."],
@@ -29,6 +31,7 @@
   "pdfid": ["pdfid {file}", "Counts features of a PDF, including embedded scripts.", "A count alone cannot tell you whether a document is safe."],
   "php": ["php --version", "Identifies the PHP interpreter in Terminal.", "A web server may use a different version."],
   "qemu-system-x86": ["qemu-system-x86_64 --version", "Identifies the virtual PC software.", "A virtual machine shares memory with your desktop."],
+  "radare2": ["r2 {file}", "Opens a local file in the radare2 viewer.", "The first view shows bytes. You need to know the file format to interpret them."],
   "readpe": ["readpe {file}", "Lists the structure of a Windows program.", "Reading headers alone cannot establish how a program behaves."],
   "reglookup": ["reglookup {file}", "Prints settings from a Windows registry file.", "A large registry can produce many rows."],
   "rfkill": ["rfkill list", "Checks the switches that control wireless devices.", "Software cannot release a physical switch."],
@@ -37,8 +40,10 @@
   "sleuthkit": ["mmls {file}", "Shows the partition layout inside a disk copy.", "A copy of one partition may have no partition table."],
   "sqlitebrowser": ["sqlitebrowser", "Opens the SQLite database browser.", "Designed for SQLite files. Work on a copy before editing."],
   "ssdeep": ["ssdeep {file}", "Makes a fingerprint for comparing similar files.", "A high similarity score does not guarantee an exact match."],
+  "steghide": ["steghide info {file}", "Reads information about a picture or sound file.", "The capacity alone cannot tell you whether a message is present.", {"info": "Show the file format and the space available for a message."}],
   "stegosuite": ["stegosuite gui", "Works with messages stored in pictures.", "Recompressing a picture can damage a stored message."],
+  "testdisk": ["sudo testdisk", "Opens a menu for finding lost disk partitions.", "Writing a partition table can change the whole disk. Work on a disk copy."],
   "upx-ucl": ["upx --version", "Shows the installed program compressor’s version.", "Only supports certain executable formats."],
   "wireshark": ["wireshark", "Opens the network recording viewer.", "Encrypted messages may hide the contents."],
-  "yara": ["yara {file} {folder}", "Checks files against a pattern you supply.", "A match depends on the quality of the rule."]
+  "yara": ["yara {file} {folder}", "Checks files against a pattern you supply.", "A match depends on the quality of the rule.", {"{file}": "Replace FILE with a trusted YARA rule file."}]
 }

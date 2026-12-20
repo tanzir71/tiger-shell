@@ -153,7 +153,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-04 The X-ray panel | Built | Choose Show the command in Files or drop a file on X-ray. The panel remembers it for that window, explains changes and keeps the command in view after you copy it. |
 | M10-05 One widget theme for every program's windows | Built | Files, Terminal and Kate now share the desk’s buttons, menus and lists across all four themes. Kate opens a blank document and uses the desk’s colours for code. |
 | M10-06 What Files, Plasma and other programs ask | Built | Files asks before permanent deletion and launching scripts. A short crash notice offers to reopen supported apps. |
-| M10-07 Commands for every tool | Planned |  |
+| M10-07 Commands for every tool | Paused | Verified 47 of 94 examples and 5 of 15 job starters. Five new local examples have per-tool explanations in tool-examples.json. F1 and F2 remain open because the full set requires runnable instructions for offensive reconnaissance, credential attacks and exploitation. |
 | M10-08 Find a tool | Planned |  |
 | M10-09 The tool's own column | Planned |  |
 | M10-10 Learn, and what you know | Planned |  |
