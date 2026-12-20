@@ -14370,10 +14370,10 @@
    "have": "Always the middle",
    "where": "desk/ui/Cheats.qml handle",
    "prove": "all three, at 100% and 150%",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Placed the line at left, middle and right under 100 and 150 percent text. Both edges keep the panel inside the screen. Key only ignored hovering but Super plus slash still opened it.",
    "by": "codex",
-   "at": "2026-12-20T17:49Z"
+   "at": "2026-12-20T17:52Z"
   },
   {
    "id": "F30",
