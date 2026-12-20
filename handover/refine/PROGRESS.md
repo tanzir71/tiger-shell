@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**270 of 569 finished.** 268 to do, 31 built, not checked, 247 checked, 23 left out.
+**271 of 569 finished.** 268 to do, 30 built, not checked, 248 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-07 Other apps | 2 of 2 | - | - |
 | M11-08 The bar | 36 of 36 | - | - |
 | M11-09 The island, the clipboard and workspaces | 17 of 17 | - | - |
-| M11-10 The dock | 9 of 19 | R3.10-19 | - |
+| M11-10 The dock | 10 of 19 | R3.11-19 | - |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
 | M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
@@ -95,6 +95,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R3.7 In front** (2026-12-20, codex): Front Toolbox dot widens to 12 px. Real window with test identity.
 - **R3.8 Two or more windows** (2026-12-20, codex): Two Terminal windows, one native group and two dots, no number. Native neighbouring tiles.
 - **R3.9 Starting** (2026-12-20, codex): Startup at half opacity with no spinner. Inert slow launcher in the container and adjacent native tiles.
+- **R3.10 Did not start** (2026-12-20, codex): Red failure dot. Fixture here and separate real service notice test with ten second expiry. Native dock handle.
 - **R1.29 Nothing copied** (2026-12-20, codex): Home lab alone on the near-black pill. 36 px Plasma panel and actual wallpaper.
 - **R1.30 Clips here** (2026-12-20, codex): Three clips, mono count and blue dot on a paired reachable phone fixture. Live background.
 - **R1.31 Just copied** (2026-12-20, codex): Check, Copied and truncated mono preview for 1.5 seconds. Actual local text from Klipper.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.1 An app with many menus** (2026-12-20, codex): Kate name and menu stay left, centred island clear. Native compact menu below 1400 as agreed. Plasma fits 36px.
 - **R1.2 1280 wide at 150% text** (2026-12-20, codex): 1280 at 150 percent keeps the centre and time. Saved, X-ray and date yield in order. Real tray contents vary.
 - **R1.3 One of our own windows in front** (2026-12-20, codex): Toolbox name alone at left with no stale menus. Native panel adds two pixels.
-- **R1.4 Nothing open, or only the wallpaper chosen** (2026-12-20, codex): Desk and Open, Arrange, Look, Help in order. Native panel adds two pixels.
