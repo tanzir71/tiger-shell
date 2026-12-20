@@ -1477,10 +1477,10 @@
    "title": "The desk service stopped",
    "sheet": "Menus and X-ray: When there is nothing to show",
    "note": "The same three parts everywhere: what happened, what still works, one button.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Stopped the service in the container. The panel stayed up with one restart button, the two lines and the same title. The failed colour point is under the button lettering. The service was restarted after capture.",
    "by": "codex",
-   "at": "2026-12-20T14:28Z",
+   "at": "2026-12-20T14:29Z",
    "compared": "2026-12-20T14:29Z",
    "points": [
     1,
