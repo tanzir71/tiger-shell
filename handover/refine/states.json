@@ -5565,10 +5565,10 @@
    "title": "The phone has not allowed it",
    "sheet": "Phone: Inside a tab, when it is not all there",
    "note": "Some permissions live on the phone. Say which screen to look at.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Same lock and retry. Guidance names KDE Connect and its folder permission instead of promising a one-time grant in a phone app that has no file provider here.",
    "by": "codex",
-   "at": "2026-12-20T23:16Z",
+   "at": "2026-12-20T23:20Z",
    "compared": "2026-12-20T23:19Z",
    "points": [
     0,
