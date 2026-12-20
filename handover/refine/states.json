@@ -876,10 +876,10 @@
    "title": "Just copied",
    "sheet": "The bar: The island",
    "note": "For 1.5 seconds, then back to the count.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Check, Copied and truncated mono preview for 1.5 seconds. Actual local text from Klipper.",
    "by": "codex",
-   "at": "2026-12-20T19:59Z",
+   "at": "2026-12-20T20:00Z",
    "compared": "2026-12-20T19:59Z",
    "points": [
     1,
