@@ -13596,10 +13596,10 @@
    "title": "A password window is in front",
    "sheet": "Shortcut: When it can’t",
    "note": "Known by its window: admin prompts, the password store, key files. Nothing is sent to a locked screen either.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same lock, warning text and dimmed keys without an Allow action. All six colours pass, no wallpaper in the isolated capture.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:31Z",
    "points": [
     6,
