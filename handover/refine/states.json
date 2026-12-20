@@ -2961,10 +2961,10 @@
    "title": "Your choice is needed",
    "sheet": "Notices and questions: When something is wrong",
    "note": "Stays until answered. The cautious answer is first.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same two lines and warning, Not now first, Compare and red Connect in neutral buttons. One sample intersects the software warning glyph. Router prompt waits for a choice.",
    "by": "codex",
-   "at": "2026-12-20T21:50Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:50Z",
    "points": [
     4,
