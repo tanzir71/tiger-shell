@@ -5623,10 +5623,10 @@
    "title": "Nothing here",
    "sheet": "Phone: Inside a tab, when it is not all there",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same folder, empty message, tab row and drop target in the small pane. Both colour points agree, with a pixel of software text rounding.",
    "by": "codex",
-   "at": "2026-12-20T23:16Z",
+   "at": "2026-12-20T23:20Z",
    "compared": "2026-12-20T23:19Z",
    "points": [
     2,
