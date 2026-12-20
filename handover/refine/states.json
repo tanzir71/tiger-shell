@@ -3635,7 +3635,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:32Z",
-   "compared": "2026-12-20T09:21Z",
+   "compared": "2026-12-20T15:33Z",
    "points": [
     5,
     7
@@ -10599,9 +10599,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:32Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:34Z",
+   "points": [
+    9,
+    12
+   ],
+   "ours": "tests/parity/refine/R24/R24.1.jpg",
    "picture": "handover/design/refine/R24/R24.1.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
@@ -10625,9 +10628,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:32Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:34Z",
+   "points": [
+    6,
+    11
+   ],
+   "ours": "tests/parity/refine/R24/R24.2.jpg",
    "picture": "handover/design/refine/R24/R24.2.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
@@ -11041,9 +11047,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:32Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:34Z",
+   "points": [
+    5,
+    5
+   ],
+   "ours": "tests/parity/refine/R24/R24.18.jpg",
    "picture": "handover/design/refine/R24/R24.18.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
@@ -11063,13 +11072,16 @@
    "title": "Still reading the tools",
    "sheet": "Toolbox, the rest: In the list",
    "note": "Grey shapes after a second, in the real row height. Nothing jumps when the words come.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The four pairs of grey bars use the result row height after a real unanswered request. All ten colour samples match. KWin adds title buttons and the current narrow sidebar switch affects the search field pending M10-11.",
    "by": "codex",
-   "at": "2026-12-20T15:32Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T15:34Z",
+   "compared": "2026-12-20T15:34Z",
+   "points": [
+    10,
+    10
+   ],
+   "ours": "tests/parity/refine/R24/R24.19.jpg",
    "picture": "handover/design/refine/R24/R24.19.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
@@ -11093,9 +11105,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:32Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:34Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R24/R24.20.jpg",
    "picture": "handover/design/refine/R24/R24.20.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
@@ -11119,9 +11134,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:32Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:34Z",
+   "points": [
+    3,
+    6
+   ],
+   "ours": "tests/parity/refine/R24/R24.21.jpg",
    "picture": "handover/design/refine/R24/R24.21.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
