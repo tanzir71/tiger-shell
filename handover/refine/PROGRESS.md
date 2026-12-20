@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**401 of 569 finished.** 143 to do, 25 built, not checked, 352 checked, 49 left out.
+**402 of 569 finished.** 143 to do, 24 built, not checked, 353 checked, 49 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-17 Arranging windows | 8 of 8 | - | - |
 | M12-01 Pairing | 9 of 9 | - | - |
 | M12-02 The phone's window | 18 of 18 | - | - |
-| M12-03 Arrivals | 15 of 19 | R11.16-19 | - |
+| M12-03 Arrivals | 16 of 19 | R11.17-19 | - |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
 | M12-06 Connections | 0 of 6 | - | R12.8-13 |
@@ -122,6 +122,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R11.13 A program, not a document** (2026-12-20, codex): Program warning, terminal icon, Read it in Kate and Check it agree. The lettering differs at the edges.
 - **R11.14 Off** (2026-12-20, codex): The off switch, sentence and all three choices agree. Reopened the real editor and found its saved switch off. Text and arrow edges differ.
 - **R11.15 Two rules for the same thing** (2026-12-20, codex): Save, Cancel, the three fields and the overlap warning agree. Only the edges of the text differ.
+- **R11.16 All your rules** (2026-12-20, codex): All three rule sentences, grips, switches and footer agree apart from glyph edges. Dragged a real saved rule down and read back the new order.
 - **R10.15 The phone is away** (2026-12-20, codex): Same tabs, last link, 16:10, Look again and drop-later strip with the offline fixture. Text edges and the inset inside the Plasma frame differ by a pixel.
 - **R10.16 Files is switched off** (2026-12-20, codex): Files off fixture has the same folder, two lines and single accent Turn it on. Both sampled colours agree and the software text and corners vary slightly.
 - **R10.19 Nothing here** (2026-12-20, codex): Same folder, empty message, tab row and drop target in the small pane. Both colour points agree, with a pixel of software text rounding.
@@ -151,4 +152,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R25.2 More than six** (2026-12-20, codex): Six columns and a partial second row, 1158 by 334, Captures selected in row two. The live order of two windows changed with activation. Software rendering uses app icons.
 - **R25.3 Only one** (2026-12-20, codex): One window. Same 46 high rounded message and Terminal icon, no grid. The actual window stays behind it and software shadows are faint.
 - **R25.4 One app’s windows** (2026-12-20, codex): Alt plus grave cycled three windows of one app. All three titles, middle choice and spacing match. Software rendering shows the common icon instead of a preview.
-- **R25.5 Louder** (2026-12-20, codex): Two successive Plasma volume signals updated one 232 by 40 pill to 64 with matching track and speaker. Plasma rounds the bar to 36 high.
