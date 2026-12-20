@@ -1585,10 +1585,10 @@
    "title": "Jonaki",
    "sheet": "Menus and X-ray: The other themes",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Jonaki uses the green menu and yellow File tab on the same open Dolphin window. Plasma displays the app icons, order and shortcuts. Rename is not hovered in the grab.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:53Z",
    "points": [
     1,
