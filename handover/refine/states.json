@@ -10916,13 +10916,16 @@
    "title": "Battery",
    "sheet": "What the bar opens: Battery, Bluetooth, sound",
    "note": "Opens from its icon.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Plasma with simulated 82% and four hours, all six colours, profiles and switch match. BatteryControlModel has no estimate of the additional time Quiet saves. Used a general savings note instead of claiming one hour.",
    "by": "codex",
-   "at": "2026-12-20T21:22Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T21:23Z",
+   "compared": "2026-12-20T21:23Z",
+   "points": [
+    6,
+    6
+   ],
+   "ours": "tests/parity/refine/R23/R23.12.jpg",
    "picture": "handover/design/refine/R23/R23.12.jpg",
    "numbers": "handover/design/refine/R23-what-the-bar-opens.txt",
    "size": [
@@ -10946,9 +10949,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T21:22Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T21:23Z",
+   "points": [
+    4,
+    4
+   ],
+   "ours": "tests/parity/refine/R23/R23.13.jpg",
    "picture": "handover/design/refine/R23/R23.13.jpg",
    "numbers": "handover/design/refine/R23-what-the-bar-opens.txt",
    "size": [
@@ -10972,9 +10978,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T21:22Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T21:23Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R23/R23.14.jpg",
    "picture": "handover/design/refine/R23/R23.14.jpg",
    "numbers": "handover/design/refine/R23-what-the-bar-opens.txt",
    "size": [
@@ -10998,9 +11007,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T21:22Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T21:23Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R23/R23.15.jpg",
    "picture": "handover/design/refine/R23/R23.15.jpg",
    "numbers": "handover/design/refine/R23-what-the-bar-opens.txt",
    "size": [
@@ -11024,9 +11036,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T21:22Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T21:23Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R23/R23.16.jpg",
    "picture": "handover/design/refine/R23/R23.16.jpg",
    "numbers": "handover/design/refine/R23-what-the-bar-opens.txt",
    "size": [
@@ -11050,9 +11065,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T21:22Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T21:23Z",
+   "points": [
+    0,
+    1
+   ],
+   "ours": "tests/parity/refine/R23/R23.17.jpg",
    "picture": "handover/design/refine/R23/R23.17.jpg",
    "numbers": "handover/design/refine/R23-what-the-bar-opens.txt",
    "size": [
