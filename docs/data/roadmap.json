@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T16:49Z",
+ "updated": "2026-12-20T16:57Z",
  "milestones": [
   {
    "id": "M0",
@@ -1139,8 +1139,8 @@
      "summary": "Practice, Watch and the sign-in screen each say what the password is for.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "blocked",
+     "note": "Nine installed Polkit actions verified with pkaction. Four Watch requests in a simulated 30 minutes used one helper, ended on EOF and refused a changed scope. Live auth needs a signed-in logind session. R5.12–16 compared with KDE 6.7.4 QuickAuthDialog.qml rendered read-only. policykitlistener.cpp ignores the policy icon. The agent supplies the lock icon, its own buttons and failure handling. R5.17 and F25 still need live verification.",
      "started": "2026-12-20T16:49Z",
      "finished": "",
      "by": "codex"
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T16:57Z",
+   "id": "M10-16",
+   "state": "blocked",
+   "text": "Nine installed Polkit actions verified with pkaction. Four Watch requests in a simulated 30 minutes used one helper, ended on EOF and refused a changed scope. Live auth needs a signed-in logind session. R5.12–16 compared with KDE 6.7.4 QuickAuthDialog.qml rendered read-only. policykitlistener.cpp ignores the policy icon. The agent supplies the lock icon, its own buttons and failure handling. R5.17 and F25 still need live verification.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T16:49Z",
    "id": "M10-15",
@@ -2228,13 +2235,6 @@
    "id": "M6-02",
    "state": "done",
    "text": "Let Ingle put background apps to sleep after ten minutes and choose which ones stay awake for alerts",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T16:06Z",
-   "id": "M6-01",
-   "state": "done",
-   "text": "Package Slate with a welcome sheet in Notes, Markdown file associations and colours that follow the desk",
    "by": "codex"
   }
  ]

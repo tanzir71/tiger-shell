@@ -162,7 +162,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-13 The recipe page | Built | Search all 24 recipes, check the file or connection and see why a button is unavailable. |
 | M10-14 The learning path, with real tools | Paused | Finished path, review and practice controls, manual and safe step layout are in place. R7.13 was compared but remains open with F17–F23. The operational reconnaissance, vulnerability tests, custom checks and command feedback for those steps are outside this change. |
 | M10-15 Before you leave | Built | Check what is still recording, copying or sending before you leave. You can wait for it to finish or stay at the desk. |
-| M10-16 Admin prompts that name their job | Building now |  |
+| M10-16 Admin prompts that name their job | Paused | Nine installed Polkit actions verified with pkaction. Four Watch requests in a simulated 30 minutes used one helper, ended on EOF and refused a changed scope. Live auth needs a signed-in logind session. R5.12–16 compared with KDE 6.7.4 QuickAuthDialog.qml rendered read-only. policykitlistener.cpp ignores the policy icon. The agent supplies the lock icon, its own buttons and failure handling. R5.17 and F25 still need live verification. |
 
 ### M11 Refine the desk (0 of 17)
 
