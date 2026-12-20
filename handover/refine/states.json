@@ -5478,10 +5478,10 @@
    "title": "Loading",
    "sheet": "Phone: Inside a tab, when it is not all there",
    "note": "Flat tiles in the right number, no shimmer. Shown only after a second.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Real delayed request with three unanimated tiles after one second. SFTP has no reliable total until listing completes, so the loading line has no 1,204 count.",
    "by": "codex",
-   "at": "2026-12-20T23:16Z",
+   "at": "2026-12-20T23:19Z",
    "compared": "2026-12-20T23:19Z",
    "points": [
     3,
