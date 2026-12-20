@@ -2,13 +2,13 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**40 of 569 finished.** 528 to do, 1 built, not checked, 40 checked, 0 left out.
+**41 of 569 finished.** 528 to do, 0 built, not checked, 41 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
 | M10-03 Menus | 1 of 26 | - | R2.1-7, R2.15-17, R22.1-8, R22.13-19 |
-| M10-04 The X-ray panel | 6 of 7 | R2.9 | - |
+| M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
@@ -61,6 +61,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 ## Checked last
 
 - **R2.8 A file is chosen** (2026-12-20, codex): Dolphin with a selected file. Same seven rows, groups, fingerprint selection, two-line explanation and green fact. We ask for comparison with the maker's code without promising authenticity. The apparent extra height is the matching sidebar behind the 520 by 291 panel.
+- **R2.9 No file is chosen** (2026-12-20, codex): With only the folder selected, the file rows are grey, the folder command uses the actual home path and the foot gives the instruction and Needs a file. The lower-right edge overlaps Dolphin's matching fill.
 - **R2.10 A row that changes something** (2026-12-20, codex): Clicked Rename in the live panel. The amber warning and one-file change replace the green fact. The 26 px rows and two link buttons align within a pixel, with Files behind the panel.
 - **R2.11 Copied** (2026-12-20, codex): Clicked Copy. Copied replaced it on the same row, and reset after 1.6 seconds without closing the panel. wl-paste gave the quoted full path. The fingerprint advice is the same as R2.8.
 - **R2.12 No list for this app** (2026-12-20, codex): Same 360 by 130 card and See the list button. A stock Qt window identified as Ingle exercised the real KWin and service path. The fill measurement runs into the background at the right.
@@ -99,4 +100,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R19.3 Jonaki** (2026-12-20, unnamed): Jonaki. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. The points that disagree sit on letters or JPEG edges in the picture (#ffcccb is the red of Delete, #dcfeff ringing beside Change), not on fills. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once.
 - **R19.4 Neel** (2026-12-20, unnamed): Neel. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. The points that disagree sit on letters or JPEG edges in the picture (#ffcccb is the red of Delete, #dcfeff ringing beside Change), not on fills. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once.
 - **R19.1 Monsoon** (2026-12-20, unnamed): Monsoon. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once. Letters sit up to 1 px apart, and the gallery's corners show the wallpaper, not the sheet.
-- **R19.5 Fields** (2026-12-20, unnamed): Same fields, captions, fills, selection, search icon and clear, Bangla in Noto Sans Bengali; Off has the fainter fill and words as drawn. The picture shows a cursor in three fields at once: only the focused one can, so ours has it in Typing alone. The amber line is the message under the field, which the field leaves to its window.

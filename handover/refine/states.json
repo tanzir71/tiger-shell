@@ -1361,10 +1361,10 @@
    "title": "No file is chosen",
    "sheet": "Menus and X-ray: The X-ray panel",
    "note": "The command shows the word file. Rows that need one are grey until then, and the footer says so.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "With only the folder selected, the file rows are grey, the folder command uses the actual home path and the foot gives the instruction and Needs a file. The lower-right edge overlaps Dolphin's matching fill.",
    "by": "codex",
-   "at": "2026-12-20T14:28Z",
+   "at": "2026-12-20T14:30Z",
    "compared": "2026-12-20T14:29Z",
    "points": [
     2,
