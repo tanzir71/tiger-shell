@@ -1,0 +1,45 @@
+#!/bin/sh
+# Runs after the distribution's live hook. Change only the copy in this initramfs.
+set -eu
+case "${1:-}" in prereqs) exit 0 ;; esac
+
+boot=$DESTDIR/usr/lib/live/boot
+overlay=$boot/9990-overlay.sh
+helpers=$boot/9990-misc-helpers.sh
+# Unknown non-empty media choices get an empty allowlist in the pinned live-boot.
+# Fail the image build if an upstream change prevents either restriction.
+test "$(grep -c '^[[:space:]]*removable-usb)' "$overlay")" = 1
+test "$(grep -c '^[[:space:]]*for dev in $(storage_devices ' "$helpers")" = 1
+sed -i '/^[[:space:]]*removable-usb)/i\
+                tiger-stick) whitelistdev="$(tiger_boot_disk)" ;;' "$overlay"
+sed -i '/^[[:space:]]*for dev in $(storage_devices /{n;a\
+        if [ "${PERSISTENCE_MEDIA:-}" = tiger-stick ]; then tiger_saved_partition "$dev" || continue; fi
+}' "$helpers"
+grep -q 'tiger_boot_disk' "$overlay"
+grep -q 'tiger_saved_partition' "$helpers"
+
+cat > "$boot/9999-tiger-stick.sh" <<'SCRIPT'
+tiger_boot_disk()
+{
+    local source node disk
+    source=$(what_is_mounted_on /run/live/medium) || return 0
+    case "$source" in /dev/*) ;; *) return 0 ;; esac
+    source=$(readlink -f "$source") || return 0
+    node=$(readlink -f "/sys/class/block/${source##*/}") || return 0
+    # An isohybrid can be mounted from the disk itself or its first partition.
+    if [ -f "$node/partition" ]; then node=${node%/*}; fi
+    disk=${node##*/}
+    [ -e "/sys/block/$disk/dev" ] && [ -b "/dev/$disk" ] || return 0
+    printf '/dev/%s\n' "$disk"
+}
+
+tiger_saved_partition()
+{
+    # stick-storage creates partition 3. Never prompt for a different LUKS volume.
+    [ "$(cat "/sys/class/block/${1##*/}/partition" 2>/dev/null)" = 3 ] &&
+        [ "$(blkid -s LABEL -o value "$1" 2>/dev/null)" = tiger-persistence ]
+}
+SCRIPT
+sh -n "$boot/9999-tiger-stick.sh"
+sh -n "$overlay"
+sh -n "$helpers"

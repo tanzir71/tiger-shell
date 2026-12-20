@@ -319,6 +319,10 @@ The `desk` commands on manual pages follow the command table above. External exa
 
 ## Live image
 
+My desk uses `persistence-media=tiger-stick` in GRUB and Syslinux. The image installs `/etc/initramfs-tools/hooks/tiger-persistence` to restrict live-boot to the disk mounted on `/run/live/medium`, partition 3, label `tiger-persistence`. If the disk cannot be identified, it skips persistence. The additional Kali choices under More keep their own options.
+
+Leave no trace and Touch nothing set `systemd.swap=no init_on_free=1`. Touch nothing adds `noswap noautomount`. With `noautomount`, `90-tiger-touch-nothing.rules` sets UDisks system and no-auto hints, and `00-tiger-touch-nothing.rules` asks for fresh administrator authentication on UDisks mount and unlock requests. These cover Files, not writes by an administrator.
+
 `desk stick` adds `folders` (up to six home folders with `name` and `bytes`) to the quick session state. `Act("stick", "usage", {})` counts those folders. `Act("stick", "setup", {})` opens `ShowWindow("stick:setup")` for local review. `desk stick setup` reviews the plan in a terminal. Neither accepts a target device, passphrase or confirmation over D-Bus.
 
 `/usr/lib/tigershell/stick-storage` runs through `pkexec`, action `io.github.tanzir71.tigershell.stick`. The only argument is `setup` or `copy`. One approval covers one request, and private pipes carry the confirmation and the data. The helper reports the boot device and exact partition boundaries, waits up to five minutes and checks the complete plan again. Setup supports the pinned ISO's two-partition DOS table on 512-byte-sector USB storage below 2 TiB, with at least 512 MiB available. Partition 3 has LUKS2 label `tiger-persistence`, inner ext4 label `persistence` and `/persistence.conf` containing `/ union`. Copy streams the locked partition to the signed-in user, who creates a new file on another physical drive.

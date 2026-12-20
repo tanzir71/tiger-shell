@@ -15249,10 +15249,10 @@
    "have": "noautomount only changes a GNOME setting, so on Plasma one click in Files opens the drive",
    "where": "a udev or polkit rule that applies only when noautomount is on the kernel command line, which Touch nothing already sets",
    "prove": "QEMU with a second disk: a click in Files asks, and the disk is byte for byte the same afterwards",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-20T23:57Z"
   },
   {
    "id": "F42",
@@ -15263,10 +15263,10 @@
    "have": "It asks for the passphrase of every encrypted disk in the computer",
    "where": "the persistence options in grub.cfg and live.cfg.in, a live-boot hook in image/",
    "prove": "QEMU with a second encrypted disk: one question, for the right one",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-20T23:57Z"
   },
   {
    "id": "F43",
@@ -15277,10 +15277,10 @@
    "have": "Memory keeps what it held until something overwrites it",
    "where": "init_on_free=1 on Leave no trace and Touch nothing in both start menus. Measure what it costs",
    "prove": "it is on the command line, and the start is not more than 10% slower",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-20T23:57Z"
   },
   {
    "id": "F44",

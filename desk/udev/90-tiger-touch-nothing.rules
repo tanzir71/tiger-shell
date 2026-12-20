@@ -1,0 +1,2 @@
+# UDisks and Plasma must treat a manual open as a system drive request in Touch nothing.
+SUBSYSTEM=="block", ACTION=="add|change", IMPORT{cmdline}="noautomount", ENV{UDISKS_AUTO}="0", ENV{UDISKS_SYSTEM}="1"

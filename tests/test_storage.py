@@ -2,12 +2,26 @@
 from importlib.machinery import SourceFileLoader
 from importlib.util import module_from_spec, spec_from_loader
 import json
+from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
 
 from tigershell import paths, stick
 from tigershell.controls import ControlError
+
+
+def test_grub_and_syslinux_offer_the_same_private_start_options():
+    menus = Path(__file__).resolve().parents[1] / "image/variant-tiger/bootloaders"
+    expected = [
+        {"persistent=cryptsetup", "persistence-encryption=luks", "persistence-media=tiger-stick", "persistence"},
+        {"systemd.swap=no", "init_on_free=1"},
+        {"noswap", "noautomount", "systemd.swap=no", "init_on_free=1"},
+    ]
+    for menu in ("grub-pc/grub.cfg", "syslinux_common/live.cfg.in"):
+        lines = (menus / menu).read_text(encoding="utf-8").splitlines()
+        options = [set(line.split("@APPEND_LIVE@", 1)[1].split()) for line in lines if "@APPEND_LIVE@" in line]
+        assert options[:3] == expected, menu
 
 
 @pytest.fixture

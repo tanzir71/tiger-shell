@@ -1,0 +1,7 @@
+// Ask on each attempt, even if another mount was approved a moment ago.
+polkit.addRule(function(action, subject) {
+    if (!/^org\.freedesktop\.udisks2\.(filesystem-mount|encrypted-unlock)(-|$)/.test(action.id))
+        return;
+    if (polkit.spawn(["/usr/bin/cat", "/proc/cmdline"]).split(/\s+/).indexOf("noautomount") !== -1)
+        return polkit.Result.AUTH_ADMIN;
+});

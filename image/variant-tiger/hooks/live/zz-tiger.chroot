@@ -6,6 +6,9 @@ test -x /usr/lib/tigershell/first-login
 test -f /usr/share/wayland-sessions/plasma.desktop
 test -f /etc/cryptsetup-initramfs/conf-hook
 test -x /usr/lib/tigershell/phone-start
+test -f /usr/lib/udev/rules.d/90-tiger-touch-nothing.rules
+test -f /usr/share/polkit-1/rules.d/00-tiger-touch-nothing.rules
+chmod 755 /etc/initramfs-tools/hooks/tiger-persistence
 for entry in /etc/xdg/autostart/org.kde.kdeconnect.daemon.desktop \
              /usr/share/dbus-1/services/org.kde.kdeconnect.service; do
     sed -i 's|^Exec=/usr/bin/kdeconnectd$|Exec=/usr/lib/tigershell/phone-start|' "$entry"
