@@ -3363,10 +3363,10 @@
    "title": "A tool that is not installed",
    "sheet": "The launcher: ",
    "note": "The word is Not installed, in the same place as the kind. The preview gives the install line.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared the missing-package badge, install preview and two actions with exifprobe. No offensive tool setup was added. The package database did not supply a download size.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z",
+   "at": "2026-12-20T18:24Z",
    "compared": "2026-12-20T18:23Z",
    "points": [
     5,
