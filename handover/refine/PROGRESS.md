@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**205 of 569 finished.** 342 to do, 22 built, not checked, 185 checked, 20 left out.
+**206 of 569 finished.** 342 to do, 21 built, not checked, 186 checked, 20 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -26,7 +26,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
 | M11-04 The launcher | 15 of 16 | - | F36 |
 | M11-05 The window frame | 9 of 9 | - | - |
-| M11-06 Files and Terminal | 6 of 7 | R18.16 | - |
+| M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 0 of 2 | - | R18.18-19 |
 | M11-08 The bar | 0 of 36 | - | R1.1-28, R1.37-44 |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
@@ -86,6 +86,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R18.12 An empty folder** (2026-12-20, codex): Folder is empty sits centered on the dark pane, plain Places with no Recent or Remote. Native Dolphin supplies the dimmer words without an illustration and the real folder path stays in the title for X-ray.
 - **R18.14 As the administrator** (2026-12-20, codex): Amber root before the grey directory, blue command, matching 20 px lines and cursor in a real isolated administrator shell. whoami confirmed root, so output has fewer lines. Native caption remains.
 - **R18.15 A command that did not work** (2026-12-20, codex): All four colour points match. A missing demo command returned red 127, the full grey Super / hint and a new prompt after a blank line. The test uses an invented name and Konsole's own title.
+- **R18.16 A line put there by a recipe** (2026-12-20, codex): Padma shows an editable blue command and green file, teal cursor and grey Enter runs it. Left removed just the hint. The reviewed recipe keeps -- and the full absolute test path so the cursor sits farther right.
 - **R18.1 In front** (2026-12-20, codex): The real 372 wide Konsole has a 36 px title strip with 12 px medium text, rounded corners and evenly spaced buttons. Aurorae draws its own caption in one colour.
 - **R18.2 Behind** (2026-12-20, codex): Activating Dolphin muted the title and button ink only. The title fill and frame stayed the same. The unfocused cursor belongs to Konsole.
 - **R18.3 A button under the pointer** (2026-12-20, codex): Both colour samples agree. Hover on the middle 28 by 24 tile gives the rounded hover fill and full ink. Same single-colour Konsole caption.
@@ -122,4 +123,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F28 Your own keys and apps** (2026-12-20, codex): Saved Compress in Files and loaded its settings in a new isolated Plasma login. After consent, Ctrl Shift N opened the New Folder dialog as the warning predicted. Cancelled. Also tested edit, order, deletion, reset, text, link and document dispatch.
 - **F29 Where the line is** (2026-12-20, codex): Placed the line at left, middle and right under 100 and 150 percent text. Both edges keep the panel inside the screen. Key only ignored hovering but Super plus slash still opened it.
 - **F30 A mouse button opens it at the pointer** (2026-12-20, codex): Started off. Enabled Back in settings. A portal-simulated Back button lit its row and then opened the four-tile panel beside 722,531 in Files. Switching off released both mappings. A pre-existing Back action was left untouched.
-- **F31 Lists for the other apps on the stick** (2026-12-20, codex): Checked the 96 keys against installed KeePassXC and Spectacle help and actions plus the six upstream app references cited in the lists. Verified twelve distinct, parseable bindings per app. The QA image lacks six of the applications.

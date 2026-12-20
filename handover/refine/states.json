@@ -8885,10 +8885,10 @@
    "title": "A line put there by a recipe",
    "sheet": "Windows and other people’s apps: Terminal",
    "note": "Coloured, and not run. The grey words go when you press any key.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Padma shows an editable blue command and green file, teal cursor and grey Enter runs it. Left removed just the hint. The reviewed recipe keeps -- and the full absolute test path so the cursor sits farther right.",
    "by": "codex",
-   "at": "2026-12-20T18:44Z",
+   "at": "2026-12-20T18:45Z",
    "compared": "2026-12-20T18:44Z",
    "points": [
     3,
