@@ -13306,10 +13306,10 @@
    "title": "Full screen",
    "sheet": "Shortcut: The line",
    "note": "Gone, with the bar and the dock. Super / still opens the panel.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "No line, dock or bar over full-screen Files. The background is the live app. Super plus slash still opened the panel there.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:30Z",
    "points": [
     0,
