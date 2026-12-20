@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**155 of 569 finished.** 385 to do, 29 built, not checked, 148 checked, 7 left out.
+**156 of 569 finished.** 385 to do, 28 built, not checked, 149 checked, 7 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
-| M11-02 Shortcut's own window | 3 of 11 | R28.23-26, F28, F29, F30, F31 | - |
+| M11-02 Shortcut's own window | 4 of 11 | R28.24-26, F28, F29, F30, F31 | - |
 | M11-03 The full sheet, with every command | 0 of 14 | - | R9.1-11, F32, F33, F34 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
@@ -73,6 +73,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.20 One app** (2026-12-20, codex): Same 800 by 520 window, Files list, groups, active Rename row and footer. Totals reflect the installed lists, including previously supplied extra keys. KWin draws its own frame.
 - **R28.21 Hover on a row** (2026-12-20, codex): Both rows, grip dots, F2 and F3 caps and the bin on the hovered row match. All four samples pass. The crop is inside the live window.
 - **R28.22 Adding a key** (2026-12-20, codex): Same two inputs, recording cursor, three action choices, inactive Save and six rows below. Live list totals differ. Monsoon hover and soft tokens render darker than the mockup on the raised card.
+- **R28.23 Those keys are taken** (2026-12-20, codex): Recorded Ctrl Shift N in the small window. Same inline New folder conflict, info mark and enabled Save. The focused input uses accent.soft, and the fixture cursor was on the name.
 - **R28.5 With the dock** (2026-12-20, codex): Six pinned apps at 44 pixels on a 58 high dock. KWin measures 78 high including two 10 pixel margins after the first theme change. The line has clear space above and below. Plasma rounds the dock ends by 2 pixels.
 - **F26 Pressing a tile presses the keys** (2026-12-20, codex): With Files in front, chose New tab, approved the inline and keyboard prompts and saw a second Dolphin tab. Super plus slash then 2 added a third tab.
 - **F27 It asks once, and knows when not to** (2026-12-20, codex): The real first click waited for Allow. Automated tests denied unapproved delivery, five password prompt classes, a simulated locked screen and another window of the same process. No keys reached the mock until all checks passed.
@@ -109,4 +110,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R8.15 A very long line** (2026-12-20, codex): Three of four points agree. A long command from the installed certificate card wraps between words with a two-character indent. The service retains the single unwrapped string for copy and placement.
 - **R8.16 Padma** (2026-12-20, codex): All six Padma points agree. Same file picker and enabled buttons on light surfaces. The path uses the checked absolute location.
 - **R8.17 Neel** (2026-12-20, codex): Six of seven Neel points agree. Same off switch, raised permission area and disabled actions. The command stays hidden until permission is given.
-- **R8.1 A recipe about a file** (2026-12-20, codex): File card has picker, quoted preview, two-column parts, undo and a fixed action footer. Four of eight points agree. Uses the shared 216 sidebar in catalogue order and keeps actions in the foot as the brief requires.

@@ -13799,10 +13799,10 @@
    "title": "Those keys are taken",
    "sheet": "Shortcut: Settings: a window of its own, called Shortcut",
    "note": "Said before saving. It does not stop you.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Recorded Ctrl Shift N in the small window. Same inline New folder conflict, info mark and enabled Save. The focused input uses accent.soft, and the fixture cursor was on the name.",
    "by": "codex",
-   "at": "2026-12-20T17:49Z",
+   "at": "2026-12-20T17:52Z",
    "compared": "2026-12-20T17:52Z",
    "points": [
     2,
