@@ -5292,10 +5292,10 @@
    "title": "Bluetooth is off, or missing",
    "sheet": "Phone: Pairing",
    "note": "Off gets a button. A computer without Bluetooth gets one plain line and no group.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Turn on and the remaining Wi-Fi row match the off state. Also tested missing Bluetooth separately, which removes the group and shows the plain line per the brief. Names vary with discovery.",
    "by": "codex",
-   "at": "2026-12-20T22:36Z",
+   "at": "2026-12-20T22:48Z",
    "compared": "2026-12-20T22:45Z",
    "points": [
     6,
