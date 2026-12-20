@@ -12428,10 +12428,10 @@
    "title": "At 150% text",
    "sheet": "Questions of our own: The shape of every question of ours",
    "note": "528 wide. Buttons 42 high. Still one line of buttons.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same at 150%: wider card, larger tile, 22 px title and 42 px buttons, still one line of buttons. Ours scales the padding and tile by 1.5, so the card is 528 wide but about 6 px taller than drawn.",
    "by": "",
-   "at": "2026-12-20T12:45Z",
+   "at": "2026-12-20T12:46Z",
    "compared": "2026-12-20T12:45Z",
    "points": [
     3,
