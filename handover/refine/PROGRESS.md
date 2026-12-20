@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**356 of 569 finished.** 189 to do, 24 built, not checked, 324 checked, 32 left out.
+**357 of 569 finished.** 189 to do, 23 built, not checked, 325 checked, 32 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
 | M11-15 Notices | 23 of 23 | - | - |
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
-| M11-17 Arranging windows | 5 of 8 | R18.25-27 | - |
+| M11-17 Arranging windows | 6 of 8 | R18.26-27 | - |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
@@ -100,6 +100,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R18.22 Three** (2026-12-20, codex): Newest app got the entire left half. Right column has two 705 by 417 frames with a 10 gap. Real bar and window titles appear in the full desktop view.
 - **R18.23 Four** (2026-12-20, codex): Four matching quarters in Padma. Frames 705 by 417 with 10 px gaps. Actual KWin decorations and bar shown beside the diagram.
 - **R18.24 Five or more** (2026-12-20, codex): Fifth window sits behind the fourth with upper and right edges exposed. KWin measured origins 725,485 and 737,473, a 12 px step on both axes. Native window titles shown.
+- **R18.25 One that will not shrink** (2026-12-20, codex): Wide left column retained the 864 client minimum plus 8 for the frame. Other apps shared the remaining 538 wide column with 10 px gaps. Full Padma screenshot includes the titles.
 - **R25.18 Padma** (2026-12-20, codex): Light Padma menu, four icons, titles, corners and selected second tile match. Software thumbnails use app icons and shadow is lighter.
 - **R25.19 Neel** (2026-12-20, codex): Neel two-tile switcher, accent, names and 398 by 176 size match. Icons stand in for the software previews.
 - **R25.1 Five windows** (2026-12-20, codex): Five recent titles and icons, 968 by 176 menu and second selection match. Releasing Alt focused Practice site. Software thumbnails show application icons.
@@ -134,4 +135,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R27.17 The phone wants to move the pointer** (2026-12-20, codex): Same phone, two-line prompt, Not now and Allow, all three colours. Software text edges differ. Tests verified disabled, enabled, stale and unpaired cases with doubles.
 - **R27.18 A drive was plugged in** (2026-12-20, codex): Same USB glyph, drive, two lines and two controls, all four colours. Only software shadow and glyph edges differ. A fixture supplied drive data, no real disk opened.
 - **R27.19 Headphones are here** (2026-12-20, codex): Same headphones, battery and output text, no buttons and both colours. Only software edges differ. Audio route was simulated.
-- **R27.20 Nothing is left to save to** (2026-12-20, codex): Same stop glyph, unsaved file with size and two buttons. All four samples pass. Software edges and shadow differ. Simulated capacity failure, no disk filled.

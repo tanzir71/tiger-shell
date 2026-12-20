@@ -9437,10 +9437,10 @@
    "title": "One that will not shrink",
    "sheet": "Windows and other people’s apps: Arranging windows: Super and Enter. Shown small, 10 px gaps at real size",
    "note": "It keeps its smallest width. The others share what is left.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Wide left column retained the 864 client minimum plus 8 for the frame. Other apps shared the remaining 538 wide column with 10 px gaps. Full Padma screenshot includes the titles.",
    "by": "codex",
-   "at": "2026-12-20T22:21Z",
+   "at": "2026-12-20T22:23Z",
    "compared": "2026-12-20T22:22Z",
    "points": [
     5,
