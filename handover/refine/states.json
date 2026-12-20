@@ -13392,10 +13392,10 @@
    "title": "Someone is calling",
    "sheet": "Questions of our own: The phone and other devices ask",
    "note": "Stays until it stops ringing. Answering happens on the phone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Simulated call with the same Phone icon, caller and two actions, all three samples. Only software edges and shadows differ. Telephony plugin compiled, no real call.",
    "by": "codex",
-   "at": "2026-12-20T21:47Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:48Z",
    "points": [
     3,
