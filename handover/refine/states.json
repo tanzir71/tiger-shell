@@ -5105,9 +5105,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:15Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:16Z",
+   "points": [
+    18,
+    21
+   ],
+   "ours": "tests/parity/refine/R10/R10.1.jpg",
    "picture": "handover/design/refine/R10/R10.1.jpg",
    "numbers": "handover/design/refine/R10-phone.txt",
    "size": [
@@ -5131,9 +5134,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:15Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:16Z",
+   "points": [
+    17,
+    20
+   ],
+   "ours": "tests/parity/refine/R10/R10.2.jpg",
    "picture": "handover/design/refine/R10/R10.2.jpg",
    "numbers": "handover/design/refine/R10-phone.txt",
    "size": [
@@ -5157,9 +5163,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:15Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:16Z",
+   "points": [
+    18,
+    21
+   ],
+   "ours": "tests/parity/refine/R10/R10.3.jpg",
    "picture": "handover/design/refine/R10/R10.3.jpg",
    "numbers": "handover/design/refine/R10-phone.txt",
    "size": [
@@ -5183,9 +5192,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:15Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:16Z",
+   "points": [
+    17,
+    22
+   ],
+   "ours": "tests/parity/refine/R10/R10.4.jpg",
    "picture": "handover/design/refine/R10/R10.4.jpg",
    "numbers": "handover/design/refine/R10-phone.txt",
    "size": [
@@ -5674,11 +5686,11 @@
    "title": "Away",
    "sheet": "Phone: The left column",
    "note": "Dimmed, with the switches still readable.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Offline fixture matches Away since 16:10, dimmed picture, six disabled switches and disabled Ring it. Live clock, software edges and the neighbouring tab in the panel crop differ.",
    "by": "codex",
-   "at": "2026-12-20T23:01Z",
-   "compared": "2026-12-20T23:01Z",
+   "at": "2026-12-20T23:16Z",
+   "compared": "2026-12-20T23:16Z",
    "points": [
     6,
     15
@@ -5707,7 +5719,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:01Z",
-   "compared": "2026-12-20T23:01Z",
+   "compared": "2026-12-20T23:16Z",
    "points": [
     13,
     14
@@ -5736,7 +5748,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:01Z",
-   "compared": "2026-12-20T23:01Z",
+   "compared": "2026-12-20T23:16Z",
    "points": [
     15,
     15
@@ -5765,7 +5777,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:01Z",
-   "compared": "2026-12-20T23:01Z",
+   "compared": "2026-12-20T23:16Z",
    "points": [
     8,
     15
@@ -5794,7 +5806,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:01Z",
-   "compared": "2026-12-20T23:01Z",
+   "compared": "2026-12-20T23:16Z",
    "points": [
     13,
     14
