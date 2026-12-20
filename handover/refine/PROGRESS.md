@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**202 of 569 finished.** 342 to do, 25 built, not checked, 183 checked, 19 left out.
+**203 of 569 finished.** 342 to do, 24 built, not checked, 183 checked, 20 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -26,7 +26,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
 | M11-04 The launcher | 15 of 16 | - | F36 |
 | M11-05 The window frame | 9 of 9 | - | - |
-| M11-06 Files and Terminal | 3 of 7 | R18.13-16 | - |
+| M11-06 Files and Terminal | 4 of 7 | R18.14-16 | - |
 | M11-07 Other apps | 0 of 2 | - | R18.18-19 |
 | M11-08 The bar | 0 of 36 | - | R1.1-28, R1.37-44 |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
@@ -73,6 +73,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R9.11 Padma**: Compared Padma with Git. Same two rows, selected second line, six tiles, pale fills and header. Pictured offensive examples excluded.
 - **R18.10 The list**: Compared 6/7. Plain headers, filled row and no Remote or Recent at a fresh login. Solid exposes the container root with no display name. No physical labeled volumes here, and Dolphin keeps its native header type size.
 - **R18.11 As pictures**: Compared 6/7. All selected files share the fill. Dolphin shows a generic icon in this image despite enabled previews and does not publish the combined size in its title. Full paths remain for X-ray.
+- **R18.13 Tabs, a selection and the scrollbar**: Compared 4/7. A real background completion added a dot and returning cleared it. Another scroll shot measured 6 px. Konsole preserves command colours but computes its own grey selection fill instead of exact accent.soft.
 - **R22.3 Terminal**: The shortened Konsole popup shows Copy, Paste, Find and Split View Left-Right. This build exposes New Tab only on the main window, File menu and dock, and has no session action for command lookup. Merging the main XML broke the native popup.
 - **R22.7 An app still sending its menu**: Plasma exports the menu when the app has supplied it. The applet has no loading state to display or capture. M10-03 permits this omission.
 - **R22.17 VS Code and Ingle**: VS Code and Ingle use their own Electron popups and are absent from the desk test image. M10-03 explicitly allows leaving out this comparison.

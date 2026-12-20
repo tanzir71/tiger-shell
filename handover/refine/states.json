@@ -8798,10 +8798,10 @@
    "title": "Tabs, a selection and the scrollbar",
    "sheet": "Windows and other people’s apps: Terminal",
    "note": "Tabs look like ours. A dot means something finished in a tab you are not looking at. Selection is accent.soft, so the command colours stay. Scrollbar 6 wide, shown while scrolling.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared 4/7. A real background completion added a dot and returning cleared it. Another scroll shot measured 6 px. Konsole preserves command colours but computes its own grey selection fill instead of exact accent.soft.",
    "by": "codex",
-   "at": "2026-12-20T18:44Z",
+   "at": "2026-12-20T18:45Z",
    "compared": "2026-12-20T18:44Z",
    "points": [
     4,
