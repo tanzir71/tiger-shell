@@ -3896,7 +3896,7 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "2026-12-20T09:22Z",
+   "compared": "2026-12-20T16:31Z",
    "points": [
     7,
     12
@@ -10768,13 +10768,16 @@
    "title": "A path is finished",
    "sheet": "Toolbox, the rest: Pages",
    "note": "One quiet card. No confetti, no score.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Quiet completion card, four outcomes and review link. Five of seven colour points agree. Shows the skills the installed course actually covers, opens Slate and suggests review without promising an automatic reminder or saved answers. Tested two independent answers per step and verified that reviewing preserves counts.",
    "by": "codex",
    "at": "2026-12-20T16:31Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T16:31Z",
+   "points": [
+    5,
+    7
+   ],
+   "ours": "tests/parity/refine/R24/R24.5.jpg",
    "picture": "handover/design/refine/R24/R24.5.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [

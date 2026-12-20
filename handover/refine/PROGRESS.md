@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**122 of 569 finished.** 430 to do, 17 built, not checked, 116 checked, 6 left out.
+**123 of 569 finished.** 430 to do, 16 built, not checked, 117 checked, 6 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
 | M10-13 The recipe page | 19 of 19 | - | - |
-| M10-14 The learning path, with real tools | 0 of 9 | R24.5 | R7.13, F17, F18, F19, F20, F21, F22, F23 |
+| M10-14 The learning path, with real tools | 1 of 9 | - | R7.13, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 0 of 6 | - | R27.9-14 |
 | M10-16 Admin prompts that name their job | 0 of 7 | - | R5.12-17, F25 |
 | M11-01 Shortcut presses the keys | 0 of 23 | - | R28.1-19, R28.27-28, F26, F27 |
@@ -69,6 +69,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R24.5 A path is finished** (2026-12-20, codex): Quiet completion card, four outcomes and review link. Five of seven colour points agree. Shows the skills the installed course actually covers, opens Slate and suggests review without promising an automatic reminder or saved answers. Tested two independent answers per step and verified that reviewing preserves counts.
 - **R8.11 Two values to choose** (2026-12-20, codex): The active adapter chip offers the two live connections. Three of five points agree. The installed recipe uses the verified, local-only traffic preview from F7, so its duration and address are also visible.
 - **R8.12 In Terminal** (2026-12-20, codex): Three of four points agree. The green confirmation replaces the facts for six seconds after a successful Put reply. The file chip contains the absolute checked path.
 - **R8.13 Terminal has a half-typed line** (2026-12-20, codex): All four points agree. The half-typed reply gives the amber warning with Copy and Try again. The command includes the selected full path.
@@ -108,4 +109,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R24.19 Still reading the tools** (2026-12-20, codex): The four pairs of grey bars use the result row height after a real unanswered request. All ten colour samples match. KWin adds title buttons and the current narrow sidebar switch affects the search field pending M10-11.
 - **R24.20 The tools can’t be read** (2026-12-20, codex): Unavailable catalogue shows the warning, both sentences and Try again in one row. The live frame has title buttons and the narrow header still has the sidebar switch pending M10-11.
 - **R26.18 A key file, or a signature** (2026-12-20, codex): The real ksshaskpass window names the example key and shows an empty password field with Cancel and OK. It uses its own lock icon and title. No key or connection was used.
-- **R26.1 The file is already there** (2026-12-20, codex): KIO shows the themed title, both dates and the rename field. Its own two side-by-side columns, full paths and file-size comparison make the window larger than the stacked example.
