@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**299 of 569 finished.** 245 to do, 25 built, not checked, 275 checked, 24 left out.
+**300 of 569 finished.** 245 to do, 24 built, not checked, 276 checked, 24 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-10 The dock | 19 of 19 | - | - |
 | M11-11 The control centre | 12 of 12 | - | - |
 | M11-12 The clock | 3 of 3 | - | - |
-| M11-13 Wi-Fi | 4 of 8 | R23.8-11 | - |
+| M11-13 Wi-Fi | 5 of 8 | R23.9-11 | - |
 | M11-14 Battery, Bluetooth and sound | 0 of 6 | - | R23.12-17 |
 | M11-15 Notices | 0 of 23 | - | R5.1-11, R5.18-23, R27.15-20 |
 | M11-16 Alt Tab, keys and screens | 0 of 19 | - | R25.1-19 |
@@ -91,6 +91,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R23.5 Its password** (2026-12-20, codex): Selected Cafe Guest in Plasma. The same row grew around the focused password field with the eye and Join. The sample on Join falls at a letter edge in software rendering.
 - **R23.6 Wrong password** (2026-12-20, codex): A rejected fixture password stays in the same field with the amber explanation. Used a disposable value of the same length. The Join sample is on the text.
 - **R23.7 Joining, and too slow** (2026-12-20, codex): Changed one letter and pressed Return. Stop was available immediately and the grey weak-signal line appeared after 15 seconds. The value is synthetic and Qt rounds the edges by a pixel.
+- **R23.8 It has a sign-in page** (2026-12-20, codex): Two rows, amber icon, Sign in and grey out-of-range network. The white point falls on text antialiasing. Checked the Browser arguments with a local mock only.
 - **R23.1 The month, and what you missed** (2026-12-20, codex): The Monday grid, arrows, two app icons, labels and Clear agree. Today is the 20th on this desktop, one day later than the reference. Six local notices also showed four newest first and all six on Show all.
 - **R23.2 Nothing missed, and quiet** (2026-12-20, codex): The empty message, crossed bell, switch and an hour from the live clock agree. Checked Inhibited over D-Bus, next morning was 08:00, indefinite stayed on until cleared. The selected day follows the date.
 - **R23.3 Padma** (2026-12-20, codex): Padma, same grid, empty history and Quiet off in their places. The blue-green day highlight moved to the live 20th. Plasma rounds the frame by a pixel.
@@ -126,4 +127,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R3.19 Neel** (2026-12-20, codex): Blue Neel and compact Watch hover name. Native task marker and panel handle.
 - **R1.29 Nothing copied** (2026-12-20, codex): Home lab alone on the near-black pill. 36 px Plasma panel and actual wallpaper.
 - **R1.30 Clips here** (2026-12-20, codex): Three clips, mono count and blue dot on a paired reachable phone fixture. Live background.
-- **R1.31 Just copied** (2026-12-20, codex): Check, Copied and truncated mono preview for 1.5 seconds. Actual local text from Klipper.

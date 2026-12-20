@@ -10800,10 +10800,10 @@
    "title": "It has a sign-in page",
    "sheet": "What the bar opens: Wi-Fi: the bar’s icon opens this, not Plasma’s list",
    "note": "Also a notice. The page opens in Browser, in a window of its own.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Two rows, amber icon, Sign in and grey out-of-range network. The white point falls on text antialiasing. Checked the Browser arguments with a local mock only.",
    "by": "codex",
-   "at": "2026-12-20T21:03Z",
+   "at": "2026-12-20T21:05Z",
    "compared": "2026-12-20T21:04Z",
    "points": [
     5,
