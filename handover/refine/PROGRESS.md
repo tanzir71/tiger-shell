@@ -2,11 +2,11 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**0 of 569 finished.** 564 to do, 5 built, not checked, 0 checked, 0 left out.
+**1 of 569 finished.** 564 to do, 4 built, not checked, 1 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
-| M10-02 Shared parts, drop-down lists and the question window | 0 of 27 | R19.1-5 | R19.6-12, R22.9-12, R27.1-8, R27.21-23 |
+| M10-02 Shared parts, drop-down lists and the question window | 1 of 27 | R19.2-5 | R19.6-12, R22.9-12, R27.1-8, R27.21-23 |
 | M10-03 Menus | 0 of 26 | - | R2.1-7, R2.14-17, R22.1-8, R22.13-19 |
 | M10-04 The X-ray panel | 0 of 7 | - | R2.8-13, R2.18 |
 | M10-05 One widget theme for every program's windows | 0 of 6 | - | R18.17, R26.7, R26.12, R26.20-22 |
@@ -57,3 +57,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-17 The website says what waits | 0 of 3 | - | F49, F50, F51 |
 | M12-18 Small screens, and the last look | 0 of 1 | - | R20.1 |
 | M12-19 The Shelf | 0 of 1 | - | F52 |
+
+## Checked last
+
+- **R19.1 Monsoon** (2026-12-20, unnamed): Monsoon. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once. Letters sit up to 1 px apart, and the gallery's corners show the wallpaper, not the sheet.

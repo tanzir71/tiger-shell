@@ -8966,13 +8966,13 @@
    "title": "Monsoon",
    "sheet": "Shared parts: Controls, in every state",
    "note": "One focus mark for everything: accent.soft behind, and a 2 px line inside the foot. Corners are 6 everywhere. Button corner 7 in the old table is replaced by 6.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Monsoon. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once. Letters sit up to 1 px apart, and the gallery's corners show the wallpaper, not the sheet.",
    "by": "",
-   "at": "2026-12-20T09:59Z",
-   "compared": "2026-12-20T09:58Z",
+   "at": "2026-12-20T10:01Z",
+   "compared": "2026-12-20T10:01Z",
    "points": [
-    30,
+    34,
     48
    ],
    "ours": "tests/parity/refine/R19/R19.1.jpg",
@@ -8999,9 +8999,9 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T09:59Z",
-   "compared": "2026-12-20T09:58Z",
+   "compared": "2026-12-20T10:01Z",
    "points": [
-    27,
+    31,
     48
    ],
    "ours": "tests/parity/refine/R19/R19.2.jpg",
@@ -9028,9 +9028,9 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T09:59Z",
-   "compared": "2026-12-20T09:58Z",
+   "compared": "2026-12-20T10:01Z",
    "points": [
-    28,
+    32,
     48
    ],
    "ours": "tests/parity/refine/R19/R19.3.jpg",
@@ -9057,9 +9057,9 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T09:59Z",
-   "compared": "2026-12-20T09:58Z",
+   "compared": "2026-12-20T10:01Z",
    "points": [
-    26,
+    30,
     48
    ],
    "ours": "tests/parity/refine/R19/R19.4.jpg",
@@ -9086,7 +9086,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T09:54Z",
-   "compared": "2026-12-20T09:58Z",
+   "compared": "2026-12-20T10:01Z",
    "points": [
     10,
     10
