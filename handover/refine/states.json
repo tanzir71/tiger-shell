@@ -1179,10 +1179,10 @@
    "title": "An app’s menu",
    "sheet": "Menus and X-ray: Menus",
    "note": "Rows 26, corner 10, 5 padding. A tick uses a 14 px column only if one row can be ticked.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The Files menu has rounded corners, disabled grey text, 26 px rows and right-aligned shortcuts. Dolphin supplies its own icons, Create New and additional actions. Hover was outside Rename in this grab.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:52Z",
    "points": [
     1,
