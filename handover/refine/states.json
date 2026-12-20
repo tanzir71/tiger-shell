@@ -5652,10 +5652,10 @@
    "title": "Files held over the window",
    "sheet": "Phone: Inside a tab, when it is not all there",
    "note": "The whole pane takes the drop. The strip turns accent.soft and counts them.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Real Qt drag across the pane dimmed the gallery and showed Let go to send 3 files, 24 MB. Cancelled before release. Full native pane includes a Bluetooth banner and the strip falls below the 300 px reference crop.",
    "by": "codex",
-   "at": "2026-12-20T23:16Z",
+   "at": "2026-12-20T23:20Z",
    "compared": "2026-12-20T23:16Z",
    "points": [
     0,
