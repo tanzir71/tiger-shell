@@ -11032,10 +11032,10 @@
    "title": "Something is playing",
    "sheet": "What the bar opens: Battery, Bluetooth, sound",
    "note": "A card in the control centre, above the bars. It goes when the sound ends.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same 344 by 56 Browser card, art, two lines, three controls and both colours. The surrounding live Control Centre shows its volume bar below as specified. Software text edges differ. MPRIS reported Playing then Stopped and the card disappeared.",
    "by": "codex",
-   "at": "2026-12-20T21:22Z",
+   "at": "2026-12-20T21:23Z",
    "compared": "2026-12-20T21:23Z",
    "points": [
     2,

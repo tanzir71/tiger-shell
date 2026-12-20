@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**307 of 569 finished.** 239 to do, 23 built, not checked, 280 checked, 27 left out.
+**308 of 569 finished.** 239 to do, 22 built, not checked, 281 checked, 27 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-11 The control centre | 12 of 12 | - | - |
 | M11-12 The clock | 3 of 3 | - | - |
 | M11-13 Wi-Fi | 8 of 8 | - | - |
-| M11-14 Battery, Bluetooth and sound | 4 of 6 | R23.16-17 | - |
+| M11-14 Battery, Bluetooth and sound | 5 of 6 | R23.17 | - |
 | M11-15 Notices | 0 of 23 | - | R5.1-11, R5.18-23, R27.15-20 |
 | M11-16 Alt Tab, keys and screens | 0 of 19 | - | R25.1-19 |
 | M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
@@ -93,6 +93,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R23.13 Adding headphones** (2026-12-20, codex): Simulated nearby devices on the live Plasma bar. Same title, two rows, icons, Add buttons and tip, all four colours. Plasma rounds the top padding by a pixel and software text edges differ.
 - **R23.14 A keyboard with a code** (2026-12-20, codex): Clicking Add in the fixture gives the same keyboard, prompt, six grouped mono digits and waiting line. Both colours agree. One pixel of vertical rounding and software edges. No physical pairing.
 - **R23.15 Where the sound goes** (2026-12-20, codex): Same three rows, icons, Earbuds highlight and tick, 64% and HDMI hint. Three colour points agree. Plasma rounds the top by one pixel. wpctl confirmed the selected virtual output.
+- **R23.16 Something is playing** (2026-12-20, codex): Same 344 by 56 Browser card, art, two lines, three controls and both colours. The surrounding live Control Centre shows its volume bar below as specified. Software text edges differ. MPRIS reported Playing then Stopped and the card disappeared.
 - **R23.4 In range** (2026-12-20, codex): Isolated radio fixture, five rows with the joined network, locks, signal icons and open warning. Five colours agree. Qt rounds the inset a pixel.
 - **R23.5 Its password** (2026-12-20, codex): Selected Cafe Guest in Plasma. The same row grew around the focused password field with the eye and Join. The sample on Join falls at a letter edge in software rendering.
 - **R23.6 Wrong password** (2026-12-20, codex): A rejected fixture password stays in the same field with the amber explanation. Used a disposable value of the same length. The Join sample is on the text.
@@ -129,4 +130,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R3.14 Sending** (2026-12-20, codex): Sending, 64% and 2 px progress track. Simulated nine files remaining of 25. Native adjacent tiles.
 - **R3.15 Package missing** (2026-12-20, codex): With the real launcher removed from a disposable desktop the fallback retained its name and 40% tile per brief. Plasma handle.
 - **R3.16 Hover, with two windows open** (2026-12-20, codex): After 400 ms two terminal titles and live activation ages appear without previews. Native small icon and surrounding tiles.
-- **R3.17 1280 wide, 14 apps open** (2026-12-20, codex): 14 sample windows in 1280. 44 px tiles stay on a 58 px pitch with dots. Native panel handle.
