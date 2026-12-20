@@ -4,3 +4,4 @@ date cal uptime whoami id uname hostname arch free lscpu lsblk
 findmnt lsusb lspci rfkill which whereis whatis man help
 echo printf seq factor fmt fold nl column paste tac rev
 sha256sum sha512sum b2sum exiftool mediainfo ffprobe
+git tar gzip zip unzip touch mkdir

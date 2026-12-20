@@ -45,7 +45,7 @@
         <h2>Try a shortcut in Files</h2>
         <p>Open Files, point at the line and choose <strong>New tab</strong>. The first time, choose <strong>Allow</strong> to let Shortcut press keys for you. Plasma may also ask to share your keyboard. You can still read the keys and press them yourself.</p>
         <p>For the keyboard, press <kbd>Super</kbd> and <kbd>/</kbd>, then press the number on a tile. <kbd>Esc</kbd> closes the numbered panel. In full screen the line disappears and the keys still work. In Terminal, Super and / opens the full sheet.</p>
-        <p>Choose <strong>All 12</strong> to show more tiles, or <strong>The desk</strong> for <a href="../keys/">desktop shortcuts</a>. Right-click the line to move it or open settings. Use the pencil to edit a list if you’ve changed an app’s keys.</p>
+        <p>Choose <strong>All</strong> beside the count to see more tiles. Lists with more than 12 keys open the full sheet. Choose <strong>The desk</strong> for <a href="../keys/">desktop shortcuts</a>. Right-click the line to move it or open settings. Use the pencil to edit a list if you’ve changed an app’s keys.</p>
         <aside class="note"><strong>Check the window first</strong>Shortcut stops if another window comes to the front. It also refuses on the lock screen and in known password prompts. Apps can have other password fields that Shortcut can’t recognize.</aside>
         <h2>Make your own tiles</h2>
         <p>Open <strong>Shortcut</strong> from the launcher. Choose an app or select <strong>Add an app</strong>. Open windows appear first. Choose <strong>Add a key</strong>, give it a name, click the Keys field and press the combination. Press Enter to finish recording. If another action already uses those keys, check the warning before saving.</p>
@@ -59,12 +59,12 @@
         <ol>
           <li>Open Terminal with Super and T. Type <code>ls</code> at an empty prompt. Leave the cursor there.</li>
           <li>Press Super and / to see examples. Use Up and Down to pick a line. For example, <code>ls -a</code> includes hidden files.</li>
-          <li>Press Enter in the sheet to replace the line at the prompt. Read it and change any sample paths. It runs only when you press Enter in Terminal.</li>
+          <li>Press Enter in the sheet to fill in the example. It only replaces the exact command name. If you’ve already added anything, your edit stays in place. Read the line and change any sample paths. It runs only when you press Enter in Terminal.</li>
         </ol>
-        <p>The sheet uses the first word at the prompt. It does not read the arguments. It has offline examples for 63 everyday commands. For a supported command, Full manual opens its installed manual in a new Terminal tab. Press <kbd>q</kbd> to leave the manual.</p>
+        <p>The sheet looks up the first word at the prompt. The arguments stay in Terminal. It includes 70 offline pages for everyday commands. Some tools have a short explanation from Toolbox instead. Choose <strong>Full manual</strong> to open an installed command manual in Terminal. Press <kbd>q</kbd> to leave the manual.</p>
         <p>From <a href="https://github.com/tldr-pages/tldr/tree/3b17800dbd75c5e19287e2f955c5886c446d2ec3">tldr-pages</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The desk shortens some examples and shows one choice at a time.</p>
         <h2>Keep your own lines</h2>
-        <p>Choose <strong>My own</strong>, then <strong>Add a line</strong>. Give it a name you’ll recognize, like “Show where I am”. Enter <code>pwd</code> as the command and press Save. Choose the bin beside a line to remove it.</p>
+        <p>Choose <strong>My own</strong>, then <strong>Add a line</strong>. Give it a name you’ll recognize, like “Show where I am”. Enter <code>pwd</code> as the command and press Save. To use it, start with an empty prompt. To delete it, choose the bin beside the line, then <strong>Remove</strong>. Choose <strong>Keep</strong> to cancel.</p>
         <aside class="note"><strong>Keep secrets out</strong>The desk saves these lines as readable text in <code>~/.local/share/tigershell/mine.yaml</code>. Leave passwords and private keys out of the file.</aside>
         <p>If you don’t know the name of the command yet, <a href="../find-a-tool/">find a tool by what it does</a>.</p>
       </article>

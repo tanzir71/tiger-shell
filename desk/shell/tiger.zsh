@@ -45,7 +45,11 @@ _tiger_busy() {
 _tiger_redraw() {
   emulate -L zsh
   [[ $_tiger_ready == 1 ]] || return 0
-  local first=${${(z)BUFFER}[1]-}
+  # A one-word expansion is a scalar in zsh. Index an explicit array so
+  # a command without arguments does not collapse to its first character.
+  local -a tokens
+  tokens=("${(@z)BUFFER}")
+  local first=${tokens[1]-}
   # The helper needs a program name only. Never publish the rest of the line.
   [[ $first == [[:alnum:]]* && $first != *[^[:alnum:]_.+-]* ]] || first=''
   [[ $first != $_tiger_word ]] || return 0
@@ -59,9 +63,16 @@ _tiger_receive() {
   emulate -L zsh
   local line="$_tiger_dir/line" target="$_tiger_dir/line.target" text=''
   [[ $_tiger_ready == 1 && -f $target && -O $target && ! -L $target ]] || return 0
-  [[ $(<"$target") == $_tiger_id && -f $line && -O $line && ! -L $line ]] || return 0
+  local request=$(<"$target") expected=''
+  if [[ $request == "$_tiger_id:"* ]]; then
+    expected=${request#*:}
+    [[ -n $expected && $expected != *[^a-z0-9.+-]* ]] || return 0
+  elif [[ $request != "$_tiger_id" ]]; then
+    return 0
+  fi
+  [[ -f $line && -O $line && ! -L $line ]] || return 0
   # ZLE owns the current edit. A key can arrive after the desk selects this prompt.
-  if [[ -n $BUFFER ]]; then
+  if [[ $BUFFER != "$expected" ]]; then
     local reply="$_tiger_dir/.answer-$$"
     (umask 077; print -rn -- busy >| "$reply") &&
       zf_mv -f -- "$reply" "$_tiger_dir/line.answer" || return 0

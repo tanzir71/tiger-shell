@@ -142,6 +142,12 @@ Kit.Panel {
         hide()
         edit(choice, row || null)
     }
+    function fromSheet(data, row) {
+        if (sending) return
+        atPointer = false
+        present(data, true, false)
+        choose(row)
+    }
     function choose(row) {
         if (sending || disabled || !row) return
         if (sheet.line?.press === false) {
@@ -277,8 +283,9 @@ Kit.Panel {
                  root.preferences.show !== false && root.enabledForApp
         flags: Qt.FramelessWindowHint | Qt.Tool | Qt.WindowDoesNotAcceptFocus
         color: "transparent"
-        width: toast.running ? Math.max(130, receipt.implicitWidth + 16) : 104
-        height: toast.running ? 40 : 10
+        readonly property bool hint: near.hovered && root.preferences.opens === "key" && !toast.running
+        width: toast.running ? Math.max(130, receipt.implicitWidth + 16) : hint ? help.implicitWidth + 16 : 104
+        height: toast.running || hint ? Math.max(38, help.implicitHeight + 20) : 10
         LayerShell.Window.scope: "tiger-shortcut-line"
         LayerShell.Window.anchors: root.anchor
         LayerShell.Window.margins.left: root.place === "left" ? 12 : 0
@@ -290,6 +297,22 @@ Kit.Panel {
         LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
         LayerShell.Window.activateOnShow: false
         Line { bright: near.hovered || toast.running }
+        Rectangle {
+            visible: handle.hint
+            width: parent.width; height: help.implicitHeight + 6
+            radius: 6; color: Kit.Theme.surfaceMenu
+            Row {
+                id: help
+                anchors.centerIn: parent
+                spacing: 8
+                Label { text: "Shortcut"; anchors.verticalCenter: parent.verticalCenter }
+                Row {
+                    spacing: 8
+                    Kit.Key { text: "Super" }
+                    Kit.Key { text: "/" }
+                }
+            }
+        }
         Rectangle {
             visible: toast.running
             width: parent.width; height: 24
@@ -507,7 +530,7 @@ Kit.Panel {
             Kit.Button {
                 visible: !root.warning && root.more.length > 0 && !root.atPointer
                 kind: "icon"
-                text: root.expanded ? "Fewer" : "All " + (root.more.length + root.top.length)
+                text: root.expanded ? "Fewer" : "All " + root.entries.length
                 rightPadding: 22 * root.s
                 Kit.Icon {
                     anchors.verticalCenter: parent.verticalCenter; anchors.right: parent.right; anchors.rightMargin: 4
@@ -515,7 +538,12 @@ Kit.Panel {
                     name: "caret-down"
                     rotation: root.expanded ? 0 : 180
                 }
-                onClicked: root.expanded = !root.expanded
+                onClicked: {
+                    if (!root.expanded && root.entries.length > root.top.length + root.more.length) {
+                        root.hide()
+                        root.fullSheet()
+                    } else root.expanded = !root.expanded
+                }
             }
             Kit.Button {
                 kind: "icon"; glyph: "note-pencil"; Accessible.name: "Edit shortcuts"

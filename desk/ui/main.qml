@@ -11,7 +11,9 @@ QtObject {
     readonly property Capture capture: Capture {}
     readonly property Speak speak: Speak {}
     readonly property Toolbox toolbox: Toolbox {}
-    readonly property Cheats cheats: Cheats {}
+    readonly property Cheats cheats: Cheats {
+        onPressTile: (sheet, row) => host.shortcut.fromSheet(sheet, row)
+    }
     readonly property DeskUI.Shortcut shortcut: DeskUI.Shortcut {
         fullVisible: host.cheats.visible
         onFullSheet: host.cheats.toggle()

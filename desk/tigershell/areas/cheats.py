@@ -1,5 +1,6 @@
 """App shortcuts and offline command examples. Never read a command's arguments."""
 import asyncio
+from difflib import get_close_matches
 from functools import lru_cache
 import json
 import os
@@ -31,6 +32,8 @@ _ALIASES = {"firefox-esr": "firefox", "burp-startburp": "burpsuite", "burp": "bu
             "chromium-browser": "chromium"}
 _MINE = paths.STATE / "mine.yaml"
 _CACHE = paths.SHARE / "tldr"
+_FALLBACK = {"exifprobe": "exifprobe", "ewfinfo": "ewf-tools", "foremost": "foremost"}
+_PASSWORD = re.compile(r"(?:^|\s)--password(?:=|\s+)\S", re.I)
 _host = None
 _lock = asyncio.Lock()
 _keyboard = None
@@ -56,10 +59,24 @@ def _keys(app):
 
 @lru_cache(maxsize=1)
 def _supported():
-    return frozenset((paths.REGISTRY / "tldr.txt").read_text(encoding="utf-8").split())
+    pages = _CACHE / "tldr-pages/pages.en"
+    selected = set((paths.REGISTRY / "tldr.txt").read_text(encoding="utf-8").split())
+    if not pages.is_dir():
+        return frozenset(selected)  # Report a missing cache on a development desk.
+    return frozenset(p.stem for system in ("linux", "common")
+                     for p in (pages / system).glob("*.md") if p.stem in selected)
 
 
-def _word():
+@lru_cache(maxsize=1)
+def _manuals():
+    # Index filenames once. Never pass an unknown word to a process or a path lookup.
+    return frozenset(p.name.rsplit("." + section, 1)[0]
+                     for base in ("/usr/share/man", "/usr/local/share/man")
+                     for section in ("1", "8")
+                     for p in (Path(base) / ("man" + section)).glob("*." + section + "*"))
+
+
+def _typed():
     path = paths.runtime() / "typing"
     try:
         info = path.lstat()
@@ -70,7 +87,14 @@ def _word():
     except (FileNotFoundError, UnicodeError):
         return ""
     # Unrecognized text stays out of the UI, process arguments and logs.
-    return value if re.fullmatch(r"[a-z][a-z0-9.+-]*", value) and value in _supported() else ""
+    return value if re.fullmatch(r"[a-z][a-z0-9.+-]*", value) else ""
+
+
+def _match(value):
+    if not value or value in _supported() or value in _FALLBACK or value in _manuals():
+        return value, False, ""
+    guesses = get_close_matches(value, sorted(_supported()), n=1, cutoff=.65) if len(value) >= 2 else []
+    return "", True, guesses[0] if guesses else ""
 
 
 def _app_id(key):
@@ -79,11 +103,16 @@ def _app_id(key):
     return name if name in _NAMES else key
 
 
-def _context():
+def _selection():
     window = front.behind_panel()
     key = _app_id(window.get("resourceClass", "").casefold().removesuffix(".desktop"))
     app = key if key in _NAMES or key and key != "line" and key in shortcuts.preferences() else "desk"
-    return app, _word() if app == "konsole" else "", window.get("pid", 0)
+    word, unknown, guess = _match(_typed() if app == "konsole" and not _private(window) else "")
+    return app, word, window.get("pid", 0), unknown, guess
+
+
+def _context():
+    return _selection()[:3]
 
 
 def _valid(value, length):
@@ -303,6 +332,12 @@ def _examples(word, source):
 
 @lru_cache(maxsize=64)
 def _page(word):
+    if word in _FALLBACK and word not in _supported():
+        from .tools import catalogue
+        tool = catalogue()[0].get(_FALLBACK[word])
+        if tool and tool["first"].partition(" ")[0] == word:
+            return [{"line": tool["first"], "title": tool["does"], "parts": tool["parts"]}]
+        return []
     if word not in _supported():
         return []
     result = run(["tldr", "--raw", "--no-auto-update", "--language", "en", word],
@@ -315,8 +350,10 @@ def _page(word):
 
 async def state():
     try:
-        app, word, pid = _context()
+        app, word, pid, missing, guess = await asyncio.to_thread(_selection)
         window = front.state()
+        if window.get("panel"):
+            window = front.behind_panel()
         data = shortcuts.preferences()
         raw = window.get("resourceClass", "").split(".")[-1][:40]
         unknown = app == "desk" and raw.casefold() not in ("", "plasmashell", "desktop", "ui", "tiger shell")
@@ -327,6 +364,8 @@ async def state():
             except ControlError as error:
                 message = str(error)
         return {"app": app, "name": _names(data).get(app, app), "word": word, "target": pid,
+                "unknownCommand": missing, "suggestion": guess,
+                "manual": bool((word or guess) and (word or guess) in _manuals()),
                 "enabled": data.get(app, {}).get("enabled", True),
                 "className": window.get("resourceClass", "").casefold().removesuffix(".desktop"),
                 "keys": _rows(app, data), "examples": rows, "message": message,
@@ -349,19 +388,23 @@ def _mine():
     rows = yaml.safe_load(_MINE.read_text(encoding="utf-8"))
     if (not isinstance(rows, list) or len(rows) > 200 or
             any(not isinstance(r, dict) or set(r) != {"id", "title", "line"} or
-                not _valid(r["title"], 90) or not _valid(r["line"], 480) or
+                not _valid(r["title"], 90) or not _valid(r["line"], 600) or
                 not _valid(r["id"], 32) for r in rows) or len({r["id"] for r in rows}) != len(rows)):
         raise ValueError("Invalid personal line.")
     return rows
 
 
+def _public_lines(rows):
+    return [dict(row, line="", password=True) if _PASSWORD.search(row["line"]) else row for row in rows]
+
+
 def _personal(action, args):
     rows = _mine()
     if action == "mine":
-        return {"ok": True, "rows": rows}
+        return {"ok": True, "rows": _public_lines(rows)}
     if action == "add":
         title, line = args.get("title"), args.get("line")
-        if not _valid(title, 90) or not _valid(line, 480):
+        if not _valid(title, 90) or not _valid(line, 600):
             raise ControlError("Give it a name and one line of printable text.")
         if len(rows) >= 200:
             raise ControlError("Remove a saved line before adding another.", 1)
@@ -375,7 +418,7 @@ def _personal(action, args):
     if len(saved.encode()) > 512 * 1024:
         raise ControlError("Remove a saved line to make room.", 1)
     settings.write_private(_MINE, saved)
-    return {"ok": True, "rows": rows, "message": "Saved" if action == "add" else "Removed"}
+    return {"ok": True, "rows": _public_lines(rows), "message": "Saved" if action == "add" else "Removed"}
 
 
 async def act(action, args):
@@ -405,11 +448,17 @@ async def act(action, args):
         if action in ("mine", "add", "remove"):
             async with _lock:
                 return await asyncio.to_thread(_personal, action, args)
-        app, word, pid = _context()
+        app, word, pid, missing, guess = await asyncio.to_thread(_selection)
         if action == "manual":
-            if not word or word != args.get("word"):
-                raise ControlError("Type the name of a supported command in Terminal first.")
-            result = await asyncio.to_thread(launch, ["konsole", "--new-tab", "-e", "man", "--", word])
+            name = word or guess
+            if not name or name != args.get("word") or name not in _manuals():
+                raise ControlError("Type a command with a local manual in Terminal first.")
+            check = await asyncio.to_thread(run, ["man", "-w", "--", name], timeout=3)
+            if not check.ok or not check.output.strip():
+                raise ControlError("There is no local manual for that command.")
+            if (app, word, pid, missing, guess) != _selection():
+                raise ControlError("The command changed. Reopen Shortcut.")
+            result = await asyncio.to_thread(launch, ["konsole", "--new-tab", "-e", "man", "--", name])
             if not result.ok:
                 raise ControlError(result.message, 4)
             return {"ok": True, "message": "Opened"}
@@ -421,14 +470,14 @@ async def act(action, args):
             i = args.get("index")
             rows = await asyncio.to_thread(_page, word) if word and word == args.get("word") else []
             row = rows[i] if type(i) is int and 0 <= i < len(rows) else None
-        if (not row or row["line"] != args.get("line") or args.get("target") != pid
+        if (not row or _public_lines([row])[0]["line"] != args.get("line") or args.get("target") != pid
                 or (app, word, pid) != _context()):
             raise ControlError("The selection changed. Reopen Shortcut and choose again.")
         from ..terminal import put
         if app == "konsole":
             await front.return_to(pid)
         # A non-terminal app gets its own new prompt, never a background tab.
-        return await asyncio.to_thread(put, row["line"], pid or -1)
+        return await asyncio.to_thread(put, row["line"], pid or -1, complete=word if "id" not in args else "")
     except (DBusError, TimeoutError) as error:
         raise ControlError("Check keyboard access in Plasma and try again.", 4) from error
     except (ValueError, OSError, yaml.YAMLError) as error:

@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import os
 from pathlib import Path
+import re
 import signal
 import stat
 import threading
@@ -106,8 +107,8 @@ def _select(folder, front_pid, event):
             raise ControlError("Konsole did not open a prompt in three seconds. Check the zsh setup.", 4)
 
 
-def put(line: str, front_pid: int = 0) -> dict:
-    result = _deliver(line, front_pid)
+def put(line: str, front_pid: int = 0, *, complete: str = "") -> dict:
+    result = _deliver(line, front_pid, complete)
     # Never invite another delivery just because saving its progress failed.
     from . import tool_progress
     try:
@@ -120,12 +121,15 @@ def put(line: str, front_pid: int = 0) -> dict:
     return result
 
 
-def _deliver(line: str, front_pid: int) -> dict:
+def _deliver(line: str, front_pid: int, complete: str = "") -> dict:
     if not isinstance(line, str) or not line.strip() or any(
             unicodedata.category(c) in {"Cc", "Cs", "Zl", "Zp"} or c in BIDI for c in line):
         raise ControlError("Supply one line without control characters or line breaks.")
     if len(line) > LONGEST:
         raise ControlError(f"Supply one line of at most {LONGEST} characters.")
+    if complete and (not re.fullmatch(r"[a-z][a-z0-9.+-]{0,63}", complete)
+                     or line.partition(" ")[0] != complete or front_pid <= 0):
+        raise ControlError("Choose an example for the command in front.")
     if not hasattr(os, "pidfd_open") or not hasattr(signal, "pidfd_send_signal"):
         raise ControlError("This needs a Linux desktop with a running zsh prompt.", 4)
     import fcntl
@@ -155,7 +159,7 @@ def _deliver(line: str, front_pid: int) -> dict:
             descriptor = os.pidfd_open(shell.pid)
             try:
                 settings.write_private(payload, line)
-                settings.write_private(target, shell.token)
+                settings.write_private(target, shell.token + (":" + complete if complete else ""))
                 if not shell.idle() or shell not in _shells(folder):
                     raise ControlError("The terminal changed. Choose the prompt again.", 1)
                 signal.pidfd_send_signal(descriptor, signal.SIGUSR1)

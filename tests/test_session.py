@@ -428,6 +428,62 @@ def test_shortcut_settings_and_pictured_actions(monkeypatch, tmp_path):
     assert States.local("Act", ["cheats", "lists", "{}"], {"from": "desk"}) == "cheats"
 
 
+def test_sheet_known_words_and_manual(monkeypatch, tmp_path):
+    from tigershell.areas import cheats
+
+    monkeypatch.setattr(cheats, "_supported", lambda: {"ls", "git"})
+    monkeypatch.setattr(cheats, "_manuals", lambda: {"printf", "git"})
+    monkeypatch.setattr(cheats, "_host", SimpleNamespace(bus=None))
+    monkeypatch.setattr(cheats, "require_unlocked", AsyncMock())
+    monkeypatch.setattr(cheats.shortcuts, "preferences", lambda: {})
+    monkeypatch.setattr(paths, "runtime", lambda: tmp_path)
+    window = dict(resourceClass="org.kde.konsole", pid=17, window="example")
+    monkeypatch.setattr(cheats.front, "behind_panel", lambda: window)
+    monkeypatch.setattr(cheats.front, "state", lambda: dict(panel=True))
+    p = tmp_path / "typing"
+    p.write_text("gti")
+    p.chmod(0o600)
+    state = asyncio.run(cheats.state())
+    assert state["unknownCommand"] and state["suggestion"] == "git"
+    assert not state["word"] and "gti" not in json.dumps(state)
+    assert state["window"] == "example"
+    p.write_text("printf")
+    check = Mock(return_value=SimpleNamespace(ok=True, output="/usr/share/man/man1/printf.1.gz"))
+    launch = Mock(return_value=SimpleNamespace(ok=True))
+    monkeypatch.setattr(cheats, "run", check)
+    monkeypatch.setattr(cheats, "launch", launch)
+    assert asyncio.run(cheats.state())["manual"]
+    with pytest.raises(ControlError):
+        asyncio.run(cheats.act("manual", {"word": "git"}))
+    check.assert_not_called()
+    assert asyncio.run(cheats.act("manual", {"word": "printf"}))["ok"]
+    check.assert_called_once_with(["man", "-w", "--", "printf"], timeout=3)
+    launch.assert_called_once_with(["konsole", "--new-tab", "-e", "man", "--", "printf"])
+    p.write_text("exifprobe")
+    row = asyncio.run(cheats.state())["examples"][0]
+    assert row["line"] == "exifprobe FILE" and len(row["parts"]) == 2
+    p.write_text("git extra")
+    assert not cheats._typed()
+    p.write_text("git")
+    p.chmod(0o644)
+    assert not cheats._typed()
+
+
+def test_personal_sheet_private_lines(monkeypatch, tmp_path):
+    from tigershell.areas import cheats
+
+    monkeypatch.setattr(cheats, "_MINE", tmp_path / "mine.yaml")
+    record = {"line": "a" * 600, "title": "Long line"}
+    assert cheats._personal("add", record)["rows"][0]["line"] == record["line"]
+    with pytest.raises(ControlError):
+        cheats._personal("add", dict(record, line="a" * 601))
+    row = cheats._personal("add", {"title": "Sample", "line": "sample --password placeholder"})["rows"][0]
+    assert row["password"] and row["line"] == ""
+    assert "placeholder" not in json.dumps(cheats._personal("mine", {}))
+    assert not cheats._MINE.stat().st_mode & 0o077
+    assert len(cheats._personal("remove", {"id": row["id"]})["rows"]) == 1
+
+
 def test_extra_shortcuts_and_open_app_order(monkeypatch):
     from tigershell import find, portal
     from tigershell.areas import cheats
@@ -663,8 +719,17 @@ def test_editable_prompt(tmp_path, monkeypatch):
         })
     try:
         read_until(fd, b"\033[?1004h")
+        os.write(fd, b"git")
+        read_until(fd, b"git")
+        assert (paths.runtime() / "typing").read_text() == "git"
+        assert terminal.put("git --help", os.getpid(), complete="git")["ok"]
+        os.write(fd, b"\x07")
+        read_until(fd, b"BUFFER=[git --help]")
         os.write(fd, b"echo unfinished")
         read_until(fd, b"unfinished")
+        assert (paths.runtime() / "typing").read_text() == "echo"
+        with pytest.raises(ControlError, match="half-typed"):
+            terminal.put("echo replacement", os.getpid(), complete="echo")
         with pytest.raises(ControlError, match="half-typed line in Terminal"):
             terminal.put("echo replacement", os.getpid())
         assert not (paths.runtime() / "line.answer").exists()

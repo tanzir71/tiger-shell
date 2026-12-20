@@ -1,0 +1,159 @@
+{
+ "shared": {
+  "window": "cheats",
+  "theme": "monsoon",
+  "text": 100,
+  "answers": {
+   "State front": {
+    "window": "test"
+   }
+  }
+ },
+ "R9.1": {
+  "answers": {
+   "State cheats": {
+    "from": "desk",
+    "change": {
+     "app": "konsole",
+     "word": "git",
+     "manual": true,
+     "examples": [
+      {
+       "line": "git subcommand",
+       "title": "Execute a Git subcommand"
+      },
+      {
+       "line": "git -C path/to/repo subcommand",
+       "title": "Execute a Git subcommand on a custom repository root path"
+      },
+      {
+       "line": "git --help",
+       "title": "Display help"
+      },
+      {
+       "line": "git help subcommand",
+       "title": "Display help for a specific subcommand"
+      },
+      {
+       "line": "git --version",
+       "title": "Display version"
+      }
+     ]
+    }
+   }
+  },
+  "open": "cheats.current = 1"
+ },
+ "R9.2": {
+  "answers": {
+   "State cheats": {
+    "from": "desk",
+    "change": {
+     "app": "dolphin"
+    }
+   }
+  },
+  "open": "cheats.sheet = Object.assign({}, cheats.sheet, {keys: cheats.sheet.keys.slice(0, 12)})"
+ },
+ "R9.3": {
+  "answers": {
+   "State cheats": {
+    "from": "desk",
+    "change": {
+     "app": "wireshark"
+    }
+   }
+  }
+ },
+ "R9.4": {
+  "answers": {
+   "State cheats": {
+    "from": "desk",
+    "change": {
+     "app": "desk",
+     "unknown": "Example"
+    }
+   }
+  }
+ },
+ "R9.5": {
+  "answers": {
+   "State cheats": {
+    "from": "desk",
+    "change": {
+     "app": "konsole",
+     "unknownCommand": true,
+     "suggestion": "git",
+     "manual": true
+    }
+   }
+  }
+ },
+ "R9.6": {
+  "answers": {
+   "State cheats": {
+    "from": "desk",
+    "change": {
+     "app": "konsole",
+     "word": "git",
+     "manual": true
+    }
+   },
+   "Act cheats mine": {
+    "ok": true,
+    "rows": []
+   }
+  },
+  "open": "cheats.section(true)"
+ },
+ "R9.7": {
+  "answers": {
+   "State cheats": {
+    "from": "desk",
+    "change": {
+     "app": "konsole",
+     "word": "git",
+     "manual": true
+    }
+   }
+  },
+  "open": "cheats.mine = true; cheats.saved = [{\"id\": \"b\", \"title\": \"Recent commits\", \"line\": \"git log --oneline\"}]; cheats.beginEdit(\"List hidden files\", \"ls -a\")"
+ },
+ "R9.8": {
+  "answers": {
+   "State cheats": {
+    "from": "desk",
+    "change": {
+     "app": "konsole",
+     "word": "git",
+     "manual": true
+    }
+   }
+  },
+  "open": "cheats.mine = true; cheats.saved = [{\"id\": \"a\", \"title\": \"List hidden files\", \"line\": \"ls -a\"}, {\"id\": \"b\", \"title\": \"Recent commits\", \"line\": \"git log --oneline\"}, {\"id\": \"c\", \"title\": \"Saved line\", \"line\": \"\", \"password\": true}]; cheats.removing = \"b\""
+ },
+ "R9.11": {
+  "theme": "padma",
+  "answers": {
+   "State cheats": {
+    "from": "desk",
+    "change": {
+     "app": "konsole",
+     "word": "git",
+     "manual": true,
+     "examples": [
+      {
+       "line": "git help subcommand",
+       "title": "Display help for a specific subcommand"
+      },
+      {
+       "line": "git --version",
+       "title": "Display version"
+      }
+     ]
+    }
+   }
+  },
+  "open": "cheats.current = 1"
+ }
+}
