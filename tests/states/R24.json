@@ -59,5 +59,9 @@
  "R24.18": {"size": [640, 366], "open": "toolbox.example('photo')", "then": "toolbox.offer(0, 220, 90)"},
  "R24.19": {"size": [640, 366], "answers": {"State tools": null}, "wait": 0.5},
  "R24.20": {"size": [640, 366], "answers": {"State tools": {"ok": false, "message": "The catalogue is unavailable."}}},
- "R24.21": {"size": [640, 366], "open": "toolbox.example('photo')", "then": "toolbox.move(1)"}
+ "R24.21": {"size": [640, 366], "open": "toolbox.example('photo')", "then": "toolbox.move(1)"},
+ "R24.22": {"size": [836, 520], "open": "toolbox.browse('web', false)"},
+ "R24.23": {"size": [388, 520], "open": "toolbox.example('recover deleted photos')", "then": "toolbox.choose(0, false)"},
+ "R24.24": {"theme": "padma", "open": "toolbox.browse('web', false)", "click": ["On this stick"]},
+ "R24.25": {"theme": "jonaki", "open": "toolbox.browse('web', false)", "click": ["On this stick"]}
 }

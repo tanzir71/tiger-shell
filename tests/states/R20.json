@@ -1,0 +1,18 @@
+{
+ "shared": {
+  "window": "toolbox",
+  "size": [1216, 628],
+  "origin": [32, 54],
+  "screen": [0, 0, 1280, 720],
+  "theme": "monsoon",
+  "text": 150,
+  "reset": "toolbox.index = []; toolbox.page = 'catalogue'; toolbox.pending = ''; toolbox.message = ''; toolbox.browse('', false)",
+  "open": "toolbox.example('recover deleted photos')",
+  "answers": {
+   "State tools": {"from": "desk", "change": {"tools": {"*": {"installed": true, "install": ""}}}},
+   "State learn": {"from": "desk"}
+  }
+ },
+ "R20.4": {},
+ "R20.5": {"then": "toolbox.menuOpen = true"}
+}

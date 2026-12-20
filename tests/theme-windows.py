@@ -194,16 +194,17 @@ def kwin_script(code):
                 if mark in line]
 
 
-def frame(title, size):
-    """Put our window with this title in the middle of the work area, at the frame size a picture gives."""
+def frame(title, size, origin=None):
+    """Use the reference frame size, centered unless the picture specifies a desktop position."""
     width, height = size or (0, 0)
     kwin_script(f"""
     workspace.windowList().forEach(function (w) {{
         if (w.pid !== {os.getpid()} || w.caption !== {json.dumps(title)}) return;
         var area = workspace.clientArea(KWin.MaximizeArea, w);
         var width = {width} || w.frameGeometry.width, height = {height} || w.frameGeometry.height;
-        w.frameGeometry = {{x: Math.round(area.x + (area.width - width) / 2),
-                            y: Math.round(area.y + Math.max(0, (area.height - height) / 2)),
+        var pos = {json.dumps(origin)};
+        w.frameGeometry = {{x: pos ? pos[0] : Math.round(area.x + (area.width - width) / 2),
+                            y: pos ? pos[1] : Math.round(area.y + Math.max(0, (area.height - height) / 2)),
                             width: width, height: height}};
         print("TIGERMARK", "moved");
     }});""")
@@ -365,10 +366,10 @@ def states(sheet, out, only):
             QQmlExpression(QQmlEngine.contextForObject(button), button, "click()").evaluate()
             wait(.8)
         if display:
-            frame(target.title(), entry.get("size"))
+            frame(target.title(), entry.get("size"), entry.get("origin"))
         wait(float(entry.get("wait", 1.5)))
         path = out / f"{picture}.png"
-        box = where(target.title()) if display else None
+        box = (entry.get("screen") or where(target.title())) if display else None
         if box is None or not grab_screen(display, box, path):
             if display:
                 print(f"{picture}: KWin gave no frame, so the picture has none", file=sys.stderr)

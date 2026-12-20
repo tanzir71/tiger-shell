@@ -11,6 +11,7 @@ Rectangle {
     required property var tool
     required property var lookup
     required property bool compact
+    required property int resultCount
     required property bool learning
     required property bool offline
     required property bool temporary
@@ -41,6 +42,7 @@ Rectangle {
     readonly property bool choosing: needsPath && !file && !missing
     readonly property bool ready: !unavailable && (installing || (!!tool?.first && (!needsPath || !!file)))
     readonly property bool normal: !learning && !comparing
+    readonly property bool actionsAtFoot: compact || Kit.Theme.scale >= 1.5 || !normal || parts.length > 4
     readonly property bool failed: phase === "error"
     readonly property bool received: phase === "sent" || phase === "install"
     readonly property var parts: tool?.parts.filter((part, i) => i !== (tool.first.startsWith("sudo ") ? 1 : 0)) || []
@@ -173,7 +175,7 @@ Rectangle {
     Flickable {
         id: scroll
         anchors.fill: parent
-        anchors.margins: root.compact ? 16 : 20
+        anchors.margins: root.compact ? 0 : 20
         clip: true
         contentWidth: width
         contentHeight: content.implicitHeight
@@ -192,7 +194,8 @@ Rectangle {
             spacing: 10
             Action {
                 visible: root.compact
-                text: "Back to results"
+                text: root.resultCount + (root.resultCount === 1 ? " tool" : " tools")
+                Accessible.name: "Back to results"
                 glyph: "arrow-left"
                 onClicked: root.back()
             }
@@ -400,7 +403,7 @@ Rectangle {
                 Kit.Icon { name: "lock-simple"; tint: Kit.Theme.textSecondary }
                 Hint { text: root.tool?.id === "wireshark" ? "Capture may need admin" : "Opens in its own window." }
             }
-            Item { Layout.fillHeight: true; visible: !root.normal || root.parts.length > 4 }
+            Item { Layout.fillHeight: true; visible: root.actionsAtFoot }
             Flow {
                 Layout.fillWidth: true
                 Layout.preferredHeight: implicitHeight
@@ -456,7 +459,7 @@ Rectangle {
                     onClicked: root.reset()
                 }
             }
-            Item { Layout.fillHeight: true; visible: root.normal && root.parts.length <= 4 }
+            Item { Layout.fillHeight: true; visible: !root.actionsAtFoot }
             ColumnLayout {
                 visible: root.normal && !root.choosing && !!root.tool?.first && !root.received && !root.failed && !!root.other && !root.tool?.parent
                 Layout.fillWidth: true
