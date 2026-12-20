@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import re
 import stat
-from time import monotonic
+from time import monotonic, time
 
 from dbus_fast import DBusError, Message, MessageType
 
@@ -29,6 +29,7 @@ _outgoing = {}
 _totals = {}
 _input_requests = {}
 _input_notices = {}
+_last_seen = {}
 _host = None
 PLUGINS = {"input": "mousepad", "clipboard": "clipboard", "files": "share",
            "notices": "sendnotifications", "microphone": "tigervoice", "ring": "findmyphone",
@@ -158,11 +159,22 @@ async def _snapshot():
         main = paired[0]
     for phone in phones:
         phone["main"] = main == phone["id"]
+        if phone["paired"]:
+            _remember_status(phone)
     return {"desk": _label(desk), "devices": phones, "main": main,
             "manual": (paths.DATA.parent / "manual/connect-your-phone/index.html").as_uri(),
             "picture": (paths.WALLPAPERS / "sundar.jpg").as_uri(),
             "bluetooth": providers.get("bluetooth", ("", "", False))[2],
             "wifi": providers.get("lan", ("", "", False))[2]}
+
+
+def _remember_status(device):
+    """Keep just the last live link and battery report for this session."""
+    key = device["id"]
+    if device["reachable"]:
+        _last_seen[key] = {"time": int(time()), "links": device["links"],
+                           "battery": device["battery"], "charging": device["charging"]}
+    device["lastSeen"] = _last_seen.get(key, {})
 
 
 def _dock_actions(paired):
@@ -224,6 +236,7 @@ async def _pairing(action, data, args):
             settings.write_private(_MAIN, key + "\n")
             return "Main phone saved."
         await _call(path, DEVICE, "unpair")
+        _last_seen.pop(key, None)
         if "speech" in _host.areas.modules:
             _host.areas.modules["speech"].revoke(key)
         if _remembered() == key:

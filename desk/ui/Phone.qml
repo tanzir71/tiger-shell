@@ -13,18 +13,25 @@ Kit.Window {
     readonly property bool pairing: choosing || !current.paired
     title: pairing ? "Pair a phone" : current.name
     // Aurorae adds a 36 high title, 4 high bottom and 4 on each side.
-    width: Math.min((pairing ? 852 : 1080) * Kit.Theme.scale, screen.desktopAvailableWidth - 32)
-    height: Math.min((pairing ? setup.preferredHeight : 628) * Kit.Theme.scale, screen.desktopAvailableHeight - 48)
+    width: Math.min((pairing ? 852 : 1072) * Kit.Theme.scale, screen.desktopAvailableWidth - 32)
+    height: Math.min((pairing ? setup.preferredHeight : 620) * Kit.Theme.scale, screen.desktopAvailableHeight - 48)
     minimumWidth: Math.min(640, screen.desktopAvailableWidth - 32)
     minimumHeight: Math.min(pairing ? 226 : 380, screen.desktopAvailableHeight - 48)
     property var info: ({devices: [], desk: "", main: "", picture: ""})
     property string selected: ""
     property string forgetId: ""
-    escapeCloses: !forgetId
+    readonly property bool compact: width / Kit.Theme.scale < 980 || height / Kit.Theme.scale < 590
+    property bool showPermissions: false
+    readonly property var paired: info.devices.filter(d => d.paired)
+    readonly property bool low: !!current.reachable && current.battery != null && current.battery <= 15 && !current.charging
+    readonly property string lastTime: current.lastSeen?.time ? Qt.formatTime(new Date(current.lastSeen.time * 1000), "hh:mm") : ""
+    readonly property string statusText: !current.reachable ? (lastTime ? "Away since " + lastTime : "Away")
+        : "Near" + (current.battery == null ? "" : ", " + current.battery + "%") + (current.charging ? ", charging" : "")
+    escapeCloses: !forgetId && !showPermissions
     Q.Shortcut {
         sequence: "Escape"
-        enabled: root.visible && !!root.forgetId
-        onActivated: root.forgetId = ""
+        enabled: root.visible && (!!root.forgetId || root.showPermissions)
+        onActivated: if (root.forgetId) root.forgetId = ""; else root.showPermissions = false
     }
     property string note: ""
     property bool failed: false
@@ -34,22 +41,23 @@ Kit.Window {
     readonly property var current: info.devices.find(d => d.id === selected) || ({permissions: {}, links: []})
     readonly property bool canSend: !!(current.reachable && current.paired && current.permissions.files)
     readonly property var switches: [
-        ["input", "keyboard", "Trackpad and keyboard", "Open on the phone"],
+        ["input", "keyboard", "Trackpad and keyboard", "Controls this desk"],
         ["microphone", "microphone", "Be my microphone", "For SayDraft and recordings"],
-        ["clipboard", "arrows-clockwise", "Share what I copy", "Both ways"],
-        ["files", "folder", "Files", "Send and receive files"],
+        ["clipboard", "copy", "Share what I copy", "Both ways"],
+        ["files", "folder", "Send and receive files", "Into Downloads"],
         ["notices", "bell", "Notices", noticeDetail],
-        ["commands", "device-mobile", "Quick commands", "Lock, arrange, ring and more"]
+        ["commands", "lightning", "Quick commands", "Lock, arrange, ring"]
     ]
     readonly property string noticeDetail: current.noticeDirections?.length === 1
         ? (current.noticeDirections[0] === "send" ? "From the desk" : "From the phone") : "Both ways"
     function link(d) {
         if (!d.reachable) return "Offline"
-        return d.links.length === 2 ? "Wi-Fi and Bluetooth" :
-            d.links.includes("lan") ? "Wi-Fi" : d.links.includes("bluetooth") ? "Bluetooth" : "Connected"
+        return d.links?.length === 2 ? "Bluetooth and Wi-Fi" :
+            d.links?.includes("lan") ? "Wi-Fi" : d.links?.includes("bluetooth") ? "Bluetooth" : "Connected"
     }
     function pick(id) {
         selected = id
+        showPermissions = false
         forgetId = ""
         note = ""
         choosing = false
@@ -172,140 +180,21 @@ Kit.Window {
         anchors.fill: parent
         visible: root.pairing
     }
-    Rectangle {
+    PhoneStatus {
         id: side
-        visible: !root.pairing
-        width: Math.min(root.width * 0.42, 280 * Kit.Theme.scale)
-        height: parent.height
-        color: Kit.Theme.surfaceSidebar
-        Flickable {
-            anchors.fill: parent
-            anchors.margins: 20
-            clip: true
-            contentHeight: status.implicitHeight
-            boundsBehavior: Flickable.StopAtBounds
-            C.ScrollBar.vertical: Kit.ScrollBar {}
-            ColumnLayout {
-                id: status
-                width: parent.width
-                spacing: 10
-                y: root.current.paired ? 2 : Math.max(0, (side.height - 40 - implicitHeight) / 2)
-                Rectangle {
-                    Layout.alignment: Qt.AlignHCenter
-                    Layout.preferredWidth: 132
-                    Layout.preferredHeight: 272
-                    Layout.bottomMargin: 6
-                    color: Kit.Theme.surfaceRaised
-                    Image {
-                        id: wallpaper
-                        anchors.fill: parent
-                        source: root.info.picture || ""
-                        sourceSize.width: 480
-                        fillMode: Image.PreserveAspectCrop
-                    }
-                    // A flat dim, as a lock screen has, so the white clock reads on light pictures too.
-                    Rectangle {
-                        anchors.fill: parent
-                        color: "black"
-                        opacity: wallpaper.status === Image.Ready ? .18 : 0
-                    }
-                    // Rounds the phone at 22 without shaders: a ring in the column's own colour, wide
-                    // enough that its outer curve still covers the picture's square corners.
-                    Rectangle {
-                        anchors.fill: parent
-                        anchors.margins: -12
-                        radius: 34
-                        color: "transparent"
-                        border.width: 12
-                        border.color: Kit.Theme.surfaceSidebar
-                    }
-                    Column {
-                        property date time: new Date()
-                        id: clock
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        y: 34
-                        spacing: 4
-                        // White suits the phone's picture. Without one, the clock sits on the theme's surface.
-                        readonly property color ink: wallpaper.status === Image.Ready ? "white" : Kit.Theme.textPrimary
-                        Timer { interval: 10000; running: root.visible; repeat: true; onTriggered: clock.time = new Date() }
-                        Text {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            text: Qt.formatTime(clock.time, "hh:mm")
-                            font.family: Kit.Theme.family
-                            font.pixelSize: 20
-                            font.weight: Font.DemiBold
-                            color: clock.ink
-                        }
-                        Text {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            text: Qt.formatDate(clock.time, "ddd d MMM")
-                            font.family: Kit.Theme.family
-                            font.pixelSize: Kit.Theme.caption
-                            color: clock.ink
-                        }
-                    }
-                }
-                RowLayout {
-                    Layout.alignment: Qt.AlignHCenter
-                    spacing: 6
-                    Rectangle {
-                        visible: !!root.current.paired
-                        implicitWidth: 6
-                        implicitHeight: 6
-                        radius: 3
-                        color: root.current.reachable ? Kit.Theme.stateOk : Kit.Theme.textTertiary
-                    }
-                    Text {
-                        text: !root.current.paired ? (root.info.desk || "This desk")
-                            : (root.current.reachable ? "Here" : "Away")
-                              + (root.current.battery == null ? "" : ", " + root.current.battery + "%")
-                              + (root.current.charging ? ", charging" : "")
-                        textFormat: Text.PlainText
-                        font.family: Kit.Theme.family
-                        font.pixelSize: Kit.Theme.label
-                        color: Kit.Theme.textPrimary
-                    }
-                }
-                Detail {
-                    Layout.bottomMargin: 8
-                    horizontalAlignment: Text.AlignHCenter
-                    font.pixelSize: Kit.Theme.caption
-                    text: !root.selected || !root.current.paired ? "Choose this desk on your phone"
-                        : !root.current.reachable ? "Offline"
-                        : root.current.links.length === 2 ? "Linked over Bluetooth and Wi-Fi"
-                        : "Linked over " + root.link(root.current)
-                }
-                Repeater {
-                    model: root.current.paired ? root.switches : []
-                    delegate: RowLayout {
-                        id: permission
-                        required property var modelData
-                        readonly property string key: modelData[0]
-                        readonly property bool available: typeof root.current.permissions[key] === "boolean"
-                        Layout.fillWidth: true
-                        spacing: 10
-                        Kit.Icon { name: permission.modelData[1]; tint: Kit.Theme.textSecondary }
-                        ColumnLayout {
-                            spacing: 2
-                            Label { text: permission.modelData[2]; font.pixelSize: Kit.Theme.label }
-                            Detail {
-                                font.pixelSize: Kit.Theme.caption
-                                text: permission.available ? permission.modelData[3] : "Unavailable on this link"
-                            }
-                        }
-                        Kit.Switch {
-                            enabled: permission.available
-                                working: root.busy
-                            Accessible.name: permission.modelData[2]
-                            checked: !!root.current.permissions[permission.key]
-                            onAsked: on => root.change("permission", {id: root.selected, name: permission.key, enabled: on})
-                        }
-                    }
-                }
-            }
-        }
+        host: root
+        visible: !root.pairing && (!root.compact || root.showPermissions)
+        width: !visible ? 0 : root.compact ? root.width : Math.round(268 * Kit.Theme.scale)
+        height: root.height
     }
-
+    Kit.Button {
+        anchors.top: parent.top
+        anchors.right: parent.right
+        anchors.margins: 14
+        visible: root.compact && root.showPermissions && !root.pairing
+        text: "Done"
+        onClicked: root.showPermissions = false
+    }
     Flickable {
         visible: !root.pairing
         anchors.left: side.right
@@ -322,6 +211,11 @@ Kit.Window {
             width: parent.width
             spacing: 14
             Title { text: "Your phone" }
+            Kit.Button {
+                text: "What it may do"
+                visible: root.compact
+                onClicked: root.showPermissions = true
+            }
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: !!root.current.paired
@@ -372,28 +266,10 @@ Kit.Window {
                         }
                     }
                 }
-                Kit.RowQuestion {
-                    visible: !!root.forgetId && root.forgetId === root.selected
-                    Layout.maximumWidth: body.width
-                    words: "Forget " + (root.current.name || "this phone") + "?"
-                    glyph: "device-mobile"
-                    action: "Forget"
-                    onAccepted: root.change("forget", {id: root.forgetId})
-                    onKept: root.forgetId = ""
-                }
-                RowLayout {
-                    visible: !root.forgetId
-                    enabled: !root.busy
-                    Kit.Button {
-                        text: "Arrivals"
-                        glyph: "file-text"
-                        onClicked: Kit.Theme.call("Toggle", ["arrivals"])
-                    }
-                    Kit.Button {
-                        text: "Forget phone"
-                        kind: "stop"
-                        onClicked: root.forgetId = root.selected
-                    }
+                Kit.Button {
+                    text: "Arrivals"
+                    glyph: "file-text"
+                    onClicked: Kit.Theme.call("Toggle", ["arrivals"])
                 }
             }
             Detail {

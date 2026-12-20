@@ -1,0 +1,172 @@
+{
+ "shared": {
+  "answers": {
+   "Act phone": {
+    "ok": true
+   },
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "galaxy",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Tanzir’s phone",
+      "links": ["lan","bluetooth"],
+      "reachable": true,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": true,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true,
+      "battery": 82,
+      "type": "phone"
+     }
+    ],
+    "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   }
+  }
+ },
+ "Handset.near": {},
+ "Handset.low": {
+  "answers": {
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "galaxy",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Tanzir’s phone",
+      "links": ["lan","bluetooth"],
+      "reachable": true,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": true,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true,
+      "battery": 9,
+      "type": "phone"
+     }
+    ],
+    "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   }
+  }
+ },
+ "Handset.away": {
+  "answers": {
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "galaxy",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Tanzir’s phone",
+      "links": [],
+      "reachable": false,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": true,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true,
+      "battery": 82,
+      "type": "phone",
+      "lastSeen": {
+       "time": 1797783000,
+       "battery": 82,
+       "links": ["lan"]
+      }
+     }
+    ],
+    "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   }
+  }
+ },
+ "Handset.many": {
+  "answers": {
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "pixel",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Tanzir’s phone",
+      "links": ["lan","bluetooth"],
+      "reachable": true,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": true,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": false,
+      "battery": 82,
+      "type": "phone"
+     },
+     {
+      "id": "pixel",
+      "name": "Pixel 8",
+      "links": ["lan","bluetooth"],
+      "reachable": true,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": true,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true,
+      "battery": 82,
+      "type": "phone"
+     }
+    ],
+    "picture": "file:///src/desk/wallpapers/sundar.jpg"
+   }
+  }
+ }
+}

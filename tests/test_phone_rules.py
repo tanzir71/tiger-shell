@@ -167,6 +167,19 @@ def test_first_matching_rule_wins(desk, row):
     arrivals.run.assert_not_called()
 
 
+def test_away_phone_keeps_its_own_last_report(monkeypatch):
+    monkeypatch.setattr(phone, "_last_seen", {})
+    monkeypatch.setattr(phone, "time", lambda: 700)
+    live = {"id": "a", "reachable": True, "links": ["lan"], "battery": 9, "charging": False}
+    phone._remember_status(live)
+    away = {"id": "a", "reachable": False}
+    other = {"id": "b", "reachable": False}
+    phone._remember_status(away)
+    phone._remember_status(other)
+    assert away["lastSeen"] == {"time": 700, "links": ["lan"], "battery": 9, "charging": False}
+    assert other["lastSeen"] == {}
+
+
 def test_reject_changed_code(desk, monkeypatch):
     data = {"main": "", "devices": [dict(id="one", request="incoming", paired=False, reachable=True, code="new")]}
     monkeypatch.setattr(phone, "_call", AsyncMock())
