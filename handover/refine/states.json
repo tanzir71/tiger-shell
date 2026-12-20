@@ -1295,10 +1295,10 @@
    "title": "The wallpaper",
    "sheet": "Menus and X-ray: Menus",
    "note": "Two lines about the look, not twelve.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "After signing in again, the desktop keeps Create New, Paste, Open Terminal, Desktop and Wallpaper and Display Configuration. Plasma adds Icons and Undo and chooses their order.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:53Z",
    "points": [
     1,
