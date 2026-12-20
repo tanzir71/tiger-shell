@@ -14384,10 +14384,10 @@
    "have": "Not there",
    "where": "kcminputrc ButtonRebinds (Plasma's own), the front KWin script for the pointer's place",
    "prove": "the Back button opens it beside the pointer",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Started off. Enabled Back in settings. A portal-simulated Back button lit its row and then opened the four-tile panel beside 722,531 in Files. Switching off released both mappings. A pre-existing Back action was left untouched.",
    "by": "codex",
-   "at": "2026-12-20T17:49Z"
+   "at": "2026-12-20T17:52Z"
   },
   {
    "id": "F31",

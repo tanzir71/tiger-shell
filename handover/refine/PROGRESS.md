@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**161 of 569 finished.** 385 to do, 23 built, not checked, 154 checked, 7 left out.
+**162 of 569 finished.** 385 to do, 22 built, not checked, 155 checked, 7 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
-| M11-02 Shortcut's own window | 9 of 11 | F30, F31 | - |
+| M11-02 Shortcut's own window | 10 of 11 | F31 | - |
 | M11-03 The full sheet, with every command | 0 of 14 | - | R9.1-11, F32, F33, F34 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
@@ -79,6 +79,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.26 Mouse buttons** (2026-12-20, codex): Same three button rows, Back assigned, two untouched choices and the instruction below. Nine colours pass. A test Back press highlighted its row in the live editor.
 - **F28 Your own keys and apps** (2026-12-20, codex): Saved Compress in Files and loaded its settings in a new isolated Plasma login. After consent, Ctrl Shift N opened the New Folder dialog as the warning predicted. Cancelled. Also tested edit, order, deletion, reset, text, link and document dispatch.
 - **F29 Where the line is** (2026-12-20, codex): Placed the line at left, middle and right under 100 and 150 percent text. Both edges keep the panel inside the screen. Key only ignored hovering but Super plus slash still opened it.
+- **F30 A mouse button opens it at the pointer** (2026-12-20, codex): Started off. Enabled Back in settings. A portal-simulated Back button lit its row and then opened the four-tile panel beside 722,531 in Files. Switching off released both mappings. A pre-existing Back action was left untouched.
 - **R28.5 With the dock** (2026-12-20, codex): Six pinned apps at 44 pixels on a 58 high dock. KWin measures 78 high including two 10 pixel margins after the first theme change. The line has clear space above and below. Plasma rounds the dock ends by 2 pixels.
 - **F26 Pressing a tile presses the keys** (2026-12-20, codex): With Files in front, chose New tab, approved the inline and keyboard prompts and saw a second Dolphin tab. Super plus slash then 2 added a third tab.
 - **F27 It asks once, and knows when not to** (2026-12-20, codex): The real first click waited for Allow. Automated tests denied unapproved delivery, five password prompt classes, a simulated locked screen and another window of the same process. No keys reached the mock until all checks passed.
@@ -109,4 +110,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R27.14 The power button was pressed** (2026-12-20, codex): Same button order, words and colours. Plasma assigned both Power Off and Ctrl Alt Del, and Escape dismissed the real window twice. The layer capture excludes the desktop.
 - **R24.5 A path is finished** (2026-12-20, codex): Quiet completion card, four outcomes and review link. Five of seven colour points agree. Shows the skills the installed course actually covers, opens Slate and suggests review without promising an automatic reminder or saved answers. Tested two independent answers per step and verified that reviewing preserves counts.
 - **R8.11 Two values to choose** (2026-12-20, codex): The active adapter chip offers the two live connections. Three of five points agree. The installed recipe uses the verified, local-only traffic preview from F7, so its duration and address are also visible.
-- **R8.12 In Terminal** (2026-12-20, codex): Three of four points agree. The green confirmation replaces the facts for six seconds after a successful Put reply. The file chip contains the absolute checked path.
