@@ -11826,10 +11826,10 @@
    "title": "Which app should open it?",
    "sheet": "Windows that other programs open: Files",
    "note": "The same list in Files, Browser and every app that uses the desktop portal.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Opening an unknown file brings up Choose Application with the desk palette and app icons. The KDE chooser lays out its own category grid, filter and default-app checkbox.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:14Z",
    "compared": "2026-12-20T15:11Z",
    "points": [
     4,
