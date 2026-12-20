@@ -5884,10 +5884,10 @@
    "title": "Still landing",
    "sheet": "Arrivals: One row, through its life",
    "note": "No buttons until it is whole. The size counts up.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "A live .part file progressed from Landing to the finished row on rename. The directory watcher can read the bytes written but has no download total to show.",
    "by": "codex",
-   "at": "2026-12-20T23:31Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:40Z",
    "points": [
     3,
