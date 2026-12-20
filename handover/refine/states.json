@@ -2413,10 +2413,10 @@
    "title": "A Wi-Fi card is listening",
    "sheet": "Popups from the bar: Control centre, by what this computer has",
    "note": "The one amber line in the panel, with the way back beside it.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same single amber warning, USB label, Back to normal button and muted mic. The idle Bluetooth status reads Not connected per the brief. Text edges differ on the software renderer.",
    "by": "codex",
-   "at": "2026-12-20T20:39Z",
+   "at": "2026-12-20T20:40Z",
    "compared": "2026-12-20T20:39Z",
    "points": [
     12,

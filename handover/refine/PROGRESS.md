@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**282 of 569 finished.** 256 to do, 31 built, not checked, 259 checked, 23 left out.
+**283 of 569 finished.** 256 to do, 30 built, not checked, 260 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-08 The bar | 36 of 36 | - | - |
 | M11-09 The island, the clipboard and workspaces | 17 of 17 | - | - |
 | M11-10 The dock | 19 of 19 | - | - |
-| M11-11 The control centre | 2 of 12 | R4.3-8, R4.16-18, R20.3 | - |
+| M11-11 The control centre | 3 of 12 | R4.4-8, R4.16-18, R20.3 | - |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
 | M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
 | M11-14 Battery, Bluetooth and sound | 0 of 6 | - | R23.12-17 |
@@ -88,6 +88,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R4.1 A laptop with everything** (2026-12-20, codex): 372 wide with two named connections, four tiles, two named cards and both sliders. All twelve colour samples agree. Plasma rounds the top inset up a pixel.
 - **R4.2 A desktop or virtual machine** (2026-12-20, codex): Only Wired, VPN, local storage and volume above Shut down. Seven colours agree and the desktop uses 72 GB of 1.1 TB. One pixel of frame rounding.
+- **R4.3 A Wi-Fi card is listening** (2026-12-20, codex): Same single amber warning, USB label, Back to normal button and muted mic. The idle Bluetooth status reads Not connected per the brief. Text edges differ on the software renderer.
 - **R3.1 Name on hover** (2026-12-20, codex): Eleven pins with 24 px Wireshark hover name and running dots. Native panel handle and wallpaper crop.
 - **R3.2 Something from Watch** (2026-12-20, codex): Watch amber badge and exact new device hint from notice fixture. Native dock handle.
 - **R3.3 An app that is not in the dock** (2026-12-20, codex): Unpinned Kate appears last with dot. Plasma uses the live app icon.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R22.21 Naming one** (2026-12-20, codex): Inline Client: Delta editor and Enter, 24 letter hint. Typed and cancelled via Escape. Native panel offset.
 - **F38 Workspaces you can make and name** (2026-12-20, codex): Fresh KWin, Klipper and desktop service session with saved settings and history showed only First workspace text in Home lab and Second workspace text in Client: Delta. Switching, renaming, removing and loadout undo also verified.
 - **R1.27 Stick pulled out** (2026-12-20, codex): Red stick out warning with return hint. Native tray spacing.
-- **R1.28 Installed on a computer** (2026-12-20, codex): No stick chip for installed system. Actual wallpaper through panel.
