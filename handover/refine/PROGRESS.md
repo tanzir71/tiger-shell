@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**126 of 569 finished.** 424 to do, 19 built, not checked, 120 checked, 6 left out.
+**127 of 569 finished.** 424 to do, 18 built, not checked, 121 checked, 6 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
 | M10-13 The recipe page | 19 of 19 | - | - |
 | M10-14 The learning path, with real tools | 1 of 9 | - | R7.13, F17, F18, F19, F20, F21, F22, F23 |
-| M10-15 Before you leave | 3 of 6 | R27.12-14 | - |
+| M10-15 Before you leave | 4 of 6 | R27.13-14 | - |
 | M10-16 Admin prompts that name their job | 0 of 7 | - | R5.12-17, F25 |
 | M11-01 Shortcut presses the keys | 0 of 23 | - | R28.1-19, R28.27-28, F26, F27 |
 | M11-02 Shortcut's own window | 0 of 11 | - | R28.20-26, F28, F29, F30, F31 |
@@ -72,6 +72,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R27.9 Something is not finished** (2026-12-20, codex): Three 40 px rows and all actions align. Qt rounds labels by a pixel and the layer capture omits wallpaper. Tested real copy locks and simulated capture and transfer updates.
 - **R27.10 An app will not close** (2026-12-20, codex): The file name and three choices align. A real Kate edit was detected and KWin switched to a chosen window. Uses title, modal and response changes, so silent vetoes without a window are not named. Tested the 60 second expiry with a fake clock.
 - **R27.11 Waiting, then leaving** (2026-12-20, codex): The 84% fill, Stay button and header line up. The layer grab has a plain background. Tests rechecked new work, cancellation and one deferred logout using a mock.
+- **R27.12 A drive is in use** (2026-12-20, codex): Same drive name, holder and two actions in the 372 px panel. The grab omits the wallpaper. Simulated a shell holding a drive. Physical drives were unavailable.
 - **R24.5 A path is finished** (2026-12-20, codex): Quiet completion card, four outcomes and review link. Five of seven colour points agree. Shows the skills the installed course actually covers, opens Slate and suggests review without promising an automatic reminder or saved answers. Tested two independent answers per step and verified that reviewing preserves counts.
 - **R8.11 Two values to choose** (2026-12-20, codex): The active adapter chip offers the two live connections. Three of five points agree. The installed recipe uses the verified, local-only traffic preview from F7, so its duration and address are also visible.
 - **R8.12 In Terminal** (2026-12-20, codex): Three of four points agree. The green confirmation replaces the facts for six seconds after a successful Put reply. The file chip contains the absolute checked path.
@@ -108,4 +109,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R24.10 It needs a file** (2026-12-20, codex): Same Binwalk prompt and two actions, Put disabled until a file is chosen. The command and 44 px chooser use the shared controls. The action row is sixteen pixels higher in this run.
 - **R24.14 A name that is too long** (2026-12-20, codex): The column shows a two-line title, description and a single working manual button. Geist fits the full title on two lines here. The result row elides in the middle with a tooltip as intended.
 - **R24.15 Part of a set** (2026-12-20, codex): Same package name, two sentences and one Go to Binwalk action, with no command. The live text wraps to the same lines. The action sits ten pixels higher.
-- **F24 A half-typed line is never replaced** (2026-12-20, codex): Typed echo keep into real Konsole and pressed Put in Toolbox. The full warning appeared, the edit and cursor were unchanged and only one shell stayed registered. The PTY regression also refused a focused prompt and accepted a cleared prompt.

@@ -12816,10 +12816,10 @@
    "title": "A drive is in use",
    "sheet": "Questions of our own: On the way out",
    "note": "Says what uses it. Never only “busy”.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same drive name, holder and two actions in the 372 px panel. The grab omits the wallpaper. Simulated a shell holding a drive. Physical drives were unavailable.",
    "by": "codex",
-   "at": "2026-12-20T16:48Z",
+   "at": "2026-12-20T16:49Z",
    "compared": "2026-12-20T16:49Z",
    "points": [
     3,
