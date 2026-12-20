@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**259 of 569 finished.** 287 to do, 23 built, not checked, 236 checked, 23 left out.
+**260 of 569 finished.** 287 to do, 22 built, not checked, 237 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
 | M11-08 The bar | 36 of 36 | - | - |
-| M11-09 The island, the clipboard and workspaces | 15 of 17 | R22.21, F38 | - |
+| M11-09 The island, the clipboard and workspaces | 16 of 17 | F38 | - |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
@@ -101,6 +101,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R4.14 Padma** (2026-12-20, codex): Padma keeps the dark list, selected fill, spacing and muted times. Actual local text clips, no phone file in history.
 - **R4.15 Neel** (2026-12-20, codex): Neel retains black panel, row shapes and labels. Live Klipper text and times, software shadow.
 - **R22.20 Right-click on the island** (2026-12-20, codex): Three KWin names, current tick and three workspace actions with divider. Software shadow and native 2 px offset.
+- **R22.21 Naming one** (2026-12-20, codex): Inline Client: Delta editor and Enter, 24 letter hint. Typed and cancelled via Escape. Native panel offset.
 - **R1.27 Stick pulled out** (2026-12-20, codex): Red stick out warning with return hint. Native tray spacing.
 - **R1.28 Installed on a computer** (2026-12-20, codex): No stick chip for installed system. Actual wallpaper through panel.
 - **R1.37 Rest** (2026-12-20, codex): X-ray rests on dark fill. Live adjoining tray and wallpaper.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.12 VPN on** (2026-12-20, codex): Lock and Work VPN hint. Same colours with native neighbouring tray items.
 - **R1.13 Bluetooth on** (2026-12-20, codex): Bluetooth rune matches on a simulated Plasma tray item. Native hint spacing.
 - **R1.14 Phone linked** (2026-12-20, codex): Blue linked Bluetooth and paired phone name. Fixture uses the Bluetooth link.
-- **R1.15 Bluetooth off** (2026-12-20, codex): Muted slashed Bluetooth in the native tray. Native tooltip sizing differs.

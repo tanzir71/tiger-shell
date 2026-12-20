@@ -10159,10 +10159,10 @@
    "title": "Naming one",
    "sheet": "More menus: The island’s menu: workspaces you name",
    "note": "The island itself becomes the field. New workspace starts here too, with the words chosen.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Inline Client: Delta editor and Enter, 24 letter hint. Typed and cancelled via Escape. Native panel offset.",
    "by": "codex",
-   "at": "2026-12-20T19:59Z",
+   "at": "2026-12-20T20:00Z",
    "compared": "2026-12-20T19:59Z",
    "points": [
     4,
