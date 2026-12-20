@@ -5321,10 +5321,10 @@
    "title": "Compare the code",
    "sheet": "Phone: Pairing",
    "note": "The 8 characters are 20 px in mono, in fours. The buttons say what is true, not yes and no.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Verified the grouped 20 px mono code and buttons. Used They don't per the brief instead of the picture's No, and an instruction to check all eight characters instead of a guarantee. Stale-code test refused an outdated confirmation.",
    "by": "codex",
-   "at": "2026-12-20T22:36Z",
+   "at": "2026-12-20T22:48Z",
    "compared": "2026-12-20T22:45Z",
    "points": [
     6,
