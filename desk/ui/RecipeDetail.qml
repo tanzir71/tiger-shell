@@ -172,9 +172,9 @@ Item {
         ColumnLayout {
             id: body
             x: root.gap
-            y: root.compact ? 16 : 24
+            y: root.compact ? 16 : 22
             width: details.width - 2 * x
-            spacing: root.tiny ? 12 : 16
+            spacing: 16
             RowLayout {
                 Layout.fillWidth: true
                 visible: root.compact
@@ -262,6 +262,12 @@ Item {
                                 onClicked: root.act("select", modelData.id)
                             }
                         }
+                        Kit.Button {
+                            visible: !root.previousNetwork && !!root.network.token && root.options.length > 1
+                            text: "Change"
+                            kind: "link"
+                            onClicked: devices.popup(this, 0, height)
+                        }
                         Kit.Switch {
                             visible: !root.previousNetwork && !!root.network.token
                             working: root.busy
@@ -276,7 +282,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: 6
                 visible: !!root.field && !(root.local && root.ready && root.tiny)
-                Words { font.weight: Font.Medium; text: root.card?.needs?.[root.field] || "" }
+                Hint { color: Kit.Theme.textPrimary; font.weight: Font.Medium; text: root.card?.needs?.[root.field] || "" }
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 6
@@ -311,7 +317,7 @@ Item {
             }
             Rectangle {
                 Layout.fillWidth: true
-                radius: 6
+                radius: 8
                 color: Kit.Theme.surfaceTerminal
                 implicitHeight: Math.max(54, words.implicitHeight + 20)
                 opacity: root.ready ? 1 : .65
@@ -490,7 +496,7 @@ Item {
             id: actions
             x: root.gap
             width: parent.width - x * 2
-            anchors.verticalCenter: parent.verticalCenter
+            y: root.tight ? 8 : 18
             columns: width < 480 * Kit.Theme.scale ? 1 : 2
             rowSpacing: 8
             columnSpacing: 12
@@ -534,7 +540,7 @@ Item {
             }
             RowLayout {
                 Layout.alignment: Qt.AlignRight
-                spacing: 8
+                spacing: 6
                 Kit.Button {
                     enabled: root.ready && !root.busy
                     text: "Copy"
