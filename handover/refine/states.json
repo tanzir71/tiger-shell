@@ -9698,10 +9698,10 @@
    "title": "Words you have selected",
    "sheet": "More menus: Menus on the desk",
    "note": "In any field of ours. Slate, Kate and Browser keep their own.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Cut, Copy, Paste and Select all have the same positions, divider, mono hints and 200 by 123 rounded surface. The actual selected launcher text shows behind the menu.",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:49Z",
    "points": [
     1,

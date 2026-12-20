@@ -2,12 +2,12 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**55 of 569 finished.** 505 to do, 9 built, not checked, 55 checked, 0 left out.
+**56 of 569 finished.** 505 to do, 8 built, not checked, 56 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
-| M10-03 Menus | 15 of 26 | R22.3, R22.6, R22.8, R22.13-16, R22.18-19 | R22.7, R22.17 |
+| M10-03 Menus | 16 of 26 | R22.3, R22.8, R22.13-16, R22.18-19 | R22.7, R22.17 |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
@@ -74,6 +74,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R22.2 A clip, in the clipboard** (2026-12-20, codex): With two real clipboard entries and the simulated phone, all six labels, two dividers and four mono hints line up in the 236 by 184 popup. The island is behind it instead of the wallpaper.
 - **R22.4 Toolbox in the dock** (2026-12-20, codex): The four Toolbox actions and icons agree, including Practice sites. Checked each target via the launcher command. Plasma adds its Unpin and panel rows, so the menu grows.
 - **R22.5 Phone in the dock** (2026-12-20, codex): With pairing simulated the first three actions are Send a file, Open Arrivals and Ring it with the desk icons. Without pairing there is only Pair a phone before the native Plasma rows.
+- **R22.6 Words you have selected** (2026-12-20, codex): Cut, Copy, Paste and Select all have the same positions, divider, mono hints and 200 by 123 rounded surface. The actual selected launcher text shows behind the menu.
 - **R2.8 A file is chosen** (2026-12-20, codex): Dolphin with a selected file. Same seven rows, groups, fingerprint selection, two-line explanation and green fact. We ask for comparison with the maker's code without promising authenticity. The apparent extra height is the matching sidebar behind the 520 by 291 panel.
 - **R2.9 No file is chosen** (2026-12-20, codex): With only the folder selected, the file rows are grey, the folder command uses the actual home path and the foot gives the instruction and Needs a file. The lower-right edge overlaps Dolphin's matching fill.
 - **R2.10 A row that changes something** (2026-12-20, codex): Clicked Rename in the live panel. The amber warning and one-file change replace the green fact. The 26 px rows and two link buttons align within a pixel, with Files behind the panel.
@@ -99,4 +100,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R27.5 More to read** (2026-12-20, unnamed): Same: What changes in accent with its caret, the four facts under it, and the answers moved down with them. Closed at first; this picture shows it open. The points that disagree are on button letters.
 - **R27.6 Three answers** (2026-12-20, unnamed): Same three answers: Forget them apart on the left in red, Back and Keep at the right, Keep filled. Escape is Back (the first action), Enter is Keep.
 - **R27.7 At 150% text** (2026-12-20, unnamed): Same at 150%: wider card, larger tile, 22 px title and 42 px buttons, still one line of buttons. Ours scales the padding and tile by 1.5, so the card is 528 wide but about 6 px taller than drawn.
-- **R27.8 The same question is already open** (2026-12-20, unnamed): Same card. The state asks twice; the second ask brings the first forward instead of opening another, and the grab found exactly one new window. Black corners are the X11 test session, as in R27.2.
