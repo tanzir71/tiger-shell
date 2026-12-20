@@ -9867,10 +9867,10 @@
    "title": "Nothing to choose",
    "sheet": "More menus: Lists that drop down inside a window",
    "note": "One grey line. The button stays, so the row keeps its height.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same: one grey line, Plug a card in, and it shows up here, in a menu one row tall over the field, which keeps its place.",
    "by": "",
-   "at": "2026-12-20T12:45Z",
+   "at": "2026-12-20T12:46Z",
    "compared": "2026-12-20T12:45Z",
    "points": [
     2,
