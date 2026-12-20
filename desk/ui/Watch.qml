@@ -173,9 +173,9 @@ Kit.Window {
                 Kit.Switch {
                     visible: !!root.dataSet.token
                     checked: root.dataSet.mine
-                    enabled: !root.busy
+                    working: root.busy
                     Accessible.name: permission.text
-                    onToggled: root.act("mark", {mine: checked})
+                    onAsked: on => root.act("mark", {mine: on})
                 }
             }
             Rectangle {
@@ -200,9 +200,9 @@ Kit.Window {
                     }
                     Kit.Switch {
                         checked: !!root.dataSet.checks
-                        enabled: !root.busy
+                        working: root.busy
                         Accessible.name: extra.text
-                        onToggled: root.act("checks", {enabled: checked})
+                        onAsked: on => root.act("checks", {enabled: on})
                     }
                 }
             }

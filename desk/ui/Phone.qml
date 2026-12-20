@@ -255,10 +255,11 @@ Kit.Window {
                             }
                         }
                         Kit.Switch {
-                            enabled: permission.available && !root.busy
+                            enabled: permission.available
+                                working: root.busy
                             Accessible.name: permission.modelData[2]
                             checked: !!root.current.permissions[permission.key]
-                            onToggled: root.change("permission", {id: root.selected, name: permission.key, enabled: checked})
+                            onAsked: on => root.change("permission", {id: root.selected, name: permission.key, enabled: on})
                         }
                     }
                 }

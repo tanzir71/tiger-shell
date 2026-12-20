@@ -141,10 +141,10 @@ Kit.Panel {
             Kit.Switch {
                 visible: !item.warning
                 checked: item.modelData.auto
-                enabled: !root.busy
+                working: root.busy
                 Accessible.name: item.modelData.name + ": " + (item.wireless ? "Join by itself" : "Connect by itself")
-                onToggled: root.change(item.wireless ? "auto" : "bluetooth",
-                                       {id: item.modelData.id, enabled: checked})
+                onAsked: on => root.change(item.wireless ? "auto" : "bluetooth",
+                                           {id: item.modelData.id, enabled: on})
             }
         }
         Kit.Button {

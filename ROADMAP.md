@@ -148,7 +148,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | Item | State | Note |
 |---|---|---|
 | M10-01 Every state on demand, and held against its picture | Built | Any screen can now be shown in a test without a phone, a weak signal or a full stick, and held against its picture: the test images are built from one file, and the Toolbox, the menus and the shared parts are the first sheets with every state on demand. |
-| M10-02 Shared parts, drop-down lists and the question window | Planned |  |
+| M10-02 Shared parts, drop-down lists and the question window | Building now |  |
 | M10-03 Menus | Planned |  |
 | M10-04 The X-ray panel | Planned |  |
 | M10-05 One widget theme for every program's windows | Planned |  |

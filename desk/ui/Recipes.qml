@@ -244,10 +244,10 @@ Item {
                         Kit.Switch {
                             id: permission
                             visible: !!root.network.token
-                            enabled: !root.busy
+                            working: root.busy
                             checked: root.network.mine
                             Accessible.name: statement.text
-                            onToggled: root.act("mark")
+                            onAsked: root.act("mark")
                         }
                     }
                 }

@@ -3,19 +3,26 @@ import QtQuick.Controls.Basic as C
 
 C.Button {
     id: button
-    // quiet, primary, stop, link; "tab" and "segment" stay unfilled until checked, as the pictures' tabs.
+    // quiet, primary, stop, link, icon (a glyph alone, unfilled at rest); "tab" and "segment" stay unfilled
+    // until checked, as the pictures' tabs.
     property string kind: "quiet"
+    // "hover" or "focus" shows that look without the pointer or the keyboard: tests/states/Parts.qml.
+    property string preview: ""
+    readonly property bool lit: hovered || preview === "hover"
+    readonly property bool marked: visualFocus || preview === "focus"
     property string glyph: ""
     // The fill of a quiet button. Buttons on a raised card use surfaceHover so they still show.
     property color surface: Theme.surfaceRaised
     readonly property bool plain: kind === "tab" || kind === "segment"
     readonly property color ink: !enabled ? Theme.textTertiary :
         kind === "primary" ? Theme.accentOn : kind === "stop" ? Theme.stateStop :
-        kind === "link" ? Theme.accentBase : plain && !checked ? Theme.textSecondary : Theme.textPrimary
+        kind === "link" ? Theme.accentBase :
+        (plain || kind === "icon") && !checked && !down && !marked && !(kind === "icon" && lit) ? Theme.textSecondary :
+        Theme.textPrimary
     focusPolicy: Qt.StrongFocus
     implicitHeight: Math.max(28, Theme.label + 12)
     implicitWidth: contentItem.implicitWidth + leftPadding + rightPadding
-    leftPadding: kind === "link" ? 6 : 12
+    leftPadding: kind === "link" ? 6 : kind === "icon" || text.length === 0 ? 6 : 12
     rightPadding: leftPadding
     font.family: Theme.family
     font.pixelSize: Theme.label
@@ -24,19 +31,24 @@ C.Button {
     Keys.onReturnPressed: click()
     background: Rectangle {
         radius: 6
-        color: button.kind === "primary" && button.enabled ? Theme.accentBase :
+        // R19.1: a filled button goes a little lighter under the pointer and darker while pressed.
+        color: button.kind === "primary" && button.enabled ?
+                   (button.down ? Qt.darker(Theme.accentBase, 1.1) :
+                    button.lit ? Qt.tint(Theme.accentBase, Qt.alpha("white", .08)) : Theme.accentBase) :
                button.plain ? (button.checked || button.down ? Theme.surfaceHover :
-                               button.hovered ? Qt.alpha(Theme.textPrimary, .05) : "transparent") :
-               button.down || button.visualFocus || button.checked ? Theme.accentSoft :
-               button.hovered ? Theme.surfaceHover : button.kind === "link" ? "transparent" : button.surface
+                               button.lit ? Qt.alpha(Theme.textPrimary, .05) : "transparent") :
+               button.down || button.marked || button.checked ? Theme.accentSoft :
+               button.lit ? Theme.surfaceHover :
+               button.kind === "link" || button.kind === "icon" ? "transparent" : button.surface
+        // The one focus mark: a 2 px line inside the foot, in the colour of the words.
         Rectangle {
-            width: parent.width - 16
+            width: Math.max(16, parent.width - 16)
             height: 2
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             color: button.ink
             // A chosen tab or segment already shows where focus is.
-            visible: button.visualFocus && !(button.plain && button.checked)
+            visible: button.marked && !(button.plain && button.checked)
         }
     }
     contentItem: Item {

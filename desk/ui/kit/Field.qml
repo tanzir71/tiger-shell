@@ -3,10 +3,12 @@ import QtQuick.Controls.Basic as C
 
 C.TextField {
     id: field
+    // A magnifier at the left and, once there are words, a way to clear them at the right (R19.5).
+    property bool search: false
     implicitHeight: Math.max(32, Theme.body + 14)
     implicitWidth: 220
-    leftPadding: 10
-    rightPadding: 10
+    leftPadding: search ? 32 : 10
+    rightPadding: search && text.length > 0 ? 30 : 10
     selectByMouse: true
     focusPolicy: Qt.StrongFocus
     color: Theme.textPrimary
@@ -25,5 +27,26 @@ C.TextField {
     background: Rectangle {
         radius: 6
         color: Theme.surfaceRaised
+        Icon {
+            visible: field.search
+            x: 10
+            anchors.verticalCenter: parent.verticalCenter
+            name: "magnifying-glass"
+            edge: 14
+            tint: Theme.textSecondary
+        }
+    }
+    C.AbstractButton {
+        visible: field.search && field.text.length > 0
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        width: 32
+        height: parent.height
+        focusPolicy: Qt.NoFocus
+        Accessible.name: "Clear"
+        onClicked: field.clear()
+        contentItem: Item {
+            Icon { anchors.centerIn: parent; name: "x"; edge: 11; tint: Theme.textSecondary }
+        }
     }
 }

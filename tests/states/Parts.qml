@@ -17,7 +17,7 @@ Window {
     width: 644
     height: ({controls: 456, fields: 309, rows: 298, keys: 54})[page] || 456
     function look(item, column) {
-        if ("preview" in item) item.preview = column === "Hover" ? "hover" : column === "Focus" ? "focus" : ""
+        if ("preview" in item && (column === "Hover" || column === "Focus")) item.preview = column.toLowerCase()
     }
     Rectangle {
         anchors.fill: parent
@@ -64,7 +64,7 @@ Window {
                         x: root.left[index]
                         anchors.verticalCenter: parent.verticalCenter
                         sourceComponent: ({"Main button": button, "Button": button, "Stop": button, "Link": button,
-                                           "Icon": button, "Tab": button, "Switch": toggle, "Slider": slider})[line.modelData] || null
+                                           "Icon": button, "Tab": button, "Switch": toggle, "Tick": tick, "Slider": slider})[line.modelData] || null
                         readonly property string row: line.modelData
                         onLoaded: root.look(item, column)
                     }
@@ -77,7 +77,7 @@ Window {
                 readonly property string column: parent ? parent.column : ""
                 readonly property string row: parent ? parent.row : ""
                 readonly property bool busy: column === "Busy"
-                kind: ({"Main button": "primary", "Stop": "stop", "Link": "link", "Tab": "tab"})[row] || "quiet"
+                kind: ({"Main button": "primary", "Stop": "stop", "Link": "link", "Tab": "tab", "Icon": "icon"})[row] || "quiet"
                 glyph: row === "Icon" ? "magnifying-glass" : ""
                 visible: !(busy && (row === "Link" || row === "Icon"))
                 text: row === "Icon" ? "" : row === "Link" ? "Change" : row === "Tab" ? (busy ? "Chosen" : "Photos") :
@@ -93,9 +93,20 @@ Window {
             Kit.Switch {
                 readonly property string column: parent ? parent.column : ""
                 checked: ["Hover", "Pressed", "Busy"].includes(column)
-                text: column === "Busy" ? "Wait" : ""
-                enabled: column !== "Off" && column !== "Busy"
+                enabled: column !== "Off"
                 down: column === "Pressed"
+                working: column === "Busy"
+                waiting: column === "Busy"
+            }
+        }
+        Component {
+            id: tick
+            Kit.Tick {
+                readonly property string column: parent ? parent.column : ""
+                visible: column !== "Busy"
+                checkState: column === "Pressed" ? Qt.PartiallyChecked :
+                            ["Hover", "Focus"].includes(column) ? Qt.Checked : Qt.Unchecked
+                enabled: column !== "Off"
             }
         }
         Component {
@@ -106,6 +117,7 @@ Window {
                 implicitWidth: 76
                 value: 60
                 enabled: column !== "Off"
+                preview: column === "Pressed" ? "pressed" : ""
             }
         }
     }
@@ -141,6 +153,7 @@ Window {
                     text: slot.modelData.text
                     enabled: !slot.modelData.off
                     persistentSelection: !!slot.modelData.select
+                    search: slot.modelData.caption.startsWith("Search")
                     Component.onCompleted: {
                         if (slot.modelData.select) selectAll()
                         if (slot.modelData.focus) Qt.callLater(() => { field.forceActiveFocus(); field.cursorPosition = field.length })
