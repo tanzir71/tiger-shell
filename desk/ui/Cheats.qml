@@ -28,6 +28,7 @@ Kit.Panel {
     property int personalRevision: 0
     property int keyPage: 0
     property string status: ""
+    property string deliveryError: ""
     property var sheet: ({app: "desk", name: "Desk", word: "", target: 0, keys: [], examples: []})
     property var saved: []
     property var delivery: null
@@ -96,6 +97,7 @@ Kit.Panel {
         })
     }
     function section(personalLines) {
+        deliveryError = ""
         mine = personalLines
         status = ""
         adding = false
@@ -108,6 +110,7 @@ Kit.Panel {
     }
     function use(index) {
         if (busy || !rows[index]) return
+        deliveryError = ""
         const row = rows[index]
         delivery = mine ? {id: row.id, line: row.line, target: sheet.target} :
                           {word: sheet.word, index: index, line: row.line, target: sheet.target}
@@ -125,7 +128,7 @@ Kit.Panel {
                 root.busy = false
                 if (!data.ok) {
                     root.show()
-                    root.status = data.message
+                    root.deliveryError = data.message
                 }
             })
         }
@@ -312,7 +315,7 @@ Kit.Panel {
             visible: !!text
             Layout.fillWidth: true
             color: Kit.Theme.textSecondary
-            text: root.status || (root.rows.length || root.adding ? "" : root.mine ? "No saved lines yet." :
+            text: root.deliveryError || root.status || (root.rows.length || root.adding ? "" : root.mine ? "No saved lines yet." :
                 root.sheet.app === "konsole" ? "Try typing ls at the prompt for offline examples." :
                 "Use the arrows to see more keys. Open Terminal for command examples.")
         }

@@ -21,6 +21,7 @@ Kit.Panel {
     property int generation: 0
     property int displayed: -1
     property string status: ""
+    property string deliveryError: ""
     property bool busy: false
     readonly property real split: Math.round(width * 430 / 880)
     function tryQuestion() {
@@ -32,6 +33,7 @@ Kit.Panel {
     onVisibleChanged: {
         if (visible) {
             status = ""
+            deliveryError = ""
             query.forceActiveFocus()
             search()
         }
@@ -55,6 +57,7 @@ Kit.Panel {
     }
     function use(action) {
         if (!selected || busy || displayed !== generation) return
+        deliveryError = ""
         busy = true
         const id = selected.id
         if (action === "put") hide()
@@ -64,8 +67,8 @@ Kit.Panel {
                 root.hide()
                 query.clear()
             } else {
-                root.status = data.message
                 if (!root.visible) root.show()
+                root.deliveryError = data.message
                 query.forceActiveFocus()
             }
         })
@@ -121,7 +124,7 @@ Kit.Panel {
             leftPadding: 0
             focus: true
             background: null
-            onTextChanged: root.search()
+            onTextChanged: { root.deliveryError = ""; root.search() }
             onAccepted: if (root.selected) root.use(root.selected.actions[0].id)
             Keys.onDownPressed: root.move(1)
             Keys.onUpPressed: root.move(-1)
@@ -291,8 +294,8 @@ Kit.Panel {
             x: 18
             width: parent.width - 36
             anchors.verticalCenter: parent.verticalCenter
-            text: body.visible && root.status ? root.status :
-                  "Arrows choose a result. Tab moves through actions. You press Enter in Terminal."
+            text: root.deliveryError || (body.visible && root.status ? root.status :
+                  "Arrows choose a result. Tab moves through actions. You press Enter in Terminal.")
         }
     }
 }

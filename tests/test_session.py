@@ -152,6 +152,17 @@ def test_editable_prompt(tmp_path, monkeypatch):
         })
     try:
         read_until(fd, b"\033[?1004h")
+        os.write(fd, b"echo unfinished")
+        read_until(fd, b"unfinished")
+        with pytest.raises(ControlError, match="half-typed line in Terminal"):
+            terminal.put("echo replacement", os.getpid())
+        assert not (paths.runtime() / "line.answer").exists()
+        os.write(fd, b"\033[O\x07")
+        read_until(fd, b"BUFFER=[echo unfinished]")
+        with pytest.raises(ControlError, match="half-typed line in Terminal"):
+            terminal.put("echo replacement", -1)
+        os.write(fd, b"\033[I\x07")
+        read_until(fd, b"BUFFER=[]")
         line = "echo 'hello বাংলা' > was-executed"
         assert terminal.put(line, os.getpid())["ok"]
         os.write(fd, b"\x07")

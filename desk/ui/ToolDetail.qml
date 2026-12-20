@@ -38,8 +38,10 @@ Rectangle {
         message = "Opening Terminal…"
         Kit.Theme.call("Put", [line], function(data) {
             root.busy = false
-            if (root.tool?.id === id)
+            if (root.tool?.id === id) {
                 root.message = data.ok ? "Ready in Terminal. You press Enter." : data.message
+                Qt.callLater(() => scroll.reveal(receipt))
+            }
         })
     }
     onToolChanged: reset()
@@ -197,6 +199,8 @@ Rectangle {
                 onClicked: root.put(root.tool.install || root.tool.first)
             }
             Hint {
+                id: receipt
+                color: root.message ? Kit.Theme.textPrimary : Kit.Theme.textSecondary
                 text: root.message || (root.tool?.first ? "The line stays editable until you press Enter."
                                                         : "This entry has a description and comparison only.")
             }

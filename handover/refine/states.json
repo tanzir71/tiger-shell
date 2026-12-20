@@ -14075,10 +14075,10 @@
    "have": "tiger.zsh sets BUFFER whatever is there",
    "where": "desk/shell/tiger.zsh lines 59-69, desk/tigershell/terminal.py",
    "prove": "type half a line, press Put: the line is untouched and the window says why",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-20T15:38Z"
   },
   {
    "id": "F25",

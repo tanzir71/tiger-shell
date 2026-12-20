@@ -15,6 +15,7 @@ from .run import launch
 # Marks that reorder text, so a line could show one command and hold another. Bangla's joiners stay allowed.
 BIDI = frozenset("\u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069")
 LONGEST = 4096
+HALF_TYPED = "There is a half-typed line in Terminal. Finish or clear it first."
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,7 @@ class Shell:
     folder: str
     ready: bool
     updated: int
+    editing: bool = False
 
     def idle(self) -> bool:
         try:
@@ -52,7 +54,7 @@ def _shells(folder: Path) -> list[Shell]:
             pid, parent, token, cwd, ready, end = file.read_bytes().decode().split("\0")
             if end or pid != file.name or not token.startswith(pid + "-"):
                 continue
-            shell = Shell(int(pid), int(parent), token, cwd, ready == "1", info.st_mtime_ns)
+            shell = Shell(int(pid), int(parent), token, cwd, ready == "1", info.st_mtime_ns, ready == "2")
             if (Path("/proc") / pid).exists():
                 shells.append(shell)
         except (OSError, ValueError):
@@ -82,8 +84,13 @@ def _select(folder, front_pid, event):
         for shell in shells:
             if (not front_pid or shell.parent == front_pid) and shell.idle():
                 return shell
+        if any(s.editing and (not front_pid or s.parent == front_pid) for s in shells):
+            raise ControlError(HALF_TYPED, 1)
         raise ControlError("Focus an empty terminal prompt. Wait for the current program to finish.", 1)
 
+    # Toolbox or Recipes may just have taken focus from an unfinished edit.
+    if shells and shells[0].editing:
+        raise ControlError(HALF_TYPED, 1)
     # A panel over a non-terminal app needs a visible prompt of its own.
     existing = {s.pid for s in shells}
     result = launch(["konsole", "--separate", "-e", "zsh", "-i"])
@@ -124,7 +131,9 @@ def put(line: str, front_pid: int = 0) -> dict:
         except ImportError as error:
             raise ControlError("Terminal delivery needs the Kali package python3-watchdog.", 4) from error
         target, payload = directory / "line.target", directory / "line"
+        answer = directory / "line.answer"
         try:
+            answer.unlink(missing_ok=True)
             target.unlink(missing_ok=True)
             payload.unlink(missing_ok=True)
             shell = _select(folder, front_pid, event)
@@ -140,6 +149,9 @@ def put(line: str, front_pid: int = 0) -> dict:
                 while True:
                     event.clear()
                     if not payload.exists():
+                        # The shell publishes the refusal before acknowledging the payload.
+                        if answer.exists() and answer.read_bytes() == b"busy":
+                            raise ControlError(HALF_TYPED, 1)
                         return {"ok": True, "message": "Placed in Terminal. Read the line and press Enter when ready."}
                     if not event.wait(max(0, deadline - monotonic())):
                         raise ControlError("The terminal did not confirm receipt. Check the prompt.", 1)
@@ -148,5 +160,6 @@ def put(line: str, front_pid: int = 0) -> dict:
         finally:
             target.unlink(missing_ok=True)
             payload.unlink(missing_ok=True)
+            answer.unlink(missing_ok=True)
             observer.stop()
             observer.join()

@@ -60,6 +60,14 @@ _tiger_receive() {
   local line="$_tiger_dir/line" target="$_tiger_dir/line.target" text=''
   [[ $_tiger_ready == 1 && -f $target && -O $target && ! -L $target ]] || return 0
   [[ $(<"$target") == $_tiger_id && -f $line && -O $line && ! -L $line ]] || return 0
+  # ZLE owns the current edit. A key can arrive after the desk selects this prompt.
+  if [[ -n $BUFFER ]]; then
+    local reply="$_tiger_dir/.answer-$$"
+    (umask 077; print -rn -- busy >| "$reply") &&
+      zf_mv -f -- "$reply" "$_tiger_dir/line.answer" || return 0
+    zf_rm -f -- "$target" "$line"
+    return 0
+  fi
   IFS= read -r -d '' text < "$line" || :
   [[ -n $text && $text != *[[:cntrl:]]* ]] || return 0
   zle -I
@@ -74,14 +82,20 @@ TRAPUSR1() {
   return 0
 }
 _tiger_exit() {
-  zf_rm -f -- "$_tiger_dir/shells/$$" "$_tiger_dir/shells/.$$" "$_tiger_dir/.typing-$$"
+  zf_rm -f -- "$_tiger_dir/shells/$$" "$_tiger_dir/shells/.$$" "$_tiger_dir/.typing-$$" "$_tiger_dir/.answer-$$"
 }
 
 zle -N _tiger_receive
 if [[ $TERM == (xterm*|konsole*) ]]; then
   # Focus reports distinguish tabs sharing the same Konsole process.
   _tiger_focused() { _tiger_ready=1; _tiger_word='!'; _tiger_register; _tiger_redraw }
-  _tiger_unfocused() { _tiger_ready=0; _tiger_word=''; _tiger_register }
+  _tiger_unfocused() {
+    # Report only that an edit exists, never the contents of the buffer.
+    _tiger_ready=0
+    [[ -n $BUFFER ]] && _tiger_ready=2
+    _tiger_word=''
+    _tiger_register
+  }
   zle -N _tiger_focused
   zle -N _tiger_unfocused
   bindkey '^[[I' _tiger_focused
