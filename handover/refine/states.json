@@ -3548,9 +3548,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:56Z",
-   "compared": "2026-12-20T09:21Z",
+   "compared": "2026-12-20T15:56Z",
    "points": [
-    10,
+    12,
     13
    ],
    "ours": "tests/parity/refine/R7/R7.1.jpg",
@@ -3577,9 +3577,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:56Z",
-   "compared": "2026-12-20T09:21Z",
+   "compared": "2026-12-20T15:56Z",
    "points": [
-    11,
+    13,
     13
    ],
    "ours": "tests/parity/refine/R7/R7.2.jpg",
@@ -3924,8 +3924,8 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T15:56Z",
-   "compared": "2026-12-20T09:22Z",
+   "at": "2026-12-20T15:57Z",
+   "compared": "2026-12-20T15:56Z",
    "points": [
     12,
     13
@@ -10657,9 +10657,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T15:56Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T15:57Z",
+   "points": [
+    4,
+    4
+   ],
+   "ours": "tests/parity/refine/R24/R24.3.jpg",
    "picture": "handover/design/refine/R24/R24.3.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
