@@ -11061,10 +11061,10 @@
    "title": "Icons from other apps",
    "sheet": "What the bar opens: Battery, Bluetooth, sound",
    "note": "Ingle, Vault and others. Under a caret at the left of the Wi-Fi icon, only if there are any.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "After reloading Plasma the Tiger caret by Wi-Fi opens Ingle and Vault from the test StatusNotifierItems. Plasma systemtray HiddenItemsView.qml uses its own grid, title and system items. hiddenItems and shownItems control membership, not this layout.",
    "by": "codex",
-   "at": "2026-12-20T21:22Z",
+   "at": "2026-12-20T21:23Z",
    "compared": "2026-12-20T21:23Z",
    "points": [
     0,
