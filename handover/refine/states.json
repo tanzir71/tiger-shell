@@ -5437,10 +5437,10 @@
    "title": "Paired: choose what it may do",
    "sheet": "Phone: Pairing",
    "note": "Shown once, with the plain result of each switch. Trackpad and keyboard says what it means, because it is the strongest one.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "All six supported choices start on, each with its explanation. Opting out turns the microphone switch off. Done applies supported choices in a backend test. Window controls and shadow are native.",
    "by": "codex",
-   "at": "2026-12-20T22:36Z",
+   "at": "2026-12-20T22:49Z",
    "compared": "2026-12-20T22:46Z",
    "points": [
     15,
