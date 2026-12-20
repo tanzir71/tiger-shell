@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**324 of 569 finished.** 216 to do, 29 built, not checked, 294 checked, 30 left out.
+**325 of 569 finished.** 216 to do, 28 built, not checked, 295 checked, 30 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-12 The clock | 3 of 3 | - | - |
 | M11-13 Wi-Fi | 8 of 8 | - | - |
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
-| M11-15 Notices | 15 of 23 | R5.22-23, R27.15-20 | - |
+| M11-15 Notices | 16 of 23 | R5.23, R27.15-20 | - |
 | M11-16 Alt Tab, keys and screens | 0 of 19 | - | R25.1-19 |
 | M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
@@ -103,6 +103,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R5.10 With the control centre open** (2026-12-20, codex): The live reply popup is 340 wide, aligned to the 372 wide Control Centre with exactly 8 px between. Same top tiles and actions. The rest of the live panel shows its available controls below the illustrated tiles.
 - **R5.11 Over a film or a full-screen window** (2026-12-20, codex): Same battery warning, words and both colours over a real full-screen Konsole. The background is the live window. Plasma reported Inhibited and kept the ordinary test notice off screen.
 - **R5.21 Padma** (2026-12-20, codex): Same two Padma notices, words, app and warning icons, buttons and spacing. Six of seven samples agree. Software glyph edges and shadow differ.
+- **R5.22 Jonaki** (2026-12-20, codex): Same Jonaki stack, all seven colours, words and button order. Only software edges, shadows and live wallpaper crop differ.
 - **R5.18 Remove a file** (2026-12-20, codex): Same 412 by 68 frame, 392 by 48 row, trash icon, question, Move then Keep with red and normal ink. Two colour samples land on letters, whose software edges differ.
 - **R5.19 Forget a phone** (2026-12-20, codex): Same row and corners, phone glyph, question and two buttons. Surface samples match and the two points across button text differ at software glyph edges.
 - **R5.20 Undo beats asking** (2026-12-20, codex): All three colours and the 48 high row, green check, wording and Put back agree. Only software text and glyph edges differ.
@@ -132,4 +133,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R4.18 Neel** (2026-12-20, codex): Blue surface, gold circles and links after switching directly from Jonaki. Same adapter rows and sliders. Software drawing changes text edges.
 - **R3.1 Name on hover** (2026-12-20, codex): Eleven pins with 24 px Wireshark hover name and running dots. Native panel handle and wallpaper crop.
 - **R3.2 Something from Watch** (2026-12-20, codex): Watch amber badge and exact new device hint from notice fixture. Native dock handle.
-- **R3.3 An app that is not in the dock** (2026-12-20, codex): Unpinned Kate appears last with dot. Plasma uses the live app icon.
