@@ -6000,10 +6000,10 @@
    "title": "Waiting for the phone",
    "sheet": "Arrivals: One row, through its life",
    "note": "It goes by itself when the phone is back.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Waiting name, phone and stick indicators and Stop agree. The name is live and the glyph edges vary.",
    "by": "codex",
-   "at": "2026-12-20T23:31Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:40Z",
    "points": [
     4,

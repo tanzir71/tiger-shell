@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**391 of 569 finished.** 143 to do, 35 built, not checked, 345 checked, 46 left out.
+**392 of 569 finished.** 143 to do, 34 built, not checked, 346 checked, 46 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-17 Arranging windows | 8 of 8 | - | - |
 | M12-01 Pairing | 9 of 9 | - | - |
 | M12-02 The phone's window | 18 of 18 | - | - |
-| M12-03 Arrivals | 5 of 19 | R11.6-19 | - |
+| M12-03 Arrivals | 6 of 19 | R11.7-19 | - |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
 | M12-06 Connections | 0 of 6 | - | R12.8-13 |
@@ -112,6 +112,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R11.1 Arrivals, with something new** (2026-12-20, codex): Compared the 1080 by 660 KWin window. Five entries, four actions, paired marks and the rule below agree. Live clock, total, file times, title buttons and text edges vary. The contrast probe flags the date over the photo and the absent device at 4.35.
 - **R11.4 On both, and proved** (2026-12-20, codex): Both device dots, green On both and the matching fingerprint time agree. Text edges differ slightly.
 - **R11.5 The copies are different** (2026-12-20, codex): Changed copy warning and Compare match, including the inactive Phone dot. Only text rendering differs.
+- **R11.6 Waiting for the phone** (2026-12-20, codex): Waiting name, phone and stick indicators and Stop agree. The name is live and the glyph edges vary.
 - **R10.15 The phone is away** (2026-12-20, codex): Same tabs, last link, 16:10, Look again and drop-later strip with the offline fixture. Text edges and the inset inside the Plasma frame differ by a pixel.
 - **R10.16 Files is switched off** (2026-12-20, codex): Files off fixture has the same folder, two lines and single accent Turn it on. Both sampled colours agree and the software text and corners vary slightly.
 - **R10.19 Nothing here** (2026-12-20, codex): Same folder, empty message, tab row and drop target in the small pane. Both colour points agree, with a pixel of software text rounding.
@@ -148,4 +149,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R25.9 The keyboard changed** (2026-12-20, codex): Bangla layout shows বাংলা in its own script with keyboard glyph in the short pill. Plasma rounds the panel height, small font edge differences.
 - **R25.10 Padma** (2026-12-20, codex): Padma keeps island and feedback dark, blue link dot, white level and muted 64. All three sample colours agree, shadow lighter on software.
 - **R25.11 Another workspace** (2026-12-20, codex): Plasma virtualDesktopChanged leaves only the workspace name and clips. No extra pill. Bar rounds to 36 high.
-- **R25.12 Over a full-screen film** (2026-12-20, codex): Over a full-screen Konsole the centred 64 pill starts 14 from the top, no bar. The window behind it is live content.
