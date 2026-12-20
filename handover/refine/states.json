@@ -2903,10 +2903,10 @@
    "title": "Long words",
    "sheet": "Notices and questions: One notice",
    "note": "Title 1 line, text 3 lines, then an ellipsis. Pressing the notice opens the rest.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same single heading, three lines ending at since…, action and both colours. Clicking the text unfolded the rest on the live desktop. Only software text edges and shadow differ.",
    "by": "codex",
-   "at": "2026-12-20T21:50Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:50Z",
    "points": [
     2,
