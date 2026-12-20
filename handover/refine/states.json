@@ -5234,10 +5234,10 @@
    "title": "Nothing after 30 seconds",
    "sheet": "Phone: Pairing",
    "note": "Says the likely reasons, the commonest first.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "After the real 30 second timer, three questions, answers, Look again and Open the manual in the same places. Antialiasing and software shadow differ.",
    "by": "codex",
-   "at": "2026-12-20T22:36Z",
+   "at": "2026-12-20T22:48Z",
    "compared": "2026-12-20T22:45Z",
    "points": [
     4,
