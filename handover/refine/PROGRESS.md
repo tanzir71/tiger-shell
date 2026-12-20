@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**342 of 569 finished.** 197 to do, 30 built, not checked, 312 checked, 30 left out.
+**343 of 569 finished.** 197 to do, 29 built, not checked, 313 checked, 30 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-13 Wi-Fi | 8 of 8 | - | - |
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
 | M11-15 Notices | 23 of 23 | - | - |
-| M11-16 Alt Tab, keys and screens | 10 of 19 | R25.11-19 | - |
+| M11-16 Alt Tab, keys and screens | 11 of 19 | R25.12-19 | - |
 | M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
@@ -103,6 +103,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R25.8 Microphone off** (2026-12-20, codex): Microphone is off and the crossed microphone match. No track. Bar grid accounts for the two pixels vertically.
 - **R25.9 The keyboard changed** (2026-12-20, codex): Bangla layout shows বাংলা in its own script with keyboard glyph in the short pill. Plasma rounds the panel height, small font edge differences.
 - **R25.10 Padma** (2026-12-20, codex): Padma keeps island and feedback dark, blue link dot, white level and muted 64. All three sample colours agree, shadow lighter on software.
+- **R25.11 Another workspace** (2026-12-20, codex): Plasma virtualDesktopChanged leaves only the workspace name and clips. No extra pill. Bar rounds to 36 high.
 - **R5.2 Long words** (2026-12-20, codex): Same single heading, three lines ending at since…, action and both colours. Clicking the text unfolded the rest on the live desktop. Only software text edges and shadow differ.
 - **R5.3 Something is moving** (2026-12-20, codex): Same transfer, 61% bar and Stop from the live Plasma JobView test, both colours. Clicking Stop emitted cancelRequested. Soft shadow and text edges differ.
 - **R5.4 Your choice is needed** (2026-12-20, codex): Same two lines and warning, Not now first, Compare and red Connect in neutral buttons. One sample intersects the software warning glyph. Router prompt waits for a choice.
@@ -132,4 +133,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R23.5 Its password** (2026-12-20, codex): Selected Cafe Guest in Plasma. The same row grew around the focused password field with the eye and Join. The sample on Join falls at a letter edge in software rendering.
 - **R23.6 Wrong password** (2026-12-20, codex): A rejected fixture password stays in the same field with the amber explanation. Used a disposable value of the same length. The Join sample is on the text.
 - **R23.7 Joining, and too slow** (2026-12-20, codex): Changed one letter and pressed Return. Stop was available immediately and the grey weak-signal line appeared after 15 seconds. The value is synthetic and Qt rounds the edges by a pixel.
-- **R23.8 It has a sign-in page** (2026-12-20, codex): Two rows, amber icon, Sign in and grey out-of-range network. The white point falls on text antialiasing. Checked the Browser arguments with a local mock only.

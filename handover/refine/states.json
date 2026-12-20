@@ -12150,10 +12150,10 @@
    "title": "Another workspace",
    "sheet": "Switching, keys and screens: Keys that change something: one pill, 8 under the island",
    "note": "The island itself says the name. No pill.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Plasma virtualDesktopChanged leaves only the workspace name and clips. No extra pill. Bar rounds to 36 high.",
    "by": "codex",
-   "at": "2026-12-20T22:04Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:07Z",
    "points": [
     2,
