@@ -13421,10 +13421,10 @@
    "title": "A phone asks to connect",
    "sheet": "Questions of our own: The phone and other devices ask",
    "note": "One you did not start. The code is the same on both, or it is not your phone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Simulated incoming phone, same grouped mono code, two buttons in order and matching fills. One sample touches a software glyph. Patched pairing daemon compiled with no actual pairing.",
    "by": "codex",
-   "at": "2026-12-20T21:47Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:48Z",
    "points": [
     2,
