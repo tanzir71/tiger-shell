@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T14:56Z",
+ "updated": "2026-12-20T15:15Z",
  "milestones": [
   {
    "id": "M0",
@@ -1019,10 +1019,10 @@
      "summary": "Replace, delete, unlock and run: the questions other programs ask.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Files asks before permanent deletion and launching scripts. A short crash notice offers to reopen supported apps.",
      "started": "2026-12-20T14:56Z",
-     "finished": "",
+     "finished": "2026-12-20T15:15Z",
      "by": "codex"
     },
     {
@@ -1678,6 +1678,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-20T15:15Z",
+   "id": "M10-06",
+   "state": "done",
+   "text": "Files asks before permanent deletion and launching scripts. A short crash notice offers to reopen supported apps.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-20T14:56Z",
    "id": "M10-03",
    "state": "done",
@@ -2228,13 +2235,6 @@
    "id": "M5-01",
    "state": "doing",
    "text": "242 of 396 tools now have plain descriptions and comparisons. Continue at ophcrack-cli in docs/data/tools.json.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T15:23Z",
-   "id": "M5-01",
-   "state": "doing",
-   "text": "182 of 396 tools now have plain descriptions and comparisons. Continue at hyperion in docs/data/tools.json.",
    "by": "codex"
   }
  ]
