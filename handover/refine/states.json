@@ -13509,10 +13509,10 @@
    "title": "No keys for this app yet",
    "sheet": "Shortcut: When it can’t",
    "note": "The desk’s keys stand in. Add opens R28.20 with the app’s name filled in.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same empty-list sentence, Add keys action, three desk tiles and Ghidra tab. The live app icon is a generic fallback when uninstalled. Button uses the supplied surface.hover colour in the software capture.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:32Z",
    "points": [
     6,
