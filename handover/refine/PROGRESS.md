@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**189 of 569 finished.** 358 to do, 22 built, not checked, 172 checked, 17 left out.
+**190 of 569 finished.** 358 to do, 21 built, not checked, 173 checked, 17 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
-| M11-04 The launcher | 14 of 16 | F37 | F36 |
+| M11-04 The launcher | 15 of 16 | - | F36 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
 | M11-07 Other apps | 0 of 2 | - | R18.18-19 |
@@ -87,6 +87,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R6.9 Work it out** (2026-12-20, codex): The result, mask, broadcast, range and prefix sit in the compact panel with the same fonts and colours. Also verified Enter copied a conversion in Plasma.
 - **R20.2 Launcher** (2026-12-20, codex): At 150 percent the 1160 by 560 panel starts at 60,76. More room in the list, 60 px rows and both columns fit. The query, results, active app and visible dock reflect the file example on this desktop.
 - **F35 The launcher finds cheat-sheet lines and your own** (2026-12-20, codex): In the offline desktop a personal Files shortcuts line ranked above the installed 18-key list. Enter on the latter opened its editor. The local socket listing query returned ss -l. Covered stale and sensitive lines too.
+- **F37 Signs at the start of a search** (2026-12-20, codex): The test loop returned only Command, Cheat-sheet, Sum, Setting or Phone for the matching sign. Verified editable ls -a, Files keys, copied 2048 MiB, X-ray and Pair a phone in Plasma.
 - **R9.2 An app with 12 keys** (2026-12-20, codex): The 12-entry Files fixture matches both six-tile rows, numbers, key caps, labels and footer. The real list also has six more entries. The cropped layer lacks the wallpaper and shadow.
 - **R9.3 More than 12** (2026-12-20, codex): Both rows and the last expansion tile line up. The installed Wireshark list has 15 entries so the count is 4 instead of 13. Keys and names reflect that list.
 - **R9.4 No sheet for this app** (2026-12-20, codex): Same named empty state, tabs and two choices. Used an unknown app because Ghidra now has its own list. The generic squares icon has no app artwork.
@@ -119,4 +120,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.8 A tile was pressed** (2026-12-20, codex): Same six tiles, with the check and green Ctrl T on New tab. All eight colours pass. Verified the transient tick after a real click too.
 - **R28.9 All 12** (2026-12-20, codex): The other six tiles appear above the original six, in order, with Fewer and the down chevron. Fourteen colours pass. No backdrop in the window grab.
 - **R28.10 Opened with Super /** (2026-12-20, codex): The six numbers sit on the right in the same grid, with the same two tabs and footer. All eight colours pass. Tested 2 in Files.
-- **R28.12 The desk’s own keys** (2026-12-20, codex): The desk tab is selected and shows the six desktop keys, from Open the launcher to Lock. Same placement and all eight colours. Software text edges differ.

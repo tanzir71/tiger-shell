@@ -14554,10 +14554,10 @@
    "have": "Not there",
    "where": "desk/ui/Launcher.qml, find.py",
    "prove": "each sign gives only its kind",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The test loop returned only Command, Cheat-sheet, Sum, Setting or Phone for the matching sign. Verified editable ls -a, Files keys, copied 2048 MiB, X-ray and Pair a phone in Plasma.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z"
+   "at": "2026-12-20T18:24Z"
   },
   {
    "id": "F38",
