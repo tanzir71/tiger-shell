@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 63 of 117 built
+## The desk: 64 of 117 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -141,14 +141,14 @@ Nothing was tested on the way here. All of it happens now.
 | M9-08 Three real computers | Paused | Needs hardware: the built ISO on a USB stick and three computers of different makes, one with Wi-Fi that Kali finds hard. Unblock: run the brief there (start, set up saving, work, Save and eject, start on the next; pull the stick out while working; Secure Boot on and off, then replace the manual's 'may need to be off' in make-the-stick with what was seen). Do issue 36's checks on the same stick: password-free root, ss -ltnup with everything on, swap, read-only probing, LVM and RAID. |
 | M9-09 The first build | Paused | Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor. |
 
-### M10 Refine the Toolbox (1 of 16)
+### M10 Refine the Toolbox (2 of 16)
 
 The Toolbox, menus and questions, held against the design, with the thinner parts finished.
 
 | Item | State | Note |
 |---|---|---|
 | M10-01 Every state on demand, and held against its picture | Built | Any screen can now be shown in a test without a phone, a weak signal or a full stick, and held against its picture: the test images are built from one file, and the Toolbox, the menus and the shared parts are the first sheets with every state on demand. |
-| M10-02 Shared parts, drop-down lists and the question window | Building now | R19.1-5 checked: kit Button (kind icon, preview, lit/marked, pressed 10% darker, focus line max(16, w-16)), Switch (does not move: asked(on), working/waiting says Wait, dimmed track; Connections, Phone, Recipes and Watch use onAsked and working: root.busy, not yet looked at in those windows), Slider (edge to edge, held, glow), new kit/Tick.qml, Field (search with clear, fainter when off). Gallery: tests/states/Parts.qml, run STATE_SHOTS=R19. Next: R19.6 rows in kit/Row.qml (preview, a hint like 'Copying, 61%', grey with reason), then R19.7-9 one shape each for empty, waiting and service down (R19.json already opens Arrivals and Toolbox for them), Choice.qml for R22.9-12 (R22.json opens Arrivals' rules), Question.qml for R27, island colours in tokens.json, the radius sweep in desk/ui, and glyph-only buttons to kind icon. |
+| M10-02 Shared parts, drop-down lists and the question window | Built | One shape everywhere for buttons, switches, ticks, sliders, fields, rows, tips, scroll bars and key caps. New drop-down lists that filter and say why a choice is grey, one question window that stays over its own window, one look for empty lists, waits and a stopped desk service, and keys that say Super instead of Meta. |
 | M10-03 Menus | Planned |  |
 | M10-04 The X-ray panel | Planned |  |
 | M10-05 One widget theme for every program's windows | Planned |  |

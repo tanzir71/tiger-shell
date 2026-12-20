@@ -147,6 +147,8 @@ Kit.Window {
     }
     function headline() {
         const n = matches.length
+        // No matches show Kit.Empty instead of a heading.
+        if (!n) return ""
         if (!job && !query.text.trim()) return "All " + n + " tools"
         if (n === 1) return "One match: " + first.name
         const number = ["", "", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][n] || String(n)

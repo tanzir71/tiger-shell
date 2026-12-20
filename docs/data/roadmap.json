@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T10:02Z",
+ "updated": "2026-12-20T12:55Z",
  "milestones": [
   {
    "id": "M0",
@@ -971,10 +971,10 @@
      "summary": "Buttons, switches, lists and questions with one shape everywhere.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "R19.1-5 checked: kit Button (kind icon, preview, lit/marked, pressed 10% darker, focus line max(16, w-16)), Switch (does not move: asked(on), working/waiting says Wait, dimmed track; Connections, Phone, Recipes and Watch use onAsked and working: root.busy, not yet looked at in those windows), Slider (edge to edge, held, glow), new kit/Tick.qml, Field (search with clear, fainter when off). Gallery: tests/states/Parts.qml, run STATE_SHOTS=R19. Next: R19.6 rows in kit/Row.qml (preview, a hint like 'Copying, 61%', grey with reason), then R19.7-9 one shape each for empty, waiting and service down (R19.json already opens Arrivals and Toolbox for them), Choice.qml for R22.9-12 (R22.json opens Arrivals' rules), Question.qml for R27, island colours in tokens.json, the radius sweep in desk/ui, and glyph-only buttons to kind icon.",
+     "status": "done",
+     "note": "One shape everywhere for buttons, switches, ticks, sliders, fields, rows, tips, scroll bars and key caps. New drop-down lists that filter and say why a choice is grey, one question window that stays over its own window, one look for empty lists, waits and a stopped desk service, and keys that say Super instead of Meta.",
      "started": "2026-12-20T09:40Z",
-     "finished": "",
+     "finished": "2026-12-20T12:55Z",
      "by": "claude"
     },
     {
@@ -1678,6 +1678,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-20T12:55Z",
+   "id": "M10-02",
+   "state": "done",
+   "text": "One shape everywhere for buttons, switches, ticks, sliders, fields, rows, tips, scroll bars and key caps. New drop-down lists that filter and say why a choice is grey, one question window that stays over its own window, one look for empty lists, waits and a stopped desk service, and keys that say Super instead of Meta.",
+   "by": "claude"
+  },
+  {
    "at": "2026-12-20T10:02Z",
    "id": "M10-02",
    "state": "doing",
@@ -2228,13 +2235,6 @@
    "id": "M4-07",
    "state": "done",
    "text": "Capture a window, record an area or copy English and Bangla words from the screen",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T15:11Z",
-   "id": "M4-06",
-   "state": "done",
-   "text": "Arrange windows with Meta and Enter, press again to put them back, and find all twelve shortcuts in the manual",
    "by": "codex"
   }
  ]

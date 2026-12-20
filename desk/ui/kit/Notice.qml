@@ -33,10 +33,9 @@ Rectangle {
                 wrapMode: Text.Wrap
             }
             Kit.Button {
+                kind: "icon"
                 glyph: "x"
                 Accessible.name: "Dismiss"
-                leftPadding: 6
-                rightPadding: 6
                 Layout.preferredWidth: 28
                 onClicked: root.dismissed()
             }

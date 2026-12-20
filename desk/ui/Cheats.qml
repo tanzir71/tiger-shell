@@ -212,6 +212,7 @@ Kit.Panel {
                 Kit.Button {
                     id: closeTab
                     visible: !root.small
+                    kind: "icon"
                     glyph: "x"
                     Accessible.name: "Close"
                     onClicked: root.hide()
@@ -224,6 +225,7 @@ Kit.Panel {
             spacing: 6
             Kit.Button {
                 visible: root.keyPages > 1
+                kind: "icon"
                 glyph: "caret-left"
                 Accessible.name: "Previous shortcuts"
                 onClicked: root.moveKeyPage(-1)
@@ -264,6 +266,7 @@ Kit.Panel {
             }
             Kit.Button {
                 visible: root.keyPages > 1
+                kind: "icon"
                 glyph: "caret-right"
                 Accessible.name: "Next shortcuts"
                 onClicked: root.moveKeyPage(1)
@@ -334,7 +337,7 @@ Kit.Panel {
                 required property int index
                 width: lines.width
                 height: Math.max(36, info.implicitHeight + 12)
-                radius: 8
+                radius: 6
                 color: row.ListView.isCurrentItem ? Kit.Theme.accentSoft :
                        pointer.hovered ? Kit.Theme.surfaceHover : "transparent"
                 HoverHandler { id: pointer }
@@ -373,6 +376,7 @@ Kit.Panel {
                     }
                     Kit.Button {
                         visible: root.mine
+                        kind: "icon"
                         glyph: "trash"
                         Accessible.name: "Remove " + row.modelData.title
                         onClicked: root.personal("remove", {id: row.modelData.id})

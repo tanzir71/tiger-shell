@@ -72,7 +72,7 @@ docker run --rm --network none --shm-size=1g -e STATE_SHOTS="R7" -e KWIN_WIDTH=1
 python handover/compare.py R7.3 OUT/R7.3.png
 ```
 
-`OUT/R7.3.png` is the whole window with KWin's frame, cut from the screen KWin draws into, as the pictures are. `OUT/R7.json` lists shortened and faint words, and steps that found nothing to click. R7 takes about 6 minutes. `STATE_SHOTS="R22 R19"` takes several sheets. `OUT/R22-desk.png` is the plain screen, to find where the dock tiles are.
+`OUT/R7.3.png` is the whole window with KWin's frame, cut from the screen KWin draws into, as the pictures are. `OUT/R7.json` lists shortened and faint words, and steps that found nothing to click. R7 takes about 6 minutes. `STATE_SHOTS="R22 R19"` takes several sheets. Add `-e STATE_ONLY="R22.9 R27.1"` to take only those pictures of our windows, without the whole-screen steps: a few minutes. `OUT/R22-desk.png` is the plain screen, to find where the dock tiles are.
 
 **Our windows: `tests/states/R7.json`.** One entry per picture, and `shared`, which every entry starts from:
 
@@ -96,6 +96,7 @@ With `TIGER_STATES` set, the windows' bridge (`desk/tigershell/bus.py`) answers 
 - `{"from": "desk", "change": {...}}`: the desk's own answer for `State` or `Act` of `tools` and `learn`, worked out from the stick's files, then changed. In a list of records a key names the record with that `id`, and `*` every record: `{"tools": {"*": {"installed": true}, "wfuzz": {"installed": false}}}`
 - `null`: no answer ever comes, as a call that hangs. For waits
 - no key: the answer a stopped service gives, and `states: R7.3 has no answer for ...` in the log
+- an object with `"down": true`: the service has stopped, so every window shows the card of R19.9 until the next picture
 
 **Fake only what the container can't have:** a phone, a signal, saved progress, what is installed, a stopped service. Words, lists and example lines come from the desk's own files. An answer that holds the picture's words hides exactly what the item has to build.
 
