@@ -1113,10 +1113,10 @@
    "title": "Focus",
    "sheet": "The bar: The X-ray chip",
    "note": "The accent line.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Keyboard focus shows the blue underline on X-ray. Native adjacent icons.",
    "by": "codex",
-   "at": "2026-12-20T19:38Z",
+   "at": "2026-12-20T19:43Z",
    "compared": "2026-12-20T19:41Z",
    "points": [
     0,

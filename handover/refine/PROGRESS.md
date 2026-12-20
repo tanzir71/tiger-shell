@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**239 of 569 finished.** 304 to do, 26 built, not checked, 216 checked, 23 left out.
+**240 of 569 finished.** 304 to do, 25 built, not checked, 217 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
-| M11-08 The bar | 31 of 36 | R1.40-44 | - |
+| M11-08 The bar | 32 of 36 | R1.41-44 | - |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
@@ -91,6 +91,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.37 Rest** (2026-12-20, codex): X-ray rests on dark fill. Live adjoining tray and wallpaper.
 - **R1.38 Hover** (2026-12-20, codex): Lighter hover on X-ray, same label and icon. Native adjoining tray.
 - **R1.39 On** (2026-12-20, codex): Accent on open X-ray. Native font and adjacent tray.
+- **R1.40 Focus** (2026-12-20, codex): Keyboard focus shows the blue underline on X-ray. Native adjacent icons.
 - **R1.1 An app with many menus** (2026-12-20, codex): Kate name and menu stay left, centred island clear. Native compact menu below 1400 as agreed. Plasma fits 36px.
 - **R1.2 1280 wide at 150% text** (2026-12-20, codex): 1280 at 150 percent keeps the centre and time. Saved, X-ray and date yield in order. Real tray contents vary.
 - **R1.3 One of our own windows in front** (2026-12-20, codex): Toolbox name alone at left with no stale menus. Native panel adds two pixels.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R18.3 A button under the pointer** (2026-12-20, codex): Both colour samples agree. Hover on the middle 28 by 24 tile gives the rounded hover fill and full ink. Same single-colour Konsole caption.
 - **R18.4 Close under the pointer** (2026-12-20, codex): Both colour samples agree. Only the hovered close button has the red fill and dark X. The application caption differs as expected.
 - **R18.5 Filling the screen** (2026-12-20, codex): Saw straight corners without a shadow and the two-square restore mark. Compared the right end of a real maximized 1440-wide window. Its caption is on the far left of the full screen.
-- **R18.6 A name that is too long** (2026-12-20, codex): The long test caption showed the beginning, an ellipsis in the middle and the .bin ending before the Konsole suffix. The program supplies the name and Aurorae uses one ink.
