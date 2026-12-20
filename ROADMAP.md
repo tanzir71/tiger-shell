@@ -172,7 +172,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 |---|---|---|
 | M11-01 Shortcut presses the keys | Built | Point below the dock or press Super and / to see shortcuts and use one in the app in front. |
 | M11-02 Shortcut's own window | Built | Make your own shortcut tiles, choose where the panel opens and try the lists for eight more apps. |
-| M11-03 The full sheet, with every command | Building now |  |
+| M11-03 The full sheet, with every command | Paused | The full sheet, personal lines, command completion, 70 selected pages and reviewed file examples are in place. F32 and F33 still lack the requested offensive-tool examples and scanner-specific proof. Verified the local manual through ls in offline Plasma. Do not count this as full coverage. |
 | M11-04 The launcher | Planned |  |
 | M11-05 The window frame | Planned |  |
 | M11-06 Files and Terminal | Planned |  |

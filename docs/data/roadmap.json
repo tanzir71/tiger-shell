@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T17:52Z",
+ "updated": "2026-12-20T18:07Z",
  "milestones": [
   {
    "id": "M0",
@@ -1182,8 +1182,8 @@
      "summary": "Type any command and see examples for it, offline.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "blocked",
+     "note": "The full sheet, personal lines, command completion, 70 selected pages and reviewed file examples are in place. F32 and F33 still lack the requested offensive-tool examples and scanner-specific proof. Verified the local manual through ls in offline Plasma. Do not count this as full coverage.",
      "started": "2026-12-20T17:52Z",
      "finished": "",
      "by": "codex"
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T18:07Z",
+   "id": "M11-03",
+   "state": "blocked",
+   "text": "The full sheet, personal lines, command completion, 70 selected pages and reviewed file examples are in place. F32 and F33 still lack the requested offensive-tool examples and scanner-specific proof. Verified the local manual through ls in offline Plasma. Do not count this as full coverage.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T17:52Z",
    "id": "M11-02",
@@ -2228,13 +2235,6 @@
    "id": "M6-05",
    "state": "done",
    "text": "Save your desk in one readable loadout, review each change in Appearance or Terminal and undo the whole set together",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T16:23Z",
-   "id": "M6-04",
-   "state": "done",
-   "text": "Hold Meta+H to speak in Bangla or English, release to write, or press Escape to discard the recording",
    "by": "codex"
   }
  ]
