@@ -10887,10 +10887,10 @@
    "title": "Work or university",
    "sheet": "What the bar opens: Wi-Fi: the bar’s icon opens this, not Plasma’s list",
    "note": "Asks for both. Says whose password it is.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The installed Plasma Handler.addAndActivateConnection takes a device, access point and one password. It has no identity or certificate fields. Verified eduroam opens systemsettings kcm_networkmanagement as the brief allows. The editor has its own layout.",
    "by": "codex",
-   "at": "2026-12-20T21:03Z",
+   "at": "2026-12-20T21:05Z",
    "compared": "2026-12-20T21:04Z",
    "points": [
     2,

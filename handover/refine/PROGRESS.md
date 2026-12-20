@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**302 of 569 finished.** 245 to do, 22 built, not checked, 277 checked, 25 left out.
+**303 of 569 finished.** 245 to do, 21 built, not checked, 277 checked, 26 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-10 The dock | 19 of 19 | - | - |
 | M11-11 The control centre | 12 of 12 | - | - |
 | M11-12 The clock | 3 of 3 | - | - |
-| M11-13 Wi-Fi | 7 of 8 | R23.11 | - |
+| M11-13 Wi-Fi | 8 of 8 | - | - |
 | M11-14 Battery, Bluetooth and sound | 0 of 6 | - | R23.12-17 |
 | M11-15 Notices | 0 of 23 | - | R5.1-11, R5.18-23, R27.15-20 |
 | M11-16 Alt Tab, keys and screens | 0 of 19 | - | R25.1-19 |
@@ -82,6 +82,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R22.7 An app still sending its menu**: Plasma exports the menu when the app has supplied it. The applet has no loading state to display or capture. M10-03 permits this omission.
 - **R22.17 VS Code and Ingle**: VS Code and Ingle use their own Electron popups and are absent from the desk test image. M10-03 explicitly allows leaving out this comparison.
 - **R23.9 Off, or no card**: The off state has the same switch and spacing, but the sentence only says Wi-Fi is off. The reference promises complete radio invisibility even with Bluetooth active. The real no-adapter case was checked separately.
+- **R23.11 Work or university**: The installed Plasma Handler.addAndActivateConnection takes a device, access point and one password. It has no identity or certificate fields. Verified eduroam opens systemsettings kcm_networkmanagement as the brief allows. The editor has its own layout.
 - **R26.17 A drive that is locked**: The isolated test container has no loop block device. The locked-drive question needs a real device path and UDisks. M10-06 allows skipping it.
 - **R26.19 Wi-Fi lost its password**: The isolated session exposes loopback only, no wireless interface and no NetworkManager mock with a wireless device. The device exception in M10-06 applies.
 - **R28.11 Terminal**: The Terminal panel matches the grid and command row with ten colours passing. Exercised the live command slot using ls. The pictured scanner example set is outside this implementation.
