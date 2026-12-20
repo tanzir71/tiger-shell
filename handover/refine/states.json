@@ -13219,10 +13219,10 @@
    "title": "It did something you can’t see",
    "sheet": "Shortcut: The line",
    "note": "Pressing keys from the line alone shows what was sent, for 1 second.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The check, New tab and mono Ctrl T appear for a second over a 130 by 24 menu. The live dock is visible below the translucent background in this capture.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:30Z",
    "points": [
     0,
