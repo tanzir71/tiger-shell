@@ -9256,10 +9256,10 @@
    "title": "Scrollbars",
    "sheet": "Shared parts: Small shared parts",
    "note": "6 wide, corner 3, 3 from the edge. Shown while scrolling or when the pointer is near. No track.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same card and bar from the new kit/ScrollBar.qml: 6 wide, corner 3, 3 from the edge, no track. It shows while the list moves or under the pointer; the gallery holds it on. Every list in desk/ui uses it now, also the three scroll views.",
    "by": "",
-   "at": "2026-12-20T12:23Z",
+   "at": "2026-12-20T12:24Z",
    "compared": "2026-12-20T12:23Z",
    "points": [
     2,
