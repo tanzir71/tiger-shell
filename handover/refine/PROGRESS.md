@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**396 of 569 finished.** 143 to do, 30 built, not checked, 348 checked, 48 left out.
+**397 of 569 finished.** 143 to do, 29 built, not checked, 349 checked, 48 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-17 Arranging windows | 8 of 8 | - | - |
 | M12-01 Pairing | 9 of 9 | - | - |
 | M12-02 The phone's window | 18 of 18 | - | - |
-| M12-03 Arrivals | 10 of 19 | R11.11-19 | - |
+| M12-03 Arrivals | 11 of 19 | R11.12-19 | - |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
 | M12-06 Connections | 0 of 6 | - | R12.8-13 |
@@ -117,6 +117,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R11.6 Waiting for the phone** (2026-12-20, codex): Waiting name, phone and stick indicators and Stop agree. The name is live and the glyph edges vary.
 - **R11.7 Gone from here** (2026-12-20, codex): Moved or deleted time, dim stick, phone and Get it again agree. The clock and text edges vary.
 - **R11.8 Remove from here, when the phone has it** (2026-12-20, codex): Move and Keep sit in the same row with the matching phone explanation below the question. Both missed samples fall on the lettering, with different antialiasing.
+- **R11.11 Nothing found** (2026-12-20, codex): Clear result and fingerprint, Open here and Copy the fingerprint match. Device and button text edges differ in software rendering.
 - **R10.15 The phone is away** (2026-12-20, codex): Same tabs, last link, 16:10, Look again and drop-later strip with the offline fixture. Text edges and the inset inside the Plasma frame differ by a pixel.
 - **R10.16 Files is switched off** (2026-12-20, codex): Files off fixture has the same folder, two lines and single accent Turn it on. Both sampled colours agree and the software text and corners vary slightly.
 - **R10.19 Nothing here** (2026-12-20, codex): Same folder, empty message, tab row and drop target in the small pane. Both colour points agree, with a pixel of software text rounding.
@@ -150,4 +151,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R25.6 Muted** (2026-12-20, codex): Volume zero shows Sound is off, crossed speaker and no track. Same centred height and label, 2 px lower on the Plasma bar grid.
 - **R25.7 Brightness** (2026-12-20, codex): Sun, value 40 and 40 percent fill in the same dark pill. Only the rounded panel height and software shadow differ.
 - **R25.8 Microphone off** (2026-12-20, codex): Microphone is off and the crossed microphone match. No track. Bar grid accounts for the two pixels vertically.
-- **R25.9 The keyboard changed** (2026-12-20, codex): Bangla layout shows বাংলা in its own script with keyboard glyph in the short pill. Plasma rounds the panel height, small font edge differences.

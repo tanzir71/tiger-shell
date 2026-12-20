@@ -6145,10 +6145,10 @@
    "title": "Nothing found",
    "sheet": "Arrivals: Checking a file",
    "note": "Says what was checked, not “safe”.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Clear result and fingerprint, Open here and Copy the fingerprint match. Device and button text edges differ in software rendering.",
    "by": "codex",
-   "at": "2026-12-20T23:33Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:41Z",
    "points": [
     5,
