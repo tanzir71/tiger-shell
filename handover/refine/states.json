@@ -3077,10 +3077,10 @@
    "title": "Four or more",
    "sheet": "Notices and questions: More than one",
    "note": "The newest two stay. The rest fold into one row.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Four live notices folded to the same two cards plus 2 more and Show all. Clicking revealed all four. Live times and software text edges differ.",
    "by": "codex",
-   "at": "2026-12-20T21:47Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:48Z",
    "points": [
     5,

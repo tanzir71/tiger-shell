@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**319 of 569 finished.** 216 to do, 34 built, not checked, 289 checked, 30 left out.
+**320 of 569 finished.** 216 to do, 33 built, not checked, 290 checked, 30 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-12 The clock | 3 of 3 | - | - |
 | M11-13 Wi-Fi | 8 of 8 | - | - |
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
-| M11-15 Notices | 10 of 23 | R5.8-11, R5.21-23, R27.15-20 | - |
+| M11-15 Notices | 11 of 23 | R5.9-11, R5.21-23, R27.15-20 | - |
 | M11-16 Alt Tab, keys and screens | 0 of 19 | - | R25.1-19 |
 | M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
@@ -98,6 +98,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R5.4 Your choice is needed** (2026-12-20, codex): Same two lines and warning, Not now first, Compare and red Connect in neutral buttons. One sample intersects the software warning glyph. Router prompt waits for a choice.
 - **R5.6 After a button is pressed** (2026-12-20, codex): Same router title, green check and one line with no remaining buttons. Both colour points pass and the local client replaced the first notice in place. Software text edges differ.
 - **R5.7 Three or fewer** (2026-12-20, codex): Same newest-first Phone and Watch pair with 8 px between, matching words and actions. Live times say now, and software edges and shadows differ.
+- **R5.8 Four or more** (2026-12-20, codex): Four live notices folded to the same two cards plus 2 more and Show all. Clicking revealed all four. Live times and software text edges differ.
 - **R5.18 Remove a file** (2026-12-20, codex): Same 412 by 68 frame, 392 by 48 row, trash icon, question, Move then Keep with red and normal ink. Two colour samples land on letters, whose software edges differ.
 - **R5.19 Forget a phone** (2026-12-20, codex): Same row and corners, phone glyph, question and two buttons. Surface samples match and the two points across button text differ at software glyph edges.
 - **R5.20 Undo beats asking** (2026-12-20, codex): All three colours and the 48 high row, green check, wording and Put back agree. Only software text and glyph edges differ.
@@ -132,4 +133,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R3.5 Not running** (2026-12-20, codex): Idle Toolbox at full strength without a mark. Adjacent native tasks in frame.
 - **R3.6 Running** (2026-12-20, codex): Running Toolbox with 4 px dot, adjacent live tiles.
 - **R3.7 In front** (2026-12-20, codex): Front Toolbox dot widens to 12 px. Real window with test identity.
-- **R3.8 Two or more windows** (2026-12-20, codex): Two Terminal windows, one native group and two dots, no number. Native neighbouring tiles.
