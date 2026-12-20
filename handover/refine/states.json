@@ -3106,10 +3106,10 @@
    "title": "Replying in place",
    "sheet": "Notices and questions: More than one",
    "note": "The field takes the buttons’ row, so the notice keeps its height.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Typed the sample into Plasma's Reply action. Same field, text and Send in place with no height jump. Blinking insertion point and software glyph edges differ.",
    "by": "codex",
-   "at": "2026-12-20T21:47Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:48Z",
    "points": [
     2,
