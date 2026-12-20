@@ -12000,10 +12000,10 @@
    "title": "An app stopped answering",
    "sheet": "Windows that other programs open: Apps",
    "note": "After 5 seconds, over that window. Waiting is the main button.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Suspending Kate and asking it to close brought up Not Responding above the editor. KWin names the document, adds Details and expands to fit its warning. Resumed Kate after the grab.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:14Z",
    "compared": "2026-12-20T15:12Z",
    "points": [
     1,

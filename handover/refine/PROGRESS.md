@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**74 of 569 finished.** 488 to do, 7 built, not checked, 71 checked, 3 left out.
+**75 of 569 finished.** 488 to do, 6 built, not checked, 72 checked, 3 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-03 Menus | 26 of 26 | - | - |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
-| M10-06 What Files, Plasma and other programs ask | 8 of 17 | R26.10-11, R26.13-16, R26.18 | R26.17, R26.19 |
+| M10-06 What Files, Plasma and other programs ask | 9 of 17 | R26.11, R26.13-16, R26.18 | R26.17, R26.19 |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
 | M10-08 Find a tool | 0 of 9 | - | R7.3-4, R24.1-2, R24.18-21, F3 |
 | M10-09 The tool's own column | 0 of 21 | - | R7.5-12, R24.6-17, F24 |
@@ -74,6 +74,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R26.6 It could not be done** (2026-12-20, codex): A failed copy into a read-only test folder produced the permission error in a themed KDialog. Only the error icon is red. The system message includes the path and runs wider.
 - **R26.8 Hidden characters in what you pasted** (2026-12-20, codex): Konsole stopped the paste and named U+0001. The native warning includes a list, a checkbox and longer labels including Paste without control characters. Cancelled without pasting.
 - **R26.9 Something still runs in Terminal** (2026-12-20, codex): Closing Terminal during sleep 99 asked first. The themed controls and divider are present. Konsole shows the running process in a list and puts focus on Cancel.
+- **R26.10 An app stopped answering** (2026-12-20, codex): Suspending Kate and asking it to close brought up Not Responding above the editor. KWin names the document, adds Details and expands to fit its warning. Resumed Kate after the grab.
 - **R22.19 Title bar, Jonaki** (2026-12-20, codex): The same title menu switches to the dark Jonaki green with light type and a thin divider. The five native KWin rows and shortcuts remain in their own order.
 - **R22.15 At 150% text** (2026-12-20, codex): The Monsoon menu scales to 329 px across at 150 percent. The long labels and shortcuts fit. Konsole draws its own shortcut font and sizes rows to the scaled type.
 - **R22.16 Browser, right-click** (2026-12-20, codex): Right-clicking the local link shows open, save and copy. Firefox ESR paints extra rows and a grey internal surface. Verified separately that a native GTK 3 entry uses the rounded Monsoon menu, 26 px rows and grey disabled Paste.
@@ -105,4 +106,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R2.14 Nothing in front** (2026-12-20, codex): On an empty desktop the 360 by 114 card gives the two lines, Open Files and Open Terminal in the same places. The wallpaper and bar beyond the corners differ.
 - **R2.18 X-ray in Padma** (2026-12-20, codex): Padma on a narrow screen has four visible rows, a 356 by 188 panel, the short explanation and the green shield. Other commands stay available by scrolling. The bright wallpaper makes the edge measurement wider.
 - **R18.17 Kate, and every KDE app** (2026-12-20, unnamed): Kate in the Kvantum theme with defaults.sh: no toolbar, address row or mini map, no Breeze frames, tabs as fills with corner 6, side icons 16, the editing area in the theme's own code colours (Tiger<Name>.theme: import and print in code.flag, the string in code.value, line numbers in text.tertiary), and only the line and the language at the foot, as Line 5, Column 1 and Python. A new window opens on Untitled, not the welcome page. Differs: the strip of side buttons is surface.window, since Kvantum treats Kate as a dialog; Kate's own back, forward and split buttons on the tab row, its bottom tool buttons and the file encoding at the foot (its words); our test opens the file with the cursor on line 5.
-- **R26.12 Choose a colour, a font or a date** (2026-12-20, unnamed): Qt's own Select Font window (the KDE platform theme gives no smaller one here): title bar, body in surface.window, lists with the chosen row as an accent.soft fill with corner 6, fields and the drop-down in surface.raised, Effects and Sample as titles over space with no group frame, Cancel and OK at the foot with OK at the right and filled as the default. Differs: Qt's window has more parts than the one drawn (style, size, effects, sample), so it is larger and the colour points for the buttons land on its body; OK is filled with accent.soft, not accent.base, as in R26.7.
