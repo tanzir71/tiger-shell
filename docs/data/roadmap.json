@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T18:24Z",
+ "updated": "2026-12-20T18:29Z",
  "milestones": [
   {
    "id": "M0",
@@ -1206,10 +1206,10 @@
      "summary": "One piece with the window, without a ring around it.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Window edges match the title bar in all four themes, and Close turns red under the pointer.",
      "started": "2026-12-20T18:24Z",
-     "finished": "",
+     "finished": "2026-12-20T18:29Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T18:29Z",
+   "id": "M11-05",
+   "state": "done",
+   "text": "Window edges match the title bar in all four themes, and Close turns red under the pointer.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T18:24Z",
    "id": "M11-04",
@@ -2228,13 +2235,6 @@
    "id": "M7-02",
    "state": "done",
    "text": "Compare pairing codes, choose what your phone can do, ring it and send files from the dock or Terminal",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T16:30Z",
-   "id": "M7-01",
-   "state": "done",
-   "text": "Use one KDE Connect pairing over Wi-Fi and Bluetooth and remember your main phone when it goes offline",
    "by": "codex"
   }
  ]
