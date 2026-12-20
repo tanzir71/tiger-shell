@@ -141,7 +141,10 @@ Item {
             kinds: root.dataSet.kinds
             rules: root.dataSet.rules
             working: root.busy
-            position: root.dataSet.rules.length ? 0 : -1
+            example: root.dataSet.items.find(item => item.id === root.selected) || null
+            position: rules.findIndex(r => r.lands === example?.source && (r.when === "a file" ||
+                (r.when === "a photo or PDF" && ["photo","pdf"].includes(example?.kind)) ||
+                r.when === ({photo:"a photo", screenshot:"a screenshot", pdf:"a PDF"})[example?.kind]))
             onSave: next => { editing = false; root.save(next) }
             onListRequested: root.allRules = true
         }
@@ -160,7 +163,7 @@ Item {
             required property var modelData
             required property int index
             width: entries.width
-            spacing: 10
+            spacing: index === 0 ? 0 : 10
             ArrivalRow {
                 id: row
                 width: entry.width
@@ -183,7 +186,7 @@ Item {
                 active: entry.index > 0 && !!root.main && row.large && !row.flagged && !row.checking
                 visible: active
             }
-            Item { visible: row.large && entry.index === 0; width: 1; height: 1 }
+            Item { visible: row.large && entry.index === 0; width: 1; height: 10 }
         }
         footer: Item {
             width: entries.width

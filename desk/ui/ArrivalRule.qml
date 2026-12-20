@@ -9,6 +9,7 @@ Rectangle {
     required property var rules
     required property var kinds
     property int position: -1
+    property var example: null
     property string device: "phone"
     property string kind: "a photo or PDF"
     property string outcome: "keep a copy on the stick"
@@ -30,8 +31,9 @@ Rectangle {
     function title(value) { return value.charAt(0).toUpperCase() + value.slice(1) }
     function change() { editing = true }
     function reset() {
-        device = current?.lands || "phone"
-        kind = current?.when || "a photo or PDF"
+        device = current?.lands || example?.source || "phone"
+        kind = current?.when || (example ? ({photo:"a photo", screenshot:"a screenshot", pdf:"a PDF"})[example.kind] || "a file"
+                                         : "a photo or PDF")
         outcome = current?.do || keep
     }
     function submit(enabled) {
@@ -41,6 +43,7 @@ Rectangle {
         save(result)
     }
     onCurrentChanged: if (!editing) reset()
+    onExampleChanged: if (!editing) reset()
     Component.onCompleted: reset()
     component Word: Text {
         font.family: Kit.Theme.family

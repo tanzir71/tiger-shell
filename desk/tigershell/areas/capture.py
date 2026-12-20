@@ -43,8 +43,7 @@ def _entry(mode):
     return _host.controls.entry("capture." + mode)
 
 
-def _path(mode, app):
-    video = mode == "record"
+def folder(video):
     folder = "Videos" if video else "Pictures"
     root = Path.home() / folder
     config = paths.CONFIG.parent / "user-dirs.dirs"
@@ -55,7 +54,12 @@ def _path(mode, app):
                 directory = Path(match[1].replace("$HOME/", str(Path.home()) + "/", 1))
                 if directory.is_absolute() and directory != Path.home() and ".." not in directory.parts:
                     root = directory
-    dest = root / "Captures"
+    return root / "Captures"
+
+
+def _path(mode, app):
+    video = mode == "record"
+    dest = folder(video)
     dest.mkdir(mode=0o700, parents=True, exist_ok=True)
     if dest.is_symlink():
         raise ControlError("Choose an ordinary Captures folder in your media folder.", 1)
@@ -90,6 +94,8 @@ async def _copy(path, mode):
 
 async def _finished(path, mode):
     identity = _identity(path)
+    if "arrivals" in _host.areas.modules:
+        _host.areas.modules["arrivals"].captured(path)
     heading = "Recording saved" if mode == "record" else "Picture saved"
     detail = path.name
     if mode == "text":

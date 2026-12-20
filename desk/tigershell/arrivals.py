@@ -118,4 +118,7 @@ def parse(name, payload):
         else:
             value = data.get("kind")
             values["kind"] = value if value in ("photo", "pdf", "screenshot", "file") else kind(data["name"])
+            origin = data.get("origin")
+            if isinstance(origin, str) and origin.isprintable() and 0 < len(origin) <= 60:
+                values["origin"] = origin
     return match[1], values

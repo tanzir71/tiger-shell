@@ -56,7 +56,7 @@ Rectangle {
                           row.sha256.slice(0, 4) + " " + row.sha256.slice(4, 8) + "…"
         if (row.scan === "failed") return row.detail
         if (row.program && large) return "This is a program. Read it before you run it."
-        if (both && row.checked) return "Same fingerprint on both, " + clock(row.checked)
+        if (both && row.checked && !app) return "Same fingerprint on both, " + clock(row.checked)
         if (!large) return "On " + device + app + (date ? ", " + date : "")
         const now = Math.abs(Date.now() - new Date(row.when).getTime()) < 60000
         return "Landed on " + device + app + (now ? ", just now" : date ? ", " + date : "") + ". " + sizeText
@@ -303,7 +303,8 @@ Rectangle {
                 onClicked: card.action("ask")
             }
             Action {
-                visible: !card.flagged && !card.checking && card.hasPhone && card.row.stick && !card.row.phone && !card.row.other
+                visible: !card.flagged && !card.checking && !card.clear && !card.row.program &&
+                         card.hasPhone && card.row.stick && !card.row.phone && !card.row.other
                 text: "Offer to phone"
                 onClicked: card.action("offer")
             }

@@ -46,7 +46,11 @@
    "State xray": {
     "active": false
    },
-   "State capture": {},
+   "State capture": {
+    "busy": false,
+    "mode": "",
+    "modes": []
+   },
    "State front": {},
    "State speech": {},
    "State arrivals": {
@@ -145,6 +149,10 @@
     ],
     "checked": "2026-12-20T17:31:00",
     "stripAvailable": true
+   },
+   "State cheats": {
+    "ok": false,
+    "message": "No active app"
    }
   }
  },
@@ -229,7 +237,7 @@
       "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
       "source": "phone",
       "kind": "photo",
-      "origin": "Camera",
+      "origin": "",
       "size": 2400000,
       "when": "2026-12-20T17:12:00",
       "stick": true,

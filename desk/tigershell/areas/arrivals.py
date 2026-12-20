@@ -21,7 +21,7 @@ from ..controls import ControlError
 from ..portal import require_unlocked
 from ..run import arguments, launch, run, session
 from ..stick import format_size
-from . import phone, stick
+from . import capture, phone, stick
 
 INDEX = paths.STATE / "arrivals.json"
 _SHARE = phone.DEVICE + ".share"
@@ -35,6 +35,7 @@ _rows = []
 _landing = {}
 _scans = {}
 _pending = {}
+_captures = {}
 _last = 0
 
 
@@ -69,12 +70,23 @@ def sent(peer, names):
             _save()
 
 
+def captured(path):
+    """Only finished captures reported by the local service join the feed."""
+    if path.parent == capture.folder(path.suffix == ".webm") and len(_captures) < 32:
+        _captures[path] = files.identity(path)
+
+
+def _known(row, path):
+    return path.parent in _roots or (row.get("source") == "stick" and row.get("origin") == "Capture" and
+                                     path.parent == capture.folder(path.suffix == ".webm"))
+
+
 def _present(row):
     if not row["path"]:
         return False
     path = Path(row["path"])
     try:
-        return (path.name == row["name"] and path.parent in _roots and path.parent.resolve() == path.parent
+        return (path.name == row["name"] and _known(row, path) and path.parent.resolve() == path.parent
                 and files.identity(path) == row["stamp"])
     except (OSError, ValueError, RuntimeError):
         return False
@@ -134,7 +146,7 @@ def _program(path):
 def _expire(now):
     changed = False
     for row in list(_rows):
-        if row["path"] and Path(row["path"]).parent in _roots and not _present(row) and not row.get("missing"):
+        if row["path"] and _known(row, Path(row["path"])) and not _present(row) and not row.get("missing"):
             row["missing"] = now
             changed = True
         if row.get("missing") and now - row["missing"] >= 86400:
@@ -390,7 +402,7 @@ async def act(action, args):
 async def _announce(row):
     main = phone._remembered()
     decision = files.decision(loadout.read_rules(), row)
-    if decision == "do nothing":
+    if decision == "do nothing" or (row.get("origin") == "Capture" and decision == "ask me"):
         return
     if decision.startswith("keep a copy") and main and (not row["peer"] or row["peer"] == main):
         if row["source"] == "phone" and row["path"]:
@@ -415,7 +427,7 @@ async def _announce(row):
     _notices[key] = (row["id"], main, [i for i, _ in choices])
 
 
-async def _finished(path, peer, stamp):
+async def _finished(path, peer, stamp, origin=""):
     digest = await asyncio.to_thread(files.fingerprint, path, stamp)
     async with _lock:
         if files.identity(path) != stamp or any(r["path"] == str(path) and r["stamp"] == stamp for r in _rows):
@@ -430,7 +442,8 @@ async def _finished(path, peer, stamp):
             else:
                 prior.update(other=previous["sha256"], otherPeer=previous["receipt"])
             _rows.remove(previous)
-        row = _add(path=str(path), stamp=stamp, name=path.name, kind=files.kind(path.name),
+        kind = "screenshot" if origin == "Capture" and path.suffix == ".png" else files.kind(path.name)
+        row = _add(path=str(path), stamp=stamp, name=path.name, kind=kind, origin=origin,
                    size=stamp[2], sha256=digest, source="phone" if peer else "stick", peer=peer,
                    program=_program(path), **prior)
         if peer:
@@ -485,7 +498,8 @@ class Changes(FileSystemEventHandler):
             if event.event_type == "moved":
                 _host.loop.call_soon_threadsafe(self.schedule, Path(event.src_path))
             path = event.dest_path if event.event_type == "moved" else event.src_path
-            _host.loop.call_soon_threadsafe(self.schedule, Path(path))
+            origin = "Browser" if event.event_type == "moved" and event.src_path.endswith((".part", ".crdownload")) else ""
+            _host.loop.call_soon_threadsafe(self.schedule, Path(path), "", origin)
 
 
 async def watch():
@@ -493,7 +507,7 @@ async def watch():
     watches, waiting = {}, {}
     queue = asyncio.Queue(maxsize=128)
 
-    def schedule(path, peer=""):
+    def schedule(path, peer="", origin=""):
         if path.parent not in _roots:
             return
         if path.suffix.lower() in (".part", ".crdownload") and files.normal(path.stem):
@@ -503,7 +517,7 @@ async def watch():
                 size = files.identity(path)[2]
                 if path not in _landing:
                     _landing[path] = {"id": uuid4().hex, "status": "landing", "name": path.stem,
-                                      "kind": files.kind(path.stem), "source": "stick", "stick": False,
+                                      "kind": files.kind(path.stem), "source": "stick", "origin": "Browser", "stick": False,
                                       "phone": False, "canRemove": False, "confirmed": False, "sha256": "",
                                       "when": datetime.now().astimezone().isoformat(timespec="seconds")}
                 _landing[path].update(size=size, amount=format_size(size))
@@ -523,7 +537,8 @@ async def watch():
         previous = waiting.get(path)
         if previous and previous[0][:2] == stamp[:2]:
             peer = peer or previous[1]
-        waiting[path] = (stamp, peer, time.monotonic() + 2)
+            origin = origin or previous[3]
+        waiting[path] = (stamp, peer, time.monotonic() + 2, origin)
 
     def signal(message):
         if (message.message_type == MessageType.SIGNAL and message.interface == _SHARE
@@ -578,17 +593,22 @@ async def watch():
                     if now > value[1]:
                         _offers.pop(key, None)
                 next_refresh = now + 10
-            for path, (stamp, peer, ready) in list(waiting.items()):
-                if now < ready or waiting.get(path) != (stamp, peer, ready):
+            for path in list(_captures):
+                stamp = _captures.pop(path)
+                with suppress(OSError, ValueError, ControlError):
+                    if path.parent.resolve() == path.parent:
+                        await _finished(path, "", stamp, "Capture")
+            for path, (stamp, peer, ready, origin) in list(waiting.items()):
+                if now < ready or waiting.get(path) != (stamp, peer, ready, origin):
                     continue
                 del waiting[path]
                 with suppress(OSError, ValueError, ControlError, RecursionError):
                     if path.parent not in _roots or path.parent.resolve() != path.parent:
                         continue
                     if files.identity(path) != stamp:
-                        schedule(path, peer)
+                        schedule(path, peer, origin)
                         continue
-                    await _finished(path, peer, stamp)
+                    await _finished(path, peer, stamp, origin)
             await asyncio.sleep(.3)
     finally:
         _host.bus.remove_message_handler(signal)
@@ -598,6 +618,7 @@ async def watch():
             scan.cancel()
         await asyncio.gather(incoming, *scans, return_exceptions=True)
         _landing.clear()
+        _captures.clear()
         _pending.clear()
         observer.stop()
         await asyncio.to_thread(observer.join)
