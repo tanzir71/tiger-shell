@@ -12341,10 +12341,10 @@
    "title": "It did not work",
    "sheet": "Questions of our own: The shape of every question of ours",
    "note": "Same window. The question becomes what went wrong, with a way on.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same window after fail(): amber warning tile, what went wrong, what is still fine, Leave it and Try again.",
    "by": "",
-   "at": "2026-12-20T12:45Z",
+   "at": "2026-12-20T12:46Z",
    "compared": "2026-12-20T12:45Z",
    "points": [
     4,

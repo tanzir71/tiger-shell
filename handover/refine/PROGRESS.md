@@ -2,11 +2,11 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**19 of 569 finished.** 542 to do, 8 built, not checked, 19 checked, 0 left out.
+**20 of 569 finished.** 542 to do, 7 built, not checked, 20 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
-| M10-02 Shared parts, drop-down lists and the question window | 19 of 27 | R27.4-8, R27.21-23 | - |
+| M10-02 Shared parts, drop-down lists and the question window | 20 of 27 | R27.5-8, R27.21-23 | - |
 | M10-03 Menus | 0 of 26 | - | R2.1-7, R2.14-17, R22.1-8, R22.13-19 |
 | M10-04 The X-ray panel | 0 of 7 | - | R2.8-13, R2.18 |
 | M10-05 One widget theme for every program's windows | 0 of 6 | - | R18.17, R26.7, R26.12, R26.20-22 |
@@ -67,6 +67,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R27.1 Over its own window** (2026-12-20, unnamed): Same question from kit/Question.qml asked by the real Stick window through Window.ask(): 372 wide, corner 14, centred, the window behind under 62% surface.window, red drive tile, the name field with the rest of Backup faint after Back, Erase and copy grey until it matches. The Stick window behind is today's, not the one drawn (its own item), and our grab has KWin's title bar, so the colour points land 24 px off.
 - **R27.2 Nothing is in front** (2026-12-20, unnamed): Same card from kit/QuestionWindow.qml (asking in main.qml), with no cover over the desk; on the stick it sits a third of the way down the screen through the layer shell. In the X11 test session the window's corners and shadow show black, as every Panel does there. The points that disagree are on letters and that shadow.
 - **R27.3 The answer is being carried out** (2026-12-20, unnamed): Same: Put back says Putting back… in place after 0.2 s, Not now waits grey, and after a second the sentence becomes Putting back the dock…. The wallpaper behind differs.
+- **R27.4 It did not work** (2026-12-20, unnamed): Same window after fail(): amber warning tile, what went wrong, what is still fine, Leave it and Try again.
 - **R19.10 Names on hover** (2026-12-20, unnamed): Same three tips from the new kit/Tip.qml: 24 high, corner 6, menu fill with a small shadow, Super V caps inside, two lines at most within 220. The Toolbox, recipes, learning path and command boxes use it after 400 ms. Caps sit up to 1 px apart. The bar and dock tips are Plasma's and belong to M10-03.
 - **R19.11 Scrollbars** (2026-12-20, unnamed): Same card and bar from the new kit/ScrollBar.qml: 6 wide, corner 3, 3 from the edge, no track. It shows while the list moves or under the pointer; the gallery holds it on. Every list in desk/ui uses it now, also the three scroll views.
 - **R19.12 Keys** (2026-12-20, unnamed): Same caps, 4 apart and 18 between groups, 11 px mono. kit/Key.qml now turns KDE's Meta into Super and Return into Enter, so the gallery feeds it Meta and Return. The welcome screen, the island and the manual pages say Super too. The points that disagree are on the letters.
