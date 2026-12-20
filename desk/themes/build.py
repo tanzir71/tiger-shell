@@ -328,15 +328,15 @@ def decoration_svg(colours, shape):
         transform = f"translate({x} {y})" + (" scale(-1 1)" if mirror else "")
         parts.append(f'  <g id="decoration-{name}" transform="{transform}">{body}</g>')
 
-    window = colours["surface.window"]
-    element("center", width, height, rect(16, 16, window))
+    # The title and every visible strip of the 4 px frame use one colour.
+    # Files and Terminal paint different client backgrounds inside this edge.
+    element("center", width, height, rect(16, 16, title))
     element("top", width, 0, rect(16, top, "url(#fade-top)") + rect(16, height - top, title, 0, top))
-    # The bottom row is r tall in the window colour; the app covers all but the EDGE frame under it.
-    element("bottom", width, height + 16, rect(16, r, window) + rect(16, bottom, "url(#fade-bottom)", 0, r))
+    element("bottom", width, height + 16, rect(16, r, title) + rect(16, bottom, "url(#fade-bottom)", 0, r))
     # FrameSvg draws each corner as wide as its side edge, so the sides reach r into the window,
     # under the app, and the rounded title corner keeps its size.
     for edge, x, mirror in (("left", 0, False), ("right", 2 * width + 16, True)):
-        element(edge, x, height, rect(side, 16, "url(#fade-left)") + rect(r, 16, colours["surface.window"], side),
+        element(edge, x, height, rect(side, 16, "url(#fade-left)") + rect(r, 16, title, side),
                 mirror)
         corner = (rect(side, height - top, "url(#fade-left)", 0, top)
                   + rect(r, top, "url(#fade-top)", side)
@@ -346,7 +346,7 @@ def decoration_svg(colours, shape):
         # app's own square corner, so the window reads round without KWin clipping it.
         element("bottom" + edge, x, height + 16,
                 rect(side, r, "url(#fade-left)")
-                + f'<path fill="{window}" d="M{side} 0H{width}V{r}A{r} {r} 0 0 1 {side} 0Z"/>'
+                + f'<path fill="{title}" d="M{side} 0H{width}V{r}A{r} {r} 0 0 1 {side} 0Z"/>'
                 + rect(side, bottom, "url(#fade-corner)", 0, r) + rect(r, bottom, "url(#fade-bottom)", side, r),
                 mirror)
     parts.append(f'  <rect id="decoration-maximized-center" width="16" height="16" fill="{title}"/>')
@@ -365,7 +365,7 @@ BUTTONS = {
 def button_svg(button, c, radius):
     layers = ['<svg xmlns="http://www.w3.org/2000/svg" width="112" height="24">']
     for index, (state, background, ink) in enumerate((
-            ("active", "none", "text.tertiary"), ("hover", "surface.hover", "text.primary"),
+            ("active", "none", "text.secondary"), ("hover", "surface.hover", "text.primary"),
             ("pressed", "accent.soft", "accent.base"), ("inactive", "none", "text.tertiary"))):
         fill = c.get(background, "none")
         if button == "close" and state in ("hover", "pressed"):
@@ -387,14 +387,14 @@ def aurorae(root, name, colours, shape):
     }}))
     write(root / (name + "rc"), ini({
         "General": {"TitleAlignment": "Left", "TitleVerticalAlignment": "Center",
-                    "ActiveTextColor": colours["text.primary"], "InactiveTextColor": colours["text.secondary"],
+                    "ActiveTextColor": colours["text.primary"], "InactiveTextColor": colours["text.tertiary"],
                     "Animation": 0, "UseTextShadow": "false", "HaloActive": "false", "HaloInactive": "false",
                     "Shadow": "true", "DecorationPosition": 0},
         "Layout": {"BorderLeft": EDGE, "BorderRight": EDGE, "BorderBottom": EDGE, "BorderTop": 0,
-                   "TitleEdgeTop": 0, "TitleEdgeBottom": 0, "TitleEdgeLeft": 0, "TitleEdgeRight": 6,
-                   "TitleEdgeRightMaximized": 0, "TitleBorderLeft": 14, "TitleBorderRight": 10,
+                   "TitleEdgeTop": 0, "TitleEdgeBottom": 0, "TitleEdgeLeft": 0, "TitleEdgeRight": 8,
+                   "TitleEdgeRightMaximized": 8, "TitleBorderLeft": 14, "TitleBorderRight": 10,
                    "TitleHeight": shape["title_bar"], "ButtonWidth": 28, "ButtonHeight": 24,
-                   "ButtonSpacing": 2, "ButtonMarginTop": 6, "ButtonMarginTopMaximized": 6,
+                   "ButtonSpacing": 0, "ButtonMarginTop": 6, "ButtonMarginTopMaximized": 6,
                    **{"Padding" + s.title(): shadow[s] for s in ("left", "right", "top", "bottom")}},
     }))
     write(root / "decoration.svg", decoration_svg(colours, shape))

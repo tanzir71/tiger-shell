@@ -25,7 +25,7 @@ In code, find data with `tigershell.paths`: it returns the installed folder, or 
 
 Every Qt program's buttons, lists, fields and menus come from Kvantum: `themes/out/<id>/kvantum/Tiger<Name>/` holds `Tiger<Name>.svg` and `Tiger<Name>.kvconfig`, installed in `/usr/share/Kvantum/` (a local theme's in `~/.config/Kvantum/`). `desk theme` sets `kdeglobals [KDE] widgetStyle=kvantum` and `Kvantum/kvantum.kvconfig [General] theme=Tiger<Name>`, and `appearance.py` records both, so `desk setup --undo` gives Breeze back. Kate's editing area uses `Tiger<Name>.theme` (KSyntaxHighlighting), installed in `/usr/share/org.kde.syntax-highlighting/themes/`, through `katerc [KTextEditor Renderer] Color Theme`.
 
-Window frames live in `plasma/aurorae/Tiger<Name>/`. In `kwinrc` the group `org.kde.kdecoration2` uses `library=org.kde.kwin.aurorae.v2`, `theme=__aurorae__svg__Tiger<Name>`, an empty `ButtonsOnLeft`, `ButtonsOnRight=IAX` and `BorderSize=Normal`. Normal keeps the frame's 4 px sides and bottom, in the window colour, which is room enough to round the bottom corners at 12: Aurorae cannot round the app itself.
+Window frames live in `plasma/aurorae/Tiger<Name>/`. In `kwinrc` the group `org.kde.kdecoration2` uses `library=org.kde.kwin.aurorae.v2`, `theme=__aurorae__svg__Tiger<Name>`, an empty `ButtonsOnLeft`, `ButtonsOnRight=IAX` and `BorderSize=Normal`. Normal keeps the frame's 4 px sides and bottom in `surface.sidebar` to match the title bar. This leaves room to round the bottom corners at 12 px. Aurorae cannot round the app itself.
 
 The icon theme is `TigerShell` for dark themes and `TigerShell-Light` for Padma. Tiger Shell app icons use `tiger-<app>`; Kali apps keep the names in their own desktop files. `icons/build.py` maps the aliases.
 

@@ -1,6 +1,7 @@
 """The appearance restore point, written and read back through KConfig's own tools."""
 import json
 import shutil
+from xml.etree import ElementTree
 
 import pytest
 
@@ -9,6 +10,24 @@ from tigershell.controls import ControlError
 from tigershell.run import Result, run
 
 pytestmark = pytest.mark.skipif(not shutil.which("kwriteconfig6"), reason="Needs KConfig tools")
+
+
+@pytest.mark.parametrize("name", ["Monsoon", "Padma", "Jonaki", "Neel"])
+def test_aurorae_edges_and_button_states(name):
+    theme = json.loads((paths.THEMES / "out" / name.lower() / "theme.json").read_text())
+    folder = paths.PLASMA / "aurorae" / ("Tiger" + name)
+    frame = ElementTree.parse(folder / "decoration.svg")
+    for side in ("top", "left", "right", "bottom", "bottomleft", "bottomright", "topleft", "topright"):
+        edge = frame.find(f".//*[@id='decoration-{side}']")
+        assert {part.get("fill") for part in edge if part.get("fill", "").startswith("#")} == {theme["surfaceSidebar"]}
+    for button in ("close", "maximize", "restore", "minimize"):
+        svg = ElementTree.parse(folder / (button + ".svg"))
+        active = svg.find(".//*[@id='active-center']")
+        assert active[0].get("fill") == "none" and active[1].get("stroke") == theme["textSecondary"]
+        assert svg.find(".//*[@id='inactive-center']")[1].get("stroke") == theme["textTertiary"]
+        hover = svg.find(".//*[@id='hover-center']")[0]
+        assert (hover.get("width"), hover.get("height")) == ("28", "24")
+        assert hover.get("fill") == theme["stateStop" if button == "close" else "surfaceHover"]
 
 
 @pytest.fixture

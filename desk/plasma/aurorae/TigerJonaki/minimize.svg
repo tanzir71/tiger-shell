@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="112" height="24">
-  <g id="active-center" transform="translate(0 0)"><rect width="28" height="24" rx="6" fill="none"/><path d="M9 12h10" fill="none" stroke="#859c91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="active-center" transform="translate(0 0)"><rect width="28" height="24" rx="6" fill="none"/><path d="M9 12h10" fill="none" stroke="#a3b8ae" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g id="hover-center" transform="translate(28 0)"><rect width="28" height="24" rx="6" fill="#1b2522"/><path d="M9 12h10" fill="none" stroke="#ebf3ee" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g id="pressed-center" transform="translate(56 0)"><rect width="28" height="24" rx="6" fill="#28321e"/><path d="M9 12h10" fill="none" stroke="#dde86a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g id="inactive-center" transform="translate(84 0)"><rect width="28" height="24" rx="6" fill="none"/><path d="M9 12h10" fill="none" stroke="#859c91" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>

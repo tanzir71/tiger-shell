@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="112" height="24">
-  <g id="active-center" transform="translate(0 0)"><rect width="28" height="24" rx="6" fill="none"/><path d="M9.5 9.5h7v7h-7z M11.5 7.5h7v7h-2" fill="none" stroke="#959fd6" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="active-center" transform="translate(0 0)"><rect width="28" height="24" rx="6" fill="none"/><path d="M9.5 9.5h7v7h-7z M11.5 7.5h7v7h-2" fill="none" stroke="#b7bfec" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g id="hover-center" transform="translate(28 0)"><rect width="28" height="24" rx="6" fill="#242951"/><path d="M9.5 9.5h7v7h-7z M11.5 7.5h7v7h-2" fill="none" stroke="#f1f3ff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g id="pressed-center" transform="translate(56 0)"><rect width="28" height="24" rx="6" fill="#373247"/><path d="M9.5 9.5h7v7h-7z M11.5 7.5h7v7h-2" fill="none" stroke="#ffc46b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g id="inactive-center" transform="translate(84 0)"><rect width="28" height="24" rx="6" fill="none"/><path d="M9.5 9.5h7v7h-7z M11.5 7.5h7v7h-2" fill="none" stroke="#959fd6" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
