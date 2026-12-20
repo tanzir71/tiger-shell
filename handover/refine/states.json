@@ -11942,10 +11942,10 @@
    "title": "Hidden characters in what you pasted",
    "sheet": "Windows that other programs open: Apps",
    "note": "Several lines never run by themselves: the prompt waits for Enter. Hidden characters are the danger, so taking them out is the main button.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Konsole stopped the paste and named U+0001. The native warning includes a list, a checkbox and longer labels including Paste without control characters. Cancelled without pasting.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:14Z",
    "compared": "2026-12-20T15:12Z",
    "points": [
     2,
