@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**187 of 569 finished.** 358 to do, 24 built, not checked, 170 checked, 17 left out.
+**188 of 569 finished.** 358 to do, 23 built, not checked, 171 checked, 17 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
-| M11-04 The launcher | 12 of 16 | R20.2, F35, F37 | F36 |
+| M11-04 The launcher | 13 of 16 | F35, F37 | F36 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
 | M11-07 Other apps | 0 of 2 | - | R18.18-19 |
@@ -85,6 +85,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R6.6 Still getting ready** (2026-12-20, codex): Same 880 by 154 short window, clock, one-second delay, search field and footer. Tool count is unavailable until the index has loaded.
 - **R6.7 The desk service stopped** (2026-12-20, codex): Both points agree at 880 by 169. Same amber glyph, stopped title and restart button. The shared service card uses its standard recovery sentence.
 - **R6.9 Work it out** (2026-12-20, codex): The result, mask, broadcast, range and prefix sit in the compact panel with the same fonts and colours. Also verified Enter copied a conversion in Plasma.
+- **R20.2 Launcher** (2026-12-20, codex): At 150 percent the 1160 by 560 panel starts at 60,76. More room in the list, 60 px rows and both columns fit. The query, results, active app and visible dock reflect the file example on this desktop.
 - **R9.2 An app with 12 keys** (2026-12-20, codex): The 12-entry Files fixture matches both six-tile rows, numbers, key caps, labels and footer. The real list also has six more entries. The cropped layer lacks the wallpaper and shadow.
 - **R9.3 More than 12** (2026-12-20, codex): Both rows and the last expansion tile line up. The installed Wireshark list has 15 entries so the count is 4 instead of 13. Keys and names reflect that list.
 - **R9.4 No sheet for this app** (2026-12-20, codex): Same named empty state, tabs and two choices. Used an unknown app because Ghidra now has its own list. The generic squares icon has no app artwork.
@@ -119,4 +120,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.10 Opened with Super /** (2026-12-20, codex): The six numbers sit on the right in the same grid, with the same two tabs and footer. All eight colours pass. Tested 2 in Files.
 - **R28.12 The desk’s own keys** (2026-12-20, codex): The desk tab is selected and shows the six desktop keys, from Open the launcher to Lock. Same placement and all eight colours. Software text edges differ.
 - **R28.13 No keys for this app yet** (2026-12-20, codex): Same empty-list sentence, Add keys action, three desk tiles and Ghidra tab. The live app icon is a generic fallback when uninstalled. Button uses the supplied surface.hover colour in the software capture.
-- **R28.14 The first tile you press** (2026-12-20, codex): The inline question and description sit above three dim tiles with Not now and Allow on the right. Seven colours pass. Not now uses the installed surface.hover token, darker than the picture sample.

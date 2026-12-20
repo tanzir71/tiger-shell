@@ -9529,10 +9529,10 @@
    "title": "Launcher",
    "sheet": "Small screens and large text: 1280 by 720, text at 150%",
    "note": "1160 wide, 560 high, 38 under the bar. The list takes the extra width.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "At 150 percent the 1160 by 560 panel starts at 60,76. More room in the list, 60 px rows and both columns fit. The query, results, active app and visible dock reflect the file example on this desktop.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z",
+   "at": "2026-12-20T18:24Z",
    "compared": "2026-12-20T18:24Z",
    "points": [
     9,
