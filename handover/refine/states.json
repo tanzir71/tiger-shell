@@ -6261,10 +6261,10 @@
    "title": "Two rules for the same thing",
    "sheet": "Arrivals: Rules",
    "note": "Says which one wins, before you save.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Save, Cancel, the three fields and the overlap warning agree. Only the edges of the text differ.",
    "by": "codex",
-   "at": "2026-12-20T23:34Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:40Z",
    "points": [
     6,
