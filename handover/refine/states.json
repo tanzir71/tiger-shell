@@ -13825,8 +13825,8 @@
    "have": "Answers live in the window only and are gone when it closes. Learn shows six fixed utilities",
    "where": "desk/ui/Toolbox.qml known, desk/tigershell/areas/tools.py _FEATURED, new tools.json in the state folder",
    "prove": "answer, put twice, close, reopen: it is still known, and Learn suggests something else",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Answered the Foremost question in Toolbox, placed its reviewed line twice in Konsole and cleared both without running them. Reopening Learn after restarting the UI showed Foremost in the known list and a new next-level suggestion. Loadout restore, undo, refusal and privacy tests passed.",
    "by": "codex",
    "at": "2026-12-20T15:56Z"
   },
