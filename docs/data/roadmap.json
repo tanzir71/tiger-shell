@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T23:20Z",
+ "updated": "2026-12-20T23:41Z",
  "milestones": [
   {
    "id": "M0",
@@ -1393,10 +1393,10 @@
      "summary": "What came in, where it is, and what to do with it every time.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Arrivals groups downloads, captures and phone files with copy rules and a check before removal",
      "started": "2026-12-20T23:20Z",
-     "finished": "",
+     "finished": "2026-12-20T23:41Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T23:41Z",
+   "id": "M12-03",
+   "state": "done",
+   "text": "Arrivals groups downloads, captures and phone files with copy rules and a check before removal",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T23:20Z",
    "id": "M12-02",
@@ -2228,13 +2235,6 @@
    "id": "M1-03",
    "state": "tested",
    "text": "Checked the comparison, inline links and closing buttons with keyboard navigation and axe.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:25Z",
-   "id": "M1-02",
-   "state": "tested",
-   "text": "Checked heading order, screenshots, links and narrow layouts across the feature sections.",
    "by": "codex"
   }
  ]
