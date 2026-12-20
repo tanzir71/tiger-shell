@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**98 of 569 finished.** 453 to do, 18 built, not checked, 93 checked, 5 left out.
+**99 of 569 finished.** 453 to do, 17 built, not checked, 94 checked, 5 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-08 Find a tool | 2 of 9 | R7.4, R24.1-2, R24.18, R24.21 | R7.3, F3 |
 | M10-09 The tool's own column | 4 of 21 | R7.6-10, R24.6-9, R24.16-17 | R7.5, R7.11-12, R24.11-13 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
-| M10-11 The Toolbox in smaller windows | 4 of 6 | R24.24-25 | - |
+| M10-11 The Toolbox in smaller windows | 5 of 6 | R24.25 | - |
 | M10-12 Recipes that do what they say | 0 of 12 | - | F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16 |
 | M10-13 The recipe page | 0 of 19 | - | R8.1-17, R20.6, R24.4 |
 | M10-14 The learning path, with real tools | 0 of 9 | - | R7.13, R24.5, F17, F18, F19, F20, F21, F22, F23 |
@@ -72,6 +72,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R20.5 Toolbox, the menu open** (2026-12-20, codex): 360-wide navigation over the dimmed selection, with four fixed places and scrolling jobs. Seven of eight colour points agree. Job totals are live. Escape and a press outside both restored the chosen tool.
 - **R24.22 Under 1000 wide** (2026-12-20, codex): Four of five points agree at 836 wide. Sidebar and search stay visible. Group headings and filters remain available in the job list. Opening a result replaced the list and kept navigation.
 - **R24.23 Under 640 wide** (2026-12-20, codex): Five of six points agree at 388 wide. Menu, search, back count and bottom actions fit in one column. Tested with local recovery so its file picker replaces the reference inputs. Back returned to the results.
+- **R24.24 One job, Padma** (2026-12-20, codex): Padma job has all three columns, selected job and installed filter. Ten of twelve points agree. The full catalogue lists all twelve starters and offers the manual for its first tool, which has no reviewed example.
 - **R7.14 Padma** (2026-12-20, codex): Padma shows six cards, progress by job and 14 known, with raised field and cards on white. Twelve of thirteen colour points agree. Suggestions and counts use real reviewed tools and saved progress.
 - **R7.1 With some progress** (2026-12-20, codex): Learn shows 14 known, a per-job summary, course progress and six suggestions. Actual tool names, job totals and the current step come from the saved progress and catalogue. Twelve of thirteen colour points match.
 - **R7.2 The first time** (2026-12-20, codex): New profile shows zero known tools and three instructions in place of the bars. All thirteen colour points match. Suggestions are drawn from the reviewed starters and the longer descriptions wrap.
@@ -107,4 +108,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R2.3 Menus that did not fit** (2026-12-20, codex): A narrow bar uses the compact Plasma menu, the fallback in M11-08. Each File, Edit and other app entry opens to the side. Plasma collapses the entire list and sizes it to the names.
 - **R2.4 A longer menu than the screen** (2026-12-20, codex): The native font list scrolled under a stationary pointer. At the bottom its 26 px blue row and down caret agree. Font names make the menu wider than weekdays.
 - **R2.5 A running app in the dock** (2026-12-20, codex): A running Terminal offers Open New Window, Unpin and Close in a rounded menu above the dock. Plasma uses separate window tiles and adds More and panel settings.
-- **R2.6 The wallpaper** (2026-12-20, codex): After signing in again, the desktop keeps Create New, Paste, Open Terminal, Desktop and Wallpaper and Display Configuration. Plasma adds Icons and Undo and chooses their order.
