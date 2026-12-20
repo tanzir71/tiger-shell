@@ -14398,10 +14398,10 @@
    "have": "9 lists: konsole, dolphin, firefox, wireshark, burpsuite, kate, slate, ingle, desk",
    "where": "desk/registry/keys/",
    "prove": "each key was looked up in the app's own list",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Checked the 96 keys against installed KeePassXC and Spectacle help and actions plus the six upstream app references cited in the lists. Verified twelve distinct, parseable bindings per app. The QA image lacks six of the applications.",
    "by": "codex",
-   "at": "2026-12-20T17:49Z"
+   "at": "2026-12-20T17:52Z"
   },
   {
    "id": "F32",
