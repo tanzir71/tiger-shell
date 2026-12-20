@@ -10742,10 +10742,10 @@
    "title": "Wrong password",
    "sheet": "What the bar opens: Wi-Fi: the bar’s icon opens this, not Plasma’s list",
    "note": "The words stay, so one letter can be mended. The eye shows them.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "A rejected fixture password stays in the same field with the amber explanation. Used a disposable value of the same length. The Join sample is on the text.",
    "by": "codex",
-   "at": "2026-12-20T21:03Z",
+   "at": "2026-12-20T21:05Z",
    "compared": "2026-12-20T21:04Z",
    "points": [
     6,
