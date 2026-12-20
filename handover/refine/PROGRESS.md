@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**296 of 569 finished.** 245 to do, 28 built, not checked, 272 checked, 24 left out.
+**297 of 569 finished.** 245 to do, 27 built, not checked, 273 checked, 24 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-10 The dock | 19 of 19 | - | - |
 | M11-11 The control centre | 12 of 12 | - | - |
 | M11-12 The clock | 3 of 3 | - | - |
-| M11-13 Wi-Fi | 1 of 8 | R23.5-11 | - |
+| M11-13 Wi-Fi | 2 of 8 | R23.6-11 | - |
 | M11-14 Battery, Bluetooth and sound | 0 of 6 | - | R23.12-17 |
 | M11-15 Notices | 0 of 23 | - | R5.1-11, R5.18-23, R27.15-20 |
 | M11-16 Alt Tab, keys and screens | 0 of 19 | - | R25.1-19 |
@@ -88,6 +88,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 ## Checked last
 
 - **R23.4 In range** (2026-12-20, codex): Isolated radio fixture, five rows with the joined network, locks, signal icons and open warning. Five colours agree. Qt rounds the inset a pixel.
+- **R23.5 Its password** (2026-12-20, codex): Selected Cafe Guest in Plasma. The same row grew around the focused password field with the eye and Join. The sample on Join falls at a letter edge in software rendering.
 - **R23.1 The month, and what you missed** (2026-12-20, codex): The Monday grid, arrows, two app icons, labels and Clear agree. Today is the 20th on this desktop, one day later than the reference. Six local notices also showed four newest first and all six on Show all.
 - **R23.2 Nothing missed, and quiet** (2026-12-20, codex): The empty message, crossed bell, switch and an hour from the live clock agree. Checked Inhibited over D-Bus, next morning was 08:00, indefinite stayed on until cleared. The selected day follows the date.
 - **R23.3 Padma** (2026-12-20, codex): Padma, same grid, empty history and Quiet off in their places. The blue-green day highlight moved to the live 20th. Plasma rounds the frame by a pixel.
@@ -126,4 +127,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.31 Just copied** (2026-12-20, codex): Check, Copied and truncated mono preview for 1.5 seconds. Actual local text from Klipper.
 - **R1.32 Long workspace name** (2026-12-20, codex): Workspace name elides at the 140 px bound. Three live clips and a slightly different long name.
 - **R1.33 Its panel is open** (2026-12-20, codex): Open panel keeps its name, count and phone dot. Used #1d2126 as specified by the M11-09 brief where the picture says black.
-- **R1.34 Padma** (2026-12-20, codex): Black island, pale words and cyan phone dot on Padma. Two actual clips.

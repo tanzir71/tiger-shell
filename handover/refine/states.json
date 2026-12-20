@@ -10713,10 +10713,10 @@
    "title": "Its password",
    "sheet": "What the bar opens: Wi-Fi: the bar’s icon opens this, not Plasma’s list",
    "note": "The row grows in place. Nothing opens on top.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Selected Cafe Guest in Plasma. The same row grew around the focused password field with the eye and Join. The sample on Join falls at a letter edge in software rendering.",
    "by": "codex",
-   "at": "2026-12-20T21:03Z",
+   "at": "2026-12-20T21:05Z",
    "compared": "2026-12-20T21:04Z",
    "points": [
     6,
