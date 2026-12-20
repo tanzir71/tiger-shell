@@ -3334,10 +3334,10 @@
    "title": "The recipe needs something first",
    "sheet": "The launcher: When the answer is not simply there",
    "note": "The thing it needs is in the preview, not an error after pressing.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "A file recipe shows its missing download before opening the card. The pictured network action was excluded. The existing network permission stays in Recipes.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z",
+   "at": "2026-12-20T18:24Z",
    "compared": "2026-12-20T18:23Z",
    "points": [
     4,
