@@ -12116,10 +12116,10 @@
    "title": "To move the pointer and type",
    "sheet": "Windows that other programs open: An app asks to do something",
    "note": "Amber, because it can press anything. The default is no.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The real Remote Control request names the test app, describes input control and offers Approve and Deny. KDE owns the longer explanation and button styles. Dismissed without granting access.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:14Z",
    "compared": "2026-12-20T15:13Z",
    "points": [
     2,
