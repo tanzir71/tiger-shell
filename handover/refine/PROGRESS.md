@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**212 of 569 finished.** 304 to do, 53 built, not checked, 190 checked, 22 left out.
+**213 of 569 finished.** 304 to do, 52 built, not checked, 191 checked, 22 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
-| M11-08 The bar | 4 of 36 | R1.5-28, R1.37-44 | - |
+| M11-08 The bar | 5 of 36 | R1.6-28, R1.37-44 | - |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
@@ -89,6 +89,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.2 1280 wide at 150% text** (2026-12-20, codex): 1280 at 150 percent keeps the centre and time. Saved, X-ray and date yield in order. Real tray contents vary.
 - **R1.3 One of our own windows in front** (2026-12-20, codex): Toolbox name alone at left with no stale menus. Native panel adds two pixels.
 - **R1.4 Nothing open, or only the wallpaper chosen** (2026-12-20, codex): Desk and Open, Arrange, Look, Help in order. Native panel adds two pixels.
+- **R1.5 Wi-Fi on** (2026-12-20, codex): Full Wi-Fi fan in tray. Test item in Plasma, native slot spacing and tip.
 - **R18.12 An empty folder** (2026-12-20, codex): Folder is empty sits centered on the dark pane, plain Places with no Recent or Remote. Native Dolphin supplies the dimmer words without an illustration and the real folder path stays in the title for X-ray.
 - **R18.14 As the administrator** (2026-12-20, codex): Amber root before the grey directory, blue command, matching 20 px lines and cursor in a real isolated administrator shell. whoami confirmed root, so output has fewer lines. Native caption remains.
 - **R18.15 A command that did not work** (2026-12-20, codex): All four colour points match. A missing demo command returned red 127, the full grey Super / hint and a new prompt after a blank line. The test uses an invented name and Konsole's own title.
@@ -124,4 +125,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.22 Adding a key** (2026-12-20, codex): Same two inputs, recording cursor, three action choices, inactive Save and six rows below. Live list totals differ. Monsoon hover and soft tokens render darker than the mockup on the raised card.
 - **R28.23 Those keys are taken** (2026-12-20, codex): Recorded Ctrl Shift N in the small window. Same inline New folder conflict, info mark and enabled Save. The focused input uses accent.soft, and the fixture cursor was on the name.
 - **R28.24 Add an app** (2026-12-20, codex): Same four app rows and descriptions with open apps first and the search cursor. Ten colours pass. Active Add an app navigation and installed list counts reflect current state.
-- **R28.25 The line** (2026-12-20, codex): Same five preferences and right-aligned controls. Choice backgrounds now use line.strong. The installed solid tokens differ slightly from the overlaid sample. Also tested Key only in Files.
