@@ -3950,11 +3950,11 @@
    "title": "A recipe about a file",
    "sheet": "Recipes: The whole window",
    "note": "Wi-Fi is not mentioned, because this recipe does not need it. The button that leaves “Network permission” in the sidebar is gone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "File card has picker, quoted preview, two-column parts, undo and a fixed action footer. Four of eight points agree. Uses the shared 216 sidebar in catalogue order and keeps actions in the foot as the brief requires.",
    "by": "codex",
-   "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "at": "2026-12-20T16:27Z",
+   "compared": "2026-12-20T16:26Z",
    "points": [
     4,
     8
@@ -3983,9 +3983,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:26Z",
    "points": [
-    4,
+    6,
     6
    ],
    "ours": "tests/parity/refine/R8/R8.2.jpg",
@@ -4012,9 +4012,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:26Z",
    "points": [
-    4,
+    6,
     6
    ],
    "ours": "tests/parity/refine/R8/R8.3.jpg",
@@ -4041,9 +4041,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:26Z",
    "points": [
-    4,
+    6,
     6
    ],
    "ours": "tests/parity/refine/R8/R8.4.jpg",
@@ -4070,9 +4070,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:25Z",
+   "compared": "2026-12-20T16:27Z",
    "points": [
-    3,
+    4,
     6
    ],
    "ours": "tests/parity/refine/R8/R8.5.jpg",
@@ -4125,9 +4125,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:27Z",
    "points": [
-    4,
+    6,
     7
    ],
    "ours": "tests/parity/refine/R8/R8.7.jpg",
@@ -4154,9 +4154,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:27Z",
    "points": [
-    4,
+    6,
     6
    ],
    "ours": "tests/parity/refine/R8/R8.8.jpg",
@@ -4183,9 +4183,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:27Z",
    "points": [
-    3,
+    5,
     7
    ],
    "ours": "tests/parity/refine/R8/R8.9.jpg",
@@ -4212,9 +4212,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:25Z",
-   "compared": "2026-12-20T16:24Z",
+   "compared": "2026-12-20T16:27Z",
    "points": [
-    4,
+    6,
     6
    ],
    "ours": "tests/parity/refine/R8/R8.10.jpg",
