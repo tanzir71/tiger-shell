@@ -11971,10 +11971,10 @@
    "title": "Something still runs in Terminal",
    "sheet": "Windows that other programs open: Apps",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Closing Terminal during sleep 99 asked first. The themed controls and divider are present. Konsole shows the running process in a list and puts focus on Cancel.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:14Z",
    "compared": "2026-12-20T15:12Z",
    "points": [
     2,
