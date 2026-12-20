@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**395 of 569 finished.** 143 to do, 31 built, not checked, 348 checked, 47 left out.
+**396 of 569 finished.** 143 to do, 30 built, not checked, 348 checked, 48 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-17 Arranging windows | 8 of 8 | - | - |
 | M12-01 Pairing | 9 of 9 | - | - |
 | M12-02 The phone's window | 18 of 18 | - | - |
-| M12-03 Arrivals | 9 of 19 | R11.10-19 | - |
+| M12-03 Arrivals | 10 of 19 | R11.11-19 | - |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
 | M12-06 Connections | 0 of 6 | - | R12.8-13 |
@@ -88,6 +88,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R11.2 Still landing**: A live .part file progressed from Landing to the finished row on rename. The directory watcher can read the bytes written but has no download total to show.
 - **R11.3 Copying to the other side**: The share API reports handoff and the eventual fingerprint message. It gives no per-file percentage or indication that the phone is calculating a fingerprint, so the row says it is waiting.
 - **R11.9 Remove from here, when nobody else has it**: The brief requires a matching phone receipt before removal. Without it the row offers Copy to phone and never presents Move, even with a warning.
+- **R11.10 Checking**: The real scan can be stopped. Clamscan does not provide a reliable per-file percentage, so progress moves while it runs and has no numeric position.
 - **R18.10 The list**: Compared 6/7. Plain headers, filled row and no Remote or Recent at a fresh login. Solid exposes the container root with no display name. No physical labeled volumes here, and Dolphin keeps its native header type size.
 - **R18.11 As pictures**: Compared 6/7. All selected files share the fill. Dolphin shows a generic icon in this image despite enabled previews and does not publish the combined size in its title. Full paths remain for X-ray.
 - **R18.13 Tabs, a selection and the scrollbar**: Compared 4/7. A real background completion added a dot and returning cleared it. Another scroll shot measured 6 px. Konsole preserves command colours but computes its own grey selection fill instead of exact accent.soft.

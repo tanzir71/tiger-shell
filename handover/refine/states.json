@@ -6116,10 +6116,10 @@
    "title": "Checking",
    "sheet": "Arrivals: Checking a file",
    "note": "The line fills. The other buttons stay.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The real scan can be stopped. Clamscan does not provide a reliable per-file percentage, so progress moves while it runs and has no numeric position.",
    "by": "codex",
-   "at": "2026-12-20T23:33Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:40Z",
    "points": [
     5,
