@@ -13508,10 +13508,10 @@
    "title": "Headphones are here",
    "sheet": "Questions of our own: The phone and other devices ask",
    "note": "No buttons. Gone after 3 seconds.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same headphones, battery and output text, no buttons and both colours. Only software edges differ. Audio route was simulated.",
    "by": "codex",
-   "at": "2026-12-20T21:47Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:48Z",
    "points": [
     2,
