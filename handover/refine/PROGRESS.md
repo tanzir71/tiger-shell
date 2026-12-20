@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**149 of 569 finished.** 396 to do, 24 built, not checked, 142 checked, 7 left out.
+**150 of 569 finished.** 396 to do, 23 built, not checked, 143 checked, 7 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-14 The learning path, with real tools | 1 of 9 | - | R7.13, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
-| M11-01 Shortcut presses the keys | 20 of 23 | R28.5, F26, F27 | - |
+| M11-01 Shortcut presses the keys | 21 of 23 | R28.5, F27 | - |
 | M11-02 Shortcut's own window | 0 of 11 | - | R28.20-26, F28, F29, F30, F31 |
 | M11-03 The full sheet, with every command | 0 of 14 | - | R9.1-11, F32, F33, F34 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
@@ -70,6 +70,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **F26 Pressing a tile presses the keys** (2026-12-20, codex): With Files in front, chose New tab, approved the inline and keyboard prompts and saw a second Dolphin tab. Super plus slash then 2 added a third tab.
 - **R28.1 At rest** (2026-12-20, codex): The 72 by 3 tertiary line is centred four pixels from the edge. The live dock is above it.
 - **R28.2 The pointer is on it** (2026-12-20, codex): Hover widens it to 88 by 4 and turns it primary. Grabbed during the wait with the live pins above it.
 - **R28.3 It did something you can’t see** (2026-12-20, codex): The check, New tab and mono Ctrl T appear for a second over a 130 by 24 menu. The live dock is visible below the translucent background in this capture.
@@ -109,4 +110,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R8.4 It is a folder** (2026-12-20, codex): All six points agree. The folder warning and disabled actions stay in place, with the reason beside them.
 - **R8.5 A file name with spaces** (2026-12-20, codex): Full absolute path with spaces quoted as one value in a picker chip. Four of six points agree. Retained the option terminator and full path for predictable handling in Terminal.
 - **R8.7 Connected, not marked** (2026-12-20, codex): Six of seven colour samples match. The permission switch is off and the foot explains why both actions are off. The service withholds the command until the connection is marked.
-- **R8.8 Not connected** (2026-12-20, codex): Six of six samples match. No network yet offers Open Connections. The line is withheld pending permission, and the footer says why.

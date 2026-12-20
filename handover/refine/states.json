@@ -14307,10 +14307,10 @@
    "have": "Tiles are only labels",
    "where": "desk/ui/Cheats.qml, areas/cheats.py, portal.py (it already presses Ctrl V)",
    "prove": "New tab in Files opens a tab",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "With Files in front, chose New tab, approved the inline and keyboard prompts and saw a second Dolphin tab. Super plus slash then 2 added a third tab.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z"
+   "at": "2026-12-20T17:36Z"
   },
   {
    "id": "F27",
