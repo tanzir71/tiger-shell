@@ -9227,10 +9227,10 @@
    "title": "Names on hover",
    "sheet": "Shared parts: Small shared parts",
    "note": "24 high, corner 6. At once on the bar and dock, after 400 ms in windows.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same three tips from the new kit/Tip.qml: 24 high, corner 6, menu fill with a small shadow, Super V caps inside, two lines at most within 220. The Toolbox, recipes, learning path and command boxes use it after 400 ms. Caps sit up to 1 px apart. The bar and dock tips are Plasma's and belong to M10-03.",
    "by": "",
-   "at": "2026-12-20T12:23Z",
+   "at": "2026-12-20T12:24Z",
    "compared": "2026-12-20T12:23Z",
    "points": [
     5,
