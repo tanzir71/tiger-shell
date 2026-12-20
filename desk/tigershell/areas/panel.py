@@ -72,7 +72,16 @@ async def state():
             "canBackup": storage["live"] and storage.get("mode") != "Touch nothing" and (paths.UI / "Stick.qml").is_file()}
 
 
-def act(action, args):
+async def act(action, args):
+    if action == "indicators" and not args:
+        # The bar needs one adapter status, not every slider and switch.
+        _, info = await asyncio.to_thread(_read, "wifi.cards")
+        for adapter in cards(info.get("value", "")):
+            if adapter["listening"]:
+                path = Path("/sys/class/net") / adapter["name"] / "device"
+                usb = any(p.name.startswith("usb") for p in path.resolve().parents)
+                return {"listening": "USB adapter" if usb else "Wi-Fi card"}
+        return {"listening": ""}
     raise ControlError("Use Set with the control id to make a change.")
 
 

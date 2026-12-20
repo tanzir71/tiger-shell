@@ -31,6 +31,33 @@ def test_bridge_is_not_hidden():
     assert "K.Theme.textColor" in bridge
 
 
+def test_bar_does_not_redeclare_final_item_properties():
+    # Redeclaring an anchor makes the whole Indicators component unavailable.
+    for name in ("BarIcon", "Indicators", "BarHint"):
+        source = (PLASMA / f"tigershell/{name}.qml").read_text(encoding="utf-8")
+        assert not re.search(r"\bproperty\s+\w+\s+(left|right|top|bottom|horizontalCenter|verticalCenter)\b", source)
+    assert "freeLabel" in (PLASMA / "tigershell/Indicators.qml").read_text(encoding="utf-8")
+
+
+def test_plasma_status_icon_names_resolve_in_both_themes():
+    for variant in ("TigerShell", "TigerShell-Light"):
+        root = PLASMA.parent / "icons" / variant
+        assert "scalable/status" in (root / "index.theme").read_text()
+        for alias, glyph in {
+            "network-unavailable": "network-x", "network-wired-activated": "network",
+            "network-wireless-signal-weak": "wifi-low", "network-wireless-80-limited": "wifi-x",
+            "network-wireless-acquiring": "wifi-medium", "network-wireless-off": "wifi-slash",
+            "network-vpn": "lock-simple", "bluetooth-connected": "bluetooth-connected",
+            "battery-060-charging": "battery-charging", "battery-010": "battery-low",
+            "microphone-sensitivity-muted": "microphone-slash", "notifications-disabled": "bell-slash",
+        }.items():
+            original = root / "scalable/actions" / f"tiger-{glyph}.svg"
+            for suffix in ("", "-symbolic"):
+                icon = root / "scalable/status" / f"{alias}{suffix}.svg"
+                assert icon.read_text().split('fill="currentColor"', 1)[1].split(">", 1)[1] == (
+                    original.read_text().split('fill="currentColor"', 1)[1].split(">", 1)[1])
+
+
 def test_popupless_widgets_use_a_full_representation():
     # Plasma builds no compact representation for a widget without a full one, and the bar shows nothing.
     for folder in sorted((PLASMA / "plasmoids").iterdir()):

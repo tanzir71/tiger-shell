@@ -10,7 +10,7 @@ from uuid import uuid4
 
 from .. import paths
 from ..controls import ControlError
-from ..portal import require_unlocked
+from ..portal import _call, require_unlocked
 from ..run import arguments, interactive, launch, run
 from . import front
 
@@ -19,6 +19,7 @@ _host = None
 _job = None
 _mode = ""
 _started = 0
+_recorder = None
 _notices = {}
 
 
@@ -34,7 +35,7 @@ def recording():
 
 
 def state():
-    return {"busy": bool(_job and not _job.done()), "mode": _mode,
+    return {"busy": bool(_job and not _job.done()), "mode": _mode, "elapsed": recording(),
             "modes": [{"id": mode, "title": _entry(mode)["title"]} for mode in _MODES]}
 
 
@@ -106,8 +107,41 @@ async def _finished(path, mode):
     _notices[key] = (path, mode, identity, {a["id"] for a in actions})
 
 
+def _remember_recorder(process):
+    global _recorder
+    _recorder = process
+
+
+async def _stop():
+    """Activate the recording tray item of this exact Spectacle instance."""
+    await require_unlocked(_host.bus)
+    process = _recorder
+    if process is None or process.returncode is not None or recording() is None:
+        raise ControlError("There is no recording to stop.")
+    watcher = "org.kde.StatusNotifierWatcher"
+    dbus = "org.freedesktop.DBus"
+    items, = await _call(_host.bus, watcher, "/StatusNotifierWatcher", dbus + ".Properties",
+                         "Get", "ss", [watcher, "RegisteredStatusNotifierItems"])
+    for address in items.value:
+        service, _, path = address.partition("/")
+        if not service:
+            continue
+        try:
+            owner, = await _call(_host.bus, dbus, "/org/freedesktop/DBus", dbus,
+                                 "GetNameOwner", "s", [service])
+            pid, = await _call(_host.bus, dbus, "/org/freedesktop/DBus", dbus,
+                               "GetConnectionUnixProcessID", "s", [owner])
+        except ControlError:
+            continue  # An unrelated tray item may already have disappeared.
+        if pid == process.pid and process is _recorder and process.returncode is None:
+            await _call(_host.bus, owner, "/" + (path or "StatusNotifierItem"),
+                        "org.kde.StatusNotifierItem", "Activate", "ii", [0, 0])
+            return {"ok": True, "message": "Finishing the recording…"}
+    raise ControlError("Finish selecting the area or stop the recording in Spectacle.")
+
+
 async def _take(mode, app, pid, recipient=""):
-    global _mode
+    global _mode, _recorder
     try:
         path = await asyncio.to_thread(_path, mode, app)
         source = _entry("area" if mode == "text" else mode)
@@ -115,7 +149,8 @@ async def _take(mode, app, pid, recipient=""):
         if mode == "window":
             await front.return_to(pid)
         # -i keeps this request independent of any already open Spectacle editor.
-        result = await interactive(arguments(source["set"], {"file": path}))
+        options = {"started": _remember_recorder} if mode == "record" else {}
+        result = await interactive(arguments(source["set"], {"file": path}), **options)
         if not result.ok:
             raise ControlError(result.message, 1)
         if path.exists():
@@ -133,6 +168,7 @@ async def _take(mode, app, pid, recipient=""):
     except (OSError, ValueError, ControlError, TimeoutError) as error:
         await _host.notice("capture", "Capture stopped", str(error))
     finally:
+        _recorder = None
         _mode = ""
         _host.Changed("capture")
 
@@ -162,6 +198,8 @@ async def _respond(args):
 
 
 async def act(action, args):
+    if action == "stop" and not args:
+        return await _stop()
     if action == "notice":
         return await _respond(args)
     if action not in _MODES or args:
@@ -177,6 +215,7 @@ def start(action, recipient=""):
     _mode = action
     _started = monotonic()
     _job = asyncio.create_task(_take(action, current.get("resourceClass", ""), current.get("pid", 0), recipient))
+    _host.Changed("capture")
     return {"ok": True, "message": "Capture requested"}
 
 

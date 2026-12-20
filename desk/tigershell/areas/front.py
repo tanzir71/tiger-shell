@@ -94,9 +94,28 @@ async def leave_launcher():
         return
 
 
+def bar_window():
+    """Keep temporary overlays out of the bar without changing the keyboard target."""
+    for window in _recent:
+        name = window["resourceClass"].casefold().removesuffix(".desktop")
+        if window.get("desktop"):
+            break
+        if name in {"tiger shell", "io.github.tanzir71.tigershell.ui"}:
+            title = window["title"]
+            if not title or title in {"Launcher", "Capture", "X-ray", "Question", "SayDraft"} or window.get("panel"):
+                continue
+            return {"name": title, "id": name, "own": True}
+        if name in _PANELS or window.get("panel"):
+            continue
+        label = {"org.kde.dolphin": "Files", "org.kde.konsole": "Terminal", "org.kde.kate": "Kate",
+                 "org.keepassxc.keepassxc": "Vault", "firefox-esr": "Browser", "firefox": "Browser"}.get(name, "")
+        return {"name": label, "id": name}
+    return {"name": "Desk", "desktop": True}
+
+
 def state():
     current = _recent[0] if _recent else {"resourceClass": "", "title": "", "pid": 0}
-    return {**current, "recent": list(_recent)}
+    return {**current, "recent": list(_recent), "bar": bar_window()}
 
 
 def act(action, args):

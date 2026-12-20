@@ -2,7 +2,7 @@
 Name=TigerShell
 Inherits=breeze-dark,hicolor
 FollowsColorScheme=true
-Directories=16x16/apps,22x22/apps,24x24/apps,32x32/apps,44x44/apps,48x48/apps,64x64/apps,96x96/apps,128x128/apps,256x256/apps,16x16/places,22x22/places,24x24/places,32x32/places,scalable/actions
+Directories=16x16/apps,22x22/apps,24x24/apps,32x32/apps,44x44/apps,48x48/apps,64x64/apps,96x96/apps,128x128/apps,256x256/apps,16x16/places,22x22/places,24x24/places,32x32/places,scalable/actions,scalable/status
 
 [16x16/apps]
 Size=16
@@ -79,4 +79,11 @@ Size=16
 MinSize=8
 MaxSize=512
 Context=Actions
+Type=Scalable
+
+[scalable/status]
+Size=16
+MinSize=8
+MaxSize=512
+Context=Status
 Type=Scalable

@@ -47,7 +47,7 @@ RUN apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
       python3-pyside6.qtsvg python3-pyside6.qtquickcontrols2 qml6-module-org-kde-layershell \
       qml6-module-qtquick-window qml6-module-qtquick-effects qml6-module-qtquick-dialogs qml6-module-qtqml \
       qml6-module-qtqml-workerscript \
-      network-manager iw bluez wireplumber pipewire-bin brightnessctl upower qml6-module-qtqml-models \
+      qml6-module-org-kde-pipewire qml6-module-org-kde-notificationmanager network-manager iw bluez wireplumber pipewire-bin brightnessctl upower qml6-module-qtqml-models \
       kde-spectacle tesseract-ocr tesseract-ocr-eng tesseract-ocr-ben xdg-utils xdg-user-dirs \
       tealdeer man-db iproute2 kdeconnect libglib2.0-bin sound-theme-freedesktop ieee-data avahi-daemon arp-scan \
       cryptsetup-bin fdisk util-linux e2fsprogs udev fcitx5 fcitx5-m17n m17n-db plasma-desktop dbus-x11 \

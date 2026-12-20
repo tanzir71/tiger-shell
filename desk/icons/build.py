@@ -94,29 +94,66 @@ PLACES = {
 PLACE_SIZES = (16, 22, 24, 32)
 
 
-def place(source, colour, opacity=0.7):
+def place(source, colour, opacity=0.7, role="Text"):
     """KDE repaints ColorScheme-Text with the palette's text colour; 0.7 of it is the design's grey."""
     svg = (HERE / "ui" / f"{source}.svg").read_text(encoding="utf-8")
     body = svg[svg.index(">") + 1:svg.rindex("</svg>")]
     fade = f' opacity="{opacity}"' if opacity < 1 else ""
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">'
-            f'<style id="current-color-scheme" type="text/css">.ColorScheme-Text {{ color:{colour}; }}</style>'
-            f'<g class="ColorScheme-Text" fill="currentColor"{fade}>{body}</g></svg>\n')
+            f'<style id="current-color-scheme" type="text/css">.ColorScheme-{role} {{ color:{colour}; }}</style>'
+            f'<g class="ColorScheme-{role}" fill="currentColor"{fade}>{body}</g></svg>\n')
 
 
 # Every line glyph as tiger-<name>, for the bar widgets. Kirigami tints a theme icon while loading
 # it, so the colour holds with software rendering, where its mask shader never runs.
 GLYPHS = "scalable/actions"
+STATUS = "scalable/status"
 
 
-def build(name, parent, colour):
+def status_icons():
+    """Names requested by Plasma's network, Bluetooth, audio and battery widgets."""
+    groups = {
+        "wifi-high": ["network-wireless", "network-wireless-signal-excellent", "network-wireless-signal-good"],
+        "wifi-low": ["network-wireless-signal-weak", "network-wireless-signal-none"],
+        "wifi-medium": ["network-wireless-acquiring", "network-wireless-signal-ok", "network-wireless-available"],
+        "wifi-x": ["network-wireless-limited", "network-wireless-no-route", "network-wireless-error"],
+        "network-x": ["network-offline", "network-unavailable", "network-wired-disconnected", "network-wired-unavailable",
+                      "network-wired-activated-limited"],
+        "wifi-slash": ["network-wireless-off", "network-wireless-disabled", "network-wireless-disconnected"],
+        "network": ["network-wired", "network-wired-activated", "network-wired-available"],
+        "broadcast": ["network-wireless-monitor"],
+        "lock-simple": ["network-vpn", "network-vpn-connected", "network-wired-activated-locked"],
+        "bluetooth": ["bluetooth-active", "bluetooth", "bluetooth-on"],
+        "bluetooth-connected": ["bluetooth-connected", "bluetooth-paired"],
+        "bluetooth-slash": ["bluetooth-disabled", "bluetooth-off"],
+        "microphone-slash": ["microphone-sensitivity-muted", "audio-input-microphone-muted"],
+        "microphone": ["microphone-sensitivity-high", "microphone-sensitivity-medium"],
+        "record": ["media-record", "screen-shared", "screen-recording"],
+        "bell-slash": ["notifications-disabled", "notification-disabled"],
+        "battery-low": ["battery-caution", "battery-empty", "battery-low"],
+        "battery-high": ["battery-good", "battery-full", "battery-full-charged"],
+        "battery-charging": ["battery-good-charging", "battery-full-charging", "battery-low-charging"],
+    }
+    for level in (0, 20, 25, 40, 50, 60, 75, 80, 100):
+        strength = "wifi-low" if level < 40 else "wifi-medium" if level < 75 else "wifi-high"
+        groups[strength].extend([f"network-wireless-{level}", f"network-wireless-connected-{level:02}"])
+        groups["wifi-x"].append(f"network-wireless-{level}-limited")
+        groups["lock-simple"].append(f"network-wireless-{level}-locked")
+    for level in range(0, 101, 10):
+        groups["battery-low" if level <= 20 else "battery-high"].append(f"battery-{level:03}")
+        groups["battery-charging"].append(f"battery-{level:03}-charging")
+    return {alias + suffix: glyph for glyph, names in groups.items()
+            for alias in names for suffix in ("", "-symbolic")}
+
+
+def build(name, parent, colour, *, symbols_only=False):
     root = HERE / name
     folders = {size: f"{size}x{size}/apps" for size in SIZES}
     places = {size: f"{size}x{size}/places" for size in PLACE_SIZES}
     # Apps recolour ColorScheme-Text in our glyphs with their own palette only when the theme says so. Without
     # it each glyph keeps the colour in its file, and apps that pick up a theme change late show the wrong set.
     index = ["[Icon Theme]", f"Name={name}", f"Inherits={parent},hicolor", "FollowsColorScheme=true",
-             "Directories=" + ",".join([*folders.values(), *places.values(), GLYPHS])]
+             "Directories=" + ",".join([*folders.values(), *places.values(), GLYPHS, STATUS])]
     for size, folder in folders.items():
         (root / folder).mkdir(parents=True, exist_ok=True)
         index.extend(["", f"[{folder}]", f"Size={size}", "Context=Applications", "Type=Fixed"])
@@ -131,7 +168,18 @@ def build(name, parent, colour):
     glyphs = sorted(path.stem for path in (HERE / "ui").glob("*.svg"))
     for stem in glyphs:
         (root / GLYPHS / f"tiger-{stem}.svg").write_text(place(stem, colour, 1), encoding="utf-8", newline="\n")
+    (root / STATUS).mkdir(parents=True, exist_ok=True)
+    index.extend(["", f"[{STATUS}]", "Size=16", "MinSize=8", "MaxSize=512", "Context=Status", "Type=Scalable"])
+    for alias, stem in status_icons().items():
+        muted = stem in {"bluetooth-slash", "wifi-slash", "microphone-slash", "bell-slash"} or "acquiring" in alias
+        role = {"wifi-x": "NeutralText", "broadcast": "NeutralText", "battery-low": "NeutralText",
+                "battery-charging": "PositiveText", "bluetooth-connected": "Highlight",
+                "record": "NegativeText", "microphone": "NegativeText"}.get(stem, "Text")
+        svg = place(stem, colour, .6 if muted else 1, role)
+        (root / STATUS / f"{alias}.svg").write_text(svg, encoding="utf-8", newline="\n")
     (root / "index.theme").write_text("\n".join(index) + "\n", encoding="utf-8", newline="\n")
+    if symbols_only:
+        return
     for tile, (small, aliases) in APPS.items():
         mark = glyph(small, colour)
         with Image.open(HERE / f"{tile}.png") as original:
@@ -157,7 +205,11 @@ def build(name, parent, colour):
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--symbols-only", action="store_true", help="Leave raster app tiles in place")
+    symbols_only = parser.parse_args().symbols_only
     tokens = json.loads((HERE.parent / "themes/tokens.json").read_text(encoding="utf-8"))
     ink = {theme["id"]: theme["colour"]["text.primary"] for theme in tokens["themes"]}
-    build("TigerShell", "breeze-dark", ink["monsoon"])
-    build("TigerShell-Light", "breeze", ink["padma"])
+    build("TigerShell", "breeze-dark", ink["monsoon"], symbols_only=symbols_only)
+    build("TigerShell-Light", "breeze", ink["padma"], symbols_only=symbols_only)

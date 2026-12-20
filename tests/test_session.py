@@ -18,6 +18,74 @@ from tigershell import paths, terminal
 from tigershell.controls import Controls, ControlError
 
 
+def test_bar_keeps_the_app_behind_an_overlay_without_retargeting_keys(monkeypatch):
+    from collections import deque
+    from tigershell.areas import front
+
+    monkeypatch.setattr(front, "_recent", deque())
+    assert front.bar_window()["name"] == "Desk"
+    front.act("changed", dict(resourceClass="org.kde.dolphin", title="/test", pid=1, window="files"))
+    overlay = dict(resourceClass="io.github.tanzir71.tigershell.ui", pid=2)
+    for label in ("Launcher", "Capture", "X-ray"):
+        front.act("changed", dict(overlay, title=label, window=label))
+        assert front.state()["bar"]["name"] == "Files"
+        assert front.state()["pid"] == 2
+    front.act("changed", dict(overlay, title="Toolbox", window="tools"))
+    assert front.state()["bar"]["own"] and front.state()["bar"]["name"] == "Toolbox"
+    front.act("changed", dict(resourceClass="plasmashell", title="", desktop=True, panel=True, pid=3, window="wall"))
+    assert front.state()["bar"] == {"name": "Desk", "desktop": True}
+
+
+def test_bar_remembers_removed_live_device(tmp_path, monkeypatch):
+    from tigershell.areas import stick
+
+    monkeypatch.setattr(stick, "_blocks", tmp_path)
+    monkeypatch.setattr(stick, "_medium", None)
+    assert stick._media_status([]) == (False, False)
+    medium = tmp_path / "8:1"
+    medium.touch()
+    mounted = ["1 1 8:1 / /run/live/medium ro - iso9660 /dev/sda1 ro"]
+    assert stick._media_status(mounted) == (True, False)
+    medium.unlink()
+    assert stick._media_status(mounted) == (True, True)
+    assert stick._media_status([]) == (True, True)
+
+
+@pytest.mark.parametrize("finished", [False, True])
+def test_stop_recording_only_activates_its_own_live_tray_item(monkeypatch, finished):
+    from tigershell.areas import capture
+
+    process = SimpleNamespace(pid=218, returncode=None)
+    monkeypatch.setattr(capture, "_recorder", process)
+    monkeypatch.setattr(capture, "recording", lambda: 42)
+    monkeypatch.setattr(capture, "_host", SimpleNamespace(bus=object()))
+    monkeypatch.setattr(capture, "require_unlocked", AsyncMock())
+    activated = []
+
+    async def call(bus, destination, path, iface, method, signature, args):
+        if method == "Get":
+            return [SimpleNamespace(value=["other/StatusNotifierItem", "rec/Tray"])]
+        if method == "GetNameOwner":
+            return [":1.1" if args[0] == "other" else ":1.2"]
+        if method == "GetConnectionUnixProcessID":
+            if args[0] == ":1.1":
+                return [109]
+            if finished:
+                process.returncode = 0
+            return [218]
+        assert method == "Activate"
+        activated.append((destination, path))
+
+    monkeypatch.setattr(capture, "_call", call)
+    if finished:
+        with pytest.raises(ControlError):
+            asyncio.run(capture.act("stop", {}))
+        assert not activated
+    else:
+        assert asyncio.run(capture.act("stop", {}))["ok"]
+        assert activated == [(":1.2", "/Tray")]
+
+
 @pytest.fixture
 def leaving(tmp_path, monkeypatch):
     from tigershell.areas import leave, phone

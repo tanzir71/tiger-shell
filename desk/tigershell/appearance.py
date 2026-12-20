@@ -115,6 +115,19 @@ def _plasma(script):
     return json.loads(result.output)
 
 
+def size_bar(percent):
+    """Apply the height only to the panel containing our Tiger menu."""
+    if (paths.STATE / "panels.json").is_file():
+        height = 38 if percent == 150 else 34
+        _plasma("""(function () {
+            if (!locked) panels().forEach(function (p) {
+                if (p.location === "top" && p.widgets().some(w => w.type === "io.github.tanzir71.tigershell.stick"))
+                    p.height = %d;
+            });
+            print("true");
+        })();""" % height)
+
+
 def refresh_dock_gap():
     """Resample floating margins after moving from Plasma's theme to ours.
 

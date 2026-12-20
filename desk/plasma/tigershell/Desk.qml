@@ -21,7 +21,25 @@ Item {
     readonly property color warning: K.Theme.neutralTextColor
     readonly property color raised: Qt.tint(K.Theme.backgroundColor, Qt.alpha(ink, .055))
     readonly property color chosen: Qt.tint(K.Theme.backgroundColor, Qt.alpha(accent, .18))
-    readonly property real scale: Math.max(1, K.Theme.defaultFont.pointSize / 10)
+    // A running Plasma shell may keep its original defaultFont until next login.
+    property int textSize: 0
+    readonly property real scale: textSize ? textSize / 100 : Math.max(1, K.Theme.defaultFont.pointSize / 10)
+    readonly property real barSpace: Screen.width / scale
+    readonly property bool showSaved: barSpace >= 1210
+    readonly property bool showXray: barSpace >= 1080
+    readonly property bool showDate: barSpace >= 950
+    property var palette: ({})
+    property int paletteTicket: 0
+    function loadPalette() {
+        const ticket = ++paletteTicket
+        state("look", result => {
+            if (!bridge || ticket !== bridge.paletteTicket) return
+            if (result.colours) bridge.palette = result.colours
+            if (result.textSize) bridge.textSize = result.textSize
+        })
+    }
+    Component.onCompleted: loadPalette()
+    onChanged: area => { if (area === "look") loadPalette() }
     // The desk's own line icons, as desk/install.sh and the look package place them. Draw with isMask.
     // Our line glyphs by theme name (tiger-<name> in both icon themes), so Kirigami.Icon tints them
     // with its color even under software rendering, where isMask does nothing.

@@ -198,13 +198,13 @@ PlasmoidItem {
         bottomPadding: 0
         implicitWidth: line.implicitWidth + leftPadding + rightPadding
         Layout.preferredWidth: implicitWidth
-        Layout.preferredHeight: 24
+        Layout.preferredHeight: Math.min(30, Math.round(24 * desk.scale))
         Accessible.name: root.workspace + ", " + countLabel.text
         onClicked: root.expanded = !root.expanded
         background: Rectangle {
-            height: 24
+            height: Math.min(30, Math.round(24 * desk.scale))
             anchors.verticalCenter: parent.verticalCenter
-            radius: 12
+            radius: height / 2
             color: island.visualFocus || island.hovered || root.expanded ? "#1d2126" : "#060708"
         }
         contentItem: RowLayout {
@@ -216,16 +216,17 @@ PlasmoidItem {
                 textFormat: Text.PlainText
                 color: root.ink
                 font.family: "Geist"
-                font.pixelSize: 12
+                font.pixelSize: Math.round(12 * desk.scale)
                 font.weight: Font.Medium
                 elide: Text.ElideRight
             }
             PC.Label {
                 id: countLabel
-                text: root.total === 1 ? "1 clip" : root.total + " clips"
+                visible: root.total > 0
+                text: !desk.showXray ? String(root.total) : root.total === 1 ? "1 clip" : root.total + " clips"
                 color: "#9aa3ad"
                 font.family: "Geist Mono"
-                font.pixelSize: 11
+                font.pixelSize: Math.round(11 * desk.scale)
             }
             Rectangle { implicitHeight: 6; implicitWidth: 6; radius: 3; color: desk.accent }
         }

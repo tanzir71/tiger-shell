@@ -94,7 +94,7 @@ async def session(args: Sequence[str]) -> asyncio.subprocess.Process:
                                                 stderr=asyncio.subprocess.DEVNULL, umask=0o077)
 
 
-async def interactive(args: Sequence[str]) -> Result:
+async def interactive(args: Sequence[str], *, started=None) -> Result:
     """Wait for a user-driven process, including a recording of arbitrary length."""
     argv = _argv(args)
     try:
@@ -104,6 +104,8 @@ async def interactive(args: Sequence[str]) -> Result:
     except OSError as error:
         return _failure(error)
     try:
+        if started is not None:
+            started(process)
         code = await process.wait()
     except asyncio.CancelledError:
         if process.returncode is None:

@@ -1,0 +1,105 @@
+{
+ "Bar.clear": {},
+ "Bar.11": {"answers": {"Act panel indicators": {"listening": "USB adapter"}}},
+ "Bar.12": {"answers": {"State networks": {"vpns": [{"active": true, "name": "Work"}]}}},
+ "Bar.14": {"answers": {"State phone": {"devices": [{"paired": true, "reachable": true, "links": ["bluetooth"], "name": "Tanzir’s phone"}]}}},
+ "Bar.20": {
+  "answers": {
+   "State capture": {
+    "busy": true,
+    "mode": "record",
+    "elapsed": 41
+   }
+  }
+ },
+ "Bar.21": {
+  "answers": {
+   "State speech": {
+    "phase": "listening"
+   }
+  }
+ },
+ "Bar.23": {
+  "answers": {
+   "State stick": {
+    "live": true,
+    "saved": true,
+    "usage": "19 of 60 GB used",
+    "free": 41000000000,
+    "total": 60000000000
+   }
+  }
+ },
+ "Bar.24": {
+  "answers": {
+   "State stick": {
+    "live": true,
+    "saved": true,
+    "free": 3100000000,
+    "total": 60000000000
+   }
+  }
+ },
+ "Bar.25": {
+  "answers": {
+   "State stick": {
+    "live": true,
+    "saved": false,
+    "mode": "Leave no trace"
+   }
+  }
+ },
+ "Bar.26": {
+  "answers": {
+   "State stick": {
+    "live": true,
+    "saved": false,
+    "mode": "Touch nothing"
+   }
+  }
+ },
+ "Bar.27": {
+  "answers": {
+   "State stick": {
+    "live": true,
+    "saved": false,
+    "missing": true
+   }
+  }
+ },
+ "Bar.28": {
+  "answers": {
+   "State stick": {
+    "live": false,
+    "saved": true
+   }
+  }
+ },
+ "Bar.37": {
+  "answers": {
+   "State xray": {
+    "enabled": false,
+    "why": "",
+    "name": "Terminal"
+   }
+  }
+ },
+ "Bar.39": {
+  "answers": {
+   "State xray": {
+    "enabled": true,
+    "why": "",
+    "name": "Terminal"
+   }
+  }
+ },
+ "Bar.41": {
+  "answers": {
+   "State xray": {
+    "enabled": false,
+    "why": "no-list",
+    "name": "Ingle"
+   }
+  }
+ }
+}

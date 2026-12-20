@@ -21,11 +21,14 @@ def weight(text):
 def test_first_login_fonts():
     script = (paths.PLASMA / "config/defaults.sh").read_text(encoding="utf-8")
     fonts = re.findall(r"'([^',]+(?:,[^',]+){9,})'", script)
-    assert len(fonts) == 3
+    assert len(fonts) == 4
+    sizes = []
     for text in fonts:
         font = weight(text)
         assert font.family() in ("Geist", "Geist Mono")
         assert font.weight() == (QFont.Weight.Medium if ",500," in text else QFont.Weight.Normal), text
+        sizes.append(font.pointSizeF())
+    assert sizes == [10, 9, 10, 9]  # Body, menu, fixed, active window title.
 
 
 @pytest.mark.parametrize("profile", sorted((paths.THEMES / "out").glob("*/*.profile")), ids=lambda p: p.parent.name)
@@ -46,11 +49,14 @@ def test_text_size_fonts(monkeypatch, size):
     monkeypatch.setattr(settings, "write", lambda prefs: None)
     told = []
     monkeypatch.setattr(appearance, "tell_apps", lambda **kinds: told.append(kinds))
+    sizes = []
+    monkeypatch.setattr(appearance, "size_bar", sizes.append)
     assert theme._apply("textSize", size, False)["ok"]
+    assert sizes == [size]
     assert told == [{"icons": False}]
     assert set(written) == {"font", "menuFont", "toolBarFont", "fixed"}
     for key, text in written.items():
         font = weight(text)
         assert font.weight() == QFont.Weight.Normal, text
-        assert font.pointSizeF() == size / 10
+        assert font.pointSizeF() == (9 if key == "menuFont" else 10) * size / 100
         assert font.family() == ("Geist Mono" if key == "fixed" else "Geist")

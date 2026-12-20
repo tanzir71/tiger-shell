@@ -251,6 +251,7 @@ def _apply(action, choice, login):
             step(key, _config, "kdeglobals", ["General"], key,
                  f"{font},{size:g},-1,5,400,0,0,0,0,0,0,0,0,0,0,1")
         step("Open apps", appearance.tell_apps, icons=False)
+        step("Top bar", appearance.size_bar, choice)
         look["textSize"] = choice
     elif not isinstance(choice, str):
         raise ControlError("Use the name of a theme or picture.")

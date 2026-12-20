@@ -46,8 +46,8 @@
                         "org.kde.plasma.vault", "org.kde.plasma.weather", "org.kde.kdeconnect",
                         "KDE Connect", "org.kde.discover.notifier", "KeePassXC"];
         configure(trayContents || tray, {
-            // Keep Klipper loaded behind the island. A hidden item alone has no /klipper bus object.
-            showAllItems: false, extraItems: visible.concat(["org.kde.plasma.clipboard"]),
+            // Hidden items must still load to serve clipboard and notice requests.
+            showAllItems: false, extraItems: visible.concat(["org.kde.plasma.clipboard", "org.kde.plasma.notifications"]),
             shownItems: visible, hiddenItems: hidden,
             knownItems: visible.concat(hidden), iconOrder: visible, manualIconOrder: true
         });

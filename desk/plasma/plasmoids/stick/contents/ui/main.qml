@@ -14,16 +14,18 @@ PlasmoidItem {
     id: root
     preferredRepresentation: compactRepresentation
     toolTipMainText: "Tiger Shell"
-    toolTipSubText: session || "About this stick, settings and power"
-    property string session: ""
+    toolTipSubText: "About this stick, settings and power"
+    property var windowInfo: ({})
+    property int revision: 0
     Tiger.Desk {
         id: desk
-        onChanged: area => { if (area === "stick") root.refresh() }
+        onChanged: area => { if (area === "front") root.refresh() }
     }
     function refresh() {
-        desk.state("stick", data => {
-            if (!root || !retry) return
-            if (data.live) root.session = data.label
+        const ticket = ++revision
+        desk.state("front", data => {
+            if (!root || ticket !== root.revision || !retry) return
+            if (data.bar) root.windowInfo = data.bar
             else if (data.ok === false && retry.attempts < 8) retry.restart()
         })
     }
@@ -33,7 +35,32 @@ PlasmoidItem {
         interval: 2000
         onTriggered: { attempts++; root.refresh() }
     }
-    Component.onCompleted: refresh()
+    // Plasma's global menu only offers the full row or a compact button.
+    // In full mode it hides itself when the window exports no menus.
+    readonly property bool compact: !windowInfo.desktop && !windowInfo.own && desk.barSpace < 1400
+    function sizeBar() {
+        const items = Plasmoid.containment?.applets || []
+        for (let i = 0; i < items.length; ++i) {
+            const item = items[i]
+            if (item.pluginName === "org.kde.plasma.appmenu" && item.configuration.compactView !== compact)
+                item.configuration.compactView = compact
+            if (item.pluginName === "org.kde.plasma.digitalclock") {
+                if (item.configuration.showDate !== desk.showDate) item.configuration.showDate = desk.showDate
+                const size = Math.round(9 * desk.scale)
+                if (item.configuration.fontSize !== size) item.configuration.fontSize = size
+            }
+        }
+    }
+    onCompactChanged: Qt.callLater(sizeBar)
+    Connections {
+        target: desk
+        function onBarSpaceChanged() { Qt.callLater(root.sizeBar) }
+    }
+    Connections {
+        target: Plasmoid.containment
+        function onAppletsChanged() { Qt.callLater(root.sizeBar) }
+    }
+    Component.onCompleted: { refresh(); Qt.callLater(sizeBar) }
     // The app in front is named in bold before its menus, by the name its dock tile has.
     TaskManager.TasksModel {
         id: tasks
@@ -42,11 +69,11 @@ PlasmoidItem {
     readonly property var names: ({"org.kde.dolphin": "Files", "org.kde.konsole": "Terminal",
                                    "firefox-esr": "Browser", "org.keepassxc.KeePassXC": "Vault"})
     readonly property string front: {
+        if (windowInfo.name) return windowInfo.name
         const index = tasks.activeTask
-        if (!index || !index.valid) return ""
+        if (!index || !index.valid) return windowInfo.id ? windowInfo.id.split(".").pop() : ""
         const id = String(tasks.data(index, TaskManager.AbstractTasksModel.AppId) || "").replace(/\.desktop$/, "")
-        // Our own windows share one app, so their title is the name.
-        if (id === "io.github.tanzir71.tigershell.ui") return String(tasks.data(index, Qt.DisplayRole) || "")
+        if (id === "io.github.tanzir71.tigershell.ui") return windowInfo.id?.split(".").pop() || ""
         return names[id] || String(tasks.data(index, TaskManager.AbstractTasksModel.AppName) || "")
     }
     property string detail: ""
@@ -106,13 +133,13 @@ PlasmoidItem {
         spacing: 4
         Layout.preferredWidth: implicitWidth
         PC.ToolButton {
-            text: root.session || root.toolTipMainText
-            display: root.session ? QQC2.AbstractButton.TextBesideIcon : QQC2.AbstractButton.IconOnly
+            text: root.toolTipMainText
+            display: QQC2.AbstractButton.IconOnly
             icon.name: "tiger-shell"
             // The tiger is 16 pixel art. Any size but a multiple of 16 smears it.
             icon.width: 16
             icon.height: 16
-            Layout.preferredWidth: root.session ? implicitWidth : 36
+            Layout.preferredWidth: 30
             onClicked: root.expanded = !root.expanded
         }
         PC.Label {
@@ -123,8 +150,24 @@ PlasmoidItem {
             textFormat: Text.PlainText
             elide: Text.ElideRight
             font.family: "Geist"
-            font.pixelSize: 13
+            font.pixelSize: Math.round(12 * desk.scale)
             font.weight: Font.DemiBold
+        }
+        Repeater {
+            model: root.windowInfo.desktop ? ["Open", "Arrange", "Look", "Help"] : []
+            delegate: PC.ToolButton {
+                required property string modelData
+                text: modelData
+                font.family: "Geist"
+                font.pixelSize: Math.round(12 * desk.scale)
+                leftPadding: 8
+                rightPadding: 8
+                onClicked: {
+                    if (text === "Look" || text === "Open")
+                        desk.call("Toggle", [text === "Look" ? "look" : "launcher"], () => {})
+                    else desk.call("Set", [text === "Help" ? "desk.help" : "desk.arrange", ""], () => {})
+                }
+            }
         }
     }
     // A menu as in 1.2's: 26 rows that touch, filled on hover with no outline, Geist 12, and a
