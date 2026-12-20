@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T21:06Z",
+ "updated": "2026-12-20T21:23Z",
  "milestones": [
   {
    "id": "M0",
@@ -1314,10 +1314,10 @@
      "summary": "Three small popups in place of the system's long ones.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Choose a power mode, add Bluetooth devices and switch speakers or control playback from the bar.",
      "started": "2026-12-20T21:06Z",
-     "finished": "",
+     "finished": "2026-12-20T21:23Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T21:23Z",
+   "id": "M11-14",
+   "state": "done",
+   "text": "Choose a power mode, add Bluetooth devices and switch speakers or control playback from the bar.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T21:05Z",
    "id": "M11-13",
@@ -2228,13 +2235,6 @@
    "id": "M8-05",
    "state": "done",
    "text": "Choose a keyboard and theme, set up saving, connect your phone and try a search in the five-step welcome guide.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:05Z",
-   "id": "M8-04",
-   "state": "done",
-   "text": "Review the boot stick before creating encrypted storage, see what fills it and save a locked copy on another drive.",
    "by": "codex"
   }
  ]
