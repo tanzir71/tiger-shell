@@ -3135,10 +3135,10 @@
    "title": "With the control centre open",
    "sheet": "Notices and questions: More than one",
    "note": "Notices move left of it, 8 px away. Nothing is ever underneath.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The live reply popup is 340 wide, aligned to the 372 wide Control Centre with exactly 8 px between. Same top tiles and actions. The rest of the live panel shows its available controls below the illustrated tiles.",
    "by": "codex",
-   "at": "2026-12-20T21:50Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:50Z",
    "points": [
     6,
