@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 69 of 117 built
+## The desk: 70 of 117 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -141,7 +141,7 @@ Nothing was tested on the way here. All of it happens now.
 | M9-08 Three real computers | Paused | Needs hardware: the built ISO on a USB stick and three computers of different makes, one with Wi-Fi that Kali finds hard. Unblock: run the brief there (start, set up saving, work, Save and eject, start on the next; pull the stick out while working; Secure Boot on and off, then replace the manual's 'may need to be off' in make-the-stick with what was seen). Do issue 36's checks on the same stick: password-free root, ss -ltnup with everything on, swap, read-only probing, LVM and RAID. |
 | M9-09 The first build | Paused | Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor. |
 
-### M10 Refine the Toolbox (7 of 16)
+### M10 Refine the Toolbox (8 of 16)
 
 The Toolbox, menus and questions, held against the design, with the thinner parts finished.
 
@@ -157,7 +157,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-08 Find a tool | Paused | Shared stop words and 12 local questions verified in the launcher and on the website. Groups, filters, keyboard navigation, menu and empty results are built. Seven desktop comparisons, no harness warnings. F3 and the full search examples require directed offensive discovery or credential guidance. Leave the other comparisons open for the detail and responsive work. The menu still lacks dock pinning. |
 | M10-09 The tool's own column | Paused | F24 verified in real Konsole and Toolbox. Added a package watcher, temporary and offline warnings, file input, two-choice questions, comparison and retry actions. Checked 15 desktop views. The full set depends on unreviewed offensive examples. The install and comparison trials used local recovery tools and remain open, along with some spacing and action differences. |
 | M10-10 Learn, and what you know | Built | Learn remembers the tools you know, suggests what to try next and carries progress in your loadout. |
-| M10-11 The Toolbox in smaller windows | Building now |  |
+| M10-11 The Toolbox in smaller windows | Built | Toolbox keeps search and navigation within reach in smaller windows and at larger text sizes. |
 | M10-12 Recipes that do what they say | Planned |  |
 | M10-13 The recipe page | Planned |  |
 | M10-14 The learning path, with real tools | Planned |  |

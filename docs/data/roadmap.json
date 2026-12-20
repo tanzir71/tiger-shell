@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T16:00Z",
+ "updated": "2026-12-20T16:06Z",
  "milestones": [
   {
    "id": "M0",
@@ -1079,10 +1079,10 @@
      "summary": "The Toolbox at half a screen, and at 150% text.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Toolbox keeps search and navigation within reach in smaller windows and at larger text sizes.",
      "started": "2026-12-20T16:00Z",
-     "finished": "",
+     "finished": "2026-12-20T16:06Z",
      "by": "codex"
     },
     {
@@ -1678,6 +1678,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-20T16:06Z",
+   "id": "M10-11",
+   "state": "done",
+   "text": "Toolbox keeps search and navigation within reach in smaller windows and at larger text sizes.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-20T16:00Z",
    "id": "M10-10",
    "state": "done",
@@ -2228,13 +2235,6 @@
    "id": "M5-03",
    "state": "done",
    "text": "See 133 shortcuts across nine lists, read offline examples for 63 commands and save your own lines",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T15:33Z",
-   "id": "M5-02",
-   "state": "done",
-   "text": "Search 396 tools offline, compare their uses and send one of 42 explained examples to Terminal for editing",
    "by": "codex"
   }
  ]
