@@ -1154,9 +1154,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T14:48Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R2/R2.1.jpg",
    "picture": "handover/design/refine/R2/R2.1.jpg",
    "numbers": "handover/design/refine/R2-menus-and-x-ray.txt",
    "size": [
@@ -1179,10 +1182,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:48Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R2/R2.2.jpg",
    "picture": "handover/design/refine/R2/R2.2.jpg",
    "numbers": "handover/design/refine/R2-menus-and-x-ray.txt",
    "size": [
@@ -1205,10 +1211,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:48Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R2/R2.3.jpg",
    "picture": "handover/design/refine/R2/R2.3.jpg",
    "numbers": "handover/design/refine/R2-menus-and-x-ray.txt",
    "size": [
@@ -1231,10 +1240,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:50Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R2/R2.4.jpg",
    "picture": "handover/design/refine/R2/R2.4.jpg",
    "numbers": "handover/design/refine/R2-menus-and-x-ray.txt",
    "size": [
@@ -1257,10 +1269,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:50Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R2/R2.5.jpg",
    "picture": "handover/design/refine/R2/R2.5.jpg",
    "numbers": "handover/design/refine/R2-menus-and-x-ray.txt",
    "size": [
@@ -1283,10 +1298,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:48Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R2/R2.6.jpg",
    "picture": "handover/design/refine/R2/R2.6.jpg",
    "numbers": "handover/design/refine/R2-menus-and-x-ray.txt",
    "size": [
@@ -1309,10 +1327,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:48Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R2/R2.7.jpg",
    "picture": "handover/design/refine/R2/R2.7.jpg",
    "numbers": "handover/design/refine/R2-menus-and-x-ray.txt",
    "size": [
@@ -1538,10 +1559,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:48Z",
+   "points": [
+    0,
+    2
+   ],
+   "ours": "tests/parity/refine/R2/R2.15.jpg",
    "picture": "handover/design/refine/R2/R2.15.jpg",
    "numbers": "handover/design/refine/R2-menus-and-x-ray.txt",
    "size": [
@@ -1564,10 +1588,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:50Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R2/R2.16.jpg",
    "picture": "handover/design/refine/R2/R2.16.jpg",
    "numbers": "handover/design/refine/R2-menus-and-x-ray.txt",
    "size": [
@@ -1590,10 +1617,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:50Z",
+   "points": [
+    0,
+    2
+   ],
+   "ours": "tests/parity/refine/R2/R2.17.jpg",
    "picture": "handover/design/refine/R2/R2.17.jpg",
    "numbers": "handover/design/refine/R2-menus-and-x-ray.txt",
    "size": [
@@ -9526,8 +9556,8 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "2026-12-20T09:39Z",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:48Z",
    "points": [
     1,
     1
@@ -9556,7 +9586,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:48Z",
-   "compared": "2026-12-20T09:38Z",
+   "compared": "2026-12-20T14:49Z",
    "points": [
     1,
     1
@@ -9584,8 +9614,8 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "2026-12-20T09:39Z",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:48Z",
    "points": [
     1,
     1
@@ -9613,8 +9643,8 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "2026-12-20T09:39Z",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:49Z",
    "points": [
     1,
     1
@@ -9642,10 +9672,10 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "2026-12-20T09:38Z",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:49Z",
    "points": [
-    0,
+    1,
     1
    ],
    "ours": "tests/parity/refine/R22/R22.5.jpg",
@@ -9672,7 +9702,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:48Z",
-   "compared": "2026-12-20T09:38Z",
+   "compared": "2026-12-20T14:49Z",
    "points": [
     1,
     1
@@ -9726,8 +9756,8 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "2026-12-20T09:39Z",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:48Z",
    "points": [
     1,
     2
@@ -9926,8 +9956,8 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "2026-12-20T09:38Z",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:48Z",
    "points": [
     2,
     3
@@ -9955,8 +9985,8 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "2026-12-20T09:38Z",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:49Z",
    "points": [
     1,
     3
@@ -9984,10 +10014,10 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "2026-12-20T09:39Z",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:51Z",
    "points": [
-    1,
+    0,
     2
    ],
    "ours": "tests/parity/refine/R22/R22.15.jpg",
@@ -10013,10 +10043,10 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
-   "compared": "2026-12-20T09:39Z",
+   "at": "2026-12-20T14:52Z",
+   "compared": "2026-12-20T14:51Z",
    "points": [
-    1,
+    0,
     1
    ],
    "ours": "tests/parity/refine/R22/R22.16.jpg",
@@ -10068,7 +10098,7 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
+   "at": "2026-12-20T14:52Z",
    "compared": "2026-12-20T09:39Z",
    "points": [
     1,
@@ -10097,7 +10127,7 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-20T14:48Z",
+   "at": "2026-12-20T14:52Z",
    "compared": "2026-12-20T09:39Z",
    "points": [
     1,

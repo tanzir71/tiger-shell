@@ -683,7 +683,9 @@ def kvantum_config(name, c, radii, depth, dialogs=True):
         },
         "Hacks": {
             "respect_darkness": "false", "transparent_ktitle_label": "true", "transparent_menutitle": "true",
-            "iconless_pushbutton": "true", "iconless_menu": "true", "normal_default_pushbutton": "true",
+            # Dock actions use their desktop-file icons. Keep the compact app menus in Terminal and Files.
+            "iconless_pushbutton": "true", "iconless_menu": "false" if dialogs else "true",
+            "normal_default_pushbutton": "true",
             "no_selection_tint": "true", "tint_on_mouseover": 0, "disabled_icon_opacity": 45,
             "transparent_dolphin_view": "false", "kinetic_scrolling": "false",
         },

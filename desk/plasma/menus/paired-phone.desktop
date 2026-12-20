@@ -15,7 +15,7 @@ Exec=desk ui toggle phone.send
 
 [Desktop Action Arrivals]
 Name=Open Arrivals
-Icon=tiger-tray
+Icon=tiger-download-simple
 Exec=desk ui toggle arrivals
 
 [Desktop Action Ring]

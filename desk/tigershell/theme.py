@@ -271,16 +271,21 @@ def _apply(action, choice, login):
             icons = "TigerShell-Light" if theme.light else "TigerShell"
             step("Icons", _config, "kdeglobals", ["Icons"], "Theme", icons)
             # Kvantum draws every Qt program's buttons, lists and menus from the theme's own SVG.
-            step("App widgets", _config, "kdeglobals", ["KDE"], "widgetStyle", "kvantum")
             step("App widgets", _config, appearance.KVANTUM, ["General"], "theme", name)
             for other in {item.name for item in available.values()} - {name}:
                 step("App widgets", run, ["kwriteconfig6", "--file", appearance.KVANTUM, "--group", "Applications",
                                           "--key", other + build.SIDE, "--delete"])
             step("App widgets", _config, appearance.KVANTUM, ["Applications"], name + build.SIDE, build.SIDE_APPS)
+            # Qt ignores a style notification for the same plugin key. Use Kvantum's second key
+            # during the palette change so long-lived apps, KWin and the global menu reload the SVG.
+            if look.get("theme") != choice:
+                step("App widgets", _config, "kdeglobals", ["KDE"], "widgetStyle", "kvantum-dark")
+                step("App widgets", appearance.tell_apps, icons=False, fonts=False, style=True)
             # Let the first palette notification load the new widget SVG, including KWin's title menu.
             # Plasma redraws its bar pictures one change late. The colour change after it redraws them again.
             step("Bar and dock", run, ["plasma-apply-desktoptheme", name])
             step("Plasma colours", run, ["plasma-apply-colorscheme", name])
+            step("App widgets", _config, "kdeglobals", ["KDE"], "widgetStyle", "kvantum")
             step("Icons", appearance.tell_apps, fonts=False, style=True)
             for key, value in (("Auto Color Theme Selection", "false"), ("Color Theme", name)):
                 step("Text editor", _config, "katerc", ["KTextEditor Renderer"], key, value)

@@ -31,7 +31,7 @@ away
 grab R22-desk
 
 title_menu; grab R22.1 520 218; shut
-title_menu; DISPLAY=:99 xdotool keydown alt || true; sleep .8; grab R22.8 520 218; DISPLAY=:99 xdotool keyup alt || true; shut
+title_menu; DISPLAY=:99 xdotool mousemove 582 242 keydown alt || true; sleep .8; grab R22.8 520 218; DISPLAY=:99 xdotool keyup alt || true; shut
 click 600 420 3; sleep 1.5; grab R22.3 600 420; shut
 
 # Near the right edge, hover More Actions. Its submenu must open to the left.

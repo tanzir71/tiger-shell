@@ -17,6 +17,8 @@ xray_files Report.html
 function file_menu {
     click 101 17
     sleep 1
+    DISPLAY=:99 xdotool mousemove 155 216
+    sleep .4
     grab "$1" 101 17
     key Escape
     sleep .6
@@ -28,6 +30,14 @@ DISPLAY=:99 xdotool mousemove 910 289
 sleep 1
 grab R2.7 750 240
 key Escape; key Escape
+for pair in padma:R2.15 jonaki:R2.16 neel:R2.17; do
+    desk theme "${pair%%:*}" >/dev/null || echo "theme failed ${pair%%:*}"
+    sleep 5
+    place org.kde.dolphin 470 165 640 460
+    file_menu "${pair#*:}"
+done
+desk theme monsoon >/dev/null
+sleep 5
 # Exercise the same applet setting that setup uses for narrow screens.
 function compact_menu {
     qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "
@@ -42,16 +52,9 @@ function compact_menu {
 compact_menu true
 click 95 17; sleep 1; grab R2.3 95 17; key Escape
 compact_menu false
-for pair in padma:R2.15 jonaki:R2.16 neel:R2.17; do
-    desk theme "${pair%%:*}" >/dev/null || echo "theme failed ${pair%%:*}"
-    sleep 5
-    place org.kde.dolphin 470 165 640 460
-    file_menu "${pair#*:}"
-done
 pkill -x dolphin || true
 rm -f -- "$HOME/Home lab/Report.html"
-desk theme monsoon >/dev/null
-sleep 5
+sleep 2
 
 # A plain Qt menu populated from the machine's fonts, taller than the screen.
 python3 - <<'PY' >/tmp/long-menu.log 2>&1 &
