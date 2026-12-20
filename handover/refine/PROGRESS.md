@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**225 of 569 finished.** 304 to do, 40 built, not checked, 203 checked, 22 left out.
+**226 of 569 finished.** 304 to do, 39 built, not checked, 204 checked, 22 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
-| M11-08 The bar | 17 of 36 | R1.18-28, R1.37-44 | - |
+| M11-08 The bar | 18 of 36 | R1.19-28, R1.37-44 | - |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
@@ -102,6 +102,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.15 Bluetooth off** (2026-12-20, codex): Muted slashed Bluetooth in the native tray. Native tooltip sizing differs.
 - **R1.16 Mic muted** (2026-12-20, codex): Slashed microphone matches with the native tray tooltip and other icons beside it.
 - **R1.17 Battery** (2026-12-20, codex): High battery glyph matches on test Plasma tray item, native size and spacing.
+- **R1.18 Charging** (2026-12-20, codex): Charging battery green with bolt, simulated item. Plasma places the tip.
 - **R18.12 An empty folder** (2026-12-20, codex): Folder is empty sits centered on the dark pane, plain Places with no Recent or Remote. Native Dolphin supplies the dimmer words without an illustration and the real folder path stays in the title for X-ray.
 - **R18.14 As the administrator** (2026-12-20, codex): Amber root before the grey directory, blue command, matching 20 px lines and cursor in a real isolated administrator shell. whoami confirmed root, so output has fewer lines. Native caption remains.
 - **R18.15 A command that did not work** (2026-12-20, codex): All four colour points match. A missing demo command returned red 127, the full grey Super / hint and a new prompt after a blank line. The test uses an invented name and Konsole's own title.
@@ -124,4 +125,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F35 The launcher finds cheat-sheet lines and your own** (2026-12-20, codex): In the offline desktop a personal Files shortcuts line ranked above the installed 18-key list. Enter on the latter opened its editor. The local socket listing query returned ss -l. Covered stale and sensitive lines too.
 - **F37 Signs at the start of a search** (2026-12-20, codex): The test loop returned only Command, Cheat-sheet, Sum, Setting or Phone for the matching sign. Verified editable ls -a, Files keys, copied 2048 MiB, X-ray and Pair a phone in Plasma.
 - **R9.2 An app with 12 keys** (2026-12-20, codex): The 12-entry Files fixture matches both six-tile rows, numbers, key caps, labels and footer. The real list also has six more entries. The cropped layer lacks the wallpaper and shadow.
-- **R9.3 More than 12** (2026-12-20, codex): Both rows and the last expansion tile line up. The installed Wireshark list has 15 entries so the count is 4 instead of 13. Keys and names reflect that list.
