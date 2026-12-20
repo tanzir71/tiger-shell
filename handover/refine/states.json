@@ -2619,10 +2619,10 @@
    "title": "The clip moved while you chose",
    "sheet": "Popups from the bar: The clipboard, under the island",
    "note": "The footer turns amber. The list stays open with the same row chosen.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Amber moved notice with list still open and active choice retained as specified. Fixture pin failure and two live local text clips.",
    "by": "codex",
-   "at": "2026-12-20T19:59Z",
+   "at": "2026-12-20T20:00Z",
    "compared": "2026-12-20T19:59Z",
    "points": [
     1,
