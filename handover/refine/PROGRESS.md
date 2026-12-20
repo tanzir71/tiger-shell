@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**384 of 569 finished.** 162 to do, 23 built, not checked, 342 checked, 42 left out.
+**385 of 569 finished.** 162 to do, 22 built, not checked, 342 checked, 43 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
 | M11-17 Arranging windows | 8 of 8 | - | - |
 | M12-01 Pairing | 9 of 9 | - | - |
-| M12-02 The phone's window | 16 of 18 | R10.21, R20.7 | - |
+| M12-02 The phone's window | 17 of 18 | R20.7 | - |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
@@ -84,6 +84,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R10.17 The phone has not allowed it**: Same lock and retry. Guidance names KDE Connect and its folder permission instead of promising a one-time grant in a phone app that has no file provider here.
 - **R10.18 Bluetooth only**: Native fixture exercises the Bluetooth warning and small photos. KDE Connect 26.08.3 plugins/sftp/mounter.cpp requires a LAN address to mount. A fresh Bluetooth-only link gets Wi-Fi guidance instead.
 - **R10.20 Files held over the window**: Real Qt drag across the pane dimmed the gallery and showed Let go to send 3 files, 24 MB. Cancelled before release. Full native pane includes a Bluetooth banner and the strip falls below the 300 px reference crop.
+- **R10.21 Every kind of transfer**: Compared all five statuses. Only local incoming copies expose byte progress and Stop. Outgoing uses KDE Connect handoff and never assumes a receipt. A lost response cannot be safely retried automatically.
 - **R18.10 The list**: Compared 6/7. Plain headers, filled row and no Remote or Recent at a fresh login. Solid exposes the container root with no display name. No physical labeled volumes here, and Dolphin keeps its native header type size.
 - **R18.11 As pictures**: Compared 6/7. All selected files share the fill. Dolphin shows a generic icon in this image despite enabled previews and does not publish the combined size in its title. Full paths remain for X-ray.
 - **R18.13 Tabs, a selection and the scrollbar**: Compared 4/7. A real background completion added a dot and returning cleared it. Another scroll shot measured 6 px. Konsole preserves command colours but computes its own grey selection fill instead of exact accent.soft.

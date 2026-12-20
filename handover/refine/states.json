@@ -5681,10 +5681,10 @@
    "title": "Every kind of transfer",
    "sheet": "Phone: Inside a tab, when it is not all there",
    "note": "Moving, waiting, done, failed, stopped. One button each, never two.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared all five statuses. Only local incoming copies expose byte progress and Stop. Outgoing uses KDE Connect handoff and never assumes a receipt. A lost response cannot be safely retried automatically.",
    "by": "codex",
-   "at": "2026-12-20T23:16Z",
+   "at": "2026-12-20T23:20Z",
    "compared": "2026-12-20T23:16Z",
    "points": [
     3,
