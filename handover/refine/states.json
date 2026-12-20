@@ -9553,10 +9553,10 @@
    "title": "A title bar",
    "sheet": "More menus: Menus on the desk",
    "note": "Right-click, or Alt Space. The rows are Plasma’s, so one or two more may show. The shape is ours.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The title menu has Monsoon fill, 26 px rows and a divider before Close. KWin draws square outside corners in this session, adds icons and groups the secondary actions under More Actions.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:52Z",
    "points": [
     1,
