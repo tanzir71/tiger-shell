@@ -13190,10 +13190,10 @@
    "title": "The pointer is on it",
    "sheet": "Shortcut: The line",
    "note": "88 by 4, text.primary. The panel opens after 120 ms, so passing over it opens nothing.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Hover widens it to 88 by 4 and turns it primary. Grabbed during the wait with the live pins above it.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:30Z",
    "points": [
     0,
