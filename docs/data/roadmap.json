@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T22:14Z",
+ "updated": "2026-12-20T22:24Z",
  "milestones": [
   {
    "id": "M0",
@@ -1350,10 +1350,10 @@
      "summary": "Five windows or more, and windows that won't shrink.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Arrange respects each app’s minimum width and leaves older windows within reach",
      "started": "2026-12-20T22:14Z",
-     "finished": "",
+     "finished": "2026-12-20T22:24Z",
      "by": "codex"
     }
    ]
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T22:24Z",
+   "id": "M11-17",
+   "state": "done",
+   "text": "Arrange respects each app’s minimum width and leaves older windows within reach",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T22:14Z",
    "id": "M11-16",
@@ -2228,13 +2235,6 @@
    "id": "M9-01",
    "state": "done",
    "text": "Checked 38 pages from 320 to 1920 pixels, fixed keyboard and screen reader labels, and made every chapter reachable without scripts.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:12Z",
-   "id": "M8-07",
-   "state": "done",
-   "text": "Prepare signed downloads and a torrent, then show the release only after every public file has been verified. No image is out yet.",
    "by": "codex"
   }
  ]
