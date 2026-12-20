@@ -13161,13 +13161,16 @@
    "title": "At rest",
    "sheet": "Shortcut: The line",
    "note": "72 by 3, text.tertiary, 4 above the edge. It does nothing and costs nothing until the pointer is on it.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The 72 by 3 tertiary line is centred four pixels from the edge. The live dock is above it.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T17:35Z",
+   "compared": "2026-12-20T17:30Z",
+   "points": [
+    0,
+    0
+   ],
+   "ours": "tests/parity/refine/R28/R28.1.jpg",
    "picture": "handover/design/refine/R28/R28.1.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13191,9 +13194,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:30Z",
+   "points": [
+    0,
+    0
+   ],
+   "ours": "tests/parity/refine/R28/R28.2.jpg",
    "picture": "handover/design/refine/R28/R28.2.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13217,9 +13223,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:30Z",
+   "points": [
+    0,
+    1
+   ],
+   "ours": "tests/parity/refine/R28/R28.3.jpg",
    "picture": "handover/design/refine/R28/R28.3.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13243,9 +13252,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:30Z",
+   "points": [
+    0,
+    0
+   ],
+   "ours": "tests/parity/refine/R28/R28.4.jpg",
    "picture": "handover/design/refine/R28/R28.4.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13269,9 +13281,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:34Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R28/R28.5.jpg",
    "picture": "handover/design/refine/R28/R28.5.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13295,9 +13310,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:30Z",
+   "points": [
+    0,
+    0
+   ],
+   "ours": "tests/parity/refine/R28/R28.6.jpg",
    "picture": "handover/design/refine/R28/R28.6.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13321,9 +13339,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    8,
+    8
+   ],
+   "ours": "tests/parity/refine/R28/R28.7.jpg",
    "picture": "handover/design/refine/R28/R28.7.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13347,9 +13368,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    8,
+    8
+   ],
+   "ours": "tests/parity/refine/R28/R28.8.jpg",
    "picture": "handover/design/refine/R28/R28.8.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13373,9 +13397,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    14,
+    14
+   ],
+   "ours": "tests/parity/refine/R28/R28.9.jpg",
    "picture": "handover/design/refine/R28/R28.9.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13399,9 +13426,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    8,
+    8
+   ],
+   "ours": "tests/parity/refine/R28/R28.10.jpg",
    "picture": "handover/design/refine/R28/R28.10.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13425,9 +13455,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    10,
+    10
+   ],
+   "ours": "tests/parity/refine/R28/R28.11.jpg",
    "picture": "handover/design/refine/R28/R28.11.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13451,9 +13484,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    8,
+    8
+   ],
+   "ours": "tests/parity/refine/R28/R28.12.jpg",
    "picture": "handover/design/refine/R28/R28.12.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13477,9 +13513,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:32Z",
+   "points": [
+    6,
+    7
+   ],
+   "ours": "tests/parity/refine/R28/R28.13.jpg",
    "picture": "handover/design/refine/R28/R28.13.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13503,9 +13542,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:32Z",
+   "points": [
+    7,
+    8
+   ],
+   "ours": "tests/parity/refine/R28/R28.14.jpg",
    "picture": "handover/design/refine/R28/R28.14.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13529,9 +13571,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    7,
+    7
+   ],
+   "ours": "tests/parity/refine/R28/R28.15.jpg",
    "picture": "handover/design/refine/R28/R28.15.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13555,9 +13600,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    6,
+    6
+   ],
+   "ours": "tests/parity/refine/R28/R28.16.jpg",
    "picture": "handover/design/refine/R28/R28.16.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13581,9 +13629,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R28/R28.17.jpg",
    "picture": "handover/design/refine/R28/R28.17.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13607,9 +13658,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R28/R28.18.jpg",
    "picture": "handover/design/refine/R28/R28.18.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13633,9 +13687,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    6,
+    7
+   ],
+   "ours": "tests/parity/refine/R28/R28.19.jpg",
    "picture": "handover/design/refine/R28/R28.19.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13841,9 +13898,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    8,
+    8
+   ],
+   "ours": "tests/parity/refine/R28/R28.27.jpg",
    "picture": "handover/design/refine/R28/R28.27.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [
@@ -13867,9 +13927,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T17:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T17:31Z",
+   "points": [
+    8,
+    8
+   ],
+   "ours": "tests/parity/refine/R28/R28.28.jpg",
    "picture": "handover/design/refine/R28/R28.28.jpg",
    "numbers": "handover/design/refine/R28-shortcut.txt",
    "size": [

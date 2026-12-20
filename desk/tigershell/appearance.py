@@ -115,6 +115,25 @@ def _plasma(script):
     return json.loads(result.output)
 
 
+def refresh_dock_gap():
+    """Resample floating margins after moving from Plasma's theme to ours.
+
+    Plasma 6 can keep the old 8 px inset in PanelView while Panel.qml already
+    draws the new 10 px padding. Recalculate only our floating task panel.
+    """
+    if (paths.STATE / "panels.json").is_file():
+        _plasma("""(function () {
+            if (!locked) panels().forEach(function (p) {
+                if (p.location !== "bottom" || !p.floating || p.height !== 58) return;
+                const widgets = p.widgets();
+                if (widgets.length !== 1 || widgets[0].type !== "org.kde.plasma.icontasks") return;
+                p.floating = false;
+                p.floating = true;
+            });
+            print("true");
+        })();""")
+
+
 def _desktops():
     rows = _plasma(_READ)
     if not isinstance(rows, list) or not all(

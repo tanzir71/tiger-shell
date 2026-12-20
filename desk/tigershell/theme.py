@@ -285,6 +285,9 @@ def _apply(action, choice, login):
             # Plasma redraws its bar pictures one change late. The colour change after it redraws them again.
             step("Bar and dock", run, ["plasma-apply-desktoptheme", name])
             step("Plasma colours", run, ["plasma-apply-colorscheme", name])
+            previous = before["files"]["plasmarc"].get((("Theme",), "name"))
+            if previous not in {item.name for item in available.values()} and "Bar and dock" not in failures:
+                step("Dock spacing", appearance.refresh_dock_gap)
             step("App widgets", _config, "kdeglobals", ["KDE"], "widgetStyle", "kvantum")
             step("Icons", appearance.tell_apps, fonts=False, style=True)
             for key, value in (("Auto Color Theme Selection", "false"), ("Color Theme", name)):
