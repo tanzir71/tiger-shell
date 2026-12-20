@@ -5715,10 +5715,10 @@
    "title": "Phone battery low",
    "sheet": "Phone: The left column",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same gold low dot, 9%, charge reminder, six rows and buttons. Live date and time and antialiasing differ in Plasma.",
    "by": "codex",
-   "at": "2026-12-20T23:01Z",
+   "at": "2026-12-20T23:16Z",
    "compared": "2026-12-20T23:16Z",
    "points": [
     13,

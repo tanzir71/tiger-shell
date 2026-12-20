@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**369 of 569 finished.** 171 to do, 29 built, not checked, 334 checked, 35 left out.
+**370 of 569 finished.** 171 to do, 28 built, not checked, 335 checked, 35 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
 | M11-17 Arranging windows | 8 of 8 | - | - |
 | M12-01 Pairing | 9 of 9 | - | - |
-| M12-02 The phone's window | 1 of 18 | R10.1-4, R10.23-26 | R10.14-21, R20.7 |
+| M12-02 The phone's window | 2 of 18 | R10.1-4, R10.24-26 | R10.14-21, R20.7 |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
@@ -99,6 +99,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 ## Checked last
 
 - **R10.22 Away** (2026-12-20, codex): Offline fixture matches Away since 16:10, dimmed picture, six disabled switches and disabled Ring it. Live clock, software edges and the neighbouring tab in the panel crop differ.
+- **R10.23 Phone battery low** (2026-12-20, codex): Same gold low dot, 9%, charge reminder, six rows and buttons. Live date and time and antialiasing differ in Plasma.
 - **R10.11 The codes were different** (2026-12-20, codex): Chose the mismatch action for an incoming request. Nothing was paired, explanatory copy and Look again match. Native title controls and lighter software shadow.
 - **R10.13 Paired: choose what it may do** (2026-12-20, codex): All six supported choices start on, each with its explanation. Opting out turns the microphone switch off. Done applies supported choices in a backend test. Window controls and shadow are native.
 - **R10.5 Looking** (2026-12-20, codex): Pair a phone, three numbered lines, looking status and editable desk name match. Native frame, live wallpaper and lighter software shadow.
@@ -137,4 +138,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R5.7 Three or fewer** (2026-12-20, codex): Same newest-first Phone and Watch pair with 8 px between, matching words and actions. Live times say now, and software edges and shadows differ.
 - **R5.8 Four or more** (2026-12-20, codex): Four live notices folded to the same two cards plus 2 more and Show all. Clicking revealed all four. Live times and software text edges differ.
 - **R5.9 Replying in place** (2026-12-20, codex): Typed the sample into Plasma's Reply action. Same field, text and Send in place with no height jump. Blinking insertion point and software glyph edges differ.
-- **R5.10 With the control centre open** (2026-12-20, codex): The live reply popup is 340 wide, aligned to the 372 wide Control Centre with exactly 8 px between. Same top tiles and actions. The rest of the live panel shows its available controls below the illustrated tiles.
