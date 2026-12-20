@@ -8,7 +8,7 @@ from time import time
 from dbus_fast import BusType, Message, MessageType
 from dbus_fast.aio import MessageBus
 
-from .. import connections as net, paths, settings
+from .. import connections as net, paths, settings, wifi as wireless
 from ..controls import ControlError
 from ..portal import _call, require_unlocked
 from ..run import run
@@ -23,6 +23,7 @@ _attempted = set()
 _connected = set()
 _notices = {}
 _snapshot = None
+_portal_notice = None
 
 
 def bind(host):
@@ -300,9 +301,37 @@ async def _change(action, args):
     _save(data)
 
 
+async def _check_portal():
+    global _portal_notice
+    current = next((row["id"] for row in (_snapshot or {}).get("wifi", []) if row["active"]), None)
+    if not current or not await wireless.portal(_bus):
+        _portal_notice = None
+    elif not _portal_notice or _portal_notice[0] != current:
+        key = await _host.notice("networks", "Wi-Fi needs a sign-in", "Open the network’s page to go online.",
+                                 [{"id": "later", "title": "Not now"}, {"id": "signIn", "title": "Sign in"}])
+        _portal_notice = (current, key)
+
+
 async def act(action, args):
     async with _lock:
         try:
+            if action == "notice" and args.get("action") in ("later", "signIn"):
+                if not _portal_notice or _portal_notice[1] != args.get("id"):
+                    raise ControlError("This network has changed.")
+                if args["action"] == "later":
+                    return {"ok": True}
+                action, args = "signIn", {}
+            if action in ("hidden", "signIn", "editor"):
+                await require_unlocked(_host.bus)
+                if action == "editor" and not args:
+                    return wireless.editor()
+                if not _bus or not _bus.connected:
+                    raise ControlError("Wait for the desktop connection service to start.", 4)
+                if action == "hidden":
+                    return await wireless.hidden(_bus, args, _temporary())
+                if action == "signIn" and not args:
+                    return await wireless.sign_in(_bus)
+                raise ControlError("Choose a network in the Wi-Fi menu.")
             if action == "vpn" and not args:
                 return await asyncio.to_thread(vpn)
             await _change(action, args)
@@ -328,7 +357,7 @@ async def watch():
             _dirty.set()
         elif message.member == "PropertiesChanged" and len(message.body) == 3:
             keys = {"Connected", "Paired", "Powered", "Blocked", "ActiveAccessPoint", "ActiveConnections",
-                    "Ssid", "HwAddress", "Unsaved", "Flags", "Alias", "Ip4Config", "AddressData"}
+                    "Ssid", "HwAddress", "Unsaved", "Flags", "Alias", "Ip4Config", "AddressData", "Connectivity"}
             if keys.intersection(message.body[1]) or keys.intersection(message.body[2]):
                 _dirty.set()
 
@@ -353,6 +382,10 @@ async def watch():
                     await _refresh()
                 except (ControlError, OSError, ValueError, KeyError, TypeError):
                     continue
+                try:
+                    await _check_portal()
+                except (ControlError, OSError, ValueError):
+                    pass
             _host.Changed("networks")
     finally:
         _bus.disconnect()

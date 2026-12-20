@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "io.github.tanzir71.tigershell.network",
+    "Name": "Wi-Fi",
+    "Description": "Choose a Wi-Fi network.",
+    "Icon": "network-wireless",
+    "Version": "1.0",
+    "License": "GPL-3.0-or-later",
+    "Category": "Network"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

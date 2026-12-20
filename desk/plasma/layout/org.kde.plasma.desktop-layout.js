@@ -34,10 +34,10 @@
         bar.addWidget("org.kde.plasma.panelspacer");
         optional("xray");
 
+        bar.addWidget(prefix + "network");
         const tray = bar.addWidget("org.kde.plasma.systemtray");
         const trayContents = desktopById(tray.readConfig("SystrayContainmentId"));
-        const visible = ["org.kde.plasma.networkmanagement", "org.kde.plasma.bluetooth",
-                         "org.kde.plasma.battery"];
+        const visible = ["org.kde.plasma.bluetooth", "org.kde.plasma.battery"];
         const hidden = ["org.kde.plasma.volume", "org.kde.plasma.notifications",
                         "org.kde.plasma.clipboard", "org.kde.plasma.brightness",
                         "org.kde.plasma.devicenotifier", "org.kde.plasma.mediacontroller",
@@ -49,7 +49,7 @@
             // Hidden items must still load to serve clipboard and notice requests.
             showAllItems: false, extraItems: visible.concat(["org.kde.plasma.clipboard", "org.kde.plasma.notifications"]),
             shownItems: visible, hiddenItems: hidden,
-            knownItems: visible.concat(hidden), iconOrder: visible, manualIconOrder: true
+            knownItems: visible.concat(hidden, ["org.kde.plasma.networkmanagement"]), iconOrder: visible, manualIconOrder: true
         });
         optional("control");
         bar.addWidget(prefix + "clock");

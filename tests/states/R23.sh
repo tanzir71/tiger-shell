@@ -53,3 +53,50 @@ grab R23.3
 key Escape
 desk theme monsoon >/dev/null
 sleep 5
+
+# The disposable provider reports the centre of its bar slot. The time and
+# the number of system tray icons vary even on two consecutive test logins.
+state Wifi.4
+sleep .5
+wifi_x=$(grep -ah 'WIFI_BUTTON [0-9]' /tmp/plasma.log /tmp/repl.log 2>/dev/null | tail -1 | awk '{print $NF}')
+[[ $wifi_x =~ ^[0-9]+$ ]] && ((wifi_x > 850 && wifi_x < 1160)) || exit 1
+wifi_press() {
+    click "$((wifi_x + $1))" "$2"
+    away
+    sleep .4
+}
+wifi_press 0 17
+grab R23.4
+state Wifi.5
+sleep .4
+wifi_press -42 162
+grab R23.5
+DISPLAY=:99 xdotool type --delay 28 sample001
+wifi_press 82 191
+key Return
+sleep .4
+grab R23.6
+key End BackSpace 2 Return
+sleep .6
+state Wifi.7
+sleep 15
+grab R23.7
+wifi_press 128 191
+state Wifi.8
+sleep .5
+grab R23.8
+state Wifi.9
+sleep .5
+grab R23.9
+state Wifi.4
+sleep .4
+wifi_press 116 333
+grab R23.10
+key Escape
+sleep .4
+state Wifi.11
+sleep .4
+wifi_press -43 118
+sleep 2
+grab R23.11
+state Wifi.clear

@@ -1302,11 +1302,11 @@
      "summary": "Choose a network and type its password in the same list.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
+     "status": "doing",
      "note": "",
-     "started": "",
+     "started": "2026-12-20T20:51Z",
      "finished": "",
-     "by": ""
+     "by": "codex"
     },
     {
      "id": "M11-14",

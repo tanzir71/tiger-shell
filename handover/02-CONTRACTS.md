@@ -99,6 +99,8 @@ The KWin script `io.github.tanzir71.tigershell.arrange` registers `Tiger Shell A
 
 `networks.panel` opens Connections. `State("networks")` returns `wifi`, `devices`, `vpns`, `temporary`, `errors` and `text`. `Act("networks", action, args)` accepts `auto`, `spare` and `bluetooth` with `id` and boolean `enabled`, `connect` with `id` and the displayed `router`, and `selectVpn` with `id`. The state file `networks.json` remembers router addresses and preferences by connection UUID, and Bluetooth reconnect choices by adapter/device pair. Passwords and pairing keys stay with NetworkManager and BlueZ. A temporary live session keeps desk choices in memory.
 
+The bar joins visible networks through Plasma's Handler. For hidden Wi-Fi only, `Act("networks", "hidden", {name, password})` sends a user-restricted profile to NetworkManager over D-Bus and returns `active` and `device` object paths. No shell command, saved desk setting, reply or notice includes the password. `Act("networks", "editor", {})` opens Plasma's network editor for enterprise settings. `Act("networks", "signIn", {})` opens Browser in a new window only while NetworkManager reports a portal. The address comes from its configured connectivity check URI.
+
 ## The service, over D-Bus
 
 Interface `io.github.tanzir71.TigerShell.Desk`. Anything richer than a word is a JSON string, so QML stays simple.

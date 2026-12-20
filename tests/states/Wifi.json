@@ -1,0 +1,27 @@
+{
+  "Wifi.4": {"answers": {"State panel": {"testRows": [
+    {"name": "Home 5G", "active": true, "strength": 96},
+    {"name": "Tanzir’s phone hotspot", "saved": true, "strength": 86},
+    {"name": "Cafe Guest", "strength": 60},
+    {"name": "TP-Link_2291", "strength": 32},
+    {"name": "Airport Free", "strength": 48, "open": true}
+  ]}}},
+  "Wifi.5": {"answers": {"State panel": {"testRows": [
+    {"name": "Home 5G", "saved": true, "secured": false, "strength": 95},
+    {"name": "Cafe Guest", "strength": 84},
+    {"name": "TP-Link_2291", "strength": 31}
+  ]}}},
+  "Wifi.7": {"answers": {"State panel": {"testRows": [
+    {"name": "Home 5G", "saved": true, "secured": false, "strength": 95},
+    {"name": "Cafe Guest", "strength": 81}
+  ]}}},
+  "Wifi.8": {"answers": {"State panel": {"portal": true, "testRows": [
+    {"name": "Airport Free", "active": true, "open": true, "strength": 71},
+    {"name": "Home 5G", "saved": true, "absent": true}
+  ]}}},
+  "Wifi.9": {"answers": {"State panel": {"testRows": [], "off": true}}},
+  "Wifi.11": {"answers": {"State panel": {"testRows": [
+    {"name": "eduroam", "enterprise": true, "strength": 97}
+  ]}}},
+  "Wifi.clear": {}
+}

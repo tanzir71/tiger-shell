@@ -182,7 +182,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-10 The dock | Built | The dock groups windows, shows their names on hover and marks apps that need attention. |
 | M11-11 The control centre | Built | Control Centre names your connections, hides missing devices and keeps power controls in reach at large text sizes. |
 | M11-12 The clock | Built | Open the clock for the calendar and recent notices, or turn on Quiet for an hour, until morning or until you switch it off. |
-| M11-13 Wi-Fi | Planned |  |
+| M11-13 Wi-Fi | Building now |  |
 | M11-14 Battery, Bluetooth and sound | Planned |  |
 | M11-15 Notices | Planned |  |
 | M11-16 Alt Tab, keys and screens | Planned |  |
