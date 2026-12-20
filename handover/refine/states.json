@@ -3479,10 +3479,10 @@
    "title": "Work it out",
    "sheet": "The launcher: Five shortcuts, typed first",
    "note": "Sums, sizes and networks. Enter copies the answer.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The result, mask, broadcast, range and prefix sit in the compact panel with the same fonts and colours. Also verified Enter copied a conversion in Plasma.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z",
+   "at": "2026-12-20T18:24Z",
    "compared": "2026-12-20T18:23Z",
    "points": [
     1,
