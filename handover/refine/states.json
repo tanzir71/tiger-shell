@@ -934,10 +934,10 @@
    "title": "Its panel is open",
    "sheet": "The bar: The island",
    "note": "Stays #08080A. It never turns grey.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Open panel keeps its name, count and phone dot. Used #1d2126 as specified by the M11-09 brief where the picture says black.",
    "by": "codex",
-   "at": "2026-12-20T19:59Z",
+   "at": "2026-12-20T20:00Z",
    "compared": "2026-12-20T19:59Z",
    "points": [
     0,

@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**248 of 569 finished.** 287 to do, 34 built, not checked, 225 checked, 23 left out.
+**249 of 569 finished.** 287 to do, 33 built, not checked, 226 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
 | M11-08 The bar | 36 of 36 | - | - |
-| M11-09 The island, the clipboard and workspaces | 4 of 17 | R1.33-36, R4.10-15, R22.20-21, F38 | - |
+| M11-09 The island, the clipboard and workspaces | 5 of 17 | R1.34-36, R4.10-15, R22.20-21, F38 | - |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
@@ -90,6 +90,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.30 Clips here** (2026-12-20, codex): Three clips, mono count and blue dot on a paired reachable phone fixture. Live background.
 - **R1.31 Just copied** (2026-12-20, codex): Check, Copied and truncated mono preview for 1.5 seconds. Actual local text from Klipper.
 - **R1.32 Long workspace name** (2026-12-20, codex): Workspace name elides at the 140 px bound. Three live clips and a slightly different long name.
+- **R1.33 Its panel is open** (2026-12-20, codex): Open panel keeps its name, count and phone dot. Used #1d2126 as specified by the M11-09 brief where the picture says black.
 - **R1.27 Stick pulled out** (2026-12-20, codex): Red stick out warning with return hint. Native tray spacing.
 - **R1.28 Installed on a computer** (2026-12-20, codex): No stick chip for installed system. Actual wallpaper through panel.
 - **R1.37 Rest** (2026-12-20, codex): X-ray rests on dark fill. Live adjoining tray and wallpaper.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.24 Nearly full** (2026-12-20, codex): Amber storage warning with 3.1 GB left and tip. Tray neighbours vary.
 - **R1.25 Leave no trace** (2026-12-20, codex): No trace eye and nothing kept hint. Native adjacent X-ray visible.
 - **R1.26 Touch nothing** (2026-12-20, codex): Touch nothing fingerprint and drives stay closed hint, adjacent X-ray visible.
-- **R18.12 An empty folder** (2026-12-20, codex): Folder is empty sits centered on the dark pane, plain Places with no Recent or Remote. Native Dolphin supplies the dimmer words without an illustration and the real folder path stays in the title for X-ray.
