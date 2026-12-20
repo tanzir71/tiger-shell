@@ -34,6 +34,7 @@ PLUGINS = {"input": "mousepad", "clipboard": "clipboard", "files": "share",
            "notices": "sendnotifications", "microphone": "tigervoice", "ring": "findmyphone",
            "commands": "runcommand"}
 _SETTINGS = ("clipboard", "files", "notices", "commands", "microphone", "input")
+_NOTICES = {"send": "kdeconnect_sendnotifications", "receive": "kdeconnect_notifications"}
 
 
 def bind(host):
@@ -109,13 +110,20 @@ async def _device(key, providers):
              if enabled and online and (label in names or ident in names)]
     battery, charging = None, False
     permissions = {}
+    directions = []
     if paired:
         supported = props.get("supportedPlugins", [])
         choices = {name: "kdeconnect_" + plugin for name, plugin in PLUGINS.items()
-                   if "kdeconnect_" + plugin in supported}
+                   if name != "notices" and "kdeconnect_" + plugin in supported}
+        directions = [key for key, plugin in _NOTICES.items() if plugin in supported]
+        choices.update({key: _NOTICES[key] for key in directions})
         values = await asyncio.gather(*(_call(path, DEVICE, "isPluginEnabled", "s", [plugin])
                                         for plugin in choices.values()), return_exceptions=True)
-        permissions = {name: value for name, value in zip(choices, values) if type(value) is bool}
+        enabled = dict(zip(choices, values))
+        permissions = {name: value for name, value in enabled.items() if type(value) is bool and name in PLUGINS}
+        if directions and all(type(enabled[key]) is bool for key in directions):
+            # Off must mean no notices in either direction.
+            permissions["notices"] = any(enabled[key] for key in directions)
     if online and paired:
         with suppress(ControlError):
             info = await _properties(path + "/battery", DEVICE + ".battery")
@@ -124,7 +132,8 @@ async def _device(key, providers):
                 battery, charging = charge, info.get("isCharging", False)
     return {"id": key, "name": _label(props.get("name", "")) or "Phone", "type": props["type"],
             "paired": paired, "reachable": online, "links": links, "battery": battery, "charging": charging,
-            "permissions": permissions, "request": pending, "code": code if _CODE.fullmatch(code) else ""}
+            "permissions": permissions, "noticeDirections": directions,
+            "request": pending, "code": code if _CODE.fullmatch(code) else ""}
 
 
 def _remembered():
@@ -247,12 +256,14 @@ async def _permission(data, args):
             or type(enabled) is not bool):
         raise ControlError("That setting is unavailable for this phone.")
     path = _path(phone["id"])
-    plugin = "kdeconnect_" + PLUGINS[name]
-    await _call(path, DEVICE, "setPluginEnabled", "sb", [plugin, enabled])
-    if name == "microphone" and not enabled and "speech" in _host.areas.modules:
-        _host.areas.modules["speech"].revoke(phone["id"])
-    if await _call(path, DEVICE, "isPluginEnabled", "s", [plugin]) is not enabled:
-        raise ControlError("KDE Connect could not save that setting.", 1)
+    plugins = ([_NOTICES[key] for key in phone["noticeDirections"]] if name == "notices"
+               else ["kdeconnect_" + PLUGINS[name]])
+    for plugin in plugins:
+        await _call(path, DEVICE, "setPluginEnabled", "sb", [plugin, enabled])
+        if name == "microphone" and not enabled and "speech" in _host.areas.modules:
+            _host.areas.modules["speech"].revoke(phone["id"])
+        if await _call(path, DEVICE, "isPluginEnabled", "s", [plugin]) is not enabled:
+            raise ControlError("KDE Connect could not save that setting.", 1)
     return "Saved"
 
 
@@ -266,7 +277,7 @@ async def _finish(data, args):
         raise ControlError("The available switches changed. Check them and press Done again.")
     for enabled in (False, True):
         for name in _SETTINGS:
-            if choices.get(name) is enabled and device["permissions"][name] is not enabled:
+            if choices.get(name) is enabled and (name == "notices" or device["permissions"][name] is not enabled):
                 await require_unlocked(_host.bus)
                 await _permission(data, {"id": device["id"], "name": name, "enabled": enabled})
     return "Saved"

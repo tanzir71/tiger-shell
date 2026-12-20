@@ -38,9 +38,11 @@ Kit.Window {
         ["microphone", "microphone", "Be my microphone", "For SayDraft and recordings"],
         ["clipboard", "arrows-clockwise", "Share what I copy", "Both ways"],
         ["files", "folder", "Files", "Send and receive files"],
-        ["notices", "bell", "Notices", "Show desk notices on the phone"],
+        ["notices", "bell", "Notices", noticeDetail],
         ["commands", "device-mobile", "Quick commands", "Lock, arrange, ring and more"]
     ]
+    readonly property string noticeDetail: current.noticeDirections?.length === 1
+        ? (current.noticeDirections[0] === "send" ? "From the desk" : "From the phone") : "Both ways"
     function link(d) {
         if (!d.reachable) return "Offline"
         return d.links.length === 2 ? "Wi-Fi and Bluetooth" :

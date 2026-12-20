@@ -218,6 +218,28 @@ def test_outgoing_match_waits_for_peer_and_mismatch_cancels(monkeypatch):
     phone._call.assert_awaited_once_with(phone._path("one"), phone.DEVICE, "cancelPairing")
 
 
+def test_notice_switch_turns_off_both_supported_directions(monkeypatch):
+    monkeypatch.setattr(phone, "_properties", AsyncMock(return_value={
+        "type": "phone", "isPaired": True,
+        "supportedPlugins": ["kdeconnect_sendnotifications", "kdeconnect_notifications"]}))
+    monkeypatch.setattr(phone, "_call", AsyncMock(side_effect=[False, True, None, False, None, False]))
+    device = asyncio.run(phone._device("one", {}))
+    assert device["permissions"]["notices"] is True
+    assert device["noticeDirections"] == ["send", "receive"]
+    asyncio.run(phone._permission({"devices": [device]}, {"id": "one", "name": "notices", "enabled": False}))
+    assert [c.args[-1] for c in phone._call.await_args_list if c.args[2] == "setPluginEnabled"] == [
+        ["kdeconnect_sendnotifications", False], ["kdeconnect_notifications", False]]
+
+
+def test_rename_checks_what_kde_connect_can_announce(monkeypatch):
+    monkeypatch.setattr(phone, "_call", AsyncMock())
+    for invalid in ("", "a" * 33, "one\ntwo", "desk,pc"):
+        with pytest.raises(ControlError):
+            asyncio.run(phone._rename(invalid))
+    asyncio.run(phone._rename("  Home desk  "))
+    phone._call.assert_awaited_once_with(phone.ROOT, phone.DAEMON, "setAnnouncedName", "s", ["Home desk"])
+
+
 def test_quick_commands_exclude_admin_and_unknown_keys(desk):
     desk.controls.entries["power.lock"]["admin"] = True
     assert "lock" not in commands._menu()

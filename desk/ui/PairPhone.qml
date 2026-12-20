@@ -36,7 +36,7 @@ Item {
         ["microphone", "microphone", "Be my microphone", "For SayDraft and recordings"],
         ["clipboard", "copy", "Share what I copy", "Both ways"],
         ["files", "folder", "Send and receive files", "Into Downloads"],
-        ["notices", "bell", "Notices", "Both ways"],
+        ["notices", "bell", "Notices", host.noticeDetail],
         ["commands", "lightning", "Quick commands", "Lock, arrange, ring"]
     ]
 
