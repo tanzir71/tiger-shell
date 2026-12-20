@@ -9466,10 +9466,10 @@
    "title": "Pressed again",
    "sheet": "Windows and other people’s apps: Arranging windows: Super and Enter. Shown small, 10 px gaps at real size",
    "note": "Every window goes back to where it was.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Second press restored all three overlapping windows to exactly the recorded positions and sizes. Also verified maximize mode 3 and the original half tile on both outputs. The diagram leaves out native titles and dock.",
    "by": "codex",
-   "at": "2026-12-20T22:21Z",
+   "at": "2026-12-20T22:23Z",
    "compared": "2026-12-20T22:22Z",
    "points": [
     3,
