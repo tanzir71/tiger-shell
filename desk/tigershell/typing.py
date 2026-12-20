@@ -75,21 +75,23 @@ class Typing:
             raise ControlError("The clipboard changed. Try again.", 1)
         return saved
 
-    async def send(self, text: str, terminal=False):
+    async def send(self, text: str, terminal=False, *, expected=None):
         if not text or "\0" in text:
             raise ControlError("Supply some text without null characters.")
         if self.lock.locked():
             raise ControlError("Another paste is finishing. Try again in a moment.", 1)
         async with self.lock:
             try:
-                return await self._paste(text, terminal)
+                return await self._paste(text, terminal, expected)
             except (DBusError, OSError, TimeoutError) as error:
                 raise ControlError("Paste failed. Check the Plasma session and clipboard permissions.", 4) from error
 
-    async def _paste(self, text, terminal):
+    async def _paste(self, text, terminal, expected=None):
         keyboard = self.keyboard
         await require_unlocked(keyboard.bus)
         target = front.state()
+        if expected is not None and target.get("window") != expected:
+            raise ControlError("The intended window is no longer in front.", 1)
         if not target["pid"] or not target["resourceClass"]:
             raise ControlError("Focus a window first. Check that the Tiger Shell window script is enabled.", 4)
         terminal = terminal or target["resourceClass"].casefold() in TERMINALS

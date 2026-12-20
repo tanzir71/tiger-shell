@@ -1,10 +1,11 @@
-- {keys: Ctrl+R, title: Search command history}
-- {keys: Ctrl+U, title: Clear back to the start}
-- {keys: Alt+F, title: Move forward a word}
-- {keys: Ctrl+C, title: Interrupt the current command}
+- {keys: Ctrl+R, title: Search history}
+- {keys: Ctrl+U, title: Clear the line}
+- {keys: Alt+F, title: Jump a word}
+- {keys: Ctrl+C, title: Stop it}
+- {keys: Ctrl+Shift+T, title: New tab}
+- {keys: Tab, title: Finish the word}
 - {keys: Ctrl+Shift+C, title: Copy selected text}
 - {keys: Ctrl+Shift+V, title: Paste into Terminal}
-- {keys: Ctrl+Shift+T, title: Open a tab}
 - {keys: Ctrl+Shift+F, title: Find text in the output}
 - {keys: Ctrl+L, title: Clear the screen}
 - {keys: Ctrl+A, title: Go to the start of the line}

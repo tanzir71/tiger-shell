@@ -170,7 +170,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 
 | Item | State | Note |
 |---|---|---|
-| M11-01 Shortcut presses the keys | Planned |  |
+| M11-01 Shortcut presses the keys | Building now |  |
 | M11-02 Shortcut's own window | Planned |  |
 | M11-03 The full sheet, with every command | Planned |  |
 | M11-04 The launcher | Planned |  |

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick as Quick
 import QtQml as Qml
 import QtQuick.Layouts
 import QtQuick.Controls.Basic as C
@@ -365,7 +366,7 @@ Kit.Window {
         lastSelection = selected?.id || ""
     }
     property string lastSelection: ""
-    Shortcut {
+    Quick.Shortcut {
         sequence: "Escape"
         enabled: root.visible
         onActivated: {
@@ -382,7 +383,7 @@ Kit.Window {
             else root.hide()
         }
     }
-    Shortcut {
+    Quick.Shortcut {
         sequence: "Ctrl+F"
         enabled: root.visible
         onActivated: {

@@ -29,7 +29,7 @@ def leaving(tmp_path, monkeypatch):
     monkeypatch.setattr(leave, "_host", None)
     monkeypatch.setattr(leave, "monotonic", lambda: clock.now)
     monkeypatch.setattr(leave, "_perform", AsyncMock())
-    monkeypatch.setattr(leave, "_focus", AsyncMock())
+    monkeypatch.setattr(leave.front, "focus", AsyncMock())
     monkeypatch.setattr(leave, "require_unlocked", AsyncMock())
     monkeypatch.setattr(leave.front, "state", lambda: {"recent": []})
     monkeypatch.setattr(phone, "_outgoing", {})
@@ -136,7 +136,7 @@ def test_session_objections_expire_without_forcing(leaving, monkeypatch):
     asyncio.run(leave.act("eject", {}))
     assert leave.state()["drive"] == "Backup"
     asyncio.run(leave.act("show", {"token": leave.state()["token"]}))
-    leave._focus.assert_awaited_once_with("one")
+    leave.front.focus.assert_awaited_once_with(leave._host.bus, "one")
     leave._perform.assert_not_awaited()
     asyncio.run(leave.act("logout", {}))
     recent[0].update(modal=True)
@@ -306,7 +306,8 @@ def test_kglobalaccel_actions():
         assert not action.getboolean("Hidden", fallback=False)
         for key in action["X-KDE-Shortcuts"].split(";"):
             assert wanted[key] == [entry.name, "_launch"]
-        assert action["Exec"] == "desk ui toggle " + entry.stem.split(".")[-1]
+        name = entry.stem.split(".")[-1]
+        assert action["Exec"] == "desk ui toggle " + ("shortcut" if name == "cheats" else name)
 
 
 def test_admin_action_prompts():
@@ -334,6 +335,97 @@ def test_admin_action_prompts():
             if name == "login":
                 assert values["argv1"].title() in message
         assert not choices and prefix in ids
+
+
+def test_shortcut_migration(monkeypatch, tmp_path):
+    from tigershell import shortcuts
+
+    monkeypatch.setattr(shortcuts, "SAVED", tmp_path / "plasma-shortcuts.json")
+    monkeypatch.setattr(shortcuts, "PREFERENCES", tmp_path / "shortcuts.json")
+    original = [{"action": ["app", "test", "app", "Test"], "key": 42, "had": True}]
+    shortcuts.PREFERENCES.write_text(json.dumps(original))
+    assert shortcuts.preferences() == {}
+    shortcuts.PREFERENCES.write_text('{"line":{"place":"right"}}')
+    assert shortcuts._saved() == original
+    assert shortcuts.preferences()["line"]["place"] == "right"
+
+
+def test_key_order_and_release(monkeypatch):
+    from tigershell import portal
+    from tigershell.areas import cheats
+
+    for app in cheats._NAMES:
+        for row in cheats._keys(app):
+            assert portal.chords(row["keys"])
+    with pytest.raises(ControlError):
+        portal.chords("Ctrl+A, unknown")
+    keys = portal.Keyboard(None)
+    keys.session = "test"
+    sent = []
+
+    async def capture(*args):
+        sent.append(tuple(args[-1][-2:]))
+
+    monkeypatch.setattr(portal, "_call", capture)
+    asyncio.run(keys.press("Ctrl+Shift+T, F2"))
+    assert sent == [(0xffe3, 1), (0xffe1, 1), (116, 1), (116, 0), (0xffe1, 0), (0xffe3, 0),
+                    (0xffbf, 1), (0xffbf, 0)]
+    sent.clear()
+    with pytest.raises(ControlError):
+        asyncio.run(keys.press("Ctrl+T", AsyncMock(side_effect=[None, ControlError("Changed")])))
+    assert sent == [(0xffe3, 1), (0xffe3, 0)]
+
+
+def test_shortcut_permission_and_target(monkeypatch, tmp_path):
+    from tigershell.areas import cheats, front
+    from tigershell import shortcuts
+
+    monkeypatch.setattr(shortcuts, "PREFERENCES", tmp_path / "shortcuts.json")
+    current = dict(resourceClass="org.kde.dolphin", window="one", title="Folder", pid=77)
+    monkeypatch.setattr(front, "state", lambda: current)
+    monkeypatch.setattr(front, "behind_panel", lambda: current)
+    keyboard = SimpleNamespace(session="test", start=AsyncMock(), press=AsyncMock())
+    monkeypatch.setattr(cheats, "_host", SimpleNamespace(bus=None, typing=SimpleNamespace(
+        lock=asyncio.Lock(), keyboard=keyboard)))
+    monkeypatch.setattr(cheats, "require_unlocked", AsyncMock())
+    row = next(row for row in asyncio.run(cheats.state())["keys"] if row["keys"] == "Ctrl+T")
+    args = {"id": row["id"], "target": "one"}
+    with pytest.raises(ControlError, match="Allow"):
+        asyncio.run(cheats.act("press", args))
+    asyncio.run(cheats.act("allow", {"target": "one"}))
+    for name in ("polkit-kde-authentication-agent-1", "kwalletd6", "ksshaskpass", "pinentry-qt", "keepassxc"):
+        current.update(resourceClass=name, title="Unlock database")
+        with pytest.raises(ControlError, match="password"):
+            asyncio.run(cheats.act("press", args))
+    current.update(resourceClass="org.kde.dolphin", window="two")
+    with pytest.raises(ControlError, match="in front"):
+        asyncio.run(cheats.act("press", args))
+    current.update(window="one")
+    cheats.require_unlocked.side_effect = ControlError("Locked")
+    with pytest.raises(ControlError, match="Locked"):
+        asyncio.run(cheats.act("press", args))
+    cheats.require_unlocked.side_effect = None
+    with pytest.raises(ControlError):
+        asyncio.run(cheats.act("press", dict(args, id="Ctrl+T")))
+    keyboard.press.assert_not_awaited()
+    asyncio.run(cheats.act("press", args))
+    assert keyboard.press.await_args.args[0] == "Ctrl+T"
+    keyboard.press.assert_awaited_once()
+
+
+def test_shortcut_settings_and_pictured_actions(monkeypatch, tmp_path):
+    from tigershell import shortcuts
+    from tigershell.states import States
+
+    monkeypatch.setattr(shortcuts, "PREFERENCES", tmp_path / "shortcuts.json")
+    for invalid in ('{"line":null}', '{"line":{"press":"yes"}}', '{"kate":[]}', '{'):
+        shortcuts.PREFERENCES.write_text(invalid)
+        with pytest.raises(ControlError):
+            shortcuts.preferences()
+    for action in ("press", "allow", "saveKey", "show"):
+        with pytest.raises(ValueError):
+            States.local("Act", ["cheats", action, "{}"], {"from": "desk"})
+    assert States.local("Act", ["cheats", "lists", "{}"], {"from": "desk"}) == "cheats"
 
 
 @pytest.mark.parametrize("session, before, after", [

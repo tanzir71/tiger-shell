@@ -6,7 +6,8 @@ from .controls import ControlError
 from .portal import _call
 
 FIRST = paths.CONFIG / "shortcuts-first-login"
-SAVED = paths.STATE / "shortcuts.json"
+SAVED = paths.STATE / "plasma-shortcuts.json"
+PREFERENCES = paths.STATE / "shortcuts.json"
 _MAP = paths.PLASMA / "config/shortcuts.json"
 _ACCEL = ("org.kde.kglobalaccel", "/kglobalaccel", "org.kde.KGlobalAccel")
 PORTABLE = ("launcher", "clips", "cheats", "control", "phone", "capture")
@@ -61,10 +62,42 @@ async def _assign(bus, action, keys):
     await _call(bus, *_ACCEL, "setForeignShortcutKeys", "asa(ai)", [action, [[key] for key in keys]])
 
 
+def preferences():
+    if not PREFERENCES.is_file():
+        return {}
+    if PREFERENCES.is_symlink() or PREFERENCES.stat().st_size > 1024 * 1024:
+        raise ControlError("Check the Shortcut settings file.", 1)
+    try:
+        data = json.loads(PREFERENCES.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise ControlError("Check the Shortcut settings file.", 1) from error
+    if isinstance(data, list):
+        # M5 stored the displaced Plasma bindings here. Keep them for setup --undo.
+        if SAVED.exists():
+            raise ControlError("There are two Plasma shortcut backups. Check them before changing keys.", 1)
+        _validate(data)
+        PREFERENCES.rename(SAVED)
+        return {}
+    if not isinstance(data, dict) or any(not isinstance(entry, dict) for entry in data.values()):
+        raise ControlError("Check the Shortcut settings file.", 1)
+    line = data.get("line", {})
+    if (any(key in line and type(line[key]) is not bool for key in ("show", "press"))
+            or line.get("place", "middle") not in ("left", "middle", "right")
+            or line.get("opens", "point") not in ("point", "key")
+            or line.get("wait", "normal") not in ("short", "normal", "long")):
+        raise ControlError("Check the line in Shortcut settings.", 1)
+    return data
+
+
 def _saved():
+    if not SAVED.exists():
+        preferences()
     if not SAVED.is_file():
         return []
-    rows = json.loads(SAVED.read_text(encoding="utf-8"))
+    return _validate(json.loads(SAVED.read_text(encoding="utf-8")))
+
+
+def _validate(rows):
     if not isinstance(rows, list):
         raise ControlError("Check the shortcut backup before changing keys.", 1)
     for row in rows:

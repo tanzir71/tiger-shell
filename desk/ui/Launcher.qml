@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick as Quick
 import QtQml as Qml
 import QtQuick.Controls.Basic as C
 import QtQuick.Layouts
@@ -89,7 +90,7 @@ Kit.Panel {
             if (root.visible && area === "find") root.search()
         }
     }
-    Shortcut {
+    Quick.Shortcut {
         sequence: "Escape"
         enabled: root.visible
         onActivated: {

@@ -7,7 +7,7 @@ set -euo pipefail
     exit 4
 }
 state=${XDG_DATA_HOME:-$HOME/.local/share}/tigershell
-[[ ! -e $state/panels.json && ! -e $state/shortcuts.json && ! -e $state/history.json ]] ||
+[[ ! -e $state/panels.json && ! -e $state/shortcuts.json && ! -e $state/plasma-shortcuts.json && ! -e $state/history.json ]] ||
     { echo 'Use a new account without saved panels, keys or history.' >&2; exit 4; }
 for service in org.kde.KWin org.kde.plasmashell org.kde.kglobalaccel io.github.tanzir71.TigerShell; do
     gdbus wait --session --timeout 60 "$service"
@@ -86,7 +86,7 @@ desk theme monsoon
 echo 'Theme applied'
 desk setup --undo
 trap - EXIT
-[[ $(panels) == "$before" && ! -e $state/panels.json && ! -e $state/shortcuts.json ]]
+[[ $(panels) == "$before" && ! -e $state/panels.json && ! -e $state/plasma-shortcuts.json ]]
 echo 'Original panel locations and ordered widget lists restored'
 [[ $(look) == "$original" && ! -e $state/appearance.json ]]
 echo 'Original colours, frames, terminal profile, lock screen and wallpaper restored'

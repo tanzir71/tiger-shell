@@ -12,6 +12,12 @@ QtObject {
     readonly property Speak speak: Speak {}
     readonly property Toolbox toolbox: Toolbox {}
     readonly property Cheats cheats: Cheats {}
+    readonly property DeskUI.Shortcut shortcut: DeskUI.Shortcut {
+        fullVisible: host.cheats.visible
+        onFullSheet: host.cheats.toggle()
+        onEdit: (sheet, row) => host.shortcutSettings.edit(sheet, row)
+    }
+    readonly property ShortcutSettings shortcutSettings: ShortcutSettings {}
     readonly property Phone phone: Phone {}
     readonly property Arrivals arrivals: Arrivals {}
     readonly property Watch watch: Watch {}
@@ -39,7 +45,12 @@ QtObject {
     property Qml.Connections signalsFromDesk: Qml.Connections {
         target: desk
         function onShowWindow(name) {
-            if (name === "leave") host.leave.present()
+            if (name === "shortcut") host.shortcut.openByKey()
+            else if (name.startsWith("shortcut.point:")) {
+                const xy = name.split(":")[1].split(",")
+                host.shortcut.point(Number(xy[0]), Number(xy[1]))
+            }
+            else if (name === "leave") host.leave.present()
             else if (name.startsWith("toolbox:")) host.toolbox.openLesson(name.slice(8))
             else if (name.startsWith("toolbox.")) host.toolbox.openSection(name.slice(8))
             else if (name === "phone.send") host.phone.chooseFiles()

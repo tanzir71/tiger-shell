@@ -113,8 +113,8 @@
     },
     {
      "slug": "cheat-sheet",
-     "title": "The cheat-sheet",
-     "summary": "Keys and commands for what you are typing.",
+     "title": "Shortcut",
+     "summary": "Press a shortcut in the app in front or look up a command in Terminal.",
      "item": "M5-03",
      "written": true
     },

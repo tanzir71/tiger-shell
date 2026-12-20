@@ -1,13 +1,11 @@
 """Check the work that belongs to this sign-in before asking Plasma to end it."""
 import asyncio
-from contextlib import suppress
 import math
 import os
 from pathlib import Path
 import re
-import tempfile
 from time import monotonic
-from uuid import UUID, uuid4
+from uuid import uuid4
 
 from dbus_fast import DBusError
 
@@ -169,30 +167,6 @@ def _ask(action, mode, **details):
     _host.ShowWindow("leave")
 
 
-async def _focus(key):
-    # Only a KWin-reported window id can be used here. The script has no app
-    # names, captions or other free text, and is unloaded on every exit.
-    try:
-        identity = UUID(key)
-    except ValueError:
-        raise ControlError("Choose the window in the dock.") from None
-    kwin = ("org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting")
-    plugin = "tigershell-focus-" + uuid4().hex
-    with tempfile.NamedTemporaryFile("w", suffix=".js", dir=paths.runtime()) as script:
-        script.write('const target = workspace.windowList().find(w => '
-                     'String(w.internalId).replace(/[{}]/g, "") === "' + str(identity) + '");\n'
-                     'if (target) { target.minimized = false; workspace.activeWindow = target; }\n')
-        script.flush()
-        try:
-            ident, = await _call(_host.bus, *kwin, "loadScript", "ss", [script.name, plugin])
-            if ident < 0:
-                raise ControlError("Choose the window in the dock.")
-            await _call(_host.bus, "org.kde.KWin", f"/Scripting/Script{ident}", "org.kde.kwin.Script", "run")
-        finally:
-            with suppress(ControlError, DBusError, TimeoutError, OSError):
-                await _call(_host.bus, *kwin, "unloadScript", "s", [plugin])
-
-
 async def _perform(action):
     if action in ("lock", "sleep"):
         cmd = ["loginctl", "lock-session"] if action == "lock" else ["systemctl", "suspend"]
@@ -251,7 +225,7 @@ async def act(action, args):
             if action == "show":
                 await _unlocked()
                 try:
-                    await _focus(_request["window"])
+                    await front.focus(_host.bus, _request["window"])
                 except (OSError, TimeoutError, DBusError, EOFError) as error:
                     raise ControlError("Choose the window in the dock.") from error
             if mode == "battery" and _critical() is not None:

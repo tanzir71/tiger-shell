@@ -1,16 +1,20 @@
 """App shortcuts and offline command examples. Never read a command's arguments."""
 import asyncio
 from functools import lru_cache
+import json
 import os
+from pathlib import Path
 import re
 import stat
-from uuid import uuid4
+from urllib.parse import urlsplit
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
+from dbus_fast import DBusError
 import yaml
 
-from .. import paths, settings
+from .. import paths, settings, shortcuts
 from ..controls import ControlError
-from ..portal import require_unlocked
+from ..portal import Keyboard, chords, require_unlocked
 from ..run import launch, run
 from . import front
 
@@ -22,11 +26,13 @@ _MINE = paths.STATE / "mine.yaml"
 _CACHE = paths.SHARE / "tldr"
 _host = None
 _lock = asyncio.Lock()
+_keyboard = None
 
 
 def bind(host):
-    global _host
+    global _host, _keyboard
     _host = host
+    _keyboard = Keyboard(host.bus)
 
 
 @lru_cache(maxsize=9)
@@ -65,12 +71,200 @@ def _context():
     key = window.get("resourceClass", "").casefold().removesuffix(".desktop")
     name = _ALIASES.get(key, key.split(".")[-1])
     name = _ALIASES.get(name, name)
-    app = name if name in _NAMES else "desk"
+    app = name if name in _NAMES else key if key and key != "line" and key in shortcuts.preferences() else "desk"
     return app, _word() if app == "konsole" else "", window.get("pid", 0)
 
 
 def _valid(value, length):
     return isinstance(value, str) and 0 < len(value) <= length and value.isprintable() and value.strip() != ""
+
+
+def _private(window):
+    name = window.get("resourceClass", "").casefold()
+    title = window.get("title", "").casefold()
+    return (any(part in name for part in ("polkit", "kwallet", "ksshaskpass", "pinentry", "kscreenlocker"))
+            or ("keepassxc" in name and (window.get("modal") or title.strip() in ("", "keepassxc")
+                or any(t in title for t in ("unlock", "locked", "password", "open database", "credentials")))))
+
+
+def _rows(app, data):
+    custom = data.get(app, {})
+    if not isinstance(custom, dict):
+        raise ControlError("Check the app in Shortcut settings.")
+    source = custom.get("keys", _keys(app) if app in _NAMES else [])
+    if not isinstance(source, list) or len(source) > 100:
+        raise ControlError("Check the list in Shortcut settings.")
+    rows = []
+    for row in source:
+        field = _validate(row)
+        identity = uuid5(NAMESPACE_URL, json.dumps([app, field, row[field], row["title"]])).hex
+        rows.append({**row, "id": identity, "app": app})
+    return rows
+
+
+def _validate(row):
+    if not isinstance(row, dict) or not _valid(row.get("title"), 120):
+        raise ControlError("Give the shortcut a short name.")
+    fields = set(row) & {"keys", "text", "open"}
+    if len(fields) != 1 or set(row) - fields - {"title", "more"} or type(row.get("more", False)) is not bool:
+        raise ControlError("Choose one thing for the shortcut to do.")
+    field = fields.pop()
+    if not _valid(row[field], 120 if field == "keys" else 2048):
+        raise ControlError("Check the shortcut value.")
+    if field == "keys":
+        chords(row[field])
+    elif field == "open":
+        url = urlsplit(row[field])
+        if not (url.scheme in ("https", "http") and url.hostname or Path(row[field]).is_absolute()):
+            raise ControlError("Choose a file or enter a full web address.")
+    return field
+
+
+def _names(data):
+    return {**_NAMES, **{app: value.get("name", app) for app, value in data.items()
+                         if app != "line" and app not in _NAMES and isinstance(value, dict)}}
+
+
+def _lists(data):
+    names = _names(data)
+    return [{"app": key, "name": names[key], "enabled": data.get(key, {}).get("enabled", True),
+             "keys": _rows(key, data)} for key in dict.fromkeys(["dolphin", "konsole", *names])]
+
+
+def _apps(recent):
+    from ..find import _desktop_files
+    choices = {}
+    for w in recent:
+        if not w.get("panel") and not w.get("desktop") and not _private(w):
+            key = w["resourceClass"].casefold().removesuffix(".desktop")
+            if key and key not in ("tiger shell", "io.github.tanzir71.tigershell.ui", "plasmashell"):
+                choices[key] = key.split(".")[-1].capitalize()
+    running = set(choices)
+    for entry in sorted(_desktop_files(), key=lambda e: e.title.casefold()):
+        choices[entry.id[4:].casefold()] = entry.title
+    result = []
+    for key, title in choices.items():
+        short = _ALIASES.get(key, key.split(".")[-1])
+        app = short if short in _NAMES else key
+        if re.fullmatch(r"[a-z0-9_][a-z0-9_.-]{0,126}", app):
+            result.append(dict(app=app, name=_NAMES.get(app, title), running=key in running,
+                               count=len(_keys(app)) if app in _NAMES else 0))
+    return result
+
+
+def _check(target):
+    window = front.state()
+    if _private(window):
+        raise ControlError("Not while a password is being typed.", 3)
+    if not target or window.get("window") != target or window.get("panel"):
+        raise ControlError("That window is no longer in front. Nothing was pressed.", 1)
+
+
+async def _press(args):
+    target = args.get("target")
+
+    async def check():
+        await require_unlocked(_host.bus)
+        _check(target)
+
+    async with _lock:
+        await check()
+        data = shortcuts.preferences()
+        if data.get("line", {}).get("press") is not True:
+            raise ControlError("Allow Shortcut to press keys first.", 3)
+        app, _, _ = _context()
+        if data.get(app, {}).get("enabled") is False:
+            raise ControlError("Shortcut is off for this app.")
+        row = next((r for key in {app, "desk"} for r in _rows(key, data)
+                    if r["id"] == args.get("id")), None)
+        if not row:
+            raise ControlError("Choose a shortcut in the current list.")
+        if data.get(row["app"], {}).get("enabled") is False:
+            raise ControlError("Shortcut is off for this list.")
+        if "text" in row:
+            await _host.typing.send(row["text"], app == "konsole", expected=target)
+        elif "open" in row:
+            value = row["open"]
+            if Path(value).is_absolute():
+                file = Path(value)
+                if not file.is_file() or file.suffix.casefold() == ".desktop" or os.access(file, os.X_OK):
+                    raise ControlError("Choose a document that still exists.")
+                value = file.as_uri()
+            await check()
+            result = await asyncio.to_thread(launch, ["xdg-open", value])
+            if not result.ok:
+                raise ControlError(result.message, result.code)
+        else:
+            async with _host.typing.lock:
+                await check()
+                keyboard = _host.typing.keyboard if _host.typing.keyboard.session else _keyboard
+                await keyboard.start(keyboard_only=True)
+                await check()
+                await keyboard.press(row["keys"], check)
+        # Some combinations (such as New window) intentionally change focus.
+        return {"ok": True, "message": "Pressed", "title": row["title"], "keys": row.get("keys", ""),
+                "changed": front.state().get("window") != target}
+
+
+def _preference(action, args):
+    data = shortcuts.preferences()
+    if action == "allow":
+        _check(args.get("target"))
+        data.setdefault("line", {})["press"] = True
+    elif action == "place":
+        if args.get("value") not in ("left", "middle", "right"):
+            raise ControlError("Choose where the line goes.")
+        data.setdefault("line", {})["place"] = args["value"]
+    elif action == "line":
+        key, value = args.get("key"), args.get("value")
+        allowed = {"place": ("left", "middle", "right"), "opens": ("point", "key"),
+                   "wait": ("short", "normal", "long"), "show": (True, False), "press": (True, False)}
+        if not isinstance(key, str) or key not in allowed or value not in allowed[key] or type(value) != type(allowed[key][0]):
+            raise ControlError("Choose a line setting.")
+        data.setdefault("line", {})[key] = value
+    else:
+        app = args.get("app")
+        if not isinstance(app, str) or app == "line" or not re.fullmatch(r"[a-z0-9_][a-z0-9_.-]{0,126}", app):
+            raise ControlError("Choose an app from Shortcut.")
+        rows = _rows(app, data)
+        chosen = next((r for r in rows if r["id"] == args.get("id")), None)
+        if action == "restore":
+            data.pop(app, None)
+        elif action == "enable" and type(args.get("value")) is bool:
+            data.setdefault(app, {})["enabled"] = args["value"]
+        else:
+            if not chosen and (action != "saveKey" or args.get("id")):
+                raise ControlError("That shortcut has changed. Choose again.")
+            if action == "saveKey":
+                row = args.get("row")
+                _validate(row)
+                index = rows.index(chosen) if chosen else 0
+                if chosen:
+                    rows.remove(chosen)
+                rows.insert(index, row)
+                if app not in _NAMES:
+                    if not _valid(args.get("name"), 90):
+                        raise ControlError("Choose an app to add.")
+                    data.setdefault(app, {})["name"] = args["name"]
+            else:
+                rows.remove(chosen)
+                if action == "move":
+                    rows.insert(0 if chosen.get("more") else len(rows), {**chosen, "more": not chosen.get("more")})
+                elif action == "order":
+                    index = args.get("index")
+                    if type(index) is not int or not 0 <= index <= len(rows):
+                        raise ControlError("Choose a position in this list.")
+                    rows.insert(index, {**chosen, "more": False})
+                elif action != "deleteKey":
+                    raise ControlError("Choose a shortcut to change.")
+            data.setdefault(app, {})["keys"] = [{k: v for k, v in row.items() if k not in ("app", "id")} for row in rows]
+            keys = _rows(app, data)
+            if len({k["id"] for k in keys}) != len(keys):
+                raise ControlError("This shortcut is already in the list.")
+    if len(json.dumps(data, ensure_ascii=False, indent=2).encode()) >= 1024 * 1024:
+        raise ControlError("Remove a shortcut before adding another.")
+    settings.write_private(shortcuts.PREFERENCES, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    return {"ok": True, "message": "Saved"}
 
 
 def _examples(word, source):
@@ -107,14 +301,24 @@ def _page(word):
 async def state():
     try:
         app, word, pid = _context()
+        window = front.state()
+        data = shortcuts.preferences()
+        raw = window.get("resourceClass", "").split(".")[-1][:40]
+        unknown = app == "desk" and raw.casefold() not in ("", "plasmashell", "desktop", "ui", "tiger shell")
         rows, message = [], ""
         if word:
             try:
                 rows = await asyncio.to_thread(_page, word)
             except ControlError as error:
                 message = str(error)
-        return {"app": app, "name": _NAMES[app], "word": word, "target": pid,
-                "keys": _keys(app), "examples": rows, "message": message}
+        return {"app": app, "name": _names(data).get(app, app), "word": word, "target": pid,
+                "enabled": data.get(app, {}).get("enabled", True),
+                "className": window.get("resourceClass", "").casefold().removesuffix(".desktop"),
+                "keys": _rows(app, data), "examples": rows, "message": message,
+                "deskKeys": _rows("desk", data), "line": data.get("line", {}),
+                "window": window.get("window", ""), "private": _private(window),
+                "unknown": raw[:1].upper() + raw[1:] if unknown else "",
+                "fullScreen": bool(window.get("fullScreen"))}
     except (ValueError, OSError, yaml.YAMLError) as error:
         raise ControlError("Check the installed shortcuts and command list.", 4) from error
 
@@ -160,10 +364,27 @@ def _personal(action, args):
 
 
 async def act(action, args):
-    if action not in ("mine", "add", "remove", "manual", "put"):
-        raise ControlError("Choose an action from the cheat-sheet.")
+    edits = ("allow", "place", "move", "deleteKey", "saveKey", "order", "enable", "restore", "line")
+    if action not in (*edits, "mine", "add", "remove", "manual", "put", "press", "show", "lists", "apps"):
+        raise ControlError("Choose an action from Shortcut.")
     try:
+        if action == "press":
+            return await _press(args)
         await require_unlocked(_host.bus)
+        if action == "lists":
+            data = shortcuts.preferences()
+            return {"ok": True, "lists": _lists(data), "line": data.get("line", {})}
+        if action == "apps":
+            return {"ok": True, "apps": await asyncio.to_thread(_apps, front.state()["recent"])}
+        if action in edits:
+            async with _lock:
+                return _preference(action, args)
+        if action == "show":
+            key = args.get("target")
+            if not key or not any(w.get("window") == key and not _private(w) for w in front.state()["recent"]):
+                raise ControlError("Choose the app in the dock.")
+            await front.focus(_host.bus, key)
+            return {"ok": True, "message": "Shown"}
         if action in ("mine", "add", "remove"):
             async with _lock:
                 return await asyncio.to_thread(_personal, action, args)
@@ -185,14 +406,16 @@ async def act(action, args):
             row = rows[i] if type(i) is int and 0 <= i < len(rows) else None
         if (not row or row["line"] != args.get("line") or args.get("target") != pid
                 or (app, word, pid) != _context()):
-            raise ControlError("The selection changed. Reopen the cheat-sheet and choose again.")
+            raise ControlError("The selection changed. Reopen Shortcut and choose again.")
         from ..terminal import put
         if app == "konsole":
             await front.return_to(pid)
         # A non-terminal app gets its own new prompt, never a background tab.
         return await asyncio.to_thread(put, row["line"], pid or -1)
+    except (DBusError, TimeoutError) as error:
+        raise ControlError("Check keyboard access in Plasma and try again.", 4) from error
     except (ValueError, OSError, yaml.YAMLError) as error:
-        raise ControlError("Check mine.yaml and the cheat-sheet files.", 1) from error
+        raise ControlError("Check mine.yaml and the Shortcut files.", 1) from error
 
 
 async def watch():
@@ -220,3 +443,5 @@ async def watch():
     finally:
         observer.stop()
         await asyncio.to_thread(observer.join)
+        if _keyboard:
+            await _keyboard.close()

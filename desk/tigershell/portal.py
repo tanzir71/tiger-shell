@@ -2,6 +2,7 @@
 import asyncio
 from contextlib import suppress
 import os
+import re
 import sys
 from uuid import uuid4
 
@@ -17,6 +18,31 @@ CLIPBOARD = "org.freedesktop.portal.Clipboard"
 STORE = "org.freedesktop.impl.portal.PermissionStore"
 APPS = ("io.github.tanzir71.tigershell", "org.kde.kdeconnect.daemon")
 TOKEN = paths.STATE / "keyboard.token"
+_MODIFIERS = {"Ctrl": 0xffe3, "Alt": 0xffe9, "Shift": 0xffe1, "Meta": 0xffeb, "Super": 0xffeb}
+_KEYS = {"Left": 0xff51, "Up": 0xff52, "Right": 0xff53, "Down": 0xff54, "Home": 0xff50,
+         "End": 0xff57, "Enter": 0xff0d, "Return": 0xff0d, "Space": 32, "Tab": 0xff09,
+         "Backspace": 0xff08, "Del": 0xffff, "Delete": 0xffff, "Print": 0xff61, "Esc": 0xff1b,
+         "PgUp": 0xff55, "PgDown": 0xff56, "Insert": 0xff63,
+         **{f"F{n}": 0xffbd + n for n in range(1, 25)}}
+
+
+def chords(sequence):
+    """Validate the entire one- or two-step shortcut before pressing anything."""
+    if not isinstance(sequence, str) or sequence.count(",") > 1:
+        raise ControlError("Choose a shortcut with one or two steps.")
+    steps = []
+    for part in sequence.split(","):
+        *mods, key = part.strip().split("+")
+        symbol = _KEYS.get(key)
+        if re.fullmatch(r"[a-zA-Z0-9./;='\[\]\\\x60-]", key):
+            symbol = ord(key.lower())
+        if not symbol or any(m not in _MODIFIERS for m in mods):
+            raise ControlError("This shortcut contains an unknown key.")
+        modifiers = [_MODIFIERS[m] for m in mods]
+        if len(set(modifiers)) != len(modifiers):
+            raise ControlError("Use each modifier once.")
+        steps.append([*modifiers, symbol])
+    return steps
 
 
 async def _call(bus, destination, path, interface, member, signature="", body=None):
@@ -100,14 +126,16 @@ class Keyboard(Requests):
         self.revision = 0
         self.changed = asyncio.Event()
 
-    async def start(self):
+    async def start(self, *, keyboard_only=False):
         if self.session:
             return
-        info = await self.bus.introspect(DESKTOP, ROOT)
-        obj = self.bus.get_proxy_object(DESKTOP, ROOT, info)
-        if not any(i.name == CLIPBOARD for i in info.interfaces):
-            raise ControlError("This desktop cannot restore the clipboard. Update the KDE portal.", 4)
-        clipboard = obj.get_interface(CLIPBOARD)
+        token = paths.STATE / "shortcut-keyboard.token" if keyboard_only else TOKEN
+        if not keyboard_only:
+            info = await self.bus.introspect(DESKTOP, ROOT)
+            obj = self.bus.get_proxy_object(DESKTOP, ROOT, info)
+            if not any(i.name == CLIPBOARD for i in info.interfaces):
+                raise ControlError("This desktop cannot restore the clipboard. Update the KDE portal.", 4)
+            clipboard = obj.get_interface(CLIPBOARD)
         session = await self._request("CreateSession", "a{sv}", [], {
             "session_handle_token": Variant("s", "desk_" + uuid4().hex)
         })
@@ -118,17 +146,22 @@ class Keyboard(Requests):
             self._session_proxy = proxy.get_interface("org.freedesktop.portal.Session")
             self._session_proxy.on_closed(self._closed)
             options = {"types": Variant("u", 1), "persist_mode": Variant("u", 2)}
-            if TOKEN.is_file():
-                options["restore_token"] = Variant("s", TOKEN.read_text(encoding="utf-8").strip())
+            if token.is_file():
+                options["restore_token"] = Variant("s", token.read_text(encoding="utf-8").strip())
             await self._request("SelectDevices", "oa{sv}", [self.session], options)
-            await clipboard.call_request_clipboard(self.session, {})
+            if not keyboard_only:
+                await clipboard.call_request_clipboard(self.session, {})
             result = await self._request("Start", "osa{sv}", [self.session, ""], {})
-            if result.get("devices") != 1 or not result.get("clipboard_enabled"):
+            if keyboard_only and result.get("devices") != 1:
+                raise ControlError("Allow keyboard access to press a shortcut.", 3)
+            if not keyboard_only and (result.get("devices") != 1 or not result.get("clipboard_enabled")):
                 raise ControlError("Allow keyboard and clipboard access to paste finished words.", 3)
             if result.get("restore_token"):
-                settings.write_private(TOKEN, result["restore_token"])
+                settings.write_private(token, result["restore_token"])
             else:
-                TOKEN.unlink(missing_ok=True)
+                token.unlink(missing_ok=True)
+            if keyboard_only:
+                return
             self.clipboard = clipboard
             clipboard.on_selection_transfer(self._transfer)
             clipboard.on_selection_owner_changed(self._owner)
@@ -156,18 +189,31 @@ class Keyboard(Requests):
         await asyncio.gather(*self._transfers, return_exceptions=True)
 
     async def paste(self, terminal):
-        pressed = []
+        await self.press("Ctrl+Shift+V" if terminal else "Ctrl+V")
+
+    async def press(self, sequence, check=None):
+        session = self.session
+        if not session:
+            raise ControlError("Keyboard access ended. Choose the shortcut again.", 4)
+
         async def key(symbol, state):
             await _call(self.bus, DESKTOP, ROOT, REMOTE, "NotifyKeyboardKeysym",
-                        "oa{sv}iu", [self.session, {}, symbol, state])
-        try:
-            for symbol in ([0xffe3, 0xffe1, 0x76] if terminal else [0xffe3, 0x76]):
-                pressed.append(symbol)
-                await key(symbol, 1)
-        finally:
-            for symbol in reversed(pressed):
-                with suppress(ControlError, OSError, TimeoutError):
-                    await key(symbol, 0)
+                        "oa{sv}iu", [session, {}, symbol, state])
+
+        for index, step in enumerate(chords(sequence)):
+            if index:
+                await asyncio.sleep(.03)
+            pressed = []
+            try:
+                for symbol in step:
+                    if check:
+                        await check()
+                    pressed.append(symbol)
+                    await key(symbol, 1)
+            finally:
+                for symbol in reversed(pressed):
+                    with suppress(DBusError, ControlError, OSError, TimeoutError):
+                        await key(symbol, 0)
 
     def _owner(self, session, options):
         if session != self.session:

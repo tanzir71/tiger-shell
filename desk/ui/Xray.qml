@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick as Quick
 import QtQml as Qml
 import QtQuick.Layouts
 import QtQuick.Controls.Basic as C
@@ -77,7 +78,7 @@ Kit.Panel {
             if (area === "xray" || (root.visible && area === "front")) root.refresh()
         }
     }
-    Shortcut {
+    Quick.Shortcut {
         enabled: root.visible
         sequence: "Escape"
         onActivated: {

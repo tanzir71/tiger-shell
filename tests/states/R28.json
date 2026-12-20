@@ -1,0 +1,117 @@
+{
+ "shared": {
+  "theme": "monsoon",
+  "text": 100,
+  "answers": {
+   "State cheats": {
+    "from": "desk"
+   },
+   "State front": {
+    "window": "test"
+   },
+   "Act cheats lists": {
+    "from": "desk"
+   }
+  }
+ },
+ "R28.1": {},
+ "R28.2": {},
+ "R28.3": {},
+ "R28.4": {},
+ "R28.5": {},
+ "R28.6": {},
+ "R28.7": {
+  "window": "shortcut",
+  "reset": "shortcut.atPointer = false; shortcut.openPanel(false, false)"
+ },
+ "R28.8": {
+  "window": "shortcut",
+  "reset": "shortcut.atPointer = false; shortcut.openPanel(false, false)",
+  "open": "shortcut.tick = shortcut.top[1].id"
+ },
+ "R28.9": {
+  "window": "shortcut",
+  "reset": "shortcut.atPointer = false; shortcut.openPanel(false, false)",
+  "open": "shortcut.expanded = true"
+ },
+ "R28.10": {
+  "window": "shortcut",
+  "reset": "shortcut.atPointer = false; shortcut.openPanel(true, false)"
+ },
+ "R28.11": {
+  "window": "shortcut",
+  "reset": "shortcut.atPointer = false; shortcut.openPanel(false, false)",
+  "answers": {
+   "State cheats": {
+    "from": "desk",
+    "change": {
+     "app": "konsole",
+     "word": "ls",
+     "examples": [
+      {},
+      {},
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  }
+ },
+ "R28.12": {
+  "window": "shortcut",
+  "reset": "shortcut.atPointer = false; shortcut.openPanel(false, false)",
+  "open": "shortcut.deskTab = true"
+ },
+ "R28.13": {
+  "window": "shortcut",
+  "reset": "shortcut.atPointer = false; shortcut.openPanel(false, false)",
+  "answers": {
+   "State cheats": {
+    "from": "desk",
+    "change": {
+     "app": "desk",
+     "unknown": "Ghidra"
+    }
+   }
+  }
+ },
+ "R28.14": {
+  "window": "shortcut",
+  "reset": "shortcut.atPointer = false; shortcut.openPanel(false, false)",
+  "open": "shortcut.choose(shortcut.top[1])"
+ },
+ "R28.15": {
+  "window": "shortcut",
+  "reset": "shortcut.atPointer = false; shortcut.openPanel(false, false)",
+  "open": "shortcut.notice = 'changed'"
+ },
+ "R28.16": {
+  "window": "shortcut",
+  "reset": "shortcut.atPointer = false; shortcut.openPanel(false, false)",
+  "answers": {
+   "State cheats": {
+    "from": "desk",
+    "change": {
+     "private": true
+    }
+   }
+  }
+ },
+ "R28.17": {},
+ "R28.18": {},
+ "R28.19": {
+  "window": "shortcut",
+  "reset": "shortcut.point(150, 300)"
+ },
+ "R28.27": {
+  "window": "shortcut",
+  "reset": "shortcut.atPointer = false; shortcut.openPanel(false, false)",
+  "theme": "padma"
+ },
+ "R28.28": {
+  "window": "shortcut",
+  "reset": "shortcut.atPointer = false; shortcut.openPanel(false, false)",
+  "theme": "jonaki"
+ }
+}

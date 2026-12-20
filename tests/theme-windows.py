@@ -299,7 +299,7 @@ def states(sheet, out, only):
             desk(Request("Act", ("look", "textSize", encode({"id": text})), 3))
             look = (theme, text)
             wait(3)
-        for other in (*WINDOWS, "asking", "leave"):
+        for other in (*WINDOWS, "asking", "leave", "shortcut", "shortcutSettings"):
             script(f"{other}.hide()")
         for _, made in galleries.values():
             made.hide()

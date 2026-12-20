@@ -1158,11 +1158,11 @@
      "summary": "Press a tile and the keys go to the app in front.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
+     "status": "doing",
      "note": "",
-     "started": "",
+     "started": "2026-12-20T16:57Z",
      "finished": "",
-     "by": ""
+     "by": "codex"
     },
     {
      "id": "M11-02",

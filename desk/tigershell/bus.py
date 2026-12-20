@@ -3,7 +3,7 @@ import json
 
 from PySide6.QtCore import QObject, Property, Signal, Slot, SLOT, QProcess, QTimer, QUrl
 from PySide6.QtDBus import QDBusConnection, QDBusMessage, QDBusPendingCallWatcher, QDBusServiceWatcher
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QGuiApplication, QKeySequence
 
 from . import paths, settings
 from .cli import BUS, INTERFACE, OBJECT
@@ -113,6 +113,10 @@ class DeskBus(QObject):
                 self.notice.emit(data)
         except ValueError:
             pass
+
+    @Slot(int, int, result=str)
+    def keyName(self, key, modifiers):
+        return QKeySequence(key | modifiers).toString(QKeySequence.SequenceFormat.PortableText)
 
     @Slot(str)
     def copy(self, text):

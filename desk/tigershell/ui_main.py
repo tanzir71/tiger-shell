@@ -9,7 +9,7 @@ from . import paths
 def start(view="main.qml"):
     """Create the application and load every window. Returns the application and engine, or None."""
     from PySide6.QtCore import QUrl
-    from PySide6.QtGui import QGuiApplication, QImage, QPainter, QFontDatabase
+    from PySide6.QtGui import QGuiApplication, QIcon, QImage, QPainter, QFontDatabase
     from PySide6.QtQml import QQmlApplicationEngine
     from PySide6.QtQuick import QQuickImageProvider
     from PySide6.QtSvg import QSvgRenderer
@@ -22,6 +22,14 @@ def start(view="main.qml"):
             super().__init__(QQuickImageProvider.ImageType.Image)
 
         def requestImage(self, id, size, requestedSize):
+            if re.fullmatch(r"app/[A-Za-z0-9_.-]+", id):
+                name = id[4:]
+                image = QImage(str(paths.ICONS / "TigerShell/32x32/apps" / (name + ".png")))
+                if image.isNull():
+                    image = QIcon.fromTheme(name, QIcon.fromTheme("application-x-executable")).pixmap(32).toImage()
+                size.setWidth(image.width())
+                size.setHeight(image.height())
+                return image
             match = re.fullmatch(r"([a-z0-9-]+)/([0-9a-fA-F]{6})", id)
             if not match:
                 return QImage()

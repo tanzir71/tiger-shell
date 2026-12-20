@@ -1,16 +1,18 @@
-- {keys: Ctrl+L, title: Type a folder path}
-- {keys: F3, title: Split the window}
-- {keys: F4, title: Show Terminal here}
+- {keys: Ctrl+N, title: New window}
+- {keys: Ctrl+T, title: New tab}
+- {keys: F2, title: Rename}
+- {keys: F3, title: Split in two}
 - {keys: Ctrl+H, title: Show hidden files}
-- {keys: F2, title: Rename the selection}
-- {keys: Ctrl+Shift+N, title: Create a folder}
-- {keys: Ctrl+T, title: Open a tab}
+- {keys: Ctrl+F, title: Find in this folder}
+- {keys: Alt+Up, title: Up one folder}
+- {keys: Ctrl+L, title: Type a path}
+- {keys: Del, title: Move to bin}
+- {keys: F4, title: Terminal here}
+- {keys: Ctrl+Z, title: Undo}
+- {keys: Alt+Enter, title: Properties}
+- {keys: Ctrl+Shift+N, title: New folder}
 - {keys: Ctrl+W, title: Close this tab}
-- {keys: Ctrl+F, title: Search for files}
 - {keys: Ctrl+I, title: Filter names in this folder}
-- {keys: Alt+Up, title: Go up one folder}
 - {keys: Alt+Left, title: Go back}
 - {keys: Alt+Right, title: Go forward}
-- {keys: Alt+Enter, title: Show properties}
 - {keys: F11, title: Show the information panel}
-- {keys: Ctrl+Z, title: Undo the last file action}

@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Tiger Shell cheat-sheet
-Exec=desk ui toggle cheats
-Icon=preferences-desktop-keyboard
+Name=Shortcut
+Exec=desk ui toggle shortcut
+Icon=tiger-shortcut
 X-KDE-Shortcuts=Meta+/

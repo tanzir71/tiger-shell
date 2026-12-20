@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQml as Qml
-import QtQuick.Window as Windows
 import QtQuick.Controls.Basic as C
 import QtQuick.Layouts
 import org.kde.layershell 1.0 as LayerShell
@@ -10,17 +9,15 @@ import "kit" as Kit
 
 Kit.Panel {
     id: root
-    title: "Cheat-sheet"
+    title: "Shortcut"
     corner: 14
     edge: LayerShell.Window.AnchorBottom
     gap: 0
     LayerShell.Window.margins.bottom: 14
     LayerShell.Window.margins.right: 0
-    LayerShell.Window.activateOnShow: !hoverOpen
     width: Math.min(1000 * Kit.Theme.scale, screen.width - 24)
     height: Math.min(370 * Kit.Theme.scale, screen.height - 90)
     readonly property bool small: width < 735 * Kit.Theme.scale
-    property bool hoverOpen: false
     property bool mine: false
     property bool busy: false
     property bool adding: false
@@ -36,35 +33,6 @@ Kit.Panel {
     readonly property int keyPages: Math.max(1, Math.ceil(sheet.keys.length / perPage))
     readonly property var rows: mine ? saved : sheet.examples
 
-    // This separate surface never takes keyboard focus from the app underneath.
-    Windows.Window {
-        id: handle
-        transientParent: null
-        visible: !root.visible && !root.busy
-        flags: Qt.FramelessWindowHint | Qt.Tool | Qt.WindowDoesNotAcceptFocus
-        // A quiet grey bar 4 above the edge, as 1.1; the accent is kept for what is on.
-        color: "transparent"
-        width: 72
-        height: 3
-        LayerShell.Window.scope: "tiger-cheats-handle"
-        LayerShell.Window.anchors: LayerShell.Window.AnchorBottom
-        LayerShell.Window.margins.bottom: 4
-        LayerShell.Window.layer: LayerShell.Window.LayerTop
-        LayerShell.Window.exclusionZone: 0
-        LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
-        LayerShell.Window.activateOnShow: false
-        Rectangle {
-            anchors.fill: parent
-            radius: 1.5
-            color: Kit.Theme.textTertiary
-            HoverHandler {
-                onHoveredChanged: if (hovered && !root.visible && !root.busy) {
-                    root.hoverOpen = true
-                    root.show()
-                }
-            }
-        }
-    }
     function refresh() {
         const ticket = ++revision
         Kit.Theme.call("State", ["cheats"], function(data) {
@@ -145,7 +113,7 @@ Kit.Panel {
             ++revision
             ++personalRevision
             saved = []
-            adding = mine = hoverOpen = false
+            adding = mine = false
             nickname.clear()
             command.clear()
         }

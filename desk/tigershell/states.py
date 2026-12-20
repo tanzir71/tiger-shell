@@ -11,7 +11,7 @@ from pathlib import Path
 import sys
 
 # Areas whose answer is read from the desk's own files, so a state file can start from it and change a little.
-LOCAL = ("tools", "learn", "recipes")
+LOCAL = ("tools", "learn", "recipes", "cheats")
 UNAVAILABLE = {"ok": False, "message": "The desk service is unavailable."}
 
 
@@ -96,6 +96,8 @@ class States:
         if not (isinstance(answer, dict) and answer.get("from") == "desk"):
             return ""
         area = args[0] if method in ("State", "Act") and args else ""
+        if area == "cheats" and method == "Act" and (len(args) < 2 or args[1] != "lists"):
+            raise ValueError("Give Shortcut actions a test answer.")
         if area not in LOCAL:
             raise ValueError(f'"from": "desk" works for State and Act of {" and ".join(LOCAL)}, not {method} {area}')
         return area
@@ -114,6 +116,18 @@ class States:
         from .controls import ControlError
         module = __import__(f"tigershell.areas.{area}", fromlist=["state"])
         try:
+            if area == "cheats":
+                # The fixture picks an app. Only read the installed lists. Never
+                # press keys, touch settings or open anything from a pictured action.
+                change = value.get("change", {})
+                if method == "Act" and args[1] == "lists":
+                    return merge({"ok": True, "lists": module._lists({}), "line": {}}, change)
+                if method != "State":
+                    raise ValueError("Give Shortcut actions a test answer.")
+                app = change.get("app", "dolphin")
+                return merge(dict(app=app, name=module._NAMES[app], keys=module._rows(app, {}),
+                                  deskKeys=module._rows("desk", {}), examples=[], word="", private=False,
+                                  line={}, window="test"), change)
             if area == "recipes":
                 if method != "State":
                     raise ValueError("Give recipe actions a test answer.")

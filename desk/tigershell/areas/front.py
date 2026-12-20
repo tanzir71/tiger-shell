@@ -2,16 +2,30 @@
 import asyncio
 from collections import deque
 
+from contextlib import suppress
+import tempfile
+from uuid import UUID, uuid4
+
+from dbus_fast import DBusError
+
+from .. import paths
+from ..portal import _call
 from ..controls import ControlError
 
 _recent = deque(maxlen=10)
 _activation = asyncio.Event()
 _files = {}
+_host = None
 _PANELS = {"", "plasmashell", "org.kde.plasmashell", "tiger shell", "io.github.tanzir71.tigershell.ui"}
 
 
+def bind(host):
+    global _host
+    _host = host
+
+
 def behind_panel():
-    return next((w for w in _recent if w["resourceClass"].casefold() not in _PANELS), {})
+    return next((w for w in _recent if not w.get("panel") and w["resourceClass"].casefold() not in _PANELS), {})
 
 
 def for_commands():
@@ -29,6 +43,30 @@ def choose_file(path):
     if not window:
         raise ControlError("Open a window in Files and choose a file there.", 1)
     _files[window] = path
+
+
+async def focus(bus, key):
+    # Only a KWin-reported window id can be used here. The script has no app
+    # names, captions or other free text, and is unloaded on every exit.
+    try:
+        identity = UUID(key)
+    except ValueError:
+        raise ControlError("Choose the window in the dock.") from None
+    kwin = ("org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting")
+    plugin = "tigershell-focus-" + uuid4().hex
+    with tempfile.NamedTemporaryFile("w", suffix=".js", dir=paths.runtime()) as script:
+        script.write('const target = workspace.windowList().find(w => '
+                     'String(w.internalId).replace(/[{}]/g, "") === "' + str(identity) + '");\n'
+                     'if (target) { target.minimized = false; workspace.activeWindow = target; }\n')
+        script.flush()
+        try:
+            ident, = await _call(bus, *kwin, "loadScript", "ss", [script.name, plugin])
+            if ident < 0:
+                raise ControlError("Choose the window in the dock.")
+            await _call(bus, "org.kde.KWin", f"/Scripting/Script{ident}", "org.kde.kwin.Script", "run")
+        finally:
+            with suppress(ControlError, DBusError, TimeoutError, OSError):
+                await _call(bus, *kwin, "unloadScript", "s", [plugin])
 
 
 async def return_to(pid):
@@ -62,6 +100,12 @@ def state():
 
 
 def act(action, args):
+    if action == "point":
+        x, y = args.get("x"), args.get("y")
+        if any(type(v) is not int or not 0 <= v <= 65535 for v in (x, y)):
+            raise ControlError("Expected the pointer position on this screen.")
+        _host.ShowWindow(f"shortcut.point:{x},{y}")
+        return {"ok": True, "message": "Shown"}
     key = args.get("window", "")
     if not isinstance(key, str) or len(key) > 80:
         raise ControlError("Expected a window id.")
@@ -79,7 +123,7 @@ def act(action, args):
     window = {"resourceClass": name[:256], "title": title[:512], "pid": pid}
     if key:
         window.update(window=key, desktop=args.get("desktop") is True, panel=args.get("panel") is True)
-        for flag in ("modal", "unresponsive"):
+        for flag in ("modal", "unresponsive", "fullScreen"):
             if args.get(flag) is True:
                 window[flag] = True
     if not _recent or window != _recent[0]:

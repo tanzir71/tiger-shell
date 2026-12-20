@@ -1,12 +1,12 @@
 - {keys: Meta+Space, title: Open the launcher}
-- {keys: Meta+Enter, title: Arrange or restore windows}
+- {keys: Meta+Enter, title: Arrange windows}
 - {keys: Meta+V, title: Find a clip}
-- {keys: Meta+A, title: Open Control centre}
+- {keys: Meta+A, title: Control centre}
+- {keys: Print, title: Capture}
+- {keys: Meta+L, title: Lock}
 - {keys: Meta+T, title: Open Terminal}
 - {keys: Meta+E, title: Open Files}
 - {keys: Meta+/, title: Show or hide this sheet}
 - {keys: Meta+P, title: Open the phone panel}
-- {keys: Print, title: Choose what to capture}
 - {keys: Meta+Left, title: Move the window to the left half}
 - {keys: Meta+Right, title: Move the window to the right half}
-- {keys: Meta+L, title: Lock the screen}

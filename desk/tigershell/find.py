@@ -13,7 +13,7 @@ import yaml
 from . import paths
 from .controls import ControlError, Controls
 
-KINDS = ("Recipe", "Tool", "App", "Setting", "Cheat-sheet", "Sheet", "File")
+KINDS = ("Recipe", "Tool", "App", "Setting", "Shortcut", "Sheet", "File")
 _ID = re.compile(r"[a-zA-Z0-9_.+-]+")
 _PLACES = (Path("/usr/share/applications"), Path("/usr/local/share/applications"),
            paths.STATE.parent / "applications", paths.SHARE / "apps")
@@ -60,7 +60,7 @@ class Entry:
         if self.path:
             actions.append({"id": "open", "title": "Open"})
         if self.window:
-            actions.append({"id": "window", "title": "Open Appearance"})
+            actions.append({"id": "window", "title": "Open Shortcut" if self.window in ("shortcut", "cheats") else "Open Appearance"})
         if self.command:
             actions.append({"id": "put", "title": "Put in Terminal"})
         if self.kind == "Tool":
@@ -129,6 +129,8 @@ def _notes():
 
 
 def _catalogue():
+    yield Entry("desk:shortcut", "App", "Shortcut", "Keys for the app in front", "keyboard",
+                "cheat sheet hotkeys", window="shortcut")
     from .areas.tools import catalogue
     tools, jobs = catalogue()
     topics = {job["id"]: job["title"] + " " + job["question"] for job in jobs}
@@ -149,8 +151,8 @@ def _catalogue():
         for index, row in enumerate(yaml.safe_load(file.read_text(encoding="utf-8")) or []):
             if not isinstance(row, dict) or not row.get("title"):
                 continue
-            yield Entry(f"keys:{file.stem}:{index}", "Cheat-sheet", row["title"],
-                        clean(row.get("keys") or row.get("key") or file.stem), "keyboard", file.stem)
+            yield Entry(f"keys:{file.stem}:{index}", "Shortcut", row["title"],
+                        clean(row.get("keys") or row.get("key") or file.stem), "keyboard", file.stem, window="cheats")
 
 
 def _control(item, value=None):

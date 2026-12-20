@@ -95,6 +95,8 @@ async def act(action, args):
         _host.ShowWindow("toolbox:" + item.id.removeprefix("tool:"))
         return {"ok": True, "message": "Opened in Toolbox"}
     if choice == "window":
+        if item.window in ("cheats", "shortcut"):
+            await front.leave_launcher()
         return await _host.dispatch(Request("Toggle", (item.window,), 4))
     if choice == "put":
         await front.leave_launcher()
