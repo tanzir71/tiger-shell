@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T22:49Z",
+ "updated": "2026-12-20T23:20Z",
  "milestones": [
   {
    "id": "M0",
@@ -1381,10 +1381,10 @@
      "summary": "Photos, files, messages and notices from the phone, in one window.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Browse a paired phone’s files, photos, texts and notices, and keep selected copies in Downloads",
      "started": "2026-12-20T22:49Z",
-     "finished": "",
+     "finished": "2026-12-20T23:20Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T23:20Z",
+   "id": "M12-02",
+   "state": "done",
+   "text": "Browse a paired phone’s files, photos, texts and notices, and keep selected copies in Downloads",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T22:49Z",
    "id": "M12-01",
@@ -2228,13 +2235,6 @@
    "id": "M1-02",
    "state": "tested",
    "text": "Checked heading order, screenshots, links and narrow layouts across the feature sections.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:25Z",
-   "id": "M1-01",
-   "state": "tested",
-   "text": "The opening reached first contentful paint in 0.68 to 1.09 seconds on a simulated slow phone.",
    "by": "codex"
   }
  ]
