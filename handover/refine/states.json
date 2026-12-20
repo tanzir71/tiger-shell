@@ -12208,10 +12208,10 @@
    "title": "Caps Lock",
    "sheet": "Switching, keys and screens: Keys that change something: one pill, 8 under the island",
    "note": "Nothing on the desk. Only a password field mentions it, as in R5.17.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Caps Lock in full screen produced no popup or panel. Live Terminal background differs from film.",
    "by": "codex",
-   "at": "2026-12-20T22:04Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:07Z",
    "points": [
     0,
