@@ -176,7 +176,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-04 The launcher | Paused | Launcher and five prefix modes tested. The loop resolves all 60 configured intents and ten Bangla variants. F36 still lacks the specific hidden-page discovery retargeting. Operational scanner actions, direct clipboard send and earbud checks not claimed. |
 | M11-05 The window frame | Built | Window edges match the title bar in all four themes, and Close turns red under the pointer. |
 | M11-06 Files and Terminal | Built | Files opens with simpler Places, and Terminal marks finished tabs, shows errors and keeps recipe lines editable. |
-| M11-07 Other apps | Planned |  |
+| M11-07 Other apps | Building now |  |
 | M11-08 The bar | Planned |  |
 | M11-09 The island, the clipboard and workspaces | Planned |  |
 | M11-10 The dock | Planned |  |

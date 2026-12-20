@@ -71,6 +71,9 @@ rm -f -- /etc/sddm.conf.d/tiger-shell.conf
 if cmp -s /etc/firefox-esr/tiger-shell.js /usr/share/tigershell/plasma/config/tiger-shell.js; then
     rm -f -- /etc/firefox-esr/tiger-shell.js
 fi
+if [[ -f /usr/share/tigershell/plasma/config/browser-policy.sh ]]; then
+    sh /usr/share/tigershell/plasma/config/browser-policy.sh remove
+fi
 if cmp -s /etc/skel/.local/share/user-places.xbel /usr/share/tigershell/plasma/config/user-places.xbel; then
     rm -f -- /etc/skel/.local/share/user-places.xbel
 fi

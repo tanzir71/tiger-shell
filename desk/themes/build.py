@@ -276,6 +276,7 @@ GTK = {
     "window_bg_color": "surface.window", "window_fg_color": "text.primary",
     "view_bg_color": "surface.window", "view_fg_color": "text.primary",
     "headerbar_bg_color": "surface.sidebar", "headerbar_fg_color": "text.primary",
+    "tiger_entry_bg_color": "surface.raised",
     "popover_bg_color": "surface.menu", "popover_fg_color": "text.primary",
     "card_bg_color": "surface.raised", "card_fg_color": "text.primary",
     "accent_color": "accent.base", "accent_bg_color": "accent.base", "accent_fg_color": "accent.on",
@@ -827,6 +828,21 @@ def generate(theme, tokens, destination=None, frames=None):
     editor(out, name, colours)
     gtk = "\n".join(f"@define-color {k} {colours[v]};" for k, v in GTK.items())
     write(out / "gtk.css", gtk + """
+window.background {
+  background: @window_bg_color;
+  color: @window_fg_color;
+}
+.titlebar, .titlebar:backdrop, headerbar, headerbar:backdrop, notebook > header, toolbar, menubar {
+  background: @headerbar_bg_color;
+  color: @headerbar_fg_color;
+}
+entry, searchentry, textview, textview text {
+  background: @tiger_entry_bg_color;
+  color: @theme_text_color;
+}
+entry, searchentry {
+  border-radius: 6px;
+}
 menu, .context-menu, popover.menu > contents {
   background: @popover_bg_color;
   color: @popover_fg_color;

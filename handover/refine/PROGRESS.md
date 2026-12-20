@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**206 of 569 finished.** 342 to do, 21 built, not checked, 186 checked, 20 left out.
+**206 of 569 finished.** 340 to do, 23 built, not checked, 186 checked, 20 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-04 The launcher | 15 of 16 | - | F36 |
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
-| M11-07 Other apps | 0 of 2 | - | R18.18-19 |
+| M11-07 Other apps | 0 of 2 | R18.18-19 | - |
 | M11-08 The bar | 0 of 36 | - | R1.1-28, R1.37-44 |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |

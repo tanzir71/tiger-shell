@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    sh /usr/share/tigershell/plasma/config/browser-policy.sh install
+fi
+#DEBHELPER#

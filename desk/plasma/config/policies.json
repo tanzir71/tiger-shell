@@ -1,0 +1,10 @@
+{
+  "policies": {
+    "Preferences": {
+      "browser.tabs.inTitlebar": {"Value": 0, "Type": "number", "Status": "default"},
+      "browser.theme.native-theme": {"Value": true, "Status": "default"},
+      "widget.gtk.libadwaita-colors.enabled": {"Value": false, "Status": "default"},
+      "widget.use-xdg-desktop-portal.file-picker": {"Value": 1, "Type": "number", "Status": "default"}
+    }
+  }
+}

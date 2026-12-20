@@ -146,3 +146,44 @@ sleep 1
 framed R18.17 notes.py 24 20 808 384
 pkill -9 -x kate || true
 sleep 1
+
+# A fresh Kate window should have a document. Check the caller of the dialog
+# as well as its appearance so the native KDE fallback cannot mask a missing portal.
+dbus-monitor --session "type='method_call',interface='org.freedesktop.portal.FileChooser'" > /tmp/r18-portal.log 2>&1 &
+portal_monitor=$!
+kate -n >/tmp/r18-editor.log 2>&1 &
+editor=$!
+sleep 4
+place org.kde.kate 340 180 760 400
+grab kate-untitled
+for shortcut in ctrl+o ctrl+shift+s; do
+    key "$shortcut"
+    sleep 1.5
+    grab "kate-$shortcut"
+    key Escape
+    sleep .5
+done
+kill "$editor" 2>/dev/null || true
+printf '%s\n' '<!doctype html><meta charset="utf-8"><title>Maker’s downloads</title>' >/tmp/downloads.html
+firefox-esr --no-remote --new-instance --profile "$(mktemp -d)" file:///tmp/downloads.html >/tmp/r18-browser.log 2>&1 &
+browser=$!
+sleep 10
+place firefox-esr 340 180 760 400
+away
+sleep .5
+grab R18.18
+key ctrl+o
+sleep 1.5
+grab browser-open
+key Escape
+sleep .5
+key ctrl+s
+sleep 1.5
+place org.freedesktop.impl.portal.desktop.kde 340 180 760 362
+away
+grab R18.19
+key Escape
+kill "$portal_monitor" "$browser" 2>/dev/null || true
+for method in OpenFile SaveFile; do
+    [[ $(grep -c "member=$method" /tmp/r18-portal.log) -ge 2 ]] || echo "Missing portal request: $method"
+done

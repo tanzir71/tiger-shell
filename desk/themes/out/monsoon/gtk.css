@@ -14,6 +14,7 @@
 @define-color view_fg_color #eef3f8;
 @define-color headerbar_bg_color #151e28;
 @define-color headerbar_fg_color #eef3f8;
+@define-color tiger_entry_bg_color #1c2733;
 @define-color popover_bg_color #141c26;
 @define-color popover_fg_color #eef3f8;
 @define-color card_bg_color #1c2733;
@@ -25,6 +26,21 @@
 @define-color warning_color #f0c274;
 @define-color error_color #f08c84;
 @define-color destructive_color #f08c84;
+window.background {
+  background: @window_bg_color;
+  color: @window_fg_color;
+}
+.titlebar, .titlebar:backdrop, headerbar, headerbar:backdrop, notebook > header, toolbar, menubar {
+  background: @headerbar_bg_color;
+  color: @headerbar_fg_color;
+}
+entry, searchentry, textview, textview text {
+  background: @tiger_entry_bg_color;
+  color: @theme_text_color;
+}
+entry, searchentry {
+  border-radius: 6px;
+}
 menu, .context-menu, popover.menu > contents {
   background: @popover_bg_color;
   color: @popover_fg_color;

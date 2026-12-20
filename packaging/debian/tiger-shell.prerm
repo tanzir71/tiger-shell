@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+    sh /usr/share/tigershell/plasma/config/browser-policy.sh remove
+fi
+#DEBHELPER#

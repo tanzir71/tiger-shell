@@ -38,7 +38,8 @@ USER root
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
       python3-dbus-fast python3-yaml python3-tomlkit python3-watchdog python3-pyudev \
-      zsh konsole wl-clipboard xdg-desktop-portal-kde libkf6config-bin systemsettings kdialog \
+      zsh konsole wl-clipboard xdg-desktop-portal-kde qt6-xdgdesktopportal-platformtheme \
+      qt5-xdgdesktopportal-platformtheme libkf6config-bin systemsettings kdialog \
       appmenu-gtk3-module qml6-module-org-kde-plasma-workspace keepassxc fonts-noto-core kwin-style-aurorae \
       sddm kwin-wayland qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-templates \
       plymouth plymouth-label plymouth-themes gcc libc6-dev libpng-dev kscreen libkscreen-bin \

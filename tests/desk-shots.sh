@@ -33,6 +33,7 @@ if (( EUID == 0 )); then
         cp -r "$script" "/usr/share/kwin/scripts/io.github.tanzir71.tigershell.${script##*/}"
     done
     ln -s /src/desk /usr/share/tigershell
+    sh plasma/config/browser-policy.sh install
     ln -s /src/desk /usr/lib/tigershell
     for theme in themes/out/*; do
         install -Dm0644 "$theme"/*.colors -t /usr/share/color-schemes
