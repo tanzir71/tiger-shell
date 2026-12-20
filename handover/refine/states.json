@@ -10121,10 +10121,10 @@
    "title": "Phone",
    "sheet": "Small screens and large text: 1280 by 720, text at 150%",
    "note": "The left column becomes one strip. The switches are behind What it may do.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Verified 1216 by 628 at 150%, the horizontal strip, What it may do, Escape and remembering Photos on reopen. The brief requires the device title and transfer history, so the Phone caption and single transfer differ.",
    "by": "codex",
-   "at": "2026-12-20T23:19Z",
+   "at": "2026-12-20T23:20Z",
    "compared": "2026-12-20T23:19Z",
    "points": [
     10,
