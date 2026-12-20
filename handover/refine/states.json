@@ -8711,13 +8711,16 @@
    "title": "The list",
    "sheet": "Windows and other people’s apps: Files",
    "note": "Column names are 11 in text.tertiary, with no lines between them. Places has no Remote or Recent. Every device has a name. The chosen row is a fill: Breeze’s outline around it is gone.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared 6/7. Plain headers, filled row and no Remote or Recent at a fresh login. Solid exposes the container root with no display name. No physical labeled volumes here, and Dolphin keeps its native header type size.",
    "by": "codex",
-   "at": "2026-12-20T18:44Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T18:45Z",
+   "compared": "2026-12-20T18:44Z",
+   "points": [
+    6,
+    7
+   ],
+   "ours": "tests/parity/refine/R18/R18.10.jpg",
    "picture": "handover/design/refine/R18/R18.10.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8741,9 +8744,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:44Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:44Z",
+   "points": [
+    6,
+    7
+   ],
+   "ours": "tests/parity/refine/R18/R18.11.jpg",
    "picture": "handover/design/refine/R18/R18.11.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8767,9 +8773,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:44Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:44Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R18/R18.12.jpg",
    "picture": "handover/design/refine/R18/R18.12.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8793,9 +8802,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:44Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:44Z",
+   "points": [
+    4,
+    7
+   ],
+   "ours": "tests/parity/refine/R18/R18.13.jpg",
    "picture": "handover/design/refine/R18/R18.13.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8819,9 +8831,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:44Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:44Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R18/R18.14.jpg",
    "picture": "handover/design/refine/R18/R18.14.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8845,9 +8860,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:44Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:44Z",
+   "points": [
+    4,
+    4
+   ],
+   "ours": "tests/parity/refine/R18/R18.15.jpg",
    "picture": "handover/design/refine/R18/R18.15.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8871,9 +8889,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:44Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:44Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R18/R18.16.jpg",
    "picture": "handover/design/refine/R18/R18.16.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
