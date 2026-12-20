@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**192 of 569 finished.** 349 to do, 28 built, not checked, 175 checked, 17 left out.
+**193 of 569 finished.** 349 to do, 27 built, not checked, 176 checked, 17 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
 | M11-04 The launcher | 15 of 16 | - | F36 |
-| M11-05 The window frame | 2 of 9 | R18.3-9 | - |
+| M11-05 The window frame | 3 of 9 | R18.4-9 | - |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
 | M11-07 Other apps | 0 of 2 | - | R18.18-19 |
 | M11-08 The bar | 0 of 36 | - | R1.1-28, R1.37-44 |
@@ -82,6 +82,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R18.1 In front** (2026-12-20, codex): The real 372 wide Konsole has a 36 px title strip with 12 px medium text, rounded corners and evenly spaced buttons. Aurorae draws its own caption in one colour.
 - **R18.2 Behind** (2026-12-20, codex): Activating Dolphin muted the title and button ink only. The title fill and frame stayed the same. The unfocused cursor belongs to Konsole.
+- **R18.3 A button under the pointer** (2026-12-20, codex): Both colour samples agree. Hover on the middle 28 by 24 tile gives the rounded hover fill and full ink. Same single-colour Konsole caption.
 - **R6.1 Just opened** (2026-12-20, codex): Two session items, matching icon tiles and rows, three chips and five prefix links at 880 by 288. Recipe and date vary with use. Checked that opening a recipe populates Carry on.
 - **R6.3 No match** (2026-12-20, codex): All three colour points agree. Same near spelling, three rows, app icons, Enter hint and footer. The local index has two firmware matches.
 - **R6.6 Still getting ready** (2026-12-20, codex): Same 880 by 154 short window, clock, one-second delay, search field and footer. Tool count is unavailable until the index has loaded.
@@ -119,4 +120,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.4 At the left, or the right** (2026-12-20, codex): The line starts 12 pixels from the left and opens the panel on that side. Also checked the right anchor. Live wallpaper and dock behind.
 - **R28.6 Full screen** (2026-12-20, codex): No line, dock or bar over full-screen Files. The background is the live app. Super plus slash still opened the panel there.
 - **R28.7 Files** (2026-12-20, codex): Six 164 by 46 tiles on the 528 wide panel. Same labels, mono keys, Files tab, desk tab, All 12 and pencil. All eight colour checks pass. Transparent outside the panel in the window grab.
-- **R28.8 A tile was pressed** (2026-12-20, codex): Same six tiles, with the check and green Ctrl T on New tab. All eight colours pass. Verified the transient tick after a real click too.
