@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**354 of 569 finished.** 189 to do, 26 built, not checked, 322 checked, 32 left out.
+**355 of 569 finished.** 189 to do, 25 built, not checked, 323 checked, 32 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
 | M11-15 Notices | 23 of 23 | - | - |
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
-| M11-17 Arranging windows | 3 of 8 | R18.23-27 | - |
+| M11-17 Arranging windows | 4 of 8 | R18.24-27 | - |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
@@ -98,6 +98,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R18.20 One** (2026-12-20, codex): Padma, single window fills the work area with its title intact. KWin frame 10,46 1420 by 844. Full desktop saved because the 300 by 176 reference is a diagram. Live captions and panel differ.
 - **R18.21 Two** (2026-12-20, codex): Equal Padma halves, both 705 by 844. KWin reports x 10 and 725 with 10 px between. Diagram omits the native titles.
 - **R18.22 Three** (2026-12-20, codex): Newest app got the entire left half. Right column has two 705 by 417 frames with a 10 gap. Real bar and window titles appear in the full desktop view.
+- **R18.23 Four** (2026-12-20, codex): Four matching quarters in Padma. Frames 705 by 417 with 10 px gaps. Actual KWin decorations and bar shown beside the diagram.
 - **R25.18 Padma** (2026-12-20, codex): Light Padma menu, four icons, titles, corners and selected second tile match. Software thumbnails use app icons and shadow is lighter.
 - **R25.19 Neel** (2026-12-20, codex): Neel two-tile switcher, accent, names and 398 by 176 size match. Icons stand in for the software previews.
 - **R25.1 Five windows** (2026-12-20, codex): Five recent titles and icons, 968 by 176 menu and second selection match. Releasing Alt focused Practice site. Software thumbnails show application icons.
@@ -134,4 +135,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R27.19 Headphones are here** (2026-12-20, codex): Same headphones, battery and output text, no buttons and both colours. Only software edges differ. Audio route was simulated.
 - **R27.20 Nothing is left to save to** (2026-12-20, codex): Same stop glyph, unsaved file with size and two buttons. All four samples pass. Software edges and shadow differ. Simulated capacity failure, no disk filled.
 - **R5.18 Remove a file** (2026-12-20, codex): Same 412 by 68 frame, 392 by 48 row, trash icon, question, Move then Keep with red and normal ink. Two colour samples land on letters, whose software edges differ.
-- **R5.19 Forget a phone** (2026-12-20, codex): Same row and corners, phone glyph, question and two buttons. Surface samples match and the two points across button text differ at software glyph edges.
