@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**294 of 569 finished.** 253 to do, 22 built, not checked, 270 checked, 24 left out.
+**295 of 569 finished.** 253 to do, 21 built, not checked, 271 checked, 24 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-09 The island, the clipboard and workspaces | 17 of 17 | - | - |
 | M11-10 The dock | 19 of 19 | - | - |
 | M11-11 The control centre | 12 of 12 | - | - |
-| M11-12 The clock | 2 of 3 | R23.3 | - |
+| M11-12 The clock | 3 of 3 | - | - |
 | M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
 | M11-14 Battery, Bluetooth and sound | 0 of 6 | - | R23.12-17 |
 | M11-15 Notices | 0 of 23 | - | R5.1-11, R5.18-23, R27.15-20 |
@@ -89,6 +89,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R23.1 The month, and what you missed** (2026-12-20, codex): The Monday grid, arrows, two app icons, labels and Clear agree. Today is the 20th on this desktop, one day later than the reference. Six local notices also showed four newest first and all six on Show all.
 - **R23.2 Nothing missed, and quiet** (2026-12-20, codex): The empty message, crossed bell, switch and an hour from the live clock agree. Checked Inhibited over D-Bus, next morning was 08:00, indefinite stayed on until cleared. The selected day follows the date.
+- **R23.3 Padma** (2026-12-20, codex): Padma, same grid, empty history and Quiet off in their places. The blue-green day highlight moved to the live 20th. Plasma rounds the frame by a pixel.
 - **R4.1 A laptop with everything** (2026-12-20, codex): 372 wide with two named connections, four tiles, two named cards and both sliders. All twelve colour samples agree. Plasma rounds the top inset up a pixel.
 - **R4.2 A desktop or virtual machine** (2026-12-20, codex): Only Wired, VPN, local storage and volume above Shut down. Seven colours agree and the desktop uses 72 GB of 1.1 TB. One pixel of frame rounding.
 - **R4.3 A Wi-Fi card is listening** (2026-12-20, codex): Same single amber warning, USB label, Back to normal button and muted mic. The idle Bluetooth status reads Not connected per the brief. Text edges differ on the software renderer.
@@ -126,4 +127,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.33 Its panel is open** (2026-12-20, codex): Open panel keeps its name, count and phone dot. Used #1d2126 as specified by the M11-09 brief where the picture says black.
 - **R1.34 Padma** (2026-12-20, codex): Black island, pale words and cyan phone dot on Padma. Two actual clips.
 - **R1.35 Keyboard focus** (2026-12-20, codex): Tab reached the island on the native panel. Blue 2 px line inside the bottom edge. Live wallpaper.
-- **R1.36 No clipboard service** (2026-12-20, codex): Clips off beside the workspace with no spinner. Simulated missing clipboard, native bar height.
