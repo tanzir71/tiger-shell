@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**217 of 569 finished.** 304 to do, 48 built, not checked, 195 checked, 22 left out.
+**218 of 569 finished.** 304 to do, 47 built, not checked, 196 checked, 22 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
-| M11-08 The bar | 9 of 36 | R1.10-28, R1.37-44 | - |
+| M11-08 The bar | 10 of 36 | R1.11-28, R1.37-44 | - |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
@@ -94,6 +94,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.7 Joining** (2026-12-20, codex): Joining fan in grey. Native tray and tip, simulated status.
 - **R1.8 No internet** (2026-12-20, codex): Amber wireless warning for no internet. Plasma places the tip.
 - **R1.9 Wi-Fi off** (2026-12-20, codex): Slashed muted wireless off icon. Native tip placement, test item.
+- **R1.10 Wired** (2026-12-20, codex): Wired monitor replaces wireless. Simulated tray item with native spacing.
 - **R18.12 An empty folder** (2026-12-20, codex): Folder is empty sits centered on the dark pane, plain Places with no Recent or Remote. Native Dolphin supplies the dimmer words without an illustration and the real folder path stays in the title for X-ray.
 - **R18.14 As the administrator** (2026-12-20, codex): Amber root before the grey directory, blue command, matching 20 px lines and cursor in a real isolated administrator shell. whoami confirmed root, so output has fewer lines. Native caption remains.
 - **R18.15 A command that did not work** (2026-12-20, codex): All four colour points match. A missing demo command returned red 127, the full grey Super / hint and a new prompt after a blank line. The test uses an invented name and Konsole's own title.
@@ -124,4 +125,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R9.9 How it opens** (2026-12-20, codex): Super and slash caps over the bright line. The dock is visible underneath on this desktop. Checked hover in keyboard mode and a real Terminal invocation.
 - **R9.10 With the dock under it** (2026-12-20, codex): The bottom of the full sheet is eight pixels above the dock. It shows the real footer and the wider desk list. Running app indicators depend on the session.
 - **F34 No page? Show what we know** (2026-12-20, codex): Typed exifprobe by itself in a real Konsole session on the offline desktop. The page was absent. Shortcut showed the reviewed file example and both explanations without running it. Full manual was unavailable for that uninstalled program.
-- **R28.20 One app** (2026-12-20, codex): Same 800 by 520 window, Files list, groups, active Rename row and footer. Totals reflect the installed lists, including previously supplied extra keys. KWin draws its own frame.
