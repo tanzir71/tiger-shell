@@ -13886,10 +13886,10 @@
    "title": "Mouse buttons",
    "sheet": "Shortcut: Settings: a window of its own, called Shortcut",
    "note": "Off until you switch it on. Uses Plasma’s own button settings, so it is the same in every app.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same three button rows, Back assigned, two untouched choices and the instruction below. Nine colours pass. A test Back press highlighted its row in the live editor.",
    "by": "codex",
-   "at": "2026-12-20T17:49Z",
+   "at": "2026-12-20T17:52Z",
    "compared": "2026-12-20T17:52Z",
    "points": [
     9,
