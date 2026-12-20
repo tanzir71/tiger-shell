@@ -10040,10 +10040,10 @@
    "title": "Browser, right-click",
    "sheet": "More menus: Other apps’ menus",
    "note": "GTK apps get our colours, corner 10 and row height from the GTK theme. The words are theirs.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Right-clicking the local link shows open, save and copy. Firefox ESR paints extra rows and a grey internal surface. Verified separately that a native GTK 3 entry uses the rounded Monsoon menu, 26 px rows and grey disabled Paste.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:55Z",
    "compared": "2026-12-20T14:54Z",
    "points": [
     0,
