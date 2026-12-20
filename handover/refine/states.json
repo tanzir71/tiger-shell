@@ -6058,10 +6058,10 @@
    "title": "Remove from here, when the phone has it",
    "sheet": "Arrivals: One row, through its life",
    "note": "The safe case says why it is safe.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Move and Keep sit in the same row with the matching phone explanation below the question. Both missed samples fall on the lettering, with different antialiasing.",
    "by": "codex",
-   "at": "2026-12-20T23:33Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:41Z",
    "points": [
     2,
