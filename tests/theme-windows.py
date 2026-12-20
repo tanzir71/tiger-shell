@@ -4,20 +4,31 @@ Run instead of the window service in an expendable Plasma test session. It chang
 session's theme, text size and X-ray switch:
 
     TIGER_DISPOSABLE_SESSION=1 python3 -Es tests/theme-windows.py OUTPUT LABEL [TEXT_SIZE]
+
+Or show the states a sheet of pictures draws, from tests/states/R7.json, and save OUTPUT/R7.1.png and
+so on, plus OUTPUT/R7.json with what looked shortened or faint. Name pictures to take only those:
+
+    TIGER_DISPOSABLE_SESSION=1 python3 -Es tests/theme-windows.py --states R7 OUTPUT [R7.3 ...]
+
+With STATES_DISPLAY set to the X display KWin draws into (tests/desk-shots.sh does this), each picture
+is the whole window with KWin's frame, as the pictures are. Without it, only what is inside the frame.
 """
 import asyncio
 from collections import Counter
 import json
 import os
 from pathlib import Path
+import re
+import subprocess
 import sys
 import time
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "desk"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "desk"))
 
-from PySide6.QtCore import QEventLoop, QRectF  # noqa: E402
+from PySide6.QtCore import QEventLoop, QRectF, QUrl  # noqa: E402
 from PySide6.QtGui import QColor, QFont  # noqa: E402
-from PySide6.QtQml import QQmlExpression  # noqa: E402
+from PySide6.QtQml import QQmlComponent, QQmlEngine, QQmlExpression  # noqa: E402
 from shiboken6 import getCppPointer  # noqa: E402
 
 from tigershell import ui_main  # noqa: E402
@@ -155,7 +166,220 @@ def inspect(window, image):
     return findings
 
 
+def natural(name):
+    return [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", name)]
+
+
+def kwin_script(code):
+    """Run a KWin script and return what it printed. KWin writes print() to its log, /tmp/kwin.log here."""
+    log = Path("/tmp/kwin.log")
+    mark = f"TIGER{time.monotonic_ns()}"
+    file = Path(f"/tmp/{mark}.js")
+    file.write_text(code.replace("TIGERMARK", mark), encoding="utf-8")
+    start = log.stat().st_size if log.exists() else 0
+    loaded = subprocess.run(["qdbus6", "org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting.loadScript",
+                             str(file), mark], capture_output=True, text=True)
+    number = loaded.stdout.strip()
+    subprocess.run(["qdbus6", "org.kde.KWin", f"/Scripting/Script{number}", "org.kde.kwin.Script.run"],
+                   capture_output=True)
+    time.sleep(.3)
+    subprocess.run(["qdbus6", "org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting.unloadScript", mark],
+                   capture_output=True)
+    file.unlink(missing_ok=True)
+    if not log.exists():
+        return []
+    with log.open("rb") as f:
+        f.seek(start)
+        return [line.split(mark, 1)[1].split() for line in f.read().decode("utf-8", "replace").splitlines()
+                if mark in line]
+
+
+def frame(title, size):
+    """Put our window with this title in the middle of the work area, at the frame size a picture gives."""
+    width, height = size or (0, 0)
+    kwin_script(f"""
+    workspace.windowList().forEach(function (w) {{
+        if (w.pid !== {os.getpid()} || w.caption !== {json.dumps(title)}) return;
+        var area = workspace.clientArea(KWin.MaximizeArea, w);
+        var width = {width} || w.frameGeometry.width, height = {height} || w.frameGeometry.height;
+        w.frameGeometry = {{x: Math.round(area.x + (area.width - width) / 2),
+                            y: Math.round(area.y + Math.max(0, (area.height - height) / 2)),
+                            width: width, height: height}};
+        print("TIGERMARK", "moved");
+    }});""")
+
+
+def where(title):
+    """Where the frame of our window with this title is: x, y, width, height. None when KWin does not say."""
+    found = kwin_script(f"""
+    workspace.windowList().forEach(function (w) {{
+        if (w.pid !== {os.getpid()} || w.caption !== {json.dumps(title)}) return;
+        var g = w.frameGeometry;
+        print("TIGERMARK", Math.round(g.x), Math.round(g.y), Math.round(g.width), Math.round(g.height));
+    }});""")
+    return tuple(int(float(v)) for v in found[-1]) if found and len(found[-1]) == 4 else None
+
+
+def grab_screen(display, box, target):
+    """The part of the X screen KWin draws into, with the frame and what is behind the corners."""
+    x, y, width, height = box
+    code = ("import sys\nfrom PySide6.QtGui import QGuiApplication\napp = QGuiApplication(sys.argv)\n"
+            f"image = app.primaryScreen().grabWindow(0, {x}, {y}, {width}, {height})\n"
+            f"sys.exit(0 if image.save({str(target)!r}) else 1)\n")
+    env = {**os.environ, "DISPLAY": display, "QT_QPA_PLATFORM": "xcb"}
+    return subprocess.run([sys.executable, "-Es", "-c", code], env=env, capture_output=True).returncode == 0
+
+
+def states(sheet, out, only):
+    """Show each state of tests/states/SHEET.json as its picture draws it, and save OUT/<id>.png."""
+    file = ROOT / "tests" / "states" / f"{sheet}.json"
+    os.environ["TIGER_STATES"] = str(file)
+    data = json.loads(file.read_text(encoding="utf-8"))
+    # Entries without a window are for the whole-screen steps in tests/states/SHEET.sh.
+    entries = {k: v for k, v in data.items() if k != "shared" and "window" in {**data.get("shared", {}), **v}}
+    chosen = sorted((only or entries), key=natural)
+    missing = [p for p in chosen if p not in entries]
+    if missing:
+        sys.exit(f"Not in {file.name}: {', '.join(missing)}")
+    out.mkdir(parents=True, exist_ok=True)
+    created = ui_main.start()
+    if not created:
+        sys.exit("The windows did not load.")
+    app, engine = created
+    host = engine.rootObjects()[0]
+    bridge = engine.keep[0]
+    display = os.environ.get("STATES_DISPLAY", "")
+    galleries = {}
+
+    def wait(seconds):
+        end = time.monotonic() + seconds
+        while time.monotonic() < end:
+            app.processEvents(QEventLoop.ProcessEventsFlag.AllEvents, 50)
+            time.sleep(.02)
+
+    def script(code):
+        if not code:
+            return None
+        expression = QQmlExpression(engine.rootContext(), host, code)
+        value = expression.evaluate()
+        if expression.hasError():
+            raise RuntimeError(expression.error().toString())
+        return value[0] if isinstance(value, tuple) else value
+
+    def desk(request):
+        try:
+            return asyncio.run(invoke(request))
+        except Exception as error:  # Without the service the colours still come from the file.
+            print(f"{request.args[:2]}: {error}", file=sys.stderr)
+
+    def window(name):
+        """A window of main.qml by name, or a QML file under tests/states/ made for one sheet."""
+        if not name.endswith(".qml"):
+            return None
+        if name not in galleries:
+            component = QQmlComponent(engine, QUrl.fromLocalFile(str(ROOT / name)))
+            made = component.create(engine.rootContext())
+            if made is None:
+                raise RuntimeError("; ".join(e.toString() for e in component.errors()))
+            galleries[name] = made
+        return galleries[name]
+
+    wait(3)
+    look = (None, None)
+    report = {}
+    for picture in chosen:
+        bridge.use(picture)
+        entry = bridge.states.entry()
+        theme, text = entry.get("theme", "monsoon"), entry.get("text", 100)
+        if (theme, text) != look:
+            # The real theme too, for KWin's frame and the widget style around our windows.
+            desk(parse(["theme", theme]))
+            desk(Request("Act", ("look", "textSize", encode({"id": text})), 3))
+            look = (theme, text)
+            wait(3)
+        for other in WINDOWS:
+            script(f"{other}.hide()")
+        for made in galleries.values():
+            made.hide()
+        wait(.4)
+        script(entry.get("reset", ""))
+        before = {pointer(w) for w in app.allWindows() if w.isVisible()}
+        made = window(entry["window"])
+        if made is not None:
+            made.show()
+        else:
+            script(f"if (!{entry['window']}.visible) {entry['window']}.toggle()")
+        wait(1.5)
+        if made is not None and entry.get("open"):
+            # A gallery's own properties, such as its page.
+            QQmlExpression(engine.rootContext(), made, entry["open"]).evaluate()
+        else:
+            script(entry.get("open", ""))
+        wait(1)
+        shown = [w for w in app.allWindows() if w.isVisible() and pointer(w) not in before
+                 and hasattr(w, "grabWindow")]
+        if len(shown) != 1:
+            report[picture] = [{"kind": "did not open", "new": [w.title() for w in shown]}]
+            print(f"{picture}: did not open ({len(shown)} new windows)", file=sys.stderr)
+            continue
+        target = shown[0]
+        problems = []
+        for kind, code in entry.get("inside", {}).items():
+            part = next((i for i in walk(target.contentItem()) if i.isVisible() and
+                         i.metaObject().className().split("_QMLTYPE")[0] == kind), None)
+            if part is None:
+                problems.append({"kind": f"no {kind} to run inside"})
+                continue
+            expression = QQmlExpression(QQmlEngine.contextForObject(part), part, code)
+            expression.evaluate()
+            if expression.hasError():
+                problems.append({"kind": f"{kind}: {expression.error().toString()}"})
+            wait(.5)
+        if entry.get("type"):
+            inside = next((i for i in walk(target.contentItem()) if i.isVisible() and
+                           i.metaObject().className().split("_QMLTYPE")[0] == entry.get("field")),
+                          target.contentItem())
+            field = next((i for i in walk(inside) if i.inherits("QQuickTextInput") and i.isVisible()), None)
+            if field is None:
+                problems.append({"kind": "no field to type into"})
+            else:
+                field.setProperty("text", entry["type"])
+                field.forceActiveFocus()
+        script(entry.get("then", ""))
+        wait(.5)
+        for words in entry.get("click", []):
+            button = next((i for i in walk(target.contentItem()) if i.inherits("QQuickAbstractButton")
+                           and i.isVisible() and i.isEnabled() and words in " ".join(
+                               str(t.property("text") or "") for t in walk(i))), None)
+            if button is None:
+                problems.append({"kind": "nothing to click", "text": words})
+                continue
+            QQmlExpression(QQmlEngine.contextForObject(button), button, "click()").evaluate()
+            wait(.8)
+        if display:
+            frame(target.title(), entry.get("size"))
+        wait(float(entry.get("wait", 1.5)))
+        path = out / f"{picture}.png"
+        box = where(target.title()) if display else None
+        if box is None or not grab_screen(display, box, path):
+            if display:
+                print(f"{picture}: KWin gave no frame, so the picture has none", file=sys.stderr)
+            target.grabWindow().save(str(path))
+        report[picture] = problems + inspect(target, target.grabWindow())
+        for problem in problems:
+            print(f"{picture}: {problem}", file=sys.stderr)
+        print(f"{picture}: {entry['window']} {theme} {text}%" + (f" at {box[0]},{box[1]} {box[2]}x{box[3]}"
+                                                                if box else ""))
+    (out / f"{sheet}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n",
+                                       encoding="utf-8")
+    counts = Counter(f["kind"] for findings in report.values() for f in findings)
+    print(f"{sheet}: {len(report)} pictures, " + (", ".join(f"{n} {k}" for k, n in counts.items())
+                                                  or "no findings"))
+
+
 def main():
+    if os.environ.get("TIGER_DISPOSABLE_SESSION") == "1" and len(sys.argv) >= 4 and sys.argv[1] == "--states":
+        return states(sys.argv[2], Path(sys.argv[3]), sys.argv[4:])
     if os.environ.get("TIGER_DISPOSABLE_SESSION") != "1" or len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     out, label = Path(sys.argv[1]), sys.argv[2]

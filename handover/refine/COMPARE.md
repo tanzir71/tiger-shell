@@ -48,8 +48,8 @@ Everything else is a fix. If it can't be done, `skip` it and say what you tried.
 
 | Pictures | What | How |
 |---|---|---|
-| R6 to R16, R19, R20, R24, R27, R28 | Our own windows | `tests/theme-windows.py --states R8 OUT` (M10-01) |
-| R1, R3, R4, R23 | Bar, dock and popups | `tests/desk-shots.sh` with `STATE_SHOTS="R4"` (M10-01) |
+| R6 to R16, R19, R20, R24, R27, R28 | Our own windows | `STATE_SHOTS="R8"` with `tests/states/R8.json`, below |
+| R1, R3, R4, R23 | Bar, dock and popups | `STATE_SHOTS="R4"` with steps in `tests/states/R4.sh`, below |
 | R2, R22 | Menus | The same. A menu closes when something else takes the mouse, so grab without moving it |
 | R5, R25 | Notices, Alt Tab, the pill | The same, with the key held down (`xdotool keydown alt key Tab`) while you grab |
 | R18, R26 | Other programs | The same, with the program open in front. How to bring each question up is in M10-06 |
@@ -58,6 +58,50 @@ Everything else is a fix. If it can't be done, `skip` it and say what you tried.
 | R21 | The phone | An emulator, `adb exec-out screencap -p` |
 
 The commands are in `tests/PARITY.md`. Most pictures are Monsoon at 100%: the others say so in the first line of their numbers. Screens at 1440 by 900 unless it says 1280 by 720.
+
+## Every state on demand: `tests/states/`
+
+One command takes every picture of a sheet, from the sheet's file in `tests/states/`. Build the image once:
+
+```
+docker build -t tiger-qa:apps --target apps tests/container
+docker run --rm --network none --shm-size=1g -e STATE_SHOTS="R7" -e KWIN_WIDTH=1440 -e KWIN_HEIGHT=900 \
+  -v "OUT:/out" -v "$PWD/desk:/src/desk:ro" -v "$PWD/docs:/src/docs:ro" -v "$PWD/tests:/src/tests:ro" \
+  -v "$PWD/tests/session-qa.sh:/session.sh:ro" -v "$PWD/tests/desk-shots.sh:/panel.sh:ro" \
+  tiger-qa:apps timeout 1500 bash /panel.sh
+python handover/compare.py R7.3 OUT/R7.3.png
+```
+
+`OUT/R7.3.png` is the whole window with KWin's frame, cut from the screen KWin draws into, as the pictures are. `OUT/R7.json` lists shortened and faint words, and steps that found nothing to click. R7 takes about 6 minutes. `STATE_SHOTS="R22 R19"` takes several sheets. `OUT/R22-desk.png` is the plain screen, to find where the dock tiles are.
+
+**Our windows: `tests/states/R7.json`.** One entry per picture, and `shared`, which every entry starts from:
+
+| Field | What |
+|---|---|
+| `window` | A window in `desk/ui/main.qml` (`toolbox`), or a QML file made for one sheet (`tests/states/Parts.qml` lays out R19's parts) |
+| `size` | The frame, as the picture: KWin puts the window in the middle of the screen at that size |
+| `theme`, `text` | Monsoon and 100 unless the numbers say otherwise. The real theme is set too, for KWin's frame |
+| `reset` | Script in `main.qml` before the window opens, so it forgets the last picture |
+| `open` | Script after it opens (for a QML file, its own properties: `page = 'keys'`) |
+| `inside` | `{"LearningPath": "choose(2, true)"}`: script inside the first visible part of that QML type |
+| `field`, `type` | Words put in the first field, inside the part `field` names if it names one |
+| `then` | Script after typing |
+| `click` | Words on buttons to press, in order. The press runs the window's own code |
+| `wait` | Seconds before the picture, 1.5 |
+| `answers` | What the window is told when it asks the service |
+
+With `TIGER_STATES` set, the windows' bridge (`desk/tigershell/bus.py`) answers from the file and never reaches the bus. The key of an answer is the method and its words, and the longest that matches wins: `Act phone pair`, then `Act phone`, then `Act`. The value is:
+
+- an object: the answer, as the service would give it
+- `{"from": "desk", "change": {...}}`: the desk's own answer for `State` or `Act` of `tools` and `learn`, worked out from the stick's files, then changed. In a list of records a key names the record with that `id`, and `*` every record: `{"tools": {"*": {"installed": true}, "wfuzz": {"installed": false}}}`
+- `null`: no answer ever comes, as a call that hangs. For waits
+- no key: the answer a stopped service gives, and `states: R7.3 has no answer for ...` in the log
+
+**Fake only what the container can't have:** a phone, a signal, saved progress, what is installed, a stopped service. Words, lists and example lines come from the desk's own files. An answer that holds the picture's words hides exactly what the item has to build.
+
+**The whole screen: `tests/states/R22.sh`.** Menus, notices and the bar. `desk-shots.sh` sources it with `grab R22.1` (the screen to `OUT/R22.1.png`), `click X Y [BUTTON]`, `key KEYS`, `away` (the pointer to the right edge) and `state R22.5`. The service runs with `TIGER_STATES=tests/states`, and `state R22.5` makes it answer as that entry of `R22.json` and send `Changed`, so Plasma widgets (`Desk.qml`) show it. What the file doesn't answer, the service does itself. Entries without `window` are only for these steps.
+
+The item that takes a sheet writes its file. R7, R19 and R22 exist.
 
 ## When the script is unsure
 

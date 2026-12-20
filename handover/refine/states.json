@@ -3494,9 +3494,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:21Z",
+   "points": [
+    10,
+    13
+   ],
+   "ours": "tests/parity/refine/R7/R7.1.jpg",
    "picture": "handover/design/refine/R7/R7.1.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3520,9 +3523,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:21Z",
+   "points": [
+    11,
+    13
+   ],
+   "ours": "tests/parity/refine/R7/R7.2.jpg",
    "picture": "handover/design/refine/R7/R7.2.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3546,9 +3552,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:21Z",
+   "points": [
+    6,
+    9
+   ],
+   "ours": "tests/parity/refine/R7/R7.3.jpg",
    "picture": "handover/design/refine/R7/R7.3.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3572,9 +3581,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:21Z",
+   "points": [
+    5,
+    7
+   ],
+   "ours": "tests/parity/refine/R7/R7.4.jpg",
    "picture": "handover/design/refine/R7/R7.4.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3598,9 +3610,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:21Z",
+   "points": [
+    1,
+    3
+   ],
+   "ours": "tests/parity/refine/R7/R7.5.jpg",
    "picture": "handover/design/refine/R7/R7.5.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3624,9 +3639,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:21Z",
+   "points": [
+    1,
+    3
+   ],
+   "ours": "tests/parity/refine/R7/R7.6.jpg",
    "picture": "handover/design/refine/R7/R7.6.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3650,9 +3668,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:21Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R7/R7.7.jpg",
    "picture": "handover/design/refine/R7/R7.7.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3676,9 +3697,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:22Z",
+   "points": [
+    4,
+    4
+   ],
+   "ours": "tests/parity/refine/R7/R7.8.jpg",
    "picture": "handover/design/refine/R7/R7.8.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3702,9 +3726,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:22Z",
+   "points": [
+    2,
+    5
+   ],
+   "ours": "tests/parity/refine/R7/R7.9.jpg",
    "picture": "handover/design/refine/R7/R7.9.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3728,9 +3755,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:22Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R7/R7.10.jpg",
    "picture": "handover/design/refine/R7/R7.10.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3754,9 +3784,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:22Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R7/R7.11.jpg",
    "picture": "handover/design/refine/R7/R7.11.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3780,9 +3813,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:22Z",
+   "points": [
+    1,
+    4
+   ],
+   "ours": "tests/parity/refine/R7/R7.12.jpg",
    "picture": "handover/design/refine/R7/R7.12.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3806,9 +3842,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:22Z",
+   "points": [
+    7,
+    12
+   ],
+   "ours": "tests/parity/refine/R7/R7.13.jpg",
    "picture": "handover/design/refine/R7/R7.13.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [
@@ -3832,9 +3871,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T09:22Z",
+   "points": [
+    12,
+    13
+   ],
+   "ours": "tests/parity/refine/R7/R7.14.jpg",
    "picture": "handover/design/refine/R7/R7.14.jpg",
    "numbers": "handover/design/refine/R7-toolbox.txt",
    "size": [

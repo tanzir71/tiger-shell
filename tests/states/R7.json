@@ -1,0 +1,53 @@
+{
+ "shared": {
+  "window": "toolbox",
+  "size": [1180, 690],
+  "theme": "monsoon",
+  "text": 100,
+  "reset": "toolbox.page = 'catalogue'; toolbox.learning = true; toolbox.job = ''; toolbox.pending = ''; toolbox.review = false; toolbox.detailOpen = false; toolbox.menuOpen = false; toolbox.practiceOpen = false",
+  "answers": {
+   "State tools": {"from": "desk", "change": {"tools": {
+    "*": {"installed": true, "install": ""},
+    "wfuzz": {"installed": false, "install": "sudo apt install wfuzz"},
+    "voiphopper": {"installed": false, "install": ""}
+   }}},
+   "State learn": {"from": "desk", "change": {"steps": {
+    "see-what-a-page-sends": {"times_alone": 2, "last": "2026-12-18", "known": true},
+    "name-the-technology": {"times_alone": 1, "last": "2026-12-19"}
+   }}},
+   "Act learn check": {"from": "desk"},
+   "State practice": {"sites": [
+    {"id": "dvwa", "name": "DVWA", "url": "http://127.0.0.1:42001", "installed": true, "ready": false, "busy": false},
+    {"id": "juice-shop", "name": "Juice Shop", "url": "http://127.0.0.1:42000", "installed": true, "ready": false, "busy": false}
+   ], "text": ""},
+   "Put": {"ok": true, "message": "Done"}
+  }
+ },
+ "R7.1": {"open": "toolbox.browse('', true)"},
+ "R7.2": {
+  "open": "toolbox.browse('', true)",
+  "answers": {"State learn": {"from": "desk", "change": {"steps": {"*": {"times_alone": 0, "last": "", "known": false}}}}}
+ },
+ "R7.3": {"open": "toolbox.browse('', false)", "type": "find pages my site doesn't link to", "then": "toolbox.search('')"},
+ "R7.4": {"open": "toolbox.browse('', false)", "type": "bake a loaf of bread", "then": "toolbox.search('')"},
+ "R7.5": {"open": "toolbox.visit('wfuzz', false)"},
+ "R7.6": {"open": "toolbox.visit('wireshark', false)"},
+ "R7.7": {"open": "toolbox.visit('voiphopper', false)"},
+ "R7.8": {"open": "toolbox.openLesson('ffuf')"},
+ "R7.9": {"open": "toolbox.openLesson('ffuf')", "click": ["Tries common page names and lists the ones that exist."]},
+ "R7.10": {"open": "toolbox.openLesson('ffuf')", "click": ["Finds pages a site doesn't link to, by trying names from a list."]},
+ "R7.11": {"open": "toolbox.visit('ffuf', false)", "click": ["Put in Terminal"]},
+ "R7.12": {
+  "open": "toolbox.visit('ffuf', false)",
+  "click": ["Put in Terminal"],
+  "answers": {"Put": {"ok": false, "message": "There is a half-typed line in Terminal. Finish or clear it first."}}
+ },
+ "R7.13": {
+  "open": "toolbox.openPath()",
+  "inside": {"LearningPath": "choose(2, true); setMode('gaps')"},
+  "field": "LearningPath",
+  "type": "Add a link to ____ in the menu.",
+  "click": ["Check my line"]
+ },
+ "R7.14": {"theme": "padma", "open": "toolbox.browse('', true)"}
+}

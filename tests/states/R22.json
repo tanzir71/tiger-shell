@@ -1,0 +1,25 @@
+{
+ "shared": {
+  "theme": "monsoon",
+  "text": 100,
+  "answers": {
+   "State arrivals": {"items": [], "rules": [
+    {"when": "a photo or PDF", "lands": "phone", "do": "keep a copy on the stick"}
+   ], "kinds": ["a photo or PDF", "a photo", "a PDF", "a screenshot", "a file"], "text": "No new arrivals."}
+  }
+ },
+ "R22.1": {},
+ "R22.5": {
+  "answers": {"State phone": {"desk": "Tiger Shell", "main": "", "wifi": true, "bluetooth": true,
+                              "text": "No phone paired.", "devices": []}}
+ },
+ "R22.9": {"window": "arrivals", "open": "arrivals.editing = true", "inside": {"Choice": "popup.open()"}},
+ "R22.10": {"window": "arrivals", "open": "arrivals.editing = true", "inside": {"Choice": "popup.open()"}},
+ "R22.11": {"window": "arrivals", "open": "arrivals.editing = true", "inside": {"Choice": "popup.open()"}},
+ "R22.12": {
+  "window": "arrivals",
+  "open": "arrivals.editing = true",
+  "inside": {"Choice": "popup.open()"},
+  "answers": {"State arrivals": {"items": [], "rules": [], "kinds": [], "text": "No new arrivals."}}
+ }
+}

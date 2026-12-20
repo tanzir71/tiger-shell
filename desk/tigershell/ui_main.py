@@ -13,7 +13,8 @@ def start():
     from PySide6.QtQml import QQmlApplicationEngine
     from PySide6.QtQuick import QQuickImageProvider
     from PySide6.QtSvg import QSvgRenderer
-    from .bus import DeskBus
+    from .bus import DeskBus, StatesBus
+    from .states import from_environment
     from .stick_ui import StickStorage
 
     class Icons(QQuickImageProvider):
@@ -46,7 +47,8 @@ def start():
     for font in (paths.SHARE / "fonts").glob("*.ttf"):
         QFontDatabase.addApplicationFont(str(font))
     engine = QQmlApplicationEngine()
-    bus = DeskBus(app)
+    states = from_environment()
+    bus = StatesBus(states, app) if states else DeskBus(app)
     engine.rootContext().setContextProperty("desk", bus)
     storage = StickStorage(app)
     engine.rootContext().setContextProperty("stickStorage", storage)

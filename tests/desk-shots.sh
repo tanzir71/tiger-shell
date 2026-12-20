@@ -4,6 +4,8 @@
 #   PLASMA_SHOTS="monsoon padma"  the whole screen: desk, control centre, clipboard, launcher, then X-ray,
 #                                 arranged windows, login and lock in Monsoon
 #   THEME_SHOTS="100 150"         every desk window and its states in each theme (tests/theme-windows.py)
+#   STATE_SHOTS="R22 R7"          every state a sheet of pictures draws: tests/states/R22.sh on the whole
+#                                 screen, tests/states/R7.json in our windows. handover/refine/COMPARE.md
 set -eu
 test -f /.dockerenv
 cd /src/desk
@@ -59,7 +61,7 @@ fi
 export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1
 kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false
 backend=--virtual
-if [[ ${PLASMA_SHOTS:-} ]]; then
+if [[ ${PLASMA_SHOTS:-}${STATE_SHOTS:-} ]]; then
     # KWin draws into an Xvfb window, so the whole composited desk can be read from the X root.
     Xvfb :99 -screen 0 "${KWIN_WIDTH:-1280}x${KWIN_HEIGHT:-720}x24" -nolisten tcp >/tmp/xvfb.log 2>&1 &
     sleep 2
@@ -86,7 +88,15 @@ if ! timeout 2 gdbus wait --session org.kde.kglobalaccel; then
     /usr/lib/x86_64-linux-gnu/libexec/kglobalacceld >/tmp/accel 2>&1 &
     timeout 6 gdbus wait --session org.kde.kglobalaccel
 fi
-source <(sed -n '21,28p' /session.sh)
+states_env=''
+if [[ ${STATE_SHOTS:-} ]]; then
+    # The service answers what tests/states/*.json answers once a step chooses a picture (state R22.2).
+    states_env='TIGER_STATES=/src/tests/states '
+    # Welcome opens itself at the first login. Pictures of it open it on purpose.
+    mkdir -p ~/.local/share/tigershell
+    touch ~/.local/share/tigershell/welcome-shown
+fi
+source <(sed -n '21,28p' /session.sh | sed "s|^python3 -Es -m tigershell.service_main|${states_env}&|")
 function desk { python3 -Es -m tigershell.cli "$@"; }
 if [[ -f /integration.sh ]]; then
     TIGER_DISPOSABLE_SESSION=1 bash /integration.sh
@@ -115,11 +125,47 @@ PY
 }
 keys
 panels
-if [[ ${PLASMA_SHOTS:-} ]]; then
+if [[ ${PLASMA_SHOTS:-}${STATE_SHOTS:-} ]]; then
     # The packaged first login (packaging/debian/first-login.sh), after Plasma has started with stock settings.
     python3 -Es -m tigershell.appearance defaults || echo defaults-failed
 fi
 desk setup || echo setup-failed
+if [[ ${STATE_SHOTS:-} ]]; then
+    desk theme monsoon >/dev/null || echo first-theme-failed
+    cat > /tmp/grab.py <<'PY'
+import sys
+from PySide6.QtGui import QGuiApplication
+app = QGuiApplication(sys.argv)
+image = app.primaryScreen().grabWindow(0)
+if not image.save(sys.argv[1]):
+    sys.exit("could not save " + sys.argv[1])
+PY
+    # For the steps in tests/states/R*.sh: grab R22.1 saves the whole screen as /out/R22.1.png, and
+    # state R22.2 makes the service answer as that picture in tests/states/R22.json.
+    function grab { DISPLAY=:99 QT_QPA_PLATFORM=xcb python3 /tmp/grab.py "/out/$1.png" 2>/dev/null && echo "grabbed $1" || echo "grab failed $1"; }
+    function state { python3 -Es -c 'import asyncio, json, sys
+from tigershell.cli import Request, invoke
+print(asyncio.run(invoke(Request("Act", ("states", "use", json.dumps({"id": sys.argv[1]})), 3))))' "$1" || echo "state failed $1"; }
+    function key { DISPLAY=:99 xdotool key "$@" 2>/dev/null || echo "key failed $*"; }
+    function click { DISPLAY=:99 xdotool mousemove "$1" "$2" click "${3:-1}" 2>/dev/null || echo "click failed $*"; }
+    function away { DISPLAY=:99 xdotool mousemove "$((${KWIN_WIDTH:-1280} - 1))" "$((${KWIN_HEIGHT:-720} / 2))" 2>/dev/null || true; }
+    export STATES_DISPLAY=:99
+    sleep 4
+    away
+    windows=()
+    for sheet in $STATE_SHOTS; do
+        [[ -f /src/tests/states/$sheet.sh ]] && source "/src/tests/states/$sheet.sh"
+        [[ -f /src/tests/states/$sheet.json ]] && windows+=("$sheet")
+        [[ -f /src/tests/states/$sheet.sh || -f /src/tests/states/$sheet.json ]] || echo "No tests/states/$sheet.json or .sh"
+    done
+    if (( ${#windows[@]} )); then
+        kill "$ui"
+        for sheet in "${windows[@]}"; do
+            TIGER_DISPOSABLE_SESSION=1 python3 -Es /src/tests/theme-windows.py --states "$sheet" /out
+        done
+    fi
+    exit
+fi
 if [[ ${PLASMA_SHOTS:-} ]]; then
     desk theme monsoon >/dev/null || echo first-theme-failed
     sleep 3
@@ -167,7 +213,7 @@ PY
         done
         exit
     fi
-    xdotool mousemove --display :99 "$((${KWIN_WIDTH:-1280} - 1))" "$((${KWIN_HEIGHT:-720} / 2))" 2>/dev/null || true
+    DISPLAY=:99 xdotool mousemove "$((${KWIN_WIDTH:-1280} - 1))" "$((${KWIN_HEIGHT:-720} / 2))" 2>/dev/null || true
     for theme in ${PLASMA_SHOTS}; do
         desk theme "$theme" --json | python3 -c 'import json,sys; d=json.load(sys.stdin); print("theme", d.get("ok"), d.get("message","")[:200], d.get("failed", {}))' || echo "theme failed $theme"
         echo "plasmarc: $(kreadconfig6 --file plasmarc --group Theme --key name) colours: $(kreadconfig6 --file kdeglobals --group General --key ColorScheme) shell: $(qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript 'print(theme)' 2>&1)"
@@ -187,7 +233,7 @@ PY
     desk xray >/dev/null || echo 'xray failed'
     sleep 5
     grab "$label-monsoon-xray-open"
-    xdotool key --display :99 Escape 2>/dev/null || true
+    DISPLAY=:99 xdotool key Escape 2>/dev/null || true
     sleep 1
     # 1.4: three windows, then the arrange key.
     kate -n >/tmp/kate.log 2>&1 &

@@ -11,6 +11,7 @@ from .areas import Areas
 from .cli import BUS, INTERFACE, WINDOWS, Request, describe, encode, local, parse
 from .controls import ControlError, Controls
 from .run import Result
+from .states import from_environment, merge
 from .typing import Typing
 
 log = logging.getLogger(__name__)
@@ -37,6 +38,9 @@ class Desk(ServiceInterface):
         self.notification_ids = {}
         self.pending = set()
         self.kwin = None
+        self.states = from_environment()
+        if self.states:
+            log.warning("Answering from %s where it has an answer (TIGER_STATES, tests only)", self.states.place)
         bus.add_message_handler(self._front_gate)
 
     def _front_gate(self, message):
@@ -89,8 +93,36 @@ class Desk(ServiceInterface):
         text = encode(data) if "--json" in words else describe(request, data)
         return Result(0, text, "Done")
 
+    async def pictured(self, request):
+        """(found, answer) from the TIGER_STATES file. Act("states", "use", {"id"}) chooses its entry."""
+        args = request.args
+        if request.method == "Act" and args[0] == "states":
+            try:
+                picture = json.loads(args[2]).get("id", "") if args[1] == "use" else ""
+                areas = self.states.use(str(picture))
+            except (AttributeError, KeyError, OSError, ValueError) as error:
+                raise ControlError(f"Choose a state in the file: {error}") from error
+            for area in areas:
+                self.Changed(area)
+            return True, {"ok": True, "message": f"Showing {picture}"}
+        found, answer = self.states.lookup(request.method, args)
+        if not found:
+            return False, None
+        if answer is None:
+            await asyncio.Future()
+        area = self.states.local(request.method, args, answer)
+        if not area:
+            return True, answer
+        own = await (self.areas.call(area) if request.method == "State" else
+                     self.areas.call(area, args[1], json.loads(args[2])))
+        return True, merge(own, answer.get("change", {}))
+
     async def dispatch(self, request):
         args = request.args
+        if self.states is not None:
+            found, answer = await self.pictured(request)
+            if found:
+                return answer
         match request.method:
             case "List" | "Get" | "Set" | "Undo" | "Why":
                 async with self.control_lock:

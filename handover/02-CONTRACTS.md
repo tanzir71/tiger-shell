@@ -120,6 +120,8 @@ Interface `io.github.tanzir71.TigerShell.Desk`. Anything richer than a word is a
 
 The service only listens on the session bus. It has no network port of its own.
 
+For tests only, `TIGER_STATES` names a file of pictured states (`tests/states/R7.json`) or their folder (`desk/tigershell/states.py`, shape in `handover/refine/COMPARE.md`). The window host's bridge then answers from the file and never reaches the bus. The service answers what the file answers and does the rest itself, so Plasma widgets in `Desk.qml` see the same; `Act("states", "use", {"id": "R22.5"})` chooses the picture and sends `Changed` for each area it answers. Nothing on the stick sets it.
+
 The command uses `Act` for `look` (`theme`, `wallpaper`, optional `id`), `phone` (action as written, `files` for send), `loadout` (`file` where needed), `setup` (`apply`, `undo`), `networks` (`vpn`), `stick` (`setup`), `tools` (`show`, `name`) and `xray` (`show`, `on`, `off`). File paths are absolute. Errors under `io.github.tanzir71.TigerShell.Error` end in `Failed`, `Usage`, `Admin` or `Unavailable`, matching exit codes 1 to 4.
 
 Each installed module under `tigershell.areas` exports `state()`, `act(action, args)` and `async watch()`. Optional `bind(host)` receives the service before watches start. State and actions return JSON-compatible data and may be async. Raise `ControlError` for a normal refusal. An unexpected failure disables that area. `State("controls")` gives the registry; `Changed("controls")` follows a set or undo.

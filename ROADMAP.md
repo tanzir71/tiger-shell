@@ -147,7 +147,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 
 | Item | State | Note |
 |---|---|---|
-| M10-01 Every state on demand, and held against its picture | Building now | tests/container/Dockerfile written from docker history (stages desktop, vm, apps with wireshark and qt-style-kvantum, grub, editors; base stages copied from packaging/Dockerfile); its apps build is being checked. Next: the double in desk/tigershell/bus.py (StatesBus, TIGER_STATES, answers keyed 'Method arg0 arg1', then 'Method arg0', then 'Method'), theme-windows.py --states, desk-shots.sh STATE_SHOTS with tests/states/R22.sh, and a small stand-in service for Plasma widgets (Desk.qml can't read the environment). |
+| M10-01 Every state on demand, and held against its picture | Building now | The double and both runners work. desk/tigershell/states.py looks answers up; bus.py StatesBus answers windows from TIGER_STATES and never reaches the bus; the service answers what the file answers (Act states use), so Desk.qml widgets see it. tests/theme-windows.py --states SHEET OUT and desk-shots.sh STATE_SHOTS take them; R7 made 14 pictures with KWin's frame and compare.py found each (tests/parity/refine/R7). Being checked now: R22.sh (whole-screen menus, xdotool needs DISPLAY=:99, not --display) and R19.json with tests/states/Parts.qml. Left: PARITY.md commands, the grub stage build, ship. |
 | M10-02 Shared parts, drop-down lists and the question window | Planned |  |
 | M10-03 Menus | Planned |  |
 | M10-04 The X-ray panel | Planned |  |

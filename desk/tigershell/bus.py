@@ -119,3 +119,45 @@ class DeskBus(QObject):
             except (TypeError, ValueError):
                 data = {"ok": False, "message": "The desk returned an unreadable answer."}
         self.reply.emit(ticket, data)
+
+
+class StatesBus(DeskBus):
+    """For tests (TIGER_STATES): answers from a file of pictured states, never from the bus."""
+
+    def __init__(self, states, parent=None):
+        QObject.__init__(self, parent)
+        self.states = states
+        self.sequence = 0
+        self.pending = {}
+        self._default = json.loads((paths.THEMES / "out/monsoon/theme.json").read_text(encoding="utf-8"))
+        self._appearance = {}
+        self._look()
+
+    def _look(self):
+        entry = self.states.entry()
+        colours = json.loads((paths.THEMES / f"out/{entry.get('theme', 'monsoon')}/theme.json")
+                             .read_text(encoding="utf-8"))
+        scale = entry.get("text", 100)
+        self._appearance = {**colours, "scale": scale / 100 if scale in (100, 110, 125, 150) else 1}
+        self.appearanceChanged.emit()
+
+    @Slot(str)
+    def use(self, picture):
+        """Answer as in this picture from now on, and tell the windows to ask again."""
+        areas = self.states.use(picture)
+        self._look()
+        for area in areas:
+            self.changed.emit(area)
+
+    @Slot(result=str)
+    def firstLogin(self):
+        return "seen"
+
+    @Slot(str, "QVariantList", result=int)
+    def request(self, method, args):
+        self.sequence += 1
+        ticket = self.sequence
+        data = self.states.answer(method, list(args))
+        if data is not None:
+            QTimer.singleShot(0, lambda: self.reply.emit(ticket, data))
+        return ticket
