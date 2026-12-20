@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQml as Qml
 import QtQuick.Layouts
 import QtQuick.Controls.Basic as C
 import "kit" as Kit
@@ -38,6 +39,8 @@ Kit.Window {
     property var questions: []
     property int recipeCount: 0
     property string manual: ""
+    property bool offline: false
+    property bool temporary: false
     property bool installedOnly: false
     property bool readyOnly: false
     property bool noAdmin: false
@@ -73,6 +76,8 @@ Kit.Window {
             root.questions = data.asks || []
             root.recipeCount = data.recipeCount || 0
             root.manual = data.manual || ""
+            root.offline = !!data.offline
+            root.temporary = !!data.temporary
             data.jobs.forEach(j => { topics[j.id] = j.title + " " + j.question })
             root.index = data.tools.map(function(tool) {
                 lookup[tool.id] = tool
@@ -245,9 +250,12 @@ Kit.Window {
         if (!tool?.id) return
         results.currentIndex = index
         const options = []
-        if (tool.first) {
-            options.push({id: "put", label: tool.install ? "Put install line in Terminal" : "Put in Terminal"})
-            options.push({id: "copy", label: "Copy the line"})
+        if (tool.first && !(tool.install && offline)) {
+            if (tool.window && !tool.install) options.push({id: "open", label: "Open " + tool.name})
+            else if (!detail.needsPath || tool.install) {
+                options.push({id: "put", label: tool.install ? "Put install line in Terminal" : "Put in Terminal", key: "Enter"})
+                options.push({id: "copy", label: "Copy the line", key: "Ctrl C"})
+            }
         }
         options.push({id: "learn", label: "Learn it"})
         if (tool.home?.startsWith("https://")) options.push({id: "web", label: "Open its website", divider: true})
@@ -256,9 +264,12 @@ Kit.Window {
         actions.popup(x, y)
     }
     function putCurrent() {
-        if (!selected?.first) { choose(results.currentIndex, false); return }
+        if (!selected?.first || (selected.install && offline) || (detail.needsPath && !selected.install)) {
+            choose(results.currentIndex, false)
+            return
+        }
         detailOpen = true
-        detail.put(selected.install || selected.first)
+        detail.primary()
     }
     Kit.ActionMenu {
         id: actions
@@ -272,11 +283,17 @@ Kit.Window {
         actions: []
         onChosen: action => {
             if (!root.selected) return
-            if (action === "put") root.putCurrent()
-            else if (action === "copy") desk.copy(root.selected.first)
+            if (action === "put" || action === "open") root.putCurrent()
+            else if (action === "copy") desk.copy(root.selected.install || root.selected.first)
             else if (action === "learn") root.choose(results.currentIndex, true)
             else if (action === "web") Qt.openUrlExternally(root.selected.home)
             else if (action === "manual") Qt.openUrlExternally(root.manual)
+        }
+    }
+    Qml.Connections {
+        target: desk
+        function onChanged(area) {
+            if (root.visible && (area === "tools" || area === "networks")) root.refresh()
         }
     }
     onVisibleChanged: if (visible) {
@@ -860,7 +877,11 @@ Kit.Window {
             id: detail
             visible: root.page === "catalogue" && root.showDetail && !root.menuOpen
             Layout.fillHeight: true
-            Layout.preferredWidth: root.narrow ? root.width : Math.round(290 * Kit.Theme.scale)
+            Layout.preferredWidth: root.narrow ? root.width : Math.round(300 * Kit.Theme.scale)
+            offline: root.offline
+            temporary: root.temporary
+            manual: root.manual
+            known: !!root.selected && root.known.includes(root.selected.id)
             tool: root.selected
             compact: root.narrow
             learning: root.review

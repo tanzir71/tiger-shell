@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls.Basic as C
+import QtQuick.Dialogs
 import QtQuick.Layouts
 import "kit" as Kit
 
@@ -11,61 +12,158 @@ Rectangle {
     required property var lookup
     required property bool compact
     required property bool learning
+    required property bool offline
+    required property bool temporary
+    required property string manual
+    required property bool known
     property bool busy: false
     property string message: ""
+    property string phase: ""
+    property string file: ""
     property string answer: ""
+    property int attempts: 0
+    property bool correct: false
+    property bool comparing: false
+    property bool more: false
     property var options: []
+    property string lastId: ""
+    property bool previouslyMissing: false
+    property int ticket: 0
+    readonly property bool missing: tool?.installed === false
+    readonly property bool installing: !!tool?.install
+    readonly property bool unavailable: installing && offline
+    readonly property bool windowApp: !!tool?.window && !missing
+    readonly property var other: lookup?.[tool?.instead[0]?.id] || null
+    readonly property var alternative: tool?.instead.map(item => lookup[item.id]).find(t => t?.installed === true) || null
+    readonly property bool needsFolder: /\bFOLDER\b/.test(tool?.first || "")
+    readonly property bool needsPath: needsFolder || /\bFILE\b/.test(tool?.first || "")
+    readonly property bool ready: !unavailable && (installing || (!!tool?.first && (!needsPath || !!file)))
+    readonly property bool normal: !learning && !comparing
+    readonly property bool failed: phase === "error"
+    readonly property bool received: phase === "sent" || phase === "install"
+    readonly property var parts: tool?.parts.filter((part, i) => i !== (tool.first.startsWith("sudo ") ? 1 : 0)) || []
+    readonly property string line: installing ? tool.install : !tool?.first ? "" :
+        tool.first.replace(/\b(FILE|FOLDER)\b/g, word => file ? "'" + file.replace(/'/g, "'\\''") + "'" : word.toLowerCase())
     signal study()
     signal back()
     signal visit(string toolId)
     signal answered(string toolId)
-    color: Kit.Theme.surfaceSidebar
+
+    color: compact ? Kit.Theme.surfaceWindow : Kit.Theme.surfaceSidebar
     function focusContent() {
         if (!visible) return
         if (learning && quiz.count) quiz.itemAt(0)?.forceActiveFocus(Qt.TabFocusReason)
-        else studyButton.forceActiveFocus(Qt.TabFocusReason)
+        else if (main.visible && main.enabled) main.forceActiveFocus(Qt.TabFocusReason)
+        else if (choose.visible) choose.forceActiveFocus(Qt.TabFocusReason)
+        else if (studyButton.visible) studyButton.forceActiveFocus(Qt.TabFocusReason)
+        else if (manualButton.visible) manualButton.forceActiveFocus(Qt.TabFocusReason)
     }
     function reset() {
         scroll.contentY = 0
-        message = answer = ""
-        const other = lookup?.[tool?.instead[0]?.id]
-        options = other && learning ? (Math.random() < 0.5 ? [tool, other] : [other, tool]) : []
+        message = answer = phase = ""
+        attempts = 0
+        correct = more = comparing = false
+        resetTimer.stop()
+        const pair = other && learning ? [tool, other] : []
+        options = Math.random() < .5 ? pair : pair.reverse()
     }
-    function put(line) {
-        if (busy || !line) return
-        const id = tool.id
-        busy = true
-        message = "Opening Terminal…"
-        Kit.Theme.call("Put", [line], function(data) {
-            root.busy = false
-            if (root.tool?.id === id) {
-                root.message = data.ok ? "Ready in Terminal. You press Enter." : data.message
-                Qt.callLater(() => scroll.reveal(receipt))
-            }
-        })
+    onToolChanged: {
+        const current = tool?.id || ""
+        if (lastId !== current) {
+            lastId = current
+            ++ticket
+            busy = false
+            file = ""
+            reset()
+        } else if (previouslyMissing && tool?.installed === true) {
+            reset()
+            phase = "installed"
+            message = "On this stick now"
+            resetTimer.restart()
+        }
+        previouslyMissing = missing
     }
-    onToolChanged: reset()
     onLearningChanged: reset()
+    Timer {
+        id: resetTimer
+        interval: 6000
+        onTriggered: root.message = root.phase = ""
+    }
+    function primary() {
+        if (busy || !ready) return
+        const request = ++ticket
+        const install = installing
+        busy = true
+        resetTimer.stop()
+        function done(result) {
+            if (request !== root.ticket) return
+            root.busy = false
+            scroll.contentY = 0
+            if (!result.ok) {
+                root.phase = "error"
+                root.message = result.message
+                return
+            }
+            if (root.windowApp) {
+                root.phase = root.message = ""
+                return
+            }
+            root.phase = install ? "install" : "sent"
+            root.message = install ? "In Terminal. Press Enter there to install." : "In Terminal. You press Enter."
+            if (!install) resetTimer.restart()
+        }
+        if (windowApp) Kit.Theme.act("tools", "open", {name: tool.id}, done)
+        else Kit.Theme.call("Put", [line], done)
+    }
+    function pick(url) {
+        const value = String(url)
+        if (!value.startsWith("file:///")) return
+        let path
+        try { path = decodeURIComponent(value.slice(7)) } catch (_) { return }
+        if (/[\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]/.test(path)) return
+        file = path
+        phase = message = ""
+    }
+    FileDialog { id: picker; onAccepted: root.pick(selectedFile) }
+    FolderDialog { id: folder; onAccepted: root.pick(selectedFolder) }
+    DropArea {
+        anchors.fill: parent
+        enabled: root.normal && root.needsPath && !root.needsFolder && !root.missing
+        onEntered: drag => { drag.accepted = drag.hasUrls && drag.urls.length === 1 }
+        onDropped: drop => { if (drop.urls.length === 1) root.pick(drop.urls[0]) }
+    }
     component Words: Text {
         Layout.fillWidth: true
+        Layout.minimumWidth: 0
         textFormat: Text.PlainText
         font.family: Kit.Theme.family
-        font.pixelSize: Kit.Theme.body
+        font.pixelSize: Kit.Theme.label
         wrapMode: Text.Wrap
         color: Kit.Theme.textPrimary
     }
-    component Hint: Words {
-        font.pixelSize: Kit.Theme.label
-        color: Kit.Theme.textSecondary
-    }
+    component Hint: Words { color: Kit.Theme.textSecondary }
     component Action: Kit.Button {
         Layout.maximumWidth: content.width
         onActiveFocusChanged: if (activeFocus) scroll.reveal(this)
     }
+    component Level: Row {
+        required property int value
+        id: level
+        spacing: 4
+        visible: value > 0
+        Repeater {
+            model: 3
+            delegate: Rectangle {
+                required property int index
+                width: 5; height: 5; radius: 3
+                color: index < level.value ? Kit.Theme.accentBase : Kit.Theme.lineStrong
+            }
+        }
+    }
     Flickable {
         id: scroll
         anchors.fill: parent
-        anchors.margins: 18
+        anchors.margins: root.compact ? 16 : 20
         clip: true
         contentWidth: width
         contentHeight: content.implicitHeight
@@ -80,6 +178,7 @@ Rectangle {
         ColumnLayout {
             id: content
             width: scroll.width
+            height: Math.max(scroll.height, implicitHeight)
             spacing: 10
             Action {
                 visible: root.compact
@@ -87,31 +186,26 @@ Rectangle {
                 glyph: "arrow-left"
                 onClicked: root.back()
             }
-            Words {
-                font.pixelSize: Kit.Theme.title
-                font.weight: Font.DemiBold
-                text: root.tool?.name || ""
-            }
-            Hint {
-                text: (root.tool?.difficulty || "") + (root.tool?.installed === false ? " · Missing from this system"
-                    : root.tool?.installed === true ? " · Installed" : " · Installation unknown")
-            }
-            Words { text: root.tool?.does || "" }
-            Hint { visible: !!text; text: root.tool?.limit || "" }
-            Action {
-                id: studyButton
-                text: root.learning ? "Close question" : "Learn it"
-                glyph: "book-open"
-                kind: "primary"
-                onClicked: {
-                    root.study()
-                    if (root.learning) Qt.callLater(root.focusContent)
+            RowLayout {
+                Layout.fillWidth: true
+                Words {
+                    id: title
+                    font.pixelSize: Kit.Theme.title
+                    font.weight: Font.DemiBold
+                    maximumLineCount: 2
+                    elide: Text.ElideMiddle
+                    text: (root.tool?.name || "") + (root.comparing ? " or " + root.other.name : "")
+                    HoverHandler { id: hover }
+                    Kit.Tip { text: title.text; visible: hover.hovered && title.truncated }
                 }
+                Level { value: root.comparing ? 0 : root.tool?.level || 0 }
             }
+            Hint { text: root.comparing ? "They do the same job." : root.tool?.does || ""; Layout.topMargin: -6 }
             Words {
-                visible: root.learning
+                visible: root.learning && !!root.other
+                font.pixelSize: Kit.Theme.body
                 font.weight: Font.DemiBold
-                text: "Which description fits " + (root.tool?.instead[0]?.name || "") + "?"
+                text: "Which one is " + (root.other?.name || "") + "?"
             }
             Repeater {
                 id: quiz
@@ -119,6 +213,8 @@ Rectangle {
                 delegate: C.AbstractButton {
                     id: option
                     required property var modelData
+                    readonly property bool isAnswer: modelData.id === root.other?.id
+                    readonly property bool marked: (root.correct || root.attempts >= 2) ? isAnswer : root.attempts > 0 && !isAnswer
                     Layout.fillWidth: true
                     implicitHeight: optionText.implicitHeight + 20
                     focusPolicy: Qt.StrongFocus
@@ -127,101 +223,218 @@ Rectangle {
                     onActiveFocusChanged: if (activeFocus) scroll.reveal(option)
                     Keys.onReturnPressed: click()
                     onClicked: {
-                        const right = modelData.id === root.tool.instead[0].id
-                        root.answer = right ? "Correct. " + root.tool.instead[0].why
-                                            : "That describes " + root.tool.name + ". Try the other answer."
-                        if (right) root.answered(root.tool.id)
+                        if (root.correct || root.attempts >= 2) return
+                        if (isAnswer) {
+                            root.correct = true
+                            root.answer = "Right. " + root.tool.instead[0].why
+                            root.answered(root.tool.id)
+                        } else {
+                            ++root.attempts
+                            root.answer = root.attempts < 2 ? "That is " + modelData.name + ". Try the other one." :
+                                "The highlighted answer describes " + root.other.name + ". Try it again later."
+                        }
                         Qt.callLater(scroll.reveal, feedback)
                     }
                     background: Rectangle {
                         radius: 6
-                        color: option.visualFocus || option.hovered ? Kit.Theme.accentSoft : Kit.Theme.surfaceRaised
+                        color: option.marked ? Qt.alpha(option.isAnswer ? Kit.Theme.stateOk : Kit.Theme.stateStop, .14) :
+                            option.visualFocus || option.hovered ? Kit.Theme.accentSoft : Kit.Theme.surfaceRaised
                     }
-                    contentItem: Words {
-                        id: optionText
-                        text: option.modelData.does
-                        font.pixelSize: Kit.Theme.label
-                    }
+                    contentItem: Words { id: optionText; text: option.modelData.does }
                     padding: 10
                 }
             }
-            Words { id: feedback; visible: !!text; text: root.answer }
             Words {
-                visible: !!root.tool?.install
-                text: "Install the package"
-                font.weight: Font.DemiBold
-            }
-            Hint {
-                visible: !!root.tool?.install
-                text: "Needs an internet connection, space and administrator approval."
-            }
-            Kit.Command {
-                visible: !!line
-                Layout.fillWidth: true
-                Layout.minimumWidth: 0
-                line: root.tool?.install || ""
-                onActiveFocusChanged: if (activeFocus) scroll.reveal(this)
-            }
-            Words {
-                visible: !!root.tool?.first
-                text: "First command"
-                font.weight: Font.DemiBold
-                Layout.topMargin: 6
-            }
-            Kit.Command {
-                Layout.fillWidth: true
-                Layout.minimumWidth: 0
-                visible: !!line
-                line: root.tool?.first || ""
-                onActiveFocusChanged: if (activeFocus) scroll.reveal(this)
+                id: feedback
+                visible: !!text
+                text: root.answer
+                color: root.correct ? Kit.Theme.stateOk : Kit.Theme.textSecondary
             }
             Repeater {
-                model: root.tool?.parts || []
-                delegate: ColumnLayout {
+                model: root.comparing && root.other ? [root.tool, root.other] : []
+                delegate: Rectangle {
+                    id: comparison
                     required property var modelData
-                    id: part
+                    required property int index
                     Layout.fillWidth: true
-                    spacing: 3
+                    implicitHeight: card.implicitHeight + 24
+                    color: Kit.Theme.surfaceRaised
+                    radius: 10
+                    ColumnLayout {
+                        id: card
+                        width: parent.width - 24
+                        anchors.centerIn: parent
+                        spacing: 7
+                        RowLayout {
+                            Words { text: comparison.modelData.name; font.weight: Font.Medium }
+                            Level { value: comparison.modelData.level }
+                        }
+                        Hint {
+                            text: (comparison.index ? root.tool : root.other)?.instead.find(
+                                o => o.id === comparison.modelData.id)?.why || comparison.modelData.does
+                        }
+                        Action {
+                            text: "Use " + comparison.modelData.name
+                            surface: Kit.Theme.surfaceHover
+                            onClicked: { root.comparing = false; root.visit(comparison.modelData.id) }
+                        }
+                    }
+                }
+            }
+            Hint {
+                visible: root.normal && root.installing && !root.received
+                color: Kit.Theme.stateWarn
+                text: root.offline ? "Not on this stick, and there is no internet." :
+                      root.temporary ? "You started in Leave no trace. It will be gone when you shut down." : "Not on this stick"
+            }
+            Hint {
+                visible: root.normal && !root.tool?.first
+                text: root.tool?.parent ? "You don’t start this one yourself. " + root.lookup[root.tool.parent].name + " uses it." :
+                      "No example line yet. Read the manual to learn more."
+            }
+            Words {
+                visible: root.normal && root.phase === "installed"
+                text: root.message
+                color: Kit.Theme.stateOk
+            }
+            Kit.Command {
+                visible: root.normal && !!line && !root.windowApp && !root.unavailable && root.phase !== "install"
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+                line: root.line
+                enabled: root.ready
+                onActiveFocusChanged: if (activeFocus) scroll.reveal(this)
+            }
+            Words {
+                visible: root.normal && !!root.message && root.phase !== "installed"
+                text: root.message
+                color: root.failed ? Kit.Theme.stateWarn : Kit.Theme.stateOk
+            }
+            Hint {
+                visible: root.normal && root.phase === "install"
+                text: "This page changes when it is ready."
+            }
+            Hint {
+                visible: root.normal && root.installing && !root.unavailable && !root.received && !root.failed
+                text: "Needs internet and administrator approval."
+            }
+            RowLayout {
+                visible: root.normal && root.needsPath && !root.missing && !root.received && !root.failed
+                Layout.fillWidth: true
+                Hint {
+                    text: root.file ? root.file.split("/").pop() : root.needsFolder ? "Which folder?" : "Which file?"
+                    wrapMode: Text.NoWrap
+                    elide: Text.ElideMiddle
+                }
+                Action {
+                    id: choose
+                    text: root.needsFolder ? "Choose a folder" : "Choose a file"
+                    onClicked: root.needsFolder ? folder.open() : picker.open()
+                }
+            }
+            Repeater {
+                model: root.normal && !root.received && !root.failed && !root.installing ?
+                       root.parts.slice(0, root.more ? root.parts.length : 4) : []
+                delegate: RowLayout {
+                    id: part
+                    required property var modelData
+                    Layout.fillWidth: true
+                    spacing: 9
                     Words {
+                        Layout.fillWidth: false
+                        Layout.preferredWidth: Math.min(content.width * .43, Math.max(40, implicitWidth))
                         font.family: Kit.Theme.mono
-                        font.pixelSize: Kit.Theme.label
-                        color: Kit.Theme.accentBase
                         text: part.modelData[0]
+                        color: text.startsWith("-") ? Kit.Theme.codeFlag : Kit.Theme.codeValue
+                        Layout.alignment: Qt.AlignTop
                     }
                     Hint { text: part.modelData[1] }
                 }
             }
             Action {
-                visible: !!root.tool?.first
-                enabled: !root.busy
-                text: root.tool?.install ? "Put install line in Terminal" : "Put in Terminal"
-                glyph: "terminal-window"
-                onClicked: root.put(root.tool.install || root.tool.first)
+                visible: root.normal && !root.received && !root.failed && !root.installing && root.parts.length > 4
+                kind: "link"
+                text: root.more ? "Show fewer parts" : (root.parts.length - 4) + " more parts"
+                onClicked: root.more = !root.more
             }
             Hint {
-                id: receipt
-                color: root.message ? Kit.Theme.textPrimary : Kit.Theme.textSecondary
-                text: root.message || (root.tool?.first ? "The line stays editable until you press Enter."
-                                                        : "This entry has a description and comparison only.")
+                visible: root.normal && !root.missing && !root.received && !root.failed && !!root.tool?.limit
+                text: root.tool?.limit || ""
             }
-            Words {
-                Layout.topMargin: 12
-                font.weight: Font.DemiBold
-                text: "After this"
+            Hint {
+                visible: root.normal && root.windowApp && !root.received
+                text: root.tool?.id === "wireshark" ? "Capturing traffic may need administrator approval." : "Opens in its own window."
             }
-            Repeater {
-                model: root.tool?.instead || []
-                delegate: ColumnLayout {
-                    id: comparison
-                    required property var modelData
+            Item { Layout.fillHeight: true; visible: !root.normal || root.parts.length > 4 }
+            Flow {
+                Layout.fillWidth: true
+                Layout.preferredHeight: implicitHeight
+                spacing: 6
+                Action {
+                    id: main
+                    visible: root.normal && !!root.tool?.first && !root.unavailable && !root.received
+                    enabled: !root.busy && root.ready
+                    kind: "primary"
+                    working: root.busy
+                    verb: "Opening…"
+                    text: root.failed ? "Try again" : root.installing ? "Put install line in Terminal" :
+                          root.windowApp ? "Open " + root.tool.name : "Put in Terminal"
+                    onClicked: root.primary()
+                }
+                Action {
+                    visible: root.normal && root.failed && !!root.line && !root.windowApp
+                    text: "Copy instead"
+                    onClicked: { desk.copy(root.line); root.message = "Copied"; root.phase = "copied"; resetTimer.restart() }
+                }
+                Action {
+                    visible: root.normal && root.unavailable && !!root.alternative
+                    text: "Use " + (root.alternative?.name || "") + " instead"
+                    kind: "primary"
+                    onClicked: root.visit(root.alternative.id)
+                }
+                Action {
+                    visible: root.normal && root.unavailable
+                    text: "Open Wi-Fi"
+                    onClicked: Kit.Theme.call("Toggle", ["connections"])
+                }
+                Action {
+                    id: manualButton
+                    visible: root.normal && !root.tool?.first && !root.tool?.parent && !!root.manual
+                    text: "Open the manual"
+                    onClicked: Qt.openUrlExternally(root.manual)
+                }
+                Action {
+                    visible: root.normal && !!root.tool?.parent
+                    text: "Go to " + (root.lookup?.[root.tool?.parent]?.name || "")
+                    onClicked: root.visit(root.tool.parent)
+                }
+                Action {
+                    id: studyButton
+                    visible: !root.comparing && (root.learning ||
+                        (!!root.other && !root.received && !root.failed && !root.missing && !root.tool?.parent))
+                    text: root.learning ? "Back to the tool" : root.known ? "Ask me again" : "Learn it"
+                    onClicked: { root.study(); Qt.callLater(root.focusContent) }
+                }
+                Action {
+                    visible: root.comparing || root.phase === "install"
+                    text: "Back to the tool"
+                    onClicked: root.reset()
+                }
+            }
+            Item { Layout.fillHeight: true; visible: root.normal && root.parts.length <= 4 }
+            ColumnLayout {
+                visible: root.normal && !root.received && !root.failed && !!root.other && !root.tool?.parent
+                Layout.fillWidth: true
+                spacing: 3
+                Hint { text: root.missing ? "For the same job" : "After this"; font.pixelSize: Kit.Theme.caption }
+                RowLayout {
                     Layout.fillWidth: true
-                    spacing: 5
                     Action {
-                        text: comparison.modelData.name
-                        glyph: "arrow-right"
-                        onClicked: root.visit(comparison.modelData.id)
+                        text: root.other?.name || ""
+                        kind: "link"
+                        onClicked: { root.comparing = true; scroll.contentY = 0 }
                     }
-                    Hint { text: comparison.modelData.why }
+                    Hint { text: root.tool?.instead[0]?.why || "" }
                 }
             }
         }

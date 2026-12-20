@@ -11,7 +11,30 @@
   }
  },
  "R24.1": {"open": "toolbox.browse('web', false)", "click": ["On this stick"]},
- "R24.2": {"open": "toolbox.example('gobu')"},
+ "R24.2": {"size": [1180, 600], "open": "toolbox.example('buster')"},
+ "R24.6": {
+  "size": [1180, 470], "open": "toolbox.visit('testdisk', false)", "click": ["Put install line"],
+  "answers": {"State tools": {"from": "desk", "change": {"offline": false, "tools": {"testdisk": {"installed": false, "install": "sudo apt install testdisk"}}}}}
+ },
+ "R24.7": {
+  "size": [1180, 470], "open": "toolbox.visit('testdisk', false)",
+  "inside": {"ToolDetail": "previouslyMissing = true"},
+  "then": "toolbox.refresh()"
+ },
+ "R24.8": {
+  "size": [1180, 470], "open": "toolbox.visit('testdisk', false)",
+  "answers": {"State tools": {"from": "desk", "change": {"offline": true, "tools": {"testdisk": {"installed": false, "install": "sudo apt install testdisk"}, "foremost": {"installed": true, "install": ""}}}}}
+ },
+ "R24.9": {
+  "size": [1180, 470], "open": "toolbox.visit('testdisk', false)",
+  "answers": {"State tools": {"from": "desk", "change": {"temporary": true, "offline": false, "tools": {"testdisk": {"installed": false, "install": "sudo apt install testdisk"}}}}}
+ },
+ "R24.10": {"size": [1180, 470], "open": "toolbox.visit('binwalk', false)"},
+ "R24.12": {"size": [1180, 470], "open": "toolbox.visit('foremost', false)"},
+ "R24.14": {"size": [1180, 470], "open": "toolbox.visit('secure-socket-funneling-windows-binaries', false)"},
+ "R24.15": {"size": [1180, 470], "open": "toolbox.visit('binwalk3', false)"},
+ "R24.16": {"size": [1180, 470], "open": "toolbox.openLesson('testdisk')", "click": ["Brings back lost partitions", "Brings back lost partitions"]},
+ "R24.17": {"size": [1180, 470], "open": "toolbox.visit('testdisk', false)", "inside": {"ToolDetail": "comparing = true"}},
  "R24.18": {"size": [640, 366], "open": "toolbox.example('photo')", "then": "toolbox.offer(0, 220, 90)"},
  "R24.19": {"size": [640, 366], "answers": {"State tools": null}, "wait": 0.5},
  "R24.20": {"size": [640, 366], "answers": {"State tools": {"ok": false, "message": "The catalogue is unavailable."}}},

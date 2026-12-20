@@ -8,10 +8,14 @@ import re
 
 from .. import paths, recipes
 from ..controls import ControlError
-from ..run import run
+from ..run import launch, run
+from . import stick
 
 _CATALOGUE = paths.DATA / "tools.json"
 _EXAMPLES = paths.DATA / "tool-examples.json"
+_STATUS = Path("/var/lib/dpkg/status")
+_WINDOWS = {"wireshark": "wireshark", "sqlitebrowser": "sqlitebrowser", "inspectrum": "inspectrum"}
+_host = None
 _FEATURED = ("libimage-exiftool-perl", "hashdeep", "rfkill", "sqlitebrowser", "clamav", "binwalk")
 _WORDS = {
     "sudo": "Ask for administrator approval.",
@@ -31,6 +35,11 @@ _WORDS = {
     "{folder}": "Replace FOLDER with the folder to check.",
     "{network}": "A sample network range. The number after / sets its size.",
 }
+
+
+def bind(host):
+    global _host
+    _host = host
 
 
 def _example(tool, examples, fill):
@@ -75,6 +84,8 @@ def _read(catalogue_stamp, example_stamp):
             "difficulty": data["levels"][str(tool["level"])] or "Supports other tools",
             "start": tool["start"], "jobs": tool["jobs"], "first": line, "parts": parts,
             "instead": choices, "limit": limit, "home": tool.get("home", ""),
+            "window": key in _WINDOWS and line == _WINDOWS[key],
+            "parent": "binwalk" if key == "binwalk3" else "",
         }
     return rows, jobs, data["stopWords"], data["asks"]
 
@@ -100,7 +111,7 @@ def _installed(stamp):
 
 def _packages():
     try:
-        return _installed(Path("/var/lib/dpkg/status").stat().st_mtime_ns)
+        return _installed(_STATUS.stat().st_mtime_ns)
     except OSError:
         return None
 
@@ -126,7 +137,15 @@ def _snapshot():
         return counts[program] + (counts["photorec"] if row["id"] == "testdisk" else 0)
 
     manual = paths.DATA.parent / "manual/find-a-tool/index.html"
+    # Read the existing connectivity assessment. Do not start an internet check.
+    network = run(["nmcli", "-g", "CONNECTIVITY", "general"], timeout=2)
+    offline = network.ok and network.output.strip().lower() in {"none", "limited", "portal"}
+    try:
+        temporary = stick.state()["mode"] == "Leave no trace"
+    except ControlError:
+        temporary = False
     return {"jobs": jobs, "stopWords": stop, "asks": asks, "recipeCount": len(cards),
+            "offline": offline, "temporary": temporary,
             "manual": manual.as_uri() if manual.is_file() else "",
             "tools": [{**_availability(row, packages), "recipes": count(row)} for row in rows.values()],
             "featured": [key for key in _FEATURED if key in rows]}
@@ -159,11 +178,44 @@ def show(name):
 
 
 async def act(action, args):
+    if action == "open":
+        name = args.get("name")
+        if not isinstance(name, str) or name not in _WINDOWS:
+            raise ControlError("Choose an application with its own window.")
+        result = await asyncio.to_thread(launch, [_WINDOWS[name]])
+        if not result.ok:
+            raise ControlError(result.message, result.code)
+        return {"ok": True}
     if action == "show":
         return await asyncio.to_thread(show, args.get("name"))
     raise ControlError("Give the name of a tool to look up.")
 
 
 async def watch():
-    # State checks the file timestamps on each visit; no polling while the window is closed.
-    await asyncio.Future()
+    # dpkg replaces the status file. Watch its directory so a rename cannot lose the watch.
+    if not _STATUS.parent.is_dir():
+        await asyncio.Future()
+    from watchdog.events import FileSystemEventHandler
+    from watchdog.observers import Observer
+    loop = asyncio.get_running_loop()
+    changed = asyncio.Event()
+
+    class Changes(FileSystemEventHandler):
+        def on_any_event(self, event):
+            if event.event_type in {"created", "moved", "modified", "deleted"} and str(_STATUS) in (
+                    event.src_path, getattr(event, "dest_path", "")):
+                loop.call_soon_threadsafe(changed.set)
+
+    observer = Observer()
+    observer.schedule(Changes(), str(_STATUS.parent))
+    await asyncio.to_thread(observer.start)
+    try:
+        while True:
+            await changed.wait()
+            await asyncio.sleep(.25)
+            changed.clear()
+            _installed.cache_clear()
+            _host.Changed("tools")
+    finally:
+        observer.stop()
+        await asyncio.to_thread(observer.join)
