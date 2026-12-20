@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T15:23Z",
+ "updated": "2026-12-20T15:34Z",
  "milestones": [
   {
    "id": "M0",
@@ -1043,8 +1043,8 @@
      "summary": "Say what you want to do, and get the tools that do it.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "blocked",
+     "note": "Shared stop words and 12 local questions verified in the launcher and on the website. Groups, filters, keyboard navigation, menu and empty results are built. Seven desktop comparisons, no harness warnings. F3 and the full search examples require directed offensive discovery or credential guidance. Leave the other comparisons open for the detail and responsive work. The menu still lacks dock pinning.",
      "started": "2026-12-20T15:23Z",
      "finished": "",
      "by": "codex"
@@ -1678,6 +1678,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-20T15:34Z",
+   "id": "M10-08",
+   "state": "blocked",
+   "text": "Shared stop words and 12 local questions verified in the launcher and on the website. Groups, filters, keyboard navigation, menu and empty results are built. Seven desktop comparisons, no harness warnings. F3 and the full search examples require directed offensive discovery or credential guidance. Leave the other comparisons open for the detail and responsive work. The menu still lacks dock pinning.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-20T15:23Z",
    "id": "M10-07",
    "state": "blocked",
@@ -2228,13 +2235,6 @@
    "id": "M5-01",
    "state": "doing",
    "text": "362 of 396 tools now have plain descriptions and comparisons. Continue at tiger in docs/data/tools.json.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T15:25Z",
-   "id": "M5-01",
-   "state": "doing",
-   "text": "302 of 396 tools now have plain descriptions and comparisons. Continue at rizin-cutter in docs/data/tools.json.",
    "by": "codex"
   }
  ]
