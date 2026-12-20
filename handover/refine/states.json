@@ -3392,10 +3392,10 @@
    "title": "Still getting ready",
    "sheet": "The launcher: ",
    "note": "Typing works at once. This line shows only if the index takes longer than a second.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same 880 by 154 short window, clock, one-second delay, search field and footer. Tool count is unavailable until the index has loaded.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z",
+   "at": "2026-12-20T18:24Z",
    "compared": "2026-12-20T18:23Z",
    "points": [
     1,
