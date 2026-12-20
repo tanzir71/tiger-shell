@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**176 of 569 finished.** 358 to do, 35 built, not checked, 166 checked, 10 left out.
+**177 of 569 finished.** 358 to do, 34 built, not checked, 166 checked, 11 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
-| M11-04 The launcher | 1 of 16 | R6.2-12, R20.2, F35, F37 | F36 |
+| M11-04 The launcher | 2 of 16 | R6.3-12, R20.2, F35, F37 | F36 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
 | M11-07 Other apps | 0 of 2 | - | R18.18-19 |
@@ -60,6 +60,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Left out, and why
 
+- **R6.2 Results, and what the chosen one does**: Compared six results, group labels, highlighted row, preview, facts and actions. Used a local file recipe. Mapping commands and related actions excluded.
 - **R8.6 Yours, and ready**: The marked network view was exercised with local traffic, but the depicted network mapping recipe is still unavailable under M10-12. Not claiming that command as verified.
 - **R9.1 Terminal, with a command typed**: Compared all six tiles, five rows and footer at 1000 by 378 using Git. The pictured offensive examples are outside this pass.
 - **R9.5 An unknown command**: Compared the same empty-state size and suggestion button. The brief requires hiding unknown text. The button opens the suggested local manual, and the requested offensive examples are absent.

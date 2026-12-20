@@ -3276,10 +3276,10 @@
    "title": "Results, and what the chosen one does",
    "sheet": "The launcher: From opening it to an answer",
    "note": "Nmap comes before arp-scan, as in 1.3. Facts have icons, and Only looks is state.ok. Every button is the one the recipe uses.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared six results, group labels, highlighted row, preview, facts and actions. Used a local file recipe. Mapping commands and related actions excluded.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z",
+   "at": "2026-12-20T18:24Z",
    "compared": "2026-12-20T18:23Z",
    "points": [
     8,
