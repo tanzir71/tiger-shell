@@ -75,6 +75,26 @@ Item {
         if (popup.hasDefaultAction) api.defaultActionInvoked()
         else expanded = !expanded
     }
+    // Wrap to three lines at word boundaries. Text still handles long
+    // uninterrupted names and scripts that do not separate words with spaces.
+    FontMetrics { id: measure; font: body.font }
+    function brief(text, width) {
+        if (expanded || width < 1 || text.length < 40) return text
+        let lines = [], line = ""
+        for (const word of text.slice(0, 1024).split(" ")) {
+            const next = line ? line + " " + word : word
+            if (measure.advanceWidth(next) > width && line) {
+                if (lines.length === 2) {
+                    while (line.includes(" ") && measure.advanceWidth(line + "…") > width)
+                        line = line.slice(0, line.lastIndexOf(" "))
+                    return [...lines, line + "…"].join("\n")
+                }
+                lines.push(line)
+                line = word
+            } else line = next
+        }
+        return text
+    }
     function transferText() {
         const job = popup.jobDetails
         const file = (job?.descriptionValue1 || "").split("/").pop()
@@ -224,7 +244,7 @@ Item {
             visible: !card.code
             width: parent.width
             color: card.muted
-            text: card.detail
+            text: card.brief(card.detail, width)
             wrapMode: Text.Wrap
             lineHeight: Math.round(16 * card.factor)
             lineHeightMode: Text.FixedHeight

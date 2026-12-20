@@ -244,7 +244,26 @@ PlasmoidItem {
         // size negotiation. Apply the new hints after that layout pass.
         property int measuredHeight: 110
         onPopupHeightChanged: settle.restart()
-        Timer { id: settle; interval: 1; onTriggered: view.measuredHeight = view.popupHeight }
+        Timer {
+            id: settle
+            interval: 16
+            onTriggered: {
+                view.measuredHeight = view.popupHeight
+                verifySize.restart()
+            }
+        }
+        // Plasma may restore its saved size after accepting the hints for the
+        // first frame. Only resize our own popup, never the containing panel.
+        Timer {
+            id: verifySize
+            interval: 100
+            onTriggered: {
+                const win = view.popup
+                if (root.expanded && win?.visible && win.title === "Tiger Shell Control Centre"
+                        && Math.abs(win.height - view.popupHeight) > 2)
+                    win.height = view.popupHeight
+            }
+        }
         Layout.preferredHeight: measuredHeight - padTop - padBottom
         Layout.minimumWidth: Layout.preferredWidth
         Layout.minimumHeight: Layout.preferredHeight
@@ -264,7 +283,7 @@ PlasmoidItem {
                 else if (root.expanded) power.forceActiveFocus()
             }
             function onExpandedChanged() {
-                if (root.expanded) { scroller.contentY = 0; view.forceActiveFocus() }
+                if (root.expanded) { scroller.contentY = 0; view.forceActiveFocus(); settle.restart() }
             }
         }
         Rectangle {
