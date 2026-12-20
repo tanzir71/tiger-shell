@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**244 of 569 finished.** 287 to do, 38 built, not checked, 221 checked, 23 left out.
+**245 of 569 finished.** 287 to do, 37 built, not checked, 222 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
 | M11-08 The bar | 36 of 36 | - | - |
-| M11-09 The island, the clipboard and workspaces | 0 of 17 | R1.29-36, R4.10-15, R22.20-21, F38 | - |
+| M11-09 The island, the clipboard and workspaces | 1 of 17 | R1.30-36, R4.10-15, R22.20-21, F38 | - |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
@@ -86,6 +86,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R1.29 Nothing copied** (2026-12-20, codex): Home lab alone on the near-black pill. 36 px Plasma panel and actual wallpaper.
 - **R1.27 Stick pulled out** (2026-12-20, codex): Red stick out warning with return hint. Native tray spacing.
 - **R1.28 Installed on a computer** (2026-12-20, codex): No stick chip for installed system. Actual wallpaper through panel.
 - **R1.37 Rest** (2026-12-20, codex): X-ray rests on dark fill. Live adjoining tray and wallpaper.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R18.14 As the administrator** (2026-12-20, codex): Amber root before the grey directory, blue command, matching 20 px lines and cursor in a real isolated administrator shell. whoami confirmed root, so output has fewer lines. Native caption remains.
 - **R18.15 A command that did not work** (2026-12-20, codex): All four colour points match. A missing demo command returned red 127, the full grey Super / hint and a new prompt after a blank line. The test uses an invented name and Konsole's own title.
 - **R18.16 A line put there by a recipe** (2026-12-20, codex): Padma shows an editable blue command and green file, teal cursor and grey Enter runs it. Left removed just the hint. The reviewed recipe keeps -- and the full absolute test path so the cursor sits farther right.
-- **R18.1 In front** (2026-12-20, codex): The real 372 wide Konsole has a 36 px title strip with 12 px medium text, rounded corners and evenly spaced buttons. Aurorae draws its own caption in one colour.
