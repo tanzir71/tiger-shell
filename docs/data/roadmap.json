@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T16:57Z",
+ "updated": "2026-12-20T17:36Z",
  "milestones": [
   {
    "id": "M0",
@@ -1158,10 +1158,10 @@
      "summary": "Press a tile and the keys go to the app in front.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Point below the dock or press Super and / to see shortcuts and use one in the app in front.",
      "started": "2026-12-20T16:57Z",
-     "finished": "",
+     "finished": "2026-12-20T17:36Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T17:36Z",
+   "id": "M11-01",
+   "state": "done",
+   "text": "Point below the dock or press Super and / to see shortcuts and use one in the app in front.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T16:57Z",
    "id": "M10-16",
@@ -2228,13 +2235,6 @@
    "id": "M6-03",
    "state": "done",
    "text": "Package SayDraft for offline Bangla and English speech with a local model and an isolated Linux worker",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T16:14Z",
-   "id": "M6-02",
-   "state": "done",
-   "text": "Let Ingle put background apps to sleep after ten minutes and choose which ones stay awake for alerts",
    "by": "codex"
   }
  ]
