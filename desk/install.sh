@@ -48,7 +48,7 @@ fi
 apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-tomlkit python3-watchdog python3-pyudev \
     zsh konsole dolphin wl-clipboard xdg-desktop-portal-kde libkf6config-bin systemsettings kdialog \
     appmenu-gtk3-module qml6-module-org-kde-plasma-workspace keepassxc fonts-noto-core kwin-style-aurorae \
-    sddm kwin-wayland qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-templates \
+    sddm libpam-kwallet5 ksshaskpass kwin-wayland qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-templates \
     plymouth plymouth-label plymouth-themes gcc libc6-dev libpng-dev kscreen libkscreen-bin \
     qdbus-qt6 pkexec python3-pil python3-pyside6.qtquick python3-pyside6.qtqml python3-pyside6.qtdbus \
     python3-pyside6.qtsvg python3-pyside6.qtquickcontrols2 qml6-module-org-kde-layershell \
@@ -116,7 +116,9 @@ for app in toolbox watch ingle slate phone; do
     install -D -m 0644 "icons/$app.png" "/usr/share/icons/hicolor/256x256/apps/tiger-$app.png"
 done
 install -D -m 0644 plasma/config/tiger-shell.sh /etc/xdg/plasma-workspace/env/tiger-shell.sh
-for file in kdeglobals kwinrc kscreenlockerrc; do
+skel_files=(kdeglobals kwinrc kscreenlockerrc kiorc kwalletrc plasma-welcomerc KDE/UserFeedback.conf
+            autostart/org.kde.{discover.notifier,plasma-welcome}.desktop)
+for file in "${skel_files[@]}"; do
     if [[ ! -e $lib/skel/$file && ! -e $lib/skel/$file.absent ]]; then
         if [[ -f /etc/skel/.config/$file ]]; then
             install -D -m 0600 "/etc/skel/.config/$file" "$lib/skel/$file"
@@ -126,7 +128,11 @@ for file in kdeglobals kwinrc kscreenlockerrc; do
     fi
 done
 /bin/bash plasma/config/defaults.sh
-for file in kdeglobals kwinrc kscreenlockerrc; do
+install -Dm0644 plasma/config/tiger-shell.js -t /etc/firefox-esr
+for entry in org.kde.discover.notifier org.kde.plasma-welcome; do
+    install -Dm0644 plasma/config/silent.desktop "/etc/skel/.config/autostart/$entry.desktop"
+done
+for file in "${skel_files[@]}"; do
     install -m 0600 "/etc/skel/.config/$file" "$lib/skel/$file.installed"
 done
 install -m 0644 units/*.service "$units/"

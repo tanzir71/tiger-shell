@@ -16,7 +16,7 @@ Depends: ${misc:Depends},
  kwin-wayland, kwin-style-aurorae, appmenu-gtk3-module, wl-clipboard,
  brightnessctl, tealdeer, keepassxc, fcitx5, fcitx5-m17n, m17n-db, tesseract-ocr-ben,
  python3-pyside6.qtquick, qml6-module-org-kde-layershell,
- kdeconnect (>= 26.08.3-1+tiger1)
+ libpam-kwallet5, ksshaskpass, kdeconnect (>= 26.08.3-1+tiger1)
 Description: Tiger Shell desktop for Kali Linux
  Installs the whole desk. New accounts start with the bar and dock.
  Existing users can choose the layout with desk setup.

@@ -12,6 +12,7 @@ test -f /.dockerenv
 cd /src/desk
 if (( EUID == 0 )); then
     install -Dm0644 apps/*.desktop -t /usr/share/applications
+    install -Dm0644 plasma/config/tiger-shell.js -t /etc/firefox-esr
     install -Dm0644 plasma/menus/tiger-file.desktop -t /usr/share/kio/servicemenus
     install -Dm0644 plasma/menus/sessionui.rc -t /usr/share/kxmlgui5/konsole
     install -Dm0644 apps/kglobalaccel/*.desktop -t /usr/share/kglobalaccel

@@ -8,6 +8,19 @@ write() {
 }
 write kdeglobals KDE AnimationDurationFactor 0
 write kdeglobals KDE SingleClick false
+write kiorc Confirmations ConfirmTrash false
+write kiorc Confirmations ConfirmDelete true
+write kiorc 'Executable scripts' behaviourOnLaunch alwaysAsk
+write kwalletrc Wallet Enabled true
+write kwalletrc Wallet 'First Use' false
+write kwalletrc Wallet 'Default Wallet' kdewallet
+write kwalletrc Wallet 'Local Wallet' kdewallet
+write kwalletrc Wallet 'Use One Wallet' true
+version=$(dpkg-query -W -f='${Version}' plasma-workspace)
+version=${version#*:}
+write plasma-welcomerc General LastSeenVersion "${version%%-*}"
+write plasma-welcomerc General ShowUpdatePage false
+write KDE/UserFeedback.conf UserFeedback Enabled false
 write kdeglobals Icons Theme TigerShell
 # Every Qt program's buttons, lists and menus, drawn by Kvantum from the theme's own SVG.
 write kdeglobals KDE widgetStyle kvantum

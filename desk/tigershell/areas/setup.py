@@ -5,13 +5,14 @@ import logging
 
 from dbus_fast import Message, MessageType
 
-from .. import appearance, paths, settings, shortcuts
+from .. import appearance, crash, paths, settings, shortcuts
 from ..controls import ControlError
 
 _backup = paths.STATE / "panels.json"
 _layout = paths.PLASMA / "layout/org.kde.plasma.desktop-layout.js"
 _lock = asyncio.Lock()
 _bus = None
+_host = None
 DOCK = {
     "files": "org.kde.dolphin", "browser": "firefox-esr", "terminal": "org.kde.konsole",
     "wireshark": "org.wireshark.Wireshark", "burpsuite": "kali-burpsuite",
@@ -21,7 +22,8 @@ DOCK = {
 
 
 def bind(host):
-    global _bus
+    global _bus, _host
+    _host = host
     _bus = host.bus
 
 
@@ -90,12 +92,14 @@ async def act(action, args):
                     await _plasma("evaluateScript", script, timeout=90)
                 finally:
                     await asyncio.to_thread(appearance.remember, before)
+                await asyncio.to_thread(crash.configure, True)
                 pending = await shortcuts.apply(_bus)
                 message = "Bar and dock installed. Use desk setup --undo to restore panels and shortcuts."
                 if pending:
                     message += " Check Settings → Shortcuts after signing in again: " + ", ".join(pending) + "."
                 return {"ok": True, "message": message}
             await shortcuts.restore(_bus)
+            await asyncio.to_thread(crash.configure, False)
             message = "Restored shortcuts and appearance. No saved panels."
             if _backup.exists():
                 panels = json.loads(_backup.read_text(encoding="utf-8"))
@@ -110,8 +114,9 @@ async def act(action, args):
                 _backup.unlink()
                 message = "Restored your Plasma panels, shortcuts and appearance."
             # Remove the generated launcher after the pairing watcher stops updating it.
-            from .phone import _dock_actions
-            await asyncio.to_thread(_dock_actions, False)
+            phone = _host.areas.modules.get("phone")
+            if phone:  # The core package can be installed without the phone package.
+                await asyncio.to_thread(phone._dock_actions, False)
             failed = await asyncio.to_thread(appearance.restore)
             if failed:
                 raise ControlError("Restored panels and shortcuts. Could not put back: " + ", ".join(failed)

@@ -64,7 +64,7 @@ RUN apt-get -o Acquire::Retries=3 install -y --no-install-recommends linux-image
 FROM vm AS apps
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get -o Acquire::Retries=3 install -y --no-install-recommends dolphin plasma-pa plasma-nm kate \
-      firefox-esr python3-pyside6.qtwidgets gtk-3-examples libgtk-3-bin wireshark qt-style-kvantum && \
+      firefox-esr ksshaskpass libpam-kwallet5 python3-pyside6.qtwidgets gtk-3-examples libgtk-3-bin wireshark qt-style-kvantum && \
     command -v dolphin wireshark
 
 # The start menu, booted from a small CD in QEMU (tests/start-menu-shot.sh).

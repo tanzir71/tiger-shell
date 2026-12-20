@@ -67,7 +67,11 @@ if command -v plymouth-set-default-theme >/dev/null && [[ $(plymouth-set-default
 fi
 rm -rf -- /usr/share/plymouth/themes/tiger-shell /usr/share/sddm/themes/tiger-shell
 rm -f -- /etc/sddm.conf.d/tiger-shell.conf
-for file in kdeglobals kwinrc kscreenlockerrc; do
+if cmp -s /etc/firefox-esr/tiger-shell.js /usr/share/tigershell/plasma/config/tiger-shell.js; then
+    rm -f -- /etc/firefox-esr/tiger-shell.js
+fi
+for file in kdeglobals kwinrc kscreenlockerrc kiorc kwalletrc plasma-welcomerc KDE/UserFeedback.conf \
+        autostart/org.kde.{discover.notifier,plasma-welcome}.desktop; do
     if cmp -s "/etc/skel/.config/$file" "$lib/skel/$file.installed"; then
         if [[ -e $lib/skel/$file.absent ]]; then
             rm -f -- "/etc/skel/.config/$file"

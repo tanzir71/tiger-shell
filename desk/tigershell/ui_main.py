@@ -6,7 +6,7 @@ import sys
 from . import paths
 
 
-def start():
+def start(view="main.qml"):
     """Create the application and load every window. Returns the application and engine, or None."""
     from PySide6.QtCore import QUrl
     from PySide6.QtGui import QGuiApplication, QImage, QPainter, QFontDatabase
@@ -57,7 +57,7 @@ def start():
     engine.addImageProvider("tiger", icons)
     # Python owns these objects. Keep them for as long as the engine exists.
     engine.keep = (bus, storage, icons)
-    engine.load(QUrl.fromLocalFile(str(paths.UI / "main.qml")))
+    engine.load(QUrl.fromLocalFile(str(paths.UI / view)))
     return (app, engine) if engine.rootObjects() else None
 
 

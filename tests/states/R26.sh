@@ -1,6 +1,6 @@
 # R26: what other programs ask, in the widget theme from M10-05. Sourced by tests/desk-shots.sh with
-# STATE_SHOTS="R26": grab, framed, place, key, click and away, from desk-shots.sh. The words are the programs' own. M10-06 adds the
-# rest of the sheet.
+# STATE_SHOTS="R26": grab, framed, place, key, click and away, from desk-shots.sh. The words are the programs' own.
+source /src/tests/states/R26-questions.sh
 
 # Kate's own question when a changed document is closed: Save is the dialog's default button.
 function close_unsaved {  # picture id, top of the question in the picture

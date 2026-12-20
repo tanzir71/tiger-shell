@@ -152,7 +152,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-03 Menus | Built | Right-click a clip, select text, or open Toolbox and Phone actions from the dock. Menus follow the four desk themes. |
 | M10-04 The X-ray panel | Built | Choose Show the command in Files or drop a file on X-ray. The panel remembers it for that window, explains changes and keeps the command in view after you copy it. |
 | M10-05 One widget theme for every program's windows | Built | Files, Terminal and Kate now share the desk’s buttons, menus and lists across all four themes. Kate opens a blank document and uses the desk’s colours for code. |
-| M10-06 What Files, Plasma and other programs ask | Planned |  |
+| M10-06 What Files, Plasma and other programs ask | Building now |  |
 | M10-07 Commands for every tool | Planned |  |
 | M10-08 Find a tool | Planned |  |
 | M10-09 The tool's own column | Planned |  |
