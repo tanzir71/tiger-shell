@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**366 of 569 finished.** 180 to do, 23 built, not checked, 331 checked, 35 left out.
+**367 of 569 finished.** 180 to do, 22 built, not checked, 332 checked, 35 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-15 Notices | 23 of 23 | - | - |
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
 | M11-17 Arranging windows | 8 of 8 | - | - |
-| M12-01 Pairing | 7 of 9 | R10.11, R10.13 | - |
+| M12-01 Pairing | 8 of 9 | R10.13 | - |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
@@ -98,6 +98,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R10.11 The codes were different** (2026-12-20, codex): Chose the mismatch action for an incoming request. Nothing was paired, explanatory copy and Look again match. Native title controls and lighter software shadow.
 - **R10.5 Looking** (2026-12-20, codex): Pair a phone, three numbered lines, looking status and editable desk name match. Native frame, live wallpaper and lighter software shadow.
 - **R10.6 Nothing after 30 seconds** (2026-12-20, codex): After the real 30 second timer, three questions, answers, Look again and Open the manual in the same places. Antialiasing and software shadow differ.
 - **R10.8 Bluetooth is off, or missing** (2026-12-20, codex): Turn on and the remaining Wi-Fi row match the off state. Also tested missing Bluetooth separately, which removes the group and shows the plain line per the brief. Names vary with discovery.
@@ -137,4 +138,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R5.10 With the control centre open** (2026-12-20, codex): The live reply popup is 340 wide, aligned to the 372 wide Control Centre with exactly 8 px between. Same top tiles and actions. The rest of the live panel shows its available controls below the illustrated tiles.
 - **R5.11 Over a film or a full-screen window** (2026-12-20, codex): Same battery warning, words and both colours over a real full-screen Konsole. The background is the live window. Plasma reported Inhibited and kept the ordinary test notice off screen.
 - **R5.21 Padma** (2026-12-20, codex): Same two Padma notices, words, app and warning icons, buttons and spacing. Six of seven samples agree. Software glyph edges and shadow differ.
-- **R5.22 Jonaki** (2026-12-20, codex): Same Jonaki stack, all seven colours, words and button order. Only software edges, shadows and live wallpaper crop differ.

@@ -5379,13 +5379,13 @@
    "title": "The codes were different",
    "sheet": "Phone: Pairing",
    "note": "Not an error. The person did the right thing.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Chose the mismatch action for an incoming request. Nothing was paired, explanatory copy and Look again match. Native title controls and lighter software shadow.",
    "by": "codex",
-   "at": "2026-12-20T22:39Z",
-   "compared": "2026-12-20T22:46Z",
+   "at": "2026-12-20T22:49Z",
+   "compared": "2026-12-20T22:48Z",
    "points": [
-    2,
+    3,
     4
    ],
    "ours": "tests/parity/refine/R10/R10.11.jpg",
