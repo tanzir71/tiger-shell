@@ -13450,10 +13450,10 @@
    "title": "The phone wants to move the pointer",
    "sheet": "Questions of our own: The phone and other devices ask",
    "note": "Only when its switch is off in Phone and the phone tries it. Allow turns it on.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same phone, two-line prompt, Not now and Allow, all three colours. Software text edges differ. Tests verified disabled, enabled, stale and unpaired cases with doubles.",
    "by": "codex",
-   "at": "2026-12-20T21:47Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:48Z",
    "points": [
     3,

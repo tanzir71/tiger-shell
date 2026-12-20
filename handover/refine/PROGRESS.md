@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**328 of 569 finished.** 216 to do, 25 built, not checked, 298 checked, 30 left out.
+**329 of 569 finished.** 216 to do, 24 built, not checked, 299 checked, 30 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-12 The clock | 3 of 3 | - | - |
 | M11-13 Wi-Fi | 8 of 8 | - | - |
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
-| M11-15 Notices | 19 of 23 | R27.17-20 | - |
+| M11-15 Notices | 20 of 23 | R27.18-20 | - |
 | M11-16 Alt Tab, keys and screens | 0 of 19 | - | R25.1-19 |
 | M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
@@ -107,6 +107,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R5.23 Neel** (2026-12-20, codex): Same Neel stack with matching words, icons and neutral buttons. The composited fill over the live wallpaper, shadow and software glyph edges differ.
 - **R27.15 Someone is calling** (2026-12-20, codex): Simulated call with the same Phone icon, caller and two actions, all three samples. Only software edges and shadows differ. Telephony plugin compiled, no real call.
 - **R27.16 A phone asks to connect** (2026-12-20, codex): Simulated incoming phone, same grouped mono code, two buttons in order and matching fills. One sample touches a software glyph. Patched pairing daemon compiled with no actual pairing.
+- **R27.17 The phone wants to move the pointer** (2026-12-20, codex): Same phone, two-line prompt, Not now and Allow, all three colours. Software text edges differ. Tests verified disabled, enabled, stale and unpaired cases with doubles.
 - **R5.18 Remove a file** (2026-12-20, codex): Same 412 by 68 frame, 392 by 48 row, trash icon, question, Move then Keep with red and normal ink. Two colour samples land on letters, whose software edges differ.
 - **R5.19 Forget a phone** (2026-12-20, codex): Same row and corners, phone glyph, question and two buttons. Surface samples match and the two points across button text differ at software glyph edges.
 - **R5.20 Undo beats asking** (2026-12-20, codex): All three colours and the 48 high row, green check, wording and Put back agree. Only software text and glyph edges differ.
@@ -132,4 +133,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R4.7 The stick is nearly full** (2026-12-20, codex): Amber bar, 3.1 GB left and Make room in their places. Displayed 57 of 60 GB under the whole-number rule for sizes from 10. The slider fill rounds by a pixel.
 - **R4.8 Save and eject, pressed once** (2026-12-20, codex): One press replaced the panel with the two-line question and two actions. Escape brought it back without leaving. The sample falls on the edge of Not now in software rendering.
 - **R4.16 Padma** (2026-12-20, codex): Light frame with teal links and active circles, same four tiles, card names and footer. Twelve colours agree. One pixel of Plasma rounding.
-- **R4.17 Jonaki** (2026-12-20, codex): Green surface, lime active circles and links after switching directly from Padma. Same cards, labels and controls with a lighter software shadow.
