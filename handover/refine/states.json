@@ -2558,10 +2558,10 @@
    "title": "Save and eject, pressed once",
    "sheet": "Popups from the bar: Nearly full, and leaving",
    "note": "Replaces the panel’s contents, so nothing jumps. Escape puts the panel back.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "One press replaced the panel with the two-line question and two actions. Escape brought it back without leaving. The sample falls on the edge of Not now in software rendering.",
    "by": "codex",
-   "at": "2026-12-20T20:39Z",
+   "at": "2026-12-20T20:40Z",
    "compared": "2026-12-20T20:39Z",
    "points": [
     2,
