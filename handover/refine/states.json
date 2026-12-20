@@ -383,10 +383,10 @@
    "title": "Phone linked",
    "sheet": "The bar: Icons on the right, with the name each one shows on hover",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Blue linked Bluetooth and paired phone name. Fixture uses the Bluetooth link.",
    "by": "codex",
-   "at": "2026-12-20T19:38Z",
+   "at": "2026-12-20T19:42Z",
    "compared": "2026-12-20T19:41Z",
    "points": [
     1,
