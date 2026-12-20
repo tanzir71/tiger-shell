@@ -3164,10 +3164,10 @@
    "title": "Over a film or a full-screen window",
    "sheet": "Notices and questions: More than one",
    "note": "Only notices that need a choice appear. The rest wait behind the bell in the bar.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same battery warning, words and both colours over a real full-screen Konsole. The background is the live window. Plasma reported Inhibited and kept the ordinary test notice off screen.",
    "by": "codex",
-   "at": "2026-12-20T21:47Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:48Z",
    "points": [
     2,
