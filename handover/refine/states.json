@@ -1390,10 +1390,10 @@
    "title": "A row that changes something",
    "sheet": "Menus and X-ray: The X-ray panel",
    "note": "Amber facts name the change. The buttons stay the same.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Clicked Rename in the live panel. The amber warning and one-file change replace the green fact. The 26 px rows and two link buttons align within a pixel, with Files behind the panel.",
    "by": "codex",
-   "at": "2026-12-20T14:28Z",
+   "at": "2026-12-20T14:29Z",
    "compared": "2026-12-20T14:29Z",
    "points": [
     2,
