@@ -2532,10 +2532,10 @@
    "title": "With clips",
    "sheet": "Popups from the bar: The clipboard, under the island",
    "note": "480 wide, rows 44 with 2 between. Commands in mono 12. It opens 6 px under the bar and is #08080A in every theme.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "480 px black panel, 44 px rows and 12 px mono terminal clips, muted times and Super V. Live Klipper text and pin order, software shadow.",
    "by": "codex",
-   "at": "2026-12-20T19:59Z",
+   "at": "2026-12-20T20:00Z",
    "compared": "2026-12-20T19:59Z",
    "points": [
     2,
