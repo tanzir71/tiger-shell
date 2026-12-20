@@ -11768,10 +11768,10 @@
    "title": "Delete for good",
    "sheet": "Windows that other programs open: Files",
    "note": "Only with Shift Del. The bin asks nothing.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Shift Delete brings up Delete Permanently with all three temporary files and a warning. Dolphin supplies the file list and confirmation checkbox. Both confirmation switches read back as set.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:14Z",
    "compared": "2026-12-20T15:11Z",
    "points": [
     2,
