@@ -11855,10 +11855,10 @@
    "title": "About a file",
    "sheet": "Windows that other programs open: Files",
    "note": "One column, names on the left in text.secondary. Tabs look like ours.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Properties has the same General, Permissions and Checksums tabs. KIO shows a file icon and more size and location fields, so the native body is taller.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:14Z",
    "compared": "2026-12-20T15:11Z",
    "points": [
     1,
