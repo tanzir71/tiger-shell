@@ -1506,10 +1506,10 @@
    "title": "Nothing in front",
    "sheet": "Menus and X-ray: When there is nothing to show",
    "note": "Shown when only the wallpaper is in front.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "On an empty desktop the 360 by 114 card gives the two lines, Open Files and Open Terminal in the same places. The wallpaper and bar beyond the corners differ.",
    "by": "codex",
-   "at": "2026-12-20T14:28Z",
+   "at": "2026-12-20T14:29Z",
    "compared": "2026-12-20T14:29Z",
    "points": [
     3,
