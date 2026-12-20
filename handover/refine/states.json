@@ -9669,10 +9669,10 @@
    "title": "Phone in the dock",
    "sheet": "More menus: Menus on the desk",
    "note": "With no phone paired: Pair a phone, alone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "With pairing simulated the first three actions are Send a file, Open Arrivals and Ring it with the desk icons. Without pairing there is only Pair a phone before the native Plasma rows.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:53Z",
    "points": [
     1,
