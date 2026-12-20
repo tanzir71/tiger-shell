@@ -3573,10 +3573,10 @@
    "title": "The first time",
    "sheet": "Toolbox: Learn",
    "note": "No empty bars. The same column says how it works in 3 lines.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "New profile shows zero known tools and three instructions in place of the bars. All thirteen colour points match. Suggestions are drawn from the reviewed starters and the longer descriptions wrap.",
    "by": "codex",
-   "at": "2026-12-20T15:56Z",
+   "at": "2026-12-20T15:57Z",
    "compared": "2026-12-20T15:56Z",
    "points": [
     13,
