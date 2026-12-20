@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**241 of 569 finished.** 304 to do, 24 built, not checked, 218 checked, 23 left out.
+**242 of 569 finished.** 304 to do, 23 built, not checked, 219 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
-| M11-08 The bar | 33 of 36 | R1.42-44 | - |
+| M11-08 The bar | 34 of 36 | R1.43-44 | - |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
@@ -93,6 +93,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.39 On** (2026-12-20, codex): Accent on open X-ray. Native font and adjacent tray.
 - **R1.40 Focus** (2026-12-20, codex): Keyboard focus shows the blue underline on X-ray. Native adjacent icons.
 - **R1.41 This app has no list yet** (2026-12-20, codex): Muted X-ray and no commands for Ingle tip. Test app state.
+- **R1.42 Padma** (2026-12-20, codex): Light Padma panel, dark Files name, black island, green saved. Compact menu at 1280. Live desktop and tray.
 - **R1.1 An app with many menus** (2026-12-20, codex): Kate name and menu stay left, centred island clear. Native compact menu below 1400 as agreed. Plasma fits 36px.
 - **R1.2 1280 wide at 150% text** (2026-12-20, codex): 1280 at 150 percent keeps the centre and time. Saved, X-ray and date yield in order. Real tray contents vary.
 - **R1.3 One of our own windows in front** (2026-12-20, codex): Toolbox name alone at left with no stale menus. Native panel adds two pixels.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R18.1 In front** (2026-12-20, codex): The real 372 wide Konsole has a 36 px title strip with 12 px medium text, rounded corners and evenly spaced buttons. Aurorae draws its own caption in one colour.
 - **R18.2 Behind** (2026-12-20, codex): Activating Dolphin muted the title and button ink only. The title fill and frame stayed the same. The unfocused cursor belongs to Konsole.
 - **R18.3 A button under the pointer** (2026-12-20, codex): Both colour samples agree. Hover on the middle 28 by 24 tile gives the rounded hover fill and full ink. Same single-colour Konsole caption.
-- **R18.4 Close under the pointer** (2026-12-20, codex): Both colour samples agree. Only the hovered close button has the red fill and dark X. The application caption differs as expected.
