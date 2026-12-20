@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**345 of 569 finished.** 197 to do, 27 built, not checked, 315 checked, 30 left out.
+**346 of 569 finished.** 197 to do, 26 built, not checked, 315 checked, 31 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-13 Wi-Fi | 8 of 8 | - | - |
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
 | M11-15 Notices | 23 of 23 | - | - |
-| M11-16 Alt Tab, keys and screens | 13 of 19 | R25.14-19 | - |
+| M11-16 Alt Tab, keys and screens | 14 of 19 | R25.15-19 | - |
 | M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
@@ -87,6 +87,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R23.11 Work or university**: The installed Plasma Handler.addAndActivateConnection takes a device, access point and one password. It has no identity or certificate fields. Verified eduroam opens systemsettings kcm_networkmanagement as the brief allows. The editor has its own layout.
 - **R23.12 Battery**: Plasma with simulated 82% and four hours, all six colours, profiles and switch match. BatteryControlModel has no estimate of the additional time Quiet saves. Used a general savings note instead of claiming one hour.
 - **R23.17 Icons from other apps**: After reloading Plasma the Tiger caret by Wi-Fi opens Ingle and Vault from the test StatusNotifierItems. Plasma systemtray HiddenItemsView.qml uses its own grid, title and system items. hiddenItems and shownItems control membership, not this layout.
+- **R25.14 Super P, or a screen was plugged in**: KScreen 6.7 osd/osd.cpp loads org.kde.kscreen.osd OsdSelector directly. Super P opens the native six choices in Tiger colours, Escape dismissed them. Package cannot supply the four illustrated options. One virtual display.
 - **R26.17 A drive that is locked**: The isolated test container has no loop block device. The locked-drive question needs a real device path and UDisks. M10-06 allows skipping it.
 - **R26.19 Wi-Fi lost its password**: The isolated session exposes loopback only, no wireless interface and no NetworkManager mock with a wireless device. The device exception in M10-06 applies.
 - **R28.11 Terminal**: The Terminal panel matches the grid and command row with ten colours passing. Exercised the live command slot using ls. The pictured scanner example set is outside this implementation.

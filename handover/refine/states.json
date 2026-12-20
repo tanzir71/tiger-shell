@@ -12237,10 +12237,10 @@
    "title": "Super P, or a screen was plugged in",
    "sheet": "Switching, keys and screens: A second screen, and placing a window",
    "note": "Pictures of the two screens, the lit ones in accent. Enter keeps it, Escape leaves things as they were.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "KScreen 6.7 osd/osd.cpp loads org.kde.kscreen.osd OsdSelector directly. Super P opens the native six choices in Tiger colours, Escape dismissed them. Package cannot supply the four illustrated options. One virtual display.",
    "by": "codex",
-   "at": "2026-12-20T22:09Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:09Z",
    "points": [
     2,
