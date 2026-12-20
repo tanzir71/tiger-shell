@@ -4037,10 +4037,10 @@
    "title": "It is a folder",
    "sheet": "Recipes: Before there is a file",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "All six points agree. The folder warning and disabled actions stay in place, with the reason beside them.",
    "by": "codex",
-   "at": "2026-12-20T16:25Z",
+   "at": "2026-12-20T16:27Z",
    "compared": "2026-12-20T16:26Z",
    "points": [
     6,
