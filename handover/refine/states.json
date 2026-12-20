@@ -557,10 +557,10 @@
    "title": "Screen recording",
    "sheet": "The bar: Icons on the right, with the name each one shows on hover",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Red recording and 0:42 with stop hint. Simulated capture, other tray items in crop.",
    "by": "codex",
-   "at": "2026-12-20T19:38Z",
+   "at": "2026-12-20T19:42Z",
    "compared": "2026-12-20T19:41Z",
    "points": [
     1,
