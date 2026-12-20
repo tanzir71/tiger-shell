@@ -1,0 +1,241 @@
+{
+ "shared": {
+  "theme": "monsoon",
+  "text": 100,
+  "answers": {
+   "Act phone": {
+    "ok": true
+   },
+   "Set bluetooth": {
+    "ok": true
+   },
+   "State panel": {
+    "tiles": [
+     {
+      "key": "wifi",
+      "active": true,
+      "subtitle": "Home 5G"
+     },
+     {
+      "key": "bluetooth",
+      "active": true
+     }
+    ]
+   }
+  }
+ },
+ "Pairing.search": {
+  "answers": {
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": []
+   }
+  }
+ },
+ "Pairing.found": {
+  "answers": {
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Galaxy A15",
+      "links": ["bluetooth","lan"],
+      "reachable": true,
+      "paired": false,
+      "request": "",
+      "code": "",
+      "permissions": {}
+     },
+     {
+      "id": "pixel",
+      "name": "Pixel 8",
+      "links": ["lan"],
+      "reachable": true,
+      "paired": false,
+      "request": "",
+      "code": "",
+      "permissions": {}
+     }
+    ]
+   }
+  }
+ },
+ "Pairing.off": {
+  "answers": {
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "pixel",
+      "name": "Pixel 8",
+      "links": ["lan"],
+      "reachable": true,
+      "paired": false,
+      "request": "",
+      "code": "",
+      "permissions": {}
+     }
+    ]
+   },
+   "State panel": {
+    "tiles": [
+     {
+      "key": "wifi",
+      "active": true,
+      "subtitle": "Home 5G"
+     },
+     {
+      "key": "bluetooth",
+      "active": false
+     }
+    ]
+   }
+  }
+ },
+ "Pairing.missing": {
+  "answers": {
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "",
+    "wifi": true,
+    "bluetooth": false,
+    "devices": [
+     {
+      "id": "pixel",
+      "name": "Pixel 8",
+      "links": ["lan"],
+      "reachable": true,
+      "paired": false,
+      "request": "",
+      "code": "",
+      "permissions": {}
+     }
+    ]
+   },
+   "State panel": {
+    "tiles": [
+     {
+      "key": "wifi",
+      "active": true,
+      "subtitle": "Home 5G"
+     }
+    ]
+   }
+  }
+ },
+ "Pairing.compare": {
+  "answers": {
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Galaxy A15",
+      "links": ["bluetooth","lan"],
+      "reachable": true,
+      "paired": false,
+      "request": "outgoing",
+      "code": "4F2A91C7",
+      "permissions": {}
+     }
+    ]
+   }
+  }
+ },
+ "Pairing.incoming": {
+  "answers": {
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Galaxy A15",
+      "links": ["bluetooth","lan"],
+      "reachable": true,
+      "paired": false,
+      "request": "incoming",
+      "code": "4F2A91C7",
+      "permissions": {}
+     }
+    ]
+   }
+  }
+ },
+ "Pairing.expired": {
+  "answers": {
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Galaxy A15",
+      "links": ["bluetooth","lan"],
+      "reachable": true,
+      "paired": false,
+      "request": "",
+      "code": "",
+      "permissions": {}
+     }
+    ]
+   }
+  }
+ },
+ "Pairing.paired": {
+  "answers": {
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Galaxy A15",
+      "links": ["bluetooth","lan"],
+      "reachable": true,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": false,
+       "clipboard": true,
+       "files": true,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true
+     }
+    ]
+   }
+  }
+ }
+}

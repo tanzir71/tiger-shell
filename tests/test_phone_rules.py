@@ -175,6 +175,49 @@ def test_reject_changed_code(desk, monkeypatch):
     phone._call.assert_not_called()
 
 
+def test_finish_pairing_only_applies_supported_choices_after_done(desk, monkeypatch):
+    device = dict(id="one", paired=True, reachable=True, permissions={
+        "input": True, "microphone": False, "clipboard": True, "ring": True,
+    })
+    monkeypatch.setattr(phone, "_host", desk)
+    monkeypatch.setattr(phone, "require_unlocked", AsyncMock())
+    monkeypatch.setattr(phone, "_snapshot", AsyncMock(return_value={"devices": [device]}))
+    monkeypatch.setattr(phone, "_call", AsyncMock(side_effect=[None, False, None, True]))
+    args = {"id": "one", "permissions": {"input": False, "microphone": True, "clipboard": True}}
+    assert asyncio.run(phone.act("finish", args))["ok"]
+    path = phone._path("one")
+    assert phone._call.await_args_list == [
+        call(path, phone.DEVICE, "setPluginEnabled", "sb", ["kdeconnect_mousepad", False]),
+        call(path, phone.DEVICE, "isPluginEnabled", "s", ["kdeconnect_mousepad"]),
+        call(path, phone.DEVICE, "setPluginEnabled", "sb", ["kdeconnect_tigervoice", True]),
+        call(path, phone.DEVICE, "isPluginEnabled", "s", ["kdeconnect_tigervoice"]),
+    ]
+
+
+@pytest.mark.parametrize("choices", [{}, {"input": 1}, {"input": True, "ring": False}, {"other": True}])
+def test_finish_rechecks_permissions_and_live_device(choices, monkeypatch):
+    device = dict(id="one", paired=True, reachable=True, permissions={"input": False})
+    monkeypatch.setattr(phone, "_call", AsyncMock())
+    data = {"devices": [device]}
+    with pytest.raises(ControlError, match="switches"):
+        asyncio.run(phone._finish(data, {"id": "one", "permissions": choices}))
+    device["reachable"] = False
+    with pytest.raises(ControlError, match="offline"):
+        asyncio.run(phone._finish(data, {"id": "one", "permissions": {"input": True}}))
+    phone._call.assert_not_called()
+
+
+def test_outgoing_match_waits_for_peer_and_mismatch_cancels(monkeypatch):
+    data = {"main": "", "devices": [
+        dict(id="one", paired=False, reachable=True, request="outgoing", code="4F2A91C7")]}
+    monkeypatch.setattr(phone, "_call", AsyncMock())
+    args = {"id": "one", "code": "4F2A91C7"}
+    assert "on your phone" in asyncio.run(phone._pairing("accept", data, args))
+    phone._call.assert_not_called()
+    asyncio.run(phone._pairing("reject", data, args))
+    phone._call.assert_awaited_once_with(phone._path("one"), phone.DEVICE, "cancelPairing")
+
+
 def test_quick_commands_exclude_admin_and_unknown_keys(desk):
     desk.controls.entries["power.lock"]["admin"] = True
     assert "lock" not in commands._menu()

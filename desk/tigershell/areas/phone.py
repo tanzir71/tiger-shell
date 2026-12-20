@@ -33,6 +33,7 @@ _host = None
 PLUGINS = {"input": "mousepad", "clipboard": "clipboard", "files": "share",
            "notices": "sendnotifications", "microphone": "tigervoice", "ring": "findmyphone",
            "commands": "runcommand"}
+_SETTINGS = ("clipboard", "files", "notices", "commands", "microphone", "input")
 
 
 def bind(host):
@@ -149,6 +150,7 @@ async def _snapshot():
     for phone in phones:
         phone["main"] = main == phone["id"]
     return {"desk": _label(desk), "devices": phones, "main": main,
+            "manual": (paths.DATA.parent / "manual/connect-your-phone/index.html").as_uri(),
             "picture": (paths.WALLPAPERS / "sundar.jpg").as_uri(),
             "bluetooth": providers.get("bluetooth", ("", "", False))[2],
             "wifi": providers.get("lan", ("", "", False))[2]}
@@ -251,6 +253,31 @@ async def _permission(data, args):
         _host.areas.modules["speech"].revoke(phone["id"])
     if await _call(path, DEVICE, "isPluginEnabled", "s", [plugin]) is not enabled:
         raise ControlError("KDE Connect could not save that setting.", 1)
+    return "Saved"
+
+
+async def _finish(data, args):
+    """Apply only the choices from Done, to that paired device. Revocations go first."""
+    device = _find(data, args.get("id"), paired=True, online=True)
+    choices = args.get("permissions")
+    supported = {name for name in _SETTINGS if name in device["permissions"]}
+    if (not isinstance(choices, dict) or set(choices) != supported
+            or any(type(value) is not bool for value in choices.values())):
+        raise ControlError("The available switches changed. Check them and press Done again.")
+    for enabled in (False, True):
+        for name in _SETTINGS:
+            if choices.get(name) is enabled and device["permissions"][name] is not enabled:
+                await require_unlocked(_host.bus)
+                await _permission(data, {"id": device["id"], "name": name, "enabled": enabled})
+    return "Saved"
+
+
+async def _rename(name):
+    if not isinstance(name, str) or not name.strip() or not name.isprintable() or len(name.strip()) > 32:
+        raise ControlError("Use a name with 1 to 32 characters.")
+    if re.search(r"""["',;:.!?()\[\]<>]""", name):
+        raise ControlError("Choose a name without punctuation.")
+    await _call(ROOT, DAEMON, "setAnnouncedName", "s", [name.strip()])
     return "Saved"
 
 
@@ -411,7 +438,8 @@ async def act(action, args):
             return await _answer_input(args)
     if action == "list" and not args:
         return {"ok": True, **await state()}
-    if action not in ("pair", "accept", "reject", "forget", "main", "permission", "ring", "send", "refresh"):
+    if action not in ("pair", "accept", "reject", "forget", "main", "permission", "ring", "send", "refresh",
+                      "finish", "rename", "bluetooth"):
         raise ControlError("Choose a phone and a pairing action.")
     async with _lock:
         try:
@@ -419,11 +447,27 @@ async def act(action, args):
             if action == "pair" and not args:
                 _host.ShowWindow("phone:pair")
                 return {"ok": True, "message": "Choose a phone and compare the code on both screens."}
-            if action == "refresh":
+            if action == "rename":
+                message = await _rename(args.get("name"))
+                _dirty.set()
+                return {"ok": True, "message": message}
+            if action == "bluetooth":
+                provider = (await _providers()).get("bluetooth")
+                if not provider:
+                    raise ControlError("Bluetooth is unavailable. Try Wi-Fi.")
+                if not provider[2]:
+                    await _call(ROOT, DAEMON, "setLinkProviderState", "sb", [provider[1], True])
+                _dirty.set()
+            if action in ("refresh", "bluetooth"):
                 await _call(ROOT, DAEMON, "forceOnNetworkChange")
                 return {"ok": True, "message": "Looking for phones…"}
             data = await _snapshot()
-            if action == "permission":
+            if action == "finish":
+                try:
+                    message = await _finish(data, args)
+                finally:
+                    _dirty.set()
+            elif action == "permission":
                 message = await _permission(data, args)
             elif action in ("ring", "send"):
                 message = await _transfer(action, data, args)

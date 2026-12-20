@@ -10,12 +10,13 @@ import "kit" as Kit
 
 Kit.Window {
     id: root
-    title: current.paired ? current.name : "Pair a phone"
-    // 7.1 paired, 7.3 while pairing.
-    width: Math.min((current.paired ? 1080 : 860) * Kit.Theme.scale, screen.desktopAvailableWidth - 32)
-    height: Math.min((current.paired ? 628 : 452) * Kit.Theme.scale, screen.desktopAvailableHeight - 48)
+    readonly property bool pairing: choosing || !current.paired
+    title: pairing ? "Pair a phone" : current.name
+    // Aurorae adds a 36 high title, 4 high bottom and 4 on each side.
+    width: Math.min((pairing ? 852 : 1080) * Kit.Theme.scale, screen.desktopAvailableWidth - 32)
+    height: Math.min((pairing ? setup.preferredHeight : 628) * Kit.Theme.scale, screen.desktopAvailableHeight - 48)
     minimumWidth: Math.min(640, screen.desktopAvailableWidth - 32)
-    minimumHeight: Math.min(380, screen.desktopAvailableHeight - 48)
+    minimumHeight: Math.min(pairing ? 226 : 380, screen.desktopAvailableHeight - 48)
     property var info: ({devices: [], desk: "", main: "", picture: ""})
     property string selected: ""
     property string forgetId: ""
@@ -52,15 +53,17 @@ Kit.Window {
         choosing = false
     }
     function pair() {
+        setup.reset()
         pick("")
         choosing = true
         show()
         raise()
         requestActivate()
-        change("refresh", {})
+        setup.look()
     }
     property bool chooseOnRefresh: false
     function chooseFiles() {
+        setup.reset()
         chooseOnRefresh = true
         choosing = false
         if (visible) refresh()
@@ -90,11 +93,9 @@ Kit.Window {
                 } else root.note = "Choose a connected phone with Files turned on."
                 return
             }
-            const incoming = data.devices.find(d => d.request)
-            if (!root.current.id || (!root.current.paired && !root.current.request && incoming)) {
-                root.selected = incoming ? incoming.id : root.choosing ? "" : data.main
-                root.forgetId = ""
-            }
+            if (setup.sync(data)) return
+            if (!root.current.id && !root.choosing)
+                root.selected = data.main || data.devices.find(d => d.paired)?.id || ""
         })
     }
     function change(action, args) {
@@ -128,6 +129,7 @@ Kit.Window {
         else {
             ++revision
             chooseOnRefresh = false
+            setup.reset()
             pick("")
             info = {devices: [], desk: "", main: "", picture: ""}
         }
@@ -162,9 +164,16 @@ Kit.Window {
         font.weight: Font.DemiBold
     }
 
+    PairPhone {
+        id: setup
+        host: root
+        anchors.fill: parent
+        visible: root.pairing
+    }
     Rectangle {
         id: side
-        width: Math.min(root.width * 0.42, (root.current.paired ? 280 : 330) * Kit.Theme.scale)
+        visible: !root.pairing
+        width: Math.min(root.width * 0.42, 280 * Kit.Theme.scale)
         height: parent.height
         color: Kit.Theme.surfaceSidebar
         Flickable {
@@ -188,7 +197,7 @@ Kit.Window {
                     Image {
                         id: wallpaper
                         anchors.fill: parent
-                        source: root.info.picture
+                        source: root.info.picture || ""
                         sourceSize.width: 480
                         fillMode: Image.PreserveAspectCrop
                     }
@@ -296,6 +305,7 @@ Kit.Window {
     }
 
     Flickable {
+        visible: !root.pairing
         anchors.left: side.right
         anchors.top: parent.top
         anchors.right: parent.right
@@ -309,48 +319,7 @@ Kit.Window {
             id: body
             width: parent.width
             spacing: 14
-            Title { text: root.current.paired ? "Your phone" : "Pick your phone" }
-            Detail {
-                visible: root.info.bluetooth === false
-                text: "Bluetooth is unavailable on this computer."
-            }
-            Detail {
-                visible: !root.current.paired && !root.current.request
-                font.pixelSize: Kit.Theme.body
-                text: "Open KDE Connect on your phone, on the same Wi-Fi or over Bluetooth. One pairing links both, so when one drops the other carries on."
-            }
-            Rectangle {
-                visible: !!root.current.request
-                Layout.fillWidth: true
-                implicitHeight: compare.implicitHeight + 28
-                color: Kit.Theme.accentSoft
-                radius: 10
-                ColumnLayout {
-                    id: compare
-                    anchors.centerIn: parent
-                    width: parent.width - 28
-                    spacing: 10
-                    Label { text: "Check the code on " + root.current.name + " and on this desk." }
-                    Title {
-                        font.family: Kit.Theme.mono
-                        font.pixelSize: Math.round(29 * Kit.Theme.scale)
-                        text: root.current.code || "Waiting…"
-                    }
-                    RowLayout {
-                        enabled: !root.busy
-                        Kit.Button {
-                            text: "They match"
-                            kind: "primary"
-                            enabled: !!root.current.code
-                            onClicked: root.change("accept", {id: root.selected, code: root.current.code})
-                        }
-                        Kit.Button {
-                            text: "They don't"
-                            onClicked: root.change("reject", {id: root.selected, code: root.current.code})
-                        }
-                    }
-                }
-            }
+            Title { text: "Your phone" }
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: !!root.current.paired
@@ -433,15 +402,14 @@ Kit.Window {
             RowLayout {
                 Label { text: "Phones"; font.pixelSize: Kit.Theme.section; font.weight: Font.DemiBold }
                 Kit.Button {
-                    text: "Look again"
+                    text: "Pair a phone"
                     enabled: !root.busy
-                    glyph: "arrows-clockwise"
-                    onClicked: root.change("refresh", {})
+                    onClicked: root.pair()
                 }
             }
             Detail { visible: !root.info.devices.length; text: "No phones found yet." }
             Repeater {
-                model: root.info.devices
+                model: root.info.devices.filter(d => d.paired)
                 delegate: Kit.Row {
                     required property var modelData
                     Layout.fillWidth: true
@@ -449,13 +417,9 @@ Kit.Window {
                     glyph: "device-mobile"
                     text: modelData.name
                     detail: (modelData.main ? "Main phone · " : modelData.paired ? "Paired · " : "") + root.link(modelData)
-                    hint: modelData.request ? "Check code" : modelData.paired ? "" : "Pair"
                     selected: root.selected === modelData.id
-                    enabled: !root.busy && (modelData.paired || modelData.reachable)
-                    onClicked: {
-                        root.pick(modelData.id)
-                        if (!modelData.paired && !modelData.request) root.change("pair", {id: modelData.id})
-                    }
+                    enabled: !root.busy
+                    onClicked: root.pick(modelData.id)
                 }
             }
         }

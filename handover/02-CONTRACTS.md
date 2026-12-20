@@ -424,6 +424,7 @@ Names fixed in advance for M10 to M12, so that items can be built in any order. 
 | M11-16 | Snap preview | `kwinrc` group `Outline`, key `QmlPath` names `kwin/outline/io.github.tanzir71.tigershell/outline.qml` |
 | M11-16 | Window switcher | `io.github.tanzir71.tigershell.switcher` |
 | M11-16 | Screen and phone shortcuts | Super + P opens KScreen (`org.kde.kscreen.desktop`, `ShowOSD`). Super + Shift + P opens Phone. Replaces the M4 binding. |
+| M12-01 | Pair a phone | `State("phone").manual` is the local pairing guide. `Act("phone", "rename", {name})` changes KDE Connect's announced name. `bluetooth` enables its Bluetooth provider after the radio is on. `finish` takes `{id, permissions}` on Done, a boolean for each supported choice from `input`, `microphone`, `clipboard`, `files`, `notices`, `commands`. KDE Connect owns the request, verification code and trust. |
 | M12-02 | Area `phonefiles` | `State("phonefiles")` gives `photos`, `files`, `messages`, `notices`, each with `items` and `why` when it can't |
 | M12-11, M12-12 | Stick helper actions | `clone DEVICE` and `restore FILE`, beside those in `desk/polkit/stick-storage`. `desk stick copy DEVICE`, `desk stick restore FILE` |
 | M12-17 | `signed` in `docs/data/android-release.json` | The download page shows a button only when `available` and `signed` are both true |
