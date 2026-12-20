@@ -9024,10 +9024,10 @@
    "title": "Jonaki",
    "sheet": "Shared parts: Controls, in every state",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Jonaki. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. The points that disagree sit on letters or JPEG edges in the picture (#ffcccb is the red of Delete, #dcfeff ringing beside Change), not on fills. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once.",
    "by": "",
-   "at": "2026-12-20T09:59Z",
+   "at": "2026-12-20T10:02Z",
    "compared": "2026-12-20T10:01Z",
    "points": [
     32,
