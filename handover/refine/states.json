@@ -11918,10 +11918,10 @@
    "title": "Only one",
    "sheet": "Switching, keys and screens: Alt Tab",
    "note": "Says so, for as long as Alt is held.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "One window. Same 46 high rounded message and Terminal icon, no grid. The actual window stays behind it and software shadows are faint.",
    "by": "codex",
-   "at": "2026-12-20T22:04Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:10Z",
    "points": [
     1,
