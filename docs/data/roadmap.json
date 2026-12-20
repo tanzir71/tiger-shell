@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T15:34Z",
+ "updated": "2026-12-20T15:50Z",
  "milestones": [
   {
    "id": "M0",
@@ -1055,8 +1055,8 @@
      "summary": "One command, its parts, one sensible next step.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "blocked",
+     "note": "F24 verified in real Konsole and Toolbox. Added a package watcher, temporary and offline warnings, file input, two-choice questions, comparison and retry actions. Checked 15 desktop views. The full set depends on unreviewed offensive examples. The install and comparison trials used local recovery tools and remain open, along with some spacing and action differences.",
      "started": "2026-12-20T15:34Z",
      "finished": "",
      "by": "codex"
@@ -1678,6 +1678,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-20T15:50Z",
+   "id": "M10-09",
+   "state": "blocked",
+   "text": "F24 verified in real Konsole and Toolbox. Added a package watcher, temporary and offline warnings, file input, two-choice questions, comparison and retry actions. Checked 15 desktop views. The full set depends on unreviewed offensive examples. The install and comparison trials used local recovery tools and remain open, along with some spacing and action differences.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-20T15:34Z",
    "id": "M10-08",
    "state": "blocked",
@@ -2228,13 +2235,6 @@
    "id": "M5-01",
    "state": "done",
    "text": "Read what all 396 tools do in under 15 words each and compare them with related tools",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T15:26Z",
-   "id": "M5-01",
-   "state": "doing",
-   "text": "362 of 396 tools now have plain descriptions and comparisons. Continue at tiger in docs/data/tools.json.",
    "by": "codex"
   }
  ]
