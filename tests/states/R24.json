@@ -7,11 +7,32 @@
   "reset": "toolbox.index = []; toolbox.page = 'catalogue'; toolbox.pending = ''; toolbox.message = ''; toolbox.browse('', false)",
   "answers": {
    "State tools": {"from": "desk", "change": {"tools": {"*": {"installed": true, "install": ""}}}},
+   "State learn": {"from": "desk"},
+   "Act tools answer": {"ok": true},
    "Put": {"ok": true, "message": "Done"}
   }
  },
  "R24.1": {"open": "toolbox.browse('web', false)", "click": ["On this stick"]},
  "R24.2": {"size": [1180, 600], "open": "toolbox.example('buster')"},
+ "R24.3": {"size": [1180, 560], "open": "toolbox.browse('', true)", "click": ["You know 14 tools"], "answers": {"State tools": {"from": "desk", "change": {"progress": {
+      "foremost": {"asked": "2026-12-03", "last": "2026-12-20", "used": 2},
+      "libimage-exiftool-perl": {"asked": "2026-12-03", "last": "2026-12-19", "used": 3},
+      "testdisk": {"asked": "2026-12-03", "last": "2026-12-18", "used": 4},
+      "hashdeep": {"asked": "2026-12-03", "last": "2026-12-17", "used": 5},
+      "iw": {"asked": "2026-12-03", "last": "2026-12-16", "used": 2},
+      "rfkill": {"asked": "2026-12-03", "last": "2026-12-15", "used": 3},
+      "sqlitebrowser": {"asked": "2026-12-03", "last": "2026-12-14", "used": 4},
+      "binwalk": {"asked": "2026-12-03", "last": "2026-12-13", "used": 5},
+      "cutycapt": {"asked": "2026-12-03", "last": "2026-12-12", "used": 2},
+      "clamav": {"asked": "2026-12-03", "last": "2026-12-11", "used": 3},
+      "exiv2": {"asked": "2026-12-03", "last": "2026-12-10", "used": 4},
+      "ghidra": {"asked": "2026-12-03", "last": "2026-12-09", "used": 5},
+      "nasm": {"asked": "2026-12-03", "last": "2026-12-08", "used": 2},
+      "gdb": {"asked": "2026-12-03", "last": "2026-12-07", "used": 3},
+      "php": {"asked": "", "last": "2026-12-20", "used": 1},
+      "metacam": {"asked": "2026-12-20", "last": "", "used": 0},
+      "parted": {"asked": "2026-12-20", "last": "2026-12-19", "used": 1}
+     }}}}},
  "R24.6": {
   "size": [1180, 470], "open": "toolbox.visit('testdisk', false)", "click": ["Put install line"],
   "answers": {"State tools": {"from": "desk", "change": {"offline": false, "tools": {"testdisk": {"installed": false, "install": "sudo apt install testdisk"}}}}}

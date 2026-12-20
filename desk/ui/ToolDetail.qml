@@ -28,6 +28,7 @@ Rectangle {
     property var options: []
     property string lastId: ""
     property bool previouslyMissing: false
+    property string milestone: ""
     property int ticket: 0
     readonly property bool missing: tool?.installed === false
     readonly property bool installing: !!tool?.install
@@ -49,6 +50,7 @@ Rectangle {
     signal back()
     signal visit(string toolId)
     signal answered(string toolId)
+    signal used(var result)
 
     color: compact ? Kit.Theme.surfaceWindow : Kit.Theme.surfaceSidebar
     function focusContent() {
@@ -61,6 +63,7 @@ Rectangle {
     }
     function reset() {
         scroll.contentY = 0
+        milestone = ""
         message = answer = phase = ""
         attempts = 0
         correct = more = comparing = false
@@ -68,6 +71,11 @@ Rectangle {
         const pair = other && learning ? [tool, other] : []
         options = Math.random() < .5 ? pair : pair.reverse()
     }
+    function congratulate(count) {
+        milestone = "You know " + tool.name + " now. That makes " + count + "."
+        cheer.restart()
+    }
+    Timer { id: cheer; interval: 6000; onTriggered: root.milestone = "" }
     onToolChanged: {
         const current = tool?.id || ""
         if (lastId !== current) {
@@ -97,6 +105,7 @@ Rectangle {
         busy = true
         resetTimer.stop()
         function done(result) {
+            if (result.ok && !install) root.used(result)
             if (request !== root.ticket) return
             root.busy = false
             scroll.contentY = 0
@@ -202,6 +211,7 @@ Rectangle {
                 Level { value: root.comparing ? 0 : root.tool?.level || 0 }
             }
             Hint { text: root.comparing ? "They do the same job." : root.tool?.does || ""; Layout.topMargin: -6 }
+            Words { visible: !!text; text: root.milestone; color: Kit.Theme.stateOk }
             Words {
                 visible: root.learning && !!root.other
                 font.pixelSize: Kit.Theme.body

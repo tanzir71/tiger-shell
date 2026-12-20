@@ -35,6 +35,14 @@ Kit.Window {
     property var matches: []
     property var byId: ({})
     property var known: []
+    property var progress: ({})
+    property var course: []
+    property bool showingKnown: false
+    property bool confirmingReset: false
+    readonly property bool started: Object.keys(progress).length > 0
+    readonly property string countLabel: "You know " + known.length + (known.length === 1 ? " tool" : " tools") + (started ? "" : " yet")
+    readonly property int nextStep: course.findIndex(s => !s.known)
+    readonly property var tracks: jobs.filter(j => j.started).concat(jobs.filter(j => !j.started))
     property var stopWords: []
     property var questions: []
     property int recipeCount: 0
@@ -61,6 +69,9 @@ Kit.Window {
     function refresh() {
         const generation = ++revision
         loading = true
+        if (learning) Kit.Theme.call("State", ["learn"], function(data) {
+            if (generation === root.revision) root.course = data.steps || []
+        })
         Kit.Theme.call("State", ["tools"], function(data) {
             if (generation !== root.revision) return
             root.loading = false
@@ -68,7 +79,7 @@ Kit.Window {
                 root.message = data.message
                 return
             }
-            root.message = ""
+            root.message = data.progressWarning || ""
             const topics = {}
             const lookup = {}
             root.jobs = data.jobs
@@ -85,9 +96,46 @@ Kit.Window {
                         text: [tool.name, tool.does, ...tool.jobs.map(id => topics[id])].join(" ").toLowerCase()}
             })
             root.byId = lookup
-            root.featured = data.featured.map(id => lookup[id])
+            root.learned(data)
             if (root.pending) root.visit(root.pending, true)
             else root.search(root.selected?.id || "")
+        })
+    }
+    function learned(data) {
+        progress = data.progress || {}
+        known = Array.from(data.known || []).sort((a, b) => String(progress[b]?.last).localeCompare(String(progress[a]?.last)))
+        featured = data.featured.map(id => byId[id]).filter(Boolean)
+    }
+    function when(date) {
+        if (!date) return ""
+        const today = new Date()
+        const previous = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1)
+        if (date === Qt.formatDate(today, "yyyy-MM-dd")) return "Today"
+        if (date === Qt.formatDate(previous, "yyyy-MM-dd")) return "Yesterday"
+        const value = new Date(date + "T12:00:00")
+        return Qt.formatDate(value, value.getFullYear() === today.getFullYear() ? "d MMMM" : "d MMM yyyy")
+    }
+    function updateProgress(result) {
+        if (!result.ok || result.warning) {
+            message = result.warning || result.message
+            return
+        }
+        const change = result.progress
+        if (!change) return
+        const next = Object.assign({}, progress)
+        next[change.id] = change.record
+        progress = next
+        if (change.new && !known.includes(change.id)) {
+            known = [change.id].concat(known)
+            if (selected?.id === change.id) detail.congratulate(known.length)
+        }
+    }
+    function resetProgress() {
+        if (!confirmingReset) { confirmingReset = true; return }
+        confirmingReset = false
+        Kit.Theme.act("tools", "reset", {confirmed: true}, function(data) {
+            if (!data.ok) { root.message = data.message; return }
+            root.browse("", true)
         })
     }
     function openSection(section) {
@@ -193,6 +241,7 @@ Kit.Window {
         search("")
     }
     function browse(id, learn) {
+        showingKnown = confirmingReset = false
         practiceOpen = false
         page = "catalogue"
         learning = learn
@@ -201,9 +250,11 @@ Kit.Window {
         resetFilters()
         query.clear()
         search("")
+        if (learn && visible) refresh()
         query.forceActiveFocus()
     }
     function visit(id, asLesson) {
+        showingKnown = confirmingReset = false
         pending = ""
         const tool = byId[id]
         if (!tool) {
@@ -257,7 +308,7 @@ Kit.Window {
                 options.push({id: "copy", label: "Copy the line", key: "Ctrl C"})
             }
         }
-        options.push({id: "learn", label: "Learn it"})
+        if (tool.instead.length) options.push({id: "learn", label: known.includes(tool.id) ? "Ask me again" : "Learn it"})
         if (tool.home?.startsWith("https://")) options.push({id: "web", label: "Open its website", divider: true})
         if (manual) options.push({id: "manual", label: "Open the manual", divider: !options.some(o => o.divider)})
         actions.actions = options
@@ -303,14 +354,18 @@ Kit.Window {
     onCompactChanged: menuOpen = false
     onSelectedChanged: {
         actions.close()
-        if (selected) review = false
+        if (selected && selected.id !== lastSelection) review = false
+        lastSelection = selected?.id || ""
     }
+    property string lastSelection: ""
     Shortcut {
         sequence: "Escape"
         enabled: root.visible
         onActivated: {
             if (root.practiceOpen) root.practiceOpen = false
             else if (root.menuOpen) root.menuOpen = false
+            else if (root.confirmingReset) root.confirmingReset = false
+            else if (root.showingKnown) root.showingKnown = false
             else if (root.page === "recipes") recipes.back()
             else if (root.page === "path") pathView.back()
             else if (root.review) root.review = false
@@ -326,6 +381,7 @@ Kit.Window {
         onActivated: {
             root.practiceOpen = false
             root.page = "catalogue"
+            root.showingKnown = root.confirmingReset = false
             root.learning = root.detailOpen = root.menuOpen = root.review = false
             query.forceActiveFocus()
             query.selectAll()
@@ -342,6 +398,42 @@ Kit.Window {
         font.pixelSize: Kit.Theme.title
         font.weight: Font.DemiBold
         Layout.fillWidth: true
+    }
+    component ProgressLine: Rectangle {
+        required property real fraction
+        Layout.fillWidth: true
+        radius: 2
+        implicitHeight: 3
+        color: Kit.Theme.lineStrong
+        Rectangle {
+            width: parent.width * parent.fraction
+            height: parent.height
+            radius: 2
+            color: Kit.Theme.accentBase
+        }
+    }
+    component ResetTools: ColumnLayout {
+        Layout.fillWidth: true
+        Words {
+            Layout.fillWidth: true
+            visible: root.confirmingReset
+            text: "Clear answers and uses for all tools? Your path progress will stay."
+        }
+        Flow {
+            Layout.fillWidth: true
+            Layout.preferredHeight: implicitHeight
+            spacing: 4
+            Kit.Button {
+                kind: root.confirmingReset ? "stop" : "link"
+                text: root.confirmingReset ? "Clear progress" : "Start over"
+                onClicked: root.resetProgress()
+            }
+            Kit.Button {
+                visible: root.confirmingReset
+                text: "Cancel"
+                onClicked: root.confirmingReset = false
+            }
+        }
     }
     component Dots: Row {
         id: dots
@@ -477,8 +569,9 @@ Kit.Window {
             Layout.minimumWidth: 0
             Layout.margins: root.compact ? 14 : 24
             spacing: 14
-            Heading { visible: root.learning; text: "What do you want to do?" }
+            Heading { visible: root.learning && !root.showingKnown; text: "What do you want to do?" }
             RowLayout {
+                visible: !root.showingKnown
                 Layout.fillWidth: true
                 Kit.Button {
                     visible: root.compact
@@ -554,9 +647,93 @@ Kit.Window {
                 }
             }
             Item { visible: !root.index.length && !root.loading; Layout.fillHeight: true }
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                visible: root.learning && root.showingKnown
+                spacing: 10
+                Kit.Button {
+                    kind: "link"
+                    text: "Learn"
+                    glyph: "arrow-left"
+                    onClicked: { root.showingKnown = root.confirmingReset = false }
+                }
+                Heading { text: root.countLabel }
+                Words {
+                    Layout.fillWidth: true
+                    text: root.started ? "Newest first. Press one to see its line again." : "Answer a tool’s question and use it twice to see it here."
+                    color: Kit.Theme.textSecondary
+                    font.pixelSize: Kit.Theme.label
+                }
+                ListView {
+                    id: learnedList
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    Layout.minimumHeight: 0
+                    clip: true
+                    readonly property var pending: Object.keys(root.progress).filter(id => !root.known.includes(id))
+                    model: root.known.concat(pending.length ? ["", ...pending] : [])
+                    boundsBehavior: Flickable.StopAtBounds
+                    C.ScrollBar.vertical: Kit.ScrollBar {}
+                    delegate: C.AbstractButton {
+                        id: learnedRow
+                        required property string modelData
+                        readonly property var row: root.byId[modelData]
+                        readonly property var record: root.progress[modelData]
+                        readonly property bool complete: root.known.includes(modelData)
+                        width: learnedList.width - 6
+                        height: Math.max(44, recordLine.implicitHeight + 10)
+                        anchors.margins: 0
+                        enabled: !!row
+                        onClicked: root.visit(modelData, !complete && !record.asked)
+                        Keys.onReturnPressed: click()
+                        hoverEnabled: true
+                        Accessible.name: row ? row.name + ". " + row.does : "Nearly there"
+                        background: Rectangle {
+                            radius: 6
+                            color: learnedRow.visualFocus || learnedRow.hovered ? Kit.Theme.surfaceHover : "transparent"
+                        }
+                        RowLayout {
+                            id: recordLine
+                            width: parent.width - 20
+                            anchors.centerIn: parent
+                            spacing: 10
+                            Words {
+                                Layout.preferredWidth: learnedRow.row ? Math.min(parent.width * .42, 114 * Kit.Theme.scale) : parent.width
+                                Layout.minimumWidth: 0
+                                text: learnedRow.row?.name || "Nearly there · " + learnedList.pending.length
+                                font.weight: Font.Medium
+                                elide: Text.ElideMiddle
+                                maximumLineCount: 2
+                            }
+                            Words {
+                                visible: !!learnedRow.row && parent.width > 390 * Kit.Theme.scale
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 0
+                                text: learnedRow.complete ? learnedRow.row?.does || "" :
+                                      learnedRow.record?.asked ? "Question answered" : "Question still open"
+                                color: Kit.Theme.textSecondary
+                                font.pixelSize: Kit.Theme.label
+                            }
+                            Dots { level: learnedRow.row?.level || 0 }
+                            Words {
+                                visible: !!learnedRow.row
+                                Layout.preferredWidth: 106 * Kit.Theme.scale
+                                Layout.minimumWidth: 0
+                                horizontalAlignment: Text.AlignRight
+                                font.pixelSize: Kit.Theme.caption
+                                color: Kit.Theme.textTertiary
+                                text: learnedRow.complete ? root.when(learnedRow.record?.last) :
+                                      !learnedRow.record?.asked ? "Answer it" : (learnedRow.record.used || 0) + " of 2 uses"
+                            }
+                        }
+                    }
+                }
+                ResetTools { visible: root.compact && root.started }
+            }
             Flickable {
                 id: home
-                visible: root.learning && root.index.length > 0
+                visible: root.learning && !root.showingKnown && root.index.length > 0
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
@@ -568,35 +745,70 @@ Kit.Window {
                     id: lessons
                     width: home.width
                     spacing: 14
+                    Kit.Button {
+                        visible: root.compact
+                        text: root.countLabel
+                        onClicked: root.showingKnown = true
+                    }
                     Rectangle {
+                        visible: root.course.length > 0
                         Layout.fillWidth: true
                         implicitHeight: intro.implicitHeight + 30
                         color: Kit.Theme.accentSoft
                         radius: 10
-                        ColumnLayout {
+                        GridLayout {
                             id: intro
                             width: parent.width - 30
-                            x: 15
-                            y: 15
-                            spacing: 6
-                            Words { Layout.fillWidth: true; text: "Learn one tool at a time"; font.weight: Font.DemiBold }
-                            Words {
+                            anchors.centerIn: parent
+                            columns: width > 350 * Kit.Theme.scale ? 2 : 1
+                            columnSpacing: 14
+                            ColumnLayout {
                                 Layout.fillWidth: true
-                                text: "Choose a card. Read what the tool does, check each part of its command and try the question."
-                                color: Kit.Theme.textSecondary
+                                spacing: 4
+                                Words {
+                                    Layout.fillWidth: true
+                                    color: Kit.Theme.textSecondary
+                                    font.pixelSize: Kit.Theme.label
+                                    text: root.nextStep < 0 ? "All steps complete" : root.nextStep === 0 ?
+                                        "New here? Start with this" : "Carry on · Web apps, step " + (root.nextStep + 1) + " of " + root.course.length
+                                }
+                                Words {
+                                    Layout.fillWidth: true
+                                    font.pixelSize: Kit.Theme.section
+                                    font.weight: Font.DemiBold
+                                    text: root.nextStep > 0 ? root.course[root.nextStep].title :
+                                          "Web apps, step by step. " + root.course.length + " steps, about 10 minutes each."
+                                }
+                                ProgressLine { visible: root.nextStep > 0; fraction: Math.max(0, root.nextStep) / Math.max(1, root.course.length) }
+                            }
+                            Kit.Button {
+                                kind: "primary"
+                                text: root.nextStep < 0 ? "Review steps" : "Open step " + (root.nextStep + 1)
+                                onClicked: root.openPath()
                             }
                         }
                     }
-                    Kit.Row {
+                    RowLayout {
                         Layout.fillWidth: true
-                        text: "Web apps, step by step"
-                        detail: "Eight steps · Choose how much help you want"
-                        glyph: "book-open"
-                        surface: Kit.Theme.surfaceRaised
-                        implicitHeight: Kit.Theme.listHeight + 12
-                        onClicked: root.openPath()
+                        Heading {
+                            text: !root.featured.length ? "All reviewed lessons complete" : root.started ? "Good next tools for you" : "Good first tools"
+                            font.pixelSize: Kit.Theme.section
+                        }
+                        Row {
+                            visible: lessons.width > 525 * Kit.Theme.scale
+                            spacing: 12
+                            Repeater {
+                                model: ["Starting", "Working", "Advanced"]
+                                delegate: Row {
+                                    required property int index
+                                    required property string modelData
+                                    spacing: 6
+                                    Dots { level: index + 1; anchors.verticalCenter: parent.verticalCenter }
+                                    Words { text: modelData; color: Kit.Theme.textSecondary; font.pixelSize: Kit.Theme.caption }
+                                }
+                            }
+                        }
                     }
-                    Heading { text: "Tools to start with"; font.pixelSize: Kit.Theme.section }
                     GridLayout {
                         id: featuredGrid
                         Layout.fillWidth: true
@@ -642,8 +854,10 @@ Kit.Window {
                                     Words {
                                         Layout.fillWidth: true
                                         font.pixelSize: Kit.Theme.caption
-                                        text: root.known.includes(card.modelData.id) ? "Answered" : card.modelData.difficulty
-                                        color: Kit.Theme.accentBase
+                                        readonly property var record: root.progress[card.modelData.id]
+                                        text: !record ? "New to you" : record.used ? "Used " + record.used +
+                                              (record.used === 1 ? " time" : " times") : "Question answered"
+                                        color: record ? Kit.Theme.stateOk : Kit.Theme.textTertiary
                                     }
                                 }
                             }
@@ -840,37 +1054,94 @@ Kit.Window {
         }
         Rectangle {
             Layout.fillHeight: true
-            Layout.preferredWidth: 250 * Kit.Theme.scale
+            Layout.preferredWidth: 252 * Kit.Theme.scale
             color: Kit.Theme.surfaceSidebar
             visible: root.page === "catalogue" && root.learning && root.index.length > 0 && !root.compact
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 20
-                spacing: 12
-                Heading { text: "This session"; font.pixelSize: Kit.Theme.section }
+                spacing: 10
+                Kit.Row {
+                    visible: !root.showingKnown
+                    Layout.fillWidth: true
+                    text: root.countLabel
+                    typeSize: Kit.Theme.section
+                    inset: 0
+                    onClicked: root.showingKnown = true
+                }
+                Heading { text: "How it counts"; visible: root.showingKnown; font.pixelSize: Kit.Theme.section }
                 Words {
                     Layout.fillWidth: true
-                    text: root.known.length === 1 ? "One question answered" : root.known.length + " questions answered"
+                    font.pixelSize: Kit.Theme.label
                     color: Kit.Theme.textSecondary
+                    text: root.showingKnown ? "Your progress stays on this desk. You can carry it in a loadout." :
+                          "A tool counts when you answer its question and use it twice."
                 }
-                Repeater {
-                    model: root.featured
-                    delegate: Kit.Row {
+                ListView {
+                    id: tracks
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    Layout.minimumHeight: 0
+                    Layout.maximumHeight: Math.round(250 * Kit.Theme.scale)
+                    visible: !root.showingKnown && root.started
+                    clip: true
+                    boundsBehavior: Flickable.StopAtBounds
+                    model: root.tracks
+                    C.ScrollBar.vertical: Kit.ScrollBar {}
+                    delegate: ColumnLayout {
                         required property var modelData
-                        Layout.fillWidth: true
-                        text: modelData.name
-                        glyph: root.known.includes(modelData.id) ? "check" : "book-open"
-                        implicitHeight: Kit.Theme.rowHeight
-                        onClicked: root.visit(modelData.id, true)
+                        width: tracks.width - 6
+                        height: implicitHeight + 12
+                        spacing: 5
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Words {
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 0
+                                text: modelData.title
+                                font.pixelSize: Kit.Theme.label
+                            }
+                            Words {
+                                text: modelData.started ? modelData.known + " of " + modelData.count : "Not started"
+                                font.pixelSize: Kit.Theme.caption
+                                color: Kit.Theme.textSecondary
+                            }
+                        }
+                        ProgressLine { fraction: modelData.known / Math.max(1, modelData.count) }
+                        Item { implicitHeight: 3 }
+                    }
+                }
+                ColumnLayout {
+                    visible: !root.started && !root.showingKnown
+                    Layout.fillWidth: true
+                    spacing: 8
+                    Words { text: "How this works"; font.weight: Font.Medium }
+                    Repeater {
+                        model: ["Pick a job on the left, or say it in the box.", "Read the line. Every part is explained.", "Put it in Terminal. You press Enter."]
+                        delegate: RowLayout {
+                            required property int index
+                            required property string modelData
+                            Layout.fillWidth: true
+                            Words { text: index + 1; Layout.alignment: Qt.AlignTop; color: Kit.Theme.textTertiary }
+                            Words { Layout.fillWidth: true; text: modelData; font.pixelSize: Kit.Theme.label; color: Kit.Theme.textSecondary }
+                        }
                     }
                 }
                 Item { Layout.fillHeight: true }
-                Words { Layout.fillWidth: true; text: "Before you start"; font.weight: Font.DemiBold }
                 Words {
                     Layout.fillWidth: true
-                    text: "Use copies of your own files. You decide when to press Enter in Terminal."
-                    color: Kit.Theme.textSecondary
+                    visible: !root.showingKnown && root.height > 480 * Kit.Theme.scale
+                    text: "Practice sites included"
+                    font.weight: Font.Medium
                 }
+                Words {
+                    Layout.fillWidth: true
+                    visible: !root.showingKnown && root.height > 480 * Kit.Theme.scale
+                    text: "Broken on purpose, and kept on this computer. Learn there first."
+                    color: Kit.Theme.textSecondary
+                    font.pixelSize: Kit.Theme.label
+                }
+                ResetTools { visible: root.showingKnown && root.started }
             }
         }
         ToolDetail {
@@ -889,7 +1160,8 @@ Kit.Window {
             onStudy: root.review = !root.review
             onBack: { root.detailOpen = root.review = false; query.forceActiveFocus() }
             onVisit: id => root.visit(id, false)
-            onAnswered: id => { if (!root.known.includes(id)) root.known = root.known.concat([id]) }
+            onAnswered: id => Kit.Theme.act("tools", "answer", {name: id}, root.updateProgress)
+            onUsed: result => root.updateProgress(result)
         }
     }
 }

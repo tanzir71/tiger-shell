@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from .. import paths, recipes
+from .. import paths, recipes, tool_progress
 from ..controls import ControlError
 from ..run import launch, run
 from . import stick
@@ -16,7 +16,6 @@ _EXAMPLES = paths.DATA / "tool-examples.json"
 _STATUS = Path("/var/lib/dpkg/status")
 _WINDOWS = {"wireshark": "wireshark", "sqlitebrowser": "sqlitebrowser", "inspectrum": "inspectrum"}
 _host = None
-_FEATURED = ("libimage-exiftool-perl", "hashdeep", "rfkill", "sqlitebrowser", "clamav", "binwalk")
 _WORDS = {
     "sudo": "Ask for administrator approval.",
     "-l": "List the contents without unpacking anything.",
@@ -144,11 +143,17 @@ def _snapshot():
         temporary = stick.state()["mode"] == "Leave no trace"
     except ControlError:
         temporary = False
-    return {"jobs": jobs, "stopWords": stop, "asks": asks, "recipeCount": len(cards),
+    try:
+        saved = tool_progress.progress()
+        warning = ""
+    except ControlError as error:
+        saved = {}
+        warning = str(error)
+    return {**tool_progress.learning(rows, jobs, saved), "progressWarning": warning,
+            "stopWords": stop, "asks": asks, "recipeCount": len(cards),
             "offline": offline, "temporary": temporary,
             "manual": manual.as_uri() if manual.is_file() else "",
-            "tools": [{**_availability(row, packages), "recipes": count(row)} for row in rows.values()],
-            "featured": [key for key in _FEATURED if key in rows]}
+            "tools": [{**_availability(row, packages), "recipes": count(row)} for row in rows.values()]}
 
 
 async def state():
@@ -178,6 +183,17 @@ def show(name):
 
 
 async def act(action, args):
+    if action == "answer":
+        name = args.get("name")
+        rows, _ = await asyncio.to_thread(catalogue)
+        if not isinstance(name, str) or name not in rows or not rows[name]["instead"]:
+            raise ControlError("Choose a tool with a question.")
+        return {"ok": True, "progress": await asyncio.to_thread(tool_progress.record, name, answer=True)}
+    if action == "reset":
+        if args != {"confirmed": True}:
+            raise ControlError("Confirm before starting over.")
+        await asyncio.to_thread(tool_progress.restore, {}, replace=True)
+        return {"ok": True}
     if action == "open":
         name = args.get("name")
         if not isinstance(name, str) or name not in _WINDOWS:
@@ -185,7 +201,11 @@ async def act(action, args):
         result = await asyncio.to_thread(launch, [_WINDOWS[name]])
         if not result.ok:
             raise ControlError(result.message, result.code)
-        return {"ok": True}
+        try:
+            progress = await asyncio.to_thread(tool_progress.record, name)
+        except ControlError as error:
+            return {"ok": True, "warning": str(error)}
+        return {"ok": True, "progress": progress}
     if action == "show":
         return await asyncio.to_thread(show, args.get("name"))
     raise ControlError("Give the name of a tool to look up.")

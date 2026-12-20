@@ -163,6 +163,24 @@ def test_editable_prompt(tmp_path, monkeypatch):
             terminal.put("echo replacement", -1)
         os.write(fd, b"\033[I\x07")
         read_until(fd, b"BUFFER=[]")
+        from tigershell import tool_progress
+        from tigershell.areas import tools
+        monkeypatch.setattr(paths, "STATE", tmp_path / "progress")
+        first = tools._snapshot()["featured"][0]
+        tool_progress.record(first, answer=True)
+        row = tools.catalogue()[0][first]
+        command = row["first"].replace("FILE", "'/tmp/private name'").replace("FOLDER", "'/tmp/private folder'")
+        for count in (1, 2):
+            result = terminal.put(command, os.getpid())
+            assert result["ok"] and result["progress"]["new"] == (count == 2)
+            with pytest.raises(ControlError, match="half-typed"):
+                terminal.put(command, os.getpid())
+            os.write(fd, b"\x07")
+            read_until(fd, f"BUFFER=[{command}]".encode())
+        reopened = tools._snapshot()
+        assert first in reopened["known"] and first not in reopened["featured"]
+        assert reopened["progress"][first]["used"] == 2
+        assert "private" not in (paths.STATE / "tools.json").read_text()
         line = "echo 'hello বাংলা' > was-executed"
         assert terminal.put(line, os.getpid())["ok"]
         os.write(fd, b"\x07")
@@ -216,6 +234,23 @@ def test_review_and_grouped_undo(tmp_path, engine):
     assert json.loads((tmp_path / "rules.json").read_text()) == []
 
 
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux file flags")
+def test_loadout_tool_progress(tmp_path, engine):
+    from tigershell import tool_progress
+    tool_progress.record("testdisk", answer=True)
+    path = tmp_path / "tools.toml"
+    path.write_text('tiger_shell=1\n[tools.rfkill]\nasked="2026-12-20"\nused=2\nlast="2026-12-20"\n')
+    assert engine.use(path, engine.check(path)["review"])["ok"]
+    assert tool_progress.known(tool_progress.progress()["rfkill"])
+    assert engine.controls.undo()["loadout"]
+    assert list(tool_progress.progress()) == ["testdisk"]
+    assert tool_progress.delivered("unknown command") is None
+    assert tool_progress.delivered("exiftool '/tmp/a b'")["record"]["used"] == 1
+    assert tool_progress.delivered("exiftool '/tmp/a b' extra") is None
+    assert "/tmp" not in (paths.STATE / "tools.json").read_text()
+    assert (paths.STATE / "tools.json").stat().st_mode & 0o777 == 0o600
+
+
 @pytest.mark.parametrize("bad", [
     {"exec": "unknown"}, {"controls": {"power.off": "on"}}, {"keys": {"launcher": "Meta+L"}},
     {"dock": {"apps": ["files", "files"]}}, {"controls": {"sound.volume": "-50"}},
@@ -223,6 +258,9 @@ def test_review_and_grouped_undo(tmp_path, engine):
     {"arrivals": {"rules": [{"when": "a file", "lands": "phone", "do": "ask me"}] * 2}},
     {"look": {"theme": "../../etc/passwd"}}, {"look": {"wallpaper": "/home/someone/picture.png"}},
     {"learned": {"../../progress": 1}}, {"keys": {"launcher": "Meta+Space; rm -rf ~"}},
+    {"tools": {"rfkill": {"asked": "", "last": "", "used": True}}},
+    {"tools": {"rfkill": {"asked": "bad date", "last": "", "used": 0}}},
+    {"tools": {"unknown-package-here": {"asked": "", "last": "", "used": 0}}},
     {"controls": {"wifi": True}}, {"dock": {"apps": "files"}}, {"tiger_shell": True}, {"tiger_shell": 2},
 ])
 def test_loadout_boundaries(engine, bad):

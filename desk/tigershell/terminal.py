@@ -107,6 +107,20 @@ def _select(folder, front_pid, event):
 
 
 def put(line: str, front_pid: int = 0) -> dict:
+    result = _deliver(line, front_pid)
+    # Never invite another delivery just because saving its progress failed.
+    from . import tool_progress
+    try:
+        progress = tool_progress.delivered(line)
+    except ControlError as error:
+        result["warning"] = str(error)
+    else:
+        if progress:
+            result["progress"] = progress
+    return result
+
+
+def _deliver(line: str, front_pid: int) -> dict:
     if not isinstance(line, str) or not line.strip() or any(
             unicodedata.category(c) in {"Cc", "Cs", "Zl", "Zp"} or c in BIDI for c in line):
         raise ControlError("Supply one line without control characters or line breaks.")

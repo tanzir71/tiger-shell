@@ -121,7 +121,13 @@ class States:
                 self.cache[area] = asyncio.run(_wait(module.state()))
         except ControlError as error:
             return {"ok": False, "message": str(error)}
-        return merge(self.cache[area], value.get("change", {}))
+        change = value.get("change", {})
+        answer = merge(self.cache[area], change)
+        if area == "tools" and "progress" in change:
+            # Only the saved history is a fixture. Recalculate the real suggestions and counts.
+            from .tool_progress import learning
+            answer.update(learning(*module.catalogue(), change["progress"]))
+        return answer
 
 
 async def _wait(value):

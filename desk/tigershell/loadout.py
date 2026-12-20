@@ -10,8 +10,8 @@ import time
 import tomllib
 from uuid import uuid4
 
-from . import learn, paths, settings, shortcuts, theme, wallpaper
-from .areas import setup
+from . import learn, paths, settings, shortcuts, theme, tool_progress, wallpaper
+from .areas import setup, tools
 from .controls import ControlError, _argument, _history
 
 RULES = paths.CONFIG / "arrival-rules.json"
@@ -102,7 +102,8 @@ def _shortcut(name, value):
 
 def validate(data, controls):
     allowed = {"look": ("theme", "wallpaper"), "dock": ("apps",), "keys": shortcuts.PORTABLE,
-               "controls": CONTROLS, "arrivals": ("rules",), "learned": _steps()}
+               "controls": CONTROLS, "arrivals": ("rules",), "learned": _steps(),
+               "tools": tools.catalogue()[0] if "tools" in data else ()}
     _only(data, ("tiger_shell", *allowed), "")
     if type(data.get("tiger_shell")) is not int or data["tiger_shell"] != 1:
         raise ControlError("Start the file with tiger_shell = 1.")
@@ -145,10 +146,15 @@ def validate(data, controls):
     for name, count in data.get("learned", {}).items():
         if type(count) is not int or not 0 <= count <= 1_000_000:
             raise ControlError(f"Check learned.{name}. Use a whole number from 0 to 1000000.")
+    for name, record in data.get("tools", {}).items():
+        if not tool_progress.valid(record):
+            raise ControlError(f"Check tools.{name}. Use dates and a whole number of uses.")
     return data
 
 
 def _display(table, value):
+    if table == "tools":
+        return ("Question answered" if value["asked"] else "Question open") + f", used {value['used']} times"
     if table == "dock":
         return ", ".join(value) or "no pinned apps"
     if table == "arrivals":
@@ -207,6 +213,10 @@ class Loadout:
                 add("learned", key, lambda: saved.get(key, {}).get("times_alone", 0))
                 if key in saved and key in data.get("learned", {}):
                     dates[key] = saved[key]["last"]
+        if whole or wanted.get("tools"):
+            records = tool_progress.progress()
+            for key in records if whole else wanted["tools"]:
+                add("tools", key, lambda: records.get(key, tool_progress.empty()))
         return validate(data, self.controls), dates, skipped
 
     def export(self, path=None):
@@ -240,7 +250,9 @@ class Loadout:
         labels = {"look": {"theme": "Theme", "wallpaper": "Wallpaper"}, "dock": {"apps": "Dock order"},
                   "arrivals": {"rules": "Arrival rules"}, "learned": _steps(),
                   "controls": {key: self.controls.entry(key)["title"] for key in CONTROLS}}
-        for table in ("look", "dock", "keys", "controls", "arrivals", "learned"):
+        if "tools" in desired:
+            labels["tools"] = {name: row["name"] for name, row in tools.catalogue()[0].items()}
+        for table in ("look", "dock", "keys", "controls", "arrivals", "learned", "tools"):
             for name, previous in old.get(table, {}).items():
                 value = desired[table][name]
                 if value == previous and not (theme_changed and name == "wallpaper"):
@@ -286,9 +298,11 @@ class Loadout:
             write_rules(values["rules"])
         elif table == "learned":
             learn.import_progress(values, dates)
+        elif table == "tools":
+            tool_progress.restore(values)
 
     def _apply(self, after, dates, touched):
-        for table in ("look", "dock", "keys", "controls", "arrivals", "learned"):
+        for table in ("look", "dock", "keys", "controls", "arrivals", "learned", "tools"):
             if after.get(table):
                 touched.append(table)
                 self._set(table, after[table], dates)

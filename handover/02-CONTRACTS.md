@@ -142,6 +142,20 @@ The Qt host creates each window once in `desk/ui/main.qml`. In a window use `imp
 
 ## Search results
 
+### Toolbox progress
+
+The private `tools.json` in the state folder maps package IDs to
+`{"asked":"2026-12-20","used":2,"last":"2026-12-20"}`. Empty dates mean no answer or use yet.
+A correct answer sets `asked`. A confirmed delivery of a reviewed tool line or a successful
+window launch increments `used`. Neither a copy nor an install line counts. No commands,
+selected files or destinations are stored. A known tool has an answer and at least two uses.
+`State("tools")` returns progress, known IDs, job counts and six suggestions where available.
+`Act("tools", "answer", {"name": id})` saves an answer. Starting over requires a confirmed reset.
+Loadouts carry only the named progress records under `[tools]`. Applying one keeps unrelated
+records and supports undo.
+
+### Search terms
+
 The launcher, Toolbox and website read `stopWords` and `asks` from `docs/data/tools.json`.
 Each question has a sentence in `say` and an ordered list of package IDs in `tools`.
 Count distinct words after removing stop words and folding case and curly apostrophes.
