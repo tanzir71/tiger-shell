@@ -11947,10 +11947,10 @@
    "title": "One app’s windows",
    "sheet": "Switching, keys and screens: Alt Tab",
    "note": "Alt and the key above Tab. The names are the window titles, because the icon would be the same.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Alt plus grave cycled three windows of one app. All three titles, middle choice and spacing match. Software rendering shows the common icon instead of a preview.",
    "by": "codex",
-   "at": "2026-12-20T22:04Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:10Z",
    "points": [
     4,
