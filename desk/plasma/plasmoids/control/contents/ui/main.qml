@@ -254,11 +254,14 @@ PlasmoidItem {
                 if (root.expanded) { scroller.contentY = 0; view.forceActiveFocus() }
             }
         }
-        Item {
+        Rectangle {
             x: -view.padLeft
             y: -view.padTop
             width: view.popupWidth
             height: view.popupHeight
+            // Plasma can keep the previous frame until the next opening after a theme change.
+            color: desk.palette.surfaceMenu || K.Theme.backgroundColor
+            radius: 14
             ColumnLayout {
                 id: question
                 visible: root.confirming
