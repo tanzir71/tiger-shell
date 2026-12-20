@@ -421,7 +421,8 @@ PlasmoidItem {
                 }
                 Item { Layout.fillWidth: true }
                 Button {
-                    visible: wifi.powered && !root.busy
+                    visible: wifi.powered
+                    enabled: !root.busy
                     text: "Join a hidden one"
                     onClicked: { root.reset(); root.hiddenForm = true }
                 }
