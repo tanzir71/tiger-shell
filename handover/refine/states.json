@@ -441,10 +441,10 @@
    "title": "Mic muted",
    "sheet": "The bar: Icons on the right, with the name each one shows on hover",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Slashed microphone matches with the native tray tooltip and other icons beside it.",
    "by": "codex",
-   "at": "2026-12-20T19:38Z",
+   "at": "2026-12-20T19:42Z",
    "compared": "2026-12-20T19:39Z",
    "points": [
     2,
