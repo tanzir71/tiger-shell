@@ -35,9 +35,31 @@ snap() {
     sleep .7
     away
 }
-snap 468 0 209 R25.16
-snap 496 1279 0 R25.17
+snap 468 0 209 R25.16-drag
+snap 496 1279 0 R25.17-drag
 close25
+# Re-run that same KWin outline over a 644 x 240 sample of the session so
+# compare.py can see the corners at the dimensions of the reference.
+preview25() {
+    local sid
+    printf 'workspace.hideOutline();\n%s\n' "$1" >/tmp/outline.js
+    sid=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript /tmp/outline.js "outline$RANDOM")
+    qdbus6 org.kde.KWin "/Scripting/Script$sid" org.kde.kwin.Script.run
+    sleep .6
+}
+konsole --separate -p LocalTabTitleFormat=Terminal -e sleep 50 >/tmp/outline-term.log 2>&1 </dev/null &
+term25=$!
+sleep 3
+away
+place org.kde.konsole 220 270 260 140
+preview25 'workspace.showOutline(280,200,328,240);'
+grab R25.16
+preview25 ''
+place org.kde.konsole 710 240 260 140
+preview25 'workspace.showOutline(596,200,328,125);'
+grab R25.17
+preview25 ''
+kill "$term25" 2>/dev/null || true
 newwin org.kde.konsole root
 newwin org.kde.konsole ffuf
 newwin org.kde.konsole '~/lab'

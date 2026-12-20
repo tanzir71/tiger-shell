@@ -11860,11 +11860,11 @@
    "title": "Five windows",
    "sheet": "Switching, keys and screens: Alt Tab",
    "note": "In the order you used them, and the second is chosen. Let go of Alt to go there. Plasma’s own list stands at the left edge and shows no names.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Five recent titles and icons, 968 by 176 menu and second selection match. Releasing Alt focused Practice site. Software thumbnails show application icons.",
    "by": "codex",
-   "at": "2026-12-20T22:04Z",
-   "compared": "2026-12-20T22:08Z",
+   "at": "2026-12-20T22:12Z",
+   "compared": "2026-12-20T22:10Z",
    "points": [
     7,
     23
@@ -11893,9 +11893,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T22:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T22:10Z",
+   "points": [
+    14,
+    40
+   ],
+   "ours": "tests/parity/refine/R25/R25.2.jpg",
    "picture": "handover/design/refine/R25/R25.2.jpg",
    "numbers": "handover/design/refine/R25-switching-keys-and-screens.txt",
    "size": [
@@ -11919,7 +11922,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T22:04Z",
-   "compared": "2026-12-20T22:08Z",
+   "compared": "2026-12-20T22:10Z",
    "points": [
     1,
     1
@@ -11948,9 +11951,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T22:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T22:10Z",
+   "points": [
+    4,
+    11
+   ],
+   "ours": "tests/parity/refine/R25/R25.4.jpg",
    "picture": "handover/design/refine/R25/R25.4.jpg",
    "numbers": "handover/design/refine/R25-switching-keys-and-screens.txt",
    "size": [
@@ -12119,9 +12125,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T22:04Z",
-   "compared": "2026-12-20T22:07Z",
+   "compared": "2026-12-20T22:09Z",
    "points": [
-    2,
+    3,
     3
    ],
    "ours": "tests/parity/refine/R25/R25.10.jpg",
@@ -12235,9 +12241,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T22:09Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T22:09Z",
+   "points": [
+    2,
+    10
+   ],
+   "ours": "tests/parity/refine/R25/R25.14.jpg",
    "picture": "handover/design/refine/R25/R25.14.jpg",
    "numbers": "handover/design/refine/R25-switching-keys-and-screens.txt",
    "size": [
@@ -12261,9 +12270,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T22:09Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T22:09Z",
+   "points": [
+    2,
+    4
+   ],
+   "ours": "tests/parity/refine/R25/R25.15.jpg",
    "picture": "handover/design/refine/R25/R25.15.jpg",
    "numbers": "handover/design/refine/R25-switching-keys-and-screens.txt",
    "size": [
@@ -12287,9 +12299,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T22:09Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T22:11Z",
+   "points": [
+    1,
+    3
+   ],
+   "ours": "tests/parity/refine/R25/R25.16.jpg",
    "picture": "handover/design/refine/R25/R25.16.jpg",
    "numbers": "handover/design/refine/R25-switching-keys-and-screens.txt",
    "size": [
@@ -12313,9 +12328,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T22:09Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T22:11Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R25/R25.17.jpg",
    "picture": "handover/design/refine/R25/R25.17.jpg",
    "numbers": "handover/design/refine/R25-switching-keys-and-screens.txt",
    "size": [
@@ -12339,9 +12357,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T22:09Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T22:09Z",
+   "points": [
+    7,
+    19
+   ],
+   "ours": "tests/parity/refine/R25/R25.18.jpg",
    "picture": "handover/design/refine/R25/R25.18.jpg",
    "numbers": "handover/design/refine/R25-switching-keys-and-screens.txt",
    "size": [
@@ -12365,9 +12386,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T22:09Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T22:09Z",
+   "points": [
+    3,
+    9
+   ],
+   "ours": "tests/parity/refine/R25/R25.19.jpg",
    "picture": "handover/design/refine/R25/R25.19.jpg",
    "numbers": "handover/design/refine/R25-switching-keys-and-screens.txt",
    "size": [

@@ -31,6 +31,35 @@ def test_bridge_is_not_hidden():
     assert "K.Theme.textColor" in bridge
 
 
+def test_display_and_phone_shortcuts_have_distinct_owners():
+    shortcuts = json.loads((PLASMA / "config/shortcuts.json").read_text(encoding="utf-8"))
+    assert shortcuts["Meta+P"] == ["org.kde.kscreen.desktop", "ShowOSD"]
+    assert shortcuts["Meta+Shift+P"] == ["io.github.tanzir71.tigershell.phone.desktop", "_launch"]
+    phone = PLASMA.parent / "apps/kglobalaccel" / shortcuts["Meta+Shift+P"][0]
+    assert "X-KDE-Shortcuts=Meta+Shift+P" in phone.read_text(encoding="utf-8").splitlines()
+
+
+def test_osd_only_replaces_supported_plasma_events():
+    from unittest.mock import Mock
+    import pytest
+
+    pytest.importorskip("PySide6.QtDBus")
+    from tigershell.bus import DeskBus
+
+    client = Mock()
+    DeskBus._progress(client, "media-player", 45, 100, "Music")
+    DeskBus._text(client, "video-display-brightness", "Screen A 40%\nScreen B 60%")
+    DeskBus._text(client, "input-keyboard-virtual-on", "On")
+    client.connection.send.assert_not_called()
+    DeskBus._text(client, "", "Home lab")
+    client.feedback.emit.assert_not_called()
+    DeskBus._text(client, "keyboard-layout", "বাংলা")
+    client.feedback.emit.assert_called_once_with("keyboard-layout", "বাংলা", 0, 0)
+    DeskBus._progress(client, "audio-volume-high", 125, 150, "")
+    client.feedback.emit.assert_called_with("audio-volume-high", "", 125, 150)
+    assert [call.args[0].member() for call in client.connection.send.call_args_list] == ["hide"] * 3
+
+
 def test_bar_does_not_redeclare_final_item_properties():
     # Redeclaring an anchor makes the whole Indicators component unavailable.
     for name in ("BarIcon", "Indicators", "BarHint", "PopupFrame"):
