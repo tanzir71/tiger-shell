@@ -11003,10 +11003,10 @@
    "title": "Where the sound goes",
    "sheet": "What the bar opens: Battery, Bluetooth, sound",
    "note": "A caret beside the volume bar in the control centre.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same three rows, icons, Earbuds highlight and tick, 64% and HDMI hint. Three colour points agree. Plasma rounds the top by one pixel. wpctl confirmed the selected virtual output.",
    "by": "codex",
-   "at": "2026-12-20T21:22Z",
+   "at": "2026-12-20T21:23Z",
    "compared": "2026-12-20T21:23Z",
    "points": [
     3,
