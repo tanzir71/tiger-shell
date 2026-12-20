@@ -148,7 +148,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | Item | State | Note |
 |---|---|---|
 | M10-01 Every state on demand, and held against its picture | Built | Any screen can now be shown in a test without a phone, a weak signal or a full stick, and held against its picture: the test images are built from one file, and the Toolbox, the menus and the shared parts are the first sheets with every state on demand. |
-| M10-02 Shared parts, drop-down lists and the question window | Building now |  |
+| M10-02 Shared parts, drop-down lists and the question window | Building now | R19.1-5 checked: kit Button (kind icon, preview, lit/marked, pressed 10% darker, focus line max(16, w-16)), Switch (does not move: asked(on), working/waiting says Wait, dimmed track; Connections, Phone, Recipes and Watch use onAsked and working: root.busy, not yet looked at in those windows), Slider (edge to edge, held, glow), new kit/Tick.qml, Field (search with clear, fainter when off). Gallery: tests/states/Parts.qml, run STATE_SHOTS=R19. Next: R19.6 rows in kit/Row.qml (preview, a hint like 'Copying, 61%', grey with reason), then R19.7-9 one shape each for empty, waiting and service down (R19.json already opens Arrivals and Toolbox for them), Choice.qml for R22.9-12 (R22.json opens Arrivals' rules), Question.qml for R27, island colours in tokens.json, the radius sweep in desk/ui, and glyph-only buttons to kind icon. |
 | M10-03 Menus | Planned |  |
 | M10-04 The X-ray panel | Planned |  |
 | M10-05 One widget theme for every program's windows | Planned |  |
