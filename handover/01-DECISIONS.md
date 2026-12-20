@@ -22,7 +22,7 @@ A live USB stick that starts any 64-bit PC into Kali Linux with a friendlier des
 | Our own apps on Linux | Nabbit and Shortcut are rebuilt here as parts of the desk. SayDraft, Slate and Ingle stay in their own repositories and are packaged from a fixed version, with patches kept in `tools/` |
 | Slate's licence | None needed. It is the owner's own app, and it ships |
 | Phone link | The KDE Connect protocol, over Wi-Fi and Bluetooth, with our own Android app. The official KDE Connect app also works with the desk |
-| Stolen phone | Not something the desk guards against. A paired phone is trusted with everything its switches allow, KDE Connect's defaults included (owner, during M9-07) |
+| Stolen phone | Not something the desk guards against. A paired phone is trusted with everything its switches allow, KDE Connect's defaults included. Instead, the manual (Connect your phone, Security) and the download page recommend a Pixel with GrapheneOS, for privacy and in case the phone is lost or stolen (owner, during M9-07) |
 | Text from the phone or from speech | Goes to the clipboard, then the desk presses paste. This is the only way that keeps Bangla and swiped words whole today |
 | The Phone window once paired | Browses the phone in four tabs, Photos, Files, Messages and Notices, with the transfers and a drop zone, as picture 7.1. Arrivals becomes a tab there too. Pairing shows no QR code until the phone app and the desk agree what it holds (issue #25) |
 | Where the image lives | Outside Git, on Cloudflare R2, with a torrent. Fingerprints and signature are on GitHub releases |

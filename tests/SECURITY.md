@@ -88,7 +88,8 @@ With KDE Connect's own defaults, a paired phone also gets the trackpad and keybo
 manager secrets included), links that open by themselves, text that replaces the clipboard, and plugins the
 Phone window doesn't show. The owner decided that a stolen phone is not something the desk guards against: a
 paired phone is trusted with all of that (`handover/01-DECISIONS.md`, "Stolen phone"), so none of it is a
-finding.
+finding. Instead, the manual's Connect your phone and Security pages and the download page recommend a Pixel
+with GrapheneOS, whose auto restart, duress PIN and USB-C lock protect a phone that is lost or stolen.
 
 Two things about the phone link are not about theft, and stay open in #36: it turns its Bluetooth link on by
 itself in every fresh session, Leave no trace and Touch nothing included, and KDE Connect listens on every

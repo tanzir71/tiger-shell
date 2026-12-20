@@ -27,7 +27,7 @@
 .bindings dt { padding: 4px 8px; border-radius: var(--r-row); background: var(--page); }
 .bindings dd { margin: 0; }
 .reading .note { border-radius: var(--r-row); background: var(--built-soft); padding: 18px; font: var(--small); color: var(--ink); }
-.reading .note strong { display: block; margin-bottom: 6px; }
+.reading .note > strong:first-child { display: block; margin-bottom: 6px; }
 .reading ol { display: grid; gap: 12px; counter-reset: step; }
 .reading ol li { padding-left: 32px; position: relative; counter-increment: step; }
 .reading ol li::before { position: absolute; left: 0; top: 2px; content: counter(step); font: var(--code); color: var(--dim); }
