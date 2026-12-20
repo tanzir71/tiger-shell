@@ -1021,10 +1021,10 @@
    "title": "No clipboard service",
    "sheet": "The bar: The island",
    "note": "Press for the reason. Nothing spins.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Clips off beside the workspace with no spinner. Simulated missing clipboard, native bar height.",
    "by": "codex",
-   "at": "2026-12-20T19:59Z",
+   "at": "2026-12-20T20:00Z",
    "compared": "2026-12-20T19:59Z",
    "points": [
     1,
