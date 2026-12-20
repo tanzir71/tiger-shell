@@ -3566,10 +3566,10 @@
    "title": "Padma",
    "sheet": "The launcher: Padma",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared the Padma six-result layout using an offline file check. The network mapping action is excluded here too.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z",
+   "at": "2026-12-20T18:24Z",
    "compared": "2026-12-20T18:24Z",
    "points": [
     8,
