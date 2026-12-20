@@ -10684,10 +10684,10 @@
    "title": "In range",
    "sheet": "What the bar opens: Wi-Fi: the bar’s icon opens this, not Plasma’s list",
    "note": "The joined one first, then by strength. A lock means it has a password. An open one says what that means.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Isolated radio fixture, five rows with the joined network, locks, signal icons and open warning. Five colours agree. Qt rounds the inset a pixel.",
    "by": "codex",
-   "at": "2026-12-20T21:03Z",
+   "at": "2026-12-20T21:05Z",
    "compared": "2026-12-20T21:04Z",
    "points": [
     5,
@@ -10775,7 +10775,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T21:04Z",
-   "compared": "2026-12-20T21:04Z",
+   "compared": "2026-12-20T21:05Z",
    "points": [
     6,
     7
