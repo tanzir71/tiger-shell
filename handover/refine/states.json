@@ -8450,13 +8450,16 @@
    "title": "In front",
    "sheet": "Windows and other people’s apps: The title bar",
    "note": "Title 12 medium, surface.sidebar. Buttons 28 by 24, glyphs 12 in text.secondary.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The real 372 wide Konsole has a 36 px title strip with 12 px medium text, rounded corners and evenly spaced buttons. Aurorae draws its own caption in one colour.",
    "by": "codex",
    "at": "2026-12-20T18:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:29Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R18/R18.1.jpg",
    "picture": "handover/design/refine/R18/R18.1.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8480,9 +8483,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:29Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R18/R18.2.jpg",
    "picture": "handover/design/refine/R18/R18.2.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8506,9 +8512,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:29Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R18/R18.3.jpg",
    "picture": "handover/design/refine/R18/R18.3.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8532,9 +8541,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:29Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R18/R18.4.jpg",
    "picture": "handover/design/refine/R18/R18.4.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8558,9 +8570,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:29Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R18/R18.5.jpg",
    "picture": "handover/design/refine/R18/R18.5.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8584,9 +8599,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:29Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R18/R18.6.jpg",
    "picture": "handover/design/refine/R18/R18.6.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8610,9 +8628,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:29Z",
+   "points": [
+    7,
+    8
+   ],
+   "ours": "tests/parity/refine/R18/R18.7.jpg",
    "picture": "handover/design/refine/R18/R18.7.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8636,9 +8657,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:29Z",
+   "points": [
+    7,
+    8
+   ],
+   "ours": "tests/parity/refine/R18/R18.8.jpg",
    "picture": "handover/design/refine/R18/R18.8.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8662,9 +8686,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:29Z",
+   "points": [
+    6,
+    8
+   ],
+   "ours": "tests/parity/refine/R18/R18.9.jpg",
    "picture": "handover/design/refine/R18/R18.9.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
