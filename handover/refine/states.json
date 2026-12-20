@@ -2529,10 +2529,10 @@
    "title": "The stick is nearly full",
    "sheet": "Popups from the bar: Nearly full, and leaving",
    "note": "Below 5 GB or 5%. The bar icon turns amber at the same time.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Amber bar, 3.1 GB left and Make room in their places. Displayed 57 of 60 GB under the whole-number rule for sizes from 10. The slider fill rounds by a pixel.",
    "by": "codex",
-   "at": "2026-12-20T20:39Z",
+   "at": "2026-12-20T20:40Z",
    "compared": "2026-12-20T20:39Z",
    "points": [
     3,
