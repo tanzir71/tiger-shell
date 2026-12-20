@@ -5350,10 +5350,10 @@
    "title": "Waiting for the phone",
    "sheet": "Phone: Pairing",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Verified the waiting card, same size and Cancel, but kept manual retry wording. KDE Connect core/backends/pairinghandler.cpp expires its request at 30 seconds and does not automatically re-send it.",
    "by": "codex",
-   "at": "2026-12-20T22:36Z",
+   "at": "2026-12-20T22:48Z",
    "compared": "2026-12-20T22:45Z",
    "points": [
     4,

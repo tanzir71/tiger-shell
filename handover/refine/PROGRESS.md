@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**364 of 569 finished.** 180 to do, 25 built, not checked, 330 checked, 34 left out.
+**365 of 569 finished.** 180 to do, 24 built, not checked, 330 checked, 35 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-15 Notices | 23 of 23 | - | - |
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
 | M11-17 Arranging windows | 8 of 8 | - | - |
-| M12-01 Pairing | 5 of 9 | R10.10-13 | - |
+| M12-01 Pairing | 6 of 9 | R10.11-13 | - |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
@@ -76,6 +76,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R9.11 Padma**: Compared Padma with Git. Same two rows, selected second line, six tiles, pale fills and header. Pictured offensive examples excluded.
 - **R10.7 Phones found**: Both discovery groups, the shared Galaxy entry, three Pair buttons and all nine colour samples match the fixture. The KDE Connect Device interface in core/device.h exposes activeProviderNames, not remote app identity or distance. Rows identify the link without claiming proximity or a particular remote app.
 - **R10.9 Compare the code**: Verified the grouped 20 px mono code and buttons. Used They don't per the brief instead of the picture's No, and an instruction to check all eight characters instead of a guarantee. Stale-code test refused an outdated confirmation.
+- **R10.10 Waiting for the phone**: Verified the waiting card, same size and Cancel, but kept manual retry wording. KDE Connect core/backends/pairinghandler.cpp expires its request at 30 seconds and does not automatically re-send it.
 - **R18.10 The list**: Compared 6/7. Plain headers, filled row and no Remote or Recent at a fresh login. Solid exposes the container root with no display name. No physical labeled volumes here, and Dolphin keeps its native header type size.
 - **R18.11 As pictures**: Compared 6/7. All selected files share the fill. Dolphin shows a generic icon in this image despite enabled previews and does not publish the combined size in its title. Full paths remain for X-ray.
 - **R18.13 Tabs, a selection and the scrollbar**: Compared 4/7. A real background completion added a dot and returning cleared it. Another scroll shot measured 6 px. Konsole preserves command colours but computes its own grey selection fill instead of exact accent.soft.
