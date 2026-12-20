@@ -182,7 +182,7 @@ Kit.Panel {
         boundsBehavior: Flickable.StopAtBounds
         contentWidth: width
         contentHeight: content.implicitHeight
-        C.ScrollBar.vertical: C.ScrollBar {}
+        C.ScrollBar.vertical: Kit.ScrollBar {}
         ColumnLayout {
             id: content
             width: scroll.width

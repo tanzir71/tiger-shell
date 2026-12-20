@@ -154,7 +154,7 @@ Item {
                     clip: true
                     model: root.menu
                     boundsBehavior: Flickable.StopAtBounds
-                    C.ScrollBar.vertical: C.ScrollBar {}
+                    C.ScrollBar.vertical: Kit.ScrollBar {}
                     delegate: Kit.Row {
                         required property var modelData
                         required property int index
@@ -165,8 +165,7 @@ Item {
                         typeSize: enabled ? Kit.Theme.label : Kit.Theme.caption
                         selected: modelData.id === root.choice
                         glyph: modelData.glyph || ""
-                        C.ToolTip.text: text
-                        C.ToolTip.visible: hovered || visualFocus
+                        Kit.Tip { text: modelData.title; visible: parent.hovered || parent.visualFocus }
                         onActiveFocusChanged: if (activeFocus) browser.positionViewAtIndex(index, ListView.Contain)
                         onClicked: { root.choosing = false; root.selectCard(modelData.id) }
                     }
@@ -194,7 +193,7 @@ Item {
             contentWidth: width
             contentHeight: body.implicitHeight + 2 * body.y
             boundsBehavior: Flickable.StopAtBounds
-            C.ScrollBar.vertical: C.ScrollBar {}
+            C.ScrollBar.vertical: Kit.ScrollBar {}
             ColumnLayout {
                 id: body
                 x: root.narrow ? 16 : 30

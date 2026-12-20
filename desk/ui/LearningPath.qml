@@ -140,7 +140,7 @@ Item {
                 spacing: 3
                 model: root.path.steps
                 boundsBehavior: Flickable.StopAtBounds
-                C.ScrollBar.vertical: C.ScrollBar {}
+                C.ScrollBar.vertical: Kit.ScrollBar {}
                 Keys.onReturnPressed: root.choose(currentIndex, true)
                 Keys.onEnterPressed: root.choose(currentIndex, true)
                 delegate: Kit.Row {
@@ -155,8 +155,7 @@ Item {
                     detail: modelData.tool
                     hint: modelData.known ? "Known" : Math.min(2, modelData.times_alone) + "/2"
                     Accessible.description: detail + " · " + hint
-                    C.ToolTip.visible: hovered || visualFocus
-                    C.ToolTip.text: modelData.title
+                    Kit.Tip { text: modelData.title; visible: parent.hovered || parent.visualFocus }
                     onActiveFocusChanged: if (activeFocus) steps.positionViewAtIndex(index, ListView.Contain)
                     onClicked: root.choose(index, true)
                 }
@@ -175,7 +174,7 @@ Item {
                 contentHeight: body.implicitHeight + 40
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
-                C.ScrollBar.vertical: C.ScrollBar {}
+                C.ScrollBar.vertical: Kit.ScrollBar {}
                 ColumnLayout {
                     id: body
                     x: 20

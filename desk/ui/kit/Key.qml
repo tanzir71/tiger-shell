@@ -1,7 +1,11 @@
 import QtQuick
 
 Rectangle {
-    property alias text: label.text
+    // A key name as KDE writes it. The cap says Super, never Meta, and arrows as words (R19.12).
+    property string text: ""
+    readonly property string words: ({Meta: "Super", Return: "Enter", Escape: "Esc", Up: "Up", Down: "Down",
+                                      Left: "Left", Right: "Right", "↑": "Up", "↓": "Down", "←": "Left", "→": "Right",
+                                      Control: "Ctrl", Del: "Delete", Ins: "Insert"})[text] || text
     implicitWidth: label.implicitWidth + 12
     implicitHeight: label.implicitHeight + 6
     radius: 4
@@ -14,5 +18,6 @@ Rectangle {
         font.pixelSize: Theme.caption
         textFormat: Text.PlainText
         color: Theme.textSecondary
+        text: parent.words
     }
 }

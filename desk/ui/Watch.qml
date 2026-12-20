@@ -128,7 +128,7 @@ Kit.Window {
                     model: root.dataSet.devices
                     spacing: 2
                     boundsBehavior: Flickable.StopAtBounds
-                    C.ScrollBar.vertical: C.ScrollBar {}
+                    C.ScrollBar.vertical: Kit.ScrollBar {}
                     delegate: Kit.Row {
                         required property var modelData
                         width: devices.width
@@ -231,7 +231,7 @@ Kit.Window {
                 contentHeight: details.implicitHeight
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
-                C.ScrollBar.vertical: C.ScrollBar {}
+                C.ScrollBar.vertical: Kit.ScrollBar {}
                 ColumnLayout {
                     id: details
                     width: parent.width - 6

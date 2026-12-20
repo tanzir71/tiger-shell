@@ -68,7 +68,7 @@ Rectangle {
         contentWidth: width
         contentHeight: content.implicitHeight
         boundsBehavior: Flickable.StopAtBounds
-        C.ScrollBar.vertical: C.ScrollBar {}
+        C.ScrollBar.vertical: Kit.ScrollBar {}
         function reveal(item) {
             const top = item.mapToItem(content, 0, 0).y
             if (top < contentY) contentY = Math.max(0, top - 6)

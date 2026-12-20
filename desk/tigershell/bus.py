@@ -1,12 +1,17 @@
 """Asynchronous Qt bridge to the desk on the session bus."""
 import json
 
-from PySide6.QtCore import QObject, Property, Signal, Slot, SLOT, QTimer
-from PySide6.QtDBus import QDBusConnection, QDBusMessage, QDBusPendingCallWatcher
+from PySide6.QtCore import QObject, Property, Signal, Slot, SLOT, QProcess, QTimer
+from PySide6.QtDBus import QDBusConnection, QDBusMessage, QDBusPendingCallWatcher, QDBusServiceWatcher
 from PySide6.QtGui import QGuiApplication
 
 from . import paths, settings
 from .cli import BUS, INTERFACE, OBJECT
+
+UNIT = "app-io.github.tanzir71.tigershell.service"
+# The bus says one of these when nothing owns our name: the service stopped (R19.9).
+GONE = ("org.freedesktop.DBus.Error.ServiceUnknown", "org.freedesktop.DBus.Error.NameHasNoOwner",
+        "org.freedesktop.DBus.Error.Disconnected")
 
 
 class DeskBus(QObject):
@@ -15,12 +20,20 @@ class DeskBus(QObject):
     notice = Signal("QVariantMap")
     reply = Signal(int, "QVariant")
     appearanceChanged = Signal()
+    downChanged = Signal()
+    # The service is back after it stopped: open windows ask again.
+    back = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.connection = QDBusConnection.sessionBus()
         self.sequence = 0
         self.pending = {}
+        self._down = False
+        self._restarting = False
+        self.watcher = QDBusServiceWatcher(BUS, self.connection, QDBusServiceWatcher.WatchModeFlag.WatchForOwnerChange, self)
+        self.watcher.serviceRegistered.connect(lambda *_: self._set_down(False))
+        self.watcher.serviceUnregistered.connect(lambda *_: self._set_down(True))
         self._default = json.loads((paths.THEMES / "out/monsoon/theme.json").read_text(encoding="utf-8"))
         self._appearance = {}
         self._reload()
@@ -37,6 +50,34 @@ class DeskBus(QObject):
     @Property("QVariantMap", notify=appearanceChanged)
     def appearance(self):
         return self._appearance
+
+    @Property(bool, notify=downChanged)
+    def down(self):
+        return self._down
+
+    @Property(bool, notify=downChanged)
+    def restarting(self):
+        return self._restarting
+
+    def _set_down(self, down):
+        was = self._down
+        self._down, self._restarting = down, self._restarting and down
+        self.downChanged.emit()
+        if was and not down:
+            self.back.emit()
+
+    @Slot()
+    def restart(self):
+        """Start it again (R19.9). systemd says nothing useful here: the card goes when the name comes back."""
+        self._restarting = True
+        self.downChanged.emit()
+        QProcess.startDetached("systemctl", ["--user", "start", UNIT])
+        QTimer.singleShot(20000, self._gave_up)
+
+    def _gave_up(self):
+        if self._down and self._restarting:
+            self._restarting = False
+            self.downChanged.emit()
 
     def _reload(self):
         colours, scale = self._default, 100
@@ -109,7 +150,13 @@ class DeskBus(QObject):
             return
         response = watcher.reply()
         watcher.deleteLater()
-        if response.type() == QDBusMessage.MessageType.ErrorMessage:
+        if response.type() == QDBusMessage.MessageType.ErrorMessage and response.errorName() in GONE:
+            data = {"ok": False, "down": True, "message": "The desk service stopped."}
+            if not self._down:
+                self._set_down(True)
+        elif response.type() == QDBusMessage.MessageType.ErrorMessage and response.errorName().endswith(".NoReply"):
+            data = {"ok": False, "message": "The desk service did not answer. It may be busy with a long job."}
+        elif response.type() == QDBusMessage.MessageType.ErrorMessage:
             data = {"ok": False, "message": response.errorMessage() or "The desk service is unavailable."}
         elif not response.arguments():
             data = {"ok": True, "message": "Done"}
@@ -129,6 +176,8 @@ class StatesBus(DeskBus):
         self.states = states
         self.sequence = 0
         self.pending = {}
+        self._down = False
+        self._restarting = False
         self._default = json.loads((paths.THEMES / "out/monsoon/theme.json").read_text(encoding="utf-8"))
         self._appearance = {}
         self._look()
@@ -146,6 +195,8 @@ class StatesBus(DeskBus):
         """Answer as in this picture from now on, and tell the windows to ask again."""
         areas = self.states.use(picture)
         self._look()
+        self._down = False
+        self.downChanged.emit()
         for area in areas:
             self.changed.emit(area)
 
@@ -153,11 +204,19 @@ class StatesBus(DeskBus):
     def firstLogin(self):
         return "seen"
 
+    @Slot()
+    def restart(self):
+        """Shows "Starting" and stays down: a picture of a stopped service never starts anything."""
+        self._restarting = True
+        self.downChanged.emit()
+
     @Slot(str, "QVariantList", result=int)
     def request(self, method, args):
         self.sequence += 1
         ticket = self.sequence
         data = self.states.answer(method, list(args))
+        if isinstance(data, dict) and data.get("down") and not self._down:
+            self._set_down(True)
         if data is not None:
             QTimer.singleShot(0, lambda: self.reply.emit(ticket, data))
         return ticket

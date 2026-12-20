@@ -323,7 +323,7 @@ Kit.Panel {
             model: root.rows
             spacing: 3
             boundsBehavior: Flickable.StopAtBounds
-            C.ScrollBar.vertical: C.ScrollBar {}
+            C.ScrollBar.vertical: Kit.ScrollBar {}
             Keys.onReturnPressed: root.use(currentIndex)
             Keys.onEnterPressed: root.use(currentIndex)
             Keys.onLeftPressed: if (!root.mine) root.moveKeyPage(-1)

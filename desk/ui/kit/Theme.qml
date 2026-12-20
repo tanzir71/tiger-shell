@@ -4,6 +4,9 @@ import QtQuick
 QtObject {
     id: theme
     readonly property var colours: desk.appearance
+    // Nothing owns the desk's name on the bus: windows show Down.qml instead of what they had (R19.9).
+    readonly property bool serviceDown: !!desk.down
+    readonly property bool restarting: !!desk.restarting
     readonly property color surfaceWindow: colours.surfaceWindow
     readonly property color surfaceSidebar: colours.surfaceSidebar
     readonly property color surfaceRaised: colours.surfaceRaised

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls.Basic as C
 import "../../desk/ui/kit" as Kit
 
 // The shared parts of sheet R19, laid out as its pictures, built from desk/ui/kit. tests/states/R19.json
@@ -17,7 +18,7 @@ Window {
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
     width: 644
-    height: ({controls: 456, fields: 309, rows: 298, keys: 54})[page] || 456
+    height: ({controls: 456, fields: 309, rows: 298, empty: 326, tips: 80, scroll: 112, down: 83, keys: 54})[page] || 456
     function look(item, column) {
         if ("preview" in item && (column === "Hover" || column === "Focus")) item.preview = column.toLowerCase()
     }
@@ -175,18 +176,18 @@ Window {
 
     Column {
         x: 20
-        y: 20
+        y: 18
         width: root.width - 40
-        spacing: 0
+        spacing: 2
         visible: root.page === "rows"
         Repeater {
             model: [
                 {title: "Rest", detail: "router-update.bin"},
-                {title: "Hover", detail: "surface.hover", look: "Hover"},
+                {title: "Hover", detail: "surface.hover", look: "Hover", action: "Open"},
                 {title: "Chosen", detail: "accent.soft, accent icon", chosen: true, hint: "Enter"},
                 {title: "Focus", detail: "Chosen, with a 3 px mark at the left", look: "Focus", chosen: true},
                 {title: "Off", detail: "Reason goes here, not in a tip", off: true},
-                {title: "Waiting", detail: "Nothing spins", hint: "Copying, 61%"}
+                {title: "Waiting", detail: "Nothing spins", status: "Copying, 61%"}
             ]
             Kit.Row {
                 required property var modelData
@@ -195,11 +196,79 @@ Window {
                 detail: modelData.detail
                 glyph: "file-text"
                 hint: modelData.hint || ""
+                status: modelData.status || ""
+                offer: modelData.action || ""
                 selected: !!modelData.chosen
                 enabled: !modelData.off
                 Component.onCompleted: root.look(this, modelData.look || "")
             }
         }
+    }
+
+    Item {
+        anchors.fill: parent
+        visible: root.page === "empty"
+        Repeater {
+            model: [
+                {glyph: "tray", title: "Nothing here yet", text: "One line on how it fills up.", action: "One way to start"},
+                {glyph: "magnifying-glass", title: "Nothing matches \u201czebra\u201d", text: "The nearest word, or another place.", action: "Look there"},
+                {glyph: "info", title: "It needs something first", text: "Say what, and do it from here.", action: "Do it", primary: true},
+                {failed: true, title: "It did not work", text: "What happened. What is still fine.", action: "Try again"}
+            ]
+            Kit.Empty {
+                required property var modelData
+                required property int index
+                x: (index % 2 ? 332 : 20) + (292 - width) / 2
+                y: index < 2 ? 34 : 184
+                glyph: modelData.glyph || (modelData.failed ? "warning" : "tray")
+                failed: !!modelData.failed
+                primary: !!modelData.primary || !!modelData.failed
+                title: modelData.title
+                text: modelData.text
+                action: modelData.action
+            }
+        }
+    }
+
+    Item {
+        id: tips
+        anchors.fill: parent
+        visible: root.page === "tips"
+        Kit.Tip { parent: tips; x: 20; y: 18; delay: 0; closePolicy: C.Popup.NoAutoClose; visible: root.page === "tips"; text: "Wireshark" }
+        Kit.Tip { parent: tips; x: 103.5; y: 18; delay: 0; closePolicy: C.Popup.NoAutoClose; visible: root.page === "tips"; text: "Clipboard"; keys: ["Meta", "V"] }
+        Kit.Tip { parent: tips; x: 264.5; y: 18; delay: 0; closePolicy: C.Popup.NoAutoClose; visible: root.page === "tips"; text: "Two lines at most, 220 wide. For a name, not for help." }
+    }
+
+    Rectangle {
+        x: 14
+        y: 14
+        width: root.width - 28
+        height: 84
+        radius: 8
+        color: Kit.Theme.surfaceRaised
+        visible: root.page === "scroll"
+        Flickable {
+            id: scrolled
+            anchors.fill: parent
+            clip: true
+            contentHeight: 178
+            boundsBehavior: Flickable.StopAtBounds
+            C.ScrollBar.vertical: Kit.ScrollBar { shown: true }
+            Column {
+                x: 14
+                y: 10
+                spacing: 16
+                Label { text: "A row is cut at the foot on purpose, so you can see there is more." }
+                Label { text: "Never cut a row exactly between two rows." }
+            }
+        }
+    }
+
+    Kit.Down {
+        x: 14
+        y: 14
+        width: root.width - 28
+        visible: root.page === "down"
     }
 
     Row {
@@ -208,7 +277,8 @@ Window {
         spacing: 18
         visible: root.page === "keys"
         Repeater {
-            model: [["Super", "Space"], ["Super", "Shift", "T"], ["Ctrl", "Alt", "Up"], ["Print"], ["Enter"], ["Esc"]]
+            // As KDE writes them: the caps say Super and Enter.
+            model: [["Meta", "Space"], ["Meta", "Shift", "T"], ["Ctrl", "Alt", "Up"], ["Print"], ["Return"], ["Esc"]]
             Row {
                 id: group
                 required property var modelData

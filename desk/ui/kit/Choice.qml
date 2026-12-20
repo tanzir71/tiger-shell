@@ -1,0 +1,202 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Controls.Basic as C
+
+// A drop-down list (R22.9-12). It opens over its own row in the menu shape, the current choice lit.
+// From 9 choices a field on top filters as you type, and 8 rows show before it scrolls. A choice that
+// can't be taken is grey with its reason at the right, not in a tip. With nothing to choose, one grey line.
+// The model is a list of words, or of {text, detail, reason}: detail is said at the right, reason greys it.
+C.ComboBox {
+    id: control
+    // The one grey line when there is nothing to choose.
+    property string emptyText: "Nothing to choose yet"
+    // "focus" shows that look without the keyboard: tests/states/Parts.qml.
+    property string preview: ""
+    readonly property bool marked: visualFocus || preview === "focus"
+    readonly property var items: (model || []).map(item => typeof item === "object" ? item : {text: String(item)})
+    readonly property bool filters: items.length > 8
+    // A column for the tick is kept when the list is short and nothing in it is grey or has words at the right.
+    readonly property bool ticks: !filters && items.every(item => !item.reason && !item.detail)
+    property string filter: ""
+    readonly property var shown: items.map((item, i) => i).filter(i =>
+        !filter || items[i].text.toLowerCase().includes(filter.toLowerCase()))
+    property int lit: -1
+    textRole: "text"
+    implicitWidth: 220
+    implicitHeight: 28
+    leftPadding: 8
+    rightPadding: 28
+    font.family: Theme.family
+    font.pixelSize: Theme.label
+    displayText: items.length ? (items[currentIndex] ? items[currentIndex].text : "") : ""
+    function step(by) {
+        const at = shown.indexOf(lit)
+        for (let n = 1; n <= shown.length; ++n) {
+            const i = shown[(at + by * n + shown.length * n) % shown.length]
+            if (!items[i].reason) {
+                lit = i
+                list.positionViewAtIndex(shown.indexOf(i), ListView.Contain)
+                return
+            }
+        }
+    }
+    function take(i) {
+        if (i < 0 || !items[i] || items[i].reason) return
+        currentIndex = i
+        activated(i)
+        popup.close()
+    }
+    Keys.onSpacePressed: popup.open()
+    Keys.onReturnPressed: popup.open()
+    background: Rectangle {
+        radius: 6
+        color: control.marked || control.popup.visible ? Theme.accentSoft : Theme.surfaceRaised
+    }
+    contentItem: Text {
+        text: control.displayText
+        textFormat: Text.PlainText
+        font: control.font
+        color: control.enabled ? Theme.textPrimary : Theme.textTertiary
+        verticalAlignment: Text.AlignVCenter
+        elide: Text.ElideRight
+    }
+    indicator: Icon {
+        x: control.width - width - 8
+        anchors.verticalCenter: parent.verticalCenter
+        name: "caret-up-down"
+        edge: 12
+        tint: Theme.textSecondary
+    }
+    popup: C.Popup {
+        x: -5
+        y: 0
+        width: control.width + 10
+        padding: 5
+        topPadding: 5
+        bottomPadding: 5
+        implicitHeight: Math.min(column.implicitHeight, 5 + (control.filters ? 36 : 0) + 8 * 26) + 10
+        modal: false
+        focus: true
+        closePolicy: C.Popup.CloseOnEscape | C.Popup.CloseOnPressOutside
+        onAboutToShow: {
+            control.filter = ""
+            filterField.text = ""
+            control.lit = control.currentIndex
+            list.positionViewAtIndex(Math.max(0, control.shown.indexOf(control.lit)), ListView.Contain)
+        }
+        onOpened: if (control.filters) filterField.forceActiveFocus()
+        background: Item {
+            Rectangle {
+                x: -1
+                y: 3
+                width: parent.width + 2
+                height: parent.height
+                radius: 11
+                color: Qt.alpha("black", .22)
+            }
+            Rectangle {
+                anchors.fill: parent
+                radius: 10
+                color: Theme.surfaceMenu
+            }
+        }
+        contentItem: Column {
+            id: column
+            spacing: 4
+            Field {
+                id: filterField
+                visible: control.filters
+                width: parent.width
+                height: 32
+                search: true
+                font.pixelSize: Theme.body
+                placeholderText: "Type to find"
+                Accessible.name: "Find a choice"
+                onTextEdited: {
+                    control.filter = text
+                    control.lit = control.shown.find(i => !control.items[i].reason) ?? -1
+                }
+                Keys.onDownPressed: control.step(1)
+                Keys.onUpPressed: control.step(-1)
+                Keys.onReturnPressed: control.take(control.lit)
+                Keys.onEnterPressed: control.take(control.lit)
+            }
+            Text {
+                visible: control.shown.length === 0
+                width: parent.width
+                leftPadding: 8
+                topPadding: 5
+                bottomPadding: 5
+                text: control.items.length ? "Nothing matches" : control.emptyText
+                textFormat: Text.PlainText
+                font: control.font
+                color: Theme.textTertiary
+                elide: Text.ElideRight
+            }
+            ListView {
+                id: list
+                visible: control.shown.length > 0
+                width: parent.width
+                height: Math.min(contentHeight, 8 * 26)
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                model: control.shown
+                focus: !control.filters
+                keyNavigationEnabled: false
+                Keys.onDownPressed: control.step(1)
+                Keys.onUpPressed: control.step(-1)
+                Keys.onReturnPressed: control.take(control.lit)
+                Keys.onEnterPressed: control.take(control.lit)
+                C.ScrollBar.vertical: ScrollBar {}
+                delegate: C.AbstractButton {
+                    id: row
+                    required property int modelData
+                    readonly property var item: control.items[modelData]
+                    readonly property bool on: control.lit === modelData
+                    width: list.width
+                    height: 26
+                    enabled: !item.reason
+                    hoverEnabled: true
+                    focusPolicy: Qt.NoFocus
+                    Accessible.name: item.text + (item.reason ? ", " + item.reason : item.detail ? ", " + item.detail : "")
+                    onHoveredChanged: if (hovered && enabled) control.lit = modelData
+                    onClicked: control.take(modelData)
+                    background: Rectangle {
+                        radius: 6
+                        color: row.on ? Theme.accentBase : "transparent"
+                    }
+                    Icon {
+                        x: 8
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: control.ticks && row.modelData === control.currentIndex
+                        name: "check"
+                        edge: 14
+                        tint: Theme.accentBase
+                    }
+                    Text {
+                        x: control.ticks ? 30 : 8
+                        width: parent.width - x - (side.visible ? side.implicitWidth + 16 : 8)
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: row.item.text
+                        textFormat: Text.PlainText
+                        font: control.font
+                        color: row.on ? Theme.accentOn : row.enabled ? Theme.textPrimary : Theme.textTertiary
+                        elide: Text.ElideRight
+                    }
+                    Text {
+                        id: side
+                        visible: text.length > 0
+                        x: parent.width - implicitWidth - 8
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: row.item.reason || row.item.detail || ""
+                        textFormat: Text.PlainText
+                        font.family: Theme.mono
+                        font.pixelSize: Theme.caption
+                        color: row.on ? Theme.accentOn : row.enabled ? Theme.textSecondary : Theme.textTertiary
+                    }
+                }
+            }
+        }
+    }
+}

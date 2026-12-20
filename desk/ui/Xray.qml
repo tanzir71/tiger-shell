@@ -94,7 +94,7 @@ Kit.Panel {
         keyNavigationEnabled: true
         onCurrentIndexChanged: root.message = ""
         Keys.onReturnPressed: copy.forceActiveFocus(Qt.TabFocusReason)
-        C.ScrollBar.vertical: C.ScrollBar {}
+        C.ScrollBar.vertical: Kit.ScrollBar {}
         delegate: C.AbstractButton {
             id: entry
             required property var modelData

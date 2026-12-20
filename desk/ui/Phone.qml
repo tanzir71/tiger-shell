@@ -145,7 +145,7 @@ Kit.Window {
             clip: true
             contentHeight: status.implicitHeight
             boundsBehavior: Flickable.StopAtBounds
-            C.ScrollBar.vertical: C.ScrollBar {}
+            C.ScrollBar.vertical: Kit.ScrollBar {}
             ColumnLayout {
                 id: status
                 width: parent.width
@@ -276,7 +276,7 @@ Kit.Window {
         clip: true
         contentHeight: body.implicitHeight
         boundsBehavior: Flickable.StopAtBounds
-        C.ScrollBar.vertical: C.ScrollBar {}
+        C.ScrollBar.vertical: Kit.ScrollBar {}
         ColumnLayout {
             id: body
             width: parent.width

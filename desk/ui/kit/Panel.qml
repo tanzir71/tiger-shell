@@ -31,6 +31,32 @@ Windows.Window {
         else show()
     }
     Rectangle { anchors.fill: parent; color: root.fill; radius: root.corner; z: -1 }
+    // The service stopped: one card over the whole panel, as in Window.qml.
+    Rectangle {
+        anchors.fill: parent
+        z: 1000
+        visible: Theme.serviceDown
+        color: root.fill
+        radius: root.corner
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            acceptedButtons: Qt.AllButtons
+            onWheel: wheel => wheel.accepted = true
+        }
+        Down {
+            x: 8
+            y: 8
+            width: parent.width - 16
+            color: Theme.surfaceRaised
+        }
+    }
+    Connections {
+        target: desk
+        function onBack() {
+            if (root.visible && typeof root.refresh === "function") root.refresh()
+        }
+    }
     Shortcut {
         enabled: root.visible && root.interactive && root.escapeCloses
         sequence: "Escape"

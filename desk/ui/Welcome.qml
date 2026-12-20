@@ -105,6 +105,11 @@ Kit.Window {
             Layout.fillHeight: true
             Layout.fillWidth: true
             clip: true
+            C.ScrollBar.vertical: Kit.ScrollBar {
+                parent: body
+                x: body.width - width
+                height: body.availableHeight
+            }
             contentWidth: availableWidth
             ColumnLayout {
                 width: body.availableWidth
@@ -178,7 +183,7 @@ Kit.Window {
                     font.pixelSize: Kit.Theme.section
                 }
                 Line { visible: root.step === 4; text: "You’ll see the results before you choose one. The question runs no commands." }
-                Line { visible: root.step === 4; text: "Meta and Space finds everything else." }
+                Line { visible: root.step === 4; text: "Super and Space finds everything else." }
             }
         }
         Line {

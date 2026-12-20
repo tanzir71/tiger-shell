@@ -357,7 +357,7 @@ PlasmoidItem {
                 font.pixelSize: Math.round(12 * panel.scale)
             }
             Text {
-                text: "Meta V"
+                text: "Super V"
                 color: root.muted
                 font.family: "Geist Mono"
                 font.pixelSize: Math.round(11 * panel.scale)

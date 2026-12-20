@@ -24,6 +24,9 @@ Kit.Window {
     property string job: ""
     property string pending: ""
     property string message: ""
+    property bool loading: false
+    // Only the first answer is waited for; a later one replaces the list when it comes.
+    readonly property bool waiting: loading && !index.length
     property int revision: 0
     property var jobs: []
     property var index: []
@@ -39,8 +42,10 @@ Kit.Window {
 
     function refresh() {
         const generation = ++revision
+        loading = true
         Kit.Theme.call("State", ["tools"], function(data) {
             if (generation !== root.revision) return
+            root.loading = false
             if (data.ok === false) {
                 root.message = data.message
                 return
@@ -142,7 +147,6 @@ Kit.Window {
     }
     function headline() {
         const n = matches.length
-        if (!n) return "No tools found"
         if (!job && !query.text.trim()) return "All " + n + " tools"
         if (n === 1) return "One match: " + first.name
         const number = ["", "", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][n] || String(n)
@@ -278,7 +282,7 @@ Kit.Window {
                     clip: true
                     model: root.jobs
                     boundsBehavior: Flickable.StopAtBounds
-                    C.ScrollBar.vertical: C.ScrollBar {}
+                    C.ScrollBar.vertical: Kit.ScrollBar {}
                     delegate: Kit.Row {
                         required property var modelData
                         required property int index
@@ -290,8 +294,7 @@ Kit.Window {
                         ink: selected ? Kit.Theme.textPrimary : Kit.Theme.textSecondary
                         selected: modelData.id === root.job
                         Accessible.description: modelData.question + " " + hint + " tools"
-                        C.ToolTip.text: modelData.title + " · " + modelData.question
-                        C.ToolTip.visible: hovered || visualFocus
+                        Kit.Tip { text: modelData.title; visible: parent.hovered || parent.visualFocus }
                         onActiveFocusChanged: if (activeFocus) topics.positionViewAtIndex(index, ListView.Contain)
                         onClicked: root.browse(modelData.id, false)
                     }
@@ -300,6 +303,7 @@ Kit.Window {
                     Layout.leftMargin: 10
                     Layout.bottomMargin: 10
                     Layout.fillWidth: true
+                    visible: root.index.length > 0
                     color: Kit.Theme.textSecondary
                     text: root.index.length + " tools · Search works offline"
                     font.pixelSize: Kit.Theme.caption
@@ -359,10 +363,20 @@ Kit.Window {
                 }
             }
             Words {
-                visible: !!root.message
+                visible: !!root.message && root.index.length > 0
                 Layout.fillWidth: true
                 text: root.message
                 color: Kit.Theme.stateWarn
+            }
+            Kit.Empty {
+                visible: !!root.message && !root.index.length && !root.loading
+                Layout.fillWidth: true
+                Layout.topMargin: 40
+                failed: true
+                title: "The tool list did not load"
+                text: root.message + " Your tools are still installed."
+                action: "Try again"
+                onActed: root.refresh()
             }
             Flickable {
                 id: home
@@ -372,7 +386,7 @@ Kit.Window {
                 clip: true
                 contentHeight: lessons.implicitHeight
                 contentWidth: width
-                C.ScrollBar.vertical: C.ScrollBar {}
+                C.ScrollBar.vertical: Kit.ScrollBar {}
                 boundsBehavior: Flickable.StopAtBounds
                 ColumnLayout {
                     id: lessons
@@ -407,7 +421,19 @@ Kit.Window {
                         onClicked: root.openPath()
                     }
                     Heading { text: "Tools to start with"; font.pixelSize: Kit.Theme.section }
+                    Kit.Wait {
+                        Layout.fillWidth: true
+                        running: root.waiting
+                        doing: "Looking up the tools"
+                        tiles: 3
+                        tileHeight: 86
+                        columns: featuredGrid.columns
+                        blocker: "The desk service may be busy with a long job. Its log says what it is doing."
+                        fix: "Ask again"
+                        onFixed: root.refresh()
+                    }
                     GridLayout {
+                        id: featuredGrid
                         Layout.fillWidth: true
                         columns: width > 585 * Kit.Theme.scale ? 3 : width > 390 * Kit.Theme.scale ? 2 : 1
                         columnSpacing: 10
@@ -465,18 +491,37 @@ Kit.Window {
                     }
                 }
             }
-            Heading { text: root.headline(); visible: !root.learning }
+            Heading { text: root.headline(); visible: !root.learning && root.matches.length > 0 }
             Words {
                 Layout.fillWidth: true
-                visible: !root.learning
+                visible: !root.learning && root.matches.length > 0
                 color: Kit.Theme.textSecondary
-                text: !root.matches.length ? "Use fewer words or choose a different job." :
-                      root.job ? root.jobs.find(j => j.id === root.job)?.question || "" :
+                text: root.job ? root.jobs.find(j => j.id === root.job)?.question || "" :
                       query.text.trim() ? "Best matches first" : "Easiest first"
+            }
+            Kit.Wait {
+                Layout.fillWidth: true
+                running: root.waiting && !root.learning
+                doing: "Looking up the tools"
+                tiles: 4
+                tileHeight: 58
+                blocker: "The desk service may be busy with a long job. Its log says what it is doing."
+                fix: "Ask again"
+                onFixed: root.refresh()
+            }
+            Kit.Empty {
+                visible: !root.learning && !root.matches.length && root.index.length > 0
+                Layout.fillWidth: true
+                Layout.topMargin: 40
+                glyph: "magnifying-glass"
+                title: query.text.trim() ? "Nothing matches “" + query.text.trim() + "”" : "No tools for this job"
+                text: query.text.trim() ? "Use fewer words, or a word for what you want to do." : "Choose a different job, or search all the tools."
+                action: query.text.trim() ? "Clear the search" : "Search all the tools"
+                onActed: root.browse(query.text.trim() ? root.job : "", false)
             }
             ListView {
                 id: results
-                visible: !root.learning
+                visible: !root.learning && root.matches.length > 0
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
@@ -484,7 +529,7 @@ Kit.Window {
                 spacing: 8
                 keyNavigationEnabled: true
                 boundsBehavior: Flickable.StopAtBounds
-                C.ScrollBar.vertical: C.ScrollBar {}
+                C.ScrollBar.vertical: Kit.ScrollBar {}
                 delegate: C.AbstractButton {
                     id: row
                     required property int index

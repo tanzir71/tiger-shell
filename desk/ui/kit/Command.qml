@@ -12,8 +12,7 @@ C.AbstractButton {
     padding: 10
     hoverEnabled: true
     Accessible.name: "Copy command: " + line
-    C.ToolTip.visible: hovered || visualFocus
-    C.ToolTip.text: copied ? "Copied" : "Copy command"
+    Tip { text: root.copied ? "Copied" : "Copy command"; visible: root.hovered || root.visualFocus }
     Keys.onReturnPressed: click()
     onClicked: {
         desk.copy(line)

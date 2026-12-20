@@ -148,7 +148,7 @@ Kit.Panel {
             boundsBehavior: Flickable.StopAtBounds
             model: root.results
             onCurrentIndexChanged: preview.contentY = 0
-            C.ScrollBar.vertical: C.ScrollBar {}
+            C.ScrollBar.vertical: Kit.ScrollBar {}
             delegate: Column {
                 id: result
                 required property int index
@@ -191,7 +191,7 @@ Kit.Panel {
             contentHeight: details.implicitHeight
             contentWidth: width
             boundsBehavior: Flickable.StopAtBounds
-            C.ScrollBar.vertical: C.ScrollBar {}
+            C.ScrollBar.vertical: Kit.ScrollBar {}
             Column {
                 id: details
                 width: parent.width - 6

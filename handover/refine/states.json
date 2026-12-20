@@ -8970,7 +8970,7 @@
    "said": "Monsoon. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once. Letters sit up to 1 px apart, and the gallery's corners show the wallpaper, not the sheet.",
    "by": "",
    "at": "2026-12-20T10:01Z",
-   "compared": "2026-12-20T10:01Z",
+   "compared": "2026-12-20T12:23Z",
    "points": [
     34,
     48
@@ -8999,7 +8999,7 @@
    "said": "Padma. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. The points that disagree sit on letters or JPEG edges in the picture (#ffcccb is the red of Delete, #dcfeff ringing beside Change), not on fills. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once.",
    "by": "",
    "at": "2026-12-20T10:02Z",
-   "compared": "2026-12-20T10:02Z",
+   "compared": "2026-12-20T12:23Z",
    "points": [
     31,
     48
@@ -9028,7 +9028,7 @@
    "said": "Jonaki. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. The points that disagree sit on letters or JPEG edges in the picture (#ffcccb is the red of Delete, #dcfeff ringing beside Change), not on fills. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once.",
    "by": "",
    "at": "2026-12-20T10:02Z",
-   "compared": "2026-12-20T10:01Z",
+   "compared": "2026-12-20T12:23Z",
    "points": [
     32,
     48
@@ -9057,7 +9057,7 @@
    "said": "Neel. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. The points that disagree sit on letters or JPEG edges in the picture (#ffcccb is the red of Delete, #dcfeff ringing beside Change), not on fills. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once.",
    "by": "",
    "at": "2026-12-20T10:02Z",
-   "compared": "2026-12-20T10:01Z",
+   "compared": "2026-12-20T12:23Z",
    "points": [
     30,
     48
@@ -9086,7 +9086,7 @@
    "said": "Same fields, captions, fills, selection, search icon and clear, Bangla in Noto Sans Bengali; Off has the fainter fill and words as drawn. The picture shows a cursor in three fields at once: only the focused one can, so ours has it in Typing alone. The amber line is the message under the field, which the field leaves to its window.",
    "by": "",
    "at": "2026-12-20T10:01Z",
-   "compared": "2026-12-20T10:01Z",
+   "compared": "2026-12-20T12:23Z",
    "points": [
     10,
     10
@@ -9111,13 +9111,13 @@
    "title": "Rows",
    "sheet": "Shared parts: Fields and rows",
    "note": "42 high with two lines, 30 with one. A button in a row shows on hover, unless it is the row’s main job.",
-   "status": "todo",
+   "status": "built",
    "said": "",
    "by": "",
-   "at": "",
-   "compared": "2026-12-20T09:32Z",
+   "at": "2026-12-20T12:23Z",
+   "compared": "2026-12-20T12:23Z",
    "points": [
-    3,
+    4,
     5
    ],
    "ours": "tests/parity/refine/R19/R19.6.jpg",
@@ -9140,13 +9140,13 @@
    "title": "Nothing to show",
    "sheet": "Shared parts: Empty, wrong, and waiting: the four shapes to copy",
    "note": "Icon 22 in text.tertiary, one line, one sentence, one button. Centred only when the whole pane is empty.",
-   "status": "todo",
+   "status": "built",
    "said": "",
    "by": "",
-   "at": "",
-   "compared": "2026-12-20T09:32Z",
+   "at": "2026-12-20T12:23Z",
+   "compared": "2026-12-20T12:23Z",
    "points": [
-    1,
+    2,
     5
    ],
    "ours": "tests/parity/refine/R19/R19.7.jpg",
@@ -9169,11 +9169,11 @@
    "title": "How long a wait looks",
    "sheet": "Shared parts: Empty, wrong, and waiting: the four shapes to copy",
    "note": "The same clock for every window, popup and notice.",
-   "status": "todo",
+   "status": "built",
    "said": "",
    "by": "",
-   "at": "",
-   "compared": "2026-12-20T09:32Z",
+   "at": "2026-12-20T12:23Z",
+   "compared": "2026-12-20T12:23Z",
    "points": [
     1,
     1
@@ -9198,11 +9198,11 @@
    "title": "The service is down",
    "sheet": "Shared parts: Small shared parts",
    "note": "One card at the top of any window of ours. Never a raw message like “no answer within 5 s”.",
-   "status": "todo",
+   "status": "built",
    "said": "",
    "by": "",
-   "at": "",
-   "compared": "2026-12-20T09:32Z",
+   "at": "2026-12-20T12:23Z",
+   "compared": "2026-12-20T12:23Z",
    "points": [
     2,
     3
@@ -9227,13 +9227,16 @@
    "title": "Names on hover",
    "sheet": "Shared parts: Small shared parts",
    "note": "24 high, corner 6. At once on the bar and dock, after 400 ms in windows.",
-   "status": "todo",
+   "status": "built",
    "said": "",
    "by": "",
-   "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T12:23Z",
+   "compared": "2026-12-20T12:23Z",
+   "points": [
+    5,
+    6
+   ],
+   "ours": "tests/parity/refine/R19/R19.10.jpg",
    "picture": "handover/design/refine/R19/R19.10.jpg",
    "numbers": "handover/design/refine/R19-shared-parts.txt",
    "size": [
@@ -9253,13 +9256,16 @@
    "title": "Scrollbars",
    "sheet": "Shared parts: Small shared parts",
    "note": "6 wide, corner 3, 3 from the edge. Shown while scrolling or when the pointer is near. No track.",
-   "status": "todo",
+   "status": "built",
    "said": "",
    "by": "",
-   "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T12:23Z",
+   "compared": "2026-12-20T12:23Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R19/R19.11.jpg",
    "picture": "handover/design/refine/R19/R19.11.jpg",
    "numbers": "handover/design/refine/R19-shared-parts.txt",
    "size": [
@@ -9279,11 +9285,11 @@
    "title": "Keys",
    "sheet": "Shared parts: Small shared parts",
    "note": "Super, never Meta. Arrows as words. One cap per key, 4 apart, 11 px mono.",
-   "status": "todo",
+   "status": "built",
    "said": "",
    "by": "",
-   "at": "",
-   "compared": "2026-12-20T09:32Z",
+   "at": "2026-12-20T12:23Z",
+   "compared": "2026-12-20T12:23Z",
    "points": [
     8,
     12

@@ -83,9 +83,15 @@ ColumnLayout {
         radius: 10
         color: Kit.Theme.surfaceSidebar
         Controls.ScrollView {
+            id: outputView
             anchors.fill: parent
             anchors.margins: 10
             clip: true
+            Controls.ScrollBar.vertical: Kit.ScrollBar {
+                parent: outputView
+                x: outputView.width - width
+                height: outputView.availableHeight
+            }
             Controls.TextArea {
                 id: output
                 readOnly: true

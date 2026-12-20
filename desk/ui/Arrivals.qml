@@ -154,7 +154,7 @@ Kit.Window {
             clip: true
             spacing: 0
             boundsBehavior: Flickable.StopAtBounds
-            C.ScrollBar.vertical: C.ScrollBar {}
+            C.ScrollBar.vertical: Kit.ScrollBar {}
             model: root.dataSet.items
             Label {
                 anchors.centerIn: parent
@@ -263,7 +263,7 @@ Kit.Window {
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             contentHeight: rules.implicitHeight
-            C.ScrollBar.vertical: C.ScrollBar {}
+            C.ScrollBar.vertical: Kit.ScrollBar {}
             ColumnLayout {
                 id: rules
                 width: parent.width - 16

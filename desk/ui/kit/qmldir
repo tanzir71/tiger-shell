@@ -13,3 +13,8 @@ Command 1.0 Command.qml
 Icon 1.0 Icon.qml
 Notice 1.0 Notice.qml
 Tick 1.0 Tick.qml
+Empty 1.0 Empty.qml
+Down 1.0 Down.qml
+Wait 1.0 Wait.qml
+Tip 1.0 Tip.qml
+ScrollBar 1.0 ScrollBar.qml

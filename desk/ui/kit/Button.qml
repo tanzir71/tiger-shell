@@ -11,6 +11,13 @@ C.Button {
     readonly property bool lit: hovered || preview === "hover"
     readonly property bool marked: visualFocus || preview === "focus"
     property string glyph: ""
+    // While the window's request runs, after 0.2 s the button says its verb ("Saving…") instead (R19.8).
+    property bool working: false
+    property string verb: ""
+    property bool late: false
+    readonly property string words: late && verb.length > 0 ? verb : text
+    onWorkingChanged: late = false
+    property Timer clock: Timer { interval: 200; running: button.working; onTriggered: button.late = true }
     // The fill of a quiet button. Buttons on a raised card use surfaceHover so they still show.
     property color surface: Theme.surfaceRaised
     readonly property bool plain: kind === "tab" || kind === "segment"
@@ -65,14 +72,14 @@ C.Button {
         }
         Text {
             id: label
-            visible: button.text.length > 0
+            visible: button.words.length > 0
             x: mark.visible ? mark.width + parent.gap : 0
             width: parent.width - x
             anchors.verticalCenter: parent.verticalCenter
             horizontalAlignment: Text.AlignHCenter
             font: button.font
             color: button.ink
-            text: button.text
+            text: button.words
             textFormat: Text.PlainText
             elide: Text.ElideRight
         }

@@ -18,7 +18,7 @@ Flickable {
     contentHeight: body.implicitHeight + 48
     clip: true
     boundsBehavior: Flickable.StopAtBounds
-    C.ScrollBar.vertical: C.ScrollBar {}
+    C.ScrollBar.vertical: Kit.ScrollBar {}
 
     function refresh() {
         const ticket = ++revision

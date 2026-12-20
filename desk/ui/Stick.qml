@@ -96,10 +96,16 @@ Kit.Window {
         wrapMode: Text.Wrap
     }
     C.ScrollView {
+        id: page
         anchors.fill: parent
         anchors.margins: 24
         contentWidth: availableWidth
         clip: true
+        C.ScrollBar.vertical: Kit.ScrollBar {
+            parent: page
+            x: page.width - width
+            height: page.availableHeight
+        }
         ColumnLayout {
             width: parent.width
             spacing: 12

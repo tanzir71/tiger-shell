@@ -196,7 +196,7 @@ Kit.Window {
         contentWidth: width
         contentHeight: stack.implicitHeight
         boundsBehavior: Flickable.StopAtBounds
-        Controls.ScrollBar.vertical: Controls.ScrollBar {}
+        Controls.ScrollBar.vertical: Kit.ScrollBar {}
         Column {
             id: stack
             width: parent.width
