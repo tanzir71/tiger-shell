@@ -3508,10 +3508,10 @@
    "title": "A setting",
    "sheet": "The launcher: Five shortcuts, typed first",
    "note": "Switches work right here. Enter flips the chosen one.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared the two inline switches, selected command and list. The current index offers Bluetooth and Night light. No connected earbud controls in this environment. A real X-ray switch changed in the test session.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z",
+   "at": "2026-12-20T18:24Z",
    "compared": "2026-12-20T18:23Z",
    "points": [
     4,
