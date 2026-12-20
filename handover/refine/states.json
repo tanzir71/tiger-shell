@@ -10858,10 +10858,10 @@
    "title": "A hidden one",
    "sheet": "What the bar opens: Wi-Fi: the bar’s icon opens this, not Plasma’s list",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Back arrow, focused Name, hidden Password and Join in place. The Join text has different software antialiasing. A private D-Bus test service verified a memory-only hidden profile with a UTF-8 name.",
    "by": "codex",
-   "at": "2026-12-20T21:03Z",
+   "at": "2026-12-20T21:05Z",
    "compared": "2026-12-20T21:04Z",
    "points": [
     4,
