@@ -1208,10 +1208,10 @@
    "title": "Menus that did not fit",
    "sheet": "Menus and X-ray: Menus",
    "note": "Each hidden menu is a row that opens to the side.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "A narrow bar uses the compact Plasma menu, the fallback in M11-08. Each File, Edit and other app entry opens to the side. Plasma collapses the entire list and sizes it to the names.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:53Z",
    "points": [
     1,
