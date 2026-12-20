@@ -2932,10 +2932,10 @@
    "title": "Something is moving",
    "sheet": "Notices and questions: One notice",
    "note": "The line fills. No second notice when it ends: this one changes.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same transfer, 61% bar and Stop from the live Plasma JobView test, both colours. Clicking Stop emitted cancelRequested. Soft shadow and text edges differ.",
    "by": "codex",
-   "at": "2026-12-20T21:47Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:47Z",
    "points": [
     2,

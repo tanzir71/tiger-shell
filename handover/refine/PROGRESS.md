@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**314 of 569 finished.** 216 to do, 39 built, not checked, 285 checked, 29 left out.
+**315 of 569 finished.** 216 to do, 38 built, not checked, 286 checked, 29 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-12 The clock | 3 of 3 | - | - |
 | M11-13 Wi-Fi | 8 of 8 | - | - |
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
-| M11-15 Notices | 5 of 23 | R5.3-11, R5.21-23, R27.15-20 | - |
+| M11-15 Notices | 6 of 23 | R5.4-11, R5.21-23, R27.15-20 | - |
 | M11-16 Alt Tab, keys and screens | 0 of 19 | - | R25.1-19 |
 | M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
@@ -93,6 +93,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 ## Checked last
 
 - **R5.2 Long words** (2026-12-20, codex): Same single heading, three lines ending at since…, action and both colours. Clicking the text unfolded the rest on the live desktop. Only software text edges and shadow differ.
+- **R5.3 Something is moving** (2026-12-20, codex): Same transfer, 61% bar and Stop from the live Plasma JobView test, both colours. Clicking Stop emitted cancelRequested. Soft shadow and text edges differ.
 - **R5.18 Remove a file** (2026-12-20, codex): Same 412 by 68 frame, 392 by 48 row, trash icon, question, Move then Keep with red and normal ink. Two colour samples land on letters, whose software edges differ.
 - **R5.19 Forget a phone** (2026-12-20, codex): Same row and corners, phone glyph, question and two buttons. Surface samples match and the two points across button text differ at software glyph edges.
 - **R5.20 Undo beats asking** (2026-12-20, codex): All three colours and the 48 high row, green check, wording and Put back agree. Only software text and glyph edges differ.
@@ -131,4 +132,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R3.9 Starting** (2026-12-20, codex): Startup at half opacity with no spinner. Inert slow launcher in the container and adjacent native tiles.
 - **R3.10 Did not start** (2026-12-20, codex): Red failure dot. Fixture here and separate real service notice test with ten second expiry. Native dock handle.
 - **R3.11 Asking for you** (2026-12-20, codex): Qt attention request on a sample Ingle window gave amber badge and accent dot per brief. No flash.
-- **R3.12 Keyboard focus** (2026-12-20, codex): Keyboard navigation to Slate shows the blue 28 px focus stroke. Plasma rounds the edge.
