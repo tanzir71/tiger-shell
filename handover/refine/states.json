@@ -13888,10 +13888,10 @@
    "have": "Counts bytes (ip -s link)",
    "where": "watch-my-own-traffic.yaml",
    "prove": "the line prints packets while a page loads",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "In a network-isolated container the saved preview captured exactly 200 packets while a local test page loaded, contained the loopback server port and exited. The service ignored a caller address and invalidated the old preview on lease change.",
    "by": "codex",
-   "at": "2026-12-20T16:09Z"
+   "at": "2026-12-20T16:10Z"
   },
   {
    "id": "F8",
