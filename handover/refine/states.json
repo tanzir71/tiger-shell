@@ -12729,13 +12729,16 @@
    "title": "Something is not finished",
    "sheet": "Questions of our own: On the way out",
    "note": "Before Save and eject, Shut down, Log out and Sleep. Lists only what would be lost. Wait leaves by itself when they are done.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Three 40 px rows and all actions align. Qt rounds labels by a pixel and the layer capture omits wallpaper. Tested real copy locks and simulated capture and transfer updates.",
    "by": "codex",
-   "at": "2026-12-20T16:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T16:49Z",
+   "compared": "2026-12-20T16:49Z",
+   "points": [
+    5,
+    8
+   ],
+   "ours": "tests/parity/refine/R27/R27.9.jpg",
    "picture": "handover/design/refine/R27/R27.9.jpg",
    "numbers": "handover/design/refine/R27-questions-of-our-own.txt",
    "size": [
@@ -12759,9 +12762,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T16:49Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R27/R27.10.jpg",
    "picture": "handover/design/refine/R27/R27.10.jpg",
    "numbers": "handover/design/refine/R27-questions-of-our-own.txt",
    "size": [
@@ -12785,9 +12791,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T16:49Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R27/R27.11.jpg",
    "picture": "handover/design/refine/R27/R27.11.jpg",
    "numbers": "handover/design/refine/R27-questions-of-our-own.txt",
    "size": [
@@ -12811,9 +12820,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T16:49Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R27/R27.12.jpg",
    "picture": "handover/design/refine/R27/R27.12.jpg",
    "numbers": "handover/design/refine/R27-questions-of-our-own.txt",
    "size": [
@@ -12837,9 +12849,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T16:49Z",
+   "points": [
+    4,
+    4
+   ],
+   "ours": "tests/parity/refine/R27/R27.13.jpg",
    "picture": "handover/design/refine/R27/R27.13.jpg",
    "numbers": "handover/design/refine/R27-questions-of-our-own.txt",
    "size": [
@@ -12863,9 +12878,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:48Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T16:49Z",
+   "points": [
+    5,
+    5
+   ],
+   "ours": "tests/parity/refine/R27/R27.14.jpg",
    "picture": "handover/design/refine/R27/R27.14.jpg",
    "numbers": "handover/design/refine/R27-questions-of-our-own.txt",
    "size": [
