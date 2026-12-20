@@ -3450,10 +3450,10 @@
    "title": "A command",
    "sheet": "The launcher: Five shortcuts, typed first",
    "note": "Colours as you type. Names each part it knows, and says if it needs admin.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Tried ls -a in the real launcher. Saw the coloured line, flag explanation, admin status and editable delivery. Offensive command explanations excluded.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z",
+   "at": "2026-12-20T18:24Z",
    "compared": "2026-12-20T18:23Z",
    "points": [
     2,
