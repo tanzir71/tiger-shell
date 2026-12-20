@@ -12063,10 +12063,10 @@
    "title": "Microphone off",
    "sheet": "Switching, keys and screens: Keys that change something: one pill, 8 under the island",
    "note": "Only for the key. The control centre shows its own switch.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Microphone is off and the crossed microphone match. No track. Bar grid accounts for the two pixels vertically.",
    "by": "codex",
-   "at": "2026-12-20T22:04Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:06Z",
    "points": [
     3,
