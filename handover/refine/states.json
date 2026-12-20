@@ -5263,10 +5263,10 @@
    "title": "Phones found",
    "sheet": "Phone: Pairing",
    "note": "Grouped by how they were found. The same phone may be in both: pairing either links both.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Both discovery groups, the shared Galaxy entry, three Pair buttons and all nine colour samples match the fixture. The KDE Connect Device interface in core/device.h exposes activeProviderNames, not remote app identity or distance. Rows identify the link without claiming proximity or a particular remote app.",
    "by": "codex",
-   "at": "2026-12-20T22:36Z",
+   "at": "2026-12-20T22:48Z",
    "compared": "2026-12-20T22:45Z",
    "points": [
     9,
