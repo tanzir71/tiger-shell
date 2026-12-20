@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**210 of 569 finished.** 304 to do, 55 built, not checked, 188 checked, 22 left out.
+**211 of 569 finished.** 304 to do, 54 built, not checked, 189 checked, 22 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
-| M11-08 The bar | 2 of 36 | R1.3-28, R1.37-44 | - |
+| M11-08 The bar | 3 of 36 | R1.4-28, R1.37-44 | - |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
@@ -87,6 +87,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R1.1 An app with many menus** (2026-12-20, codex): Kate name and menu stay left, centred island clear. Native compact menu below 1400 as agreed. Plasma fits 36px.
 - **R1.2 1280 wide at 150% text** (2026-12-20, codex): 1280 at 150 percent keeps the centre and time. Saved, X-ray and date yield in order. Real tray contents vary.
+- **R1.3 One of our own windows in front** (2026-12-20, codex): Toolbox name alone at left with no stale menus. Native panel adds two pixels.
 - **R18.12 An empty folder** (2026-12-20, codex): Folder is empty sits centered on the dark pane, plain Places with no Recent or Remote. Native Dolphin supplies the dimmer words without an illustration and the real folder path stays in the title for X-ray.
 - **R18.14 As the administrator** (2026-12-20, codex): Amber root before the grey directory, blue command, matching 20 px lines and cursor in a real isolated administrator shell. whoami confirmed root, so output has fewer lines. Native caption remains.
 - **R18.15 A command that did not work** (2026-12-20, codex): All four colour points match. A missing demo command returned red 127, the full grey Super / hint and a new prompt after a blank line. The test uses an invented name and Konsole's own title.
@@ -124,4 +125,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.24 Add an app** (2026-12-20, codex): Same four app rows and descriptions with open apps first and the search cursor. Ten colours pass. Active Add an app navigation and installed list counts reflect current state.
 - **R28.25 The line** (2026-12-20, codex): Same five preferences and right-aligned controls. Choice backgrounds now use line.strong. The installed solid tokens differ slightly from the overlaid sample. Also tested Key only in Files.
 - **R28.26 Mouse buttons** (2026-12-20, codex): Same three button rows, Back assigned, two untouched choices and the instruction below. Nine colours pass. A test Back press highlighted its row in the live editor.
-- **F28 Your own keys and apps** (2026-12-20, codex): Saved Compress in Files and loaded its settings in a new isolated Plasma login. After consent, Ctrl Shift N opened the New Folder dialog as the warning predicted. Cancelled. Also tested edit, order, deletion, reset, text, link and document dispatch.

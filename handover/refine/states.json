@@ -64,10 +64,10 @@
    "title": "One of our own windows in front",
    "sheet": "The bar: What gives way when the bar is full",
    "note": "The window’s name, and no menus. The launcher, popups and Capture keep the name of the app behind them.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Toolbox name alone at left with no stale menus. Native panel adds two pixels.",
    "by": "codex",
-   "at": "2026-12-20T19:38Z",
+   "at": "2026-12-20T19:42Z",
    "compared": "2026-12-20T19:38Z",
    "points": [
     1,
