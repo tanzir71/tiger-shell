@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**84 of 569 finished.** 479 to do, 6 built, not checked, 79 checked, 5 left out.
+**85 of 569 finished.** 479 to do, 5 built, not checked, 80 checked, 5 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
-| M10-08 Find a tool | 1 of 9 | R7.4, R24.1-2, R24.18, R24.20-21 | R7.3, F3 |
+| M10-08 Find a tool | 2 of 9 | R7.4, R24.1-2, R24.18, R24.21 | R7.3, F3 |
 | M10-09 The tool's own column | 0 of 21 | - | R7.5-12, R24.6-17, F24 |
 | M10-10 Learn, and what you know | 0 of 5 | - | R7.1-2, R7.14, R24.3, F4 |
 | M10-11 The Toolbox in smaller windows | 0 of 6 | - | R20.4-5, R24.22-25 |
@@ -69,6 +69,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 ## Checked last
 
 - **R24.19 Still reading the tools** (2026-12-20, codex): The four pairs of grey bars use the result row height after a real unanswered request. All ten colour samples match. KWin adds title buttons and the current narrow sidebar switch affects the search field pending M10-11.
+- **R24.20 The tools can’t be read** (2026-12-20, codex): Unavailable catalogue shows the warning, both sentences and Try again in one row. The live frame has title buttons and the narrow header still has the sidebar switch pending M10-11.
 - **R26.18 A key file, or a signature** (2026-12-20, codex): The real ksshaskpass window names the example key and shows an empty password field with Cancel and OK. It uses its own lock icon and title. No key or connection was used.
 - **R26.1 The file is already there** (2026-12-20, codex): KIO shows the themed title, both dates and the rename field. Its own two side-by-side columns, full paths and file-size comparison make the window larger than the stacked example.
 - **R26.2 Delete for good** (2026-12-20, codex): Shift Delete brings up Delete Permanently with all three temporary files and a warning. Dolphin supplies the file list and confirmation checkbox. Both confirmation switches read back as set.
@@ -107,4 +108,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R22.13 Near the right edge** (2026-12-20, codex): More Actions opens left of the highlighted row at the right edge. The full capture shows both surfaces. KWin uses a wider list of window commands and controls their placement.
 - **R22.14 Near the bottom** (2026-12-20, codex): At the bottom the Terminal popup shifts up so its last row stays on screen. The native rows and placement around the pointer differ from the four file actions.
 - **R2.8 A file is chosen** (2026-12-20, codex): Dolphin with a selected file. Same seven rows, groups, fingerprint selection, two-line explanation and green fact. We ask for comparison with the maker's code without promising authenticity. The apparent extra height is the matching sidebar behind the 520 by 291 panel.
-- **R2.9 No file is chosen** (2026-12-20, codex): With only the folder selected, the file rows are grey, the folder command uses the actual home path and the foot gives the instruction and Needs a file. The lower-right edge overlaps Dolphin's matching fill.

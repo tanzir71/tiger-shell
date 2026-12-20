@@ -11101,10 +11101,10 @@
    "title": "The tools can’t be read",
    "sheet": "Toolbox, the rest: In the list",
    "note": "The shared shape: what happened, what still works, one button.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Unavailable catalogue shows the warning, both sentences and Try again in one row. The live frame has title buttons and the narrow header still has the sidebar switch pending M10-11.",
    "by": "codex",
-   "at": "2026-12-20T15:32Z",
+   "at": "2026-12-20T15:34Z",
    "compared": "2026-12-20T15:34Z",
    "points": [
     4,
