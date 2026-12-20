@@ -2,14 +2,14 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**27 of 569 finished.** 542 to do, 0 built, not checked, 27 checked, 0 left out.
+**27 of 569 finished.** 536 to do, 6 built, not checked, 27 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
 | M10-03 Menus | 0 of 26 | - | R2.1-7, R2.14-17, R22.1-8, R22.13-19 |
 | M10-04 The X-ray panel | 0 of 7 | - | R2.8-13, R2.18 |
-| M10-05 One widget theme for every program's windows | 0 of 6 | - | R18.17, R26.7, R26.12, R26.20-22 |
+| M10-05 One widget theme for every program's windows | 0 of 6 | R18.17, R26.7, R26.12, R26.20-22 | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
 | M10-08 Find a tool | 0 of 9 | - | R7.3-4, R24.1-2, R24.18-21, F3 |

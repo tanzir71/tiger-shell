@@ -46,7 +46,7 @@ The designs in `handover/design/refine/` settle the questions that were left ope
 | A sentence in Find | Stop words go, then questions per job with their tools in order | M10-08 |
 | Tools' commands on the desk | All 94 that the website shows, each part explained | M10-07 |
 | Recipes about a network or a site | The real tool, on a network or site marked as yours, with the target filled in by us | M10-12 |
-| Buttons, lists and menus in KDE programs | One generated Kvantum theme. If that fights Plasma after two sessions, Breeze with our colours | M10-05 |
+| Buttons, lists and menus in KDE programs | One generated Kvantum theme. It did not fight Plasma in the test session, so Breeze is not the fallback. Kvantum gives a default button the words of every other button, so it is filled with `accent.soft`, not `accent.base`. Kvantum counts a window without a menu bar or toolbar at its top left as a dialog and gives it `surface.window`: Kate, Files and Terminal too | M10-05 |
 | Clock, Wi-Fi, battery, Bluetooth in the bar | Our own small popups, not Plasma's long ones | M11-12 to M11-14 |
 | What gives way when the bar is narrow | The word Saved, then the word X-ray, then the date. Menus fold into More. The island never moves | M11-08 |
 | Workspaces | KWin's own desktops, named from the island. One to start with, called Home | M11-09 |
@@ -80,7 +80,6 @@ These were read from the packages themselves, not from memory.
 
 The desk has run in a container and in a virtual machine, never on a real computer. What is still open there: M9-05, M9-08, M9-09.
 
-- Whether Kvantum can shape every KDE question without side effects in the panel (M10-05)
 - Where Plasma 6.7 loads the volume pill, the screen chooser and the lock screen from, and whether a small look-and-feel package is enough (M11-16, M12-15)
 - Whether the rebuilt KDE Connect keeps a Bluetooth link with our Android app
 - Memory use on an old laptop over a full day. At rest the service holds 43 MB and the window host 111 MB

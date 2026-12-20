@@ -19,9 +19,11 @@ Names and shapes that more than one part uses. Don't rename. Add new ones here i
 
 In code, find data with `tigershell.paths`: it returns the installed folder, or the repository folders when run from a checkout. Never hard-code either.
 
-`themes/build.py` writes `themes/out/<id>/`. Each folder holds `Tiger<Name>.colors`, the Plasma style under `plasma/Tiger<Name>/`, `Tiger<Name>.colorscheme`, `Tiger<Name>.profile`, `gtk.css`, `slate.css` and `theme.json`. The latter maps camel-case keys (`surfaceWindow`, `accentBase`, etc.) to opaque `#rrggbb` values for QML.
+`themes/build.py` writes `themes/out/<id>/`. Each folder holds `Tiger<Name>.colors`, the Plasma style under `plasma/Tiger<Name>/`, `Tiger<Name>.colorscheme`, `Tiger<Name>.profile`, `Tiger<Name>.theme`, `kvantum/Tiger<Name>/`, `gtk.css`, `slate.css` and `theme.json`. The latter maps camel-case keys (`surfaceWindow`, `accentBase`, etc.) to opaque `#rrggbb` values for QML.
 
 `tokens.json` `fixed` holds the colours that are the same in every theme: `island.surface` #08080A, `island.ink` #F4F7FA, `island.muted` #8D8E92, `island.chosen` #1C1D1F and `state.record` #FB5E33. `build.py` adds them to every `theme.json` (`islandSurface`, `islandInk`, `islandMuted`, `islandChosen`, `stateRecord`, also on `Theme` in QML). A local theme may leave them out.
+
+Every Qt program's buttons, lists, fields and menus come from Kvantum: `themes/out/<id>/kvantum/Tiger<Name>/` holds `Tiger<Name>.svg` and `Tiger<Name>.kvconfig`, installed in `/usr/share/Kvantum/` (a local theme's in `~/.config/Kvantum/`). `desk theme` sets `kdeglobals [KDE] widgetStyle=kvantum` and `Kvantum/kvantum.kvconfig [General] theme=Tiger<Name>`, and `appearance.py` records both, so `desk setup --undo` gives Breeze back. Kate's editing area uses `Tiger<Name>.theme` (KSyntaxHighlighting), installed in `/usr/share/org.kde.syntax-highlighting/themes/`, through `katerc [KTextEditor Renderer] Color Theme`.
 
 Window frames live in `plasma/aurorae/Tiger<Name>/`. In `kwinrc` the group `org.kde.kdecoration2` uses `library=org.kde.kwin.aurorae.v2`, `theme=__aurorae__svg__Tiger<Name>`, an empty `ButtonsOnLeft`, `ButtonsOnRight=IAX` and `BorderSize=Normal`. Normal keeps the frame's 4 px sides and bottom, in the window colour, which is room enough to round the bottom corners at 12: Aurorae cannot round the app itself.
 
@@ -351,7 +353,6 @@ Names fixed in advance for M10 to M12, so that items can be built in any order. 
 | All | `handover/refine/states.json` | `states`: `{id, item, title, sheet, note, status, said, by, at, compared, points, ours, picture, numbers, size, part}`. `checks`: `{id, item, from, title, want, have, where, prove, status, said, by, at}`. Status is `todo`, `built`, `seen` or `skip`. Only `state.py` and `compare.py` write it |
 | M10-01 | `TIGER_STATES` | Path of a file in `tests/states/`. The QML bridge then answers from the file and never reaches the bus. Ignored unless `/.dockerenv` exists |
 | M10-04 | `desk xray file PATH`, `Act("xray", "file", {path})` | Sets `{file}` for the window in front, until it closes. `State("xray")` adds `file` and `why` (`no-list`, `nothing-in-front`, empty) |
-| M10-05 | `themes/out/<id>/kvantum/Tiger<Name>/` | `Tiger<Name>.svg`, `Tiger<Name>.kvconfig`. Installed in `/usr/share/Kvantum/` |
 | M10-07 | `docs/data/tool-examples.json` | `{id: [template, what, limit, {token: words}]}`. The fourth part is optional and is read before `_WORDS` |
 | M10-08 | `asks` in `docs/data/tools.json` | `[{say, job, tools: [id, ...]}]`, best tool first. Used by the Toolbox, the launcher and the website |
 | M10-09 | `Put` with a half-typed line | `{ok: false, message, busy: true}`. The line is left alone |

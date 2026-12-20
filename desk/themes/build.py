@@ -365,6 +365,409 @@ def aurorae(root, name, colours, shape):
         write(root / f"{button}.svg", button_svg(button, colours, shape["radius"]["control"]))
 
 
+class Sheet:
+    """Kvantum's SVG: named pieces side by side. A clear rectangle in each gives its exact bounds."""
+    WIDTH = 1600
+
+    def __init__(self, defs=""):
+        self.defs, self.parts, self.x, self.y, self.row = defs, [], 0, 0, 0
+
+    def piece(self, name, w, h, body=""):
+        if self.x + w > self.WIDTH:
+            self.x, self.y, self.row = 0, self.y + self.row + 4, 0
+        self.parts.append(f'<g id="{name}" transform="translate({self.x} {self.y})">'
+                          f'<rect width="{w}" height="{h}" fill="#000" fill-opacity="0"/>{body}</g>')
+        self.x, self.row = self.x + w + 4, max(self.row, h)
+
+    def svg(self):
+        return "\n".join([f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.WIDTH}" height="{self.y + self.row}">',
+                          f"<defs>{self.defs}</defs>", *self.parts, "</svg>"])
+
+
+def paint(colour, opacity=1):
+    return f'fill="{colour}"' + (f' fill-opacity="{opacity:g}"' if opacity < 1 else "")
+
+
+def sides(value):
+    return value if isinstance(value, tuple) else (value,) * 4
+
+
+EDGE_KV = 16  # The stretched middle of every Kvantum piece
+
+
+def box(sheet, name, colour=None, frame=6, radius=6, inset=0, opacity=1, interior=True):
+    """A rounded rectangle in Kvantum's nine pieces: name, name-top, ..., name-bottomright. The frame
+    holds the corners, so radius + inset fits in it. No colour gives clear pieces that draw nothing."""
+    (L, T, R, B), (mL, mT, mR, mB), r, e = sides(frame), sides(inset), radius, EDGE_KV
+    if r > min(L - mL, T - mT, R - mR, B - mB):
+        raise ValueError(f"{name}: corner {r} does not fit its frame")
+    fill = paint(colour, opacity) if colour else ""
+
+    def rect(x, y, w, h):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" {fill}/>' if fill and w > 0 and h > 0 else ""
+
+    def corner(d, x, y, w, h):
+        return (f'<path d="{d}" {fill}/>' if r else rect(x, y, w, h)) if fill else ""
+
+    if interior:
+        sheet.piece(name, e, e, rect(0, 0, e, e))
+    x2, y2 = R - mR, B - mB
+    sheet.piece(name + "-top", e, T, rect(0, mT, e, T - mT))
+    sheet.piece(name + "-bottom", e, B, rect(0, 0, e, y2))
+    sheet.piece(name + "-left", L, e, rect(mL, 0, L - mL, e))
+    sheet.piece(name + "-right", R, e, rect(0, 0, x2, e))
+    sheet.piece(name + "-topleft", L, T, corner(f"M{mL} {mT + r}A{r} {r} 0 0 1 {mL + r} {mT}H{L}V{T}H{mL}Z",
+                                                mL, mT, L - mL, T - mT))
+    sheet.piece(name + "-topright", R, T, corner(f"M0 {mT}H{x2 - r}A{r} {r} 0 0 1 {x2} {mT + r}V{T}H0Z",
+                                                 0, mT, x2, T - mT))
+    sheet.piece(name + "-bottomright", R, B, corner(f"M0 0H{x2}V{y2 - r}A{r} {r} 0 0 1 {x2 - r} {y2}H0Z",
+                                                    0, 0, x2, y2))
+    sheet.piece(name + "-bottomleft", L, B, corner(f"M{mL} 0H{L}V{y2}H{mL + r}A{r} {r} 0 0 1 {mL} {y2 - r}Z",
+                                                   mL, 0, L - mL, y2))
+
+
+def foot(sheet, name, colour, frame=6):
+    """The one focus mark (03-DESIGN): a 2 px line inside the foot, clear of the corners."""
+    L, T, R, B = sides(frame)
+    e = EDGE_KV
+    for side, w, h in (("top", e, T), ("left", L, e), ("right", R, e), ("topleft", L, T), ("topright", R, T),
+                       ("bottomright", R, B), ("bottomleft", L, B)):
+        sheet.piece(f"{name}-{side}", w, h)
+    sheet.piece(name + "-bottom", e, B, f'<rect y="{B - 2}" width="{e}" height="2" {paint(colour)}/>')
+
+
+SHADE = ((0, .2), (.45, .07), (1, 0))
+
+
+def shadowed(sheet, name, colour, radius, depth, shadow):
+    """A popup and its shadow, as Kvantum draws it with compositing: each frame piece is the shadow
+    outside and the popup's own round edge inside. The hints tell Kvantum how deep the shadow is."""
+    t, e, r, fill = radius + depth, EDGE_KV, radius, paint(colour)
+    stops = "".join(f'<stop offset="{o}" stop-color="{shadow}" stop-opacity="{a}"/>' for o, a in SHADE)
+    for side, x1, y1, x2, y2 in (("top", 0, 1, 0, 0), ("bottom", 0, 0, 0, 1), ("left", 1, 0, 0, 0),
+                                 ("right", 0, 0, 1, 0)):
+        sheet.defs += f'<linearGradient id="{name}-fade-{side}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">{stops}</linearGradient>'
+    corners = {"topleft": (t, t), "topright": (0, t), "bottomright": (0, 0), "bottomleft": (t, 0)}
+    for corner, (cx, cy) in corners.items():
+        # The shadow starts at the popup's edge, r out from the corner's centre.
+        sheet.defs += (f'<radialGradient id="{name}-fade-{corner}" gradientUnits="userSpaceOnUse" cx="{cx}" cy="{cy}" '
+                       f'r="{t}" fx="{cx}" fy="{cy}">'
+                       + "".join(f'<stop offset="{r / t + (1 - r / t) * o:.3f}" stop-color="{shadow}" '
+                                 f'stop-opacity="{a}"/>' for o, a in SHADE) + "</radialGradient>")
+    pieces = {
+        "top": (e, t, f'<rect width="{e}" height="{depth}" fill="url(#{name}-fade-top)"/>'
+                      f'<rect y="{depth}" width="{e}" height="{r}" {fill}/>'),
+        "bottom": (e, t, f'<rect width="{e}" height="{r}" {fill}/>'
+                         f'<rect y="{r}" width="{e}" height="{depth}" fill="url(#{name}-fade-bottom)"/>'),
+        "left": (t, e, f'<rect width="{depth}" height="{e}" fill="url(#{name}-fade-left)"/>'
+                       f'<rect x="{depth}" width="{r}" height="{e}" {fill}/>'),
+        "right": (t, e, f'<rect width="{r}" height="{e}" {fill}/>'
+                        f'<rect x="{r}" width="{depth}" height="{e}" fill="url(#{name}-fade-right)"/>'),
+        "topleft": (t, t, f'<path d="M{t} {t}H0V0H{t}Z" fill="url(#{name}-fade-topleft)"/>'
+                          f'<path d="M{depth} {t}A{r} {r} 0 0 1 {t} {depth}V{t}Z" {fill}/>'),
+        "topright": (t, t, f'<path d="M0 0H{t}V{t}H0Z" fill="url(#{name}-fade-topright)"/>'
+                           f'<path d="M0 {depth}A{r} {r} 0 0 1 {r} {t}H0Z" {fill}/>'),
+        "bottomright": (t, t, f'<path d="M0 0H{t}V{t}H0Z" fill="url(#{name}-fade-bottomright)"/>'
+                              f'<path d="M0 0H{r}A{r} {r} 0 0 1 0 {r}Z" {fill}/>'),
+        "bottomleft": (t, t, f'<path d="M0 0H{t}V{t}H0Z" fill="url(#{name}-fade-bottomleft)"/>'
+                             f'<path d="M{t} {r}A{r} {r} 0 0 1 {depth} 0H{t}Z" {fill}/>'),
+    }
+    for side, (w, h, body) in pieces.items():
+        sheet.piece(f"{name}-shadow-{side}", w, h, body)
+    for side, w, h in (("top", e, depth), ("bottom", e, depth), ("left", depth, e), ("right", depth, e)):
+        sheet.piece(f"{name}-shadow-hint-{side}", w, h)
+
+
+def kvantum(out, name, c, radii, shadow, depth=8):
+    """Kvantum: one SVG and one settings file draw the buttons, lists, fields and menus of every Qt
+    program (Kate, Files, Terminal, Wireshark, KDE's own questions), instead of Breeze's outlines."""
+    s = Sheet()
+    r, menu, e = radii["control"], radii["menu"], EDGE_KV
+    soft = solid(c["text.primary"] + "0f", c["surface.sidebar"])
+
+    for element, states in {
+        "button": {"normal": "surface.raised", "focused": "surface.hover", "pressed": "accent.soft",
+                   "toggled": "accent.soft", "default": "accent.soft"},
+        "tbutton": {"normal": None, "focused": soft, "pressed": "surface.hover", "toggled": "surface.hover"},
+        "lineedit": {"normal": "surface.raised", "focused": "surface.raised"},
+        "tab": {"normal": None, "focused": soft, "pressed": "surface.hover", "toggled": "surface.hover"},
+        "itemview": {"normal": None, "focused": "surface.hover", "pressed": "accent.soft", "toggled": "accent.soft"},
+        "header": {"normal": None, "focused": "surface.hover", "pressed": "accent.soft", "toggled": None},
+        "menubaritem": {"normal": None, "focused": "surface.hover", "pressed": "surface.hover",
+                        "toggled": "surface.hover"},
+    }.items():
+        for state, token in states.items():
+            colour = c.get(token, token)
+            box(s, f"{element}-{state}", colour, r, r)
+            if element in ("button", "lineedit", "tbutton"):
+                box(s, f"{element}-{state}-disabled", colour, r, r, opacity=.55)
+    for element in ("button", "tbutton"):
+        foot(s, f"{element}-focus", c["text.primary"])
+    # Rows 26 tall, 5 in from the menu's edge (R2.2): the clear part of each side piece is that 5.
+    for state in ("pressed", "toggled", "focused"):
+        box(s, f"menuitem-{state}", c["accent.base"], (r + 5, r, r + 5, r), r, inset=(5, 0, 5, 0))
+    box(s, "menuitem-normal", None, (r + 5, r, r + 5, r), 0)
+    s.piece("menuitem-separator", e, 11, f'<rect y="5" width="{e}" height="1" {paint(c["line.hairline"])}/>')
+    for state in ("normal", "focused"):
+        s.piece(f"menuitem-tearoff-{state}", e, 6)
+    # Without compositing a popup can't have clear corners, so its own frame is square.
+    box(s, "menu-normal", c["surface.menu"], menu, 0)
+    shadowed(s, "menu", c["surface.menu"], menu, depth, shadow)
+    box(s, "tooltip-normal", c["surface.menu"], r, 0)
+    shadowed(s, "tooltip", c["surface.menu"], r, 4, shadow)
+    for element in ("common-normal", "group-normal", "tabframe-normal", "toolbar-normal", "spin-normal",
+                    "spin-pressed", "spin-focused", "scrollbargroove-normal", "splitter-normal", "dock-normal",
+                    "focus"):
+        box(s, element, None, 2, 0)
+    box(s, "dialog-normal", c["surface.window"], 2, 0)
+    box(s, "titlebar-normal", c["surface.sidebar"], 2, 0)
+    box(s, "titlebar-focused", c["surface.sidebar"], 2, 0)
+    # A 6 wide bar with round ends in a 10 wide scroll bar (R18.13), and a thin groove for progress.
+    for state, token in (("normal", "line.strong"), ("focused", "text.tertiary"), ("pressed", "text.tertiary")):
+        box(s, f"scrollbarslider-{state}", c[token], (5, 3, 5, 3), 3, inset=(2, 0, 2, 0))
+    box(s, "progress-normal", c["surface.raised"], 3, 3)
+    box(s, "progress-pattern-normal", c["accent.base"], 3, 3)
+    box(s, "progress-pattern-disabled", c["text.tertiary"], 3, 3)
+    box(s, "slider-normal", c["surface.raised"], 2, 2)
+    box(s, "slider-toggled", c["accent.base"], 2, 2)
+    for element in ("slider-topglow-normal", "slider-bottomglow-normal", "slider-tick-normal", "sizegrip-normal",
+                    "toolbar-handle", "toolbar-separator", "header-separator", "tab-tear", "dial-notches"):
+        s.piece(element, e, e)
+    for state, token in (("normal", "accent.base"), ("focused", "accent.base"), ("pressed", "accent.base"),
+                         ("disabled", "text.tertiary")):
+        s.piece(f"slidercursor-{state}", 16, 16, f'<circle cx="8" cy="8" r="8" {paint(c[token])}/>')
+    s.piece("dial", 32, 32, f'<circle cx="16" cy="16" r="16" {paint(c["surface.raised"])}/>')
+    s.piece("dial-handle", 8, 8, f'<circle cx="4" cy="4" r="3" {paint(c["accent.base"])}/>')
+    for element in ("grip", "splitter-grip"):
+        for state in ("normal", "focused", "pressed"):
+            s.piece(f"{element}-{state}", e, e)
+
+    def stroke(colour, d, width=1.5):
+        return (f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="{width}" '
+                'stroke-linecap="round" stroke-linejoin="round"/>')
+
+    arrows = {"down": "M4 6.5l4 4 4-4", "up": "M4 9.5l4-4 4 4", "left": "M9.5 4l-4 4 4 4",
+              "right": "M6.5 4l4 4-4 4", "plus": "M8 4v8M4 8h8", "minus": "M4 8h8"}
+    for state, token in (("normal", "text.secondary"), ("focused", "text.primary"), ("pressed", "text.primary"),
+                         ("toggled", "text.primary"), ("disabled", "text.tertiary")):
+        for way, d in arrows.items():
+            s.piece(f"arrow-{way}-{state}", 16, 16, stroke(c[token], d))
+    for state, token in (("normal", "text.tertiary"), ("focused", "accent.on"), ("pressed", "accent.on"),
+                         ("toggled", "accent.on"), ("disabled", "text.tertiary")):
+        s.piece(f"menuitem-right-{state}", 16, 16, stroke(c[token], arrows["right"]))
+        s.piece(f"menuitem-left-{state}", 16, 16, stroke(c[token], arrows["left"]))
+    for state, token in (("normal", "text.tertiary"), ("focused", "text.primary"), ("pressed", "text.primary"),
+                         ("disabled", "text.tertiary")):
+        s.piece(f"tab-close-{state}", 16, 16, stroke(c[token], "M4.5 4.5l7 7M11.5 4.5l-7 7", 1.3))
+    for state, token in (("normal", "text.tertiary"), ("focused", "text.primary"), ("pressed", "text.primary"),
+                         ("disabled", "text.tertiary")):
+        for button, d in (("close", "M4.5 4.5l7 7M11.5 4.5l-7 7"), ("maximize", "M4.5 4.5h7v7h-7z"),
+                          ("minimize", "M4 8h8"), ("restore", "M4.5 6.5h5v5h-5zM6.5 4.5h5v5"),
+                          ("shade", "M4 6h8"), ("menu", "M4 6h8M4 10h8")):
+            s.piece(f"mdi-{button}-{state}", 16, 16, stroke(c[token], d, 1.2))
+
+    # Tick boxes and choices as kit/Tick.qml: 16, corner 4, accent when ticked (R19.1).
+    unticked = {"normal": c["line.strong"], "focused": solid(c["text.primary"] + "26", c["line.strong"]),
+                "pressed": c["accent.soft"], "disabled": c["line.strong"]}
+    check = stroke(c["accent.on"], "M4.5 8.3l2.4 2.4 4.6-5.2", 1.8)
+    bar = f'<rect x="4" y="7" width="8" height="2" rx="1" {paint(c["accent.on"])}/>'
+    for state, colour in unticked.items():
+        faint = .45 if state == "disabled" else 1
+        ticked = solid(c["text.primary"] + "1a", c["accent.base"]) if state == "focused" else c["accent.base"]
+        square = f'<rect width="16" height="16" rx="4" {paint(colour, faint)}/>'
+        filled = f'<rect width="16" height="16" rx="4" {paint(ticked, faint)}/>'
+        s.piece(f"checkbox-{state}", 16, 16, square)
+        s.piece(f"checkbox-checked-{state}", 16, 16, filled + check)
+        s.piece(f"checkbox-tristate-{state}", 16, 16, filled + bar)
+        s.piece(f"radio-{state}", 16, 16, f'<circle cx="8" cy="8" r="8" {paint(colour, faint)}/>')
+        s.piece(f"radio-checked-{state}", 16, 16, f'<circle cx="8" cy="8" r="8" {paint(ticked, faint)}/>'
+                f'<circle cx="8" cy="8" r="3" {paint(c["accent.on"])}/>')
+        # In a menu a ticked row shows only the tick, in accent (R2.2).
+        s.piece(f"menu-checkbox-{state}", 16, 16)
+        s.piece(f"menu-checkbox-checked-{state}", 16, 16, stroke(c["accent.base"], "M3.5 8.3l3 3 6-6.6", 1.6))
+        s.piece(f"menu-checkbox-tristate-{state}", 16, 16, f'<rect x="4" y="7" width="8" height="2" rx="1" '
+                f'{paint(c["accent.base"])}/>')
+        s.piece(f"menu-radio-{state}", 16, 16)
+        s.piece(f"menu-radio-checked-{state}", 16, 16, f'<circle cx="8" cy="8" r="3" {paint(c["accent.base"])}/>')
+    s.piece("button-default-indicator", 4, 4)
+    # Kvantum calls every window without a menu bar or toolbar at its top left a dialog, and its body is
+    # surface.window (R26.7, R26.12, Kate in R18.17). Files and Terminal keep surface.sidebar around their
+    # views (R18.10, R18.13) through the second theme, which Kvantum gives only to them.
+    for theme, dialogs in ((name, True), (name + SIDE, False)):
+        write(out / "kvantum" / theme / f"{theme}.svg", s.svg())
+        write(out / "kvantum" / theme / f"{theme}.kvconfig", kvantum_config(theme, c, radii, depth, dialogs))
+
+
+SIDE = "Side"
+SIDE_APPS = "dolphin,konsole"
+
+
+def kvantum_config(name, c, radii, depth, dialogs=True):
+    r = radii["control"]
+    label = {"text.normal.color": c["text.primary"], "text.focus.color": c["text.primary"],
+             "text.press.color": c["text.primary"], "text.toggle.color": c["text.primary"], "text.shadow": "false",
+             "text.margin": "true", "text.margin.top": 0, "text.margin.bottom": 0, "text.margin.left": 6,
+             "text.margin.right": 6, "text.iconspacing": 6, "text.bold": "false"}
+    frame = {f"frame.{side}": r for side in ("top", "bottom", "left", "right")}
+    sections = {
+        "%General": {
+            "author": "Tiger Shell", "comment": "Generated from tokens.json by desk/themes/build.py",
+            "respect_DE": "true", "x11drag": "menubar_and_primary_toolbar", "alt_mnemonic": "true",
+            "composite": "true", "translucent_windows": "false", "blurring": "false", "popup_blurring": "false",
+            "animate_states": "false", "no_inactiveness": "true", "menu_shadow_depth": depth,
+            "tooltip_shadow_depth": 4, "spread_menuitems": "true", "menu_separator_height": 11,
+            "submenu_overlap": 0, "scroll_width": 10, "scroll_min_extent": 36, "scroll_arrows": "false",
+            "transient_scrollbar": "true", "transient_groove": "false", "slider_width": 4,
+            "slider_handle_width": 16, "slider_handle_length": 16, "check_size": 16, "progressbar_thickness": 6,
+            "spread_progressbar": "true", "splitter_width": 6, "combo_as_lineedit": "true", "combo_menu": "true",
+            "hide_combo_checkboxes": "true", "combo_focus_rect": "false", "inline_spin_indicators": "true",
+            "spin_button_width": 22, "left_tabs": "true", "attach_active_tab": "false",
+            "joined_inactive_tabs": "false", "group_toolbar_buttons": "false", "small_icon_size": 16,
+            "button_icon_size": 16, "toolbar_icon_size": 16, "layout_spacing": 6, "layout_margin": 12,
+            # Gnome's order puts the main button last, at the right, as our own questions do (R26.7).
+            "dialog_button_layout": 2, "fill_rubberband": "true", "tree_branch_line": "false",
+            "opaque": "kaffeine,kmplayer,subtitlecomposer,kdenlive,vlc,smplayer,smplayer2,avidemux,"
+                      "avidemux2_qt4,avidemux3_qt4,avidemux3_qt5,kamoso,QtCreator,VirtualBox,VirtualBoxVM,"
+                      "trojita,dragon,digikam,lyx",
+        },
+        "GeneralColors": {
+            # Apps keep their chrome in surface.sidebar and their content in surface.window, with a quiet
+            # accent.soft selection, as scheme(apps=True) gives the KDE parts that read kdeglobals.
+            "window.color": c["surface.sidebar"], "base.color": c["surface.window"],
+            "alt.base.color": c["surface.sidebar"], "button.color": c["surface.raised"],
+            "light.color": c["surface.hover"], "mid.light.color": c["surface.raised"],
+            "dark.color": c["line.strong"], "mid.color": c["line.hairline"],
+            "highlight.color": c["accent.soft"], "inactive.highlight.color": c["accent.soft"],
+            "tooltip.base.color": c["surface.menu"], "text.color": c["text.primary"],
+            "window.text.color": c["text.primary"], "button.text.color": c["text.primary"],
+            "disabled.text.color": c["text.tertiary"], "tooltip.text.color": c["text.primary"],
+            "highlight.text.color": c["text.primary"], "link.color": c["accent.base"],
+            "link.visited.color": c["code.flag"], "progress.indicator.text.color": c["text.primary"],
+        },
+        "Hacks": {
+            "respect_darkness": "false", "transparent_ktitle_label": "true", "transparent_menutitle": "true",
+            "iconless_pushbutton": "true", "iconless_menu": "true", "normal_default_pushbutton": "true",
+            "no_selection_tint": "true", "tint_on_mouseover": 0, "disabled_icon_opacity": 45,
+            "transparent_dolphin_view": "false", "kinetic_scrolling": "false",
+        },
+        "PanelButtonCommand": {"frame": "true", "frame.element": "button", **frame, "interior": "true",
+                               "interior.element": "button", "indicator.size": 16, "indicator.element": "arrow",
+                               "focusFrame": "true", "min_height": 28, **label},
+        "PanelButtonTool": {"inherits": "PanelButtonCommand", "frame.element": "tbutton",
+                            "interior.element": "tbutton"},
+        "ToolbarButton": {"inherits": "PanelButtonTool", "frame.element": "tbutton", "interior.element": "tbutton"},
+        "Dock": {"inherits": "PanelButtonCommand", "frame": "false", "interior": "false"},
+        "DockTitle": {"inherits": "PanelButtonCommand", "frame": "false", "interior": "false",
+                      "text.normal.color": c["text.secondary"], "text.focus.color": c["text.secondary"]},
+        "IndicatorSpinBox": {"inherits": "PanelButtonCommand", "frame": "false", "interior": "false",
+                             "frame.element": "spin", "interior.element": "spin", "indicator.element": "arrow",
+                             "indicator.size": 16},
+        "RadioButton": {"inherits": "PanelButtonCommand", "frame": "false", "interior.element": "radio",
+                        "text.margin.left": 8, "text.margin.right": 2, "min_height": 20},
+        "CheckBox": {"inherits": "PanelButtonCommand", "frame": "false", "interior.element": "checkbox",
+                     "text.margin.left": 8, "text.margin.right": 2, "min_height": 20},
+        "Focus": {"inherits": "PanelButtonCommand", "frame": "true", "frame.element": "focus", "interior": "false",
+                  **{f"frame.{side}": 2 for side in ("top", "bottom", "left", "right")}},
+        "GenericFrame": {"inherits": "PanelButtonCommand", "frame": "false", "interior": "false",
+                         "frame.element": "common", "interior.element": "common",
+                         **{f"frame.{side}": 2 for side in ("top", "bottom", "left", "right")}},
+        "LineEdit": {"inherits": "PanelButtonCommand", "frame.element": "lineedit", "interior.element": "lineedit",
+                     "focusFrame": "false", "text.margin.left": 4, "text.margin.right": 4, "min_height": 28},
+        "DropDownButton": {"inherits": "PanelButtonCommand", "indicator.element": "arrow-down"},
+        "IndicatorArrow": {"indicator.element": "arrow", "indicator.size": 16},
+        "ToolboxTab": {"inherits": "PanelButtonCommand", "text.normal.color": c["text.secondary"]},
+        "Tab": {"inherits": "PanelButtonCommand", "frame.element": "tab", "interior.element": "tab",
+                "indicator.element": "tab", "focusFrame": "false", "min_height": 26,
+                "text.normal.color": c["text.secondary"], "text.margin.left": 4, "text.margin.right": 4},
+        "TabFrame": {"inherits": "PanelButtonCommand", "frame": "false", "interior": "false",
+                     "frame.element": "tabframe", "interior.element": "tabframe"},
+        "TabBarFrame": {"inherits": "GenericFrame", "frame": "false", "interior": "false"},
+        "TreeExpander": {"inherits": "PanelButtonCommand", "frame": "false", "interior": "false",
+                         "indicator.size": 14},
+        # Column names in 11 tertiary words with no lines between them (R18.10).
+        "HeaderSection": {"inherits": "PanelButtonCommand", "frame.element": "header", "interior.element": "header",
+                          "focusFrame": "false", "min_height": 24, "text.normal.color": c["text.tertiary"],
+                          "text.focus.color": c["text.secondary"], "text.press.color": c["text.primary"],
+                          "text.toggle.color": c["text.secondary"]},
+        "SizeGrip": {"indicator.element": "sizegrip", "frame": "false", "interior": "false"},
+        "Toolbar": {"inherits": "PanelButtonCommand", "frame": "false", "interior": "false",
+                    "indicator.element": "toolbar", "indicator.size": 5, "frame.element": "toolbar",
+                    "interior.element": "toolbar", "text.margin": "false"},
+        "Slider": {"inherits": "PanelButtonCommand", "frame.element": "slider", "interior.element": "slider",
+                   "focusFrame": "false", **{f"frame.{side}": 2 for side in ("top", "bottom", "left", "right")}},
+        "SliderCursor": {"inherits": "PanelButtonCommand", "frame": "false", "interior.element": "slidercursor"},
+        "Progressbar": {"inherits": "PanelButtonCommand", "frame.element": "progress", "interior.element": "progress",
+                        "focusFrame": "false", "text.margin": "false",
+                        **{f"frame.{side}": 3 for side in ("top", "bottom", "left", "right")}},
+        "ProgressbarContents": {"inherits": "PanelButtonCommand", "frame": "true",
+                                "frame.element": "progress-pattern", "interior.element": "progress-pattern",
+                                **{f"frame.{side}": 3 for side in ("top", "bottom", "left", "right")}},
+        "ItemView": {"inherits": "PanelButtonCommand", "frame.element": "itemview", "interior.element": "itemview",
+                     "focusFrame": "false", "min_height": 26, "text.margin.left": 4, "text.margin.right": 4},
+        "Splitter": {"inherits": "PanelButtonCommand", "frame": "false", "interior": "false",
+                     "interior.element": "splitter", "frame.element": "splitter",
+                     "indicator.element": "splitter-grip", "indicator.size": 16},
+        "Scrollbar": {"inherits": "PanelButtonCommand", "indicator.size": 8, "focusFrame": "false"},
+        "ScrollbarSlider": {"inherits": "PanelButtonCommand", "frame.element": "scrollbarslider",
+                            "interior.element": "scrollbarslider", "indicator.element": "grip", "focusFrame": "false",
+                            "frame.top": 3, "frame.bottom": 3, "frame.left": 5, "frame.right": 5},
+        "ScrollbarGroove": {"inherits": "PanelButtonCommand", "frame": "false", "interior": "false",
+                            "interior.element": "scrollbargroove", "frame.element": "scrollbargroove"},
+        "MenuItem": {"inherits": "PanelButtonCommand", "frame": "true", "frame.element": "menuitem",
+                     "interior.element": "menuitem", "indicator.element": "menuitem", "indicator.size": 14,
+                     "focusFrame": "false", "min_height": radii.get("row", 26),
+                     "frame.top": r, "frame.bottom": r, "frame.left": r + 5, "frame.right": r + 5,
+                     "text.margin.left": 2, "text.margin.right": 2, "text.focus.color": c["accent.on"],
+                     "text.press.color": c["accent.on"], "text.toggle.color": c["accent.on"]},
+        "MenuBarItem": {"inherits": "PanelButtonCommand", "frame.element": "menubaritem",
+                        "interior.element": "menubaritem", "focusFrame": "false", "min_height": 26},
+        "MenuBar": {"inherits": "PanelButtonCommand", "frame": "false", "interior": "false"},
+        "TitleBar": {"inherits": "PanelButtonCommand", "frame": "false", "interior.element": "titlebar",
+                     "indicator.element": "mdi", "indicator.size": 16},
+        "ComboBox": {"inherits": "PanelButtonCommand", "indicator.element": "arrow"},
+        "Menu": {"inherits": "PanelButtonCommand", "frame.element": "menu", "interior.element": "menu",
+                 "focusFrame": "false", **{f"frame.{side}": radii["menu"] for side in ("top", "bottom", "left", "right")}},
+        # Groups are a title and space, never a frame (R26.12).
+        "GroupBox": {"inherits": "GenericFrame", "frame": "false", "interior": "false", "frame.element": "group",
+                     "interior.element": "group", "text.margin": "false", "text.normal.color": c["text.secondary"]},
+        "ToolTip": {"inherits": "GenericFrame", "frame": "true", "interior": "true", "frame.element": "tooltip",
+                    "interior.element": "tooltip", "text.margin": "false", **frame},
+        "StatusBar": {"inherits": "GenericFrame", "frame": "false", "interior": "false"},
+        "Window": {"interior": "false"},
+    }
+    if dialogs:
+        sections["Dialog"] = {"interior": "true", "interior.element": "dialog", "frame": "false"}
+    return ini(sections)
+
+
+def editor(out, name, c):
+    """Kate's editing area (KSyntaxHighlighting), in the code colours the desk's own windows use (R18.17)."""
+    styles = {"Normal": "text.primary", "Keyword": "code.flag", "Function": "code.command", "Variable": "text.primary",
+              "ControlFlow": "code.flag", "Operator": "text.secondary", "BuiltIn": "code.flag",
+              "Extension": "code.command", "Preprocessor": "code.flag", "Attribute": "code.command",
+              "Char": "code.value", "SpecialChar": "code.value", "String": "code.value", "VerbatimString": "code.value",
+              "SpecialString": "code.value", "Import": "code.flag", "DataType": "code.command", "DecVal": "code.value",
+              "BaseN": "code.value", "Float": "code.value", "Constant": "code.value", "Comment": "text.tertiary",
+              "Documentation": "text.tertiary", "Annotation": "text.secondary", "CommentVar": "text.secondary",
+              "RegionMarker": "text.tertiary", "Information": "state.ok", "Warning": "state.warn", "Alert": "state.warn",
+              "Error": "state.stop", "Others": "text.primary"}
+    colours = {"BackgroundColor": "surface.window", "BracketMatching": "surface.hover", "CodeFolding": "accent.soft",
+               "CurrentLine": "surface.sidebar", "CurrentLineNumber": "text.secondary", "IconBorder": "surface.window",
+               "IndentationLine": "line.hairline", "LineNumbers": "text.tertiary", "MarkBookmark": "accent.base",
+               "MarkBreakpointActive": "state.stop", "MarkBreakpointReached": "state.warn",
+               "MarkBreakpointDisabled": "text.tertiary", "MarkError": "state.stop", "MarkExecution": "state.ok",
+               "MarkWarning": "state.warn", "ModifiedLines": "state.warn", "ReplaceHighlight": "surface.hover",
+               "SavedLines": "state.ok", "SearchHighlight": "accent.soft", "Separator": "surface.window",
+               "SpellChecking": "state.stop", "TabMarker": "line.hairline", "TemplateBackground": "surface.sidebar",
+               "TemplateFocusedPlaceholder": "accent.soft", "TemplatePlaceholder": "surface.hover",
+               "TemplateReadOnlyPlaceholder": "surface.sidebar", "TextSelection": "accent.soft",
+               "WordWrapMarker": "line.hairline"}
+    theme = {"metadata": {"name": name, "revision": 1, "license": "GPL-3.0-or-later", "author": "Tiger Shell"},
+             "text-styles": {k: {"text-color": c[v], "selected-text-color": c[v]} for k, v in styles.items()},
+             "editor-colors": {k: c[v] for k, v in colours.items()}}
+    write(out / f"{name}.theme", json.dumps(theme, indent=1))
+
+
 def generate(theme, tokens, destination=None, frames=None):
     name = "Tiger" + theme["name"]
     out = destination or HERE / "out" / theme["id"]
@@ -378,6 +781,9 @@ def generate(theme, tokens, destination=None, frames=None):
     plasma(out, name, colours, scheme(name, kde_rgb), tokens["shape"]["radius"], raw["surface.bar"])
     aurorae((frames or HERE.parent / "plasma/aurorae") / name, name, colours, tokens["shape"])
     konsole(out, name, kde_rgb, tokens["type"]["mono"])
+    shape = tokens["shape"]
+    kvantum(out, name, colours, {**shape["radius"], "row": shape["row"]}, shape["shadow"]["colour"])
+    editor(out, name, colours)
     write(out / "gtk.css", "\n".join(f"@define-color {k} {colours[v]};" for k, v in GTK.items()))
     css = "\n".join(f"  --{key}: {colours[value]};" for key, value in SLATE.items())
     write(out / "slate.css", ":root {\n" + css + "\n}")

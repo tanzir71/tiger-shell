@@ -1,0 +1,164 @@
+{
+ "metadata": {
+  "name": "TigerPadma",
+  "revision": 1,
+  "license": "GPL-3.0-or-later",
+  "author": "Tiger Shell"
+ },
+ "text-styles": {
+  "Normal": {
+   "text-color": "#101a21",
+   "selected-text-color": "#101a21"
+  },
+  "Keyword": {
+   "text-color": "#6a4bb0",
+   "selected-text-color": "#6a4bb0"
+  },
+  "Function": {
+   "text-color": "#0f6e86",
+   "selected-text-color": "#0f6e86"
+  },
+  "Variable": {
+   "text-color": "#101a21",
+   "selected-text-color": "#101a21"
+  },
+  "ControlFlow": {
+   "text-color": "#6a4bb0",
+   "selected-text-color": "#6a4bb0"
+  },
+  "Operator": {
+   "text-color": "#4c5c68",
+   "selected-text-color": "#4c5c68"
+  },
+  "BuiltIn": {
+   "text-color": "#6a4bb0",
+   "selected-text-color": "#6a4bb0"
+  },
+  "Extension": {
+   "text-color": "#0f6e86",
+   "selected-text-color": "#0f6e86"
+  },
+  "Preprocessor": {
+   "text-color": "#6a4bb0",
+   "selected-text-color": "#6a4bb0"
+  },
+  "Attribute": {
+   "text-color": "#0f6e86",
+   "selected-text-color": "#0f6e86"
+  },
+  "Char": {
+   "text-color": "#166e4c",
+   "selected-text-color": "#166e4c"
+  },
+  "SpecialChar": {
+   "text-color": "#166e4c",
+   "selected-text-color": "#166e4c"
+  },
+  "String": {
+   "text-color": "#166e4c",
+   "selected-text-color": "#166e4c"
+  },
+  "VerbatimString": {
+   "text-color": "#166e4c",
+   "selected-text-color": "#166e4c"
+  },
+  "SpecialString": {
+   "text-color": "#166e4c",
+   "selected-text-color": "#166e4c"
+  },
+  "Import": {
+   "text-color": "#6a4bb0",
+   "selected-text-color": "#6a4bb0"
+  },
+  "DataType": {
+   "text-color": "#0f6e86",
+   "selected-text-color": "#0f6e86"
+  },
+  "DecVal": {
+   "text-color": "#166e4c",
+   "selected-text-color": "#166e4c"
+  },
+  "BaseN": {
+   "text-color": "#166e4c",
+   "selected-text-color": "#166e4c"
+  },
+  "Float": {
+   "text-color": "#166e4c",
+   "selected-text-color": "#166e4c"
+  },
+  "Constant": {
+   "text-color": "#166e4c",
+   "selected-text-color": "#166e4c"
+  },
+  "Comment": {
+   "text-color": "#566570",
+   "selected-text-color": "#566570"
+  },
+  "Documentation": {
+   "text-color": "#566570",
+   "selected-text-color": "#566570"
+  },
+  "Annotation": {
+   "text-color": "#4c5c68",
+   "selected-text-color": "#4c5c68"
+  },
+  "CommentVar": {
+   "text-color": "#4c5c68",
+   "selected-text-color": "#4c5c68"
+  },
+  "RegionMarker": {
+   "text-color": "#566570",
+   "selected-text-color": "#566570"
+  },
+  "Information": {
+   "text-color": "#166e4c",
+   "selected-text-color": "#166e4c"
+  },
+  "Warning": {
+   "text-color": "#8f5d05",
+   "selected-text-color": "#8f5d05"
+  },
+  "Alert": {
+   "text-color": "#8f5d05",
+   "selected-text-color": "#8f5d05"
+  },
+  "Error": {
+   "text-color": "#b93b32",
+   "selected-text-color": "#b93b32"
+  },
+  "Others": {
+   "text-color": "#101a21",
+   "selected-text-color": "#101a21"
+  }
+ },
+ "editor-colors": {
+  "BackgroundColor": "#ffffff",
+  "BracketMatching": "#f0f1f1",
+  "CodeFolding": "#e0ecef",
+  "CurrentLine": "#f3f6f7",
+  "CurrentLineNumber": "#4c5c68",
+  "IconBorder": "#ffffff",
+  "IndentationLine": "#e9eaeb",
+  "LineNumbers": "#566570",
+  "MarkBookmark": "#0f6e86",
+  "MarkBreakpointActive": "#b93b32",
+  "MarkBreakpointReached": "#8f5d05",
+  "MarkBreakpointDisabled": "#566570",
+  "MarkError": "#b93b32",
+  "MarkExecution": "#166e4c",
+  "MarkWarning": "#8f5d05",
+  "ModifiedLines": "#8f5d05",
+  "ReplaceHighlight": "#f0f1f1",
+  "SavedLines": "#166e4c",
+  "SearchHighlight": "#e0ecef",
+  "Separator": "#ffffff",
+  "SpellChecking": "#b93b32",
+  "TabMarker": "#e9eaeb",
+  "TemplateBackground": "#f3f6f7",
+  "TemplateFocusedPlaceholder": "#e0ecef",
+  "TemplatePlaceholder": "#f0f1f1",
+  "TemplateReadOnlyPlaceholder": "#f3f6f7",
+  "TextSelection": "#e0ecef",
+  "WordWrapMarker": "#e9eaeb"
+ }
+}

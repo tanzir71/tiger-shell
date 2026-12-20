@@ -7,7 +7,8 @@ from . import paths, settings
 from .controls import ControlError
 from .run import run
 
-FILES = ("kdeglobals", "kwinrc", "konsolerc", "kscreenlockerrc", "plasmarc")
+KVANTUM = "Kvantum/kvantum.kvconfig"
+FILES = ("kdeglobals", "kwinrc", "konsolerc", "kscreenlockerrc", "plasmarc", KVANTUM, "katerc")
 _GTK = ("gtk-3.0", "gtk-4.0")
 _IMPORT = '@import url("tiger-shell.css");'
 _IMAGE = "org.kde.image"
@@ -17,7 +18,8 @@ _ESCAPES = {"s": " ", "t": "\t", "n": "\n", "r": "\r", "\\": "\\"}
 _OURS = re.compile(r"Tiger(Shell|Monsoon|Padma|Jonaki|Neel|Local[0-9a-f]{16})|/tigershell/|^Geist( Mono)?,")
 _DECORATION = ("kwinrc", ("org.kde.kdecoration2",))
 _LABELS = {"kdeglobals": "colours, icons and text size", "kwinrc": "window frames", "konsolerc": "terminal profile",
-           "kscreenlockerrc": "lock screen picture", "plasmarc": "Plasma style", "wallpaper": "wallpaper",
+           "kscreenlockerrc": "lock screen picture", "plasmarc": "Plasma style", KVANTUM: "widget theme",
+           "katerc": "text editor", "wallpaper": "wallpaper",
            "gtk-3.0": "GTK 3 colours", "gtk-4.0": "GTK 4 colours"}
 _READ = """print(JSON.stringify(desktops().map(function (d) {
     d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
@@ -174,9 +176,12 @@ def remember(before):
         _file().unlink(missing_ok=True)
 
 
-def tell_apps(icons=True, fonts=True):
-    """Running apps switch icons and fonts only when told, as Plasma's own settings do. Otherwise at next login."""
+def tell_apps(icons=True, fonts=True, style=False):
+    """Running apps switch icons, fonts and widget theme only when told, as Plasma's own settings do.
+    Otherwise at next login. Told the style changed, they load it again, and Kvantum its theme."""
     signals = []
+    if style:
+        signals.append(("/KGlobalSettings", "org.kde.KGlobalSettings.notifyChange", "2", "0"))
     if icons:
         signals += [("/KGlobalSettings", "org.kde.KGlobalSettings.notifyChange", "4", "0"),
                     ("/KIconLoader", "org.kde.KIconLoader.iconChanged", "0")]
@@ -247,7 +252,7 @@ def restore():
             failed.add(version)
             gtk[version] = how
     run(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
-    tell_apps()
+    tell_apps(style=True)
     if kept or wallpaper or gtk:
         settings.write_private(_file(), json.dumps({"keys": kept, "wallpaper": wallpaper, "gtk": gtk}, indent=1)
                                + "\n")
@@ -264,7 +269,7 @@ def defaults():
     if not result.ok:
         raise ControlError(result.message, 1)
     # Plasma is already running at first login. Without this the dock keeps the old icons until the next login.
-    tell_apps()
+    tell_apps(style=True)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T12:55Z",
+ "updated": "2026-12-20T12:58Z",
  "milestones": [
   {
    "id": "M0",
@@ -1007,11 +1007,11 @@
      "summary": "Files, Terminal and Kate draw buttons and lists the way the desk does.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
+     "status": "doing",
      "note": "",
-     "started": "",
+     "started": "2026-12-20T12:58Z",
      "finished": "",
-     "by": ""
+     "by": "claude"
     },
     {
      "id": "M10-06",

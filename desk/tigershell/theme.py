@@ -113,11 +113,12 @@ def _install_custom(theme):
         if not build.generate(spec, tokens, out, frames):
             raise ControlError("Some text has too little contrast. Adjust theme.json to reach 4.5:1.")
         for root, dest in ((out, theme.folder), (out / "plasma", target / "plasma/desktoptheme"),
-                           (frames, target / "aurorae/themes")):
+                           (frames, target / "aurorae/themes"), (out / "kvantum", paths.CONFIG.parent / "Kvantum")):
             for file in root.rglob("*"):
                 if file.is_file():
                     settings.write_private(dest / file.relative_to(root), file.read_bytes())
-        for ext, dest in (("colors", "color-schemes"), ("colorscheme", "konsole"), ("profile", "konsole")):
+        for ext, dest in (("colors", "color-schemes"), ("colorscheme", "konsole"), ("profile", "konsole"),
+                          ("theme", "org.kde.syntax-highlighting/themes")):
             filename = f"{theme.name}.{ext}"
             settings.write_private(target / dest / filename, (out / filename).read_bytes())
 
@@ -271,7 +272,16 @@ def _apply(action, choice, login):
                 step("Window buttons", _config, "kwinrc", ["org.kde.kdecoration2"], key, value)
             icons = "TigerShell-Light" if theme.light else "TigerShell"
             step("Icons", _config, "kdeglobals", ["Icons"], "Theme", icons)
-            step("Icons", appearance.tell_apps, fonts=False)
+            # Kvantum draws every Qt program's buttons, lists and menus from the theme's own SVG.
+            step("App widgets", _config, "kdeglobals", ["KDE"], "widgetStyle", "kvantum")
+            step("App widgets", _config, appearance.KVANTUM, ["General"], "theme", name)
+            for other in {item.name for item in available.values()} - {name}:
+                step("App widgets", run, ["kwriteconfig6", "--file", appearance.KVANTUM, "--group", "Applications",
+                                          "--key", other + build.SIDE, "--delete"])
+            step("App widgets", _config, appearance.KVANTUM, ["Applications"], name + build.SIDE, build.SIDE_APPS)
+            step("Icons", appearance.tell_apps, fonts=False, style=True)
+            for key, value in (("Auto Color Theme Selection", "false"), ("Color Theme", name)):
+                step("Text editor", _config, "katerc", ["KTextEditor Renderer"], key, value)
             step("Window manager", run, ["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
             step("New terminals", _config, "konsolerc", ["Desktop Entry"], "DefaultProfile", name + ".profile")
             step("Open terminals", _terminals, name)

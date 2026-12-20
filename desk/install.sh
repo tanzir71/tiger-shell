@@ -50,7 +50,7 @@ apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-t
     network-manager iw bluez wireplumber pipewire-bin brightnessctl upower qml6-module-qtqml-models \
     kde-spectacle tesseract-ocr tesseract-ocr-eng tesseract-ocr-ben xdg-utils xdg-user-dirs \
     tealdeer man-db iproute2 kdeconnect libglib2.0-bin sound-theme-freedesktop ieee-data avahi-daemon arp-scan \
-    cryptsetup-bin fdisk util-linux e2fsprogs udev fcitx5 fcitx5-m17n m17n-db
+    cryptsetup-bin fdisk util-linux e2fsprogs udev fcitx5 fcitx5-m17n m17n-db qt-style-kvantum
 
 install -d "$lib" "$share" "$units"
 /usr/bin/python3 -I fetch_tldr.py "$share/tldr"
@@ -70,6 +70,8 @@ for theme in themes/out/*; do
     install -D -m 0644 "$theme"/*.colors -t /usr/share/color-schemes
     install -D -m 0644 "$theme"/*.colorscheme "$theme"/*.profile -t /usr/share/konsole
     copy_tree "$theme/plasma" /usr/share/plasma/desktoptheme
+    copy_tree "$theme/kvantum" /usr/share/Kvantum
+    install -D -m 0644 "$theme"/*.theme -t /usr/share/org.kde.syntax-highlighting/themes
 done
 for folder in registry themes wallpapers fonts plasma shell; do copy_tree "$folder" "$share/$folder"; done
 copy_tree icons/ui "$share/icons/ui"

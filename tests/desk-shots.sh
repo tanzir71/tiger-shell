@@ -34,6 +34,9 @@ if (( EUID == 0 )); then
         install -Dm0644 "$theme"/*.colors -t /usr/share/color-schemes
         install -Dm0644 "$theme"/*.colorscheme "$theme"/*.profile -t /usr/share/konsole
         cp -r "$theme"/plasma/* /usr/share/plasma/desktoptheme/
+        mkdir -p /usr/share/Kvantum
+        cp -r "$theme"/kvantum/* /usr/share/Kvantum/
+        install -Dm0644 "$theme"/*.theme -t /usr/share/org.kde.syntax-highlighting/themes
     done
     cp -r icons/TigerShell* /usr/share/icons/
     install -Dm0644 ../docs/assets/brand/tiger-shell.svg /usr/share/icons/hicolor/scalable/apps/tiger-shell.svg
@@ -161,6 +164,40 @@ screen.crop((left, top, left + 600, top + 900)).save(f"/out/{name}.png")
 print(f"{name}: the click is at {x - left},{y - top} in it. A menu opens there: compare.py {name} OUT/{name}.png --at {x - left + 1},{y - top + 1}")' "$1" "$2" "$3" || echo "crop failed $1"
         fi
         echo "grabbed $1"
+    }
+    function place {  # resourceClass x y width height: put that window there, in front
+        printf '%s\n' 'workspace.windowList().forEach(function (w) {' \
+            "  if (w.resourceClass == \"$1\") { w.frameGeometry = {x: $2, y: $3, width: $4, height: $5}; workspace.activeWindow = w; }" \
+            '});' > /tmp/place.js
+        local id
+        id=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript /tmp/place.js "place$RANDOM") || true
+        qdbus6 org.kde.KWin "/Scripting/Script$id" org.kde.kwin.Script.run >/dev/null 2>&1 || true
+        sleep 1.5
+    }
+    function framed {  # id caption x y width height: grab, then cut the screen so the window whose caption starts
+        # with that text sits where the picture has it: x,y into a picture width by height
+        grab "$1"
+        printf '%s\n' 'workspace.windowList().forEach(function (w) {' \
+            "  if (w.caption.indexOf(\"$2\") === 0) print(\"FRAME $1\", w.frameGeometry.x, w.frameGeometry.y);" \
+            '});' > /tmp/frame.js
+        local id
+        id=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript /tmp/frame.js "frame$RANDOM") || true
+        qdbus6 org.kde.KWin "/Scripting/Script$id" org.kde.kwin.Script.run >/dev/null 2>&1 || true
+        sleep .8
+        local at
+        at=$(grep -a "FRAME $1 " /tmp/kwin.log | tail -1 | sed "s/.*FRAME $1 //")
+        if [[ -z $at ]]; then
+            echo "no window called $2 for $1"
+            return 0
+        fi
+        python3 -c 'import sys
+from PIL import Image
+name, fx, fy, x, y, w, h = sys.argv[1], *map(float, sys.argv[2:])
+screen = Image.open(f"/out/{name}.png")
+screen.save(f"/out/{name}-screen.png")
+left, top = round(fx - x), round(fy - y)
+screen.crop((left, top, left + int(w), top + int(h))).save(f"/out/{name}.png")
+print(f"{name}: the window is at {fx:g},{fy:g} on the screen")' "$1" $at "$3" "$4" "$5" "$6" || echo "crop failed $1"
     }
     function state { python3 -Es -c 'import asyncio, json, sys
 from tigershell.cli import Request, invoke
@@ -331,7 +368,7 @@ if [[ ${TEST_THEME:-} ]]; then
     kwriteconfig6 --file konsolerc --group 'Desktop Entry' --key DefaultProfile Mine.profile
     /usr/bin/desk setup --undo || echo undo-failed
     echo "Wallpaper restored: $(qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$wall")"
-    for f in kdeglobals kwinrc plasmarc konsolerc kscreenlockerrc gtk-3.0/gtk.css gtk-4.0/gtk.css; do
+    for f in kdeglobals kwinrc plasmarc konsolerc kscreenlockerrc Kvantum/kvantum.kvconfig katerc gtk-3.0/gtk.css gtk-4.0/gtk.css; do
         echo "=== $f"
         diff -u "start/$f" ".config/$f" 2>&1 | grep -E '^[-+][a-zA-Z@\\[]|^diff|No such' | head -20 || true
     done

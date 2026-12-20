@@ -59,6 +59,8 @@ for theme in themes/out/*; do
     install -Dm0644 "$theme"/*.colors -t "$look/usr/share/color-schemes"
     install -Dm0644 "$theme"/*.colorscheme "$theme"/*.profile -t "$look/usr/share/konsole"
     tree "$theme/plasma" "$look/usr/share/plasma/desktoptheme"
+    tree "$theme/kvantum" "$look/usr/share/Kvantum"
+    install -Dm0644 "$theme"/*.theme -t "$look/usr/share/org.kde.syntax-highlighting/themes"
 done
 tree icons/ui "$look$share/icons/ui"
 install -m0644 icons/*.png -t "$look$share/icons"

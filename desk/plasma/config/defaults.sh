@@ -9,6 +9,22 @@ write() {
 write kdeglobals KDE AnimationDurationFactor 0
 write kdeglobals KDE SingleClick false
 write kdeglobals Icons Theme TigerShell
+# Every Qt program's buttons, lists and menus, drawn by Kvantum from the theme's own SVG.
+write kdeglobals KDE widgetStyle kvantum
+write Kvantum/kvantum.kvconfig General theme TigerMonsoon
+# Files and Terminal keep surface.sidebar around their views: build.py SIDE_APPS.
+write Kvantum/kvantum.kvconfig Applications TigerMonsoonSide dolphin,konsole
+# Kate as in R18.17: a blank page, 16 px side icons, no address row or mini map, the theme's code colours,
+# and only the line and the language at the foot.
+write katerc General 'Show welcome view for new window' false
+write katerc General 'Icon size for left and right sidebar buttons' 16
+write katerc General 'Show Url Nav Bar' false
+write katerc 'KTextEditor Renderer' 'Auto Color Theme Selection' false
+write katerc 'KTextEditor Renderer' 'Color Theme' TigerMonsoon
+for key in 'Scroll Bar MiniMap' 'Show Statusbar Input Mode' 'Show Statusbar Tab Settings' \
+        'Show Statusbar Dictionary' 'Statusbar Line Column Compact Mode'; do
+    write katerc 'KTextEditor View' "$key" false
+done
 # Qt 6 font strings. With only ten fields, Qt reads 400 on the old weight scale as Black.
 for key in font menuFont toolBarFont smallestReadableFont; do
     write kdeglobals General "$key" 'Geist,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
@@ -36,6 +52,9 @@ done
 home=$(dirname "$config")
 kwriteconfig6 --file "$home/.local/state/konsolestaterc" --group MainWindow --key State \
     'AAAA/wAAAAD9AAAAAAAAA+gAAAJYAAAABAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAIAAAAWAG0AYQBpAG4AVABvAG8AbABCAGEAcgAAAAAA/////wAAAAAAAAAAAAAAHABzAGUAcwBzAGkAbwBuAFQAbwBvAGwAYgBhAHIAAAAAEf////8AAAAAAAAAAA=='
+# Kate's has its main toolbar and the one that holds the menu button hidden: the bar shows its menus.
+kwriteconfig6 --file "$home/.local/state/katestaterc" --group MainWindow --key State \
+    'AAAA/wAAAAD9AAAAAAAAAoAAAAGUAAAABAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAMAAAAWAG0AYQBpAG4AVABvAG8AbABCAGEAcgAAAAAA/////wAAAAAAAAAAAAAAGABoAGEAbQBiAHUAcgBnAGUAcgBCAGEAcgAAAAHx/////wAAAAAAAAAAAAAAGgBwAHIAbwBqAGUAYwB0AHAAbAB1AGcAaQBuAAAAAAD/////AAAAAAAAAAA='
 kwriteconfig6 --file "$home/.local/state/dolphinstaterc" --group State --key State \
     'AAAA/wAAAAD9AAAAAwAAAAAAAADEAAAB5/wCAAAAAvsAAAAWAGYAbwBsAGQAZQByAHMARABvAGMAawAAAAAA/////wAAAAAA////+wAAABQAcABsAGEAYwBlAHMARABvAGMAawEAAAAuAAAB5wAAAFMA////AAAAAQAAAAAAAAAA/AIAAAAB+wAAABAAaQBuAGYAbwBEAG8AYwBrAAAAAAD/////AAAAAAD///8AAAADAAAAAAAAAAD8AQAAAAH7AAAAGAB0AGUAcgBtAGkAbgBhAGwARABvAGMAawAAAAAA/////wAAAAAA////AAABhAAAAecAAAAEAAAABAAAAAgAAAAI/AAAAAEAAAACAAAAAQAAABYAbQBhAGkAbgBUAG8AbwBsAEIAYQByAAAAAAD/////AAAAAAAAAAA='
 write konsolerc TabBar TabBarVisibility ShowTabBarWhenNeeded

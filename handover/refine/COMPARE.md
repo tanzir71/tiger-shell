@@ -52,7 +52,7 @@ Everything else is a fix. If it can't be done, `skip` it and say what you tried.
 | R1, R3, R4, R23 | Bar, dock and popups | `STATE_SHOTS="R4"` with steps in `tests/states/R4.sh`, below |
 | R2, R22 | Menus | The same. A menu closes when something else takes the mouse, so grab without moving it |
 | R5, R25 | Notices, Alt Tab, the pill | The same, with the key held down (`xdotool keydown alt key Tab`) while you grab |
-| R18, R26 | Other programs | The same, with the program open in front. How to bring each question up is in M10-06 |
+| R18, R26 | Other programs | The same, with the program open in front: `tests/states/R26.sh`. `framed R26.7 "Close Document" 18 51 420 270` cuts the screen so that window sits where the picture has it. How to bring each question up is in M10-06 |
 | R17.1 to R17.5 | Start menu, passphrase, starting | `tests/start-menu-shot.sh`, in QEMU |
 | R17.6 to R17.15 | Signing in, lock screen | `tests/desk-shots.sh` takes both |
 | R21 | The phone | An emulator, `adb exec-out screencap -p` |

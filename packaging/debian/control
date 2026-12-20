@@ -44,7 +44,7 @@ Description: Tiger Shell service, windows, Plasma panels and local manual
 Package: tiger-shell-look
 Architecture: any
 Depends: ${misc:Depends}, ${shlibs:Depends}, python3-pil, python3-pyside6.qtsvg,
- fonts-noto-core, kwin-style-aurorae, sddm, plymouth, plymouth-label, plymouth-themes
+ fonts-noto-core, kwin-style-aurorae, qt-style-kvantum, sddm, plymouth, plymouth-label, plymouth-themes
 Description: Colours, type, wallpapers and login artwork for Tiger Shell
  Includes the four desktop themes and the local wallpaper renderer.
 

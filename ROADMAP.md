@@ -151,7 +151,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-02 Shared parts, drop-down lists and the question window | Built | One shape everywhere for buttons, switches, ticks, sliders, fields, rows, tips, scroll bars and key caps. New drop-down lists that filter and say why a choice is grey, one question window that stays over its own window, one look for empty lists, waits and a stopped desk service, and keys that say Super instead of Meta. |
 | M10-03 Menus | Planned |  |
 | M10-04 The X-ray panel | Planned |  |
-| M10-05 One widget theme for every program's windows | Planned |  |
+| M10-05 One widget theme for every program's windows | Building now |  |
 | M10-06 What Files, Plasma and other programs ask | Planned |  |
 | M10-07 Commands for every tool | Planned |  |
 | M10-08 Find a tool | Planned |  |
