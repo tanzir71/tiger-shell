@@ -9449,13 +9449,16 @@
    "title": "Toolbox, a tool chosen",
    "sheet": "Small screens and large text: 1280 by 720, text at 150%",
    "note": "The sidebar is behind Menu. Today that button says Jobs, though Learn and Find are in it too.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "150% on 1280 by 720 keeps Menu, results and detail together. The recovery query has three real results and a file picker in place of the reference command, so 8 of 24 colour points agree. Bar contents reflect the session.",
    "by": "codex",
-   "at": "2026-12-20T16:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T16:06Z",
+   "compared": "2026-12-20T16:05Z",
+   "points": [
+    8,
+    24
+   ],
+   "ours": "tests/parity/refine/R20/R20.4.jpg",
    "picture": "handover/design/refine/R20/R20.4.jpg",
    "numbers": "handover/design/refine/R20-small-screens.txt",
    "size": [
@@ -9479,9 +9482,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T16:05Z",
+   "points": [
+    7,
+    8
+   ],
+   "ours": "tests/parity/refine/R20/R20.5.jpg",
    "picture": "handover/design/refine/R20/R20.5.jpg",
    "numbers": "handover/design/refine/R20-small-screens.txt",
    "size": [
@@ -11196,9 +11202,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T16:05Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R24/R24.22.jpg",
    "picture": "handover/design/refine/R24/R24.22.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
@@ -11222,9 +11231,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T16:05Z",
+   "points": [
+    5,
+    6
+   ],
+   "ours": "tests/parity/refine/R24/R24.23.jpg",
    "picture": "handover/design/refine/R24/R24.23.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
@@ -11248,9 +11260,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T16:05Z",
+   "points": [
+    10,
+    12
+   ],
+   "ours": "tests/parity/refine/R24/R24.24.jpg",
    "picture": "handover/design/refine/R24/R24.24.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
@@ -11274,9 +11289,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T16:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T16:05Z",
+   "points": [
+    10,
+    12
+   ],
+   "ours": "tests/parity/refine/R24/R24.25.jpg",
    "picture": "handover/design/refine/R24/R24.25.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
