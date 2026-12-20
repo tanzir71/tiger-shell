@@ -13538,10 +13538,10 @@
    "title": "The first tile you press",
    "sheet": "Shortcut: When it can’t",
    "note": "Asked once, by the panel itself. Until then the panel only shows keys.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The inline question and description sit above three dim tiles with Not now and Allow on the right. Seven colours pass. Not now uses the installed surface.hover token, darker than the picture sample.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:32Z",
    "points": [
     7,
