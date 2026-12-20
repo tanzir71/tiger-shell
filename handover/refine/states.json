@@ -14014,10 +14014,10 @@
    "have": "Cards say what they change, not how to take it back",
    "where": "every recipe, 02-CONTRACTS.md Recipe cards",
    "prove": "check finds an undo in all 24",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The installed registry check loaded 24 cards, found a nonempty undo sentence for every card, and verified group and reading order. 115 tests passed.",
    "by": "codex",
-   "at": "2026-12-20T16:09Z"
+   "at": "2026-12-20T16:10Z"
   },
   {
    "id": "F17",
