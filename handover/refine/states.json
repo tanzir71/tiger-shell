@@ -10945,10 +10945,10 @@
    "title": "Adding headphones",
    "sheet": "What the bar opens: Battery, Bluetooth, sound",
    "note": "Replaces Plasma’s wizard. Starts looking at once.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Simulated nearby devices on the live Plasma bar. Same title, two rows, icons, Add buttons and tip, all four colours. Plasma rounds the top padding by a pixel and software text edges differ.",
    "by": "codex",
-   "at": "2026-12-20T21:22Z",
+   "at": "2026-12-20T21:23Z",
    "compared": "2026-12-20T21:23Z",
    "points": [
     4,
