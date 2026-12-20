@@ -2,11 +2,11 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**2 of 569 finished.** 564 to do, 3 built, not checked, 2 checked, 0 left out.
+**3 of 569 finished.** 564 to do, 2 built, not checked, 3 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
-| M10-02 Shared parts, drop-down lists and the question window | 2 of 27 | R19.2-4 | R19.6-12, R22.9-12, R27.1-8, R27.21-23 |
+| M10-02 Shared parts, drop-down lists and the question window | 3 of 27 | R19.3-4 | R19.6-12, R22.9-12, R27.1-8, R27.21-23 |
 | M10-03 Menus | 0 of 26 | - | R2.1-7, R2.14-17, R22.1-8, R22.13-19 |
 | M10-04 The X-ray panel | 0 of 7 | - | R2.8-13, R2.18 |
 | M10-05 One widget theme for every program's windows | 0 of 6 | - | R18.17, R26.7, R26.12, R26.20-22 |
@@ -60,5 +60,6 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R19.2 Padma** (2026-12-20, unnamed): Padma. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. The points that disagree sit on letters or JPEG edges in the picture (#ffcccb is the red of Delete, #dcfeff ringing beside Change), not on fills. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once.
 - **R19.1 Monsoon** (2026-12-20, unnamed): Monsoon. Same rows, words, fills, corners and focus marks in all six columns, also the darker pressed and dimmed waiting switch. Hover and Focus come from the parts' preview property, since the pointer and keyboard can't be on nine parts at once. Letters sit up to 1 px apart, and the gallery's corners show the wallpaper, not the sheet.
 - **R19.5 Fields** (2026-12-20, unnamed): Same fields, captions, fills, selection, search icon and clear, Bangla in Noto Sans Bengali; Off has the fainter fill and words as drawn. The picture shows a cursor in three fields at once: only the focused one can, so ours has it in Typing alone. The amber line is the message under the field, which the field leaves to its window.
