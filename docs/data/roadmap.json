@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T18:07Z",
+ "updated": "2026-12-20T18:24Z",
  "milestones": [
   {
    "id": "M0",
@@ -1194,8 +1194,8 @@
      "summary": "What you used last, what to try, and signs that narrow the search.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "blocked",
+     "note": "Launcher and five prefix modes tested. The loop resolves all 60 configured intents and ten Bangla variants. F36 still lacks the specific hidden-page discovery retargeting. Operational scanner actions, direct clipboard send and earbud checks not claimed.",
      "started": "2026-12-20T18:07Z",
      "finished": "",
      "by": "codex"
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T18:24Z",
+   "id": "M11-04",
+   "state": "blocked",
+   "text": "Launcher and five prefix modes tested. The loop resolves all 60 configured intents and ten Bangla variants. F36 still lacks the specific hidden-page discovery retargeting. Operational scanner actions, direct clipboard send and earbud checks not claimed.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T18:07Z",
    "id": "M11-03",
@@ -2228,13 +2235,6 @@
    "id": "M7-01",
    "state": "done",
    "text": "Use one KDE Connect pairing over Wi-Fi and Bluetooth and remember your main phone when it goes offline",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T16:27Z",
-   "id": "M6-05",
-   "state": "done",
-   "text": "Save your desk in one readable loadout, review each change in Appearance or Terminal and undo the whole set together",
    "by": "codex"
   }
  ]
