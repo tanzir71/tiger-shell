@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**144 of 569 finished.** 396 to do, 29 built, not checked, 137 checked, 7 left out.
+**145 of 569 finished.** 396 to do, 28 built, not checked, 138 checked, 7 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-14 The learning path, with real tools | 1 of 9 | - | R7.13, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
-| M11-01 Shortcut presses the keys | 15 of 23 | R28.5, R28.17-19, R28.27-28, F26, F27 | - |
+| M11-01 Shortcut presses the keys | 16 of 23 | R28.5, R28.18-19, R28.27-28, F26, F27 | - |
 | M11-02 Shortcut's own window | 0 of 11 | - | R28.20-26, F28, F29, F30, F31 |
 | M11-03 The full sheet, with every command | 0 of 14 | - | R9.1-11, F32, F33, F34 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
@@ -84,6 +84,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.14 The first tile you press** (2026-12-20, codex): The inline question and description sit above three dim tiles with Not now and Allow on the right. Seven colours pass. Not now uses the installed surface.hover token, darker than the picture sample.
 - **R28.15 The app went away** (2026-12-20, codex): Same warning, two lines, Show Files and muted tiles in one row. Seven colours pass. Window grab omits the desktop.
 - **R28.16 A password window is in front** (2026-12-20, codex): Same lock, warning text and dimmed keys without an Allow action. All six colours pass, no wallpaper in the isolated capture.
+- **R28.17 On a tile** (2026-12-20, codex): Same four actions and separator in the menu at the pointer. Live panel behind, with slightly different software text edges.
 - **R27.9 Something is not finished** (2026-12-20, codex): Three 40 px rows and all actions align. Qt rounds labels by a pixel and the layer capture omits wallpaper. Tested real copy locks and simulated capture and transfer updates.
 - **R27.10 An app will not close** (2026-12-20, codex): The file name and three choices align. A real Kate edit was detected and KWin switched to a chosen window. Uses title, modal and response changes, so silent vetoes without a window are not named. Tested the 60 second expiry with a fake clock.
 - **R27.11 Waiting, then leaving** (2026-12-20, codex): The 84% fill, Stay button and header line up. The layer grab has a plain background. Tests rechecked new work, cancellation and one deferred logout using a mock.
@@ -109,4 +110,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R8.10 The network changed while this was open** (2026-12-20, codex): Six of six colour samples agree. Amber warning names both connections and clears the old preview. Review connection checks the current one without automatically reconnecting to the prior network.
 - **R20.6 A recipe** (2026-12-20, codex): At 150% the file, command, parts, undo and footer actions all fit. Seven of eleven colour points agree. The path expands to an absolute value and the extra Recipes back link keeps the list accessible.
 - **R24.4 The recipes, as a list** (2026-12-20, codex): Nine of ten colour points match, with the shared sidebar, recipe search, filters and full-width rows. The actual 24 cards are in registry order with an extra filter for Practice. Checked search and opening a result.
-- **F7 Watch my own traffic** (2026-12-20, codex): In a network-isolated container the saved preview captured exactly 200 packets while a local test page loaded, contained the loopback server port and exited. The service ignored a caller address and invalidated the old preview on lease change.

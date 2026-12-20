@@ -13625,10 +13625,10 @@
    "title": "On a tile",
    "sheet": "Shortcut: Right-click",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same four actions and separator in the menu at the pointer. Live panel behind, with slightly different software text edges.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:31Z",
    "points": [
     1,
