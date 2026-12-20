@@ -14473,10 +14473,10 @@
    "have": "An empty sheet",
    "where": "areas/cheats.py state",
    "prove": "type a tool with no tldr page",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Typed exifprobe by itself in a real Konsole session on the offline desktop. The page was absent. Shortcut showed the reviewed file example and both explanations without running it. Full manual was unavailable for that uninstalled program.",
    "by": "codex",
-   "at": "2026-12-20T18:06Z"
+   "at": "2026-12-20T18:07Z"
   },
   {
    "id": "F35",
