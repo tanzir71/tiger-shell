@@ -8943,13 +8943,16 @@
    "title": "Browser, and GTK apps",
    "sheet": "Windows and other people’s apps: Apps that are not ours",
    "note": "Tab strip in surface.sidebar, address field in surface.raised. It keeps our title bar.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared 6/7. The real Firefox ESR policy and GTK colours give a matching title and tab strip in Monsoon and Padma. ESR tokens-platform.css mixes its own toolbar and field colour. Monsoon address measures #25292e instead of #1c2733. No profile overrides.",
    "by": "codex",
    "at": "2026-12-20T18:53Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:53Z",
+   "points": [
+    6,
+    7
+   ],
+   "ours": "tests/parity/refine/R18/R18.18.jpg",
    "picture": "handover/design/refine/R18/R18.18.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
@@ -8973,9 +8976,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:53Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:53Z",
+   "points": [
+    4,
+    7
+   ],
+   "ours": "tests/parity/refine/R18/R18.19.jpg",
    "picture": "handover/design/refine/R18/R18.19.jpg",
    "numbers": "handover/design/refine/R18-windows-and-other-apps.txt",
    "size": [
