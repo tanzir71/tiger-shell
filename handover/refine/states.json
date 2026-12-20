@@ -3331,11 +3331,11 @@
    "title": "Remove a file",
    "sheet": "Notices and questions: Small questions stay in the row, not in a window",
    "note": "The row becomes the question. Escape brings the row back.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same 412 by 68 frame, 392 by 48 row, trash icon, question, Move then Keep with red and normal ink. Two colour samples land on letters, whose software edges differ.",
    "by": "codex",
    "at": "2026-12-20T21:30Z",
-   "compared": "2026-12-20T21:29Z",
+   "compared": "2026-12-20T21:30Z",
    "points": [
     2,
     4
@@ -3364,9 +3364,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T21:30Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T21:30Z",
+   "points": [
+    2,
+    4
+   ],
+   "ours": "tests/parity/refine/R5/R5.19.jpg",
    "picture": "handover/design/refine/R5/R5.19.jpg",
    "numbers": "handover/design/refine/R5-notices-and-questions.txt",
    "size": [
@@ -3390,9 +3393,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T21:30Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T21:30Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R5/R5.20.jpg",
    "picture": "handover/design/refine/R5/R5.20.jpg",
    "numbers": "handover/design/refine/R5-notices-and-questions.txt",
    "size": [
