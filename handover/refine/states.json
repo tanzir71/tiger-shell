@@ -4716,10 +4716,10 @@
    "title": "With the dock under it",
    "sheet": "Shortcut, the full sheet: The handle, and Padma",
    "note": "The sheet opens above the dock, 8 px away. If there is no room it covers the dock.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The bottom of the full sheet is eight pixels above the dock. It shows the real footer and the wider desk list. Running app indicators depend on the session.",
    "by": "codex",
-   "at": "2026-12-20T18:06Z",
+   "at": "2026-12-20T18:07Z",
    "compared": "2026-12-20T18:06Z",
    "points": [
     2,
