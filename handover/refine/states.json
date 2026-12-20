@@ -10626,10 +10626,10 @@
    "title": "Nothing missed, and quiet",
    "sheet": "What the bar opens: The clock",
    "note": "Quiet says when it ends. Pressing the line offers 1 hour, until morning, until I turn it off.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The empty message, crossed bell, switch and an hour from the live clock agree. Checked Inhibited over D-Bus, next morning was 08:00, indefinite stayed on until cleared. The selected day follows the date.",
    "by": "codex",
-   "at": "2026-12-20T20:49Z",
+   "at": "2026-12-20T20:51Z",
    "compared": "2026-12-20T20:50Z",
    "points": [
     5,
