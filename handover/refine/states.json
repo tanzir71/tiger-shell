@@ -12324,10 +12324,10 @@
    "title": "Dragged to a corner",
    "sheet": "Switching, keys and screens: A second screen, and placing a window",
    "note": "A quarter. The top edge fills the screen.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Top-right drag preview covers a quarter. Same KWin outline at reference size gives 308 by 105 with 10 inset. Live Konsole supplies its caption and cursor under the tint.",
    "by": "codex",
-   "at": "2026-12-20T22:09Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:11Z",
    "points": [
     2,
