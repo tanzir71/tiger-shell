@@ -34,6 +34,9 @@ if [[ -L $session || ( -e $session && ! -f $lib/.checkout-install ) ]] ||
 fi
 if [[ ! -f $lib/.checkout-install ]]; then
     for target in "$lib" "$share" /usr/bin/desk /usr/share/zsh/vendor-completions/_desk /etc/zsh/zshrc.d/tiger.zsh \
+                  /usr/share/kwin/tabbox/io.github.tanzir71.tigershell.switcher \
+                  /usr/share/kwin/outline/io.github.tanzir71.tigershell \
+                  /usr/share/plasma/look-and-feel/io.github.tanzir71.tigershell.desktop \
                   /usr/share/kwin/scripts/io.github.tanzir71.tigershell.{front,arrange} "$units"/app-io.github.tanzir71.tigershell{,.ui}.service; do
         if [[ -e $target || -L $target ]]; then
             echo "Already installed: $target. Remove the existing installation first." >&2
@@ -91,6 +94,9 @@ copy_tree ../docs "$share/docs"
 python3 -I offline.py "$share/docs"
 copy_tree plasma/kwin/front /usr/share/kwin/scripts/io.github.tanzir71.tigershell.front
 copy_tree plasma/kwin/arrange /usr/share/kwin/scripts/io.github.tanzir71.tigershell.arrange
+copy_tree plasma/tabbox/tiger /usr/share/kwin/tabbox/io.github.tanzir71.tigershell.switcher
+copy_tree plasma/outline /usr/share/kwin/outline/io.github.tanzir71.tigershell
+copy_tree plasma/look-and-feel /usr/share/plasma/look-and-feel/io.github.tanzir71.tigershell.desktop
 copy_tree plasma/aurorae /usr/share/aurorae/themes
 copy_tree sddm/tiger-shell /usr/share/sddm/themes/tiger-shell
 install -m 0755 sddm/set-login-theme "$lib/set-login-theme"

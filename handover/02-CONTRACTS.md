@@ -420,8 +420,10 @@ Names fixed in advance for M10 to M12, so that items can be built in any order. 
 | M11-09 | Clipboard search | `State("clips")` adds `offline` if Klipper is unavailable. `Act("clips", "search", {})` returns metadata across workspaces with `here` and `workspace`. Only this explicit search may pass `every: true` for clip actions. |
 | M11-10 | Dock labels | `State("setup")` includes missing launcher IDs in `missing`, the last `failed` ID for ten seconds and `watchNotice`. `Act("setup", "failed", {name})` accepts one dock key. `desk app missing-KEY` offers the software manager for a missing launcher. `State("phone").sending` gives `files`, `remaining` and `percent` by file count, `{unknown: true}` for a lost link, or `{}` when idle. |
 | M11-12 to M11-14 | Widgets | `clock`, `network`, `bluetooth`, `power`, beside `island`, `xray`, `stick`, `control` |
-| M11-16 | Look-and-feel package | `io.github.tanzir71.tigershell.desktop`: the pill, the screen chooser and the lock screen. Falls back to Breeze for the rest |
+| M11-16 | Look-and-feel package | `io.github.tanzir71.tigershell.desktop` falls back to Breeze. In Plasma 6.7, shell/osd.cpp loads the compiled `org.kde.plasma.workspace.osd` module. The desk UI loads `contents/osd/Osd.qml` and listens for `osdProgress` and `osdText` on Plasma's `/org/kde/osdService`. KScreen loads its own OsdSelector and confirmation window. |
+| M11-16 | Snap preview | `kwinrc` group `Outline`, key `QmlPath` names `kwin/outline/io.github.tanzir71.tigershell/outline.qml` |
 | M11-16 | Window switcher | `io.github.tanzir71.tigershell.switcher` |
+| M11-16 | Screen and phone shortcuts | Super + P opens KScreen (`org.kde.kscreen.desktop`, `ShowOSD`). Super + Shift + P opens Phone. Replaces the M4 binding. |
 | M12-02 | Area `phonefiles` | `State("phonefiles")` gives `photos`, `files`, `messages`, `notices`, each with `items` and `why` when it can't |
 | M12-11, M12-12 | Stick helper actions | `clone DEVICE` and `restore FILE`, beside those in `desk/polkit/stick-storage`. `desk stick copy DEVICE`, `desk stick restore FILE` |
 | M12-17 | `signed` in `docs/data/android-release.json` | The download page shows a button only when `available` and `signed` are both true |

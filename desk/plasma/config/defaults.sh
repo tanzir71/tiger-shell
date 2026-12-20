@@ -8,6 +8,7 @@ write() {
 }
 write kdeglobals KDE AnimationDurationFactor 0
 write kdeglobals KDE SingleClick false
+write kdeglobals KDE LookAndFeelPackage io.github.tanzir71.tigershell.desktop
 write ksmserverrc General confirmLogout false
 for profile in AC Battery LowBattery; do
     kwriteconfig6 --file "$config/powerdevilrc" --group "$profile" --group SuspendAndShutdown --key PowerButtonAction 0
@@ -70,6 +71,11 @@ write kwinrc "$decoration" BorderSize Normal
 write kwinrc Windows ElectricBorderTiling true
 write kwinrc Windows ElectricBorderMaximize true
 write kwinrc Plugins io.github.tanzir71.tigershell.arrangeEnabled true
+write kwinrc Plugins desktopchangeosdEnabled false
+write kwinrc TabBox LayoutName io.github.tanzir71.tigershell.switcher
+write kwinrc TabBox ShowTabBox true
+write kwinrc TabBox HighlightWindows false
+write kwinrc Outline QmlPath kwin/outline/io.github.tanzir71.tigershell/outline.qml
 install -D -m 0644 /dev/null "$config/tigershell/shortcuts-first-login"
 for effect in blur contrast wobblywindows; do
     write kwinrc Plugins "${effect}Enabled" false

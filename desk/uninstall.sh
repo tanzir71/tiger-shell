@@ -43,6 +43,9 @@ systemctl daemon-reload
 rm -f -- /usr/share/zsh/vendor-completions/_desk
 rm -f -- /etc/zsh/zshrc.d/tiger.zsh
 rm -rf -- /usr/share/kwin/scripts/io.github.tanzir71.tigershell.{front,arrange}
+rm -rf -- /usr/share/kwin/tabbox/io.github.tanzir71.tigershell.switcher
+rm -rf -- /usr/share/kwin/outline/io.github.tanzir71.tigershell
+rm -rf -- /usr/share/plasma/look-and-feel/io.github.tanzir71.tigershell.desktop
 rm -f -- /etc/skel/.config/tigershell/shortcuts-first-login
 rm -rf -- /usr/share/aurorae/themes/Tiger{Monsoon,Padma,Jonaki,Neel}
 for theme in Tiger{Monsoon,Padma,Jonaki,Neel}; do

@@ -17,6 +17,9 @@ tree() {
     cp -R -- "$src"/. "$dest"/
 }
 tree docs "$core$share/docs"
+tree desk/plasma/tabbox/tiger "$core/usr/share/kwin/tabbox/$prefix.switcher"
+tree desk/plasma/outline "$core/usr/share/kwin/outline/$prefix"
+tree desk/plasma/look-and-feel "$core/usr/share/plasma/look-and-feel/$prefix.desktop"
 python3 -I desk/offline.py "$core$share/docs"
 tree tldr "$learn$share/tldr"
 install -Dm0644 docs/assets/fonts/OFL-Geist.txt -t "$look/usr/share/doc/tiger-shell-look"

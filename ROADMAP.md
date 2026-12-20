@@ -185,7 +185,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-13 Wi-Fi | Built | Choose Wi-Fi from the bar, correct a password in place and open sign-in pages in a separate Browser window. |
 | M11-14 Battery, Bluetooth and sound | Built | Choose a power mode, add Bluetooth devices and switch speakers or control playback from the bar. |
 | M11-15 Notices | Built | New notices stack under the bar, show transfer progress and let you reply or undo a change in place. |
-| M11-16 Alt Tab, keys and screens | Planned |  |
+| M11-16 Alt Tab, keys and screens | Building now |  |
 | M11-17 Arranging windows | Planned |  |
 
 ### M12 Refine phone and start (0 of 19)

@@ -5,6 +5,11 @@ import "kit" as Kit
 
 QtObject {
     id: host
+    readonly property Loader feedback: Loader {
+        source: desk.feedbackUrl
+        onLoaded: desk.listenForFeedback()
+    }
+    property int lastKey: 0
     readonly property Look look: Look {}
     readonly property Launcher launcher: Launcher {
         onLookInToolbox: words => { host.toolbox.example(words); host.toolbox.show(); host.toolbox.requestActivate() }
@@ -48,6 +53,13 @@ QtObject {
                                      watch: watch, stick: stick, welcome: welcome})
     property Qml.Connections signalsFromDesk: Qml.Connections {
         target: desk
+        function onFeedback(icon, text, value, maximum) {
+            const key = ++host.lastKey
+            Kit.Theme.call("State", ["front"], data => {
+                if (key === host.lastKey && host.feedback.item)
+                    host.feedback.item.present(icon, text, value, maximum, !!data.fullScreen)
+            })
+        }
         function onShowWindow(name) {
             if (name === "shortcut") host.shortcut.openByKey()
             else if (name.startsWith("shortcut.list:")) {

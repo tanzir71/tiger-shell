@@ -7,6 +7,7 @@
 - {keys: Meta+T, title: Open Terminal}
 - {keys: Meta+E, title: Open Files}
 - {keys: Meta+/, title: Show or hide this sheet}
-- {keys: Meta+P, title: Open the phone panel}
+- {keys: Meta+P, title: Choose a screen}
+- {keys: Meta+Shift+P, title: Open the phone panel}
 - {keys: Meta+Left, title: Move the window to the left half}
 - {keys: Meta+Right, title: Move the window to the right half}

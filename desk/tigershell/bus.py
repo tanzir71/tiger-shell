@@ -9,6 +9,7 @@ from . import paths, settings
 from .cli import BUS, INTERFACE, OBJECT
 
 UNIT = "app-io.github.tanzir71.tigershell.service"
+OSD = ("org.kde.plasmashell", "/org/kde/osdService", "org.kde.osdService")
 FIXED = ("islandSurface", "islandInk", "islandMuted", "islandChosen", "stateRecord")
 # The bus says one of these when nothing owns our name: the service stopped (R19.9).
 GONE = ("org.freedesktop.DBus.Error.ServiceUnknown", "org.freedesktop.DBus.Error.NameHasNoOwner",
@@ -18,6 +19,7 @@ GONE = ("org.freedesktop.DBus.Error.ServiceUnknown", "org.freedesktop.DBus.Error
 class DeskBus(QObject):
     changed = Signal(str)
     showWindow = Signal(str)
+    feedback = Signal(str, str, int, int)
     notice = Signal("QVariantMap")
     reply = Signal(int, "QVariant")
     appearanceChanged = Signal()
@@ -39,14 +41,45 @@ class DeskBus(QObject):
         self._appearance = {}
         self._reload()
         for signal, slot in (("Changed", "_changed"), ("Notice", "_notice"), ("ShowWindow", "_show")):
-            args = (BUS, OBJECT, INTERFACE, signal, self)
-            signature = SLOT(f"{slot}(QString)")
-            try:
-                connected = self.connection.connect(*args, signature)
-            except TypeError:
-                connected = self.connection.connect(*args, signature.encode())
-            if not connected:
+            if not self._subscribe((BUS, OBJECT, INTERFACE), signal, f"{slot}(QString)"):
                 raise OSError(f"Could not subscribe to {signal}. Check the Plasma session bus.")
+
+    def _subscribe(self, source, signal, slot):
+        signature = SLOT(slot)
+        try:
+            return self.connection.connect(*source, signal, self, signature)
+        except TypeError:
+            return self.connection.connect(*source, signal, self, signature.encode())
+
+    @Property(QUrl, constant=True)
+    def feedbackUrl(self):
+        return QUrl.fromLocalFile(str(paths.LOOK_AND_FEEL / "contents/osd/Osd.qml"))
+
+    @Slot()
+    def listenForFeedback(self):
+        # Only take over from Plasma when the pill actually loaded. StatesBus stays offline.
+        if not hasattr(self, "connection") or getattr(self, "_listening", False):
+            return
+        self._listening = True
+        self._subscribe(OSD, "osdProgress", "_progress(QString,int,int,QString)")
+        self._subscribe(OSD, "osdText", "_text(QString,QString)")
+
+    @Slot(str, int, int, str)
+    def _progress(self, icon, value, maximum, label):
+        if icon in ("video-display-brightness", "input-keyboard-brightness") or icon.startswith(
+                ("audio-volume-", "microphone-sensitivity-")):
+            self.connection.send(QDBusMessage.createMethodCall(*OSD, "hide"))
+            self.feedback.emit(icon, label, value, maximum)
+
+    @Slot(str, str)
+    def _text(self, icon, label):
+        # The island already shows workspace changes. Keep other OSDs, including
+        # brightness reports for several displays and media player names, in Plasma.
+        if icon in ("", "caps-lock", "input-caps-on", "input-caps-off"):
+            self.connection.send(QDBusMessage.createMethodCall(*OSD, "hide"))
+        elif icon in ("audio-volume-muted", "microphone-sensitivity-muted", "keyboard-layout"):
+            self.connection.send(QDBusMessage.createMethodCall(*OSD, "hide"))
+            self.feedback.emit(icon, label, 0, 0)
 
     @Property("QVariantMap", notify=appearanceChanged)
     def appearance(self):

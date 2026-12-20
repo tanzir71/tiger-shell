@@ -34,7 +34,10 @@ if (( EUID == 0 )); then
         if [[ $DESK_DEBUG == visible ]]; then sed -i 's/^    visible: false$/    visible: true/' /usr/share/plasma/tigershell/Desk.qml; fi
         grep -n TIGERDEBUG /usr/share/plasma/tigershell/Desk.qml | cut -c1-80
     fi
-    mkdir -p /usr/share/kwin/scripts
+    mkdir -p /usr/share/kwin/{scripts,tabbox,outline} /usr/share/plasma/look-and-feel
+    cp -r plasma/tabbox/tiger /usr/share/kwin/tabbox/io.github.tanzir71.tigershell.switcher
+    cp -r plasma/outline /usr/share/kwin/outline/io.github.tanzir71.tigershell
+    cp -r plasma/look-and-feel /usr/share/plasma/look-and-feel/io.github.tanzir71.tigershell.desktop
     for script in plasma/kwin/*; do
         cp -r "$script" "/usr/share/kwin/scripts/io.github.tanzir71.tigershell.${script##*/}"
     done

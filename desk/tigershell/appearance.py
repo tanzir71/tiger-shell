@@ -17,7 +17,8 @@ _IMAGE = "org.kde.image"
 _GROUP = re.compile(r"\[((?:[^\]\\]|\\.)*)\]")
 _ESCAPES = {"s": " ", "t": "\t", "n": "\n", "r": "\r", "\\": "\\"}
 # Values that name something the desk installs. Removing the desk removes what they point to.
-_OURS = re.compile(r"Tiger(Shell|Monsoon|Padma|Jonaki|Neel|Local[0-9a-f]{16})|/tigershell/|^Geist( Mono)?,")
+_OURS = re.compile(r"Tiger(Shell|Monsoon|Padma|Jonaki|Neel|Local[0-9a-f]{16})|/tigershell/|^Geist( Mono)?,"
+                   r"|^io\.github\.tanzir71\.tigershell\.(?:switcher|desktop)$|^kwin/outline/io\.github\.tanzir71\.tigershell/")
 _DECORATION = ("kwinrc", ("org.kde.kdecoration2",))
 _LABELS = {"kdeglobals": "colours, icons and text size", "kwinrc": "window frames", "konsolerc": "terminal profile",
            "kscreenlockerrc": "lock screen picture", "plasmarc": "Plasma style", KVANTUM: "widget theme",

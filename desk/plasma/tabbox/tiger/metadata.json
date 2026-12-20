@@ -1,0 +1,11 @@
+{
+  "KPackageStructure": "KWin/WindowSwitcher",
+  "KPlugin": {
+    "Id": "io.github.tanzir71.tigershell.switcher",
+    "Name": "Tiger Shell",
+    "Description": "Recent windows with their names and icons",
+    "Icon": "preferences-system-windows-switcher-thumbnail-grid",
+    "License": "GPL-3.0-or-later",
+    "Version": "1.0"
+  }
+}

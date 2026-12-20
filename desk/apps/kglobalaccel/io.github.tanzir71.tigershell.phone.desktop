@@ -3,4 +3,4 @@ Type=Application
 Name=Tiger Shell phone
 Exec=desk ui toggle phone
 Icon=tiger-phone
-X-KDE-Shortcuts=Meta+P
+X-KDE-Shortcuts=Meta+Shift+P

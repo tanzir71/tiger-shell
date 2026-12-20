@@ -14,6 +14,8 @@ THEMES = SHARE / "themes"
 WALLPAPERS = SHARE / "wallpapers"
 ICONS = SHARE / "icons"
 PLASMA = SHARE / "plasma"
+LOOK_AND_FEEL = (PLASMA / "look-and-feel" if CHECKOUT else
+                 Path("/usr/share/plasma/look-and-feel/io.github.tanzir71.tigershell.desktop"))
 
 
 def _xdg(key: str, default: Path) -> Path:

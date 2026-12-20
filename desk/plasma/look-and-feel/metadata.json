@@ -1,0 +1,12 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Id": "io.github.tanzir71.tigershell.desktop",
+    "Name": "Tiger Shell",
+    "Description": "Feedback for keyboard shortcuts",
+    "License": "GPL-3.0-or-later",
+    "Version": "1.0"
+  },
+  "X-Plasma-APIVersion": "2",
+  "X-Plasma-FallbackPackage": "org.kde.breeze.desktop"
+}
