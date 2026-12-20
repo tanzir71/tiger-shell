@@ -181,7 +181,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-09 The island, the clipboard and workspaces | Built | Right-click the middle of the bar to name a workspace. Super V finds its clips, even after you sign in again. |
 | M11-10 The dock | Built | The dock groups windows, shows their names on hover and marks apps that need attention. |
 | M11-11 The control centre | Built | Control Centre names your connections, hides missing devices and keeps power controls in reach at large text sizes. |
-| M11-12 The clock | Planned |  |
+| M11-12 The clock | Building now |  |
 | M11-13 Wi-Fi | Planned |  |
 | M11-14 Battery, Bluetooth and sound | Planned |  |
 | M11-15 Notices | Planned |  |

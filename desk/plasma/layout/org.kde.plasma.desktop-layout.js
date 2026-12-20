@@ -52,12 +52,7 @@
             knownItems: visible.concat(hidden), iconOrder: visible, manualIconOrder: true
         });
         optional("control");
-        configure(bar.addWidget("org.kde.plasma.digitalclock"), {
-            showDate: true, dateFormat: "custom", customDateFormat: "ddd d MMM ",
-            dateDisplayFormat: 1, use24hFormat: 2, showSeconds: 0, showLocalTimezone: false,
-            // The clock's own default weight, 50, is on Qt 5's scale. Qt 6 draws that as Thin.
-            autoFontAndSize: false, fontFamily: "Geist", fontSize: 9, fontWeight: 500
-        });
+        bar.addWidget(prefix + "clock");
         // 1.1 ends the clock 15 from the screen's edge; the bar's own margin gives 9.
         configure(bar.addWidget("org.kde.plasma.panelspacer"), {expanding: false, length: 6});
 

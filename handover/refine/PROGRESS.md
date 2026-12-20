@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**292 of 569 finished.** 256 to do, 21 built, not checked, 268 checked, 24 left out.
+**292 of 569 finished.** 253 to do, 24 built, not checked, 268 checked, 24 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-09 The island, the clipboard and workspaces | 17 of 17 | - | - |
 | M11-10 The dock | 19 of 19 | - | - |
 | M11-11 The control centre | 12 of 12 | - | - |
-| M11-12 The clock | 0 of 3 | - | R23.1-3 |
+| M11-12 The clock | 0 of 3 | R23.1-3 | - |
 | M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
 | M11-14 Battery, Bluetooth and sound | 0 of 6 | - | R23.12-17 |
 | M11-15 Notices | 0 of 23 | - | R5.1-11, R5.18-23, R27.15-20 |

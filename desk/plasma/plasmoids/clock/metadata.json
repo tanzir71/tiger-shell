@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "io.github.tanzir71.tigershell.clock",
+    "Name": "Clock",
+    "Description": "The month, recent notices and Quiet.",
+    "Icon": "chronometer",
+    "Version": "1.0",
+    "License": "GPL-3.0-or-later",
+    "Category": "Date and Time"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

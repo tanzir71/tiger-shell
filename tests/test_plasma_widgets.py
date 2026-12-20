@@ -33,10 +33,20 @@ def test_bridge_is_not_hidden():
 
 def test_bar_does_not_redeclare_final_item_properties():
     # Redeclaring an anchor makes the whole Indicators component unavailable.
-    for name in ("BarIcon", "Indicators", "BarHint"):
+    for name in ("BarIcon", "Indicators", "BarHint", "PopupFrame"):
         source = (PLASMA / f"tigershell/{name}.qml").read_text(encoding="utf-8")
         assert not re.search(r"\bproperty\s+\w+\s+(left|right|top|bottom|horizontalCenter|verticalCenter)\b", source)
     assert "freeLabel" in (PLASMA / "tigershell/Indicators.qml").read_text(encoding="utf-8")
+
+
+def test_clock_keeps_notification_service_and_one_history_button():
+    layout = (PLASMA / "layout/org.kde.plasma.desktop-layout.js").read_text(encoding="utf-8")
+    assert 'bar.addWidget(prefix + "clock")' in layout
+    assert "digitalclock" not in layout
+    assert re.search(r"extraItems: .*org.kde.plasma.notifications", layout)
+    clock = (PLASMA / "plasmoids/clock/contents/ui/main.qml").read_text(encoding="utf-8")
+    assert "PlasmaCore.Types.HiddenStatus" in clock
+    assert "settings.notificationsInhibitedUntil" in clock and "settings.save()" in clock
 
 
 def test_plasma_status_icon_names_resolve_in_both_themes():

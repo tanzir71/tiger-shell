@@ -44,11 +44,6 @@ PlasmoidItem {
             const item = items[i]
             if (item.pluginName === "org.kde.plasma.appmenu" && item.configuration.compactView !== compact)
                 item.configuration.compactView = compact
-            if (item.pluginName === "org.kde.plasma.digitalclock") {
-                if (item.configuration.showDate !== desk.showDate) item.configuration.showDate = desk.showDate
-                const size = Math.round(9 * desk.scale)
-                if (item.configuration.fontSize !== size) item.configuration.fontSize = size
-            }
         }
     }
     onCompactChanged: Qt.callLater(sizeBar)
