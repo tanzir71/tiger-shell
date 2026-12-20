@@ -6174,10 +6174,10 @@
    "title": "Something found",
    "sheet": "Arrivals: Checking a file",
    "note": "The one red card in the app. Open is gone.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The flagged file warning and actions are in place. Move to bin remains disabled for a sole copy because the brief requires a matching phone receipt.",
    "by": "codex",
-   "at": "2026-12-20T23:33Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:40Z",
    "points": [
     5,
