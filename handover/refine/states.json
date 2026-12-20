@@ -9852,10 +9852,10 @@
    "title": "Control centre with a notice",
    "sheet": "Small screens and large text: 1280 by 720, text at 150%",
    "note": "502 wide. The middle scrolls, and the foot stays. The notice sits 8 px to its left.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The 502 by 628 panel and fixed footer worked while scrolling seven adapters. KWin placed a real Reply notice 8 px left. Plasma 6.7 notifications/global/Globals.qml in org.kde.plasma.notifications.so still sizes its own 352 px window and button row. Settings.popupPosition offers screen presets only. The reference shows a 480 px notice.",
    "by": "codex",
-   "at": "2026-12-20T20:39Z",
+   "at": "2026-12-20T20:40Z",
    "compared": "2026-12-20T20:40Z",
    "points": [
     18,

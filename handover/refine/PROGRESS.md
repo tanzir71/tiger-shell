@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**291 of 569 finished.** 256 to do, 22 built, not checked, 268 checked, 23 left out.
+**292 of 569 finished.** 256 to do, 21 built, not checked, 268 checked, 24 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-08 The bar | 36 of 36 | - | - |
 | M11-09 The island, the clipboard and workspaces | 17 of 17 | - | - |
 | M11-10 The dock | 19 of 19 | - | - |
-| M11-11 The control centre | 11 of 12 | R20.3 | - |
+| M11-11 The control centre | 12 of 12 | - | - |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
 | M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
 | M11-14 Battery, Bluetooth and sound | 0 of 6 | - | R23.12-17 |
@@ -77,6 +77,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R18.13 Tabs, a selection and the scrollbar**: Compared 4/7. A real background completion added a dot and returning cleared it. Another scroll shot measured 6 px. Konsole preserves command colours but computes its own grey selection fill instead of exact accent.soft.
 - **R18.18 Browser, and GTK apps**: Compared 6/7. The real Firefox ESR policy and GTK colours give a matching title and tab strip in Monsoon and Padma. ESR tokens-platform.css mixes its own toolbar and field colour. Monsoon address measures #25292e instead of #1c2733. No profile overrides.
 - **R18.19 Opening and saving a file**: Verified FileChooser.OpenFile and SaveFile calls in both Firefox and Kate, plus Kate starting untitled. Compared 4/7. xdg-desktop-portal-kde uses the desk frame and fields but owns the toolbar, name at bottom, button order and minimum size. 600 by 282 clipped controls, so the live shot uses 760 by 362.
+- **R20.3 Control centre with a notice**: The 502 by 628 panel and fixed footer worked while scrolling seven adapters. KWin placed a real Reply notice 8 px left. Plasma 6.7 notifications/global/Globals.qml in org.kde.plasma.notifications.so still sizes its own 352 px window and button row. Settings.popupPosition offers screen presets only. The reference shows a 480 px notice.
 - **R22.3 Terminal**: The shortened Konsole popup shows Copy, Paste, Find and Split View Left-Right. This build exposes New Tab only on the main window, File menu and dock, and has no session action for command lookup. Merging the main XML broke the native popup.
 - **R22.7 An app still sending its menu**: Plasma exports the menu when the app has supplied it. The applet has no loading state to display or capture. M10-03 permits this omission.
 - **R22.17 VS Code and Ingle**: VS Code and Ingle use their own Electron popups and are absent from the desk test image. M10-03 explicitly allows leaving out this comparison.
