@@ -4295,10 +4295,10 @@
    "title": "Terminal has a half-typed line",
    "sheet": "Recipes: After a button",
    "note": "Nothing is replaced, ever.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "All four points agree. The half-typed reply gives the amber warning with Copy and Try again. The command includes the selected full path.",
    "by": "codex",
-   "at": "2026-12-20T16:25Z",
+   "at": "2026-12-20T16:28Z",
    "compared": "2026-12-20T16:27Z",
    "points": [
     4,
