@@ -11974,10 +11974,10 @@
    "title": "Choose a colour, a font or a date",
    "sheet": "Windows that other programs open: Apps",
    "note": "Any small tool window: title bar, one column, buttons at the foot. No frames around groups.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Qt's own Select Font window (the KDE platform theme gives no smaller one here): title bar, body in surface.window, lists with the chosen row as an accent.soft fill with corner 6, fields and the drop-down in surface.raised, Effects and Sample as titles over space with no group frame, Cancel and OK at the foot with OK at the right and filled as the default. Differs: Qt's window has more parts than the one drawn (style, size, effects, sample), so it is larger and the colour points for the buttons land on its body; OK is filled with accent.soft, not accent.base, as in R26.7.",
    "by": "",
-   "at": "2026-12-20T13:39Z",
+   "at": "2026-12-20T13:40Z",
    "compared": "2026-12-20T13:39Z",
    "points": [
     3,
