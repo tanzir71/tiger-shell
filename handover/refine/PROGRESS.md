@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**171 of 569 finished.** 373 to do, 25 built, not checked, 162 checked, 9 left out.
+**172 of 569 finished.** 373 to do, 24 built, not checked, 163 checked, 9 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
-| M11-03 The full sheet, with every command | 8 of 14 | R9.9-11, F34 | F32, F33 |
+| M11-03 The full sheet, with every command | 9 of 14 | R9.10-11, F34 | F32, F33 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
@@ -78,6 +78,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R9.6 Empty** (2026-12-20, codex): Same empty message, warning, button and foot. The label is the actual private data location from the contract, and the current app is showing Git.
 - **R9.7 Adding one** (2026-12-20, codex): Two fields, save and cancel, 600 character hint and row fit the reference. Only a recognized command is prefilled to avoid collecting arguments. Names, count, limit and private path use the actual data contract.
 - **R9.8 Removing one, and a line that looks like a password** (2026-12-20, codex): Same in-row removal, amber warning, selection and key cap. Plain text lines are private to the account. There is a bin for masked lines and an Add link so the list can grow to the contracted 200.
+- **R9.9 How it opens** (2026-12-20, codex): Super and slash caps over the bright line. The dock is visible underneath on this desktop. Checked hover in keyboard mode and a real Terminal invocation.
 - **R28.20 One app** (2026-12-20, codex): Same 800 by 520 window, Files list, groups, active Rename row and footer. Totals reflect the installed lists, including previously supplied extra keys. KWin draws its own frame.
 - **R28.21 Hover on a row** (2026-12-20, codex): Both rows, grip dots, F2 and F3 caps and the bin on the hovered row match. All four samples pass. The crop is inside the live window.
 - **R28.22 Adding a key** (2026-12-20, codex): Same two inputs, recording cursor, three action choices, inactive Save and six rows below. Live list totals differ. Monsoon hover and soft tokens render darker than the mockup on the raised card.
@@ -111,4 +112,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.19 At the pointer** (2026-12-20, codex): Same four keys, 358 by 158 card, tabs and pencil. The isolated grab lacks the white pointer marker. A separate Back event at 505,436 opened it just above and to the right in KWin.
 - **R28.27 Padma** (2026-12-20, codex): Same Files tiles and footer on Padma, all eight colours match. Transparent margins in the software window capture.
 - **R28.28 Jonaki** (2026-12-20, codex): Same six tiles, footer and spacing on Jonaki. All eight colours pass. No wallpaper behind the window capture.
-- **R27.9 Something is not finished** (2026-12-20, codex): Three 40 px rows and all actions align. Qt rounds labels by a pixel and the layer capture omits wallpaper. Tested real copy locks and simulated capture and transfer updates.
