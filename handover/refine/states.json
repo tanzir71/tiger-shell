@@ -13248,10 +13248,10 @@
    "title": "At the left, or the right",
    "sheet": "Shortcut: The line",
    "note": "Your choice. 12 from the side. The panel opens from the same end.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The line starts 12 pixels from the left and opens the panel on that side. Also checked the right anchor. Live wallpaper and dock behind.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:30Z",
    "points": [
     0,
