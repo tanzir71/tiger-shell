@@ -13567,10 +13567,10 @@
    "title": "The app went away",
    "sheet": "Shortcut: When it can’t",
    "note": "Nothing is pressed if another window came to the front meanwhile.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same warning, two lines, Show Files and muted tiles in one row. Seven colours pass. Window grab omits the desktop.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:31Z",
    "points": [
     7,
