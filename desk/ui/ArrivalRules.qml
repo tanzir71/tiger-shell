@@ -109,7 +109,7 @@ ColumnLayout {
         Text {
             font.family: Kit.Theme.family
             font.pixelSize: Kit.Theme.label
-            color: Kit.Theme.textSecondary
+            color: Kit.Theme.textTertiary
             text: list.rules.length < 10 ? "Rules never delete anything." : "You can have up to ten rules."
         }
     }

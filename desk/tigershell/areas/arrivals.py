@@ -72,8 +72,9 @@ def sent(peer, names):
 
 def captured(path):
     """Only finished captures reported by the local service join the feed."""
-    if path.parent == capture.folder(path.suffix == ".webm") and len(_captures) < 32:
-        _captures[path] = files.identity(path)
+    with suppress(OSError, ValueError):
+        if path.parent == capture.folder(path.suffix == ".webm") and len(_captures) < 32:
+            _captures[path] = files.identity(path)
 
 
 def _known(row, path):
@@ -116,7 +117,7 @@ def _public(row, main):
     elif row.get("missing"):
         status = "gone"
     elif row["id"] in _pending:
-        job = _pending[row["id"]]
+        _, job = _pending[row["id"]]
         module = getattr(_host.areas, "modules", {}).get("phonefiles")
         if module and module.queued(job) == "waiting":
             status = "waiting"
@@ -221,10 +222,15 @@ async def _copy(row, action, main):
         return "Told the phone this copy is here."
     transfers = getattr(_host.areas, "modules", {}).get("phonefiles")
     if transfers:
+        peer, job = _pending.get(row["id"], ("", None))
+        if job and transfers.queued(job) in ("waiting", "sending"):
+            if main != peer:
+                raise ControlError("This file is already queued for another phone.")
+            return "Waiting for the phone."
         props = await phone._properties(phone._path(main), phone.DEVICE)
         if props.get("isPaired") and not props.get("isReachable"):
-            if transfers.queued(_pending.get(row["id"])) != "waiting":
-                _pending[row["id"]] = await transfers.queue_arrival(main, path, row["stamp"])
+            job = await transfers.queue_arrival(main, path, row["stamp"])
+            _pending[row["id"]] = (main, job)
             return "Waiting for the phone."
     await _host.areas.call("phone", "send", {"id": main, "files": [str(path)]})
     return "Sent to KDE Connect. Waiting for a matching receipt."
@@ -300,7 +306,8 @@ async def _action(row, action, main):
         if row["id"] in _scans:
             _scans[row["id"]].cancel()
         elif row["id"] in _pending:
-            await _host.areas.call("phonefiles", "stop", {"id": main, "job": _pending[row["id"]]})
+            peer, job = _pending[row["id"]]
+            await _host.areas.call("phonefiles", "stop", {"id": peer, "job": job})
             _pending.pop(row["id"], None)
         else:
             raise ControlError("That task has finished.")
@@ -483,7 +490,8 @@ async def _incoming(peer, packet):
                     row["receipt"] = peer if data["kept"] else ""
                     row["checked"] = datetime.now().astimezone().isoformat(timespec="seconds") if data["kept"] else ""
                     row.pop("sentAt", None)
-                    _pending.pop(row["id"], None)
+                    if _pending.get(row["id"], (None,))[0] == peer:
+                        _pending.pop(row["id"], None)
             _save()
         elif not any(r["peer"] == peer or _present(r) for r in matches):
             await _announce(_add(peer=peer, source="phone", **data))

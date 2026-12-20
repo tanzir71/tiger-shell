@@ -125,6 +125,41 @@ def test_file_offer_is_one_use(desk, row):
     assert desk.areas.call.await_count == 1
 
 
+def test_waiting_copy_stays_with_the_chosen_phone(desk, row, monkeypatch):
+    transfers = SimpleNamespace(queued=lambda job: "waiting" if job == "job" else "",
+                                queue_arrival=AsyncMock(return_value="job"))
+    desk.areas.modules = {"phonefiles": transfers}
+    monkeypatch.setattr(phone, "_properties", AsyncMock(return_value={"isPaired": True, "isReachable": False}))
+    args = {"id": row["id"]}
+    for _ in range(2):
+        assert asyncio.run(arrivals.act("send", args))["ok"]
+    transfers.queue_arrival.assert_awaited_once_with("one", Path(row["path"]), row["stamp"])
+    assert arrivals._public(row, "one")["status"] == "waiting"
+    monkeypatch.setattr(phone, "_remembered", lambda: "two")
+    with pytest.raises(ControlError, match="another phone"):
+        asyncio.run(arrivals.act("send", args))
+    asyncio.run(arrivals.act("stop", args))
+    desk.areas.call.assert_awaited_once_with("phonefiles", "stop", {"id": "one", "job": "job"})
+    assert arrivals._public(row, "two")["status"] == ""
+
+
+def test_only_finished_captures_join_once_without_a_second_notice(desk, tmp_path, monkeypatch):
+    folder = tmp_path / "Captures"
+    folder.mkdir()
+    monkeypatch.setattr(arrivals.capture, "folder", lambda video: folder)
+    monkeypatch.setattr(arrivals, "_captures", {})
+    path = folder / "screen.png"
+    arrivals.captured(path)
+    assert not arrivals._captures
+    path.write_bytes(b"image")
+    arrivals.captured(path)
+    for _ in range(2):
+        asyncio.run(arrivals._finished(path, "", arrivals._captures[path], "Capture"))
+    item, = arrivals._rows
+    assert item["kind"] == "screenshot" and arrivals._public(item, "one")["stick"]
+    desk.notice.assert_not_called()
+
+
 def test_removal_requires_current_file_and_receipt(desk, row, tmp_path):
     def receipt(peer="one", **overrides):
         packet = dict(v=1, name=row["name"], size=row["size"], sha256=row["sha256"], kept=True)

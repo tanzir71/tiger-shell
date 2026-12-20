@@ -5855,13 +5855,13 @@
    "title": "Arrivals, with something new",
    "sheet": "Arrivals: The whole tab",
    "note": "The newest file gets a card with its buttons. Older ones are rows with one button each. The two marks show where a copy is.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the 1080 by 660 KWin window. Five entries, four actions, paired marks and the rule below agree. Live clock, total, file times, title buttons and text edges vary. The contrast probe flags the date over the photo and the absent device at 4.35.",
    "by": "codex",
-   "at": "2026-12-20T23:31Z",
-   "compared": "2026-12-20T23:31Z",
+   "at": "2026-12-20T23:41Z",
+   "compared": "2026-12-20T23:41Z",
    "points": [
-    31,
+    38,
     41
    ],
    "ours": "tests/parity/refine/R11/R11.1.jpg",
@@ -5888,7 +5888,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:31Z",
-   "compared": "2026-12-20T23:31Z",
+   "compared": "2026-12-20T23:40Z",
    "points": [
     3,
     3
@@ -5917,7 +5917,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:31Z",
-   "compared": "2026-12-20T23:31Z",
+   "compared": "2026-12-20T23:40Z",
    "points": [
     3,
     3
@@ -5946,7 +5946,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:31Z",
-   "compared": "2026-12-20T23:31Z",
+   "compared": "2026-12-20T23:40Z",
    "points": [
     3,
     3
@@ -5975,7 +5975,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:31Z",
-   "compared": "2026-12-20T23:31Z",
+   "compared": "2026-12-20T23:40Z",
    "points": [
     4,
     4
@@ -6004,7 +6004,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:31Z",
-   "compared": "2026-12-20T23:31Z",
+   "compared": "2026-12-20T23:40Z",
    "points": [
     4,
     4
@@ -6033,7 +6033,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:31Z",
-   "compared": "2026-12-20T23:31Z",
+   "compared": "2026-12-20T23:40Z",
    "points": [
     4,
     4
@@ -6062,7 +6062,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:33Z",
-   "compared": "2026-12-20T23:33Z",
+   "compared": "2026-12-20T23:41Z",
    "points": [
     2,
     4
@@ -6091,7 +6091,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:33Z",
-   "compared": "2026-12-20T23:33Z",
+   "compared": "2026-12-20T23:40Z",
    "points": [
     2,
     5
@@ -6120,9 +6120,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:33Z",
-   "compared": "2026-12-20T23:33Z",
+   "compared": "2026-12-20T23:40Z",
    "points": [
-    4,
+    5,
     6
    ],
    "ours": "tests/parity/refine/R11/R11.10.jpg",
@@ -6149,9 +6149,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:33Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:41Z",
+   "points": [
+    5,
+    7
+   ],
+   "ours": "tests/parity/refine/R11/R11.11.jpg",
    "picture": "handover/design/refine/R11/R11.11.jpg",
    "numbers": "handover/design/refine/R11-arrivals.txt",
    "size": [
@@ -6175,9 +6178,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:33Z",
-   "compared": "2026-12-20T23:33Z",
+   "compared": "2026-12-20T23:40Z",
    "points": [
-    2,
+    5,
     5
    ],
    "ours": "tests/parity/refine/R11/R11.12.jpg",
@@ -6204,9 +6207,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:33Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:40Z",
+   "points": [
+    6,
+    7
+   ],
+   "ours": "tests/parity/refine/R11/R11.13.jpg",
    "picture": "handover/design/refine/R11/R11.13.jpg",
    "numbers": "handover/design/refine/R11-arrivals.txt",
    "size": [
@@ -6230,9 +6236,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:40Z",
+   "points": [
+    6,
+    7
+   ],
+   "ours": "tests/parity/refine/R11/R11.14.jpg",
    "picture": "handover/design/refine/R11/R11.14.jpg",
    "numbers": "handover/design/refine/R11-arrivals.txt",
    "size": [
@@ -6256,9 +6265,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:40Z",
+   "points": [
+    6,
+    7
+   ],
+   "ours": "tests/parity/refine/R11/R11.15.jpg",
    "picture": "handover/design/refine/R11/R11.15.jpg",
    "numbers": "handover/design/refine/R11-arrivals.txt",
    "size": [
@@ -6282,9 +6294,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:40Z",
+   "points": [
+    10,
+    11
+   ],
+   "ours": "tests/parity/refine/R11/R11.16.jpg",
    "picture": "handover/design/refine/R11/R11.16.jpg",
    "numbers": "handover/design/refine/R11-arrivals.txt",
    "size": [
@@ -6308,9 +6323,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:40Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R11/R11.17.jpg",
    "picture": "handover/design/refine/R11/R11.17.jpg",
    "numbers": "handover/design/refine/R11-arrivals.txt",
    "size": [
@@ -6334,9 +6352,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:40Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R11/R11.18.jpg",
    "picture": "handover/design/refine/R11/R11.18.jpg",
    "numbers": "handover/design/refine/R11-arrivals.txt",
    "size": [
@@ -6360,9 +6381,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:40Z",
+   "points": [
+    9,
+    11
+   ],
+   "ours": "tests/parity/refine/R11/R11.19.jpg",
    "picture": "handover/design/refine/R11/R11.19.jpg",
    "numbers": "handover/design/refine/R11-arrivals.txt",
    "size": [

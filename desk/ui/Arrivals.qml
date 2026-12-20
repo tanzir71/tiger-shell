@@ -122,12 +122,12 @@ Item {
     Flickable {
         visible: root.allRules && !root.noPhone
         anchors.fill: parent
-        contentHeight: rules.implicitHeight
+        contentHeight: sentenceList.implicitHeight
         boundsBehavior: Flickable.StopAtBounds
         clip: true
         C.ScrollBar.vertical: Kit.ScrollBar {}
         ArrivalRules {
-            id: rules
+            id: sentenceList
             width: parent.width
             rules: root.dataSet.rules
             kinds: root.dataSet.kinds
@@ -142,7 +142,7 @@ Item {
             rules: root.dataSet.rules
             working: root.busy
             example: root.dataSet.items.find(item => item.id === root.selected) || null
-            position: rules.findIndex(r => r.lands === example?.source && (r.when === "a file" ||
+            position: root.dataSet.rules.findIndex(r => r.lands === example?.source && (r.when === "a file" ||
                 (r.when === "a photo or PDF" && ["photo","pdf"].includes(example?.kind)) ||
                 r.when === ({photo:"a photo", screenshot:"a screenshot", pdf:"a PDF"})[example?.kind]))
             onSave: next => { editing = false; root.save(next) }

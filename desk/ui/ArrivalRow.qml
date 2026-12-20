@@ -74,7 +74,7 @@ Rectangle {
         implicitWidth: mark.implicitWidth + 14
         implicitHeight: Math.max(20, mark.implicitHeight + 6)
         radius: 6
-        color: present ? Kit.Theme.accentSoft : Kit.Theme.surfaceHover
+        color: present ? Kit.Theme.accentSoft : Qt.alpha(Kit.Theme.textPrimary, .08)
         Accessible.name: label + (present ? ", present" : ", no known copy")
         Row {
             id: mark
@@ -93,7 +93,7 @@ Rectangle {
         }
     }
     component Action: Kit.Button {
-        surface: Kit.Theme.surfaceHover
+        surface: Qt.alpha(Kit.Theme.textPrimary, .08)
     }
     RowLayout {
         id: question
@@ -136,7 +136,7 @@ Rectangle {
             Rectangle {
                 implicitHeight: card.large ? Math.max(32, Kit.Theme.body + 16) : icon.edge
                 implicitWidth: implicitHeight
-                color: card.large ? Kit.Theme.surfaceHover : "transparent"
+                color: card.large ? Qt.alpha(Kit.Theme.textPrimary, .08) : "transparent"
                 radius: 8
                 Kit.Icon {
                     id: icon

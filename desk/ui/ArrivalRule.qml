@@ -60,7 +60,7 @@ Rectangle {
         height: Math.max(28, Kit.Theme.label + 12)
         leftPadding: 30
         rightPadding: 26
-        background: Rectangle { radius: 6; color: selector.marked ? Kit.Theme.accentSoft : Kit.Theme.surfaceHover }
+        background: Rectangle { radius: 6; color: selector.marked ? Kit.Theme.accentSoft : Qt.alpha(Kit.Theme.textPrimary, .08) }
         Kit.Icon { x: 10; anchors.verticalCenter: parent.verticalCenter; name: selector.glyph; edge: 14; tint: Kit.Theme.textSecondary }
         indicator: Kit.Icon {
             x: selector.width - width - 8
@@ -118,7 +118,7 @@ Rectangle {
             Kit.Button {
                 visible: panel.editing
                 text: "Cancel"
-                surface: Kit.Theme.surfaceHover
+                surface: Qt.alpha(Kit.Theme.textPrimary, .08)
                 onClicked: {
                     panel.editing = false
                     panel.reset()

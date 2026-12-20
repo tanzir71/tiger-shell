@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**386 of 569 finished.** 143 to do, 40 built, not checked, 342 checked, 44 left out.
+**387 of 569 finished.** 143 to do, 39 built, not checked, 343 checked, 44 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-17 Arranging windows | 8 of 8 | - | - |
 | M12-01 Pairing | 9 of 9 | - | - |
 | M12-02 The phone's window | 18 of 18 | - | - |
-| M12-03 Arrivals | 0 of 19 | R11.1-19 | - |
+| M12-03 Arrivals | 1 of 19 | R11.2-19 | - |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
 | M12-06 Connections | 0 of 6 | - | R12.8-13 |
@@ -107,6 +107,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R11.1 Arrivals, with something new** (2026-12-20, codex): Compared the 1080 by 660 KWin window. Five entries, four actions, paired marks and the rule below agree. Live clock, total, file times, title buttons and text edges vary. The contrast probe flags the date over the photo and the absent device at 4.35.
 - **R10.15 The phone is away** (2026-12-20, codex): Same tabs, last link, 16:10, Look again and drop-later strip with the offline fixture. Text edges and the inset inside the Plasma frame differ by a pixel.
 - **R10.16 Files is switched off** (2026-12-20, codex): Files off fixture has the same folder, two lines and single accent Turn it on. Both sampled colours agree and the software text and corners vary slightly.
 - **R10.19 Nothing here** (2026-12-20, codex): Same folder, empty message, tab row and drop target in the small pane. Both colour points agree, with a pixel of software text rounding.
@@ -146,4 +147,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R25.12 Over a full-screen film** (2026-12-20, codex): Over a full-screen Konsole the centred 64 pill starts 14 from the top, no bar. The window behind it is live content.
 - **R25.13 Caps Lock** (2026-12-20, codex): Caps Lock in full screen produced no popup or panel. Live Terminal background differs from film.
 - **R25.16 A window dragged to the side** (2026-12-20, codex): Left-edge drag produced one flat half without glow. KWin showOutline at the sample size matches 308 by 220, 10 inset and 12 radius. Native KWin draws the tint over the live Konsole frame.
-- **R25.17 Dragged to a corner** (2026-12-20, codex): Top-right drag preview covers a quarter. Same KWin outline at reference size gives 308 by 105 with 10 inset. Live Konsole supplies its caption and cursor under the tint.
