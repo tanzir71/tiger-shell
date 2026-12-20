@@ -162,7 +162,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-13 The recipe page | Built | Search all 24 recipes, check the file or connection and see why a button is unavailable. |
 | M10-14 The learning path, with real tools | Paused | Finished path, review and practice controls, manual and safe step layout are in place. R7.13 was compared but remains open with F17–F23. The operational reconnaissance, vulnerability tests, custom checks and command feedback for those steps are outside this change. |
 | M10-15 Before you leave | Built | Check what is still recording, copying or sending before you leave. You can wait for it to finish or stay at the desk. |
-| M10-16 Admin prompts that name their job | Planned |  |
+| M10-16 Admin prompts that name their job | Building now |  |
 
 ### M11 Refine the desk (0 of 17)
 

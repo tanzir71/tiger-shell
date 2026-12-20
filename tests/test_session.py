@@ -20,7 +20,7 @@ from tigershell.controls import Controls, ControlError
 
 @pytest.fixture
 def leaving(tmp_path, monkeypatch):
-    from tigershell.areas import leave
+    from tigershell.areas import leave, phone
 
     clock = SimpleNamespace(now=0)
     monkeypatch.setattr(leave, "_SUPPLIES", tmp_path)
@@ -32,9 +32,9 @@ def leaving(tmp_path, monkeypatch):
     monkeypatch.setattr(leave, "_focus", AsyncMock())
     monkeypatch.setattr(leave, "require_unlocked", AsyncMock())
     monkeypatch.setattr(leave.front, "state", lambda: {"recent": []})
-    monkeypatch.setattr(leave.phone, "_outgoing", {})
+    monkeypatch.setattr(phone, "_outgoing", {})
     monkeypatch.setattr(paths, "runtime", lambda: tmp_path)
-    leave.bind(Mock())
+    leave.bind(Mock(areas=SimpleNamespace(modules={"phone": phone})))
     return leave, clock
 
 
@@ -65,12 +65,13 @@ def test_wait_rechecks_and_cannot_be_replayed(leaving, monkeypatch):
 
 
 def test_record_copy_and_transfer_lifetimes(leaving, tmp_path, monkeypatch):
+    from tigershell.areas import phone
     from tigershell.stick import Storage
 
     leave, _ = leaving
     monkeypatch.setattr(leave.capture, "recording", lambda: 252)
-    leave.phone._outgoing["test"] = ("Phone", 3)
-    monkeypatch.setattr(leave.phone, "_call", AsyncMock(side_effect=[2, 0]))
+    phone._outgoing["test"] = ("Phone", 3)
+    monkeypatch.setattr(phone, "_call", AsyncMock(side_effect=[2, 0]))
     (tmp_path / "backup-old").write_text("030")
 
     def copy(self, target, progress):
@@ -85,10 +86,12 @@ def test_record_copy_and_transfer_lifetimes(leaving, tmp_path, monkeypatch):
     with pytest.raises(OSError):
         Storage.copy(Storage.__new__(Storage), "unused", lambda pct: None)
     assert list(leave._copies()) == []
-    asyncio.run(leave.phone._progress())
-    assert leave.phone.sending() == [("Phone", 2)]
-    asyncio.run(leave.phone._progress())
-    assert leave.phone.sending() == []
+    asyncio.run(phone._progress())
+    assert phone.sending() == [("Phone", 2)]
+    del leave._host.areas.modules["phone"]
+    assert [row["id"] for row in leave.state()["busy"]] == ["record"]
+    asyncio.run(phone._progress())
+    assert phone.sending() == []
 
 
 def test_critical_battery_auto_cancel_and_single_request(leaving, tmp_path):
@@ -304,6 +307,33 @@ def test_kglobalaccel_actions():
         for key in action["X-KDE-Shortcuts"].split(";"):
             assert wanted[key] == [entry.name, "_launch"]
         assert action["Exec"] == "desk ui toggle " + entry.stem.split(".")[-1]
+
+
+def test_admin_action_prompts():
+    from xml.etree import ElementTree
+
+    expected = {"practice": ("practice-session", "tiger-toolbox", {"dvwa", "juice-shop"}),
+                "watch": ("check-home-network", "tiger-watch", {None}),
+                "login": ("set-login-theme", "tiger-shell", {"monsoon", "jonaki", "padma", "neel"}),
+                "stick": ("stick-storage", "drive-removable-media-usb", {"setup", "copy"})}
+    ids = set()
+    for name, (program, icon, choices) in expected.items():
+        prefix = "io.github.tanzir71.tigershell." + name
+        tree = ElementTree.parse(paths.LIB / "polkit" / (prefix + ".policy"))
+        for action in tree.findall("action"):
+            assert action.get("id") not in ids
+            ids.add(action.get("id"))
+            assert action.findtext("icon_name") == icon
+            message = action.findtext("message")
+            assert message.startswith(action.findtext("description") + ". ")
+            assert action.findtext("defaults/allow_active") == "auth_admin"
+            assert action.findtext("defaults/allow_inactive") == action.findtext("defaults/allow_any") == "no"
+            values = {row.get("key").split(".")[-1]: row.text for row in action.findall("annotate")}
+            assert values["path"] == "/usr/lib/tigershell/" + program
+            choices.remove(values.get("argv1"))
+            if name == "login":
+                assert values["argv1"].title() in message
+        assert not choices and prefix in ids
 
 
 @pytest.mark.parametrize("session, before, after", [

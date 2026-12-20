@@ -51,10 +51,10 @@ person can call all twelve methods; other accounts cannot reach a session bus. N
 
 | Helper | Accepts | Refuses | State |
 |---|---|---|---|
-| `stick-storage` (own polkit action) | `setup` or `copy` on standard input, then a name and a passphrase of 12 to 256 printable characters | Any argument; Touch nothing; anything but the boot stick with its pinned two-partition layout; existing storage; a changed stick (checked three times) | OK. Its prompt said "inspect this stick" for a job that writes a partition or copies the encrypted space; now it names both |
-| `practice-session` | `dvwa` or `juice-shop` | Anything else | OK. Generic prompt: #35 |
-| `check-home-network` | No arguments; one JSON line that must match NetworkManager's active connection | Anything that doesn't match; ranges outside private /24 to /30 | OK. Generic prompt every 10 minutes: #35 |
-| `set-login-theme` | One of the four theme names | Anything else | OK. Generic prompt: #35 |
+| `stick-storage` | One argument, `setup` or `copy`. The name and any passphrase travel over standard input | Other arguments, Touch nothing, an unexpected or changed boot stick | Separate prompts for setup and copy |
+| `practice-session` | `dvwa` or `juice-shop` | Anything else | Names the chosen local site |
+| `check-home-network` | No arguments. Each request on the same pipe must match the original connection and NetworkManager | Changed scope, requests less than ten minutes apart, ranges outside private /24 to /30 | One approval per Watch session. The helper exits on EOF or idle timeout |
+| `set-login-theme` | One of the four theme names | Anything else | Names the chosen theme |
 | `airmon-ng stop` (`wifi.normal`) | A card that is listening | Other cards. Starting listen mode is never reachable | OK |
 | `apt update` (`stick.update`) | Nothing | Any value | OK |
 

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <action id="io.github.tanzir71.tigershell.practice">
+    <description>Start a practice site</description>
+    <message>Start a practice site. DVWA runs on this computer only. Nothing on your network can open it.</message>
+    <icon_name>tiger-toolbox</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/tigershell/practice-session</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">dvwa</annotate>
+  </action>
+  <action id="io.github.tanzir71.tigershell.practice.juice-shop">
+    <description>Start a practice site</description>
+    <message>Start a practice site. Juice Shop runs on this computer only. Nothing on your network can open it.</message>
+    <icon_name>tiger-toolbox</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/tigershell/practice-session</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">juice-shop</annotate>
+  </action>
+</policyconfig>

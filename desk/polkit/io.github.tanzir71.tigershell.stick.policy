@@ -3,13 +3,27 @@
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
   <action id="io.github.tanzir71.tigershell.stick">
-    <description>Set up or copy encrypted space on this boot stick</description>
-    <message>Administrator approval is needed to set up the encrypted space on this boot stick, or to copy it.</message>
+    <description>Set up saving on this stick</description>
+    <message>Set up saving on this stick. Makes a locked space in the empty part of the stick. Your files on other drives are not touched.</message>
+    <icon_name>drive-removable-media-usb</icon_name>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>no</allow_inactive>
       <allow_active>auth_admin</allow_active>
     </defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/tigershell/stick-storage</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">setup</annotate>
+  </action>
+  <action id="io.github.tanzir71.tigershell.stick.copy">
+    <description>Copy this stick</description>
+    <message>Copy this stick. Copies the locked space on this stick to a new file on another drive.</message>
+    <icon_name>drive-removable-media-usb</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/tigershell/stick-storage</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">copy</annotate>
   </action>
 </policyconfig>

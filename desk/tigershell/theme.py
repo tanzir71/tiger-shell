@@ -298,7 +298,8 @@ def _apply(action, choice, login):
             step("Slate", lambda: settings.write_private(paths.CONFIG / "slate.css",
                                                         (theme.folder / "slate.css").read_bytes()))
             if login:
-                step("Login screen", run, ["/usr/bin/pkexec", str(paths.LIB / "set-login-theme"), choice],
+                step("Login screen", run, ["/usr/bin/pkexec", "--disable-internal-agent",
+                                           str(paths.LIB / "set-login-theme"), choice],
                      timeout=75)
             step("Desk colours", settings.write_private, _CURRENT, json.dumps(theme.palette, indent=2) + "\n")
             look["theme"] = choice

@@ -82,7 +82,10 @@ install -Dm0755 practice/practice-session "$learn$lib/practice-session"
 install -Dm0644 practice/*.{socket,service} -t "$learn/usr/lib/systemd/system"
 install -Dm0755 watch/check-home-network "$phone$lib/check-home-network"
 install -Dm0755 polkit/stick-storage "$core$lib/stick-storage"
-install -Dm0644 polkit/*.policy -t "$core/usr/share/polkit-1/actions"
+install -Dm0644 "polkit/$prefix.stick.policy" -t "$core/usr/share/polkit-1/actions"
+install -Dm0644 "polkit/$prefix.login.policy" -t "$look/usr/share/polkit-1/actions"
+install -Dm0644 "polkit/$prefix.practice.policy" -t "$learn/usr/share/polkit-1/actions"
+install -Dm0644 "polkit/$prefix.watch.policy" -t "$phone/usr/share/polkit-1/actions"
 for app in toolbox watch phone ingle slate vault; do
     case $app in
         toolbox) dest=$learn ;;

@@ -13,6 +13,64 @@ from tigershell.areas import arrivals, commands, phone
 from tigershell.controls import ControlError, Controls
 
 
+def test_watch_approval_scope(monkeypatch):
+    """No device checks. Exercise the helper's input and expiry rules with a fake clock."""
+    from importlib.machinery import SourceFileLoader
+    from importlib.util import module_from_spec, spec_from_loader
+    from tigershell import paths
+
+    loader = SourceFileLoader("watch_helper", str(paths.LIB / "watch/check-home-network"))
+    helper = module_from_spec(spec_from_loader(loader.name, loader))
+    loader.exec_module(helper)
+    first = b'{"active":"home"}\n'
+
+    def exercise(times, requests, connections):
+        reader = SimpleNamespace(readline=AsyncMock(side_effect=requests), at_eof=lambda: False)
+        monkeypatch.setattr(helper, "monotonic", Mock(side_effect=times))
+        monkeypatch.setattr(helper, "current", AsyncMock(side_effect=connections))
+        monkeypatch.setattr(helper, "check", AsyncMock(return_value=0))
+        result = asyncio.run(helper.approved(reader))
+        return result, helper.check.await_count
+
+    assert exercise([0, 600, 1200, 1800], [first] * 4 + [b""], ["same"] * 4) == (0, 4)
+    assert exercise([0, 599], [first] * 2, ["same"]) == (4, 1)
+    assert exercise([0, 600], [first, b'{"active":"elsewhere"}\n'], ["same"]) == (4, 1)
+    assert exercise([0, 600], [first] * 2, ["same", "different"]) == (4, 1)
+    assert exercise([0], [first], [None]) == (4, 0)
+    assert exercise([], [b""], []) == (0, 0)
+
+
+def test_watch_one_session(monkeypatch):
+    from tigershell.areas import devices
+    scope = dict(token="home", mine=True, owner="one", active="home", uuid="profile", interface="test", router="one")
+    reader = AsyncMock()
+    reader.readline.side_effect = [b"ready\n"] + [b"done\n"] * 4
+    stream = Mock(drain=AsyncMock())
+    process = SimpleNamespace(stdin=stream, stdout=reader, wait=AsyncMock(), returncode=0)
+    monkeypatch.setattr(devices, "_scope", scope)
+    monkeypatch.setattr(devices, "_host", SimpleNamespace(Changed=Mock(), bus=None, controls=Controls()), raising=False)
+    monkeypatch.setattr(devices, "require_unlocked", AsyncMock())
+    monkeypatch.setattr(devices, "session", AsyncMock(return_value=process))
+    monkeypatch.setattr(devices.recipes, "connection", AsyncMock(return_value=scope))
+    monkeypatch.setattr(devices, "_valid", lambda token: token == "home" and stream.write.call_count < 4)
+    monkeypatch.setattr(devices, "_checks", None)
+    waits = []
+
+    async def advance(awaitable, timeout):
+        answer = await awaitable
+        if timeout == 600:
+            waits.append(timeout)
+            raise TimeoutError
+        return answer
+
+    monkeypatch.setattr(devices, "asyncio", SimpleNamespace(wait_for=advance, timeout=asyncio.timeout))
+    asyncio.run(devices._repeat("home"))
+    devices.session.assert_awaited_once()
+    assert stream.write.call_count == 4 and waits[:3] == [600] * 3
+    assert len({call.args[0] for call in stream.write.call_args_list}) == 1
+    stream.close.assert_called_once()
+
+
 @pytest.fixture
 def desk(monkeypatch, tmp_path):
     host = SimpleNamespace(bus=object(), Changed=Mock(), notice=AsyncMock(), controls=Controls(),

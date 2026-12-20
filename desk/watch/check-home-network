@@ -1,11 +1,12 @@
 #!/usr/bin/python3 -I
-"""One approved count on the current private home LAN. No target, option or command arguments."""
+"""Keep Watch approval on one pipe and one unchanged home connection."""
 import asyncio
 import ipaddress
 import json
 import os
 import re
 import sys
+from time import monotonic
 
 from dbus_fast import BusType, Message, MessageType
 from dbus_fast.aio import MessageBus
@@ -62,10 +63,33 @@ async def main():
     reader = asyncio.StreamReader(limit=1024)
     await asyncio.get_running_loop().connect_read_pipe(lambda: asyncio.StreamReaderProtocol(reader), sys.stdin.buffer)
     print("ready", flush=True)
-    request = json.loads(await asyncio.wait_for(reader.readline(), 10))
-    scope = await asyncio.wait_for(current(request), 5)
-    if not scope or reader.at_eof():
-        return 4
+    return await approved(reader)
+
+
+async def approved(reader):
+    first = None
+    earliest = 0
+    while True:
+        line = await asyncio.wait_for(reader.readline(), 900 if first else 10)
+        if not line:
+            return 0
+        now = monotonic()
+        if now < earliest:
+            return 4
+        request = json.loads(line)
+        if not isinstance(request, dict) or (first and first[0] != request):
+            return 4
+        scope = await asyncio.wait_for(current(request), 5)
+        if not scope or reader.at_eof() or (first and first[1] != scope):
+            return 4
+        first = (request, scope)
+        earliest = now + 600
+        if await check(reader, request, scope):
+            return 4
+        print("done", flush=True)
+
+
+async def check(reader, request, scope):
     name, link = scope
     child = await asyncio.create_subprocess_exec("/usr/sbin/arp-scan", "--localnet", "--plain", "--quiet",
         "--interface=" + name, stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE,

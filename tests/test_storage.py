@@ -28,6 +28,18 @@ def test_invalid_length(size):
         stick.check_secret("a" * size, "a" * size)
 
 
+@pytest.mark.parametrize("action", ["setup", "copy"])
+def test_prompt_names_the_storage_action(monkeypatch, action):
+    process = Mock()
+    process.stdout.readline.return_value = json.dumps({"plan": {"action": action}}).encode()
+    start = Mock(return_value=process)
+    monkeypatch.setattr(stick.subprocess, "Popen", start)
+    client = stick.Storage(action)
+    assert start.call_args.args[0] == ["/usr/bin/pkexec", "--disable-internal-agent", stick.HELPER, action]
+    process.stdin.write.assert_not_called()
+    client.close()
+
+
 def test_confirm_before_sending():
     client = stick.Storage.__new__(stick.Storage)
     client.plan = {"action": "setup", "confirmation": "Test USB"}

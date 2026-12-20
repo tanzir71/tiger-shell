@@ -55,10 +55,11 @@ def check_secret(secret, repeat):
 
 class Storage:
     def __init__(self, action):
-        self.process = subprocess.Popen(["/usr/bin/pkexec", "--disable-internal-agent", HELPER],
+        if action not in ("setup", "copy"):
+            raise ControlError("Choose storage setup or a copy.")
+        self.process = subprocess.Popen(["/usr/bin/pkexec", "--disable-internal-agent", HELPER, action],
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         try:
-            self.send(action)
             self.plan = self.receive()["plan"]
             if self.plan["action"] != action:
                 raise ControlError("The stick returned a different operation.", 1)

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <action id="io.github.tanzir71.tigershell.login">
+    <description>Change the sign-in screen</description>
+    <message>Change the sign-in screen. Uses the Padma colours and picture before you sign in.</message>
+    <icon_name>tiger-shell</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/tigershell/set-login-theme</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">padma</annotate>
+  </action>
+  <action id="io.github.tanzir71.tigershell.login.monsoon">
+    <description>Change the sign-in screen</description>
+    <message>Change the sign-in screen. Uses the Monsoon colours and picture before you sign in.</message>
+    <icon_name>tiger-shell</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/tigershell/set-login-theme</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">monsoon</annotate>
+  </action>
+  <action id="io.github.tanzir71.tigershell.login.jonaki">
+    <description>Change the sign-in screen</description>
+    <message>Change the sign-in screen. Uses the Jonaki colours and picture before you sign in.</message>
+    <icon_name>tiger-shell</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/tigershell/set-login-theme</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">jonaki</annotate>
+  </action>
+  <action id="io.github.tanzir71.tigershell.login.neel">
+    <description>Change the sign-in screen</description>
+    <message>Change the sign-in screen. Uses the Neel colours and picture before you sign in.</message>
+    <icon_name>tiger-shell</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/tigershell/set-login-theme</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">neel</annotate>
+  </action>
+</policyconfig>

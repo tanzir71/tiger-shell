@@ -15,7 +15,7 @@ from .. import paths
 from ..controls import ControlError
 from ..portal import _call, require_unlocked
 from ..run import run
-from . import capture, front, phone, stick
+from . import capture, front, stick
 
 _host = None
 _lock = asyncio.Lock()
@@ -87,7 +87,8 @@ def _busy():
     for pct in _copies():
         rows.append(dict(id="copy", glyph="copy", title="Copying this stick", progress=pct,
                          text=f"{pct}%" if pct < 100 else "Saving the last changes"))
-    for name, count in phone.sending():
+    phone = _host.areas.modules.get("phone")
+    for name, count in phone.sending() if phone else ():
         title = f"Sending {count} file{'s' if count != 1 else ''} to {name}" if count else f"Files for {name}"
         rows.append(dict(id="phone", glyph="device-mobile", title=title,
                          text="Sending…" if count else "Check the phone link"))

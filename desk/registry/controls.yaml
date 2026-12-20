@@ -280,8 +280,8 @@
   title: Check my home network
   words: [devices, watch]
   kind: action
-  set: "pkexec --disable-internal-agent /usr/lib/tigershell/check-home-network"
-  explain: Asks which devices are present on this small private network, with administrator approval.
+  set: "/usr/bin/pkexec --disable-internal-agent /usr/lib/tigershell/check-home-network"
+  explain: With administrator approval, Watch checks your home network every 10 minutes until you turn checks off, change connections or sign out.
   touches: Your current local network
   admin: true
 - id: networks.panel

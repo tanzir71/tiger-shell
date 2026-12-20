@@ -203,15 +203,11 @@ async def _listen(token):
             await _stop(process)
 
 
-async def _check(token):
+async def _check(token, process):
     global _running
-    await require_unlocked(_host.bus)
-    process = await session(_command("check"))
     _running = True
     _host.Changed("devices")
     try:
-        if await asyncio.wait_for(process.stdout.readline(), 90) != b"ready\n":
-            raise ControlError("Administrator approval was cancelled or unavailable.", 3)
         current = await recipes.connection()
         await require_unlocked(_host.bus)
         if not _valid(token) or current != _scope:
@@ -220,27 +216,44 @@ async def _check(token):
         process.stdin.write((json.dumps(fields) + "\n").encode())
         await process.stdin.drain()
         async with asyncio.timeout(25):
-            output = await process.stdout.read()
-            if len(output) > 32768 or await process.wait():
-                raise ControlError("Use one private home connection with at most 256 addresses.", 4)
-        if await recipes.connection() == _scope:
-            for line in output.decode("ascii").splitlines():
+            output = []
+            while True:
+                line = await process.stdout.readline()
+                if line == b"done\n":
+                    break
+                if not line or len(line) > 64 or len(output) >= 512:
+                    raise ControlError("Use one private home connection with at most 256 addresses.", 4)
+                output.append(line.decode("ascii").rstrip())
+        if _valid(token) and await recipes.connection() == _scope:
+            for line in output:
                 await _seen(token, line, check=True)
     finally:
         _running = False
-        await _stop(process)
         _host.Changed("devices")
 
 
 async def _repeat(token):
     global _checks, _note
+    process = None
     try:
+        await require_unlocked(_host.bus)
+        if not _valid(token):
+            return
+        process = await session(_command("check"))
+        if await asyncio.wait_for(process.stdout.readline(), 90) != b"ready\n":
+            raise ControlError("Administrator approval was cancelled or unavailable.", 3)
         while _valid(token):
-            await _check(token)
-            await asyncio.sleep(600)
+            await _check(token, process)
+            try:
+                await asyncio.wait_for(process.wait(), 600)
+            except TimeoutError:
+                continue
+            raise ControlError("The Watch approval ended. Turn checks on again to continue.", 3)
     except (OSError, TimeoutError, ValueError, ControlError) as error:
         _note = str(error) if isinstance(error, ControlError) else "Could not finish the home network check."
     finally:
+        if process:
+            await _stop(process)
         _checks = None
         _host.Changed("devices")
 

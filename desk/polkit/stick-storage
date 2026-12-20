@@ -186,9 +186,9 @@ def main():
     os.environ.clear()
     os.environ.update(PATH="/usr/sbin:/usr/bin:/sbin:/bin", LC_ALL="C")
     os.umask(0o077)
-    require(os.geteuid() == 0 and len(sys.argv) == 1, "Use the stick window with administrator approval.")
+    require(os.geteuid() == 0 and len(sys.argv) == 2, "Use the stick window with administrator approval.")
     signal.alarm(30)
-    action = sys.stdin.buffer.readline(12).decode().strip()
+    action = sys.argv[1]
     require(action in ("setup", "copy"), "Choose storage setup or a copy.")
     p = plan(action)
     reply(plan=p)

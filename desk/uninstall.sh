@@ -37,7 +37,7 @@ fi
 rm -f -- /usr/lib/systemd/user/app-io.github.tanzir71.tigershell{,.ui}.service
 rm -f -- /usr/lib/systemd/system/tiger-practice@.{service,socket}
 rm -f -- /usr/lib/systemd/system/tiger-site-{42000,42001}.service
-rm -f -- /usr/share/polkit-1/actions/io.github.tanzir71.tigershell.stick.policy
+rm -f -- /usr/share/polkit-1/actions/io.github.tanzir71.tigershell.{stick,practice,login,watch}.policy
 systemctl daemon-reload
 rm -f -- /usr/share/zsh/vendor-completions/_desk
 rm -f -- /etc/zsh/zshrc.d/tiger.zsh
