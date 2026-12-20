@@ -9780,11 +9780,11 @@
    "title": "Closed, and open",
    "sheet": "More menus: Lists that drop down inside a window",
    "note": "Opens over its own row, with the current choice exactly where it was. Same menu as everywhere.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same list from the new kit/Choice.qml: label, the field in accent.soft while open, menu fill corner 10 with a shadow, rows 26, the current choice lit in accent.base, the tick column kept. The popup opens over its own field as R22.10-12 draw it, so it sits 4 px lower than this picture. Arrivals' rules use it in place of the old ComboBox.",
    "by": "",
-   "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "at": "2026-12-20T12:46Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
     3,
     3
@@ -9813,7 +9813,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
     4,
     4
@@ -9842,7 +9842,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
     3,
     3
@@ -9871,7 +9871,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
     2,
     2
@@ -12258,7 +12258,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
     3,
     6
@@ -12287,7 +12287,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
     2,
     4
@@ -12316,7 +12316,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
     4,
     4
@@ -12345,9 +12345,9 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
-    2,
+    4,
     4
    ],
    "ours": "tests/parity/refine/R27/R27.4.jpg",
@@ -12374,7 +12374,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
     2,
     4
@@ -12403,9 +12403,9 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
-    2,
+    3,
     5
    ],
    "ours": "tests/parity/refine/R27/R27.6.jpg",
@@ -12432,9 +12432,9 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
-    4,
+    3,
     4
    ],
    "ours": "tests/parity/refine/R27/R27.7.jpg",
@@ -12461,7 +12461,7 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
     1,
     4
@@ -12802,9 +12802,9 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
-    2,
+    4,
     7
    ],
    "ours": "tests/parity/refine/R27/R27.21.jpg",
@@ -12831,9 +12831,9 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
-    2,
+    4,
     7
    ],
    "ours": "tests/parity/refine/R27/R27.22.jpg",
@@ -12860,9 +12860,9 @@
    "said": "",
    "by": "",
    "at": "2026-12-20T12:45Z",
-   "compared": "2026-12-20T12:37Z",
+   "compared": "2026-12-20T12:45Z",
    "points": [
-    2,
+    4,
     7
    ],
    "ours": "tests/parity/refine/R27/R27.23.jpg",
