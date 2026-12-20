@@ -27,7 +27,7 @@ C.TextField {
     }
     background: Rectangle {
         radius: 6
-        color: Theme.surfaceRaised
+        color: field.enabled ? Theme.surfaceRaised : Qt.alpha(Theme.surfaceRaised, .55)
         Icon {
             visible: field.search
             x: 10
