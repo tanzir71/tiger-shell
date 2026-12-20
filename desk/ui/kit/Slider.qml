@@ -10,6 +10,9 @@ C.Slider {
     readonly property bool marked: visualFocus || preview === "focus"
     implicitWidth: 180
     implicitHeight: Theme.rowHeight
+    // The track runs to both edges, as in R19.1; the knob stays inside it.
+    leftPadding: 0
+    rightPadding: 0
     from: 0
     to: 100
     stepSize: 5
@@ -20,7 +23,8 @@ C.Slider {
         width: control.availableWidth
         height: 6
         anchors.verticalCenter: parent.verticalCenter
-        color: Theme.lineStrong
+        // Off: a dimmer track, so the part already set still shows.
+        color: control.enabled ? Theme.lineStrong : Qt.alpha(Theme.lineStrong, .11)
         radius: 3
         Rectangle {
             width: parent.width * control.visualPosition
