@@ -1324,10 +1324,10 @@
    "title": "A file, with Open with",
    "sheet": "Menus and X-ray: Menus",
    "note": "The second menu overlaps by 4 px and lines up with its row.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Dolphin includes Show the command and Send to phone. Open With gives Kate and Other Application for the HTML file. The native Wayland popup leaves a gap despite the 4 px Kvantum overlap setting.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:53Z",
    "points": [
     2,
