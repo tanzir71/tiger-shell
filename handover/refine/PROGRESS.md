@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**264 of 569 finished.** 268 to do, 37 built, not checked, 241 checked, 23 left out.
+**265 of 569 finished.** 268 to do, 36 built, not checked, 242 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-07 Other apps | 2 of 2 | - | - |
 | M11-08 The bar | 36 of 36 | - | - |
 | M11-09 The island, the clipboard and workspaces | 17 of 17 | - | - |
-| M11-10 The dock | 3 of 19 | R3.4-19 | - |
+| M11-10 The dock | 4 of 19 | R3.5-19 | - |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
 | M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
@@ -89,6 +89,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R3.1 Name on hover** (2026-12-20, codex): Eleven pins with 24 px Wireshark hover name and running dots. Native panel handle and wallpaper crop.
 - **R3.2 Something from Watch** (2026-12-20, codex): Watch amber badge and exact new device hint from notice fixture. Native dock handle.
 - **R3.3 An app that is not in the dock** (2026-12-20, codex): Unpinned Kate appears last with dot. Plasma uses the live app icon.
+- **R3.4 Padma** (2026-12-20, codex): Light Padma surface and dark marks. Terminal foreground marker, Plasma handle and live crop.
 - **R1.29 Nothing copied** (2026-12-20, codex): Home lab alone on the near-black pill. 36 px Plasma panel and actual wallpaper.
 - **R1.30 Clips here** (2026-12-20, codex): Three clips, mono count and blue dot on a paired reachable phone fixture. Live background.
 - **R1.31 Just copied** (2026-12-20, codex): Check, Copied and truncated mono preview for 1.5 seconds. Actual local text from Klipper.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.7 Joining** (2026-12-20, codex): Joining fan in grey. Native tray and tip, simulated status.
 - **R1.8 No internet** (2026-12-20, codex): Amber wireless warning for no internet. Plasma places the tip.
 - **R1.9 Wi-Fi off** (2026-12-20, codex): Slashed muted wireless off icon. Native tip placement, test item.
-- **R1.10 Wired** (2026-12-20, codex): Wired monitor replaces wireless. Simulated tray item with native spacing.
