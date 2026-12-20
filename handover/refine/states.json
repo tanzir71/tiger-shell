@@ -1419,10 +1419,10 @@
    "title": "Copied",
    "sheet": "Menus and X-ray: The X-ray panel",
    "note": "The word changes for 1.6 seconds. The panel stays open.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Clicked Copy. Copied replaced it on the same row, and reset after 1.6 seconds without closing the panel. wl-paste gave the quoted full path. The fingerprint advice is the same as R2.8.",
    "by": "codex",
-   "at": "2026-12-20T14:28Z",
+   "at": "2026-12-20T14:29Z",
    "compared": "2026-12-20T14:29Z",
    "points": [
     2,
