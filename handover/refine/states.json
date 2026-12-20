@@ -10124,10 +10124,10 @@
    "title": "Title bar, Jonaki",
    "sheet": "More menus: Other apps’ menus",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The same title menu switches to the dark Jonaki green with light type and a thin divider. The five native KWin rows and shortcuts remain in their own order.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:56Z",
    "compared": "2026-12-20T14:54Z",
    "points": [
     1,

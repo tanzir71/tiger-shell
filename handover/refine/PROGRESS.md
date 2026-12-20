@@ -2,12 +2,12 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**65 of 569 finished.** 503 to do, 1 built, not checked, 62 checked, 3 left out.
+**66 of 569 finished.** 503 to do, 0 built, not checked, 63 checked, 3 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
-| M10-03 Menus | 25 of 26 | R22.19 | - |
+| M10-03 Menus | 26 of 26 | - | - |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
@@ -66,6 +66,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R22.19 Title bar, Jonaki** (2026-12-20, codex): The same title menu switches to the dark Jonaki green with light type and a thin divider. The five native KWin rows and shortcuts remain in their own order.
 - **R22.15 At 150% text** (2026-12-20, codex): The Monsoon menu scales to 329 px across at 150 percent. The long labels and shortcuts fit. Konsole draws its own shortcut font and sizes rows to the scaled type.
 - **R22.16 Browser, right-click** (2026-12-20, codex): Right-clicking the local link shows open, save and copy. Firefox ESR paints extra rows and a grey internal surface. Verified separately that a native GTK 3 entry uses the rounded Monsoon menu, 26 px rows and grey disabled Paste.
 - **R22.18 Title bar, Padma** (2026-12-20, codex): The existing KWin menu now changes to the near-white Padma fill with dark text on the first switch. KWin keeps its square outer frame and native commands.
@@ -105,4 +106,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R22.10 More than 8 choices** (2026-12-20, unnamed): Same: from 9 choices a field on top with the magnifier filters as you type, the first match lit, 8 rows before it scrolls. Ours has no blinking cursor in the grab, and no clear button, as drawn.
 - **R22.11 Some can’t be chosen** (2026-12-20, unnamed): Same rows: Backup drive lit with 412 GB free in mono at the right, Kingston and This stick grey with their reasons at the right, not in a tip. Grey rows can't be chosen by pointer or keys.
 - **R22.12 Nothing to choose** (2026-12-20, unnamed): Same: one grey line, Plug a card in, and it shows up here, in a menu one row tall over the field, which keeps its place.
-- **R27.1 Over its own window** (2026-12-20, unnamed): Same question from kit/Question.qml asked by the real Stick window through Window.ask(): 372 wide, corner 14, centred, the window behind under 62% surface.window, red drive tile, the name field with the rest of Backup faint after Back, Erase and copy grey until it matches. The Stick window behind is today's, not the one drawn (its own item), and our grab has KWin's title bar, so the colour points land 24 px off.
