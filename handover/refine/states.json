@@ -4324,10 +4324,10 @@
    "title": "Asks for admin",
    "sheet": "Recipes: After a button",
    "note": "sudo is a part like the others, and gets its own reason.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "All four points agree. The installed local check is rkhunter. Its sudo row explains the need to read protected files, and its facts include the saved report and admin requirement.",
    "by": "codex",
-   "at": "2026-12-20T16:25Z",
+   "at": "2026-12-20T16:28Z",
    "compared": "2026-12-20T16:27Z",
    "points": [
     4,
