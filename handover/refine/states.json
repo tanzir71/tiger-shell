@@ -4571,10 +4571,10 @@
    "title": "An unknown command",
    "sheet": "Shortcut, the full sheet: When there is nothing for this app",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared the same empty-state size and suggestion button. The brief requires hiding unknown text. The button opens the suggested local manual, and the requested offensive examples are absent.",
    "by": "codex",
-   "at": "2026-12-20T18:06Z",
+   "at": "2026-12-20T18:07Z",
    "compared": "2026-12-20T18:06Z",
    "points": [
     2,

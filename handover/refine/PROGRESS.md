@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**167 of 569 finished.** 373 to do, 29 built, not checked, 159 checked, 8 left out.
+**168 of 569 finished.** 373 to do, 28 built, not checked, 159 checked, 9 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
-| M11-03 The full sheet, with every command | 4 of 14 | R9.5-11, F34 | F32, F33 |
+| M11-03 The full sheet, with every command | 5 of 14 | R9.6-11, F34 | F32, F33 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
@@ -62,6 +62,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R8.6 Yours, and ready**: The marked network view was exercised with local traffic, but the depicted network mapping recipe is still unavailable under M10-12. Not claiming that command as verified.
 - **R9.1 Terminal, with a command typed**: Compared all six tiles, five rows and footer at 1000 by 378 using Git. The pictured offensive examples are outside this pass.
+- **R9.5 An unknown command**: Compared the same empty-state size and suggestion button. The brief requires hiding unknown text. The button opens the suggested local manual, and the requested offensive examples are absent.
 - **R22.3 Terminal**: The shortened Konsole popup shows Copy, Paste, Find and Split View Left-Right. This build exposes New Tab only on the main window, File menu and dock, and has no session action for command lookup. Merging the main XML broke the native popup.
 - **R22.7 An app still sending its menu**: Plasma exports the menu when the app has supplied it. The applet has no loading state to display or capture. M10-03 permits this omission.
 - **R22.17 VS Code and Ingle**: VS Code and Ingle use their own Electron popups and are absent from the desk test image. M10-03 explicitly allows leaving out this comparison.
