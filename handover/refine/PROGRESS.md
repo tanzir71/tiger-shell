@@ -2,12 +2,12 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**48 of 569 finished.** 505 to do, 16 built, not checked, 48 checked, 0 left out.
+**49 of 569 finished.** 505 to do, 15 built, not checked, 49 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
-| M10-03 Menus | 8 of 26 | R2.15-17, R22.1-6, R22.8, R22.13-16, R22.18-19 | R22.7, R22.17 |
+| M10-03 Menus | 9 of 26 | R2.16-17, R22.1-6, R22.8, R22.13-16, R22.18-19 | R22.7, R22.17 |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
@@ -67,6 +67,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R2.5 A running app in the dock** (2026-12-20, codex): A running Terminal offers Open New Window, Unpin and Close in a rounded menu above the dock. Plasma uses separate window tiles and adds More and panel settings.
 - **R2.6 The wallpaper** (2026-12-20, codex): After signing in again, the desktop keeps Create New, Paste, Open Terminal, Desktop and Wallpaper and Display Configuration. Plasma adds Icons and Undo and chooses their order.
 - **R2.7 A file, with Open with** (2026-12-20, codex): Dolphin includes Show the command and Send to phone. Open With gives Kate and Other Application for the HTML file. The native Wayland popup leaves a gap despite the 4 px Kvantum overlap setting.
+- **R2.15 Padma** (2026-12-20, codex): Padma now has a light menu, dark type and teal File tab immediately after switching. Dolphin supplies the longer list and icons. The screenshot lacks Rename hover.
 - **R2.8 A file is chosen** (2026-12-20, codex): Dolphin with a selected file. Same seven rows, groups, fingerprint selection, two-line explanation and green fact. We ask for comparison with the maker's code without promising authenticity. The apparent extra height is the matching sidebar behind the 520 by 291 panel.
 - **R2.9 No file is chosen** (2026-12-20, codex): With only the folder selected, the file rows are grey, the folder command uses the actual home path and the foot gives the instruction and Needs a file. The lower-right edge overlaps Dolphin's matching fill.
 - **R2.10 A row that changes something** (2026-12-20, codex): Clicked Rename in the live panel. The amber warning and one-file change replace the green fact. The 26 px rows and two link buttons align within a pixel, with Files behind the panel.
@@ -99,4 +100,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R19.10 Names on hover** (2026-12-20, unnamed): Same three tips from the new kit/Tip.qml: 24 high, corner 6, menu fill with a small shadow, Super V caps inside, two lines at most within 220. The Toolbox, recipes, learning path and command boxes use it after 400 ms. Caps sit up to 1 px apart. The bar and dock tips are Plasma's and belong to M10-03.
 - **R19.11 Scrollbars** (2026-12-20, unnamed): Same card and bar from the new kit/ScrollBar.qml: 6 wide, corner 3, 3 from the edge, no track. It shows while the list moves or under the pointer; the gallery holds it on. Every list in desk/ui uses it now, also the three scroll views.
 - **R19.12 Keys** (2026-12-20, unnamed): Same caps, 4 apart and 18 between groups, 11 px mono. kit/Key.qml now turns KDE's Meta into Super and Return into Enter, so the gallery feeds it Meta and Return. The welcome screen, the island and the manual pages say Super too. The points that disagree are on the letters.
-- **R19.6 Rows** (2026-12-20, unnamed): Same six rows from kit/Row.qml: icon, two lines, hover fill with the Open button, chosen accent.soft with Enter, focus mark 3 px at the left, Off grey with the reason in the row, Waiting with Copying, 61% and nothing spinning. Hover and focus come from the preview property. Rows sit up to 1 px lower than drawn.

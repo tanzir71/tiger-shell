@@ -1556,10 +1556,10 @@
    "title": "Padma",
    "sheet": "Menus and X-ray: The other themes",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Padma now has a light menu, dark type and teal File tab immediately after switching. Dolphin supplies the longer list and icons. The screenshot lacks Rename hover.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:53Z",
    "points": [
     1,
