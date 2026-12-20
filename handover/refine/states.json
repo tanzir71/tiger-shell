@@ -1237,10 +1237,10 @@
    "title": "A longer menu than the screen",
    "sheet": "Menus and X-ray: Menus",
    "note": "A caret row, 26 high. It scrolls while the pointer rests on it.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The native font list scrolled under a stationary pointer. At the bottom its 26 px blue row and down caret agree. Font names make the menu wider than weekdays.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:54Z",
    "points": [
     2,
