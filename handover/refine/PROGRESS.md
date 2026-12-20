@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**311 of 569 finished.** 236 to do, 22 built, not checked, 283 checked, 28 left out.
+**312 of 569 finished.** 236 to do, 21 built, not checked, 284 checked, 28 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-12 The clock | 3 of 3 | - | - |
 | M11-13 Wi-Fi | 8 of 8 | - | - |
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
-| M11-15 Notices | 2 of 23 | R5.20 | R5.1-11, R5.21-23, R27.15-20 |
+| M11-15 Notices | 3 of 23 | - | R5.1-11, R5.21-23, R27.15-20 |
 | M11-16 Alt Tab, keys and screens | 0 of 19 | - | R25.1-19 |
 | M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
@@ -93,6 +93,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R5.18 Remove a file** (2026-12-20, codex): Same 412 by 68 frame, 392 by 48 row, trash icon, question, Move then Keep with red and normal ink. Two colour samples land on letters, whose software edges differ.
 - **R5.19 Forget a phone** (2026-12-20, codex): Same row and corners, phone glyph, question and two buttons. Surface samples match and the two points across button text differ at software glyph edges.
+- **R5.20 Undo beats asking** (2026-12-20, codex): All three colours and the 48 high row, green check, wording and Put back agree. Only software text and glyph edges differ.
 - **R23.13 Adding headphones** (2026-12-20, codex): Simulated nearby devices on the live Plasma bar. Same title, two rows, icons, Add buttons and tip, all four colours. Plasma rounds the top padding by a pixel and software text edges differ.
 - **R23.14 A keyboard with a code** (2026-12-20, codex): Clicking Add in the fixture gives the same keyboard, prompt, six grouped mono digits and waiting line. Both colours agree. One pixel of vertical rounding and software edges. No physical pairing.
 - **R23.15 Where the sound goes** (2026-12-20, codex): Same three rows, icons, Earbuds highlight and tick, 64% and HDMI hint. Three colour points agree. Plasma rounds the top by one pixel. wpctl confirmed the selected virtual output.
@@ -130,4 +131,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R3.11 Asking for you** (2026-12-20, codex): Qt attention request on a sample Ingle window gave amber badge and accent dot per brief. No flash.
 - **R3.12 Keyboard focus** (2026-12-20, codex): Keyboard navigation to Slate shows the blue 28 px focus stroke. Plasma rounds the edge.
 - **R3.13 Files held over it** (2026-12-20, codex): Held three local files over Phone, 24 px Send 3 files hint and hover backing. Cancelled before drop, simulated paired device.
-- **R3.14 Sending** (2026-12-20, codex): Sending, 64% and 2 px progress track. Simulated nine files remaining of 25. Native adjacent tiles.
