@@ -9495,10 +9495,10 @@
    "title": "1280 by 720",
    "sheet": "Windows and other people’s apps: Arranging windows: Super and Enter. Shown small, 10 px gaps at real size",
    "note": "Two at most side by side. The third goes behind.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "At 1280 by 720, two columns only. Third window behind the right app with a 12 px offset. Real Padma bar and captions appear in the saved full desktop.",
    "by": "codex",
-   "at": "2026-12-20T22:21Z",
+   "at": "2026-12-20T22:23Z",
    "compared": "2026-12-20T22:23Z",
    "points": [
     4,
