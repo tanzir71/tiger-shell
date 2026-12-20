@@ -10739,10 +10739,10 @@
    "title": "The recipes, as a list",
    "sheet": "Toolbox, the rest: Pages",
    "note": "The right column opens only when one is chosen, so the list gets the width. Opens the recipe as in R8.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Nine of ten colour points match, with the shared sidebar, recipe search, filters and full-width rows. The actual 24 cards are in registry order with an extra filter for Practice. Checked search and opening a result.",
    "by": "codex",
-   "at": "2026-12-20T16:24Z",
+   "at": "2026-12-20T16:27Z",
    "compared": "2026-12-20T16:24Z",
    "points": [
     9,
