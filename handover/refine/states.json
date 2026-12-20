@@ -9285,10 +9285,10 @@
    "title": "Keys",
    "sheet": "Shared parts: Small shared parts",
    "note": "Super, never Meta. Arrows as words. One cap per key, 4 apart, 11 px mono.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same caps, 4 apart and 18 between groups, 11 px mono. kit/Key.qml now turns KDE's Meta into Super and Return into Enter, so the gallery feeds it Meta and Return. The welcome screen, the island and the manual pages say Super too. The points that disagree are on the letters.",
    "by": "",
-   "at": "2026-12-20T12:23Z",
+   "at": "2026-12-20T12:24Z",
    "compared": "2026-12-20T12:23Z",
    "points": [
     8,
