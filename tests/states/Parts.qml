@@ -11,6 +11,8 @@ Window {
     property string page: "controls"
     readonly property var columns: ["Rest", "Hover", "Pressed", "Focus", "Off", "Busy"]
     readonly property var left: [120, 205.5, 290.5, 376, 461.5, 546.5]
+    // The rows of small parts (icon, tick, slider) are on a wider grid in the picture.
+    readonly property var wide: [120, 212, 304, 396, 488, 580]
     title: "Parts"
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
@@ -61,7 +63,7 @@ Window {
                         required property string modelData
                         required property int index
                         readonly property string column: modelData
-                        x: root.left[index]
+                        x: (["Icon", "Tick", "Slider"].includes(line.modelData) ? root.wide : root.left)[index]
                         anchors.verticalCenter: parent.verticalCenter
                         sourceComponent: ({"Main button": button, "Button": button, "Stop": button, "Link": button,
                                            "Icon": button, "Tab": button, "Switch": toggle, "Tick": tick, "Slider": slider})[line.modelData] || null

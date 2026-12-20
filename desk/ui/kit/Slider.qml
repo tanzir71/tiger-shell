@@ -30,7 +30,7 @@ C.Slider {
             width: parent.width * control.visualPosition
             height: parent.height
             radius: 3
-            color: !control.enabled ? Theme.lineStrong :
+            color: !control.enabled ? Qt.alpha(Theme.textPrimary, .3) :
                    control.marked || control.held ? Theme.accentBase : Theme.textPrimary
         }
     }
