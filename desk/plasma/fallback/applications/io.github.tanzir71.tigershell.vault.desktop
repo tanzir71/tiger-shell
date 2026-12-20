@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Vault
+Icon=keepassxc
+NoDisplay=true
+Exec=desk app missing-vault
+Terminal=false

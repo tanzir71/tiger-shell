@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Slate
+Icon=tiger-slate
+NoDisplay=true
+Exec=desk app missing-slate
+Terminal=false

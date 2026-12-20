@@ -1,0 +1,13 @@
+{
+ "Dock.ready": {"answers": {"State setup": {"installed": true, "missing": []}}},
+ "Dock.watch": {"answers": {"State setup": {"installed": true, "missing": [], "watchNotice": true}}},
+ "Dock.failed": {"answers": {"State setup": {"installed": true, "missing": [], "failed": "kali-burpsuite"}}},
+ "Dock.send": {"answers": {"State setup": {"installed": true, "missing": []},
+     "State phone": {"sending": {"files": 25, "remaining": 9, "percent": 64}}}},
+ "Dock.drop": {"answers": {"State setup": {"installed": true, "missing": []},
+     "State phone": {"main": "sample", "devices": [{"id": "sample", "paired": true, "reachable": true,
+                                                      "permissions": {"files": true}}]},
+     "Act phone send": {"ok": true}}},
+ "Dock.missing": {"answers": {"State setup": {"installed": true, "missing": ["org.wireshark.Wireshark"]}}},
+ "Dock.clear": {}
+}

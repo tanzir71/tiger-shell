@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Wireshark
+Icon=org.wireshark.Wireshark
+NoDisplay=true
+Exec=desk app missing-wireshark
+Terminal=false

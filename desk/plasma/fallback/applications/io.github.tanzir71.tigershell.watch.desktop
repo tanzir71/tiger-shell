@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Watch
+Icon=tiger-watch
+NoDisplay=true
+Exec=desk app missing-watch
+Terminal=false

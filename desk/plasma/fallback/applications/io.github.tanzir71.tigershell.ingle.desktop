@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Ingle
+Icon=tiger-ingle
+NoDisplay=true
+Exec=desk app missing-ingle
+Terminal=false

@@ -73,10 +73,12 @@
                       prefix + "ingle", prefix + "slate", prefix + "vault", prefix + "phone"];
         configure(dock.addWidget("org.kde.plasma.icontasks"), {
             launchers: apps.map(function (id) { return "applications:" + id + ".desktop"; }),
-            groupingStrategy: 0, groupPopups: false, groupedTaskVisualization: 3,
-            showToolTips: true, tooltipControls: false, taskHoverEffect: false, maxStripes: 1,
+            groupingStrategy: 1, groupPopups: true, onlyGroupWhenFull: false, groupedTaskVisualization: 3,
+            showToolTips: false, tooltipControls: false, taskHoverEffect: false, maxStripes: 1,
             highlightWindows: false, fill: false, iconSpacing: 0
         });
+        // Only icontasks owns the tiles, actions, windows and grouping.
+        if (knownWidgetTypes.indexOf(prefix + "dockstyle") >= 0) dock.addWidget(prefix + "dockstyle");
     } catch (error) {
         bar.remove();
         dock.remove();

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Toolbox
+Icon=tiger-toolbox
+NoDisplay=true
+Exec=desk app missing-toolbox
+Terminal=false

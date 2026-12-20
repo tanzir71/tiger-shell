@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Phone
+Icon=tiger-phone
+NoDisplay=true
+Exec=desk app missing-phone
+Terminal=false

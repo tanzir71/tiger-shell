@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+Icon=system-file-manager
+NoDisplay=true
+Exec=desk app missing-files
+Terminal=false

@@ -11,7 +11,7 @@ Names and shapes that more than one part uses. Don't rename. Add new ones here i
 | Background service | `tigershell.service_main`, run by the user unit `app-io.github.tanzir71.tigershell.service` (this exact pattern lets the desktop give it permissions) |
 | Window host | `tigershell.ui_main`, unit `app-io.github.tanzir71.tigershell.ui.service` |
 | D-Bus name | `io.github.tanzir71.TigerShell`, object `/io/github/tanzir71/TigerShell`, session bus |
-| Plasma widgets | `io.github.tanzir71.tigershell.<name>`: `island`, `xray`, `stick`, `control` |
+| Plasma widgets | `io.github.tanzir71.tigershell.<name>`: `island`, `xray`, `stick`, `control`, `dockstyle` (visuals for Plasma icontasks) |
 | Theme ids | `monsoon`, `padma`, `jonaki`, `neel`. Plasma names: `TigerMonsoon` and so on |
 | Installed files | `/usr/lib/tigershell/` (Python, QML), `/usr/share/tigershell/` (data) |
 | Your files | `~/.config/tigershell/` settings, `~/.local/share/tigershell/` state, `$XDG_RUNTIME_DIR/tigershell/` short-lived |
@@ -406,6 +406,7 @@ Names fixed in advance for M10 to M12, so that items can be built in any order. 
 | M11-03 | `State("cheats")` | `known` is true for any command with a tldr page, a line in `tools.json` or a manual page |
 | M11-09 | Area `workspaces` | `State("workspaces")` gives `[{id, name, current, clips}]`. `Act("workspaces", "new" \| "name" \| "remove" \| "go", {id, name})` uses KWin IDs and names up to 24 characters. Loadout `[workspaces]` takes `names` in order, keeping extra desktops. |
 | M11-09 | Clipboard search | `State("clips")` adds `offline` if Klipper is unavailable. `Act("clips", "search", {})` returns metadata across workspaces with `here` and `workspace`. Only this explicit search may pass `every: true` for clip actions. |
+| M11-10 | Dock labels | `State("setup")` includes missing launcher IDs in `missing`, the last `failed` ID for ten seconds and `watchNotice`. `Act("setup", "failed", {name})` accepts one dock key. `desk app missing-KEY` offers the software manager for a missing launcher. `State("phone").sending` gives `files`, `remaining` and `percent` by file count, `{unknown: true}` for a lost link, or `{}` when idle. |
 | M11-12 to M11-14 | Widgets | `clock`, `network`, `bluetooth`, `power`, beside `island`, `xray`, `stick`, `control` |
 | M11-16 | Look-and-feel package | `io.github.tanzir71.tigershell.desktop`: the pill, the screen chooser and the lock screen. Falls back to Breeze for the rest |
 | M11-16 | Window switcher | `io.github.tanzir71.tigershell.switcher` |

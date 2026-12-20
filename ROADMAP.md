@@ -179,7 +179,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-07 Other apps | Built | Firefox uses the desk title bar and tab colours. Firefox and Kate now share KDE’s file chooser. |
 | M11-08 The bar | Built | The bar keeps the active app’s name in view and shows when the screen is being recorded or the stick is nearly full. |
 | M11-09 The island, the clipboard and workspaces | Built | Right-click the middle of the bar to name a workspace. Super V finds its clips, even after you sign in again. |
-| M11-10 The dock | Planned |  |
+| M11-10 The dock | Building now |  |
 | M11-11 The control centre | Planned |  |
 | M11-12 The clock | Planned |  |
 | M11-13 Wi-Fi | Planned |  |

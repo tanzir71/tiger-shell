@@ -210,37 +210,50 @@ DOCK = {"height": 58, "top": 5, "bottom": 5, "dot": 4, "gap": 10}
 
 
 def tasks(c):
-    """Dock states. A running app gets a 4 px dot under its tile, and no state draws a background.
-
-    Each task is as wide as the dock is high. The corners take all but the dot's width, so the
-    stretched bottom edge stays round. Launchers use the bare prefix with the same margins, so
-    their icons line up with running ones; hover falls back to the state below it."""
+    """Plasma stretches the edge between two fixed corners. Keep each mark in that edge."""
     height, top, bottom, dot = DOCK["height"], DOCK["top"], DOCK["bottom"], DOCK["dot"]
-    corner, middle = (height - dot) // 2, height - top - bottom
-    width = 2 * corner + dot
-    states = (("", None), ("normal", c["text.secondary"]), ("focus", c["text.primary"]),
-              ("minimized", c["text.tertiary"]), ("attention", c["state.warn"]))
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width + 8}" height="{len(states) * (height + 4)}">']
-    for row, (state, colour) in enumerate(states):
+    middle = height - top - bottom
+    # The hover-only frame keeps the launchers unmarked. Other states hold their
+    # own dot under the hover fill. Plasma clips progress to the current fraction.
+    states = {"": (4, None), "normal": (4, "text.primary"), "focus": (12, "text.primary"),
+              "minimized": (4, "text.tertiary"), "attention": (4, "accent.base"),
+              "progress": (56, "accent.base"), "multiple": (14, "text.primary"),
+              "keyboard": (28, "accent.base"), "failed": (4, "state.stop")}
+    width = height
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width + 8}" height="{(len(states)+1) * (height + 4)}">']
+    for row, (state, (span, token)) in enumerate(states.items()):
         p, y0 = state + "-" if state else "", row * (height + 4)
-        for name, x, y, w, h in (("topleft", 0, 0, corner, top), ("top", corner, 0, dot, top),
-                                 ("topright", corner + dot, 0, corner, top), ("left", 0, top, corner, middle),
-                                 ("center", corner, top, dot, middle), ("right", corner + dot, top, corner, middle),
+        corner = (width - span) // 2
+        for name, x, y, w, h in (("topleft", 0, 0, corner, top), ("top", corner, 0, span, top),
+                                 ("topright", corner + span, 0, corner, top), ("left", 0, top, corner, middle),
+                                 ("center", corner, top, span, middle), ("right", corner + span, top, corner, middle),
                                  ("bottomleft", 0, top + middle, corner, bottom),
-                                 ("bottomright", corner + dot, top + middle, corner, bottom)):
+                                 ("bottomright", corner + span, top + middle, corner, bottom)):
             parts.append(f'  <rect id="{p}{name}" x="{x}" y="{y0 + y}" width="{w}" height="{h}" fill-opacity="0"/>')
         parts.append(f'  <g id="{p}bottom">')
-        parts.append(f'    <rect x="{corner}" y="{y0 + top + middle}" width="{dot}" height="{bottom}" fill-opacity="0"/>')
-        if colour:
-            # On whole pixels, so the dot stays sharp and clear of the dock's edge.
-            cy = y0 + top + middle + bottom // 2
-            parts.append(f'    <circle cx="{corner + dot / 2}" cy="{cy}" r="{dot / 2}" fill="{colour}"/>')
+        parts.append(f'    <rect x="{corner}" y="{y0 + top + middle}" width="{span}" height="{bottom}" fill-opacity="0"/>')
+        if token:
+            colour = c[token]
+            cy = y0 + height - 3
+            if state == "multiple":
+                for x in (corner + dot // 2, width - corner - dot // 2):
+                    parts.append(f'    <circle cx="{x}" cy="{cy}" r="2" fill="{colour}"/>')
+            else:
+                thickness = 2 if state in ("progress", "keyboard") else dot
+                parts.append(f'    <rect x="{corner}" y="{cy - thickness // 2}" width="{span}" '
+                             f'height="{thickness}" rx="{thickness // 2}" fill="{colour}"/>')
         parts.append("  </g>")
         for name, w, h in (("left", 1, 1), ("right", 1, 1), ("top", 1, top), ("bottom", 1, bottom)):
             parts.append(f'  <rect id="{p}hint-{name}-margin" x="{width + 4}" y="{y0}" width="{w}" height="{h}"'
                          ' fill-opacity="0"/>')
         parts.append(f'  <rect id="{p}hint-stretch-borders" x="{width + 6}" y="{y0}" width="1" height="1"'
                      ' fill-opacity="0"/>')
+    parts.append(f'  <g transform="translate(0 {len(states) * (height + 4)})">')
+    hover = frame(c["surface.hover"], 14, {"hover": 1})
+    parts.extend(hover.splitlines()[1:-1])
+    parts.append("  </g>")
+    # Our multiple prefix draws the group count in place of the native chevron.
+    parts.append('  <rect id="group-expander-bottom" width="4" height="4" fill-opacity="0"/>')
     return "\n".join([*parts, "</svg>"])
 
 

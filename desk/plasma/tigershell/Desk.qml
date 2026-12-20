@@ -46,6 +46,7 @@ Item {
     function icon(name: string): string { return "tiger-" + name }
     signal changed(string area)
     signal showWindow(string name)
+    signal noticeArea(string area)
 
     DBus.SignalWatcher {
         busType: DBus.BusType.Session
@@ -54,7 +55,7 @@ Item {
         iface: bridge.iface
         function dbusChanged(area) { bridge.changed(area) }
         function dbusShowWindow(name) { bridge.showWindow(name) }
-        function dbusNotice(payload) {} // Notifications are handled by Plasma.
+        function dbusNotice(payload) { bridge.noticeArea(JSON.parse(payload).area || "") }
     }
     function call(method, args, done) {
         DBus.SessionBus.asyncCall({

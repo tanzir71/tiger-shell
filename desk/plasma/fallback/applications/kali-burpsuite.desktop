@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Burp Suite
+Icon=kali-burpsuite
+NoDisplay=true
+Exec=desk app missing-burpsuite
+Terminal=false

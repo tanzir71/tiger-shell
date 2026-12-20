@@ -25,6 +25,7 @@ _CODE = re.compile(r"[0-9A-F]{8}")
 _lock = asyncio.Lock()
 _dirty = asyncio.Event()
 _outgoing = {}
+_totals = {}
 _host = None
 PLUGINS = {"input": "mousepad", "clipboard": "clipboard", "files": "share",
            "notices": "sendnotifications", "microphone": "tigervoice", "ring": "findmyphone",
@@ -193,7 +194,7 @@ async def state():
     async with _lock:
         try:
             data = await _snapshot()
-            return {**data, "text": _describe(data)}
+            return {**data, "text": _describe(data), "sending": transfer_status()}
         except (OSError, ValueError) as error:
             raise ControlError("Check the main phone setting.", 1) from error
 
@@ -308,7 +309,8 @@ async def _transfer(action, data, args):
     except OSError as error:
         raise ControlError("Check the files and their permissions.", 1) from error
     share = path + "/share"
-    _outgoing[share] = (phone["name"], len(urls))
+    _totals[share] = (_outgoing.get(share, ("", 0))[1] or 0) + len(urls)
+    _outgoing[share] = (phone["name"], _totals[share])
     try:
         await _call(share, DEVICE + ".share", "shareUrls", "as", [urls])
     finally:
@@ -322,6 +324,17 @@ def sending():
     return list(_outgoing.values())
 
 
+def transfer_status():
+    """KDE Connect reports files still in flight, not byte counts."""
+    if not _outgoing:
+        return {}
+    if any(left is None for _, left in sending()):
+        return {"unknown": True}
+    total = sum(_totals.get(path, 0) for path in _outgoing)
+    left = sum(count for _, count in sending())
+    return {"files": total, "remaining": left, "percent": max(0, round(100 * (total - left) / max(total, 1)))}
+
+
 async def _progress():
     # Under _lock, so a new send can't slip between checking the count and removing it.
     for path, (name, _) in list(_outgoing.items()):
@@ -333,8 +346,10 @@ async def _progress():
         else:
             if count:
                 _outgoing[path] = (name, count)
+                _totals[path] = max(count, _totals.get(path, 0))
             else:
                 del _outgoing[path]
+                _totals.pop(path, None)
 
 
 async def act(action, args):
@@ -387,7 +402,10 @@ async def watch():
                     await asyncio.wait_for(_dirty.wait(), 1)
                 except TimeoutError:
                     async with _lock:
+                        before = transfer_status()
                         await _progress()
+                        if before != transfer_status():
+                            _host.Changed("phone")
                     continue
             else:
                 await _dirty.wait()
@@ -409,6 +427,7 @@ async def watch():
         with suppress(OSError, ValueError):
             _dock_actions(False)
         _outgoing.clear()
+        _totals.clear()
         _host.bus.remove_message_handler(changed)
         for rule in rules:
             with suppress(ControlError):

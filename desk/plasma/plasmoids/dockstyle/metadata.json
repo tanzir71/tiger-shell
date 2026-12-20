@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "io.github.tanzir71.tigershell.dockstyle",
+    "Name": "Dock labels",
+    "Description": "Compact names and status marks on Plasma’s Icons-only Task Manager.",
+    "Icon": "preferences-desktop-icons",
+    "Version": "1.0",
+    "License": "GPL-3.0-or-later",
+    "Category": "System"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

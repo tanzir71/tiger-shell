@@ -2,6 +2,10 @@
 import asyncio
 import json
 import logging
+import os
+from pathlib import Path
+from shutil import which
+from time import monotonic
 
 from dbus_fast import Message, MessageType
 
@@ -13,6 +17,7 @@ _layout = paths.PLASMA / "layout/org.kde.plasma.desktop-layout.js"
 _lock = asyncio.Lock()
 _bus = None
 _host = None
+_failure = ("", 0)
 DOCK = {
     "files": "org.kde.dolphin", "browser": "firefox-esr", "terminal": "org.kde.konsole",
     "wireshark": "org.wireshark.Wireshark", "burpsuite": "kali-burpsuite",
@@ -27,8 +32,22 @@ def bind(host):
     _bus = host.bus
 
 
+def missing_apps():
+    roots = [paths.STATE.parent]
+    fallback = (paths.PLASMA / "fallback").resolve()
+    roots.extend(Path(p) for p in os.environ.get("XDG_DATA_DIRS", "/usr/local/share:/usr/share").split(":")
+                 if p.startswith("/") and Path(p).resolve() != fallback)
+    commands = {"vault": "keepassxc", "ingle": "ingle", "slate": "slate"}
+    return [app for name, app in DOCK.items()
+            if (name in commands and not which(commands[name]))
+            or not any((root / "applications" / (app + ".desktop")).is_file() for root in roots)]
+
+
 def state():
-    return {"installed": _backup.exists()}
+    name, until = _failure
+    return {"installed": _backup.exists(), "missing": missing_apps(),
+            "watchNotice": bool(_host and any(area == "devices" for area, _ in _host.notice_actions.values())),
+            "failed": name if until > monotonic() else ""}
 
 
 async def _plasma(method, script=None, *, timeout=15):
@@ -73,6 +92,14 @@ async def dock(apps=None):
 
 
 async def act(action, args):
+    global _failure
+    if action == "failed":
+        name = args.get("name")
+        if not isinstance(name, str) or name not in DOCK:
+            raise ControlError("Choose a pinned app.")
+        _failure = (DOCK[name], monotonic() + 10)
+        await _host.notice("setup", "Could not start " + name.title(), "Check that the app is installed and try again.")
+        return {"ok": True}
     if action not in ("apply", "undo") or args:
         raise ControlError("Use desk setup or desk setup --undo.")
     async with _lock:
