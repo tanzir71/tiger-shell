@@ -147,7 +147,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 
 | Item | State | Note |
 |---|---|---|
-| M10-01 Every state on demand, and held against its picture | Planned |  |
+| M10-01 Every state on demand, and held against its picture | Building now | tests/container/Dockerfile written from docker history (stages desktop, vm, apps with wireshark and qt-style-kvantum, grub, editors; base stages copied from packaging/Dockerfile); its apps build is being checked. Next: the double in desk/tigershell/bus.py (StatesBus, TIGER_STATES, answers keyed 'Method arg0 arg1', then 'Method arg0', then 'Method'), theme-windows.py --states, desk-shots.sh STATE_SHOTS with tests/states/R22.sh, and a small stand-in service for Plasma widgets (Desk.qml can't read the environment). |
 | M10-02 Shared parts, drop-down lists and the question window | Planned |  |
 | M10-03 Menus | Planned |  |
 | M10-04 The X-ray panel | Planned |  |

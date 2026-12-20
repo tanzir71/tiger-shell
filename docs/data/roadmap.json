@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T00:02Z",
+ "updated": "2026-12-20T09:06Z",
  "milestones": [
   {
    "id": "M0",
@@ -959,11 +959,11 @@
      "summary": "Any screen can be shown without a phone, a weak signal or a full stick.",
      "effort": "M",
      "feature": [],
-     "status": "todo",
-     "note": "",
-     "started": "",
+     "status": "doing",
+     "note": "tests/container/Dockerfile written from docker history (stages desktop, vm, apps with wireshark and qt-style-kvantum, grub, editors; base stages copied from packaging/Dockerfile); its apps build is being checked. Next: the double in desk/tigershell/bus.py (StatesBus, TIGER_STATES, answers keyed 'Method arg0 arg1', then 'Method arg0', then 'Method'), theme-windows.py --states, desk-shots.sh STATE_SHOTS with tests/states/R22.sh, and a small stand-in service for Plasma widgets (Desk.qml can't read the environment).",
+     "started": "2026-12-20T09:01Z",
      "finished": "",
-     "by": ""
+     "by": "claude"
     },
     {
      "id": "M10-02",
@@ -1678,6 +1678,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-20T09:06Z",
+   "id": "M10-01",
+   "state": "doing",
+   "text": "tests/container/Dockerfile written from docker history (stages desktop, vm, apps with wireshark and qt-style-kvantum, grub, editors; base stages copied from packaging/Dockerfile); its apps build is being checked. Next: the double in desk/tigershell/bus.py (StatesBus, TIGER_STATES, answers keyed 'Method arg0 arg1', then 'Method arg0', then 'Method'), theme-windows.py --states, desk-shots.sh STATE_SHOTS with tests/states/R22.sh, and a small stand-in service for Plasma widgets (Desk.qml can't read the environment).",
+   "by": "claude"
+  },
+  {
    "at": "2026-12-20T00:02Z",
    "id": "M2-06",
    "state": "tested",
@@ -2228,13 +2235,6 @@
    "id": "M4-03",
    "state": "done",
    "text": "Check Wi-Fi cards, mute the microphone and see what the stick saves from Control centre",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T14:55Z",
-   "id": "M4-02",
-   "state": "done",
-   "text": "Find apps, settings, tools and notes with everyday phrases in English and Bangla",
    "by": "codex"
   }
  ]
