@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**148 of 569 finished.** 396 to do, 25 built, not checked, 141 checked, 7 left out.
+**149 of 569 finished.** 396 to do, 24 built, not checked, 142 checked, 7 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-14 The learning path, with real tools | 1 of 9 | - | R7.13, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
-| M11-01 Shortcut presses the keys | 19 of 23 | R28.5, R28.28, F26, F27 | - |
+| M11-01 Shortcut presses the keys | 20 of 23 | R28.5, F26, F27 | - |
 | M11-02 Shortcut's own window | 0 of 11 | - | R28.20-26, F28, F29, F30, F31 |
 | M11-03 The full sheet, with every command | 0 of 14 | - | R9.1-11, F32, F33, F34 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
@@ -88,6 +88,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.18 On the line** (2026-12-20, codex): Same four rows and the three position choices beside the highlighted row. Middle tick and all three colours match. Live dock behind.
 - **R28.19 At the pointer** (2026-12-20, codex): Same four keys, 358 by 158 card, tabs and pencil. The isolated grab lacks the white pointer marker. A separate Back event at 505,436 opened it just above and to the right in KWin.
 - **R28.27 Padma** (2026-12-20, codex): Same Files tiles and footer on Padma, all eight colours match. Transparent margins in the software window capture.
+- **R28.28 Jonaki** (2026-12-20, codex): Same six tiles, footer and spacing on Jonaki. All eight colours pass. No wallpaper behind the window capture.
 - **R27.9 Something is not finished** (2026-12-20, codex): Three 40 px rows and all actions align. Qt rounds labels by a pixel and the layer capture omits wallpaper. Tested real copy locks and simulated capture and transfer updates.
 - **R27.10 An app will not close** (2026-12-20, codex): The file name and three choices align. A real Kate edit was detected and KWin switched to a chosen window. Uses title, modal and response changes, so silent vetoes without a window are not named. Tested the 60 second expiry with a fake clock.
 - **R27.11 Waiting, then leaving** (2026-12-20, codex): The 84% fill, Stay button and header line up. The layer grab has a plain background. Tests rechecked new work, cancellation and one deferred logout using a mock.
@@ -109,4 +110,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R8.5 A file name with spaces** (2026-12-20, codex): Full absolute path with spaces quoted as one value in a picker chip. Four of six points agree. Retained the option terminator and full path for predictable handling in Terminal.
 - **R8.7 Connected, not marked** (2026-12-20, codex): Six of seven colour samples match. The permission switch is off and the foot explains why both actions are off. The service withholds the command until the connection is marked.
 - **R8.8 Not connected** (2026-12-20, codex): Six of six samples match. No network yet offers Open Connections. The line is withheld pending permission, and the footer says why.
-- **R8.9 Two networks at once** (2026-12-20, codex): Both current connections appear without preselection. Five of seven samples agree. The buttons sit closer to the question and the line stays hidden. Service tests confirm choosing one grants no permission.
