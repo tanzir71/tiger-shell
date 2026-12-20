@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**92 of 569 finished.** 459 to do, 18 built, not checked, 87 checked, 5 left out.
+**93 of 569 finished.** 459 to do, 17 built, not checked, 88 checked, 5 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -14,7 +14,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
 | M10-08 Find a tool | 2 of 9 | R7.4, R24.1-2, R24.18, R24.21 | R7.3, F3 |
 | M10-09 The tool's own column | 4 of 21 | R7.6-10, R24.6-9, R24.16-17 | R7.5, R7.11-12, R24.11-13 |
-| M10-10 Learn, and what you know | 3 of 5 | R7.14, R24.3 | - |
+| M10-10 Learn, and what you know | 4 of 5 | R7.14 | - |
 | M10-11 The Toolbox in smaller windows | 0 of 6 | - | R20.4-5, R24.22-25 |
 | M10-12 Recipes that do what they say | 0 of 12 | - | F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16 |
 | M10-13 The recipe page | 0 of 19 | - | R8.1-17, R20.6, R24.4 |
@@ -70,6 +70,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R7.1 With some progress** (2026-12-20, codex): Learn shows 14 known, a per-job summary, course progress and six suggestions. Actual tool names, job totals and the current step come from the saved progress and catalogue. Twelve of thirteen colour points match.
 - **R7.2 The first time** (2026-12-20, codex): New profile shows zero known tools and three instructions in place of the bars. All thirteen colour points match. Suggestions are drawn from the reviewed starters and the longer descriptions wrap.
+- **R24.3 Tools you know** (2026-12-20, codex): All four colour points match. The count opens newest-first names, dots, descriptions and dates. Fourteen live rows push Nearly there below the fold. Pressing Start over showed confirmation and kept the saved record untouched.
 - **F4 What you know** (2026-12-20, codex): Answered the Foremost question in Toolbox, placed its reviewed line twice in Konsole and cleared both without running them. Reopening Learn after restarting the UI showed Foremost in the known list and a new next-level suggestion. Loadout restore, undo, refusal and privacy tests passed.
 - **R24.10 It needs a file** (2026-12-20, codex): Same Binwalk prompt and two actions, Put disabled until a file is chosen. The command and 44 px chooser use the shared controls. The action row is sixteen pixels higher in this run.
 - **R24.14 A name that is too long** (2026-12-20, codex): The column shows a two-line title, description and a single working manual button. Geist fits the full title on two lines here. The result row elides in the middle with a tooltip as intended.
@@ -107,4 +108,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R2.16 Jonaki** (2026-12-20, codex): Jonaki uses the green menu and yellow File tab on the same open Dolphin window. Plasma displays the app icons, order and shortcuts. Rename is not hovered in the grab.
 - **R2.17 Neel** (2026-12-20, codex): The same open menu now uses the Neel blue fill and orange active tab. The unhighlighted Rename and extra rows are from the live Files menu.
 - **R22.1 A title bar** (2026-12-20, codex): The title menu has Monsoon fill, 26 px rows and a divider before Close. KWin draws square outside corners in this session, adds icons and groups the secondary actions under More Actions.
-- **R22.2 A clip, in the clipboard** (2026-12-20, codex): With two real clipboard entries and the simulated phone, all six labels, two dividers and four mono hints line up in the 236 by 184 popup. The island is behind it instead of the wallpaper.
