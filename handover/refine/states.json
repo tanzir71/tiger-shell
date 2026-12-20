@@ -10829,10 +10829,10 @@
    "title": "Off, or no card",
    "sheet": "What the bar opens: Wi-Fi: the bar’s icon opens this, not Plasma’s list",
    "note": "Off keeps the list’s place with one line.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The off state has the same switch and spacing, but the sentence only says Wi-Fi is off. The reference promises complete radio invisibility even with Bluetooth active. The real no-adapter case was checked separately.",
    "by": "codex",
-   "at": "2026-12-20T21:03Z",
+   "at": "2026-12-20T21:05Z",
    "compared": "2026-12-20T21:04Z",
    "points": [
     4,
