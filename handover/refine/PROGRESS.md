@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**312 of 569 finished.** 216 to do, 41 built, not checked, 284 checked, 28 left out.
+**313 of 569 finished.** 216 to do, 40 built, not checked, 284 checked, 29 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-12 The clock | 3 of 3 | - | - |
 | M11-13 Wi-Fi | 8 of 8 | - | - |
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
-| M11-15 Notices | 3 of 23 | R5.1-11, R5.21-23, R27.15-20 | - |
+| M11-15 Notices | 4 of 23 | R5.2-11, R5.21-23, R27.15-20 | - |
 | M11-16 Alt Tab, keys and screens | 0 of 19 | - | R25.1-19 |
 | M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
@@ -61,6 +61,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 ## Left out, and why
 
 - **R1.19 Battery low**: Low amber battery icon and 12% tip verified via tray fixture. No internal battery for Plasma to exercise inline percentage.
+- **R5.1 With buttons**: The Plasma sample matches the size, buttons and all colours. Real arrival events report a file and folder without a reliable originating app. The desk gives the name and size and omits an unverified Browser attribution.
 - **R6.2 Results, and what the chosen one does**: Compared six results, group labels, highlighted row, preview, facts and actions. Used a local file recipe. Mapping commands and related actions excluded.
 - **R6.4 The recipe needs something first**: A file recipe shows its missing download before opening the card. The pictured network action was excluded. The existing network permission stays in Recipes.
 - **R6.5 A tool that is not installed**: Compared the missing-package badge, install preview and two actions with exifprobe. No offensive tool setup was added. The package database did not supply a download size.

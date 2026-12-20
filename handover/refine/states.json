@@ -2874,10 +2874,10 @@
    "title": "With buttons",
    "sheet": "Notices and questions: One notice",
    "note": "340 wide, 12 and 14 padding, corner 14. The safest button comes first, and none is accent.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The Plasma sample matches the size, buttons and all colours. Real arrival events report a file and folder without a reliable originating app. The desk gives the name and size and omits an unverified Browser attribution.",
    "by": "codex",
-   "at": "2026-12-20T21:47Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:47Z",
    "points": [
     3,
@@ -2907,7 +2907,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T21:50Z",
-   "compared": "2026-12-20T21:47Z",
+   "compared": "2026-12-20T21:50Z",
    "points": [
     2,
     2
@@ -2965,7 +2965,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T21:50Z",
-   "compared": "2026-12-20T21:47Z",
+   "compared": "2026-12-20T21:50Z",
    "points": [
     4,
     5
@@ -2994,7 +2994,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T21:50Z",
-   "compared": "2026-12-20T21:47Z",
+   "compared": "2026-12-20T21:50Z",
    "points": [
     2,
     3
@@ -3139,7 +3139,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T21:50Z",
-   "compared": "2026-12-20T21:48Z",
+   "compared": "2026-12-20T21:50Z",
    "points": [
     6,
     7
