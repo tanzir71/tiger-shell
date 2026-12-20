@@ -4208,10 +4208,10 @@
    "title": "The network changed while this was open",
    "sheet": "Recipes: Recipes that touch a network",
    "note": "The old line is taken away, because it points at the wrong place.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Six of six colour samples agree. Amber warning names both connections and clears the old preview. Review connection checks the current one without automatically reconnecting to the prior network.",
    "by": "codex",
-   "at": "2026-12-20T16:25Z",
+   "at": "2026-12-20T16:27Z",
    "compared": "2026-12-20T16:27Z",
    "points": [
     6,
