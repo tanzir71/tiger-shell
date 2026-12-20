@@ -12266,10 +12266,10 @@
    "title": "Keep this?",
    "sheet": "Switching, keys and screens: A second screen, and placing a window",
    "note": "After any change of size or place. Goes back on its own if nobody can see the question.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "KScreen Display Configuration owns the countdown in its KCM. Tested 105% in the disposable session, saw Keep and Revert, Escape restored 100%. The native question has its own wording and dimensions.",
    "by": "codex",
-   "at": "2026-12-20T22:09Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:09Z",
    "points": [
     2,
