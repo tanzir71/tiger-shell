@@ -5130,10 +5130,10 @@
    "title": "Files",
    "sheet": "Phone: Paired: the five tabs",
    "note": "One folder at a time. Double-click opens, drag copies.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Double-clicked Download on a simulated phone and selected the PDF. Same six visible rows, folder counts, sizes, dates, actions and drop strip. Fixture total is six and the live clock and software edges differ.",
    "by": "codex",
-   "at": "2026-12-20T23:15Z",
+   "at": "2026-12-20T23:19Z",
    "compared": "2026-12-20T23:18Z",
    "points": [
     17,
@@ -10125,9 +10125,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:19Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:19Z",
+   "points": [
+    10,
+    14
+   ],
+   "ours": "tests/parity/refine/R20/R20.7.jpg",
    "picture": "handover/design/refine/R20/R20.7.jpg",
    "numbers": "handover/design/refine/R20-small-screens.txt",
    "size": [

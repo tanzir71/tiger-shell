@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**376 of 569 finished.** 162 to do, 31 built, not checked, 338 checked, 38 left out.
+**377 of 569 finished.** 162 to do, 30 built, not checked, 339 checked, 38 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
 | M11-17 Arranging windows | 8 of 8 | - | - |
 | M12-01 Pairing | 9 of 9 | - | - |
-| M12-02 The phone's window | 8 of 18 | R10.2, R10.14-21, R20.7 | - |
+| M12-02 The phone's window | 9 of 18 | R10.14-21, R20.7 | - |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
@@ -101,6 +101,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R10.2 Files** (2026-12-20, codex): Double-clicked Download on a simulated phone and selected the PDF. Same six visible rows, folder counts, sizes, dates, actions and drop strip. Fixture total is six and the live clock and software edges differ.
 - **R10.22 Away** (2026-12-20, codex): Offline fixture matches Away since 16:10, dimmed picture, six disabled switches and disabled Ring it. Live clock, software edges and the neighbouring tab in the panel crop differ.
 - **R10.23 Phone battery low** (2026-12-20, codex): Same gold low dot, 9%, charge reminder, six rows and buttons. Live date and time and antialiasing differ in Plasma.
 - **R10.24 More than one phone** (2026-12-20, codex): Two simulated phones give the same single caret, selected name, battery and Make it the main phone. All 15 sampled colours match, clock and text rasterization vary.
@@ -140,4 +141,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R5.2 Long words** (2026-12-20, codex): Same single heading, three lines ending at since…, action and both colours. Clicking the text unfolded the rest on the live desktop. Only software text edges and shadow differ.
 - **R5.3 Something is moving** (2026-12-20, codex): Same transfer, 61% bar and Stop from the live Plasma JobView test, both colours. Clicking Stop emitted cancelRequested. Soft shadow and text edges differ.
 - **R5.4 Your choice is needed** (2026-12-20, codex): Same two lines and warning, Not now first, Compare and red Connect in neutral buttons. One sample intersects the software warning glyph. Router prompt waits for a choice.
-- **R5.6 After a button is pressed** (2026-12-20, codex): Same router title, green check and one line with no remaining buttons. Both colour points pass and the local client replaced the first notice in place. Software text edges differ.
