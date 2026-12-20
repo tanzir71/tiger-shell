@@ -5744,10 +5744,10 @@
    "title": "More than one phone",
    "sheet": "Phone: The left column",
    "note": "The name becomes a menu. One is the main phone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Two simulated phones give the same single caret, selected name, battery and Make it the main phone. All 15 sampled colours match, clock and text rasterization vary.",
    "by": "codex",
-   "at": "2026-12-20T23:01Z",
+   "at": "2026-12-20T23:16Z",
    "compared": "2026-12-20T23:16Z",
    "points": [
     15,
