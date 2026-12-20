@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**201 of 569 finished.** 342 to do, 26 built, not checked, 182 checked, 19 left out.
+**202 of 569 finished.** 342 to do, 25 built, not checked, 183 checked, 19 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -26,7 +26,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
 | M11-04 The launcher | 15 of 16 | - | F36 |
 | M11-05 The window frame | 9 of 9 | - | - |
-| M11-06 Files and Terminal | 2 of 7 | R18.12-16 | - |
+| M11-06 Files and Terminal | 3 of 7 | R18.13-16 | - |
 | M11-07 Other apps | 0 of 2 | - | R18.18-19 |
 | M11-08 The bar | 0 of 36 | - | R1.1-28, R1.37-44 |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
@@ -82,6 +82,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R18.12 An empty folder** (2026-12-20, codex): Folder is empty sits centered on the dark pane, plain Places with no Recent or Remote. Native Dolphin supplies the dimmer words without an illustration and the real folder path stays in the title for X-ray.
 - **R18.1 In front** (2026-12-20, codex): The real 372 wide Konsole has a 36 px title strip with 12 px medium text, rounded corners and evenly spaced buttons. Aurorae draws its own caption in one colour.
 - **R18.2 Behind** (2026-12-20, codex): Activating Dolphin muted the title and button ink only. The title fill and frame stayed the same. The unfocused cursor belongs to Konsole.
 - **R18.3 A button under the pointer** (2026-12-20, codex): Both colour samples agree. Hover on the middle 28 by 24 tile gives the rounded hover fill and full ink. Same single-colour Konsole caption.
@@ -121,4 +122,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F31 Lists for the other apps on the stick** (2026-12-20, codex): Checked the 96 keys against installed KeePassXC and Spectacle help and actions plus the six upstream app references cited in the lists. Verified twelve distinct, parseable bindings per app. The QA image lacks six of the applications.
 - **R28.5 With the dock** (2026-12-20, codex): Six pinned apps at 44 pixels on a 58 high dock. KWin measures 78 high including two 10 pixel margins after the first theme change. The line has clear space above and below. Plasma rounds the dock ends by 2 pixels.
 - **F26 Pressing a tile presses the keys** (2026-12-20, codex): With Files in front, chose New tab, approved the inline and keyboard prompts and saw a second Dolphin tab. Super plus slash then 2 added a third tab.
-- **F27 It asks once, and knows when not to** (2026-12-20, codex): The real first click waited for Allow. Automated tests denied unapproved delivery, five password prompt classes, a simulated locked screen and another window of the same process. No keys reached the mock until all checks passed.

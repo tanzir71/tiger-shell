@@ -8769,10 +8769,10 @@
    "title": "An empty folder",
    "sheet": "Windows and other people’s apps: Files",
    "note": "The words are Dolphin’s own. Only the ink, the icon and the space around them are ours.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Folder is empty sits centered on the dark pane, plain Places with no Recent or Remote. Native Dolphin supplies the dimmer words without an illustration and the real folder path stays in the title for X-ray.",
    "by": "codex",
-   "at": "2026-12-20T18:44Z",
+   "at": "2026-12-20T18:45Z",
    "compared": "2026-12-20T18:44Z",
    "points": [
     4,
