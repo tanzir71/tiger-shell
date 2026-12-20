@@ -35,7 +35,7 @@
  "R7.7": {"size": [1180, 470], "open": "toolbox.visit('voiphopper', false)"},
  "R7.8": {"size": [1180, 470], "open": "toolbox.openLesson('ffuf')"},
  "R7.9": {"size": [1180, 470], "open": "toolbox.openLesson('ffuf')", "click": ["Tries common page names and lists the ones that exist."]},
- "R7.10": {"size": [1180, 470], "open": "toolbox.openLesson('ffuf')", "click": ["Finds pages a site doesn't link to, by trying names from a list."]},
+ "R7.10": {"size": [1180, 470], "open": "toolbox.openLesson('ffuf')", "clickInside": "ToolDetail", "click": ["Finds pages a site doesn't link to, by trying names from a list."]},
  "R7.11": {"open": "toolbox.visit('ffuf', false)", "click": ["Put in Terminal"]},
  "R7.12": {
   "open": "toolbox.visit('ffuf', false)",

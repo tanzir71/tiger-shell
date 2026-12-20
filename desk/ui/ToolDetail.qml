@@ -37,6 +37,7 @@ Rectangle {
     readonly property var alternative: tool?.instead.map(item => lookup[item.id]).find(t => t?.installed === true) || null
     readonly property bool needsFolder: /\bFOLDER\b/.test(tool?.first || "")
     readonly property bool needsPath: needsFolder || /\bFILE\b/.test(tool?.first || "")
+    readonly property bool choosing: needsPath && !file && !missing
     readonly property bool ready: !unavailable && (installing || (!!tool?.first && (!needsPath || !!file)))
     readonly property bool normal: !learning && !comparing
     readonly property bool failed: phase === "error"
@@ -194,7 +195,7 @@ Rectangle {
                     font.weight: Font.DemiBold
                     maximumLineCount: 2
                     elide: Text.ElideMiddle
-                    text: (root.tool?.name || "") + (root.comparing ? " or " + root.other.name : "")
+                    text: (root.tool?.name || "") + (root.comparing ? " or " + (root.other?.name || "") : "")
                     HoverHandler { id: hover }
                     Kit.Tip { text: title.text; visible: hover.hovered && title.truncated }
                 }
@@ -241,6 +242,15 @@ Rectangle {
                             option.visualFocus || option.hovered ? Kit.Theme.accentSoft : Kit.Theme.surfaceRaised
                     }
                     contentItem: Words { id: optionText; text: option.modelData.does }
+                    rightPadding: marked ? 34 : 10
+                    Kit.Icon {
+                        visible: option.marked
+                        anchors.right: parent.right
+                        anchors.rightMargin: 10
+                        anchors.verticalCenter: parent.verticalCenter
+                        name: option.isAnswer ? "check" : "x"
+                        tint: option.isAnswer ? Kit.Theme.stateOk : Kit.Theme.stateStop
+                    }
                     padding: 10
                 }
             }
@@ -281,11 +291,15 @@ Rectangle {
                     }
                 }
             }
-            Hint {
+            RowLayout {
                 visible: root.normal && root.installing && !root.received
-                color: Kit.Theme.stateWarn
-                text: root.offline ? "Not on this stick, and there is no internet." :
-                      root.temporary ? "You started in Leave no trace. It will be gone when you shut down." : "Not on this stick"
+                Layout.fillWidth: true
+                Kit.Icon { name: root.temporary ? "eye-slash" : "info"; tint: Kit.Theme.stateWarn }
+                Hint {
+                    color: Kit.Theme.stateWarn
+                    text: root.offline ? "Not on this stick, and there is no internet." :
+                          root.temporary ? "You started in Leave no trace. It will be gone when you shut down." : "Not on this stick"
+                }
             }
             Hint {
                 visible: root.normal && !root.tool?.first
@@ -318,22 +332,31 @@ Rectangle {
                 visible: root.normal && root.installing && !root.unavailable && !root.received && !root.failed
                 text: "Needs internet and administrator approval."
             }
-            RowLayout {
+            Rectangle {
                 visible: root.normal && root.needsPath && !root.missing && !root.received && !root.failed
                 Layout.fillWidth: true
-                Hint {
-                    text: root.file ? root.file.split("/").pop() : root.needsFolder ? "Which folder?" : "Which file?"
-                    wrapMode: Text.NoWrap
-                    elide: Text.ElideMiddle
-                }
-                Action {
-                    id: choose
-                    text: root.needsFolder ? "Choose a folder" : "Choose a file"
-                    onClicked: root.needsFolder ? folder.open() : picker.open()
+                implicitHeight: selection.implicitHeight + 16
+                radius: 10
+                color: Kit.Theme.surfaceRaised
+                RowLayout {
+                    id: selection
+                    width: parent.width - 24
+                    anchors.centerIn: parent
+                    Hint {
+                        text: root.file ? root.file.split("/").pop() : root.needsFolder ? "Which folder?" : "Which file?"
+                        wrapMode: Text.NoWrap
+                        elide: Text.ElideMiddle
+                    }
+                    Action {
+                        id: choose
+                        surface: Kit.Theme.surfaceHover
+                        text: root.needsFolder ? "Choose a folder" : "Choose a file"
+                        onClicked: root.needsFolder ? folder.open() : picker.open()
+                    }
                 }
             }
             Repeater {
-                model: root.normal && !root.received && !root.failed && !root.installing ?
+                model: root.normal && !root.received && !root.failed && !root.installing && !root.choosing ?
                        root.parts.slice(0, root.more ? root.parts.length : 4) : []
                 delegate: RowLayout {
                     id: part
@@ -358,12 +381,14 @@ Rectangle {
                 onClicked: root.more = !root.more
             }
             Hint {
-                visible: root.normal && !root.missing && !root.received && !root.failed && !!root.tool?.limit
+                visible: root.normal && !root.choosing && !root.windowApp && !root.missing && !root.received && !root.failed && !!root.tool?.limit
                 text: root.tool?.limit || ""
             }
-            Hint {
+            RowLayout {
                 visible: root.normal && root.windowApp && !root.received
-                text: root.tool?.id === "wireshark" ? "Capturing traffic may need administrator approval." : "Opens in its own window."
+                Layout.fillWidth: true
+                Kit.Icon { name: "lock-simple"; tint: Kit.Theme.textSecondary }
+                Hint { text: root.tool?.id === "wireshark" ? "Capture may need admin" : "Opens in its own window." }
             }
             Item { Layout.fillHeight: true; visible: !root.normal || root.parts.length > 4 }
             Flow {
@@ -411,7 +436,7 @@ Rectangle {
                 Action {
                     id: studyButton
                     visible: !root.comparing && (root.learning ||
-                        (!!root.other && !root.received && !root.failed && !root.missing && !root.tool?.parent))
+                        (!!root.other && !!root.tool?.first && !root.received && !root.failed && !root.missing && !root.tool?.parent))
                     text: root.learning ? "Back to the tool" : root.known ? "Ask me again" : "Learn it"
                     onClicked: { root.study(); Qt.callLater(root.focusContent) }
                 }
@@ -423,7 +448,7 @@ Rectangle {
             }
             Item { Layout.fillHeight: true; visible: root.normal && root.parts.length <= 4 }
             ColumnLayout {
-                visible: root.normal && !root.received && !root.failed && !!root.other && !root.tool?.parent
+                visible: root.normal && !root.choosing && !!root.tool?.first && !root.received && !root.failed && !!root.other && !root.tool?.parent
                 Layout.fillWidth: true
                 spacing: 3
                 Hint { text: root.missing ? "For the same job" : "After this"; font.pixelSize: Kit.Theme.caption }

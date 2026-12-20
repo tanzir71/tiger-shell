@@ -90,6 +90,8 @@ C.AbstractButton {
             Layout.minimumWidth: 0
             text: row.highlight(row.modelData.name || "")
             textFormat: Text.StyledText
+            elide: Text.ElideMiddle
+            Kit.Tip { text: row.modelData.name || ""; visible: parent.truncated && (row.hovered || row.visualFocus) }
             font.pixelSize: Kit.Theme.body
             font.weight: Font.Medium
         }

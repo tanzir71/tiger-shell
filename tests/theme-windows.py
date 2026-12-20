@@ -348,8 +348,15 @@ def states(sheet, out, only):
                 field.forceActiveFocus()
         script(entry.get("then", ""))
         wait(.5)
-        for words in entry.get("click", []):
-            button = next((i for i in walk(target.contentItem()) if i.inherits("QQuickAbstractButton")
+        # A quiz answer can repeat a description in the results list.
+        scope = target.contentItem()
+        if entry.get("clickInside"):
+            scope = next((i for i in walk(scope) if i.isVisible() and
+                          i.metaObject().className().split("_QMLTYPE")[0] == entry["clickInside"]), None)
+            if scope is None:
+                problems.append({"kind": f"no {entry['clickInside']} to click inside"})
+        for words in entry.get("click", []) if scope is not None else []:
+            button = next((i for i in walk(scope) if i.inherits("QQuickAbstractButton")
                            and i.isVisible() and i.isEnabled() and words in " ".join(
                                str(t.property("text") or "") for t in walk(i))), None)
             if button is None:

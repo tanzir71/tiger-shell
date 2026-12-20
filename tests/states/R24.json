@@ -33,7 +33,7 @@
  "R24.12": {"size": [1180, 470], "open": "toolbox.visit('foremost', false)"},
  "R24.14": {"size": [1180, 470], "open": "toolbox.visit('secure-socket-funneling-windows-binaries', false)"},
  "R24.15": {"size": [1180, 470], "open": "toolbox.visit('binwalk3', false)"},
- "R24.16": {"size": [1180, 470], "open": "toolbox.openLesson('testdisk')", "click": ["Brings back lost partitions", "Brings back lost partitions"]},
+ "R24.16": {"size": [1180, 470], "open": "toolbox.openLesson('testdisk')", "clickInside": "ToolDetail", "click": ["Brings back lost partitions", "Brings back lost partitions"]},
  "R24.17": {"size": [1180, 470], "open": "toolbox.visit('testdisk', false)", "inside": {"ToolDetail": "comparing = true"}},
  "R24.18": {"size": [640, 366], "open": "toolbox.example('photo')", "then": "toolbox.offer(0, 220, 90)"},
  "R24.19": {"size": [640, 366], "answers": {"State tools": null}, "wait": 0.5},
