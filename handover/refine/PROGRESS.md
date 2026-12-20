@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**175 of 569 finished.** 358 to do, 36 built, not checked, 165 checked, 10 left out.
+**176 of 569 finished.** 358 to do, 35 built, not checked, 166 checked, 10 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
-| M11-04 The launcher | 0 of 16 | R6.1-12, R20.2, F35, F37 | F36 |
+| M11-04 The launcher | 1 of 16 | R6.2-12, R20.2, F35, F37 | F36 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
 | M11-07 Other apps | 0 of 2 | - | R18.18-19 |
@@ -73,6 +73,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R6.1 Just opened** (2026-12-20, codex): Two session items, matching icon tiles and rows, three chips and five prefix links at 880 by 288. Recipe and date vary with use. Checked that opening a recipe populates Carry on.
 - **R9.2 An app with 12 keys** (2026-12-20, codex): The 12-entry Files fixture matches both six-tile rows, numbers, key caps, labels and footer. The real list also has six more entries. The cropped layer lacks the wallpaper and shadow.
 - **R9.3 More than 12** (2026-12-20, codex): Both rows and the last expansion tile line up. The installed Wireshark list has 15 entries so the count is 4 instead of 13. Keys and names reflect that list.
 - **R9.4 No sheet for this app** (2026-12-20, codex): Same named empty state, tabs and two choices. Used an unknown app because Ghidra now has its own list. The generic squares icon has no app artwork.
@@ -112,4 +113,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.16 A password window is in front** (2026-12-20, codex): Same lock, warning text and dimmed keys without an Allow action. All six colours pass, no wallpaper in the isolated capture.
 - **R28.17 On a tile** (2026-12-20, codex): Same four actions and separator in the menu at the pointer. Live panel behind, with slightly different software text edges.
 - **R28.18 On the line** (2026-12-20, codex): Same four rows and the three position choices beside the highlighted row. Middle tick and all three colours match. Live dock behind.
-- **R28.19 At the pointer** (2026-12-20, codex): Same four keys, 358 by 158 card, tabs and pencil. The isolated grab lacks the white pointer marker. A separate Back event at 505,436 opened it just above and to the right in KWin.

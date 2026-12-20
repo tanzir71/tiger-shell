@@ -3247,13 +3247,16 @@
    "title": "Just opened",
    "sheet": "The launcher: From opening it to an answer",
    "note": "As tall as what is in it, up to 520. The top edge never moves. Nothing here is stored: the recent rows go when you log out.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Two session items, matching icon tiles and rows, three chips and five prefix links at 880 by 288. Recipe and date vary with use. Checked that opening a recipe populates Carry on.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T18:24Z",
+   "compared": "2026-12-20T18:23Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R6/R6.1.jpg",
    "picture": "handover/design/refine/R6/R6.1.jpg",
    "numbers": "handover/design/refine/R6-launcher.txt",
    "size": [
@@ -3277,9 +3280,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:23Z",
+   "points": [
+    8,
+    10
+   ],
+   "ours": "tests/parity/refine/R6/R6.2.jpg",
    "picture": "handover/design/refine/R6/R6.2.jpg",
    "numbers": "handover/design/refine/R6-launcher.txt",
    "size": [
@@ -3303,9 +3309,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:23Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R6/R6.3.jpg",
    "picture": "handover/design/refine/R6/R6.3.jpg",
    "numbers": "handover/design/refine/R6-launcher.txt",
    "size": [
@@ -3329,9 +3338,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:23Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R6/R6.4.jpg",
    "picture": "handover/design/refine/R6/R6.4.jpg",
    "numbers": "handover/design/refine/R6-launcher.txt",
    "size": [
@@ -3355,9 +3367,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:23Z",
+   "points": [
+    5,
+    6
+   ],
+   "ours": "tests/parity/refine/R6/R6.5.jpg",
    "picture": "handover/design/refine/R6/R6.5.jpg",
    "numbers": "handover/design/refine/R6-launcher.txt",
    "size": [
@@ -3381,9 +3396,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:23Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R6/R6.6.jpg",
    "picture": "handover/design/refine/R6/R6.6.jpg",
    "numbers": "handover/design/refine/R6-launcher.txt",
    "size": [
@@ -3407,9 +3425,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:23Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R6/R6.7.jpg",
    "picture": "handover/design/refine/R6/R6.7.jpg",
    "numbers": "handover/design/refine/R6-launcher.txt",
    "size": [
@@ -3433,9 +3454,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:23Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R6/R6.8.jpg",
    "picture": "handover/design/refine/R6/R6.8.jpg",
    "numbers": "handover/design/refine/R6-launcher.txt",
    "size": [
@@ -3459,9 +3483,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:23Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R6/R6.9.jpg",
    "picture": "handover/design/refine/R6/R6.9.jpg",
    "numbers": "handover/design/refine/R6-launcher.txt",
    "size": [
@@ -3485,9 +3512,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:23Z",
+   "points": [
+    4,
+    6
+   ],
+   "ours": "tests/parity/refine/R6/R6.10.jpg",
    "picture": "handover/design/refine/R6/R6.10.jpg",
    "numbers": "handover/design/refine/R6-launcher.txt",
    "size": [
@@ -3511,9 +3541,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:23Z",
+   "points": [
+    5,
+    5
+   ],
+   "ours": "tests/parity/refine/R6/R6.11.jpg",
    "picture": "handover/design/refine/R6/R6.11.jpg",
    "numbers": "handover/design/refine/R6-launcher.txt",
    "size": [
@@ -3537,9 +3570,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:24Z",
+   "points": [
+    8,
+    10
+   ],
+   "ours": "tests/parity/refine/R6/R6.12.jpg",
    "picture": "handover/design/refine/R6/R6.12.jpg",
    "numbers": "handover/design/refine/R6-launcher.txt",
    "size": [
@@ -9497,9 +9533,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T18:23Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T18:24Z",
+   "points": [
+    9,
+    13
+   ],
+   "ours": "tests/parity/refine/R20/R20.2.jpg",
    "picture": "handover/design/refine/R20/R20.2.jpg",
    "numbers": "handover/design/refine/R20-small-screens.txt",
    "size": [
