@@ -5507,10 +5507,10 @@
    "title": "The phone is away",
    "sheet": "Phone: Inside a tab, when it is not all there",
    "note": "The tabs stay. What you drop is kept and sent later.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same tabs, last link, 16:10, Look again and drop-later strip with the offline fixture. Text edges and the inset inside the Plasma frame differ by a pixel.",
    "by": "codex",
-   "at": "2026-12-20T23:16Z",
+   "at": "2026-12-20T23:20Z",
    "compared": "2026-12-20T23:19Z",
    "points": [
     2,

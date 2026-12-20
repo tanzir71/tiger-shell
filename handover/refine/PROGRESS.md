@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**378 of 569 finished.** 162 to do, 29 built, not checked, 339 checked, 39 left out.
+**379 of 569 finished.** 162 to do, 28 built, not checked, 340 checked, 39 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
 | M11-17 Arranging windows | 8 of 8 | - | - |
 | M12-01 Pairing | 9 of 9 | - | - |
-| M12-02 The phone's window | 10 of 18 | R10.15-21, R20.7 | - |
+| M12-02 The phone's window | 11 of 18 | R10.16-21, R20.7 | - |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
@@ -102,6 +102,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R10.15 The phone is away** (2026-12-20, codex): Same tabs, last link, 16:10, Look again and drop-later strip with the offline fixture. Text edges and the inset inside the Plasma frame differ by a pixel.
 - **R10.2 Files** (2026-12-20, codex): Double-clicked Download on a simulated phone and selected the PDF. Same six visible rows, folder counts, sizes, dates, actions and drop strip. Fixture total is six and the live clock and software edges differ.
 - **R10.22 Away** (2026-12-20, codex): Offline fixture matches Away since 16:10, dimmed picture, six disabled switches and disabled Ring it. Live clock, software edges and the neighbouring tab in the panel crop differ.
 - **R10.23 Phone battery low** (2026-12-20, codex): Same gold low dot, 9%, charge reminder, six rows and buttons. Live date and time and antialiasing differ in Plasma.
@@ -141,4 +142,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R25.17 Dragged to a corner** (2026-12-20, codex): Top-right drag preview covers a quarter. Same KWin outline at reference size gives 308 by 105 with 10 inset. Live Konsole supplies its caption and cursor under the tint.
 - **R5.2 Long words** (2026-12-20, codex): Same single heading, three lines ending at since…, action and both colours. Clicking the text unfolded the rest on the live desktop. Only software text edges and shadow differ.
 - **R5.3 Something is moving** (2026-12-20, codex): Same transfer, 61% bar and Stop from the live Plasma JobView test, both colours. Clicking Stop emitted cancelRequested. Soft shadow and text edges differ.
-- **R5.4 Your choice is needed** (2026-12-20, codex): Same two lines and warning, Not now first, Compare and red Connect in neutral buttons. One sample intersects the software warning glyph. Router prompt waits for a choice.
