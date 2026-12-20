@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**232 of 569 finished.** 304 to do, 33 built, not checked, 209 checked, 23 left out.
+**233 of 569 finished.** 304 to do, 32 built, not checked, 210 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
-| M11-08 The bar | 24 of 36 | R1.25-28, R1.37-44 | - |
+| M11-08 The bar | 25 of 36 | R1.26-28, R1.37-44 | - |
 | M11-09 The island, the clipboard and workspaces | 0 of 17 | - | R1.29-36, R4.10-15, R22.20-21, F38 |
 | M11-10 The dock | 0 of 19 | - | R3.1-19 |
 | M11-11 The control centre | 0 of 12 | - | R4.1-8, R4.16-18, R20.3 |
@@ -109,6 +109,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.22 Notices paused** (2026-12-20, codex): Slashed bell and Notices paused after invoking the Plasma quiet shortcut. Tray neighbours vary.
 - **R1.23 Saving is set up** (2026-12-20, codex): Saved in green with usage on hover. Storage numbers from fixture.
 - **R1.24 Nearly full** (2026-12-20, codex): Amber storage warning with 3.1 GB left and tip. Tray neighbours vary.
+- **R1.25 Leave no trace** (2026-12-20, codex): No trace eye and nothing kept hint. Native adjacent X-ray visible.
 - **R18.12 An empty folder** (2026-12-20, codex): Folder is empty sits centered on the dark pane, plain Places with no Recent or Remote. Native Dolphin supplies the dimmer words without an illustration and the real folder path stays in the title for X-ray.
 - **R18.14 As the administrator** (2026-12-20, codex): Amber root before the grey directory, blue command, matching 20 px lines and cursor in a real isolated administrator shell. whoami confirmed root, so output has fewer lines. Native caption remains.
 - **R18.15 A command that did not work** (2026-12-20, codex): All four colour points match. A missing demo command returned red 127, the full grey Super / hint and a new prompt after a blank line. The test uses an invented name and Konsole's own title.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R6.1 Just opened** (2026-12-20, codex): Two session items, matching icon tiles and rows, three chips and five prefix links at 880 by 288. Recipe and date vary with use. Checked that opening a recipe populates Carry on.
 - **R6.3 No match** (2026-12-20, codex): All three colour points agree. Same near spelling, three rows, app icons, Enter hint and footer. The local index has two firmware matches.
 - **R6.6 Still getting ready** (2026-12-20, codex): Same 880 by 154 short window, clock, one-second delay, search field and footer. Tool count is unavailable until the index has loaded.
-- **R6.7 The desk service stopped** (2026-12-20, codex): Both points agree at 880 by 169. Same amber glyph, stopped title and restart button. The shared service card uses its standard recovery sentence.
