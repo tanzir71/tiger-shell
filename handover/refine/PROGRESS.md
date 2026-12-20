@@ -2,12 +2,12 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**62 of 569 finished.** 503 to do, 4 built, not checked, 59 checked, 3 left out.
+**63 of 569 finished.** 503 to do, 3 built, not checked, 60 checked, 3 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
-| M10-03 Menus | 22 of 26 | R22.15-16, R22.18-19 | - |
+| M10-03 Menus | 23 of 26 | R22.16, R22.18-19 | - |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
@@ -66,6 +66,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R22.15 At 150% text** (2026-12-20, codex): The Monsoon menu scales to 329 px across at 150 percent. The long labels and shortcuts fit. Konsole draws its own shortcut font and sizes rows to the scaled type.
 - **R2.1 The tiger** (2026-12-20, codex): All eight labels, 26 px rows, Lock shortcut and blue Save and eject above Shut down agree. Plasma rounds the outer frame and the software shadow is faint.
 - **R2.2 An app’s menu** (2026-12-20, codex): The Files menu has rounded corners, disabled grey text, 26 px rows and right-aligned shortcuts. Dolphin supplies its own icons, Create New and additional actions. Hover was outside Rename in this grab.
 - **R2.3 Menus that did not fit** (2026-12-20, codex): A narrow bar uses the compact Plasma menu, the fallback in M11-08. Each File, Edit and other app entry opens to the side. Plasma collapses the entire list and sizes it to the names.
@@ -105,4 +106,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R27.1 Over its own window** (2026-12-20, unnamed): Same question from kit/Question.qml asked by the real Stick window through Window.ask(): 372 wide, corner 14, centred, the window behind under 62% surface.window, red drive tile, the name field with the rest of Backup faint after Back, Erase and copy grey until it matches. The Stick window behind is today's, not the one drawn (its own item), and our grab has KWin's title bar, so the colour points land 24 px off.
 - **R27.2 Nothing is in front** (2026-12-20, unnamed): Same card from kit/QuestionWindow.qml (asking in main.qml), with no cover over the desk; on the stick it sits a third of the way down the screen through the layer shell. In the X11 test session the window's corners and shadow show black, as every Panel does there. The points that disagree are on letters and that shadow.
 - **R27.3 The answer is being carried out** (2026-12-20, unnamed): Same: Put back says Putting back… in place after 0.2 s, Not now waits grey, and after a second the sentence becomes Putting back the dock…. The wallpaper behind differs.
-- **R27.4 It did not work** (2026-12-20, unnamed): Same window after fail(): amber warning tile, what went wrong, what is still fine, Leave it and Try again.

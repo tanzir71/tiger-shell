@@ -10011,10 +10011,10 @@
    "title": "At 150% text",
    "sheet": "More menus: At the edge of the screen",
    "note": "Rows 38. The keys stay, in 16.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The Monsoon menu scales to 329 px across at 150 percent. The long labels and shortcuts fit. Konsole draws its own shortcut font and sizes rows to the scaled type.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:55Z",
    "compared": "2026-12-20T14:54Z",
    "points": [
     1,
