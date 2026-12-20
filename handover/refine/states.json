@@ -12174,10 +12174,10 @@
    "title": "The password store",
    "sheet": "Windows that other programs open: A password is needed",
    "note": "The sign-in password opens it, so this shows only when that did not work.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "A locked throw-away kdewallet prompted for the password with the same 194 px height. Native KDE uses a separate label, wallet icon and OK. The Kali PAM package includes auto_start, but this container has no password login.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:14Z",
    "compared": "2026-12-20T15:13Z",
    "points": [
     2,
