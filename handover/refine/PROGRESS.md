@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**197 of 569 finished.** 349 to do, 23 built, not checked, 180 checked, 17 left out.
+**198 of 569 finished.** 349 to do, 22 built, not checked, 181 checked, 17 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
 | M11-04 The launcher | 15 of 16 | - | F36 |
-| M11-05 The window frame | 7 of 9 | R18.8-9 | - |
+| M11-05 The window frame | 8 of 9 | R18.9 | - |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
 | M11-07 Other apps | 0 of 2 | - | R18.18-19 |
 | M11-08 The bar | 0 of 36 | - | R1.1-28, R1.37-44 |
@@ -87,6 +87,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R18.5 Filling the screen** (2026-12-20, codex): Saw straight corners without a shadow and the two-square restore mark. Compared the right end of a real maximized 1440-wide window. Its caption is on the far left of the full screen.
 - **R18.6 A name that is too long** (2026-12-20, codex): The long test caption showed the beginning, an ellipsis in the middle and the .bin ending before the Konsole suffix. The program supplies the name and Aurorae uses one ink.
 - **R18.7 Today** (2026-12-20, codex): Captured the old theme with real Files and Terminal. The 4 px sides and bottom were #10171f while the title was #151e28. Real Dolphin rows and an idle prompt differ from the frame diagram.
+- **R18.8 From now on** (2026-12-20, codex): Same windows and rounded bottoms, with #151e28 measured on title, sides and bottom. The ring is gone. The applications supply their own client contents and titles.
 - **R6.1 Just opened** (2026-12-20, codex): Two session items, matching icon tiles and rows, three chips and five prefix links at 880 by 288. Recipe and date vary with use. Checked that opening a recipe populates Carry on.
 - **R6.3 No match** (2026-12-20, codex): All three colour points agree. Same near spelling, three rows, app icons, Enter hint and footer. The local index has two firmware matches.
 - **R6.6 Still getting ready** (2026-12-20, codex): Same 880 by 154 short window, clock, one-second delay, search field and footer. Tool count is unavailable until the index has loaded.
@@ -119,4 +120,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F26 Pressing a tile presses the keys** (2026-12-20, codex): With Files in front, chose New tab, approved the inline and keyboard prompts and saw a second Dolphin tab. Super plus slash then 2 added a third tab.
 - **F27 It asks once, and knows when not to** (2026-12-20, codex): The real first click waited for Allow. Automated tests denied unapproved delivery, five password prompt classes, a simulated locked screen and another window of the same process. No keys reached the mock until all checks passed.
 - **R28.1 At rest** (2026-12-20, codex): The 72 by 3 tertiary line is centred four pixels from the edge. The live dock is above it.
-- **R28.2 The pointer is on it** (2026-12-20, codex): Hover widens it to 88 by 4 and turns it primary. Grabbed during the wait with the live pins above it.
