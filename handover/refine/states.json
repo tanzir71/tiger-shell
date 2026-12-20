@@ -6232,10 +6232,10 @@
    "title": "Off",
    "sheet": "Arrivals: Rules",
    "note": "One card under the list. With the switch off the sentence is still readable.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The off switch, sentence and all three choices agree. Reopened the real editor and found its saved switch off. Text and arrow edges differ.",
    "by": "codex",
-   "at": "2026-12-20T23:34Z",
+   "at": "2026-12-20T23:41Z",
    "compared": "2026-12-20T23:40Z",
    "points": [
     6,
