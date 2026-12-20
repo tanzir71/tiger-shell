@@ -5159,10 +5159,10 @@
    "title": "Messages",
    "sheet": "Phone: Paired: the five tabs",
    "note": "Text messages only. Other apps’ messages are under Notices.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Tested simulated SMS conversations and the real history reader against a simulated bus. M12-02 explicitly makes phone contents read-only, so reply stays on the handset despite the Send field in the drawing.",
    "by": "codex",
-   "at": "2026-12-20T23:15Z",
+   "at": "2026-12-20T23:16Z",
    "compared": "2026-12-20T23:16Z",
    "points": [
     18,
