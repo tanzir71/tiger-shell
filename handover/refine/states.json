@@ -11227,10 +11227,10 @@
    "title": "Under 640 wide",
    "sheet": "Toolbox, the rest: Smaller windows",
    "note": "The sidebar goes behind Menu. One column at a time.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Five of six points agree at 388 wide. Menu, search, back count and bottom actions fit in one column. Tested with local recovery so its file picker replaces the reference inputs. Back returned to the results.",
    "by": "codex",
-   "at": "2026-12-20T16:04Z",
+   "at": "2026-12-20T16:06Z",
    "compared": "2026-12-20T16:05Z",
    "points": [
     5,
