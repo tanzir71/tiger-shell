@@ -4066,10 +4066,10 @@
    "title": "A file name with spaces",
    "sheet": "Recipes: Before there is a file",
    "note": "Quoted for you, so it stays one word in Terminal.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Full absolute path with spaces quoted as one value in a picker chip. Four of six points agree. Retained the option terminator and full path for predictable handling in Terminal.",
    "by": "codex",
-   "at": "2026-12-20T16:25Z",
+   "at": "2026-12-20T16:27Z",
    "compared": "2026-12-20T16:27Z",
    "points": [
     4,
