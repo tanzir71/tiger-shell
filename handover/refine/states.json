@@ -3537,10 +3537,10 @@
    "title": "The phone",
    "sheet": "The launcher: Five shortcuts, typed first",
    "note": "Only what this phone allows. With no phone paired, one row: Pair a phone.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The three permission-filtered rows and pairing fallback work. The third opens the clipboard picker instead of previewing or sending the most recent clip. No paired handset for a transfer.",
    "by": "codex",
-   "at": "2026-12-20T18:23Z",
+   "at": "2026-12-20T18:24Z",
    "compared": "2026-12-20T18:23Z",
    "points": [
     5,

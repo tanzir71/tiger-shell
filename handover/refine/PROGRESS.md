@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**185 of 569 finished.** 358 to do, 26 built, not checked, 170 checked, 15 left out.
+**186 of 569 finished.** 358 to do, 25 built, not checked, 170 checked, 16 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
-| M11-04 The launcher | 10 of 16 | R6.11-12, R20.2, F35, F37 | F36 |
+| M11-04 The launcher | 11 of 16 | R6.12, R20.2, F35, F37 | F36 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
 | M11-07 Other apps | 0 of 2 | - | R18.18-19 |
@@ -65,6 +65,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R6.5 A tool that is not installed**: Compared the missing-package badge, install preview and two actions with exifprobe. No offensive tool setup was added. The package database did not supply a download size.
 - **R6.8 A command**: Tried ls -a in the real launcher. Saw the coloured line, flag explanation, admin status and editable delivery. Offensive command explanations excluded.
 - **R6.10 A setting**: Compared the two inline switches, selected command and list. The current index offers Bluetooth and Night light. No connected earbud controls in this environment. A real X-ray switch changed in the test session.
+- **R6.11 The phone**: The three permission-filtered rows and pairing fallback work. The third opens the clipboard picker instead of previewing or sending the most recent clip. No paired handset for a transfer.
 - **R8.6 Yours, and ready**: The marked network view was exercised with local traffic, but the depicted network mapping recipe is still unavailable under M10-12. Not claiming that command as verified.
 - **R9.1 Terminal, with a command typed**: Compared all six tiles, five rows and footer at 1000 by 378 using Git. The pictured offensive examples are outside this pass.
 - **R9.5 An unknown command**: Compared the same empty-state size and suggestion button. The brief requires hiding unknown text. The button opens the suggested local manual, and the requested offensive examples are absent.
