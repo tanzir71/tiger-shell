@@ -8740,10 +8740,10 @@
    "title": "As pictures",
    "sheet": "Windows and other people’s apps: Files",
    "note": "Pictures show themselves. Several chosen: the same fill on each, and the sum in the title bar.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared 6/7. All selected files share the fill. Dolphin shows a generic icon in this image despite enabled previews and does not publish the combined size in its title. Full paths remain for X-ray.",
    "by": "codex",
-   "at": "2026-12-20T18:44Z",
+   "at": "2026-12-20T18:45Z",
    "compared": "2026-12-20T18:44Z",
    "points": [
     6,
