@@ -3019,10 +3019,10 @@
    "title": "After a button is pressed",
    "sheet": "Notices and questions: When something is wrong",
    "note": "Buttons go at once. One line says what came of it, for 4 seconds.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same router title, green check and one line with no remaining buttons. Both colour points pass and the local client replaced the first notice in place. Software text edges differ.",
    "by": "codex",
-   "at": "2026-12-20T21:47Z",
+   "at": "2026-12-20T21:51Z",
    "compared": "2026-12-20T21:47Z",
    "points": [
     2,
