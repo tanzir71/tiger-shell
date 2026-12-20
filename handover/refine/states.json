@@ -9408,10 +9408,10 @@
    "title": "Five or more",
    "sheet": "Windows and other people’s apps: Arranging windows: Super and Enter. Shown small, 10 px gaps at real size",
    "note": "The oldest go behind the last place, with their edges showing.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Fifth window sits behind the fourth with upper and right edges exposed. KWin measured origins 725,485 and 737,473, a 12 px step on both axes. Native window titles shown.",
    "by": "codex",
-   "at": "2026-12-20T22:21Z",
+   "at": "2026-12-20T22:23Z",
    "compared": "2026-12-20T22:22Z",
    "points": [
     7,
