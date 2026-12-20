@@ -8680,10 +8680,10 @@
    "title": "Kate, and every KDE app",
    "sheet": "Windows and other people’s apps: Apps that are not ours",
    "note": "Breeze’s frames around buttons, lists and fields are turned off. Side icons 16 and grey. Kate opens on a blank page, not its welcome screen.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Kate in the Kvantum theme with defaults.sh: no toolbar, address row or mini map, no Breeze frames, tabs as fills with corner 6, side icons 16, the editing area in the theme's own code colours (Tiger<Name>.theme: import and print in code.flag, the string in code.value, line numbers in text.tertiary), and only the line and the language at the foot, as Line 5, Column 1 and Python. A new window opens on Untitled, not the welcome page. Differs: the strip of side buttons is surface.window, since Kvantum treats Kate as a dialog; Kate's own back, forward and split buttons on the tab row, its bottom tool buttons and the file encoding at the foot (its words); our test opens the file with the cursor on line 5.",
    "by": "",
-   "at": "2026-12-20T13:39Z",
+   "at": "2026-12-20T13:40Z",
    "compared": "2026-12-20T13:39Z",
    "points": [
     4,
