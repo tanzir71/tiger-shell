@@ -10771,10 +10771,10 @@
    "title": "Joining, and too slow",
    "sheet": "What the bar opens: Wi-Fi: the bar’s icon opens this, not Plasma’s list",
    "note": "After 15 seconds it says why that may be.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Changed one letter and pressed Return. Stop was available immediately and the grey weak-signal line appeared after 15 seconds. The value is synthetic and Qt rounds the edges by a pixel.",
    "by": "codex",
-   "at": "2026-12-20T21:04Z",
+   "at": "2026-12-20T21:05Z",
    "compared": "2026-12-20T21:05Z",
    "points": [
     6,
