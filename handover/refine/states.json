@@ -13364,10 +13364,10 @@
    "title": "A tile was pressed",
    "sheet": "Shortcut: Point at the line: six keys for the app in front",
    "note": "Green keys and a tick for 600 ms. The panel stays, so you can press the next one.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same six tiles, with the check and green Ctrl T on New tab. All eight colours pass. Verified the transient tick after a real click too.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:31Z",
    "points": [
     8,

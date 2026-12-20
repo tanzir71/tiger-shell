@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**135 of 569 finished.** 396 to do, 38 built, not checked, 129 checked, 6 left out.
+**136 of 569 finished.** 396 to do, 37 built, not checked, 130 checked, 6 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-14 The learning path, with real tools | 1 of 9 | - | R7.13, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 0 of 7 | R5.12-15, F25 | R5.16-17 |
-| M11-01 Shortcut presses the keys | 6 of 23 | R28.5, R28.8-19, R28.27-28, F26, F27 | - |
+| M11-01 Shortcut presses the keys | 7 of 23 | R28.5, R28.9-19, R28.27-28, F26, F27 | - |
 | M11-02 Shortcut's own window | 0 of 11 | - | R28.20-26, F28, F29, F30, F31 |
 | M11-03 The full sheet, with every command | 0 of 14 | - | R9.1-11, F32, F33, F34 |
 | M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
@@ -75,6 +75,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.4 At the left, or the right** (2026-12-20, codex): The line starts 12 pixels from the left and opens the panel on that side. Also checked the right anchor. Live wallpaper and dock behind.
 - **R28.6 Full screen** (2026-12-20, codex): No line, dock or bar over full-screen Files. The background is the live app. Super plus slash still opened the panel there.
 - **R28.7 Files** (2026-12-20, codex): Six 164 by 46 tiles on the 528 wide panel. Same labels, mono keys, Files tab, desk tab, All 12 and pencil. All eight colour checks pass. Transparent outside the panel in the window grab.
+- **R28.8 A tile was pressed** (2026-12-20, codex): Same six tiles, with the check and green Ctrl T on New tab. All eight colours pass. Verified the transient tick after a real click too.
 - **R27.9 Something is not finished** (2026-12-20, codex): Three 40 px rows and all actions align. Qt rounds labels by a pixel and the layer capture omits wallpaper. Tested real copy locks and simulated capture and transfer updates.
 - **R27.10 An app will not close** (2026-12-20, codex): The file name and three choices align. A real Kate edit was detected and KWin switched to a chosen window. Uses title, modal and response changes, so silent vetoes without a window are not named. Tested the 60 second expiry with a fake clock.
 - **R27.11 Waiting, then leaving** (2026-12-20, codex): The 84% fill, Stay button and header line up. The layer grab has a plain background. Tests rechecked new work, cancellation and one deferred logout using a mock.
@@ -108,4 +109,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R24.22 Under 1000 wide** (2026-12-20, codex): Four of five points agree at 836 wide. Sidebar and search stay visible. Group headings and filters remain available in the job list. Opening a result replaced the list and kept navigation.
 - **R24.23 Under 640 wide** (2026-12-20, codex): Five of six points agree at 388 wide. Menu, search, back count and bottom actions fit in one column. Tested with local recovery so its file picker replaces the reference inputs. Back returned to the results.
 - **R24.24 One job, Padma** (2026-12-20, codex): Padma job has all three columns, selected job and installed filter. Ten of twelve points agree. The full catalogue lists all twelve starters and offers the manual for its first tool, which has no reviewed example.
-- **R24.25 One job, Jonaki** (2026-12-20, codex): Jonaki job has the same three columns and selected filter with green surfaces. Ten of twelve points agree. The real first tool offers the manual and the complete group continues below the fold.
