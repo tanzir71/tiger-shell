@@ -10095,10 +10095,10 @@
    "title": "Title bar, Padma",
    "sheet": "More menus: Other apps’ menus",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The existing KWin menu now changes to the near-white Padma fill with dark text on the first switch. KWin keeps its square outer frame and native commands.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:55Z",
    "compared": "2026-12-20T14:54Z",
    "points": [
     1,
