@@ -2,12 +2,12 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**56 of 569 finished.** 505 to do, 8 built, not checked, 56 checked, 0 left out.
+**57 of 569 finished.** 504 to do, 8 built, not checked, 56 checked, 1 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
-| M10-03 Menus | 16 of 26 | R22.3, R22.8, R22.13-16, R22.18-19 | R22.7, R22.17 |
+| M10-03 Menus | 17 of 26 | R22.3, R22.8, R22.13-16, R22.18-19 | R22.17 |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
@@ -57,6 +57,10 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-17 The website says what waits | 0 of 3 | - | F49, F50, F51 |
 | M12-18 Small screens, and the last look | 0 of 1 | - | R20.1 |
 | M12-19 The Shelf | 0 of 1 | - | F52 |
+
+## Left out, and why
+
+- **R22.7 An app still sending its menu**: Plasma exports the menu when the app has supplied it. The applet has no loading state to display or capture. M10-03 permits this omission.
 
 ## Checked last
 
