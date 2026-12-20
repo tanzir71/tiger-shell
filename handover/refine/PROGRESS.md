@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**375 of 569 finished.** 171 to do, 23 built, not checked, 338 checked, 37 left out.
+**376 of 569 finished.** 171 to do, 22 built, not checked, 338 checked, 38 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
 | M11-17 Arranging windows | 8 of 8 | - | - |
 | M12-01 Pairing | 9 of 9 | - | - |
-| M12-02 The phone's window | 7 of 18 | R10.2, R10.4 | R10.14-21, R20.7 |
+| M12-02 The phone's window | 8 of 18 | R10.2 | R10.14-21, R20.7 |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
@@ -76,6 +76,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R9.11 Padma**: Compared Padma with Git. Same two rows, selected second line, six tiles, pale fills and header. Pictured offensive examples excluded.
 - **R10.1 Photos**: Native 185 by 104 gallery, 8 gaps and two selections compared. Completed rows include size and Show per the transfer brief. Only incoming copies expose byte progress and Stop. KDE Connect share reports aggregate outgoing counts.
 - **R10.3 Messages**: Tested simulated SMS conversations and the real history reader against a simulated bus. M12-02 explicitly makes phone contents read-only, so reply stays on the handset despite the Send field in the drawing.
+- **R10.4 Notices**: Same three notices with titles, app names and text in the native desktop. Followed the read-only brief over Reply and Dismiss. KDE Connect notification.h gives no posting time.
 - **R10.7 Phones found**: Both discovery groups, the shared Galaxy entry, three Pair buttons and all nine colour samples match the fixture. The KDE Connect Device interface in core/device.h exposes activeProviderNames, not remote app identity or distance. Rows identify the link without claiming proximity or a particular remote app.
 - **R10.9 Compare the code**: Verified the grouped 20 px mono code and buttons. Used They don't per the brief instead of the picture's No, and an instruction to check all eight characters instead of a guarantee. Stale-code test refused an outdated confirmation.
 - **R10.10 Waiting for the phone**: Verified the waiting card, same size and Cancel, but kept manual retry wording. KDE Connect core/backends/pairinghandler.cpp expires its request at 30 seconds and does not automatically re-send it.

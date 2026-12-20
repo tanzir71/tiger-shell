@@ -5188,10 +5188,10 @@
    "title": "Notices",
    "sheet": "Phone: Paired: the five tabs",
    "note": "What the phone is showing now. Dismiss clears it on both.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Same three notices with titles, app names and text in the native desktop. Followed the read-only brief over Reply and Dismiss. KDE Connect notification.h gives no posting time.",
    "by": "codex",
-   "at": "2026-12-20T23:15Z",
+   "at": "2026-12-20T23:16Z",
    "compared": "2026-12-20T23:16Z",
    "points": [
     17,
