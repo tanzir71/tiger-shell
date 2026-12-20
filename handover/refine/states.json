@@ -905,10 +905,10 @@
    "title": "Long workspace name",
    "sheet": "The bar: The island",
    "note": "The name stops at 140 px with an ellipsis.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Workspace name elides at the 140 px bound. Three live clips and a slightly different long name.",
    "by": "codex",
-   "at": "2026-12-20T19:59Z",
+   "at": "2026-12-20T20:00Z",
    "compared": "2026-12-20T19:59Z",
    "points": [
     1,
