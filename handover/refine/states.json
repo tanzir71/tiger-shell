@@ -12874,10 +12874,10 @@
    "title": "The power button was pressed",
    "sheet": "Questions of our own: On the way out",
    "note": "Enter does the filled button, Escape closes. The same for Ctrl Alt Del. In Leave no trace the button says Shut down, and the line says Nothing is kept.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same button order, words and colours. Plasma assigned both Power Off and Ctrl Alt Del, and Escape dismissed the real window twice. The layer capture excludes the desktop.",
    "by": "codex",
-   "at": "2026-12-20T16:48Z",
+   "at": "2026-12-20T16:49Z",
    "compared": "2026-12-20T16:49Z",
    "points": [
     5,
