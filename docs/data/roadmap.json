@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T12:58Z",
+ "updated": "2026-12-20T14:18Z",
  "milestones": [
   {
    "id": "M0",
@@ -1007,11 +1007,11 @@
      "summary": "Files, Terminal and Kate draw buttons and lists the way the desk does.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Files, Terminal and Kate now share the desk’s buttons, menus and lists across all four themes. Kate opens a blank document and uses the desk’s colours for code.",
      "started": "2026-12-20T12:58Z",
-     "finished": "",
-     "by": "claude"
+     "finished": "2026-12-20T14:18Z",
+     "by": "codex"
     },
     {
      "id": "M10-06",
@@ -1678,6 +1678,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-20T14:18Z",
+   "id": "M10-05",
+   "state": "done",
+   "text": "Files, Terminal and Kate now share the desk’s buttons, menus and lists across all four themes. Kate opens a blank document and uses the desk’s colours for code.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-20T12:55Z",
    "id": "M10-02",
    "state": "done",
@@ -2228,13 +2235,6 @@
    "id": "M4-08",
    "state": "done",
    "text": "Choose which Wi-Fi networks and paired devices reconnect, check a new router and keep a hotspot as a spare",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T15:15Z",
-   "id": "M4-07",
-   "state": "done",
-   "text": "Capture a window, record an area or copy English and Bangla words from the screen",
    "by": "codex"
   }
  ]
