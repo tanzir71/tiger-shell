@@ -1,0 +1,23 @@
+diff --git a/plugins/share/shareplugin.h b/plugins/share/shareplugin.h
+--- a/plugins/share/shareplugin.h
++++ b/plugins/share/shareplugin.h
+@@ -30,3 +30,4 @@
+     Q_SCRIPTABLE void shareUrls(const QStringList &urls);
+     Q_SCRIPTABLE bool sendTigerMessage(const QString &filename, const QByteArray &data);
++    Q_SCRIPTABLE int tigerOutgoing() const { return m_tigerOutgoing; }
+     Q_SCRIPTABLE void shareText(const QString &text);
+@@ -47,2 +48,3 @@
+ private:
++    int m_tigerOutgoing = 0;
+     void finished(KJob *job, const qint64 dateCreated, const qint64 dateModified, const bool open);
+diff --git a/plugins/share/shareplugin.cpp b/plugins/share/shareplugin.cpp
+--- a/plugins/share/shareplugin.cpp
++++ b/plugins/share/shareplugin.cpp
+@@ -267,3 +267,7 @@
+         }
++        // The link retains the payload beyond shareUrls(). Count it until the last
++        // reader releases it, including queued files and failed transfers.
++        ++m_tigerOutgoing;
++        connect(ioFile.data(), &QObject::destroyed, this, [this] { --m_tigerOutgoing; });
+         packet.setPayload(ioFile, ioFile->size());
+         packet.set<QString>(QStringLiteral("filename"), QUrl(url).fileName());

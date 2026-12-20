@@ -75,7 +75,7 @@ PlasmoidItem {
             return
         }
         confirmOff = ""
-        if (control === "eject") control = "power.off"
+        const leaving = ({eject: "eject", "power.off": "off", "power.sleep": "sleep"})[control]
         const about = control === "stick.space"
         const ticket = ++request
         const intro = about ? "Tiger Shell on Kali Linux\n" : ""
@@ -85,10 +85,10 @@ PlasmoidItem {
             service: "io.github.tanzir71.TigerShell",
             path: "/io/github/tanzir71/TigerShell",
             iface: "io.github.tanzir71.TigerShell.Desk",
-            member: about ? "Get" : "Set",
+            member: leaving ? "Act" : about ? "Get" : "Set",
             // The Plasma D-Bus plugin reads the arguments as one structure, so the signature is in brackets.
-            signature: about ? "(s)" : "(ss)",
-            arguments: about ? [control] : [control, ""]
+            signature: leaving ? "(sss)" : about ? "(s)" : "(ss)",
+            arguments: leaving ? ["leave", leaving, "{}"] : about ? [control] : [control, ""]
         }, function(reply) {
             if (!root || ticket !== root.request) return
             root.working = false

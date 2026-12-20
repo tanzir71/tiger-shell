@@ -26,6 +26,8 @@ Rectangle {
     property string field: ""
     property string match: ""
     property var actions: []
+    property bool escapeCloses: false
+    property real progress: -1
     // The answer being carried out, and after a second one line on what is happening.
     property string working: ""
     property string doing: ""
@@ -58,7 +60,7 @@ Rectangle {
     // What to ask, as one object with the names of the properties above.
     function set(spec) {
         for (const key of ["glyph", "tone", "title", "text", "factsTitle", "facts", "factsOpen", "rows", "field",
-                           "match", "actions", "doing"])
+                           "match", "actions", "doing", "progress", "escapeCloses"])
             if (spec[key] !== undefined) root[key] = spec[key]
     }
     function finish() {
@@ -88,7 +90,7 @@ Rectangle {
     readonly property string cautious: actions.length ? actions[0].id : ""
     Keys.onReturnPressed: answer(main)
     Keys.onEnterPressed: answer(main)
-    Keys.onEscapePressed: answer(cautious)
+    Keys.onEscapePressed: if (escapeCloses && !working) closed(); else answer(cautious)
     // A small shadow under the card, as the menus have.
     Rectangle {
         z: -1
@@ -265,6 +267,20 @@ Rectangle {
             Keys.onReturnPressed: root.answer(root.main)
             Keys.onEnterPressed: root.answer(root.main)
             Keys.onEscapePressed: root.answer(root.cautious)
+        }
+        Rectangle {
+            visible: root.progress >= 0
+            Layout.fillWidth: true
+            Layout.topMargin: Math.round(14 * root.s)
+            Layout.preferredHeight: Math.round(4 * root.s)
+            radius: height / 2
+            color: Theme.lineStrong
+            Rectangle {
+                width: parent.width * Math.max(0, Math.min(1, root.progress))
+                height: parent.height
+                radius: parent.radius
+                color: Theme.accentBase
+            }
         }
         // The actions: one apart on the left, the rest at the right in their order, the main one last.
         Item {

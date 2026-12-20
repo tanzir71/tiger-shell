@@ -79,6 +79,9 @@ def act(action, args):
     window = {"resourceClass": name[:256], "title": title[:512], "pid": pid}
     if key:
         window.update(window=key, desktop=args.get("desktop") is True, panel=args.get("panel") is True)
+        for flag in ("modal", "unresponsive"):
+            if args.get(flag) is True:
+                window[flag] = True
     if not _recent or window != _recent[0]:
         if (_recent and _recent[0]["pid"] == pid and _recent[0]["resourceClass"] == name
                 and _recent[0].get("window", "") == key):

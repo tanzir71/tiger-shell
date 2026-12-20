@@ -270,6 +270,8 @@ class Controls:
 
     def set(self, key: str, value="", **context) -> dict:
         item = self.entry(key)
+        if key in ("power.sleep", "power.off", "power.logout"):
+            raise ControlError("Sign in to Plasma to check for unfinished work before leaving.", 4)
         if key in _ARRIVALS:
             raise ControlError("Choose a file in Arrivals first.")
         if key in _WATCH:

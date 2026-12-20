@@ -24,6 +24,7 @@ _ID = re.compile(r"[A-Za-z0-9_]{1,64}")
 _CODE = re.compile(r"[0-9A-F]{8}")
 _lock = asyncio.Lock()
 _dirty = asyncio.Event()
+_outgoing = {}
 _host = None
 PLUGINS = {"input": "mousepad", "clipboard": "clipboard", "files": "share",
            "notices": "sendnotifications", "microphone": "tigervoice", "ring": "findmyphone",
@@ -306,10 +307,34 @@ async def _transfer(action, data, args):
         urls = await asyncio.to_thread(_files, args.get("files"))
     except OSError as error:
         raise ControlError("Check the files and their permissions.", 1) from error
-    await _call(path + "/share", DEVICE + ".share", "shareUrls", "as", [urls])
+    share = path + "/share"
+    _outgoing[share] = (phone["name"], len(urls))
+    try:
+        await _call(share, DEVICE + ".share", "shareUrls", "as", [urls])
+    finally:
+        _dirty.set()
     if "arrivals" in _host.areas.modules:
         _host.areas.modules["arrivals"].sent(phone["id"], args["files"])
     return "Sent to KDE Connect. Check the phone for the files."
+
+
+def sending():
+    return list(_outgoing.values())
+
+
+async def _progress():
+    # Under _lock, so a new send can't slip between checking the count and removing it.
+    for path, (name, _) in list(_outgoing.items()):
+        try:
+            count = await _call(path, DEVICE + ".share", "tigerOutgoing")
+        except ControlError:
+            # A missing plugin or a lost link is not confirmation of completion.
+            _outgoing[path] = (name, None)
+        else:
+            if count:
+                _outgoing[path] = (name, count)
+            else:
+                del _outgoing[path]
 
 
 async def act(action, args):
@@ -357,10 +382,19 @@ async def watch():
             await _call("/org/freedesktop/DBus", _DBUS, "AddMatch", "s", [rule], destination=_DBUS)
         _dirty.set()
         while True:
-            await _dirty.wait()
+            if _outgoing:
+                try:
+                    await asyncio.wait_for(_dirty.wait(), 1)
+                except TimeoutError:
+                    async with _lock:
+                        await _progress()
+                    continue
+            else:
+                await _dirty.wait()
             await asyncio.sleep(.15)
             _dirty.clear()
             async with _lock:
+                await _progress()
                 with suppress(ControlError, OSError, ValueError):
                     await _first_start()
                     data = await _snapshot()
@@ -374,6 +408,7 @@ async def watch():
     finally:
         with suppress(OSError, ValueError):
             _dock_actions(False)
+        _outgoing.clear()
         _host.bus.remove_message_handler(changed)
         for rule in rules:
             with suppress(ControlError):

@@ -8,6 +8,8 @@
   "Meta+T": ["org.kde.konsole.desktop", "_launch"],
   "Meta+E": ["org.kde.dolphin.desktop", "_launch"],
   "Meta+L": ["ksmserver", "Lock Session"],
+  "Ctrl+Alt+Del": ["io.github.tanzir71.tigershell.leave.desktop", "_launch"],
+  "Power Off": ["io.github.tanzir71.tigershell.leave.desktop", "_launch"],
   "Print": ["io.github.tanzir71.tigershell.capture.desktop", "_launch"],
   "Meta+Left": ["kwin", "Window Quick Tile Left"],
   "Meta+Right": ["kwin", "Window Quick Tile Right"]

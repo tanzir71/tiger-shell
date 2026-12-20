@@ -5,6 +5,7 @@ from datetime import datetime
 from pathlib import Path
 import re
 import stat
+from time import monotonic
 from uuid import uuid4
 
 from .. import paths
@@ -17,12 +18,19 @@ _MODES = ("area", "window", "screen", "record", "text")
 _host = None
 _job = None
 _mode = ""
+_started = 0
 _notices = {}
 
 
 def bind(host):
     global _host
     _host = host
+
+
+def recording():
+    if _mode == "record" and _job and not _job.done():
+        return int(monotonic() - _started)
+    return None
 
 
 def state():
@@ -162,11 +170,12 @@ async def act(action, args):
 
 
 def start(action, recipient=""):
-    global _job, _mode
+    global _job, _mode, _started
     if _job and not _job.done():
         raise ControlError("Finish the current capture in Spectacle first.", 1)
     current = front.behind_panel()
     _mode = action
+    _started = monotonic()
     _job = asyncio.create_task(_take(action, current.get("resourceClass", ""), current.get("pid", 0), recipient))
     return {"ok": True, "message": "Capture requested"}
 

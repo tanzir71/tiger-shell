@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Leave the desk
+Exec=desk ui toggle leave
+Icon=system-shutdown
+X-KDE-Shortcuts=Ctrl+Alt+Del;Power Off

@@ -16,6 +16,7 @@ QtObject {
     readonly property Arrivals arrivals: Arrivals {}
     readonly property Watch watch: Watch {}
     readonly property Stick stick: Stick {}
+    readonly property Leave leave: Leave {}
     // Questions with no window of ours in front (R27.2).
     readonly property Kit.QuestionWindow asking: Kit.QuestionWindow {}
     readonly property Welcome welcome: Welcome {
@@ -38,7 +39,8 @@ QtObject {
     property Qml.Connections signalsFromDesk: Qml.Connections {
         target: desk
         function onShowWindow(name) {
-            if (name.startsWith("toolbox:")) host.toolbox.openLesson(name.slice(8))
+            if (name === "leave") host.leave.present()
+            else if (name.startsWith("toolbox:")) host.toolbox.openLesson(name.slice(8))
             else if (name.startsWith("toolbox.")) host.toolbox.openSection(name.slice(8))
             else if (name === "phone.send") host.phone.chooseFiles()
             else if (name.startsWith("recipe:")) host.toolbox.openRecipe(name.slice(7))

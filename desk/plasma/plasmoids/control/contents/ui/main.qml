@@ -17,7 +17,7 @@ PlasmoidItem {
     property bool writing: false
     property bool reading: false
     property bool again: false
-    property bool confirmOff: false
+    property string confirmOff: ""
     property string message: ""
 
     Tiger.Desk {
@@ -29,7 +29,7 @@ PlasmoidItem {
     }
     onExpandedChanged: {
         message = ""
-        confirmOff = false
+        confirmOff = ""
         if (root.expanded) refresh()
     }
     function refresh() {
@@ -50,7 +50,7 @@ PlasmoidItem {
     function showCommand(key, value) {
         const info = panel.controls[key]
         if (!info) return
-        confirmOff = false
+        confirmOff = ""
         const parameter = info.values ? info.values[value] : value
         message = info.command.replace("{value}", parameter).replace("{card}", value)
             .replace("{vpn}", "VPN") + "\n" + info.explain
@@ -58,12 +58,12 @@ PlasmoidItem {
     function choose(key, value) {
         const info = panel.controls[key]
         if (writing || !info) return
-        if (key === "power.off" && !confirmOff) {
-            message = info.explain + " Press Shut down to continue."
-            confirmOff = true
+        if ((key === "power.off" || key === "power.logout") && confirmOff !== key) {
+            message = info.explain + " Press " + (key === "power.off" ? "Shut down" : "Log out") + " to continue."
+            confirmOff = key
             return
         }
-        confirmOff = false
+        confirmOff = ""
         if (info.error) {
             message = info.error
             return
@@ -74,7 +74,8 @@ PlasmoidItem {
         }
         writing = true
         message = ""
-        desk.call("Set", [key, value], function(data) {
+        const leaving = ({"power.sleep": "sleep", "power.off": "eject", "power.logout": "logout"})[key]
+        desk.call(leaving ? "Act" : "Set", leaving ? ["leave", leaving, "{}"] : [key, value], function(data) {
             root.writing = false
             root.message = data.message
             if (data.ok && (key.startsWith("power.") || key === "stick.backup" || key === "networks.panel")) root.expanded = false
@@ -98,7 +99,7 @@ PlasmoidItem {
         // "link" for words in the accent, "button" for a filled button, as in 4.3.
         property string kind: "plain"
         readonly property bool active: info.value === "on"
-        text: key === "power.off" && root.confirmOff ? "Shut down" : info.title || ""
+        text: key === "power.off" && root.confirmOff === key ? "Shut down" : info.title || ""
         enabled: !root.writing && !!info.title
         flat: true
         focusPolicy: Qt.StrongFocus
@@ -436,6 +437,7 @@ PlasmoidItem {
                 Layout.fillWidth: true
                 Control { key: "power.lock" }
                 Control { key: "power.sleep" }
+                Control { key: "power.logout" }
                 Item { Layout.fillWidth: true }
                 Control { key: "power.off" }
             }

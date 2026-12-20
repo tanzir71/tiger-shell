@@ -34,7 +34,8 @@ def registry(tmp_path, monkeypatch):
 def test_dispatch(registry, key):
     entry = registry.entries[key]
     if key.startswith("watch.") or key in {"wifi.listen", "wifi.normal", "arrivals.open",
-                                          "arrivals.trash", "arrivals.scan"}:
+                                          "arrivals.trash", "arrivals.scan", "power.off",
+                                          "power.sleep", "power.logout"}:
         with pytest.raises(ControlError):
             registry.set(key)
         controls.run.assert_not_called()

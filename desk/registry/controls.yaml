@@ -390,9 +390,17 @@
   title: Save and eject
   words: [shut down, turn off, unplug]
   kind: action
-  set: "systemctl poweroff"
+  set: "qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logoutAndShutdown"
   explain: Shuts down the computer. Save your files first and wait for power to turn off before unplugging.
   touches: This computer
+  admin: false
+- id: power.logout
+  title: Log out
+  words: [end session, sign out]
+  kind: action
+  set: "qdbus6 org.kde.Shutdown /Shutdown org.kde.Shutdown.logout"
+  explain: Closes your apps and returns to the sign-in screen. Save your files first.
+  touches: This session
   admin: false
 - id: power.restart
   title: Restart

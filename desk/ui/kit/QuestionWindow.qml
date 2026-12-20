@@ -17,6 +17,7 @@ Panel {
     LayerShell.Window.margins.right: 0
     // Put away unanswered, the question goes with the window.
     onVisibleChanged: if (!visible && question) {
+        question.visible = false
         question.destroy()
         question = null
     }
@@ -31,6 +32,7 @@ Panel {
         made.set(spec)
         made.answered.connect((id, value) => { if (done) done(id, value, made) })
         made.closed.connect(() => {
+            made.visible = false
             root.question = null
             made.destroy()
             root.hide()

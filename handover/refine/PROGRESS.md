@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**123 of 569 finished.** 430 to do, 16 built, not checked, 117 checked, 6 left out.
+**123 of 569 finished.** 424 to do, 22 built, not checked, 117 checked, 6 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
 | M10-13 The recipe page | 19 of 19 | - | - |
 | M10-14 The learning path, with real tools | 1 of 9 | - | R7.13, F17, F18, F19, F20, F21, F22, F23 |
-| M10-15 Before you leave | 0 of 6 | - | R27.9-14 |
+| M10-15 Before you leave | 0 of 6 | R27.9-14 | - |
 | M10-16 Admin prompts that name their job | 0 of 7 | - | R5.12-17, F25 |
 | M11-01 Shortcut presses the keys | 0 of 23 | - | R28.1-19, R28.27-28, F26, F27 |
 | M11-02 Shortcut's own window | 0 of 11 | - | R28.20-26, F28, F29, F30, F31 |

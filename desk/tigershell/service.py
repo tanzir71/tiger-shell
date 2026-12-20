@@ -124,6 +124,11 @@ class Desk(ServiceInterface):
             if found:
                 return answer
         match request.method:
+            case "Set" if args[0] in ("power.sleep", "power.off", "power.logout"):
+                if args[1]:
+                    raise ControlError("A power action takes no value.")
+                action = {"power.off": "eject", "power.sleep": "sleep", "power.logout": "logout"}[args[0]]
+                return await self.areas.call("leave", action, {})
             case "List" | "Get" | "Set" | "Undo" | "Why":
                 async with self.control_lock:
                     data = await asyncio.to_thread(local, request, self.controls)

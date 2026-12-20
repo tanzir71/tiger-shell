@@ -1,4 +1,5 @@
 """Local tests for the Kali session. No access to the user's prompt, clipboard or settings."""
+import asyncio
 import json
 import os
 from configparser import ConfigParser
@@ -9,11 +10,165 @@ import subprocess
 import sys
 from time import monotonic
 from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
 
 import pytest
 
 from tigershell import paths, terminal
 from tigershell.controls import Controls, ControlError
+
+
+@pytest.fixture
+def leaving(tmp_path, monkeypatch):
+    from tigershell.areas import leave
+
+    clock = SimpleNamespace(now=0)
+    monkeypatch.setattr(leave, "_SUPPLIES", tmp_path)
+    monkeypatch.setattr(leave, "_request", {})
+    monkeypatch.setattr(leave, "_warned", False)
+    monkeypatch.setattr(leave, "_host", None)
+    monkeypatch.setattr(leave, "monotonic", lambda: clock.now)
+    monkeypatch.setattr(leave, "_perform", AsyncMock())
+    monkeypatch.setattr(leave, "_focus", AsyncMock())
+    monkeypatch.setattr(leave, "require_unlocked", AsyncMock())
+    monkeypatch.setattr(leave.front, "state", lambda: {"recent": []})
+    monkeypatch.setattr(leave.phone, "_outgoing", {})
+    monkeypatch.setattr(paths, "runtime", lambda: tmp_path)
+    leave.bind(Mock())
+    return leave, clock
+
+
+def test_wait_rechecks_and_cannot_be_replayed(leaving, monkeypatch):
+    leave, _ = leaving
+    tasks = [{"id": "record"}]
+    monkeypatch.setattr(leave, "_busy", lambda: tasks)
+    for action in ("off", "logout", "sleep", "eject"):
+        assert asyncio.run(leave.act(action, {}))["mode"] == "busy"
+        token = leave.state()["token"]
+        with pytest.raises(ControlError):
+            asyncio.run(leave.act(action, {"anyway": True}))
+        asyncio.run(leave.act("wait", {"token": token}))
+        with pytest.raises(ControlError):
+            asyncio.run(leave.act(action, {"anyway": True, "token": token}))
+        tasks[:] = [{"id": "phone"}]
+        asyncio.run(leave._tick())
+        assert leave.state()["mode"] == "wait"
+        asyncio.run(leave.act("stay", {"token": leave.state()["token"]}))
+        asyncio.run(leave._tick())
+    leave._perform.assert_not_awaited()
+    asyncio.run(leave.act("logout", {}))
+    asyncio.run(leave.act("wait", {"token": leave.state()["token"]}))
+    tasks.clear()
+    asyncio.run(leave._tick())
+    asyncio.run(leave._tick())
+    leave._perform.assert_awaited_once_with("logout")
+
+
+def test_record_copy_and_transfer_lifetimes(leaving, tmp_path, monkeypatch):
+    from tigershell.stick import Storage
+
+    leave, _ = leaving
+    monkeypatch.setattr(leave.capture, "recording", lambda: 252)
+    leave.phone._outgoing["test"] = ("Phone", 3)
+    monkeypatch.setattr(leave.phone, "_call", AsyncMock(side_effect=[2, 0]))
+    (tmp_path / "backup-old").write_text("030")
+
+    def copy(self, target, progress):
+        progress(84)
+        rows = leave.state()["busy"]
+        assert [row["id"] for row in rows] == ["record", "copy", "phone"]
+        assert rows[0]["text"].startswith("4:12")
+        assert rows[1]["progress"] == 84
+        raise OSError("stopped")
+
+    monkeypatch.setattr(Storage, "_copy", copy)
+    with pytest.raises(OSError):
+        Storage.copy(Storage.__new__(Storage), "unused", lambda pct: None)
+    assert list(leave._copies()) == []
+    asyncio.run(leave.phone._progress())
+    assert leave.phone.sending() == [("Phone", 2)]
+    asyncio.run(leave.phone._progress())
+    assert leave.phone.sending() == []
+
+
+def test_critical_battery_auto_cancel_and_single_request(leaving, tmp_path):
+    leave, clock = leaving
+    battery = tmp_path / "BAT0"
+    battery.mkdir()
+    for key, value in {"type": "Battery", "scope": "Device", "capacity": "3", "status": "Discharging"}.items():
+        (battery / key).write_text(value)
+    assert leave._critical() is None
+    (battery / "scope").write_text("System")
+    asyncio.run(leave._tick())
+    assert leave.state()["remaining"] == 60
+    clock.now = 12
+    asyncio.run(leave._tick())
+    assert leave.state()["remaining"] == 48
+    with pytest.raises(ControlError):
+        asyncio.run(leave.act("stay", {"token": leave.state()["token"]}))
+    (battery / "status").write_text("Charging")
+    clock.now = 61
+    asyncio.run(leave._tick())
+    assert leave.state()["mode"] == "choose"
+    leave._perform.assert_not_awaited()
+    (battery / "status").write_text("Discharging")
+    asyncio.run(leave._tick())
+    for clock.now in (120, 121, 182, 183):
+        asyncio.run(leave._tick())
+    leave._perform.assert_awaited_once_with("off")
+
+
+def test_session_objections_expire_without_forcing(leaving, monkeypatch):
+    leave, clock = leaving
+    recent = [dict(window="one", resourceClass="org.kde.kate", title="notes.md [modified] — Kate", pid=10)]
+    monkeypatch.setattr(leave.front, "state", lambda: {"recent": recent})
+    asyncio.run(leave.act("off", {}))
+    assert leave.state()["app"] == "Kate"
+    assert leave.state()["text"] == "notes.md has changes that are not saved."
+    clock.now = 60
+    asyncio.run(leave._tick())
+    assert leave.state()["mode"] == "choose"
+    recent[0].update(resourceClass="konsole", title="Terminal")
+    monkeypatch.setattr(leave, "_drive", lambda pid: "Backup")
+    asyncio.run(leave.act("eject", {}))
+    assert leave.state()["drive"] == "Backup"
+    asyncio.run(leave.act("show", {"token": leave.state()["token"]}))
+    leave._focus.assert_awaited_once_with("one")
+    leave._perform.assert_not_awaited()
+    asyncio.run(leave.act("logout", {}))
+    recent[0].update(modal=True)
+    asyncio.run(leave._tick())
+    assert leave.state()["mode"] == "app"
+    clock.now += 61
+    asyncio.run(leave._tick())
+    leave._perform.assert_awaited_once_with("logout")
+
+
+def test_power_controls_need_session():
+    for action in ("sleep", "logout", "off"):
+        with pytest.raises(ControlError, match="Plasma"):
+            Controls().set("power." + action)
+
+
+def test_power_routing_and_fresh_work(leaving, monkeypatch):
+    from tigershell.cli import Request
+    from tigershell.service import Desk
+
+    leave, _ = leaving
+    service = SimpleNamespace(states=None, areas=SimpleNamespace(call=AsyncMock()))
+    for key, action in (("off", "eject"), ("logout", "logout"), ("sleep", "sleep")):
+        asyncio.run(Desk.dispatch(service, Request("Set", ("power." + key, ""), 10)))
+        service.areas.call.assert_awaited_with("leave", action, {})
+    jobs = [{"id": "record"}]
+    monkeypatch.setattr(leave, "_busy", lambda: jobs)
+    asyncio.run(leave.act("sleep", {}))
+    old = leave.state()["token"]
+    jobs.append({"id": "phone"})
+    asyncio.run(leave.act("sleep", {"token": old, "anyway": True}))
+    leave._perform.assert_not_awaited()
+    assert old != leave.state()["token"]
+    asyncio.run(leave.act("sleep", {"token": leave.state()["token"], "anyway": True}))
+    leave._perform.assert_awaited_once_with("sleep")
 
 
 def test_learning_summary_requires_two_independent_answers(tmp_path, monkeypatch):
@@ -139,14 +294,15 @@ def test_kglobalaccel_actions():
     """KGlobalAccel 6.7 ignores NoDisplay entries in its private directory."""
     wanted = json.loads((paths.PLASMA / "config/shortcuts.json").read_text())
     files = list((paths.LIB / "apps/kglobalaccel").glob("*.desktop"))
-    assert len(files) == 6
+    assert len(files) == 7
     for entry in files:
         config = ConfigParser()
         config.read(entry, encoding="utf-8")
         action = config["Desktop Entry"]
         assert not action.getboolean("NoDisplay", fallback=False)
         assert not action.getboolean("Hidden", fallback=False)
-        assert wanted[action["X-KDE-Shortcuts"]] == [entry.name, "_launch"]
+        for key in action["X-KDE-Shortcuts"].split(";"):
+            assert wanted[key] == [entry.name, "_launch"]
         assert action["Exec"] == "desk ui toggle " + entry.stem.split(".")[-1]
 
 

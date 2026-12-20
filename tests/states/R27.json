@@ -23,6 +23,34 @@
   "window": "asking",
   "open": "asking.ask({glyph: 'arrow-u-up-left', title: 'Put the desk back as it was?', text: 'Your files stay.', actions: [{id: 'no', title: 'Not now'}, {id: 'back', title: 'Put back', kind: 'main'}]}); asking.ask({title: 'A second question never shows'})"
  },
+ "R27.9": {
+  "window": "leave", "open": "leave.present()",
+  "answers": {"State leave": {"mode":"busy", "pending":"eject", "busy":[
+   {"id":"record","glyph":"record","title":"Recording the screen","text":"4:12, not saved yet"},
+   {"id":"copy","glyph":"copy","title":"Copying this stick to Backup","text":"61%, about 6 minutes","progress":61},
+   {"id":"phone","glyph":"device-mobile","title":"Sending 3 files to Tanzir’s phone","text":"11 of 48 MB"}
+  ]}}
+ },
+ "R27.10": {
+  "window": "leave", "open": "leave.present()",
+  "answers": {"State leave":{"mode":"app","app":"Kate","text":"router-notes.md has changes that are not saved."}}
+ },
+ "R27.11": {
+  "window": "leave", "open": "leave.present()",
+  "answers": {"State leave":{"mode":"wait","busy":[{"id":"copy","title":"Copying this stick to Backup","text":"84%","progress":84}]}}
+ },
+ "R27.12": {
+  "window": "leave", "open": "leave.present()",
+  "answers": {"State leave":{"mode":"drive","drive":"Backup","app":"Terminal","text":"Terminal is open in one of its folders."}}
+ },
+ "R27.13": {
+  "window": "leave", "open": "leave.present()",
+  "answers": {"State leave":{"mode":"battery","level":3,"remaining":48,"pending":"off"}}
+ },
+ "R27.14": {
+  "window": "leave", "open": "leave.present()",
+  "answers": {"State leave":{"mode":"choose","temporary":false}}
+ },
  "R27.21": {"window": "tests/states/Parts.qml", "open": "page = 'q21'", "size": [420, 280], "theme": "padma"},
  "R27.22": {"window": "tests/states/Parts.qml", "open": "page = 'q21'", "size": [420, 280], "theme": "jonaki"},
  "R27.23": {"window": "tests/states/Parts.qml", "open": "page = 'q21'", "size": [420, 280], "theme": "neel"}

@@ -2,6 +2,8 @@ function report(window) {
     const info = window ? {
         window: String(window.internalId),
         desktop: !!window.desktopWindow,
+        modal: !!window.modal,
+        unresponsive: !!window.unresponsive,
         // Layer-shell panels can carry the interpreter's class and no desktop file.
         panel: !!window.skipTaskbar && !window.caption && !window.desktopFileName,
         resourceClass: String(window.resourceClass),
@@ -18,14 +20,16 @@ function titleChanged() {
 }
 function changed(window) {
     if (active && active.captionChanged) active.captionChanged.disconnect(titleChanged);
+    if (active && active.unresponsiveChanged) active.unresponsiveChanged.disconnect(titleChanged);
     active = window;
     if (active && active.captionChanged) active.captionChanged.connect(titleChanged);
+    if (active && active.unresponsiveChanged) active.unresponsiveChanged.connect(titleChanged);
     report(active);
 }
 workspace.windowActivated.connect(changed);
 // A single Dolphin process can own several open windows. Forget the selection of only the one removed.
 workspace.windowRemoved.connect(function (window) {
-    if (!window.normalWindow) return;
+    if (!window.normalWindow && !window.modal) return;
     callDBus("io.github.tanzir71.TigerShell", "/io/github/tanzir71/TigerShell",
              "io.github.tanzir71.TigerShell.Desk", "Act", "front", "closed",
              JSON.stringify({window: String(window.internalId)}));

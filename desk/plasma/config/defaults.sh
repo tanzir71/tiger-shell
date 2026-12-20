@@ -8,6 +8,10 @@ write() {
 }
 write kdeglobals KDE AnimationDurationFactor 0
 write kdeglobals KDE SingleClick false
+write ksmserverrc General confirmLogout false
+for profile in AC Battery LowBattery; do
+    kwriteconfig6 --file "$config/powerdevilrc" --group "$profile" --group SuspendAndShutdown --key PowerButtonAction 0
+done
 write kiorc Confirmations ConfirmTrash false
 write kiorc Confirmations ConfirmDelete true
 write kiorc 'Executable scripts' behaviourOnLaunch alwaysAsk

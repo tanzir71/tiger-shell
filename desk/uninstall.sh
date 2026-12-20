@@ -57,7 +57,7 @@ rm -f -- /usr/share/kio/servicemenus/tiger-file.desktop
 if cmp -s /usr/share/kxmlgui5/konsole/sessionui.rc /usr/share/tigershell/plasma/menus/sessionui.rc; then
     rm -f -- /usr/share/kxmlgui5/konsole/sessionui.rc
 fi
-rm -f -- /usr/share/kglobalaccel/io.github.tanzir71.tigershell.{launcher,clips,cheats,control,phone,capture}.desktop
+rm -f -- /usr/share/kglobalaccel/io.github.tanzir71.tigershell.{launcher,clips,cheats,control,phone,capture,leave}.desktop
 rm -f -- /usr/share/icons/hicolor/scalable/apps/tiger-shell.svg
 rm -rf -- /usr/share/icons/TigerShell{,-Light}
 rm -f -- /usr/share/icons/hicolor/256x256/apps/tiger-{toolbox,watch,ingle,slate,phone}.png

@@ -6,7 +6,9 @@ from pathlib import Path
 import stat
 import subprocess
 import sys
+import tempfile
 
+from . import paths
 from .controls import ControlError
 
 HELPER = "/usr/lib/tigershell/stick-storage"
@@ -95,6 +97,19 @@ class Storage:
         return FINISHED
 
     def copy(self, target, progress):
+        # Both terminal and window run outside the service. Keep the lock through
+        # the last fsync, without writing any file name or personal data to it.
+        import fcntl
+        with tempfile.NamedTemporaryFile(dir=paths.runtime(), prefix="backup-") as flag:
+            fcntl.flock(flag, fcntl.LOCK_EX)
+
+            def report(percent):
+                os.pwrite(flag.fileno(), f"{percent:03d}".encode(), 0)
+                progress(percent)
+
+            return self._copy(target, report)
+
+    def _copy(self, target, progress):
         # Open the destination as the signed-in user. The helper never sees its name.
         path = Path(target)
         if self.plan["action"] != "copy" or not path.is_absolute() or not path.name:
