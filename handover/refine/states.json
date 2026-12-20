@@ -12283,10 +12283,10 @@
    "title": "Nothing is in front",
    "sheet": "Questions of our own: The shape of every question of ours",
    "note": "In the middle of the screen, a third from the top. No dark cover over the desk.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same card from kit/QuestionWindow.qml (asking in main.qml), with no cover over the desk; on the stick it sits a third of the way down the screen through the layer shell. In the X11 test session the window's corners and shadow show black, as every Panel does there. The points that disagree are on letters and that shadow.",
    "by": "",
-   "at": "2026-12-20T12:45Z",
+   "at": "2026-12-20T12:46Z",
    "compared": "2026-12-20T12:45Z",
    "points": [
     2,
