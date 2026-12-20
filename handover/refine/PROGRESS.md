@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**81 of 569 finished.** 487 to do, 1 built, not checked, 77 checked, 4 left out.
+**82 of 569 finished.** 487 to do, 0 built, not checked, 78 checked, 4 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-03 Menus | 26 of 26 | - | - |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
-| M10-06 What Files, Plasma and other programs ask | 15 of 17 | R26.18 | R26.19 |
+| M10-06 What Files, Plasma and other programs ask | 16 of 17 | - | R26.19 |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
 | M10-08 Find a tool | 0 of 9 | - | R7.3-4, R24.1-2, R24.18-21, F3 |
 | M10-09 The tool's own column | 0 of 21 | - | R7.5-12, R24.6-17, F24 |
@@ -67,6 +67,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R26.18 A key file, or a signature** (2026-12-20, codex): The real ksshaskpass window names the example key and shows an empty password field with Cancel and OK. It uses its own lock icon and title. No key or connection was used.
 - **R26.1 The file is already there** (2026-12-20, codex): KIO shows the themed title, both dates and the rename field. Its own two side-by-side columns, full paths and file-size comparison make the window larger than the stacked example.
 - **R26.2 Delete for good** (2026-12-20, codex): Shift Delete brings up Delete Permanently with all three temporary files and a warning. Dolphin supplies the file list and confirmation checkbox. Both confirmation switches read back as set.
 - **R26.3 A script was opened** (2026-12-20, codex): Dolphin asked about setup.sh before running anything. It offers Launch, Cancel and Open with Kate in its own order with Cancel focused. The script setting reads alwaysAsk.
@@ -106,4 +107,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R2.8 A file is chosen** (2026-12-20, codex): Dolphin with a selected file. Same seven rows, groups, fingerprint selection, two-line explanation and green fact. We ask for comparison with the maker's code without promising authenticity. The apparent extra height is the matching sidebar behind the 520 by 291 panel.
 - **R2.9 No file is chosen** (2026-12-20, codex): With only the folder selected, the file rows are grey, the folder command uses the actual home path and the foot gives the instruction and Needs a file. The lower-right edge overlaps Dolphin's matching fill.
 - **R2.10 A row that changes something** (2026-12-20, codex): Clicked Rename in the live panel. The amber warning and one-file change replace the green fact. The 26 px rows and two link buttons align within a pixel, with Files behind the panel.
-- **R2.11 Copied** (2026-12-20, codex): Clicked Copy. Copied replaced it on the same row, and reset after 1.6 seconds without closing the panel. wl-paste gave the quoted full path. The fingerprint advice is the same as R2.8.

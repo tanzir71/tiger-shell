@@ -12229,10 +12229,10 @@
    "title": "A key file, or a signature",
    "sheet": "Windows that other programs open: A password is needed",
    "note": "From Terminal, git or ssh. Says which key.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The real ksshaskpass window names the example key and shows an empty password field with Cancel and OK. It uses its own lock icon and title. No key or connection was used.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:15Z",
    "compared": "2026-12-20T15:13Z",
    "points": [
     3,
