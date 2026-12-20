@@ -241,6 +241,8 @@ Item {
                 Kit.Button {
                     kind: "icon"
                     glyph: "note-pencil"
+                    width: 20
+                    height: Math.round(20 * page.factor)
                     Accessible.name: "Change this desk’s name"
                     enabled: page.browse && !page.waiting
                     onClicked: {
@@ -374,7 +376,7 @@ Item {
         anchors.leftMargin: 24
         anchors.rightMargin: 20
         anchors.topMargin: 22
-        anchors.bottomMargin: 18
+        anchors.bottomMargin: page.view === "permissions" ? 44 : 18
         contentHeight: Math.max(height, body.implicitHeight + (bottom.visible ? bottom.height + 14 : 0))
         clip: true
         boundsBehavior: Flickable.StopAtBounds

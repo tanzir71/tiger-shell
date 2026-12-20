@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**359 of 569 finished.** 180 to do, 30 built, not checked, 327 checked, 32 left out.
+**360 of 569 finished.** 180 to do, 29 built, not checked, 328 checked, 32 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-15 Notices | 23 of 23 | - | - |
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
 | M11-17 Arranging windows | 8 of 8 | - | - |
-| M12-01 Pairing | 0 of 9 | R10.5-13 | - |
+| M12-01 Pairing | 1 of 9 | R10.6-13 | - |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
@@ -95,6 +95,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R10.5 Looking** (2026-12-20, codex): Pair a phone, three numbered lines, looking status and editable desk name match. Native frame, live wallpaper and lighter software shadow.
 - **R18.20 One** (2026-12-20, codex): Padma, single window fills the work area with its title intact. KWin frame 10,46 1420 by 844. Full desktop saved because the 300 by 176 reference is a diagram. Live captions and panel differ.
 - **R18.21 Two** (2026-12-20, codex): Equal Padma halves, both 705 by 844. KWin reports x 10 and 725 with 10 px between. Diagram omits the native titles.
 - **R18.22 Three** (2026-12-20, codex): Newest app got the entire left half. Right column has two 705 by 417 frames with a 10 gap. Real bar and window titles appear in the full desktop view.
@@ -134,4 +135,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R5.23 Neel** (2026-12-20, codex): Same Neel stack with matching words, icons and neutral buttons. The composited fill over the live wallpaper, shadow and software glyph edges differ.
 - **R27.15 Someone is calling** (2026-12-20, codex): Simulated call with the same Phone icon, caller and two actions, all three samples. Only software edges and shadows differ. Telephony plugin compiled, no real call.
 - **R27.16 A phone asks to connect** (2026-12-20, codex): Simulated incoming phone, same grouped mono code, two buttons in order and matching fills. One sample touches a software glyph. Patched pairing daemon compiled with no actual pairing.
-- **R27.17 The phone wants to move the pointer** (2026-12-20, codex): Same phone, two-line prompt, Not now and Allow, all three colours. Software text edges differ. Tests verified disabled, enabled, stale and unpaired cases with doubles.
