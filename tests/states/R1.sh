@@ -43,10 +43,10 @@ done
 
 for i in 11 12 14 20 21 23 24 25 26 27 28 37 39 41; do
     state Bar.$i
-    sleep .6
+    sleep 1.2
     case "$i" in
-        11|12|14|20|21|23|24|25|26|27) point 1006 16 ;;
-        41) point 983 17 ;;
+        11|12|14|20|21|23|24|25|26|27) point 1034 16 ;;
+        41) point 1012 17 ;;
         *) away ;;
     esac
     sleep .8
@@ -58,14 +58,14 @@ state Bar.clear
 quiet() { qdbus6 org.kde.kglobalaccel /component/plasmashell org.kde.kglobalaccel.Component.invokeShortcut "toggle do not disturb"; }
 quiet
 sleep .8
-point 1006 16
+point 1034 16
 sleep .8
 grab R1.22
 quiet
 away
 state Bar.37
 sleep .6
-point 983 17
+point 1012 17
 sleep .2
 grab R1.38
 away
@@ -84,7 +84,7 @@ place org.kde.dolphin 288 137 710 434
 away
 for pair in 42:padma 43:jonaki 44:neel; do
     desk theme "${pair#*:}"
-    sleep 4
+    sleep 7
     grab "R1.${pair%:*}"
 done
 state Bar.clear

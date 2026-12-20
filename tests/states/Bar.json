@@ -15,7 +15,9 @@
  "Bar.21": {
   "answers": {
    "State speech": {
-    "phase": "listening"
+    "phase": "listening",
+    "seconds": 1,
+    "levels": []
    }
   }
  },

@@ -6,13 +6,16 @@
    "title": "An app with many menus",
    "sheet": "The bar: What gives way when the bar is full",
    "note": "Menus stop 16 px before the island. The rest go under the dots. The island never moves from the centre of the screen.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Kate name and menu stay left, centred island clear. Native compact menu below 1400 as agreed. Plasma fits 36px.",
    "by": "codex",
-   "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-20T19:42Z",
+   "compared": "2026-12-20T19:38Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R1/R1.1.jpg",
    "picture": "handover/design/refine/R1/R1.1.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -36,9 +39,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:38Z",
+   "points": [
+    1,
+    4
+   ],
+   "ours": "tests/parity/refine/R1/R1.2.jpg",
    "picture": "handover/design/refine/R1/R1.2.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -62,9 +68,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:38Z",
+   "points": [
+    1,
+    3
+   ],
+   "ours": "tests/parity/refine/R1/R1.3.jpg",
    "picture": "handover/design/refine/R1/R1.3.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -88,9 +97,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:38Z",
+   "points": [
+    1,
+    3
+   ],
+   "ours": "tests/parity/refine/R1/R1.4.jpg",
    "picture": "handover/design/refine/R1/R1.4.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -114,9 +126,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:39Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.5.jpg",
    "picture": "handover/design/refine/R1/R1.5.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -140,9 +155,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:39Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.6.jpg",
    "picture": "handover/design/refine/R1/R1.6.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -166,9 +184,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:39Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.7.jpg",
    "picture": "handover/design/refine/R1/R1.7.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -192,9 +213,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:39Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.8.jpg",
    "picture": "handover/design/refine/R1/R1.8.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -218,9 +242,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:39Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.9.jpg",
    "picture": "handover/design/refine/R1/R1.9.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -244,9 +271,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:39Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.10.jpg",
    "picture": "handover/design/refine/R1/R1.10.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -270,9 +300,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.11.jpg",
    "picture": "handover/design/refine/R1/R1.11.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -296,9 +329,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.12.jpg",
    "picture": "handover/design/refine/R1/R1.12.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -322,9 +358,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:39Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.13.jpg",
    "picture": "handover/design/refine/R1/R1.13.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -348,9 +387,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.14.jpg",
    "picture": "handover/design/refine/R1/R1.14.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -374,9 +416,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:39Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.15.jpg",
    "picture": "handover/design/refine/R1/R1.15.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -400,9 +445,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:39Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.16.jpg",
    "picture": "handover/design/refine/R1/R1.16.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -426,9 +474,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:39Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.17.jpg",
    "picture": "handover/design/refine/R1/R1.17.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -452,9 +503,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:39Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.18.jpg",
    "picture": "handover/design/refine/R1/R1.18.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -478,9 +532,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:39Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.19.jpg",
    "picture": "handover/design/refine/R1/R1.19.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -504,9 +561,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.20.jpg",
    "picture": "handover/design/refine/R1/R1.20.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -530,9 +590,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.21.jpg",
    "picture": "handover/design/refine/R1/R1.21.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -556,9 +619,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.22.jpg",
    "picture": "handover/design/refine/R1/R1.22.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -582,9 +648,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.23.jpg",
    "picture": "handover/design/refine/R1/R1.23.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -608,9 +677,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.24.jpg",
    "picture": "handover/design/refine/R1/R1.24.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -634,9 +706,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.25.jpg",
    "picture": "handover/design/refine/R1/R1.25.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -660,9 +735,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.26.jpg",
    "picture": "handover/design/refine/R1/R1.26.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -686,9 +764,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.27.jpg",
    "picture": "handover/design/refine/R1/R1.27.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -712,9 +793,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    0,
+    1
+   ],
+   "ours": "tests/parity/refine/R1/R1.28.jpg",
    "picture": "handover/design/refine/R1/R1.28.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -946,9 +1030,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    0,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.37.jpg",
    "picture": "handover/design/refine/R1/R1.37.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -972,9 +1059,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    0,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.38.jpg",
    "picture": "handover/design/refine/R1/R1.38.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -998,9 +1088,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    0,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.39.jpg",
    "picture": "handover/design/refine/R1/R1.39.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -1024,9 +1117,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    0,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.40.jpg",
    "picture": "handover/design/refine/R1/R1.40.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -1050,9 +1146,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:41Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R1/R1.41.jpg",
    "picture": "handover/design/refine/R1/R1.41.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -1076,9 +1175,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:42Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R1/R1.42.jpg",
    "picture": "handover/design/refine/R1/R1.42.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -1102,9 +1204,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:42Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R1/R1.43.jpg",
    "picture": "handover/design/refine/R1/R1.43.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
@@ -1128,9 +1233,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T19:38Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T19:42Z",
+   "points": [
+    1,
+    3
+   ],
+   "ours": "tests/parity/refine/R1/R1.44.jpg",
    "picture": "handover/design/refine/R1/R1.44.jpg",
    "numbers": "handover/design/refine/R1-the-bar.txt",
    "size": [
