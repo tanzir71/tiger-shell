@@ -13828,10 +13828,10 @@
    "title": "Add an app",
    "sheet": "Shortcut: Settings: a window of its own, called Shortcut",
    "note": "Open apps first. An app we have a list for says so.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same four app rows and descriptions with open apps first and the search cursor. Ten colours pass. Active Add an app navigation and installed list counts reflect current state.",
    "by": "codex",
-   "at": "2026-12-20T17:49Z",
+   "at": "2026-12-20T17:52Z",
    "compared": "2026-12-20T17:52Z",
    "points": [
     10,
