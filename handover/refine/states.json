@@ -9640,10 +9640,10 @@
    "title": "Toolbox in the dock",
    "sheet": "More menus: Menus on the desk",
    "note": "Its four places, then Plasma’s own two lines.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The four Toolbox actions and icons agree, including Practice sites. Checked each target via the launcher command. Plasma adds its Unpin and panel rows, so the menu grows.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:54Z",
    "compared": "2026-12-20T14:53Z",
    "points": [
     1,
