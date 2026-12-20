@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**373 of 569 finished.** 171 to do, 25 built, not checked, 338 checked, 35 left out.
+**374 of 569 finished.** 171 to do, 24 built, not checked, 338 checked, 36 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
 | M11-17 Arranging windows | 8 of 8 | - | - |
 | M12-01 Pairing | 9 of 9 | - | - |
-| M12-02 The phone's window | 5 of 18 | R10.1-4 | R10.14-21, R20.7 |
+| M12-02 The phone's window | 6 of 18 | R10.2-4 | R10.14-21, R20.7 |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
 | M12-04 The private start modes keep their word | 0 of 5 | - | F39, F40, F41, F42, F43 |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
@@ -74,6 +74,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R9.1 Terminal, with a command typed**: Compared all six tiles, five rows and footer at 1000 by 378 using Git. The pictured offensive examples are outside this pass.
 - **R9.5 An unknown command**: Compared the same empty-state size and suggestion button. The brief requires hiding unknown text. The button opens the suggested local manual, and the requested offensive examples are absent.
 - **R9.11 Padma**: Compared Padma with Git. Same two rows, selected second line, six tiles, pale fills and header. Pictured offensive examples excluded.
+- **R10.1 Photos**: Native 185 by 104 gallery, 8 gaps and two selections compared. Completed rows include size and Show per the transfer brief. Only incoming copies expose byte progress and Stop. KDE Connect share reports aggregate outgoing counts.
 - **R10.7 Phones found**: Both discovery groups, the shared Galaxy entry, three Pair buttons and all nine colour samples match the fixture. The KDE Connect Device interface in core/device.h exposes activeProviderNames, not remote app identity or distance. Rows identify the link without claiming proximity or a particular remote app.
 - **R10.9 Compare the code**: Verified the grouped 20 px mono code and buttons. Used They don't per the brief instead of the picture's No, and an instruction to check all eight characters instead of a guarantee. Stale-code test refused an outdated confirmation.
 - **R10.10 Waiting for the phone**: Verified the waiting card, same size and Cancel, but kept manual retry wording. KDE Connect core/backends/pairinghandler.cpp expires its request at 30 seconds and does not automatically re-send it.

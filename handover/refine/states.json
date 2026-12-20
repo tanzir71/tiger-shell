@@ -5101,10 +5101,10 @@
    "title": "Photos",
    "sheet": "Phone: Paired: the five tabs",
    "note": "Arrivals is the first tab, but Phone opens on the tab used last. Photos are 185 by 104, 8 apart. A transfer stays in this list until you leave the window.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Native 185 by 104 gallery, 8 gaps and two selections compared. Completed rows include size and Show per the transfer brief. Only incoming copies expose byte progress and Stop. KDE Connect share reports aggregate outgoing counts.",
    "by": "codex",
-   "at": "2026-12-20T23:15Z",
+   "at": "2026-12-20T23:16Z",
    "compared": "2026-12-20T23:16Z",
    "points": [
     18,
