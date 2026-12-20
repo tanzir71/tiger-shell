@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 71 of 117 built
+## The desk: 72 of 117 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -141,7 +141,7 @@ Nothing was tested on the way here. All of it happens now.
 | M9-08 Three real computers | Paused | Needs hardware: the built ISO on a USB stick and three computers of different makes, one with Wi-Fi that Kali finds hard. Unblock: run the brief there (start, set up saving, work, Save and eject, start on the next; pull the stick out while working; Secure Boot on and off, then replace the manual's 'may need to be off' in make-the-stick with what was seen). Do issue 36's checks on the same stick: password-free root, ss -ltnup with everything on, swap, read-only probing, LVM and RAID. |
 | M9-09 The first build | Paused | Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor. |
 
-### M10 Refine the Toolbox (9 of 16)
+### M10 Refine the Toolbox (10 of 16)
 
 The Toolbox, menus and questions, held against the design, with the thinner parts finished.
 
@@ -161,7 +161,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-12 Recipes that do what they say | Paused | Own-traffic preview, private strength estimate, card order and all 24 undo notes verified. The remaining nine parts include operational reconnaissance and vulnerability testing, plus external target selection for those workflows. Left them open. |
 | M10-13 The recipe page | Built | Search all 24 recipes, check the file or connection and see why a button is unavailable. |
 | M10-14 The learning path, with real tools | Paused | Finished path, review and practice controls, manual and safe step layout are in place. R7.13 was compared but remains open with F17–F23. The operational reconnaissance, vulnerability tests, custom checks and command feedback for those steps are outside this change. |
-| M10-15 Before you leave | Building now |  |
+| M10-15 Before you leave | Built | Check what is still recording, copying or sending before you leave. You can wait for it to finish or stay at the desk. |
 | M10-16 Admin prompts that name their job | Planned |  |
 
 ### M11 Refine the desk (0 of 17)

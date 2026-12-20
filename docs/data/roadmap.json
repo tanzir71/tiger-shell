@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T16:31Z",
+ "updated": "2026-12-20T16:49Z",
  "milestones": [
   {
    "id": "M0",
@@ -1127,10 +1127,10 @@
      "summary": "The desk asks before you lose a recording, a copy or a file on its way.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Check what is still recording, copying or sending before you leave. You can wait for it to finish or stay at the desk.",
      "started": "2026-12-20T16:31Z",
-     "finished": "",
+     "finished": "2026-12-20T16:49Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T16:49Z",
+   "id": "M10-15",
+   "state": "done",
+   "text": "Check what is still recording, copying or sending before you leave. You can wait for it to finish or stay at the desk.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T16:31Z",
    "id": "M10-14",
@@ -2228,13 +2235,6 @@
    "id": "M6-01",
    "state": "done",
    "text": "Package Slate with a welcome sheet in Notes, Markdown file associations and colours that follow the desk",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T16:00Z",
-   "id": "M5-06",
-   "state": "done",
-   "text": "Start DVWA or Juice Shop from Toolbox with a local address check and automatic shutdown when the desk closes",
    "by": "codex"
   }
  ]
