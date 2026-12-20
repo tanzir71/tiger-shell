@@ -2500,10 +2500,10 @@
    "title": "Touch nothing",
    "sheet": "Popups from the bar: Waiting, failing, and the start modes",
    "note": "Counts the drives it left alone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Both radios off and the fingerprint beside the drive count. Seven colour points agree. Qt rounds the two lines up a pixel.",
    "by": "codex",
-   "at": "2026-12-20T20:39Z",
+   "at": "2026-12-20T20:40Z",
    "compared": "2026-12-20T20:39Z",
    "points": [
     7,
