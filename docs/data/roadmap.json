@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T17:36Z",
+ "updated": "2026-12-20T17:52Z",
  "milestones": [
   {
    "id": "M0",
@@ -1170,10 +1170,10 @@
      "summary": "Your own keys, more apps, and where the line sits.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Make your own shortcut tiles, choose where the panel opens and try the lists for eight more apps.",
      "started": "2026-12-20T17:36Z",
-     "finished": "",
+     "finished": "2026-12-20T17:52Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T17:52Z",
+   "id": "M11-02",
+   "state": "done",
+   "text": "Make your own shortcut tiles, choose where the panel opens and try the lists for eight more apps.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T17:36Z",
    "id": "M11-01",
@@ -2228,13 +2235,6 @@
    "id": "M6-04",
    "state": "done",
    "text": "Hold Meta+H to speak in Bangla or English, release to write, or press Escape to discard the recording",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T16:18Z",
-   "id": "M6-03",
-   "state": "done",
-   "text": "Package SayDraft for offline Bangla and English speech with a local model and an isolated Linux worker",
    "by": "codex"
   }
  ]
