@@ -271,7 +271,11 @@ def main():
     keep = f"handover/android/compare/{iid.split('.')[0]}/{iid}.jpg" if "android" in file else \
         f"tests/parity/refine/{iid.split('.')[0]}/{iid}.jpg"
     os.makedirs(os.path.dirname(path(keep)), exist_ok=True)
-    ours.save(path(keep), quality=84)
+    # The Arrange pictures are 300 by 176 diagrams of an entire desktop. A crop
+    # would archive only the first window's corner. Keep the native resolution
+    # for review alongside the frame measurements from tests/states/Arrange.sh.
+    arrangement = iid in {f"R18.{i}" for i in range(20, 28)}
+    (shot if arrangement else ours).save(path(keep), quality=84)
     s["compared"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     s["points"] = [good, len(pts)]
     s["ours"] = keep

@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**351 of 569 finished.** 189 to do, 29 built, not checked, 319 checked, 32 left out.
+**352 of 569 finished.** 189 to do, 28 built, not checked, 320 checked, 32 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
 | M11-15 Notices | 23 of 23 | - | - |
 | M11-16 Alt Tab, keys and screens | 19 of 19 | - | - |
-| M11-17 Arranging windows | 0 of 8 | R18.20-27 | - |
+| M11-17 Arranging windows | 1 of 8 | R18.21-27 | - |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
 | M12-03 Arrivals | 0 of 19 | - | R11.1-19 |
@@ -95,6 +95,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R18.20 One** (2026-12-20, codex): Padma, single window fills the work area with its title intact. KWin frame 10,46 1420 by 844. Full desktop saved because the 300 by 176 reference is a diagram. Live captions and panel differ.
 - **R25.18 Padma** (2026-12-20, codex): Light Padma menu, four icons, titles, corners and selected second tile match. Software thumbnails use app icons and shadow is lighter.
 - **R25.19 Neel** (2026-12-20, codex): Neel two-tile switcher, accent, names and 398 by 176 size match. Icons stand in for the software previews.
 - **R25.1 Five windows** (2026-12-20, codex): Five recent titles and icons, 968 by 176 menu and second selection match. Releasing Alt focused Practice site. Software thumbnails show application icons.
@@ -134,4 +135,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R5.19 Forget a phone** (2026-12-20, codex): Same row and corners, phone glyph, question and two buttons. Surface samples match and the two points across button text differ at software glyph edges.
 - **R5.20 Undo beats asking** (2026-12-20, codex): All three colours and the 48 high row, green check, wording and Put back agree. Only software text and glyph edges differ.
 - **R23.13 Adding headphones** (2026-12-20, codex): Simulated nearby devices on the live Plasma bar. Same title, two rows, icons, Add buttons and tip, all four colours. Plasma rounds the top padding by a pixel and software text edges differ.
-- **R23.14 A keyboard with a code** (2026-12-20, codex): Clicking Add in the fixture gives the same keyboard, prompt, six grouped mono digits and waiting line. Both colours agree. One pixel of vertical rounding and software edges. No physical pairing.

@@ -1,6 +1,7 @@
 # STATE_SHOTS=Arrange in a fresh 1440x900 session. Repeat at 1280x720 for R18.27.
 [[ -f /.dockerenv ]] || exit 1
 sample_pids=()
+arrange_frames=$(mktemp)
 sample_window() {
     TIGER_DISPOSABLE_SESSION=1 python3 /src/tests/states/arrange-window.py "$1" "${2:-150}" \
         </dev/null >>/tmp/arrange-windows.log 2>&1 &
@@ -25,7 +26,7 @@ sample_frames() {
         const g = w.frameGeometry;
         return [w.caption, g.x, g.y, g.width, g.height, w.maximizeMode, !!w.tile, w.minSize.width, w.clientGeometry.width];
     })));'
-    grep -a "ARRANGE $1 " /tmp/kwin.log | tail -1
+    grep -a "ARRANGE $1 " /tmp/kwin.log | tail -1 | tee -a "$arrange_frames"
 }
 arrange_key() { key super+Return; sleep 1.25; }
 arrange_shot() {
@@ -84,4 +85,32 @@ sample_frames special-arranged
 arrange_key
 sample_frames special-after
 clear_samples
+python3 -Es - "$arrange_frames" "$KWIN_WIDTH" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+samples = {}
+for line in Path(sys.argv[1]).read_text().splitlines():
+    key, rows = line.split("ARRANGE ", 1)[1].split(" ", 1)
+    samples[key] = json.loads(rows)
+assert samples["special-before"] == samples["special-after"]
+assert samples["special-before"][0][5] == 3 and samples["special-before"][1][6]
+assert all(not r[5] and not r[6] for r in samples["special-arranged"])
+if int(sys.argv[2]) > 1280:
+    assert samples["original"] == samples["R18.26"]
+    assert [len(samples[f"R18.{i}"]) for i in range(20, 26)] == [1, 2, 3, 4, 5, 3]
+    wide, top, bottom = samples["R18.25"]
+    assert wide[7] == wide[8] == 864
+    assert top[1] == bottom[1] == wide[1] + wide[3] + 10
+    assert top[2] + top[4] + 10 == bottom[2]
+    front, back = samples["R18.24"][-2:]
+else:
+    first, front, back = samples["R18.27"]
+    assert round(first[1] + first[3]) + 10 == front[1]
+    assert first[2] == back[2] and first[2] + first[4] == front[2] + front[4]
+assert front[1] + 12 == back[1] and front[2] == back[2] + 12
+print("KWin positions and restore checked.")
+PY
+rm -f -- "$arrange_frames"
 desk theme monsoon
