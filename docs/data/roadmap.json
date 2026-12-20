@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T18:30Z",
+ "updated": "2026-12-20T18:45Z",
  "milestones": [
   {
    "id": "M0",
@@ -1218,10 +1218,10 @@
      "summary": "Two apps you look at all day, without Breeze's outlines.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Files opens with simpler Places, and Terminal marks finished tabs, shows errors and keeps recipe lines editable.",
      "started": "2026-12-20T18:30Z",
-     "finished": "",
+     "finished": "2026-12-20T18:45Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-20T18:45Z",
+   "id": "M11-06",
+   "state": "done",
+   "text": "Files opens with simpler Places, and Terminal marks finished tabs, shows errors and keeps recipe lines editable.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-20T18:29Z",
    "id": "M11-05",
@@ -2228,13 +2235,6 @@
    "id": "M7-03",
    "state": "done",
    "text": "Review arrivals on both devices, set copy rules and check the receipt from your phone before moving a file to the bin",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T16:34Z",
-   "id": "M7-02",
-   "state": "done",
-   "text": "Compare pairing codes, choose what your phone can do, ring it and send files from the dock or Terminal",
    "by": "codex"
   }
  ]
