@@ -2442,10 +2442,10 @@
    "title": "Turning on, and could not",
    "sheet": "Popups from the bar: Waiting, failing, and the start modes",
    "note": "The tile keeps its place while it waits. After 10 seconds it says what is in the way.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Waited ten seconds on a simulated hard block. The retry card appeared below Wi-Fi while Bluetooth still said Turning on. All nine colours agree, with a pixel of frame rounding.",
    "by": "codex",
-   "at": "2026-12-20T20:39Z",
+   "at": "2026-12-20T20:40Z",
    "compared": "2026-12-20T20:39Z",
    "points": [
     9,
