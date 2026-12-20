@@ -8,8 +8,41 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtGui import QFont, QGuiApplication  # noqa: E402
 
 from tigershell import appearance, paths, settings, theme  # noqa: E402
+from tigershell.controls import ControlError  # noqa: E402
 
 app = QGuiApplication.instance() or QGuiApplication([])
+
+
+@pytest.mark.parametrize("changed", ["clock", "theme", "none"])
+def test_appearance_undo_is_short_lived_and_preserves_the_picture(monkeypatch, changed):
+    saved = dict(theme="monsoon", wallpaper="sundar", textSize=100)
+    clock = [10]
+    monkeypatch.setenv("DBUS_SESSION_BUS_ADDRESS", "test")
+    monkeypatch.setattr(theme, "_undo", None)
+    monkeypatch.setattr(theme.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(theme, "state", saved.copy)
+    monkeypatch.setattr(settings, "read", lambda: {"look": saved.copy()})
+
+    def apply(action, choice, login, previous_picture=None):
+        saved.update(theme=choice, wallpaper=previous_picture or choice)
+        return {"ok": True}
+
+    monkeypatch.setattr(theme, "_apply", apply)
+    result = theme.change("theme", {"id": "padma"})
+    assert result["previous"] == "monsoon"
+    request = {"id": result["putBack"]}
+    with pytest.raises(ControlError):
+        theme.change("putBack", {"id": "another"})
+    if changed == "clock":
+        clock[0] += 6.1
+    elif changed == "theme":
+        saved["theme"] = "neel"
+    else:
+        clock[0] += 5.9
+        assert theme.change("putBack", request)["ok"]
+        assert saved == dict(theme="monsoon", wallpaper="sundar", textSize=100)
+    with pytest.raises(ControlError):
+        theme.change("putBack", request)
 
 
 def weight(text):

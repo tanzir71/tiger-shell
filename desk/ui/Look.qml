@@ -21,6 +21,17 @@ Kit.Window {
     property bool busy: false
     property int revision: 0
     property bool loadouts: false
+    property string undoId: ""
+    Timer {
+        id: expires
+        interval: 6000
+        onTriggered: root.undoId = ""
+    }
+    function describe(action, value) {
+        if (action === "textSize") return "Text at " + value + "%"
+        const list = action === "theme" ? look.themes : look.wallpapers
+        return list.find(item => item.id === value)?.name || value
+    }
 
     function refresh() {
         const ticket = ++revision
@@ -36,6 +47,8 @@ Kit.Window {
     }
     function choose(action, value) {
         if (busy) return
+        undoId = ""
+        expires.stop()
         busy = true
         failed = false
         message = value === "mine" ? "Weaving the picture…" : "Saving…"
@@ -43,9 +56,18 @@ Kit.Window {
             root.failed = !result.ok
             root.message = result.message
             root.busy = false
+            if (result.ok && result.putBack && root.visible) {
+                root.message = root.describe(action, value) + " is on. Was " + root.describe(action, result.previous) + "."
+                root.undoId = result.putBack
+                expires.restart()
+                Qt.callLater(() => scroll.contentY = Math.max(0, scroll.contentHeight - scroll.height))
+            }
         })
     }
-    onVisibleChanged: if (visible) refresh()
+    onVisibleChanged: {
+        if (visible) refresh()
+        else undoId = ""
+    }
     Qml.Connections {
         target: desk
         function onChanged(area) {
@@ -263,9 +285,18 @@ Kit.Window {
                     }
                 }
             }
+            Kit.RowQuestion {
+                visible: !!root.undoId
+                width: Math.min(parent.width, implicitWidth)
+                reversible: true
+                words: root.message
+                glyph: "check"
+                action: "Put back"
+                onAccepted: root.choose("putBack", root.undoId)
+            }
             Text {
                 width: parent.width
-                visible: !!text
+                visible: !root.undoId && !!text
                 text: root.message
                 textFormat: Text.PlainText
                 color: root.failed ? Kit.Theme.stateStop : Kit.Theme.textSecondary

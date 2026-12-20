@@ -1,0 +1,6 @@
+{
+ "shared": {"theme":"monsoon","text":100},
+ "R5.18": {"window":"tests/states/Parts.qml","size":[412,68],"open":"page = 'notice18'"},
+ "R5.19": {"window":"tests/states/Parts.qml","size":[412,68],"open":"page = 'notice19'"},
+ "R5.20": {"window":"tests/states/Parts.qml","size":[412,68],"open":"page = 'notice20'"}
+}

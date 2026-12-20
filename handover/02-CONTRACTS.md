@@ -35,6 +35,8 @@ SDDM and Plymouth both use the theme name `tiger-shell`. The SDDM `theme.conf` g
 
 `State("look")` returns `theme`, `wallpaper`, `textSize` (100, 110, 125 or 150 percent), `colours`, `themes` (id, name, image URI, colours), `wallpapers` (id, name, image URI) and `refused` (folder to reason). Use `Act("look", "theme" | "wallpaper" | "textSize", {"id": ...})`. Only a supplied theme may take `login: true`, which runs `/usr/lib/tigershell/set-login-theme` with administrator approval. Under the configuration folder, `theme.json` feeds the desk and `slate.css` feeds Slate.
 
+An appearance change without login can return `previous` and a single-use `putBack` id. For six seconds, `Act("look","putBack",{id})` restores the previous choice, including the wallpaper when changing theme. A newer appearance change cancels the offer. `Kit.RowQuestion` holds a small confirmation or undo in the affected row.
+
 A local theme lives under the state folder in `themes/<id>/theme.json`. Supply the same flat keys and opaque colours as a bundled theme. The first PNG or JPEG by name becomes the wallpaper. JSON and ordinary picture files only. The installed generator builds the system formats from the colours. The desk never loads a program from this folder.
 
 ## The list of controls: `desk/registry/controls.yaml`

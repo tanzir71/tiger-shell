@@ -184,7 +184,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-12 The clock | Built | Open the clock for the calendar and recent notices, or turn on Quiet for an hour, until morning or until you switch it off. |
 | M11-13 Wi-Fi | Built | Choose Wi-Fi from the bar, correct a password in place and open sign-in pages in a separate Browser window. |
 | M11-14 Battery, Bluetooth and sound | Built | Choose a power mode, add Bluetooth devices and switch speakers or control playback from the bar. |
-| M11-15 Notices | Planned |  |
+| M11-15 Notices | Building now |  |
 | M11-16 Alt Tab, keys and screens | Planned |  |
 | M11-17 Arranging windows | Planned |  |
 

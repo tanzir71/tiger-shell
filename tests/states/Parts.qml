@@ -10,6 +10,16 @@ import "../../desk/ui/kit" as Kit
 Window {
     id: root
     property string page: "controls"
+    Kit.RowQuestion {
+        z: 1
+        anchors.centerIn: parent
+        visible: root.page.startsWith("notice")
+        reversible: root.page === "notice20"
+        glyph: reversible ? "check" : root.page === "notice19" ? "device-mobile" : "trash"
+        words: reversible ? "Padma is on. Was Monsoon." : root.page === "notice19" ?
+            "Forget Tanzir’s phone?" : "Move this copy to the bin?"
+        action: reversible ? "Put back" : root.page === "notice19" ? "Forget" : "Move"
+    }
     readonly property var columns: ["Rest", "Hover", "Pressed", "Focus", "Off", "Busy"]
     readonly property var left: [120, 205.5, 290.5, 376, 461.5, 546.5]
     // The rows of small parts (icon, tick, slider) are on a wider grid in the picture.
@@ -17,10 +27,10 @@ Window {
     title: "Parts"
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    width: page.startsWith("choice") ? 300 : page.startsWith("q") ? (page === "q7" ? 600 : 420) : 644
+    width: page.startsWith("notice") ? 412 : page.startsWith("choice") ? 300 : page.startsWith("q") ? (page === "q7" ? 600 : 420) : 644
     height: ({controls: 456, fields: 309, rows: 298, empty: 326, tips: 80, scroll: 112, down: 83, keys: 54,
               choice10: 230, q3: 250, q4: 250, q5: 280, q6: 220, q7: 220, q21: 280})[page] ||
-            (page.startsWith("choice") ? 190 : 456)
+            (page.startsWith("notice") ? 68 : page.startsWith("choice") ? 190 : 456)
     // Each question page asks afresh.
     onPageChanged: {
         questionPage.active = false

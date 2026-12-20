@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick as Q
 import QtQml as Qml
 import QtQuick.Controls.Basic as C
 import QtQuick.Layouts
@@ -16,6 +17,12 @@ Kit.Window {
     property var dataSet: ({items: [], rules: [], kinds: []})
     property string selected: ""
     property string confirming: ""
+    escapeCloses: !confirming
+    Q.Shortcut {
+        sequence: "Escape"
+        enabled: root.visible && !!root.confirming
+        onActivated: root.confirming = ""
+    }
     property string note: ""
     property bool busy: false
     property bool failed: false
@@ -32,6 +39,7 @@ Kit.Window {
                 return
             }
             root.dataSet = result
+            if (!result.items.some(r => r.id === root.confirming && r.canRemove)) root.confirming = ""
             const index = result.items.findIndex(r => r.id === root.selected)
             if (index < 0) root.selected = result.items.length ? result.items[0].id : ""
             if (root.locating) {
@@ -151,11 +159,23 @@ Kit.Window {
                 readonly property var row: modelData
                 readonly property bool expanded: root.selected === row.id
                 width: entries.width
-                height: content.implicitHeight + (expanded ? 32 : 6)
+                height: question.visible ? question.implicitHeight + 20 : content.implicitHeight + (expanded ? 32 : 6)
                 radius: 12
-                color: expanded ? Kit.Theme.surfaceRaised : "transparent"
+                color: question.visible ? Kit.Theme.surfaceWindow : expanded ? Kit.Theme.surfaceRaised : "transparent"
+                Kit.RowQuestion {
+                    id: question
+                    anchors.centerIn: parent
+                    width: Math.min(implicitWidth, parent.width - 20)
+                    visible: root.confirming === entry.row.id && entry.row.canRemove
+                    glyph: "trash"
+                    words: "Move this copy to the bin?"
+                    action: "Move"
+                    onKept: root.confirming = ""
+                    onAccepted: root.change("remove", {id: entry.row.id, confirmed: true})
+                }
                 ColumnLayout {
                     id: content
+                    visible: !question.visible
                     anchors.centerIn: parent
                     width: parent.width - (entry.expanded ? 32 : 0)
                     spacing: 10
@@ -179,8 +199,7 @@ Kit.Window {
                     Label {
                         Layout.fillWidth: true
                         visible: entry.expanded
-                        text: root.confirming === entry.row.id ? "Move this copy to the bin? Check that the phone still has it." :
-                            entry.row.canRemove ? "The phone confirmed the same fingerprint." :
+                        text: entry.row.canRemove ? "The phone confirmed the same fingerprint." :
                             entry.row.stick ? "No matching receipt from the phone yet." :
                             entry.row.phone ? "Ask the phone for a copy." : "No current copy found."
                         color: Kit.Theme.textSecondary
@@ -220,18 +239,9 @@ Kit.Window {
                         Kit.Button {
                             surface: Kit.Theme.surfaceHover
                             visible: entry.row.canRemove
-                            text: root.confirming === entry.row.id ? "Move to bin" : "Remove from here"
+                            text: "Remove from here"
                             kind: "stop"
-                            onClicked: {
-                                if (root.confirming === entry.row.id) root.change("remove", {id: entry.row.id, confirmed: true})
-                                else root.confirming = entry.row.id
-                            }
-                        }
-                        Kit.Button {
-                            surface: Kit.Theme.surfaceHover
-                            visible: root.confirming === entry.row.id
-                            text: "Cancel"
-                            onClicked: root.confirming = ""
+                            onClicked: root.confirming = entry.row.id
                         }
                     }
                 }

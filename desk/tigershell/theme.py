@@ -8,6 +8,8 @@ import re
 import stat
 import tempfile
 import threading
+import time
+from uuid import uuid4
 
 from themes import build
 from . import appearance, paths, settings, wallpaper
@@ -15,6 +17,7 @@ from .controls import ControlError
 from .run import Result, run
 
 _LOCK = threading.Lock()
+_undo = None
 _USER = paths.STATE / "themes"
 _BUILT = paths.THEMES / "out"
 _CURRENT = paths.CONFIG / "theme.json"
@@ -206,7 +209,10 @@ def _config(file, groups, key, value):
 
 
 def change(action, args):
-    if action not in ("theme", "wallpaper", "textSize") or set(args) - {"id", "login"}:
+    global _undo
+    if action == "putBack" and set(args) != {"id"}:
+        raise ControlError("Choose the last appearance change.")
+    if action not in ("theme", "wallpaper", "textSize", "putBack") or set(args) - {"id", "login"}:
         raise ControlError("Choose theme, wallpaper or textSize.")
     if "login" in args and (type(args["login"]) is not bool or action != "theme" or "id" not in args):
         raise ControlError("Use --login with a supplied theme.")
@@ -218,12 +224,27 @@ def change(action, args):
     if not _LOCK.acquire(blocking=False):
         raise ControlError("A theme change is in progress. Try again in a moment.", 1)
     try:
-        return _apply(action, args["id"], args.get("login", False))
+        if action == "putBack":
+            if not _undo or args["id"] != _undo[0] or time.monotonic() > _undo[1]:
+                raise ControlError("That change can no longer be put back.")
+            _, _, field, old, expected = _undo
+            _undo = None
+            if settings.read().get("look", {}) != expected:
+                raise ControlError("Appearance has changed again.")
+            return _apply(field, old[field], False, old["wallpaper"])
+        _undo = None
+        old = state()
+        result = _apply(action, args["id"], args.get("login", False))
+        if result["ok"] and not args.get("login") and args["id"] != old[action]:
+            token = uuid4().hex
+            _undo = (token, time.monotonic() + 6, action, old, settings.read().get("look", {}))
+            result.update(putBack=token, previous=old[action])
+        return result
     finally:
         _LOCK.release()
 
 
-def _apply(action, choice, login):
+def _apply(action, choice, login, previous_picture=None):
     prefs = settings.read()
     look = prefs.setdefault("look", {})
     available, refused = catalogue()
@@ -307,7 +328,7 @@ def _apply(action, choice, login):
                      timeout=75)
             step("Desk colours", settings.write_private, _CURRENT, json.dumps(theme.palette, indent=2) + "\n")
             look["theme"] = choice
-            picture = "mine" if look.get("wallpaper") == "mine" else choice
+            picture = previous_picture or ("mine" if look.get("wallpaper") == "mine" else choice)
         else:
             theme = available.get(look.get("theme"), available["monsoon"])
             picture = choice

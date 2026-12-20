@@ -21,4 +21,5 @@ Tip 1.0 Tip.qml
 ScrollBar 1.0 ScrollBar.qml
 Choice 1.0 Choice.qml
 Question 1.0 Question.qml
+RowQuestion 1.0 RowQuestion.qml
 QuestionWindow 1.0 QuestionWindow.qml

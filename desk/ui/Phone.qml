@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick as Q
 import QtQml as Qml
 import QtQuick.Layouts
 import QtQuick.Dialogs
@@ -18,6 +19,12 @@ Kit.Window {
     property var info: ({devices: [], desk: "", main: "", picture: ""})
     property string selected: ""
     property string forgetId: ""
+    escapeCloses: !forgetId
+    Q.Shortcut {
+        sequence: "Escape"
+        enabled: root.visible && !!root.forgetId
+        onActivated: root.forgetId = ""
+    }
     property string note: ""
     property bool failed: false
     property bool busy: false
@@ -73,6 +80,7 @@ Kit.Window {
                 return
             }
             root.info = data
+            if (!root.current.paired) root.forgetId = ""
             if (root.chooseOnRefresh) {
                 root.chooseOnRefresh = false
                 root.pick(data.main)
@@ -393,7 +401,17 @@ Kit.Window {
                         }
                     }
                 }
+                Kit.RowQuestion {
+                    visible: !!root.forgetId && root.forgetId === root.selected
+                    Layout.maximumWidth: body.width
+                    words: "Forget " + (root.current.name || "this phone") + "?"
+                    glyph: "device-mobile"
+                    action: "Forget"
+                    onAccepted: root.change("forget", {id: root.forgetId})
+                    onKept: root.forgetId = ""
+                }
                 RowLayout {
+                    visible: !root.forgetId
                     enabled: !root.busy
                     Kit.Button {
                         text: "Arrivals"
@@ -401,14 +419,10 @@ Kit.Window {
                         onClicked: Kit.Theme.call("Toggle", ["arrivals"])
                     }
                     Kit.Button {
-                        text: root.forgetId ? "Confirm forget" : "Forget phone"
+                        text: "Forget phone"
                         kind: "stop"
-                        onClicked: {
-                            if (root.forgetId === root.selected) root.change("forget", {id: root.selected})
-                            else root.forgetId = root.selected
-                        }
+                        onClicked: root.forgetId = root.selected
                     }
-                    Kit.Button { text: "Cancel"; visible: !!root.forgetId; onClicked: root.forgetId = "" }
                 }
             }
             Detail {
