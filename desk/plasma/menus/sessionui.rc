@@ -58,6 +58,7 @@
     <Separator/>
     <Action name="edit_find"/>
     <Separator/>
+    <!-- Some builds expose this only on the main window. File and the dock still offer New Tab. -->
     <Action name="new-tab"/>
     <Action name="split-view-left-right"/>
   </Menu>

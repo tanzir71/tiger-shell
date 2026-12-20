@@ -96,8 +96,6 @@ async def act(action, args):
                     message += " Check Settings → Shortcuts after signing in again: " + ", ".join(pending) + "."
                 return {"ok": True, "message": message}
             await shortcuts.restore(_bus)
-            from .phone import _dock_actions
-            await asyncio.to_thread(_dock_actions, False)
             message = "Restored shortcuts and appearance. No saved panels."
             if _backup.exists():
                 panels = json.loads(_backup.read_text(encoding="utf-8"))
@@ -111,6 +109,9 @@ async def act(action, args):
                 await _plasma("evaluateScript", script, timeout=90)
                 _backup.unlink()
                 message = "Restored your Plasma panels, shortcuts and appearance."
+            # Remove the generated launcher after the pairing watcher stops updating it.
+            from .phone import _dock_actions
+            await asyncio.to_thread(_dock_actions, False)
             failed = await asyncio.to_thread(appearance.restore)
             if failed:
                 raise ControlError("Restored panels and shortcuts. Could not put back: " + ", ".join(failed)

@@ -9611,10 +9611,10 @@
    "title": "Terminal",
    "sheet": "More menus: Menus on the desk",
    "note": "The two lines a beginner needs are at the top of the second group.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The shortened Konsole popup shows Copy, Paste, Find and Split View Left-Right. This build exposes New Tab only on the main window, File menu and dock, and has no session action for command lookup. Merging the main XML broke the native popup.",
    "by": "codex",
-   "at": "2026-12-20T14:52Z",
+   "at": "2026-12-20T14:55Z",
    "compared": "2026-12-20T14:52Z",
    "points": [
     1,
@@ -10015,9 +10015,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:51Z",
+   "compared": "2026-12-20T14:54Z",
    "points": [
-    0,
+    1,
     2
    ],
    "ours": "tests/parity/refine/R22/R22.15.jpg",
@@ -10044,7 +10044,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T14:51Z",
+   "compared": "2026-12-20T14:54Z",
    "points": [
     0,
     1
@@ -10099,7 +10099,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T09:39Z",
+   "compared": "2026-12-20T14:54Z",
    "points": [
     1,
     1
@@ -10128,7 +10128,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T14:52Z",
-   "compared": "2026-12-20T09:39Z",
+   "compared": "2026-12-20T14:54Z",
    "points": [
     1,
     1

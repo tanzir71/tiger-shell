@@ -7,8 +7,10 @@ grab R2.1 20 17
 key Escape
 # Simulate signing back in. Plasma loads containment actions when it creates the desktop.
 plasmashell --replace >/tmp/menu-plasma.log 2>&1 &
-sleep 8
-click 199 355 3; sleep 1; grab R2.6 199 355; key Escape
+sleep 3
+timeout 30 gdbus wait --session org.kde.plasmashell || echo 'Plasma restart timed out'
+sleep 10
+click 199 355 3; sleep 2; grab R2.6 199 355; key Escape
 
 # HTML has more than one handler here (Firefox and Kate), so Dolphin builds the submenu.
 mkdir -p "$HOME/Home lab"
