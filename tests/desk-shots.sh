@@ -67,6 +67,10 @@ if (( EUID == 0 )); then
     exec runuser -u builder -- dbus-run-session -- bash /panel.sh
 fi
 export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1
+# Plasma reads Places before the first-login service runs.
+if [[ ! -e $HOME/.local/share/user-places.xbel ]]; then
+    install -Dm0600 plasma/config/user-places.xbel -t "$HOME/.local/share"
+fi
 kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false
 backend=--virtual
 if [[ ${PLASMA_SHOTS:-}${STATE_SHOTS:-} ]]; then

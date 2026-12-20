@@ -159,7 +159,7 @@ class Desk(ServiceInterface):
             case "Put":
                 from .terminal import put
                 front = await self.areas.call("front") if "front" in self.areas.modules else {}
-                return await asyncio.to_thread(put, args[0], front.get("pid", 0))
+                return await asyncio.to_thread(put, args[0], front.get("pid", 0), recipe=args[1:] == ("recipe",))
             case "Type":
                 return await self.typing.send(args[0], args[1])
             case "Toggle":

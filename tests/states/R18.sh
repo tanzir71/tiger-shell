@@ -55,8 +55,80 @@ sleep 2.5
 key ctrl+l
 sleep .5
 grab R18.6
+mkdir -p "$HOME/Home lab/Notes"
+touch "$HOME/Home lab/Router report.md" "$HOME/Home lab/router-update.bin"
+cp /usr/share/icons/hicolor/256x256/apps/tiger-slate.png "$HOME/Home lab/network-map.png"
+place org.kde.dolphin 340 180 760 420
+click 620 285
+away
+sleep .4
+grab R18.10
+key ctrl+1
+sleep .8
+key ctrl+a
+away
+sleep .4
+grab R18.11
+key ctrl+2
+key ctrl+l
+DISPLAY=:99 xdotool type --delay 10 "$HOME/Home lab/Notes"
+key Return
+place org.kde.dolphin 340 180 760 360
+away
+grab R18.12
+place org.kde.konsole 340 180 760 220
+DISPLAY=:99 xdotool type --delay 12 'cd ..'
+key Return
+sleep .4
+key ctrl+l
+DISPLAY=:99 xdotool type --delay 12 missing-demo
+key Return
+sleep .4
+grab R18.15
+place org.kde.konsole 340 180 760 300
+DISPLAY=:99 xdotool type --delay 15 'sleep 3'
+key Return
+key ctrl+shift+t
+sleep 3.5
+DISPLAY=:99 xdotool type --delay 12 'seq 1 120'
+key Return
+sleep .5
+DISPLAY=:99 xdotool type --delay 12 'printf "%s\n" "Notes ready"'
+key Return
+sleep .5
+DISPLAY=:99 xdotool mousemove 355 389 mousedown 1 mousemove --sync 487 407 mouseup 1
+sleep .2
+grab R18.13
+key shift+Left
+sleep .5
+grab tab-return
 kill "$frame_terminal" "$frame_files" 2>/dev/null || true
 sleep 1
+desk theme padma >/dev/null
+sleep 4
+konsole --separate --workdir "$HOME/Home lab" >/tmp/padma.log 2>&1 &
+frame_terminal=$!
+sleep 2
+place org.kde.konsole 340 180 760 160
+mkdir -p "$HOME/Downloads"
+touch "$HOME/Downloads/router-update.bin"
+frame_recipe() {
+    qdbus6 io.github.tanzir71.TigerShell /io/github/tanzir71/TigerShell io.github.tanzir71.TigerShell.Desk.Act recipes "$1" "$2"
+}
+recipe_args='{"id":"is-this-download-genuine","value":"/home/builder/Downloads/router-update.bin"}'
+preview=$(frame_recipe preview "$recipe_args")
+reviewed=$(python3 -c 'import json,sys; print(json.dumps(dict(json.loads(sys.argv[1]),line=json.loads(sys.argv[2])["line"])))' "$recipe_args" "$preview")
+frame_recipe put "$reviewed"
+away
+sleep .5
+grab R18.16
+key Left
+sleep .3
+grab recipe-hint-gone
+key ctrl+u
+kill "$frame_terminal" 2>/dev/null || true
+desk theme monsoon >/dev/null
+sleep 4
 
 # R18.17: Kate with a short script and a second document, in the widget theme from M10-05.
 mkdir -p "$HOME/Home lab"

@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-20T18:29Z",
+ "updated": "2026-12-20T18:30Z",
  "milestones": [
   {
    "id": "M0",
@@ -1218,11 +1218,11 @@
      "summary": "Two apps you look at all day, without Breeze's outlines.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
+     "status": "doing",
      "note": "",
-     "started": "",
+     "started": "2026-12-20T18:30Z",
      "finished": "",
-     "by": ""
+     "by": "codex"
     },
     {
      "id": "M11-07",

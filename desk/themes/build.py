@@ -255,13 +255,15 @@ def konsole(out, name, c, mono):
             sections[f"Color{i}{suffix}"] = {"Color": c[token]}
     write(out / f"{name}.colorscheme", ini(sections))
     write(out / f"{name}.profile", ini({
-        "General": {"Name": name, "Parent": "FALLBACK/", "Command": "/usr/bin/zsh", "TerminalMargin": 18,
+        "General": {"Name": name, "Parent": "FALLBACK/", "Command": "/usr/bin/zsh", "TerminalMargin": 16,
+                    "InvertSelectionColors": "false",
                     "LocalTabTitleFormat": "%d", "RemoteTabTitleFormat": "%H"},
-        # 1.1-desk.jpg: 7.2 px a character is Geist Mono at 9 point, and lines 23 apart add 7 to its 16.
+        # R18.13–16 use a 20 px baseline step with 16 px glyphs.
         "Appearance": {"ColorScheme": name, "Font": f"{mono},9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
-                       "LineSpacing": 7},
-        # 2 hides the scroll bar. The wheel and Shift+Page Up still scroll.
-        "Scrolling": {"ScrollBarPosition": 2},
+                       "LineSpacing": 4, "TabActivityColor": c["accent.base"]},
+        "Cursor Options": {"UseCustomCursorColor": "true", "CustomCursorColor": c["accent.base"],
+                           "CustomCursorTextColor": c["surface.terminal"]},
+        "Scrolling": {"ScrollBarPosition": 1, "HighlightScrolledLines": "false"},
     }))
 
 

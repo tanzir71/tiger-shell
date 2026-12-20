@@ -181,7 +181,7 @@ async def act(action, args):
             if not result.ok:
                 raise ControlError("Could not copy the line. Check the clipboard.", 1)
             return {"ok": True, "message": "Copied"}
-        return await _host.dispatch(Request("Put", (line,), 2))
+        return await _host.dispatch(Request("Put", (line, "recipe"), 2))
 
 
 async def watch():

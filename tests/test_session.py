@@ -707,7 +707,9 @@ def test_editable_prompt(tmp_path, monkeypatch):
     # Ctrl+G reports the buffer and clears it without accepting a line.
     (tmp_path / ".zshrc").write_text(
         'PS1="TEST> "\nsource "$HOOK"\n'
-        'inspect_buffer() { print -r -- "BUFFER=[$BUFFER]"; BUFFER=""; zle redisplay }\n'
+        'inspect_buffer() { print -r -- "HINT=[$POSTDISPLAY] BUFFER=[$BUFFER]"; BUFFER=""; zle redisplay }\n'
+        'inspect_word() { print -r -- "WORD=[$_tiger_word]"; zle redisplay }\n'
+        'zle -N inspect_word\nbindkey "^T" inspect_word\n'
         'zle -N inspect_buffer\nbindkey "^G" inspect_buffer\n', encoding="utf-8")
     pid, fd = pty.fork()
     if pid == 0:
@@ -719,19 +721,25 @@ def test_editable_prompt(tmp_path, monkeypatch):
         })
     try:
         read_until(fd, b"\033[?1004h")
-        os.write(fd, b"git")
-        read_until(fd, b"git")
+        os.write(fd, b"git\x14")
+        read_until(fd, b"WORD=[git]")
         assert (paths.runtime() / "typing").read_text() == "git"
         assert terminal.put("git --help", os.getpid(), complete="git")["ok"]
         os.write(fd, b"\x07")
         read_until(fd, b"BUFFER=[git --help]")
-        os.write(fd, b"echo unfinished")
-        read_until(fd, b"unfinished")
+        assert terminal.put("pwd", os.getpid(), recipe=True)["ok"]
+        read_until(fd, b"Enter runs it")
+        os.write(fd, b"\x02\x07")  # Move left. The hint goes away without changing the line.
+        read_until(fd, b"HINT=[] BUFFER=[pwd]")
+        os.write(fd, b"echo unfinished\x14")
+        read_until(fd, b"WORD=[echo]")
         assert (paths.runtime() / "typing").read_text() == "echo"
         with pytest.raises(ControlError, match="half-typed"):
             terminal.put("echo replacement", os.getpid(), complete="echo")
         with pytest.raises(ControlError, match="half-typed line in Terminal"):
             terminal.put("echo replacement", os.getpid())
+        with pytest.raises(ControlError, match="half-typed line in Terminal"):
+            terminal.put("echo replacement", os.getpid(), recipe=True)
         assert not (paths.runtime() / "line.answer").exists()
         os.write(fd, b"\033[O\x07")
         read_until(fd, b"BUFFER=[echo unfinished]")

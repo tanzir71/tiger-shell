@@ -30,6 +30,7 @@ install -Dm0755 debian/first-login.sh "$base$lib/first-login"
 install -Dm0644 desk/plasma/config/tiger-shell.js -t "$base/etc/firefox-esr"
 # KDED starts before first-login.sh. Disable its Welcome Centre for new accounts from the first frame.
 install -Dm0644 desk/plasma/config/kded5rc -t "$base/etc/skel/.config"
+install -Dm0644 desk/plasma/config/user-places.xbel -t "$base/etc/skel/.local/share"
 install -Dm0644 desk/plasma/config/silent.desktop "$base/etc/skel/.config/autostart/org.kde.discover.notifier.desktop"
 install -Dm0644 docs/assets/brand/tiger-shell.svg "$look/usr/share/icons/hicolor/scalable/apps/tiger-shell.svg"
 install -Dm0644 docs/assets/brand/tiger-shell-128.png "$look/usr/share/plymouth/themes/tiger-shell/tiger-shell.png"

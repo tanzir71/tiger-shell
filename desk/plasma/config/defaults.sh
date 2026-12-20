@@ -75,6 +75,11 @@ kwriteconfig6 --file "$home/.local/state/dolphinstaterc" --group State --key Sta
     'AAAA/wAAAAD9AAAAAwAAAAAAAADEAAAB5/wCAAAAAvsAAAAWAGYAbwBsAGQAZQByAHMARABvAGMAawAAAAAA/////wAAAAAA////+wAAABQAcABsAGEAYwBlAHMARABvAGMAawEAAAAuAAAB5wAAAFMA////AAAAAQAAAAAAAAAA/AIAAAAB+wAAABAAaQBuAGYAbwBEAG8AYwBrAAAAAAD/////AAAAAAD///8AAAADAAAAAAAAAAD8AQAAAAH7AAAAGAB0AGUAcgBtAGkAbgBhAGwARABvAGMAawAAAAAA/////wAAAAAA////AAABhAAAAecAAAAEAAAABAAAAAgAAAAI/AAAAAEAAAACAAAAAQAAABYAbQBhAGkAbgBUAG8AbwBsAEIAYQByAAAAAAD/////AAAAAAAAAAA='
 write konsolerc TabBar TabBarVisibility ShowTabBarWhenNeeded
 write dolphinrc DetailsMode ExpandableFolders false
+write dolphinrc DetailsMode HighlightEntireRow true
+write dolphinrc DetailsMode IconSize 16
+write dolphinrc DetailsMode PreviewSize 22
+write dolphinrc 'KFileDialog Settings' 'Places Icons Auto-resize' false
+write dolphinrc 'KFileDialog Settings' 'Places Icons Static Size' 16
 write dolphinrc General ShowStatusBar Disabled
 write dolphinrc General GlobalViewProps true
 write dolphinrc General ShowSelectionToggle false
@@ -82,10 +87,16 @@ write dolphinrc General ShowSelectionToggle false
 write dolphinrc General ShowFullPathInTitlebar true
 views="$home/.local/share/dolphin/view_properties/global/.directory"
 install -d "$(dirname "$views")"
-for pair in Version=4 ViewMode=1 PreviewsShown=false \
-            VisibleRoles=Details_text,Details_type,Details_size,Details_modificationtime; do
+for pair in Version=4 ViewMode=1 PreviewsShown=true \
+            VisibleRoles=Details_text,Details_modificationtime,Details_size; do
     kwriteconfig6 --file "$views" --group Dolphin --key "${pair%%=*}" "${pair#*=}"
 done
+# Leave existing bookmarks and sidebar choices alone. The separator tells KIO
+# to retain the group settings while adding its localized first-login places.
+places="$home/.local/share/user-places.xbel"
+if [[ ! -e $places && ! -L $places ]]; then
+    (umask 077; set -C; cat "$(dirname "$0")/user-places.xbel" > "$places")
+fi
 kwriteconfig6 --file "$config/kscreenlockerrc" --group Greeter --key WallpaperPlugin org.kde.image
 kwriteconfig6 --file "$config/kscreenlockerrc" --group Greeter --group Wallpaper \
     --group org.kde.image --group General --key Image file:///usr/share/tigershell/wallpapers/monsoon.jpg

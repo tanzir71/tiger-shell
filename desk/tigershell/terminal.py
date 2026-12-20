@@ -107,8 +107,8 @@ def _select(folder, front_pid, event):
             raise ControlError("Konsole did not open a prompt in three seconds. Check the zsh setup.", 4)
 
 
-def put(line: str, front_pid: int = 0, *, complete: str = "") -> dict:
-    result = _deliver(line, front_pid, complete)
+def put(line: str, front_pid: int = 0, *, complete: str = "", recipe: bool = False) -> dict:
+    result = _deliver(line, front_pid, complete, recipe)
     # Never invite another delivery just because saving its progress failed.
     from . import tool_progress
     try:
@@ -121,7 +121,7 @@ def put(line: str, front_pid: int = 0, *, complete: str = "") -> dict:
     return result
 
 
-def _deliver(line: str, front_pid: int, complete: str = "") -> dict:
+def _deliver(line: str, front_pid: int, complete: str = "", recipe: bool = False) -> dict:
     if not isinstance(line, str) or not line.strip() or any(
             unicodedata.category(c) in {"Cc", "Cs", "Zl", "Zp"} or c in BIDI for c in line):
         raise ControlError("Supply one line without control characters or line breaks.")
@@ -159,7 +159,8 @@ def _deliver(line: str, front_pid: int, complete: str = "") -> dict:
             descriptor = os.pidfd_open(shell.pid)
             try:
                 settings.write_private(payload, line)
-                settings.write_private(target, shell.token + (":" + complete if complete else ""))
+                suffix = ":!recipe" if recipe else (":" + complete if complete else "")
+                settings.write_private(target, shell.token + suffix)
                 if not shell.idle() or shell not in _shells(folder):
                     raise ControlError("The terminal changed. Choose the prompt again.", 1)
                 signal.pidfd_send_signal(descriptor, signal.SIGUSR1)

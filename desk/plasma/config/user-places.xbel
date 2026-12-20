@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xbel>
+<xbel><info><metadata owner="http://www.kde.org">
+ <withRecentlyUsed>true</withRecentlyUsed>
+ <withBaloo>true</withBaloo>
+ <GroupState-Remote-IsHidden>true</GroupState-Remote-IsHidden>
+ <GroupState-RecentlySaved-IsHidden>true</GroupState-RecentlySaved-IsHidden>
+ <GroupState-SearchFor-IsHidden>true</GroupState-SearchFor-IsHidden>
+</metadata></info><separator/></xbel>
