@@ -12295,10 +12295,10 @@
    "title": "A window dragged to the side",
    "sheet": "Switching, keys and screens: A second screen, and placing a window",
    "note": "One flat shape shows where it will land: accent.soft, corner 12, 10 from the edges. Plasma’s glowing frame is gone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Left-edge drag produced one flat half without glow. KWin showOutline at the sample size matches 308 by 220, 10 inset and 12 radius. Native KWin draws the tint over the live Konsole frame.",
    "by": "codex",
-   "at": "2026-12-20T22:09Z",
+   "at": "2026-12-20T22:12Z",
    "compared": "2026-12-20T22:11Z",
    "points": [
     1,

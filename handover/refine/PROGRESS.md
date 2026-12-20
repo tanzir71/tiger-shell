@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**347 of 569 finished.** 197 to do, 25 built, not checked, 315 checked, 32 left out.
+**348 of 569 finished.** 197 to do, 24 built, not checked, 316 checked, 32 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-13 Wi-Fi | 8 of 8 | - | - |
 | M11-14 Battery, Bluetooth and sound | 6 of 6 | - | - |
 | M11-15 Notices | 23 of 23 | - | - |
-| M11-16 Alt Tab, keys and screens | 15 of 19 | R25.16-19 | - |
+| M11-16 Alt Tab, keys and screens | 16 of 19 | R25.17-19 | - |
 | M11-17 Arranging windows | 0 of 8 | - | R18.20-27 |
 | M12-01 Pairing | 0 of 9 | - | R10.5-13 |
 | M12-02 The phone's window | 0 of 18 | - | R10.1-4, R10.14-26, R20.7 |
@@ -108,6 +108,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R25.11 Another workspace** (2026-12-20, codex): Plasma virtualDesktopChanged leaves only the workspace name and clips. No extra pill. Bar rounds to 36 high.
 - **R25.12 Over a full-screen film** (2026-12-20, codex): Over a full-screen Konsole the centred 64 pill starts 14 from the top, no bar. The window behind it is live content.
 - **R25.13 Caps Lock** (2026-12-20, codex): Caps Lock in full screen produced no popup or panel. Live Terminal background differs from film.
+- **R25.16 A window dragged to the side** (2026-12-20, codex): Left-edge drag produced one flat half without glow. KWin showOutline at the sample size matches 308 by 220, 10 inset and 12 radius. Native KWin draws the tint over the live Konsole frame.
 - **R5.2 Long words** (2026-12-20, codex): Same single heading, three lines ending at since…, action and both colours. Clicking the text unfolded the rest on the live desktop. Only software text edges and shadow differ.
 - **R5.3 Something is moving** (2026-12-20, codex): Same transfer, 61% bar and Stop from the live Plasma JobView test, both colours. Clicking Stop emitted cancelRequested. Soft shadow and text edges differ.
 - **R5.4 Your choice is needed** (2026-12-20, codex): Same two lines and warning, Not now first, Compare and red Connect in neutral buttons. One sample intersects the software warning glyph. Router prompt waits for a choice.
@@ -134,4 +135,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R23.15 Where the sound goes** (2026-12-20, codex): Same three rows, icons, Earbuds highlight and tick, 64% and HDMI hint. Three colour points agree. Plasma rounds the top by one pixel. wpctl confirmed the selected virtual output.
 - **R23.16 Something is playing** (2026-12-20, codex): Same 344 by 56 Browser card, art, two lines, three controls and both colours. The surrounding live Control Centre shows its volume bar below as specified. Software text edges differ. MPRIS reported Playing then Stopped and the card disappeared.
 - **R23.4 In range** (2026-12-20, codex): Isolated radio fixture, five rows with the joined network, locks, signal icons and open warning. Five colours agree. Qt rounds the inset a pixel.
-- **R23.5 Its password** (2026-12-20, codex): Selected Cafe Guest in Plasma. The same row grew around the focused password field with the eye and Join. The sample on Join falls at a letter edge in software rendering.
