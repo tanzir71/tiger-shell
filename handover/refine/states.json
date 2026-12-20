@@ -5134,7 +5134,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:15Z",
-   "compared": "2026-12-20T23:16Z",
+   "compared": "2026-12-20T23:18Z",
    "points": [
     17,
     20
@@ -5482,9 +5482,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:16Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:19Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R10/R10.14.jpg",
    "picture": "handover/design/refine/R10/R10.14.jpg",
    "numbers": "handover/design/refine/R10-phone.txt",
    "size": [
@@ -5508,9 +5511,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:16Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:19Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R10/R10.15.jpg",
    "picture": "handover/design/refine/R10/R10.15.jpg",
    "numbers": "handover/design/refine/R10-phone.txt",
    "size": [
@@ -5534,9 +5540,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:16Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:19Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R10/R10.16.jpg",
    "picture": "handover/design/refine/R10/R10.16.jpg",
    "numbers": "handover/design/refine/R10-phone.txt",
    "size": [
@@ -5560,9 +5569,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:16Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:19Z",
+   "points": [
+    0,
+    2
+   ],
+   "ours": "tests/parity/refine/R10/R10.17.jpg",
    "picture": "handover/design/refine/R10/R10.17.jpg",
    "numbers": "handover/design/refine/R10-phone.txt",
    "size": [
@@ -5586,9 +5598,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:16Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:19Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R10/R10.18.jpg",
    "picture": "handover/design/refine/R10/R10.18.jpg",
    "numbers": "handover/design/refine/R10-phone.txt",
    "size": [
@@ -5612,9 +5627,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:16Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:19Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R10/R10.19.jpg",
    "picture": "handover/design/refine/R10/R10.19.jpg",
    "numbers": "handover/design/refine/R10-phone.txt",
    "size": [
@@ -5638,9 +5656,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:16Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:16Z",
+   "points": [
+    0,
+    2
+   ],
+   "ours": "tests/parity/refine/R10/R10.20.jpg",
    "picture": "handover/design/refine/R10/R10.20.jpg",
    "numbers": "handover/design/refine/R10-phone.txt",
    "size": [
@@ -5664,9 +5685,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-20T23:16Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-20T23:16Z",
+   "points": [
+    3,
+    9
+   ],
+   "ours": "tests/parity/refine/R10/R10.21.jpg",
    "picture": "handover/design/refine/R10/R10.21.jpg",
    "numbers": "handover/design/refine/R10-phone.txt",
    "size": [
@@ -10097,10 +10121,10 @@
    "title": "Phone",
    "sheet": "Small screens and large text: 1280 by 720, text at 150%",
    "note": "The left column becomes one strip. The switches are behind What it may do.",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": "",
+   "by": "codex",
+   "at": "2026-12-20T23:19Z",
    "compared": "",
    "points": [],
    "ours": "",

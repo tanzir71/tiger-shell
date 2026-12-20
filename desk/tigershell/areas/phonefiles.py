@@ -297,6 +297,14 @@ async def act(action, args):
     device = phone._find(await phone.state(), key, paired=True)
     if action == "browse" and args.get("tab") in _TABS:
         return {"ok": True, **await _browse(device, args["tab"], args)}
+    if action == "count" and device["permissions"].get("files"):
+        try:
+            root, _ = await storage.mount(key, device.get("links") == ["bluetooth"])
+            count = await asyncio.to_thread(storage.count, root, args.get("folder"))
+            await require_unlocked(_host.bus)
+            return {"ok": True, "count": count}
+        except (ValueError, OSError) as error:
+            raise ControlError("The folder is unavailable.", 4) from error
     if action in ("measure", "send", "keep", "open"):
         if not device["permissions"].get("files"):
             raise ControlError("Turn on Files for this phone first.")

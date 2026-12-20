@@ -49,6 +49,7 @@ def test_hidden_files_and_symlinks_never_go_into_browse_or_keep(device):
     (root / ".private").touch()
     (root / "link").symlink_to(root / "ok")
     items, sources = storage.listing(root, [], False, "")
+    assert storage.count(root, "") == 1
     assert [row["name"] for row in items] == ["ok"]
     for folder in ("/etc", "..", "outside", "ok", "ok/../../other", {}):
         with pytest.raises((ControlError, OSError)):

@@ -194,6 +194,14 @@ ColumnLayout {
         C.ScrollBar.vertical: Kit.ScrollBar {}
         delegate: Entry {
             id: file
+            property string amount: modelData.size || ""
+            Component.onCompleted: {
+                if (!modelData.directory || amount) return
+                Kit.Theme.act("phonefiles", "count", {id: media.viewModel.peer, folder: modelData.folder}, function(reply) {
+                    if (file && reply.count !== undefined)
+                        file.amount = reply.count.toLocaleString(Qt.locale("en_US"), "f", 0) + (reply.count === 1 ? " item" : " items")
+                })
+            }
             width: rows.width
             height: Math.max(38, Kit.Theme.body + 22)
             Rectangle {
@@ -216,7 +224,7 @@ ColumnLayout {
                     color: Kit.Theme.textPrimary
                     font.pixelSize: Kit.Theme.body
                 }
-                Label { font.pixelSize: Kit.Theme.caption; text: file.modelData.size || "" }
+                Label { font.pixelSize: Kit.Theme.caption; text: file.amount }
                 Label {
                     Layout.preferredWidth: 110
                     horizontalAlignment: Text.AlignRight

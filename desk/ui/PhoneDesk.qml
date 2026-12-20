@@ -184,8 +184,8 @@ Item {
         anchors.fill: parent
         anchors.topMargin: summary.height + (view.compact ? 14 : 16)
         anchors.leftMargin: view.compact ? 20 : 22
-        anchors.rightMargin: view.compact ? 20 : 18
-        anchors.bottomMargin: view.compact ? 14 : 18
+        anchors.rightMargin: view.compact ? 20 : view.width <= 660 ? 22 : 18
+        anchors.bottomMargin: view.compact ? 14 : view.width <= 660 ? 18 : 14
         spacing: 14
         Item {
             id: head
@@ -211,7 +211,7 @@ Item {
             RowLayout {
                 id: extras
                 anchors.right: parent.right
-                y: head.wrap ? buttons.height + 4 : 0
+                y: head.wrap ? buttons.height + 4 : Math.round((buttons.height - height) / 2)
                 spacing: 6
                 Kit.Button { visible: !view.tab; text: "Pair a phone"; onClicked: view.host.pair() }
                 Label { visible: view.tab === 4 && view.items.length > 0; text: view.items.length + " on the phone now" }
@@ -256,7 +256,8 @@ Item {
             viewModel: view
             Layout.fillWidth: true
             Layout.fillHeight: !view.transfers.length || view.tab !== 1
-            Layout.preferredHeight: files.gridHeight
+            Layout.preferredHeight: view.compact && view.tab === 1 && view.transfers.length ?
+                files.tileHeight : files.gridHeight
             Layout.minimumHeight: 0
             opacity: drop.containsDrag ? .48 : 1
         }
@@ -266,6 +267,7 @@ Item {
             visible: !!view.tab && !files.visible && (!view.items.length || view.offline || !!view.why)
             ColumnLayout {
                 anchors.centerIn: parent
+                anchors.verticalCenterOffset: !view.items.length && view.tab === 2 && view.mayDrop && !view.offline ? -6 : 0
                 width: parent.width
                 spacing: 2
                 visible: !view.loading || view.delayed
@@ -325,7 +327,8 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: view.compact ? 64 : 52
-            visible: view.mayDrop && (!view.loading || view.offline)
+            visible: view.mayDrop && (!view.loading || view.offline) &&
+                     (drop.containsDrag || !view.slow || !files.visible || view.height > 360)
             radius: 10
             color: drop.containsDrag || hover.hovered ? Kit.Theme.accentSoft : Kit.Theme.surfaceRaised
             RowLayout {

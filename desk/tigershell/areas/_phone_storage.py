@@ -122,6 +122,14 @@ def listing(root, shared, photos, folder):
     return items, sources
 
 
+def count(root, folder):
+    """One visible folder's direct children, with neither recursion nor file reads."""
+    path = _inside(root, folder)
+    with os.scandir(path) as entries:
+        return sum(1 for item in entries if arrivals.normal(item.name)
+                   and (item.is_file(follow_symlinks=False) or item.is_dir(follow_symlinks=False)))
+
+
 def read_source(root, source, stamp):
     """Pin every directory while opening the read-only source on the mount."""
     parts = source.relative_to(root).parts
