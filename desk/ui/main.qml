@@ -6,7 +6,9 @@ import "kit" as Kit
 QtObject {
     id: host
     readonly property Look look: Look {}
-    readonly property Launcher launcher: Launcher {}
+    readonly property Launcher launcher: Launcher {
+        onLookInToolbox: words => { host.toolbox.example(words); host.toolbox.show(); host.toolbox.requestActivate() }
+    }
     readonly property Xray xray: Xray {}
     readonly property Capture capture: Capture {}
     readonly property Speak speak: Speak {}
@@ -48,6 +50,13 @@ QtObject {
         target: desk
         function onShowWindow(name) {
             if (name === "shortcut") host.shortcut.openByKey()
+            else if (name.startsWith("shortcut.list:")) {
+                const app = name.slice(14)
+                Kit.Theme.act("cheats", "lists", {}, data => {
+                    const list = data.lists?.find(item => item.app === app)
+                    if (list) host.shortcutSettings.edit(list, null)
+                })
+            }
             else if (name === "shortcut.settings") {
                 host.shortcut.hide()
                 Kit.Theme.call("State", ["cheats"], data => {

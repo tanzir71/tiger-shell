@@ -6,6 +6,7 @@ C.AbstractButton {
     id: row
     property string detail: ""
     property string glyph: ""
+    property string appIcon: ""
     property string hint: ""
     property bool selected: checked
     property color surface: "transparent"
@@ -15,6 +16,7 @@ C.AbstractButton {
     property int corner: 6
     // The glyph on a 26 raised tile, as the launcher's results in 1.3.
     property bool tile: false
+    property int tileSize: 26
     property int inset: 10
     property int typeSize: Theme.body
     // The whole detail shows beside the list (the launcher's preview), so one line is enough here.
@@ -59,14 +61,20 @@ C.AbstractButton {
             visible: row.glyph.length > 0
             color: row.tile ? Theme.surfaceRaised : "transparent"
             radius: 7
-            Layout.preferredWidth: row.tile ? 26 : mark.edge
-            Layout.preferredHeight: row.tile ? 26 : mark.edge
+            Layout.preferredWidth: row.tile ? row.tileSize : mark.edge
+            Layout.preferredHeight: row.tile ? row.tileSize : mark.edge
             Icon {
                 id: mark
+                visible: !row.appIcon
                 anchors.centerIn: parent
                 name: row.glyph
-                edge: row.tile ? 14 : Math.max(16, Theme.body + 3)
+                edge: row.tile ? Math.round(row.tileSize * .54) : Math.max(16, Theme.body + 3)
                 tint: !row.enabled ? Theme.textTertiary : (row.selected || row.marked) && !row.tile ? Theme.accentBase : row.glyphInk
+            }
+            Image {
+                visible: !!row.appIcon
+                anchors.fill: parent
+                source: row.appIcon ? "image://tiger/app/" + row.appIcon : ""
             }
         }
         ColumnLayout {

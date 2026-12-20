@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**175 of 569 finished.** 373 to do, 21 built, not checked, 165 checked, 10 left out.
+**175 of 569 finished.** 358 to do, 36 built, not checked, 165 checked, 10 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
-| M11-04 The launcher | 0 of 16 | - | R6.1-12, R20.2, F35, F36, F37 |
+| M11-04 The launcher | 0 of 16 | R6.1-12, R20.2, F35, F37 | F36 |
 | M11-05 The window frame | 0 of 9 | - | R18.1-9 |
 | M11-06 Files and Terminal | 0 of 7 | - | R18.10-16 |
 | M11-07 Other apps | 0 of 2 | - | R18.18-19 |

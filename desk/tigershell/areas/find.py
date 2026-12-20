@@ -1,7 +1,9 @@
 """Reload search data on file changes and resolve actions against the current index."""
 import asyncio
+from datetime import datetime
 import logging
 from pathlib import Path
+from urllib.parse import urlencode
 
 from .. import find
 from ..cli import Request
@@ -11,6 +13,7 @@ from . import front
 
 _host = None
 _index = None
+_recent = {}
 _building = asyncio.Lock()
 _log = logging.getLogger(__name__)
 
@@ -18,10 +21,17 @@ _log = logging.getLogger(__name__)
 def bind(host):
     global _host
     _host = host
+    _recent.clear()
 
 
 def state():
     return {"count": len(_index.entries) if _index else 0}
+
+
+def invalidate():
+    global _index
+    _index = None
+    _host.Changed("find")
 
 
 async def _load(force=False):
@@ -49,7 +59,7 @@ async def watch():
                 return
             names = (event.src_path, getattr(event, "dest_path", ""))
             if (event.is_directory and event.event_type != "modified"
-                    or any(str(n).lower().endswith((".md", ".markdown", ".yaml", ".desktop", "tools.json", "tool-examples.json"))
+                    or any(str(n).lower().endswith((".md", ".markdown", ".yaml", ".desktop", "tools.json", "tool-examples.json", "/dpkg/status"))
                            for n in names)):
                 loop.call_soon_threadsafe(dirty.set)
 
@@ -82,19 +92,74 @@ async def watch():
 
 async def act(action, args):
     index = _index or await _load()
+    recipes = _host.areas.modules.get("recipes")
+    mine = bool(recipes and recipes.marked())
+    query = args.get("query")
     if action == "search":
-        recipes = _host.areas.modules.get("recipes")
-        return index.search(args.get("query"), mine=bool(recipes and recipes.marked()))
+        if isinstance(query, str) and len(query) <= 256 and query.lstrip().startswith("@"):
+            return find.phone_rows(await _host.areas.call("phone"), query.lstrip()[1:].strip())
+        return index.search(query, mine=mine)
+    if action == "phone":
+        state = await _host.areas.call("phone")
+        row = next((r for r in find.phone_rows(state, "") if r["id"] == args.get("id")
+                    and r["phone"] == args.get("phone")), None)
+        if not row:
+            raise ControlError("The phone changed. Choose it again.")
+        choice = row["id"].partition(":")[2]
+        if choice == "ring":
+            return await _host.areas.call("phone", "ring", {"id": row["phone"]})
+        if choice == "clip":
+            return await _host.dispatch(Request("Toggle", ("clips",), 4))
+        _host.ShowWindow({"pair": "phone:pair", "send": "phone.send", "open": "phone"}[choice])
+        return {"ok": True, "message": "Opened Phone"}
+    if action == "near":
+        return {"ok": True, **index.near(query)}
+    if action == "web":
+        if not isinstance(query, str) or not 1 <= len(query) <= 256 or not query.isprintable():
+            raise ControlError("Enter the words to search for.")
+        url = "https://duckduckgo.com/?" + urlencode({"q": query})
+        result = await asyncio.to_thread(launch, ["xdg-open", url])
+        if not result.ok:
+            raise ControlError(result.message, 4)
+        return {"ok": True, "message": "Opened the browser"}
+    if action == "recent":
+        rows = []
+        for key, when in reversed(_recent.items()):
+            entry = index.entries.get(key)
+            if entry and (mine or not entry.mine_only):
+                rows.append(dict(entry.public(1), text="Last used " + when))
+        return {"ok": True, "rows": rows, "tools": sum(e.kind == "Tool" for e in index.entries.values())}
     if action != "open":
         raise ControlError("Choose a search result first.")
     choice = args.get("action")
     item = index.resolve(args.get("id"), choice)
+    if item.mine_only and not mine:
+        raise ControlError("The connection changed. Open Recipes to check it.")
+    if item.id.startswith("mine:"):
+        from . import cheats
+        saved = await asyncio.to_thread(cheats._personal, "mine", {})
+        if not any("mine:" + r["id"] == item.id and r["line"] == item.command for r in saved["rows"]):
+            raise ControlError("That line changed. Choose it again.")
+    result = await _open(item, choice)
+    if result.get("ok") and choice != "copy" and not item.id.startswith("mine:"):
+        _recent.pop(item.id, None)
+        _recent[item.id] = datetime.now().strftime("%H:%M")
+        if len(_recent) > 2:
+            _recent.pop(next(iter(_recent)))
+    return result
+
+
+async def _open(item, choice):
     if choice == "card":
         return await _host.areas.call("recipes", "open", {"id": item.id.removeprefix("recipe:")})
     if choice == "learn":
         _host.ShowWindow("toolbox:" + item.id.removeprefix("tool:"))
         return {"ok": True, "message": "Opened in Toolbox"}
     if choice == "window":
+        if item.id.startswith(("sheet:", "keys:")):
+            await front.leave_launcher()
+            _host.ShowWindow("shortcut.list:" + item.id.split(":")[1])
+            return {"ok": True, "message": "Opened Shortcut"}
         if item.id == "desk:shortcut":
             await front.leave_launcher()
             _host.ShowWindow("shortcut.settings")
@@ -102,7 +167,15 @@ async def act(action, args):
         if item.window in ("cheats", "shortcut"):
             await front.leave_launcher()
         return await _host.dispatch(Request("Toggle", (item.window,), 4))
-    if choice == "put":
+    if choice in ("put", "install"):
+        if item.kind == "Tool":
+            from . import tools
+            tool = tools.catalogue()[0].get(item.id.removeprefix("tool:"))
+            if not tool:
+                raise ControlError("The tool changed. Choose it again.")
+            info = tools._availability(tool, await asyncio.to_thread(tools._packages))
+            if info["installed"] != item.installed or item.command != (info["install"] if choice == "install" else info["first"]):
+                raise ControlError("The tool changed. Choose it again.")
         await front.leave_launcher()
         return await _host.dispatch(Request("Put", (item.command,), 2))
     if choice == "copy":

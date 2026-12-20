@@ -447,7 +447,10 @@ async def act(action, args):
             return {"ok": True, "message": "Shown"}
         if action in ("mine", "add", "remove"):
             async with _lock:
-                return await asyncio.to_thread(_personal, action, args)
+                rows = await asyncio.to_thread(_personal, action, args)
+            if action != "mine" and "find" in _host.areas.modules:
+                _host.areas.modules["find"].invalidate()
+            return rows
         app, word, pid, missing, guess = await asyncio.to_thread(_selection)
         if action == "manual":
             name = word or guess

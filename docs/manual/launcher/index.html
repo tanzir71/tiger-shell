@@ -42,9 +42,19 @@
       <article id="launcher">
         <h1>The launcher</h1>
         <p class="lead">Press Super and Space together. On most keyboards, Super has a Windows logo. Start with the job you want to do, even if you don’t know the app’s name.</p>
+        <p>Choose a suggestion under <strong>Try asking</strong> or pick up where you left off. <strong>Carry on</strong> shows up to two recent choices from this session. Signing out clears them.</p>
         <h2>Try a phrase</h2>
         <p>Type <strong>turn off the mic</strong>. The best match appears first. Use the arrow keys to move through the results. The preview on the right changes as you move.</p>
         <p>Try <span lang="bn">মাইক বন্ধ করো</span> for the same setting in Bangla. You can also type part of an app name. For example, <strong>term</strong> finds Terminal.</p>
+        <h2>Narrow the search</h2>
+        <ul>
+          <li>Start with <code>?</code> for <a href="../cheat-sheet/">Shortcut</a> lists and saved lines. Try <code>? files</code>. A matching line of your own comes first.</li>
+          <li>Start with <code>&gt;</code> to prepare a command. Try <code>&gt; ls -a</code> to include hidden files.</li>
+          <li>Start with <code>=</code> for arithmetic or a conversion. Try <code>= 2 GiB in MiB</code>. Press Enter to copy the answer.</li>
+          <li>Start with <code>$</code> for settings. Try <code>$ bluetooth</code>. Press Enter to flip an available switch.</li>
+          <li>Start with <code>@</code> for your phone. The choices depend on your connection and the permissions you gave it. If you haven’t paired a phone, you can start here.</li>
+        </ul>
+        <p>If there’s no match, try the suggested spelling or look in Toolbox. Choosing <strong>Search the web</strong> sends the search words to DuckDuckGo in your browser.</p>
         <h2>Read before you act</h2>
         <ol>
           <li>Read the title and description. Two results can have similar names.</li>
@@ -57,7 +67,7 @@
         <h2>Start again</h2>
         <p>Escape clears your search. Press it again to close the launcher. If an app has taken the shortcut, open Terminal and type:</p>
         <pre class="command"><span>desk</span> ui toggle launcher</pre>
-        <p>For a list in the terminal, try <code>desk find "read photo details"</code>. You can copy a tool’s name even when it has no suggested command.</p>
+        <p>For a list in the terminal, try <code>desk find "read photo details"</code>. If a tool is missing, open it in Toolbox for details. Some tools also offer an installation command to review in Terminal.</p>
       </article>
     </div>
   </main>

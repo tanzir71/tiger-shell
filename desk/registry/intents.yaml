@@ -1,4 +1,4 @@
-# 50 everyday phrases. Ten have a second spelling in Bangla.
+# 60 everyday phrases. Ten have a second spelling in Bangla.
 - {say: what is on my network, bn: আমার নেটওয়ার্কে কী আছে, to: "recipe:map-my-network", fallback: "control:wifi"}
 - {say: is this download safe, bn: ফাইলটি কি নিরাপদ, to: "recipe:is-this-download-genuine", fallback: "tool:clamav"}
 - {say: who is using my wifi, bn: আমার ওয়াইফাই কে ব্যবহার করছে, to: "recipe:who-is-using-my-wifi", fallback: "control:wifi"}
@@ -49,3 +49,13 @@
 - {say: what is inside this file, to: "tool:binwalk"}
 - {say: recover a lost partition, to: "tool:testdisk"}
 - {say: check this computer for hidden software, to: "tool:chkrootkit"}
+- {say: show keyboard shortcuts, to: "desk:shortcut"}
+- {say: list open ports, to: "sheet:local-listeners"}
+- {say: show file manager shortcuts, to: "sheet:dolphin"}
+- {say: show terminal shortcuts, to: "sheet:konsole"}
+- {say: read the manual, to: "control:desk.help"}
+- {say: make a backup, to: "control:stick.backup"}
+- {say: show my remaining storage, to: "control:stick.space"}
+- {say: use night colours, to: "control:screen.night", value: "on"}
+- {say: silence the mic, to: "control:sound.mic", value: "off"}
+- {say: put my computer to sleep, to: "control:power.sleep"}

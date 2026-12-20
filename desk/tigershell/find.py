@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 import configparser
 from dataclasses import dataclass, field
-from difflib import SequenceMatcher
+from difflib import SequenceMatcher, get_close_matches
 import os
 from pathlib import Path
 import re
@@ -13,7 +13,7 @@ import yaml
 from . import paths
 from .controls import ControlError, Controls
 
-KINDS = ("Recipe", "Tool", "App", "Setting", "Shortcut", "Sheet", "File")
+KINDS = ("Recipe", "Tool", "App", "Setting", "Cheat-sheet", "Shortcut", "Sheet", "File")
 _ID = re.compile(r"[a-zA-Z0-9_.+-]+")
 _PLACES = (Path("/usr/share/applications"), Path("/usr/local/share/applications"),
            paths.STATE.parent / "applications", paths.SHARE / "apps")
@@ -54,13 +54,16 @@ class Entry:
     # Ties within a kind, after results that hold the words in their own name or description: easiest
     # first, as in the Toolbox. Tools that only support others go last.
     level: int = 0
+    installed: bool | None = None
+    switch: bool = False
+    needs: str = ""
 
     def public(self, score):
         actions = []
         if self.path:
             actions.append({"id": "open", "title": "Open"})
         if self.window:
-            actions.append({"id": "window", "title": "Open Shortcut" if self.window in ("shortcut", "cheats") else "Open Appearance"})
+            actions.append({"id": "window", "title": "Open Appearance" if self.window == "look" else "Open Shortcut"})
         if self.command:
             actions.append({"id": "put", "title": "Put in Terminal"})
         if self.kind == "Tool":
@@ -68,8 +71,12 @@ class Entry:
         actions.append({"id": "copy", "title": "Copy command" if self.command else "Copy name"})
         if self.kind == "Recipe":
             actions = [{"id": "card", "title": "Open recipe"}]
+        if self.kind == "Tool" and self.installed is False:
+            actions = [{"id": "install", "title": "Put install line in Terminal"}] if self.command else []
+            actions.append({"id": "learn", "title": "Open in Toolbox"})
         return {"id": self.id, "kind": self.kind, "title": self.title, "text": self.text,
-                "icon": self.icon, "score": score, "actions": actions,
+                "icon": self.icon, "score": score, "actions": actions, "installed": self.installed,
+                "switch": self.switch, "needs": self.needs,
                 "preview": {"command": self.command, "explain": self.explain,
                             "reads": self.reads, "changes": self.changes,
                             "time": self.time, "admin": self.admin}}
@@ -131,28 +138,51 @@ def _notes():
 def _catalogue():
     yield Entry("desk:shortcut", "App", "Shortcut", "Keys for the app in front", "keyboard",
                 "cheat sheet hotkeys", window="shortcut")
-    from .areas.tools import catalogue
+    from .areas.tools import catalogue, _packages, _availability
     tools, jobs = catalogue()
+    packages = _packages()
     topics = {job["id"]: job["title"] + " " + job["question"] for job in jobs}
     for key, tool in tools.items():
-        line = tool["first"]
+        available = _availability(tool, packages)
+        missing = available["installed"] is False
+        line = available["install"] if missing else tool["first"]
         words = " ".join(topics.get(j, "") for j in tool["jobs"])
         yield Entry("tool:" + key, "Tool", tool["name"], tool["does"], "terminal", words, line,
-                    tool["parts"],
+                    [] if missing else tool["parts"],
                     "Selected files" if "FILE" in line or "FOLDER" in line else "",
+                    "Installs a package" if missing else
                     "Creates a folder of recovered copies" if key == "foremost" else "Nothing",
-                    admin=line.startswith("sudo "), level=tool["level"] or 4)
+                    admin=line.startswith("sudo "), level=tool["level"] or 4, installed=available["installed"])
     from .recipes import cards
     for recipe in cards().values():
         yield Entry("recipe:" + recipe["id"], "Recipe", recipe["title"], recipe["asks"], "cards-three",
-                    recipe["group"], explain=recipe["parts"], reads=recipe["touches"], changes=recipe["changes"],
-                    time=recipe["time"], admin=recipe["admin"], mine_only=recipe["mine_only"])
+                    recipe["group"], command=recipe["command"] if not recipe["mine_only"] else "",
+                    explain=recipe["parts"], reads=recipe["touches"], changes=recipe["changes"],
+                    time=recipe["time"], admin=recipe["admin"], mine_only=recipe["mine_only"],
+                    needs=" · ".join(recipe["needs"].values()))
+    yield Entry("sheet:local-listeners", "Cheat-sheet", "List open ports",
+                "Show listening sockets on this computer.", "terminal", "ss local", "ss -l",
+                [["-l", "Only show sockets listening on this computer."]])
+    from .areas import cheats
     for file in sorted((paths.REGISTRY / "keys").glob("*.yaml")):
-        for index, row in enumerate(yaml.safe_load(file.read_text(encoding="utf-8")) or []):
+        rows = yaml.safe_load(file.read_text(encoding="utf-8")) or []
+        name = cheats._NAMES.get(file.stem, file.stem)
+        yield Entry("sheet:" + file.stem, "Cheat-sheet", name + " shortcuts",
+                    f"{len(rows)} keys", "keyboard", file.stem, window="cheats",
+                    explain=[[r["keys"], r["title"]] for r in rows])
+        for index, row in enumerate(rows):
             if not isinstance(row, dict) or not row.get("title"):
                 continue
             yield Entry(f"keys:{file.stem}:{index}", "Shortcut", row["title"],
                         clean(row.get("keys") or row.get("key") or file.stem), "keyboard", file.stem, window="cheats")
+    try:
+        saved = cheats._public_lines(cheats._mine())
+    except (OSError, ControlError, ValueError, yaml.YAMLError):
+        return  # A broken personal file must not take down the launcher.
+    for row in saved:
+        if row["line"]:
+            yield Entry("mine:" + row["id"], "Cheat-sheet", row["title"], "My own", "terminal",
+                        command=row["line"], changes="Review your saved line")
 
 
 def _control(item, value=None):
@@ -171,7 +201,29 @@ def _control(item, value=None):
         identity += ":" + value
         title += " · " + value
     return Entry(identity, "Setting", title, item["explain"], icon, " ".join(item["words"]), command,
-                 reads=item["title"], changes=change, window="look" if key.startswith("look.") else "")
+                 reads=item["title"], changes=change, window="look" if key.startswith("look.") else "",
+                 switch=item["kind"] == "switch" and value is None and set(item["values"]) == {"on", "off"})
+
+
+def phone_rows(state, query):
+    devices = [d for d in state.get("devices", []) if d.get("paired")]
+    phone = next((d for d in devices if d["id"] == state.get("main")), None)
+    if not devices:
+        choices = [("pair", "Pair a phone", "device-mobile")]
+    elif not phone or not phone["reachable"]:
+        choices = [("open", "Choose a connected phone", "device-mobile")]
+    else:
+        choices = []
+        if phone["permissions"].get("ring"):
+            choices.append(("ring", "Ring " + phone["name"], "bell"))
+        if phone["permissions"].get("files"):
+            choices.extend([("send", "Send a file…", "share-network"),
+                            ("clip", "Choose a clip to send", "copy")])
+        if not choices:
+            choices.append(("open", "Check phone permissions", "device-mobile"))
+    return [dict(Entry("phone:" + key, "Phone", title, "", icon).public(1),
+                 phone=state.get("main", ""), actions=[{"id": key, "title": title}])
+            for key, title, icon in choices if normal(query) in normal(title)]
 
 
 class Index:
@@ -229,7 +281,33 @@ class Index:
     def search(self, query, *, mine=False):
         if not isinstance(query, str) or len(query) > 256:
             raise ControlError("Use a search of up to 256 characters.")
+        query = query.strip()
+        sign = query[:1]
+        if sign and sign in ">=@?$":
+            query = query[1:].strip()
+            if sign == "=":
+                if not query:
+                    return []
+                from .calculator import calculate
+                title, detail, parts = calculate(query)
+                return [Entry("result:sum", "Sum", title, detail, "plus", explain=parts).public(1)]
+            if sign == ">":
+                if not query or not query.isprintable():
+                    return []
+                words = query.split()
+                help_text = {"-a": "Include hidden files.", "-l": "Show details for each file.",
+                             "-h": "Use readable sizes."} if words[0] == "ls" else {}
+                return [Entry("result:line", "Command", query, "Check the line before running it.", "terminal",
+                              command=query, explain=[[w, help_text[w]] for w in words[1:] if w in help_text],
+                              admin=words[0] in ("sudo", "pkexec", "doas"), changes="Review this command").public(1)]
+            if sign == "@":
+                return phone_rows({}, query)
         key = normal(query)
+        only = {"?": "Cheat-sheet", "$": "Setting"}.get(sign)
+        if only and not key:
+            items = sorted((e for e in self.entries.values() if e.kind == only and e.id.count(":") == 1),
+                           key=lambda e: (not e.id.startswith("mine:"), e.title.casefold()))
+            return [e.public(1) for e in items]
         if not key:
             return []
         terms = self.terms(query)
@@ -248,10 +326,10 @@ class Index:
             if " " + phrase + " " in " " + key + " ":
                 for target in targets:
                     id = target if mine else self.fallbacks.get(target, target)
-                    scores[id] = .85
+                    scores[id] = max(scores.get(id, 0), 1.005 if phrase == key else .85)
         for id, name in self.names.items():
             if name.startswith(key):
-                scores[id] = 1.0 if name == key else .9
+                scores[id] = max(scores.get(id, 0), 1.0 if name == key else .9)
         if 3 <= len(key) <= 80:
             near = Counter(i for gram in _grams(key) for i in self.grams.get(gram, ()) if i not in scores)
             for id, _ in near.most_common(48):
@@ -260,6 +338,13 @@ class Index:
                     scores[id] = .4
         if not mine:
             scores = {id: score for id, score in scores.items() if not self.entries[id].mine_only}
+        if only:
+            scores = {id: score for id, score in scores.items() if self.entries[id].kind == only}
+            if only == "Setting":
+                scores = {id: score for id, score in scores.items() if id.count(":") == 1}
+        for id in scores:
+            if id.startswith("mine:") and id in own:
+                scores[id] = 1.01
         if not scores:
             return []
         order = lambda id: (-scores[id], KINDS.index(self.entries[id].kind), id not in own,
@@ -270,6 +355,15 @@ class Index:
             chosen.extend([id for id in ranked[1:] if self.entries[id].kind == kind][:4])
         return [self.entries[id].public(scores[id]) for id in chosen]
 
+    def near(self, query):
+        if not isinstance(query, str) or len(query) > 80:
+            return {}
+        key = normal(query)
+        words = get_close_matches(key, sorted(self.tokens), n=1, cutoff=.72) if len(key) >= 3 else []
+        word = words[0] if words and words[0] != key else ""
+        return {"word": word, "count": len(self.search(word)) if word else 0,
+                "tools": sum(item.kind == "Tool" for item in self.entries.values())}
+
     def resolve(self, key, action):
         item = self.entries.get(key) if isinstance(key, str) else None
         if not item or action not in [a["id"] for a in item.public(0)["actions"]]:
@@ -279,4 +373,5 @@ class Index:
 
 def watch_roots():
     return [(Path.home(), False), *((p, True) for p in _documents()),
+            *((p, False) for p in (paths.STATE, Path("/var/lib/dpkg")) if p.is_dir()),
             *((p, False) for p in _PLACES if p.is_dir()), (paths.REGISTRY, True), (paths.DATA, False)]
