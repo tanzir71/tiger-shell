@@ -13683,10 +13683,10 @@
    "title": "At the pointer",
    "sheet": "Shortcut: Right-click",
    "note": "With a side button of the mouse, if you switch that on. It opens up and to the right, and stays on the screen.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same four keys, 358 by 158 card, tabs and pencil. The isolated grab lacks the white pointer marker. A separate Back event at 505,436 opened it just above and to the right in KWin.",
    "by": "codex",
-   "at": "2026-12-20T17:29Z",
+   "at": "2026-12-20T17:35Z",
    "compared": "2026-12-20T17:31Z",
    "points": [
     6,
