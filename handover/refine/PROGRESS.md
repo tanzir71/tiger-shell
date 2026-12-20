@@ -2,12 +2,12 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**60 of 569 finished.** 504 to do, 5 built, not checked, 59 checked, 1 left out.
+**61 of 569 finished.** 503 to do, 5 built, not checked, 59 checked, 2 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | M10-02 Shared parts, drop-down lists and the question window | 27 of 27 | - | - |
-| M10-03 Menus | 20 of 26 | R22.3, R22.15-16, R22.18-19 | R22.17 |
+| M10-03 Menus | 21 of 26 | R22.3, R22.15-16, R22.18-19 | - |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 0 of 17 | - | R26.1-6, R26.8-11, R26.13-19 |
@@ -61,6 +61,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 ## Left out, and why
 
 - **R22.7 An app still sending its menu**: Plasma exports the menu when the app has supplied it. The applet has no loading state to display or capture. M10-03 permits this omission.
+- **R22.17 VS Code and Ingle**: VS Code and Ingle use their own Electron popups and are absent from the desk test image. M10-03 explicitly allows leaving out this comparison.
 
 ## Checked last
 
