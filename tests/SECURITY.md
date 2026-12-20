@@ -86,14 +86,19 @@ Forget works while the phone is away. Pairing lives in the home folder, so only 
 
 With KDE Connect's own defaults, a paired phone also gets the trackpad and keyboard, every copy (password
 manager secrets included), links that open by themselves, text that replaces the clipboard, and plugins the
-Phone window doesn't show. A thief needs the desk running My desk and to be in Wi-Fi or Bluetooth range; on a
-locked desk they can still open links, drop files and post notices. All of this needs an owner decision: #32.
+Phone window doesn't show. The owner decided that a stolen phone is not something the desk guards against: a
+paired phone is trusted with all of that (`handover/01-DECISIONS.md`, "Stolen phone"), so none of it is a
+finding.
+
+Two things about the phone link are not about theft, and stay open in #36: it turns its Bluetooth link on by
+itself in every fresh session, Leave no trace and Touch nothing included, and KDE Connect listens on every
+network in every mode, so strangers on the same network can ask to pair.
 
 ## 5. What listens
 
 | Listener | Seen | Where |
 |---|---|---|
-| KDE Connect | TCP and UDP 1716 on every network, in the session | #32 |
+| KDE Connect | TCP and UDP 1716 on every network, in the session | #36, for Touch nothing |
 | The desk service and window host | Nothing | |
 | Practice sites | 127.0.0.1:42000 and 42001 only, while started; the desk refuses another listener on those ports | From the code |
 | MariaDB | 127.0.0.1:3306 from DVWA's start until restart | Now said by the Stop control, the manual and the contract |
