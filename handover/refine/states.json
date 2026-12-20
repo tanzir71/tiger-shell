@@ -9809,10 +9809,10 @@
    "title": "More than 8 choices",
    "sheet": "More menus: Lists that drop down inside a window",
    "note": "A field on top, 8 rows, then it scrolls. Typing filters.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same: from 9 choices a field on top with the magnifier filters as you type, the first match lit, 8 rows before it scrolls. Ours has no blinking cursor in the grab, and no clear button, as drawn.",
    "by": "",
-   "at": "2026-12-20T12:45Z",
+   "at": "2026-12-20T12:46Z",
    "compared": "2026-12-20T12:45Z",
    "points": [
     4,
