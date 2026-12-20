@@ -12254,10 +12254,10 @@
    "title": "Over its own window",
    "sheet": "Questions of our own: The shape of every question of ours",
    "note": "372 wide, corner 14, in the middle of the window it belongs to. The window behind is covered with 62% surface.window, with no blur. The rest of the desk still works.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same question from kit/Question.qml asked by the real Stick window through Window.ask(): 372 wide, corner 14, centred, the window behind under 62% surface.window, red drive tile, the name field with the rest of Backup faint after Back, Erase and copy grey until it matches. The Stick window behind is today's, not the one drawn (its own item), and our grab has KWin's title bar, so the colour points land 24 px off.",
    "by": "",
-   "at": "2026-12-20T12:45Z",
+   "at": "2026-12-20T12:46Z",
    "compared": "2026-12-20T12:45Z",
    "points": [
     3,
