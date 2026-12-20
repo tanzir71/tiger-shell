@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**280 of 569 finished.** 256 to do, 33 built, not checked, 257 checked, 23 left out.
+**281 of 569 finished.** 256 to do, 32 built, not checked, 258 checked, 23 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-08 The bar | 36 of 36 | - | - |
 | M11-09 The island, the clipboard and workspaces | 17 of 17 | - | - |
 | M11-10 The dock | 19 of 19 | - | - |
-| M11-11 The control centre | 0 of 12 | R4.1-8, R4.16-18, R20.3 | - |
+| M11-11 The control centre | 1 of 12 | R4.2-8, R4.16-18, R20.3 | - |
 | M11-12 The clock | 0 of 3 | - | R23.1-3 |
 | M11-13 Wi-Fi | 0 of 8 | - | R23.4-11 |
 | M11-14 Battery, Bluetooth and sound | 0 of 6 | - | R23.12-17 |
@@ -86,6 +86,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R4.1 A laptop with everything** (2026-12-20, codex): 372 wide with two named connections, four tiles, two named cards and both sliders. All twelve colour samples agree. Plasma rounds the top inset up a pixel.
 - **R3.1 Name on hover** (2026-12-20, codex): Eleven pins with 24 px Wireshark hover name and running dots. Native panel handle and wallpaper crop.
 - **R3.2 Something from Watch** (2026-12-20, codex): Watch amber badge and exact new device hint from notice fixture. Native dock handle.
 - **R3.3 An app that is not in the dock** (2026-12-20, codex): Unpinned Kate appears last with dot. Plasma uses the live app icon.
@@ -125,4 +126,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R1.27 Stick pulled out** (2026-12-20, codex): Red stick out warning with return hint. Native tray spacing.
 - **R1.28 Installed on a computer** (2026-12-20, codex): No stick chip for installed system. Actual wallpaper through panel.
 - **R1.37 Rest** (2026-12-20, codex): X-ray rests on dark fill. Live adjoining tray and wallpaper.
-- **R1.38 Hover** (2026-12-20, codex): Lighter hover on X-ray, same label and icon. Native adjoining tray.
