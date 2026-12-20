@@ -12145,10 +12145,10 @@
    "title": "To use a shortcut",
    "sheet": "Windows that other programs open: An app asks to do something",
    "note": "Says who has it now, if someone does.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The Global Shortcuts dialog labels the caller and shows Meta+I and an amber conflict icon. KDE supplies its own tall list and buttons. The shortcut was not registered.",
    "by": "codex",
-   "at": "2026-12-20T15:11Z",
+   "at": "2026-12-20T15:14Z",
    "compared": "2026-12-20T15:13Z",
    "points": [
     1,

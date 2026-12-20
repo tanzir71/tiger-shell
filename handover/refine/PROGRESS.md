@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**78 of 569 finished.** 488 to do, 3 built, not checked, 75 checked, 3 left out.
+**79 of 569 finished.** 488 to do, 2 built, not checked, 76 checked, 3 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-03 Menus | 26 of 26 | - | - |
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
-| M10-06 What Files, Plasma and other programs ask | 12 of 17 | R26.15-16, R26.18 | R26.17, R26.19 |
+| M10-06 What Files, Plasma and other programs ask | 13 of 17 | R26.16, R26.18 | R26.17, R26.19 |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
 | M10-08 Find a tool | 0 of 9 | - | R7.3-4, R24.1-2, R24.18-21, F3 |
 | M10-09 The tool's own column | 0 of 21 | - | R7.5-12, R24.6-17, F24 |
@@ -78,6 +78,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R26.11 An app closed by itself** (2026-12-20, codex): All four colours, 340 by 98 panel, warning glyph, both actions and text match. Replayed DrKonqi socket packets because this host sends real crashes outside the container. The shadow is faint in software.
 - **R26.13 To see your screen** (2026-12-20, codex): The real ScreenCast request names the caller in the themed chooser. KDE puts screens first here and software compositing leaves previews empty. Cancelled without sharing.
 - **R26.14 To move the pointer and type** (2026-12-20, codex): The real Remote Control request names the test app, describes input control and offers Approve and Deny. KDE owns the longer explanation and button styles. Dismissed without granting access.
+- **R26.15 To use a shortcut** (2026-12-20, codex): The Global Shortcuts dialog labels the caller and shows Meta+I and an amber conflict icon. KDE supplies its own tall list and buttons. The shortcut was not registered.
 - **R22.19 Title bar, Jonaki** (2026-12-20, codex): The same title menu switches to the dark Jonaki green with light type and a thin divider. The five native KWin rows and shortcuts remain in their own order.
 - **R22.15 At 150% text** (2026-12-20, codex): The Monsoon menu scales to 329 px across at 150 percent. The long labels and shortcuts fit. Konsole draws its own shortcut font and sizes rows to the scaled type.
 - **R22.16 Browser, right-click** (2026-12-20, codex): Right-clicking the local link shows open, save and copy. Firefox ESR paints extra rows and a grey internal surface. Verified separately that a native GTK 3 entry uses the rounded Monsoon menu, 26 px rows and grey disabled Paste.
@@ -105,4 +106,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R2.10 A row that changes something** (2026-12-20, codex): Clicked Rename in the live panel. The amber warning and one-file change replace the green fact. The 26 px rows and two link buttons align within a pixel, with Files behind the panel.
 - **R2.11 Copied** (2026-12-20, codex): Clicked Copy. Copied replaced it on the same row, and reset after 1.6 seconds without closing the panel. wl-paste gave the quoted full path. The fingerprint advice is the same as R2.8.
 - **R2.12 No list for this app** (2026-12-20, codex): Same 360 by 130 card and See the list button. A stock Qt window identified as Ingle exercised the real KWin and service path. The fill measurement runs into the background at the right.
-- **R2.13 The desk service stopped** (2026-12-20, codex): Stopped the service in the container. The panel stayed up with one restart button, the two lines and the same title. The failed colour point is under the button lettering. The service was restarted after capture.
