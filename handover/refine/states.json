@@ -8961,10 +8961,10 @@
    "title": "Too many tries",
    "sheet": "Starting, signing in, locking, leaving: Signing in and unlocking look the same",
    "note": "Says how long, and counts.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The 28-second fixture shows the timer and warning in place of the field. Live time and account differ. No account was locked out in the test.",
    "by": "codex",
-   "at": "2026-12-21T03:13Z",
+   "at": "2026-12-21T03:14Z",
    "compared": "2026-12-21T03:13Z",
    "points": [
     1,
