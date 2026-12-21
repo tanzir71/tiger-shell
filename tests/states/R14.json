@@ -1,0 +1,185 @@
+{
+ "shared": {
+  "theme": "monsoon",
+  "text": 100,
+  "answers": {
+   "State look": {
+    "themes": [],
+    "wallpapers": [],
+    "theme": "monsoon",
+    "wallpaper": "monsoon",
+    "textSize": 100
+   },
+   "Act loadout show": {
+    "ok": true,
+    "rows": [
+     {
+      "label": "Theme",
+      "after": "Monsoon"
+     },
+     {
+      "label": "Dock",
+      "after": "11 apps"
+     },
+     {
+      "label": "Keys",
+      "after": "2 of your own"
+     },
+     {
+      "label": "Arrival rules",
+      "after": "2"
+     },
+     {
+      "label": "Learnt",
+      "after": "14 tools"
+     }
+    ]
+   }
+  }
+ },
+ "R14.4": {
+  "window": "tests/states/LookCards.qml",
+  "open": "page = 'weaving'"
+ },
+ "R14.5": {
+  "window": "tests/states/LookCards.qml",
+  "open": "page = 'woven'"
+ },
+ "R14.6": {
+  "window": "tests/states/LookCards.qml",
+  "open": "page = 'error'"
+ },
+ "R14.8": {
+  "window": "look",
+  "reset": "look.page = 0; look.width = 644",
+  "open": "look.page = 3"
+ },
+ "R14.9": {
+  "window": "look",
+  "reset": "look.page = 0; look.width = 644",
+  "open": "look.page = 3",
+  "inside": {
+   "Loadouts": "file = '/tmp/nadia-desk.toml'; request('check', {file})"
+  },
+  "answers": {
+   "Act loadout check": {
+    "ok": true,
+    "review": "preview",
+    "changes": [
+     "Theme",
+     "Dock",
+     "Launcher key"
+    ],
+    "rows": [
+     {
+      "label": "Theme",
+      "before": "Monsoon",
+      "after": "Neel"
+     },
+     {
+      "label": "Dock",
+      "before": "Files first",
+      "after": "Terminal first"
+     },
+     {
+      "label": "Launcher key",
+      "before": "Super Space",
+      "after": "Alt Space"
+     }
+    ]
+   }
+  }
+ },
+ "R14.10": {
+  "window": "look",
+  "reset": "look.page = 0; look.width = 644",
+  "open": "look.page = 3",
+  "inside": {
+   "Loadouts": "file = '/tmp/nadia-desk.toml'; request('check', {file})"
+  },
+  "answers": {
+   "Act loadout check": {
+    "ok": true,
+    "review": "preview",
+    "changes": [
+     "Theme",
+     "Dock"
+    ],
+    "rows": [
+     {
+      "label": "Theme",
+      "before": "Monsoon",
+      "after": "Neel"
+     },
+     {
+      "label": "Dock",
+      "before": "Files first",
+      "after": "Terminal first"
+     },
+     {
+      "label": "Brightness",
+      "before": "No screen control here",
+      "after": "left out",
+      "skipped": true
+     }
+    ]
+   }
+  }
+ },
+ "R14.11": {
+  "window": "look",
+  "reset": "look.page = 0; look.width = 644",
+  "open": "look.page = 3",
+  "inside": {
+   "Loadouts": "file = '/tmp/nadia-desk.toml'; request('check', {file})"
+  },
+  "answers": {
+   "Act loadout check": {
+    "ok": false,
+    "message": "Line 4: “theme = purple”. The themes are monsoon, padma, jonaki and neel."
+   }
+  }
+ },
+ "R14.12": {
+  "window": "look",
+  "reset": "look.page = 0; look.width = 644",
+  "open": "look.page = 3",
+  "inside": {
+   "Loadouts": "file = '/tmp/nadia-desk.toml'; request('check', {file})"
+  },
+  "answers": {
+   "Act loadout check": {
+    "ok": true,
+    "review": "preview",
+    "changes": [
+     "Theme",
+     "Dock",
+     "Launcher key"
+    ],
+    "rows": [
+     {
+      "label": "Theme",
+      "before": "Monsoon",
+      "after": "Neel"
+     },
+     {
+      "label": "Dock",
+      "before": "Files first",
+      "after": "Terminal first"
+     },
+     {
+      "label": "Launcher key",
+      "before": "Super Space",
+      "after": "Alt Space"
+     }
+    ]
+   },
+   "Act loadout use": {
+    "ok": true
+   }
+  },
+  "click": [
+   "Change 3 things"
+  ]
+ }
+}

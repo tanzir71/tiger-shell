@@ -256,7 +256,8 @@ Kit.Panel {
                                         anchors.centerIn: parent
                                         spacing: 4
                                         Repeater {
-                                            model: tile.themeSample ? ["accentBase", "codeFlag", "stateWarn"] : []
+                                            model: tile.themeSample ? ["accentBase", "codeFlag",
+                                                ["neel", "jonaki"].includes(tile.value) ? "codeValue" : "stateWarn"] : []
                                             delegate: Rectangle {
                                                 required property string modelData
                                                 width: 7
@@ -306,13 +307,9 @@ Kit.Panel {
                 spacing: 10
                 readonly property bool stacked: width < 750 * root.scale
                 readonly property real first: stacked ? width : Math.round((width - spacing) * .547)
-                LookAction {
+                WeaveCard {
                     width: cards.first
-                    heading: root.weaving ? "Weaving…" : root.look.wallpaper === "mine" ? "Yours is on" : "Weave one for this stick"
-                    detail: root.weaving ? "About 20 seconds. You can close this." : root.look.wallpaper === "mine"
-                        ? "Pattern " + root.look.pattern + ". No other stick has it." : "A picture no other stick has, in this theme’s colours."
-                    glyph: root.look.wallpaper === "mine" && !root.weaving ? "check" : "usb"
-                    action: root.look.wallpaper === "mine" ? "Weave again" : "Weave"
+                    pattern: root.look.wallpaper === "mine" ? root.look.pattern || "" : ""
                     progress: root.progress
                     onChosen: root.apply("wallpaper", root.look.wallpaper === "mine" ? {id: "mine", again: true} : {id: "mine"})
                 }

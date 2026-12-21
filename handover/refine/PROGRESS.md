@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**448 of 569 finished.** 92 to do, 29 built, not checked, 390 checked, 58 left out.
+**448 of 569 finished.** 87 to do, 34 built, not checked, 390 checked, 58 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-06 Connections | 6 of 6 | - | - |
 | M12-07 Capture | 12 of 12 | - | - |
 | M12-08 Speaking | 13 of 13 | - | - |
-| M12-09 Look and Loadouts | 0 of 13 | R14.1-7, R14.13 | R14.8-12 |
+| M12-09 Look and Loadouts | 0 of 13 | R14.1-13 | - |
 | M12-10 Welcome | 0 of 10 | - | R15.1-10 |
 | M12-11 The stick | 0 of 13 | - | R16.1-12, F45 |
 | M12-12 Put a copy back | 0 of 1 | - | F46 |
