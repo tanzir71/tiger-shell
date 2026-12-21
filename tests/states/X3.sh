@@ -16,11 +16,13 @@ key super+n
 sleep 1
 grab X3.1
 find "$HOME/Notes" -maxdepth 1 -name '*.md' -print
+cat "$HOME"/Notes/*.md
 click "$center" 17 3
 sleep .6
 click "$center" 179 1
 sleep .65
-away
+DISPLAY=:99 xdotool mousemove 150 400
+sleep .25
 grab X3.5
 key Escape
 sleep .35

@@ -15723,9 +15723,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T10:34Z",
+   "points": [
+    3,
+    5
+   ],
+   "ours": "tests/parity/refine/X3/X3.1.jpg",
    "picture": "handover/design/optional/X3/X3.1.jpg",
    "numbers": "handover/design/optional/X3-keep-it.txt",
    "size": [
@@ -15749,9 +15752,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T10:34Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/X3/X3.2.jpg",
    "picture": "handover/design/optional/X3/X3.2.jpg",
    "numbers": "handover/design/optional/X3-keep-it.txt",
    "size": [
@@ -15774,10 +15780,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:37Z",
+   "compared": "2026-12-21T10:34Z",
+   "points": [
+    5,
+    5
+   ],
+   "ours": "tests/parity/refine/X3/X3.3.jpg",
    "picture": "handover/design/optional/X3/X3.3.jpg",
    "numbers": "handover/design/optional/X3-keep-it.txt",
    "size": [
@@ -15800,10 +15809,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:37Z",
+   "compared": "2026-12-21T10:34Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/X3/X3.4.jpg",
    "picture": "handover/design/optional/X3/X3.4.jpg",
    "numbers": "handover/design/optional/X3-keep-it.txt",
    "size": [
@@ -15826,10 +15838,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:37Z",
+   "compared": "2026-12-21T10:34Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/X3/X3.5.jpg",
    "picture": "handover/design/optional/X3/X3.5.jpg",
    "numbers": "handover/design/optional/X3-keep-it.txt",
    "size": [
@@ -15853,9 +15868,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T10:34Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/X3/X3.6.jpg",
    "picture": "handover/design/optional/X3/X3.6.jpg",
    "numbers": "handover/design/optional/X3-keep-it.txt",
    "size": [
@@ -15879,9 +15897,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T10:34Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/X3/X3.7.jpg",
    "picture": "handover/design/optional/X3/X3.7.jpg",
    "numbers": "handover/design/optional/X3-keep-it.txt",
    "size": [
@@ -15904,10 +15925,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:37Z",
+   "compared": "2026-12-21T10:34Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/X3/X3.8.jpg",
    "picture": "handover/design/optional/X3/X3.8.jpg",
    "numbers": "handover/design/optional/X3-keep-it.txt",
    "size": [

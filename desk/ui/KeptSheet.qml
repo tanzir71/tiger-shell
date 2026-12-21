@@ -7,7 +7,8 @@ import "kit" as Kit
 
 Kit.Window {
     id: root
-    title: sheetData.title ? sheetData.title + " · " + sheetData.workspace : "Notes"
+    title: sheetData.title ? (sheetData.title === sheetData.today && rows[0]?.kind === "heading"
+            ? rows[0].text : sheetData.title) + " · " + sheetData.workspace : "Notes"
     width: Math.min(860, screen.desktopAvailableWidth - 48)
     height: Math.min(560, screen.desktopAvailableHeight - 48)
     minimumWidth: 330
@@ -123,7 +124,7 @@ Kit.Window {
             C.ScrollBar.vertical: Kit.ScrollBar {}
             ColumnLayout {
                 id: stack
-                x: root.compact ? 20 : 32
+                x: root.compact ? 16 : 32
                 width: page.width - x * 2
                 y: root.compact ? 20 : 26
                 spacing: 14
@@ -171,17 +172,17 @@ Kit.Window {
                             visible: item.row.kind === "code"
                             Layout.fillWidth: true
                             implicitHeight: block.implicitHeight + 12
-                            radius: 10
+                            radius: 8
                             color: Kit.Theme.surfaceRaised
                             ColumnLayout {
                                 id: block
                                 width: parent.width
-                                spacing: 7
+                                spacing: 6
                                 Rectangle {
                                     Layout.fillWidth: true
                                     color: Kit.Theme.surfaceTerminal
                                     radius: 9
-                                    implicitHeight: header.implicitHeight + 18
+                                    implicitHeight: header.implicitHeight + 20
                                     RowLayout {
                                         id: header
                                         anchors.centerIn: parent
@@ -192,17 +193,19 @@ Kit.Window {
                                             font.pixelSize: Kit.Theme.label
                                             color: Kit.Theme.codeCommand
                                         }
-                                        Caption { Layout.fillWidth: false; text: item.row.time || "" }
+                                        Caption { Layout.fillWidth: false; font.pixelSize: Kit.Theme.caption; text: item.row.time || "" }
                                     }
                                 }
                                 Caption {
                                     Layout.leftMargin: 12; Layout.rightMargin: 12
                                     font.family: Kit.Theme.mono
+                                    lineHeight: 1.12
                                     text: item.row.text
                                 }
                                 Kit.Button {
                                     visible: !!item.row.link
                                     Layout.leftMargin: 6
+                                    Layout.preferredHeight: Kit.Theme.grow(15)
                                     kind: "link"; text: item.row.label || ""
                                     onClicked: Qt.openUrlExternally(item.row.link)
                                 }
@@ -212,6 +215,7 @@ Kit.Window {
                                     Kit.Icon { name: item.row.result?.startsWith("Exit") ? "warning" : "check"; tint: result.color }
                                     Caption {
                                         id: result
+                                        font.pixelSize: Kit.Theme.caption
                                         color: item.row.result?.startsWith("Exit") ? Kit.Theme.stateWarn : Kit.Theme.stateOk
                                         text: item.row.result || ""
                                     }
@@ -221,6 +225,7 @@ Kit.Window {
                     }
                 }
                 Kit.Button {
+                    visible: !root.compact || root.viewing !== "" || !!root.errorText
                     text: "Open it in Slate"
                     onClicked: Kit.Theme.act("notes", "open", {sheet: root.viewing}, reply => {
                         if (!reply.ok) root.errorText = reply.message
