@@ -7885,10 +7885,10 @@
    "title": "Choose a theme",
    "sheet": "Welcome: The five steps",
    "note": "Pressing one changes the desk behind at once.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Monsoon, Padma, Jonaki and Neel in the same 2 by 2 grid with matching three dots, check and navigation. Press changed the live desk. Footer dots per brief, KWin shadow differs.",
    "by": "codex",
-   "at": "2026-12-21T01:45Z",
+   "at": "2026-12-21T01:46Z",
    "compared": "2026-12-21T01:45Z",
    "points": [
     19,
