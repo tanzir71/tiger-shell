@@ -16,6 +16,9 @@ Flickable {
     property string pending: ""
     readonly property bool changing: pending !== "" || sites.some(site => site.busy)
     readonly property bool narrow: body.width < 535 * Kit.Theme.scale
+    // The built-in hover tint over the raised surface of this row.
+    readonly property color onCard: Qt.tint(Kit.Theme.surfaceRaised,
+        Kit.Theme.surfaceWindow.r > .5 ? Qt.alpha(Kit.Theme.textPrimary, 16 / 255) : Qt.alpha("white", 18 / 255))
     contentWidth: width
     contentHeight: body.y + body.implicitHeight + 20
     clip: true
@@ -159,7 +162,7 @@ Flickable {
                             implicitWidth: 32
                             implicitHeight: 32
                             radius: 8
-                            color: Kit.Theme.surfaceHover
+                            color: root.onCard
                             Kit.Icon {
                                 anchors.centerIn: parent
                                 name: site.failed ? "warning" : "flask"
@@ -189,7 +192,7 @@ Flickable {
                             }
                             Kit.Button {
                                 visible: site.failed && !!site.modelData.owner
-                                surface: Kit.Theme.surfaceHover
+                                surface: root.onCard
                                 text: "Which one?"
                                 onClicked: root.problem = site.modelData.owner
                             }
@@ -197,7 +200,7 @@ Flickable {
                                 visible: !site.starting && site.modelData.phase !== "stopping"
                                 enabled: !!site.modelData.installed && !root.changing
                                 kind: site.failed || site.running ? "primary" : "quiet"
-                                surface: enabled ? Kit.Theme.surfaceHover : Kit.Theme.surfaceRaised
+                                surface: enabled ? root.onCard : Kit.Theme.surfaceRaised
                                 text: site.failed ? "Try again" : site.running ? "Open" : "Start"
                                 onClicked: root.change(site.modelData.id, site.running ? "open" : "start")
                             }
@@ -205,7 +208,7 @@ Flickable {
                                 visible: site.starting || site.running || site.modelData.phase === "stopping"
                                 enabled: site.starting || !site.modelData.busy
                                 text: "Stop"
-                                surface: Kit.Theme.surfaceHover
+                                surface: root.onCard
                                 onClicked: root.change(site.modelData.id, "stop")
                             }
                         }
@@ -218,10 +221,10 @@ Flickable {
                             GridLayout {
                                 columns: root.width < 325 * Kit.Theme.scale ? 2 : 3
                                 visible: site.dvwa
-                                columnSpacing: 6
+                                columnSpacing: 2
                                 Words {
                                     Layout.columnSpan: parent.columns === 2 ? 2 : 1
-                                    Layout.rightMargin: 12
+                                    Layout.rightMargin: 16
                                     text: "Sign in with"
                                     color: Kit.Theme.textTertiary
                                 }
@@ -240,6 +243,7 @@ Flickable {
                 Words {
                     visible: site.running
                     Layout.fillWidth: true
+                    Layout.bottomMargin: 8
                     text: "It keeps running when you close the browser tab. It stops when you log out."
                     color: Kit.Theme.textTertiary
                 }
