@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**628 of 640 finished.** 11 to do, 1 built, not checked, 529 checked, 99 left out.
+**629 of 640 finished.** 11 to do, 0 built, not checked, 530 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-17 The website says what waits | 3 of 3 | - | - |
 | M12-18 Small screens, and the last look | 1 of 1 | - | - |
 | M12-19 The Shelf | 1 of 1 | - | - |
-| M12-20 Phone switches | 17 of 18 | F57 | - |
+| M12-20 Phone switches | 18 of 18 | - | - |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
@@ -185,6 +185,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F54 Off means off** (2026-12-21, codex): Two fresh Wayland logins in an isolated container. Pair opened TCP and UDP 1716. Link off removed both and pgrep found no daemon after Dolphin and forced D-Bus activation. Tests preserve pairing metadata. No physical handset for reconnect.
 - **F55 A desk without a phone** (2026-12-21, codex): The fresh session opened desk windows with no listener until Pair. Tests checked automatic, manual and both private command lines and session marker removal.
 - **F56 What needs the phone goes with it** (2026-12-21, codex): Compared the off file menu, saved capture, mic list, control centre and explicit ring query. Verified the phone gates in Shelf and Arrivals and ran the desktop suite. Local files remain available.
+- **F57 It never locks you out** (2026-12-21, codex): On Linux both Input and link off asked with just a power button, cancelled on Keep it on and continued after adding a keyboard record. Checked the busy and force paths.
 - **X6.1 Run here** (2026-12-21, codex): Compared the command, three facts and three buttons at 644 by 208. The subtitle explains the addresses that ss reports because a local listening socket alone cannot establish reachability. The sampled accent crosses the button text.
 - **X6.2 Running** (2026-12-21, codex): Matched the two incoming lines, elapsed time, thin bar and Stop. The defensive version reads saved Watch addresses and observation times. The bar shows elapsed time against the 30 second limit.
 - **X6.3 What it found** (2026-12-21, codex): Compared the one-line summary, three program rows, timing and result buttons. The last column reports local or network binding without promising a firewall allows traffic. The small colour difference is at the text edge.
@@ -207,4 +208,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F15 Sites can be marked as yours** (2026-12-21, codex): Checked the live QML example and disabled actions for an unmarked origin. Tests covered marking, revoking, rejecting paths and credentials, and a temporary session without a disk change.
 - **X8.1 What it found, already covered** (2026-12-21, codex): Same two panes, five solid masks and five switches. The fictional source uses documentation addresses. Blocks are square and padded to cover even the edge pixels of each character.
 - **X8.2 You switch one off** (2026-12-21, codex): The first switch is off, the address has an amber mark and four places remain covered. KDE draws the frame and the example uses a different local address.
-- **X8.3 You add your own** (2026-12-21, codex): The added rectangle covers the heading, the sixth switch says Your own and the count updates. Its edges follow the actual drag across this sample.

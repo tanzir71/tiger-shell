@@ -17232,10 +17232,10 @@
    "have": "Nothing checks",
    "where": "areas/phone.py, /proc/bus/input/devices",
    "prove": "in the container with no other input device the question of R29.13 comes. With one it does not",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "On Linux both Input and link off asked with just a power button, cancelled on Keep it on and continued after adding a keyboard record. Checked the busy and force paths.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z"
+   "at": "2026-12-21T12:29Z"
   },
   {
    "id": "F58",
