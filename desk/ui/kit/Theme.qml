@@ -67,7 +67,11 @@ QtObject {
         let first = true
         const chunks = line.match(/\s+|(?:[^\s"'\\]+|\\.|"(?:\\.|[^"\\])*"|'[^']*')+|./g) || []
         return chunks.map(function(word) {
-            if (/^\s+$/.test(word)) return word.replace(/\n/g, "<br>").replace(/ /g, "&nbsp;")
+            // Leave a break between arguments. Keep indentation and extra spaces.
+            if (/^\s+$/.test(word)) {
+                const spaces = word.replace(/\n/g, "<br>").replace(/ /g, "&nbsp;")
+                return first || word.includes("\n") ? spaces : spaces.replace(/&nbsp;$/, " ")
+            }
             const ink = first ? program : word.startsWith("-") ? flag : value
             first = false
             const safe = word.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")

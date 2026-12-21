@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**539 of 569 finished.** 30 to do, 0 built, not checked, 452 checked, 87 left out.
+**539 of 569 finished.** 28 to do, 2 built, not checked, 452 checked, 87 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
 | M10-08 Find a tool | 7 of 9 | - | R7.3, F3 |
-| M10-09 The tool's own column | 15 of 21 | - | R7.5, R7.11-12, R24.11-13 |
+| M10-09 The tool's own column | 15 of 21 | R24.12-13 | R7.5, R7.11-12, R24.11 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |

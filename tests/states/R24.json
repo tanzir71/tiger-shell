@@ -53,7 +53,25 @@
   "answers": {"State tools": {"from": "desk", "change": {"temporary": true, "offline": false, "tools": {"testdisk": {"installed": false, "install": "sudo apt install testdisk"}}}}}
  },
  "R24.10": {"size": [1180, 470], "open": "toolbox.visit('binwalk', false)"},
- "R24.12": {"size": [1180, 470], "open": "toolbox.visit('foremost', false)"},
+ "R24.12": {
+  "size": [1180, 470], "open": "toolbox.visit('foremost', false)",
+  "answers": {"State tools": {"from": "desk", "change": {"tools": {"foremost": {
+    "installed": true, "install": "", "first": "foremost -t jpg -i card.img -o found",
+    "parts": [["foremost", "Recover files"], ["-t", "Choose a file type"], ["jpg", "JPEG photos"],
+              ["-i", "Read from a disk image"], ["card.img", "The camera card copy"],
+              ["-o", "Choose a folder"], ["found", "Where the recovered photos go"]]
+  }}}}}
+ },
+ "R24.13": {
+  "size": [1180, 470], "open": "toolbox.visit('testdisk', false)",
+  "clickInside": "ToolDetail", "click": ["Put in Terminal"],
+  "answers": {
+   "State tools": {"from": "desk", "change": {"tools": {"testdisk": {"installed": true, "install": ""}},
+      "progress": {"testdisk": {"asked": "2026-12-03", "last": "2026-12-18", "used": 1}}}},
+   "Put": {"ok": true, "progress": {"id": "testdisk", "new": true,
+      "record": {"asked": "2026-12-03", "last": "2026-12-20", "used": 2}}}
+  }
+ },
  "R24.14": {"size": [1180, 470], "open": "toolbox.visit('secure-socket-funneling-windows-binaries', false)"},
  "R24.15": {"size": [1180, 470], "open": "toolbox.visit('binwalk3', false)"},
  "R24.16": {"size": [1180, 470], "open": "toolbox.openLesson('testdisk')", "clickInside": "ToolDetail", "click": ["Brings back lost partitions", "Brings back lost partitions"]},

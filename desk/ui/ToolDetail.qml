@@ -45,6 +45,7 @@ Rectangle {
     readonly property bool actionsAtFoot: compact || Kit.Theme.scale >= 1.5 || !normal || parts.length > 4
     readonly property bool failed: phase === "error"
     readonly property bool received: phase === "sent" || phase === "install"
+    readonly property bool explaining: normal && !received && !failed && !installing && !choosing && !milestone
     readonly property var parts: tool?.parts.filter((part, i) => i !== (tool.first.startsWith("sudo ") ? 1 : 0)) || []
     readonly property string line: installing ? tool.install : !tool?.first ? "" :
         tool.first.replace(/\b(FILE|FOLDER)\b/g, word => file ? "'" + file.replace(/'/g, "'\\''") + "'" : word.toLowerCase())
@@ -69,6 +70,7 @@ Rectangle {
         message = answer = phase = ""
         attempts = 0
         correct = more = comparing = false
+        cheer.stop()
         resetTimer.stop()
         const pair = other && learning ? [tool, other] : []
         options = Math.random() < .5 ? pair : pair.reverse()
@@ -92,7 +94,7 @@ Rectangle {
             message = "On this stick now"
             resetTimer.restart()
         }
-        previouslyMissing = missing
+        previouslyMissing = tool?.installed === false
     }
     onLearningChanged: reset()
     Timer {
@@ -105,6 +107,8 @@ Rectangle {
         const request = ++ticket
         const install = installing
         busy = true
+        milestone = ""
+        cheer.stop()
         resetTimer.stop()
         function done(result) {
             if (result.ok && !install) root.used(result)
@@ -116,7 +120,8 @@ Rectangle {
                 root.message = result.message
                 return
             }
-            if (root.windowApp) {
+            // A new milestone keeps the lesson button available while the tick is visible.
+            if (root.windowApp || root.milestone) {
                 root.phase = root.message = ""
                 return
             }
@@ -226,7 +231,13 @@ Rectangle {
                 Level { value: root.comparing ? 0 : root.tool?.level || 0 }
             }
             Hint { text: root.comparing ? "They do the same job." : root.tool?.does || ""; Layout.topMargin: -6 }
-            Words { visible: !!text; text: root.milestone; color: Kit.Theme.stateOk }
+            RowLayout {
+                visible: !!root.milestone
+                Layout.fillWidth: true
+                spacing: 6
+                Kit.Icon { name: "check"; tint: Kit.Theme.stateOk }
+                Words { text: root.milestone; color: Kit.Theme.stateOk }
+            }
             Words {
                 visible: root.learning && !!root.other
                 font.pixelSize: Kit.Theme.body
@@ -381,8 +392,7 @@ Rectangle {
                 }
             }
             Repeater {
-                model: root.normal && !root.received && !root.failed && !root.installing && !root.choosing ?
-                       root.parts.slice(0, root.more ? root.parts.length : 4) : []
+                model: root.explaining ? root.parts.slice(0, root.more ? root.parts.length : 4) : []
                 delegate: RowLayout {
                     id: part
                     required property var modelData
@@ -400,13 +410,14 @@ Rectangle {
                 }
             }
             Action {
-                visible: root.normal && !root.received && !root.failed && !root.installing && root.parts.length > 4
+                visible: root.explaining && root.parts.length > 4
                 kind: "link"
-                text: root.more ? "Show fewer parts" : (root.parts.length - 4) + " more parts"
+                text: root.more ? "Show fewer parts" :
+                      root.parts.length === 5 ? "1 more part" : (root.parts.length - 4) + " more parts"
                 onClicked: root.more = !root.more
             }
             Hint {
-                visible: root.normal && !root.choosing && !root.windowApp && !root.missing && !root.received && !root.failed && !!root.tool?.limit
+                visible: root.explaining && !root.windowApp && !root.missing && !!root.tool?.limit
                 text: root.tool?.limit || ""
             }
             RowLayout {

@@ -13,6 +13,50 @@ from tigershell.controls import ControlError  # noqa: E402
 app = QGuiApplication.instance() or QGuiApplication([])
 
 
+def test_detail_keeps_review_available_on_second_use():
+    from types import SimpleNamespace
+    from PySide6.QtCore import QUrl
+    from PySide6.QtQml import QQmlEngine, QQmlComponent
+    from PySide6.QtQuick import QQuickItem
+    from tigershell.bus import StatesBus
+
+    engine = QQmlEngine()
+    desk = StatesBus(SimpleNamespace(entry=lambda: {}, answer=lambda method, args: {"ok": True}), engine)
+    engine.rootContext().setContextProperty("desk", desk)
+    component = QQmlComponent(engine)
+    component.setData(b'''
+        import QtQuick
+        ToolDetail {
+            width: 300; height: 430
+            resultCount: 1; compact: false; learning: false; known: false
+            manual: ""; temporary: false; offline: false
+            tool: ({id: "example", name: "Example", first: "example FILE", parts: [],
+                    instead: [{id: "other", why: "A different view"}]})
+            lookup: ({other: {name: "Other"}})
+            onUsed: {
+                if (!known) {
+                    known = true
+                    congratulate(1)
+                }
+            }
+        }
+    ''', QUrl.fromLocalFile(str(paths.UI / "DetailTest.qml")))
+    detail = component.create()
+    assert isinstance(detail, QQuickItem), component.errorString()
+    assert not detail.property("explaining")
+    detail.pick("file:///tmp/example.txt")
+    assert detail.property("explaining")
+    detail.primary()
+    app.processEvents()
+    assert detail.property("milestone") == "You know Example now. That makes 1."
+    review = next(item for item in detail.findChildren(QQuickItem)
+                  if item.inherits("QQuickAbstractButton") and item.property("text") == "Ask me again")
+    assert review.isVisible() and review.isEnabled()
+    detail.primary()
+    app.processEvents()
+    assert not detail.property("milestone") and detail.property("phase") == "sent"
+
+
 def test_small_screen_metrics_and_fixed_answers():
     from types import SimpleNamespace
     from PySide6.QtCore import QUrl
