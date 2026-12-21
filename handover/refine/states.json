@@ -11739,10 +11739,10 @@
    "title": "Installing",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "Watches the package, not the window. The line runs in Terminal.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "TestDisk shows the handoff, Enter instruction and automatic refresh hint. The prompt is editable, so it only claims delivery.",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T14:01Z",
    "points": [
     1,
