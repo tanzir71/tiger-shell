@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**491 of 569 finished.** 55 to do, 23 built, not checked, 429 checked, 62 left out.
+**492 of 569 finished.** 55 to do, 22 built, not checked, 430 checked, 62 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-11 The stick | 13 of 13 | - | - |
 | M12-12 Put a copy back | 1 of 1 | - | - |
 | M12-13 Practice sites | 6 of 6 | - | - |
-| M12-14 The start menu, starting and leaving | 0 of 9 | R17.1-2 | R4.9, R17.3-5, R17.16-18 |
+| M12-14 The start menu, starting and leaving | 1 of 9 | R17.2 | R4.9, R17.3-5, R17.16-18 |
 | M12-15 Signing in and the lock screen | 0 of 10 | - | R17.6-15 |
 | M12-16 The service and its notices | 0 of 1 | - | F48 |
 | M12-17 The website says what waits | 0 of 3 | - | F49, F50, F51 |
@@ -125,6 +125,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R17.1 The four choices** (2026-12-21, codex): QEMU BIOS and UEFI showed four 460 by 62 rows, 18 px glyphs, the right help and timer. Kalo fills the real 1440 by 900 screen, so its crop differs. GRUB draws bitmap font edges.
 - **R16.13 Both stopped** (2026-12-21, codex): Two 59 px rows, flasks, text and Start actions line up in Toolbox. The crop is inside the window, and software text edges differ at the button samples.
 - **R16.14 Starting** (2026-12-21, codex): The passphrase, Stop and the muted second Start match, including all seven colour points. Only text edges and the crop inside Toolbox differ.
 - **R16.16 It did not start** (2026-12-21, codex): Warning, message, Which one and Try again match with all five colour points. Font edges and the crop inside the window differ.
@@ -164,4 +165,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R14.11 Not a loadout** (2026-12-21, codex): 644 by 148, warning at the left of the line and Choose another below. Button and tab text edges differ. Tested quoted and unquoted invalid names on line 4.
 - **R14.12 Changed, with a way back** (2026-12-21, codex): 644 by 108. The preview action leaves a checked summary and Put it back. Text edges differ. Also applied one real arrival rule and undid it from the sheet.
 - **R14.13 Padma** (2026-12-21, codex): Padma, 1120 by 226. Light sheet and dock, second tile selected, shortcut and swatches. 22/24 samples, keycap text and live dock apps differ. Rechecked all four themes after panel refresh.
-- **F44 Spoken words are not kept** (2026-12-21, codex): tests/type-qa.sh with tiger-qa:typing exited 0. All 52 checks passed across Konsole, Kate, Firefox, VS Code, Slate and Ingle. Read all three Ingle pictures. No private line in 18 live Klipper checks or its data and SQLite journal. The earlier public copy remained.

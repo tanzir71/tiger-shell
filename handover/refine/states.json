@@ -8639,13 +8639,16 @@
    "title": "The four choices",
    "sheet": "Starting, signing in, locking, leaving: The start menu",
    "note": "As 6.1. Icons 18, not 20. The sentence is always under the name.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "QEMU BIOS and UEFI showed four 460 by 62 rows, 18 px glyphs, the right help and timer. Kalo fills the real 1440 by 900 screen, so its crop differs. GRUB draws bitmap font edges.",
    "by": "codex",
-   "at": "2026-12-21T02:39Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T02:41Z",
+   "compared": "2026-12-21T02:40Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R17/R17.1.jpg",
    "picture": "handover/design/refine/R17/R17.1.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -8669,9 +8672,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:39Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:40Z",
+   "points": [
+    7,
+    9
+   ],
+   "ours": "tests/parity/refine/R17/R17.2.jpg",
    "picture": "handover/design/refine/R17/R17.2.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
