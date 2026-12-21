@@ -28,6 +28,7 @@ HELP = """desk — control Tiger Shell from the terminal
   capture MODE                 Area, window, screen, record or text
   practice start|open|stop SITE  Use dvwa or juice-shop on this computer
   report KIND SCOPE [INPUT]    Read local evidence using a recipe from Toolbox
+  review TOPIC SOURCE          Read local evidence or use --example in Toolbox
   phone list|pair|ring|forget  Manage your phone
   phone link [on|off]          Read or change the phone link
   phone send FILE...           Send files to your phone
@@ -272,6 +273,15 @@ def main(argv=None) -> int:
         print(encode({"help": HELP}) if as_json else HELP)
         return 0
     try:
+        if words[0] == "review":
+            from .reviews import review
+            if len(words) != 3:
+                raise ControlError("Use desk review TOPIC --example or supply one local path.")
+            result = review(*words[1:])
+            label = "Built-in example" if result["example"] else "Local review"
+            print(encode(result) if as_json else "\n".join([
+                f"{label} · {result['summary']}", *result["lines"], result["limit"], result["input"]]))
+            return 0
         if words[0] == "report":
             from . import reports
             if len(words) not in (3, 4) or as_json:

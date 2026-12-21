@@ -253,7 +253,8 @@
 ],
 "does": "Checks whether a Wi-Fi password is strong enough, from a saved recording.",
 "level": 2,
-"first": "aircrack-ng -w {list} {file}",
+"first": "desk review wifi-policy --example",
+"review": {"topic": "wifi-policy", "kind": "csv", "field": "protection", "values": ["approved", "exception", "unknown"]},
 "start": "wifi",
 "instead": [
 {
@@ -291,7 +292,8 @@
 ],
 "does": "Maps the websites and servers that belong to a company.",
 "level": 3,
-"first": "amass enum -passive -d {domain}",
+"first": "desk review domain-owners --example",
+"review": {"topic": "domain-owners", "kind": "csv", "field": "owner_status", "values": ["assigned", "vacant", "unknown"]},
 "start": "",
 "instead": [
 {
@@ -387,7 +389,8 @@
 ],
 "does": "Lists every device on the network you are plugged into, in seconds.",
 "level": 1,
-"first": "sudo arp-scan --localnet",
+"first": "desk review inventory-check --example",
+"review": {"topic": "inventory-check", "kind": "csv", "field": "registration", "values": ["registered", "unassigned", "retired"]},
 "start": "",
 "instead": [
 {
@@ -521,7 +524,8 @@
 ],
 "does": "Watches a network and shows how a nearby attacker would see it.",
 "level": 3,
-"first": "sudo bettercap",
+"first": "desk review gateway-events --example",
+"review": {"topic": "gateway-events", "kind": "csv", "field": "decision", "values": ["approved", "pending", "unexpected"]},
 "start": "",
 "instead": [
 {
@@ -656,7 +660,8 @@
 ],
 "does": "Shows and manages the Bluetooth devices near you.",
 "level": 1,
-"first": "bluetoothctl scan on",
+"first": "desk review bluetooth-trust --example",
+"review": {"topic": "bluetooth-trust", "kind": "csv", "field": "trust", "values": ["trusted", "temporary", "unknown"]},
 "start": "radio",
 "instead": [
 {
@@ -732,7 +737,8 @@
 ],
 "does": "Lets you stop, read and change each request before it is sent.",
 "level": 2,
-"first": "burpsuite",
+"first": "desk review form-privacy --example",
+"review": {"topic": "form-privacy", "kind": "forms"},
 "start": "",
 "instead": [
 {
@@ -832,7 +838,8 @@
 ],
 "does": "Makes a word list from the words on a website.",
 "level": 2,
-"first": "cewl {url} -w words.txt",
+"first": "desk review training-coverage --example",
+"review": {"topic": "training-coverage", "kind": "csv", "field": "training", "values": ["complete", "due", "overdue"]},
 "start": "",
 "instead": [
 {
@@ -1140,7 +1147,8 @@
 ],
 "does": "Makes a list of every combination of the letters you choose.",
 "level": 2,
-"first": "crunch 4 4 0123456789 -o pins.txt",
+"first": "desk review length-policy --example",
+"review": {"topic": "length-policy", "kind": "csv", "field": "length_policy", "values": ["current", "legacy", "unknown"]},
 "start": "",
 "instead": [
 {
@@ -1560,7 +1568,8 @@
 ],
 "does": "Collects the names and mail servers that belong to a domain.",
 "level": 2,
-"first": "dnsenum {domain}",
+"first": "desk review dns-ownership --example",
+"review": {"topic": "dns-ownership", "kind": "csv", "field": "review", "values": ["approved", "pending", "orphaned"]},
 "start": "",
 "instead": [
 {
@@ -1598,7 +1607,8 @@
 ],
 "does": "Reads the public records behind a domain name.",
 "level": 2,
-"first": "dnsrecon -d {domain}",
+"first": "desk review dns-backup --example",
+"review": {"topic": "dns-backup", "kind": "csv", "field": "restore_test", "values": ["passed", "failed", "untested"]},
 "start": "",
 "instead": [
 {

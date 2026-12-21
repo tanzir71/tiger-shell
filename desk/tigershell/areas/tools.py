@@ -77,11 +77,14 @@ def _read(catalogue_stamp, example_stamp):
         if not re.fullmatch(r"[a-z0-9][a-z0-9+.-]*", key):
             raise ValueError("Invalid package name.")
         line, parts, limit = _example(tool, examples, data["fill"])
+        review = tool.get("review", {})
+        if review and line != f"desk review {review['topic']} --example":
+            raise ValueError("Check the local review for " + key)
         choices = [{**option, "name": by_id[option["id"]]["name"]} for option in tool["instead"]]
         rows[key] = {
             "id": key, "name": tool["name"], "does": tool["does"], "level": tool["level"],
             "difficulty": data["levels"][str(tool["level"])] or "Supports other tools",
-            "start": tool["start"], "jobs": tool["jobs"], "first": line, "parts": parts,
+            "start": tool["start"], "jobs": tool["jobs"], "first": line, "parts": parts, "review": review,
             "instead": choices, "limit": limit, "home": tool.get("home", ""),
             "window": key in _WINDOWS and line == _WINDOWS[key],
             "parent": "binwalk" if key == "binwalk3" else "",
@@ -118,7 +121,7 @@ def _packages():
 def _availability(row, packages):
     present = None if packages is None else row["id"] in packages
     # An example is reviewed per package. Catalogue-only entries remain informational.
-    install = "sudo apt install " + row["id"] if present is False and row["first"] else ""
+    install = "sudo apt install " + row["id"] if present is False and row["first"] and not row.get("review") else ""
     return {**row, "installed": present, "install": install}
 
 
@@ -132,6 +135,8 @@ def _snapshot():
     counts = Counter(card["command"].removeprefix("sudo ").split()[0] for card in cards.values())
 
     def count(row):
+        if row["review"]:
+            return 0
         program = row["first"].removeprefix("sudo ").partition(" ")[0] or row["id"]
         return counts[program] + (counts["photorec"] if row["id"] == "testdisk" else 0)
 
@@ -170,7 +175,9 @@ def show(name):
         raise ControlError("No tool with that name. Try desk find followed by a few words.", 1)
     result = _availability(row, _packages())
     lines = [result["name"] + ": " + result["does"], result["difficulty"]]
-    if result["installed"] is False:
+    if result["review"]:
+        lines.append("Local review in Tiger Shell. Runs without the package.")
+    elif result["installed"] is False:
         lines.append("Missing from this system.")
         if result["install"]:
             lines.append(result["install"])

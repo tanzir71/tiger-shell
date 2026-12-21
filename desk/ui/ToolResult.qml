@@ -17,7 +17,8 @@ C.AbstractButton {
     readonly property bool heading: !!modelData.heading
     readonly property bool selected: ListView.isCurrentItem
     readonly property bool tight: width < Kit.Theme.grow(510)
-    readonly property string status: heading ? "" : modelData.installed === false ? "Not installed" :
+    readonly property string status: heading ? "" : modelData.review?.topic ? (starter ? "Start here" : "Local review") :
+        modelData.installed === false ? "Not installed" :
         starter ? "Start here" : modelData.recipes ? modelData.recipes + (modelData.recipes === 1 ? " recipe" : " recipes") : ""
     height: heading ? Kit.Theme.rowHeight : Math.max(rowHeight, summary.implicitHeight + 14)
     focusPolicy: Qt.StrongFocus

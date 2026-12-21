@@ -71,7 +71,7 @@ class Entry:
         actions.append({"id": "copy", "title": "Copy command" if self.command else "Copy name"})
         if self.kind == "Recipe":
             actions = [{"id": "card", "title": "Open recipe"}]
-        if self.kind == "Tool" and self.installed is False:
+        if self.kind == "Tool" and self.installed is False and not self.command.startswith("desk review "):
             actions = [{"id": "install", "title": "Put install line in Terminal"}] if self.command else []
             actions.append({"id": "learn", "title": "Open in Toolbox"})
         return {"id": self.id, "kind": self.kind, "title": self.title, "text": self.text,
@@ -144,7 +144,7 @@ def _catalogue():
     topics = {job["id"]: job["title"] + " " + job["question"] for job in jobs}
     for key, tool in tools.items():
         available = _availability(tool, packages)
-        missing = available["installed"] is False
+        missing = available["installed"] is False and not tool.get("review")
         line = available["install"] if missing else tool["first"]
         words = " ".join(topics.get(j, "") for j in tool["jobs"])
         yield Entry("tool:" + key, "Tool", tool["name"], tool["does"], "terminal", words, line,

@@ -49,6 +49,17 @@ function catalogue({ tools, jobs, fill, levels, stopWords = [], asks = [] }, exa
 
   function details(tool, code) {
     const panel = node("div", "", "detail");
+    if (code && tool.review) {
+      const [, purpose, limit, words] = examples[tool.id];
+      panel.append(node("h3", "Local review in Tiger Shell"), node("p", purpose));
+      const parts = document.createElement("dl");
+      for (const [token, explanation] of Object.entries(words)) {
+        const pair = document.createElement("div");
+        pair.append(node("dt", token), node("dd", explanation));
+        parts.append(pair);
+      }
+      panel.append(parts, node("p", limit));
+    }
     const choices = tool.instead.filter((other) => byId.has(other.id));
     if (choices.length) {
       panel.append(node("h3", "Other tools for this job"));

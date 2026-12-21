@@ -153,7 +153,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-04 The X-ray panel | Built | Choose Show the command in Files or drop a file on X-ray. The panel remembers it for that window, explains changes and keeps the command in view after you copy it. |
 | M10-05 One widget theme for every program's windows | Built | Files, Terminal and Kate now share the desk’s buttons, menus and lists across all four themes. Kate opens a blank document and uses the desk’s colours for code. |
 | M10-06 What Files, Plasma and other programs ask | Built | Files asks before permanent deletion and launching scripts. A short crash notice offers to reopen supported apps. |
-| M10-07 Commands for every tool | Paused | Verified 47 of 94 examples and 5 of 15 job starters. Five new local examples have per-tool explanations in tool-examples.json. F1 and F2 remain open because the full set requires runnable instructions for offensive reconnaissance, credential attacks and exploitation. |
+| M10-07 Commands for every tool | Building now | Reviewed 57 of 94 starting lines, including offline checks with local evidence. |
 | M10-08 Find a tool | Paused | Shared stop words and 12 local questions verified in the launcher and on the website. Groups, filters, keyboard navigation, menu and empty results are built. Seven desktop comparisons, no harness warnings. F3 and the full search examples require directed offensive discovery or credential guidance. Leave the other comparisons open for the detail and responsive work. The menu still lacks dock pinning. |
 | M10-09 The tool's own column | Paused | Real Konsole kept the half-typed line in F24. Checked the file picker, install states, collapsed and expanded parts, and second-use feedback. Layout trials used local recovery examples. R7.5, R7.11, R7.12 and R24.11 still depend on the unavailable offensive examples. |
 | M10-10 Learn, and what you know | Built | Learn remembers the tools you know, suggests what to try next and carries progress in your loadout. |
@@ -242,7 +242,7 @@ Offline investigations, local alarms, notes and screenshot privacy.
 - **X-ray inside every real menu** (L09). Today it opens beside the menu. Inside it means changing other people's apps.
 - **Browse the desk from the phone** (L10). Today files are sent. Looking through folders needs a secure file service on the desk.
 
-## Phone app: 23 of 28 built
+## Phone app: 27 of 28 built
 
 ### A1 Pairing (5 of 5)
 
@@ -309,17 +309,17 @@ Nothing was tested on the way here. All of it happens now.
 | A6-03 Large files and lost connections | Tested | Tested 2 GiB TLS streaming SHA-256, 200/200 photo batch on Android 9 and 16, mid-transfer drop cleanup and ENOSPC full-disk cleanup |
 | A6-04 Permissions and privacy | Tested | Tested refused/granted permission cycling with 0 crashes, private storage audit, 0 external app-UID sockets and -tcpdump captures on Android 9 and Android 16 |
 
-### A7 Refine (0 of 5)
+### A7 Refine (4 of 5)
 
 The states the first pictures did not show, and a file that installs.
 
 | Item | State | Note |
 |---|---|---|
-| A7-01 Finding and pairing, in the desk's words | Planned |  |
-| A7-02 When the link is not all there | Planned |  |
-| A7-03 What the phone must allow | Planned |  |
-| A7-04 Sending, speaking, and Padma | Planned |  |
-| A7-05 An app that installs | Planned |  |
+| A7-01 Finding and pairing, in the desk's words | Built | Finding and pairing screens now match the desk's wording, 30-second help, 8-character code and mismatch warning |
+| A7-02 When the link is not all there | Built | Out-of-reach, Bluetooth-only file cost and locked-desk states now keep the last tab and explain what waits |
+| A7-03 What the phone must allow | Built | Permission pre-prompts, settings guidance and manufacturer battery recovery banner are in place |
+| A7-04 Sending, speaking, and Padma | Built | File transfer states, Hold-to-talk nothing-heard recovery and Padma light theme match the reference screens |
+| A7-05 An app that installs | Paused | Waiting for the owner's key |
 
 ### Later, phone app
 

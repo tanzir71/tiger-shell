@@ -31,7 +31,8 @@ Rectangle {
     property bool previouslyMissing: false
     property string milestone: ""
     property int ticket: 0
-    readonly property bool missing: tool?.installed === false
+    readonly property bool localReview: !!tool?.review?.topic
+    readonly property bool missing: tool?.installed === false && !localReview
     readonly property bool installing: !!tool?.install
     readonly property bool unavailable: installing && offline
     readonly property bool windowApp: !!tool?.window && !missing
@@ -230,7 +231,7 @@ Rectangle {
                 }
                 Level { value: root.comparing ? 0 : root.tool?.level || 0 }
             }
-            Hint { text: root.comparing ? "They do the same job." : root.tool?.does || ""; Layout.topMargin: -6 }
+            Hint { text: root.comparing ? "They do the same job." : root.localReview ? root.tool.parts[2][1] : root.tool?.does || ""; Layout.topMargin: -6 }
             RowLayout {
                 visible: !!root.milestone
                 Layout.fillWidth: true
@@ -336,6 +337,10 @@ Rectangle {
                     text: root.offline ? "Not on this stick, and there is no internet." :
                           root.temporary ? "You started in Leave no trace. It will be gone when you shut down." : "Not on this stick"
                 }
+            }
+            Hint {
+                visible: root.normal && root.localReview && !root.received
+                text: "Local review in Tiger Shell. Works without " + (root.tool?.name || "the package") + "."
             }
             Hint {
                 visible: root.normal && !root.tool?.first

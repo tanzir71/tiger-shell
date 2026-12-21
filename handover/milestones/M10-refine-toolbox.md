@@ -95,6 +95,8 @@ The words belong to those programs. Ours are the shape (M10-05), which of them a
 Also keep these from ever showing: Plasma's Welcome Centre, Discover's update notice, KDE's feedback question, the browser's "make me the default".
 
 ### M10-07 Commands for every tool
+**Owner revision, 21 December.** Apply the defensive scope to M10-07 through M10-09. All 94 starting lines must run or accept local evidence. For the 47 remaining packages provide an explicitly labelled Tiger Shell review, with a built-in example and an equivalent review of the person's own files. These reviews work independently of the named package. Use local projects for the five web matches and the consent example. Preserve real package installation states using the ordinary utilities. This replaces the earlier requirements below for unchanged operational examples.
+
 Features: F1, F2. Files: `docs/data/tool-examples.json`, `areas/tools.py`.
 
 **The largest gap in the desk.** `tools.json` has a first line for 94 tools. The desk shows one only if `tool-examples.json` has reviewed it, and that file holds 42 harmless utilities. So nmap, ffuf, Burp Suite, sqlmap, hashcat and 47 more say they have "a description and comparison only", while the website shows their line. The owner's rule is that nothing needed is taken away: a beginner becomes advanced by seeing the real command, explained.
