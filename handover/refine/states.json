@@ -16501,10 +16501,10 @@
    "have": "See the optional brief",
    "where": "Learn",
    "prove": "Change a file, remove it and substitute a link. Refuse to place a line or check a finding until the original is restored. Leave other files alone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "test_restore_only_lesson_copy rejected missing, edited, symlinked and hard-linked samples for preview, Put and grading. Restore left the other file untouched. An altered installed original was refused.",
    "by": "codex",
-   "at": "2026-12-21T09:54Z"
+   "at": "2026-12-21T09:55Z"
   },
   {
    "id": "F60",
