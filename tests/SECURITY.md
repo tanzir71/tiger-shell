@@ -26,7 +26,9 @@ windows, then lists who listens and every file of the person's that others could
 ## 1. Who can call the service, and `Type`, `Put` and `Set`
 
 The service is on the session bus only, with no port and no D-Bus activation. Every program of the signed-in
-person can call all twelve methods; other accounts cannot reach a session bus. No method checks its caller.
+person can call all twelve methods. See the contract for the window titles returned by State. Act checks
+the current bus name owner for focus updates, speech and notice answers. A name alone does not establish
+which executable holds it.
 
 - **`Type`** refuses empty text, a locked screen and no window in front, and in a terminal anything that is
   not one plain line. It presses only paste, never Enter, and puts the old clipboard back.
@@ -41,11 +43,11 @@ person can call all twelve methods; other accounts cannot reach a session bus. N
 | `Put` let through marks that reorder text (U+202E, U+2066 to U+2069 and others), so a line could show one command and hold another, and had no length limit | Fixed: refused, with lines over 4096 characters, by `Put` and by `Type` into terminals. Bangla's joiners stay allowed (`terminal.py`, `typing.py`, tests in `test_session.py`) |
 | If another program took the desk's bus name first, the service exited quietly with success, so systemd never tried again and that program received every desk request, voice recording and phone message | Fixed: it logs an error and fails, and systemd retries every 5 seconds (`service_main.py`) |
 | Admin commands ran whatever `pkexec` came first on the service's path, which a program can change with `systemctl --user set-environment` | Fixed: `/usr/bin/pkexec` (`controls.py`, `theme.py`) |
-| Any caller could claim to be the front window, which switched off the terminal check | Fixed after the review: only the connection holding `org.kde.KWin` may report it (`service.py`, `_front_gate`). In a session, a forged report from another connection was refused and the real front window stayed |
-| Any client can answer a notice, such as Connect on the different-router warning | #34 |
-| `Put` replaces a line the person is half-way through typing | #34, a decision |
-| Typed and dictated words stay in Klipper's history | #34 |
-| The contract doesn't say that every program of the person can call every method | #34 |
+| Any caller could claim to be the front window, which switched off the terminal check | Only the connection holding `org.kde.KWin` may report it (`service.py`, `_caller_gate`). In a session, a report from another connection was refused and the real front window stayed |
+| Any client could answer a notice | F48. On a private bus only the UI received Notice. Another subscriber, a direct area callback, a repeated answer and former owners were refused. UI and notification service each answered once. See `test_notices.py`. |
+| `Put` replaced a line the person was typing | F24. A half-typed line and cursor stayed intact in Konsole. |
+| Typed and dictated words stayed in Klipper's history | F44. The clipboard carries a secret hint. The Klipper checks across six editors found no dictated text in history. |
+| Session access and title visibility were undocumented | F48. See the session bus section of `02-CONTRACTS.md`. |
 
 ## 2. Admin helpers
 

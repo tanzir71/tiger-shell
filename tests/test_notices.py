@@ -1,28 +1,102 @@
 """Notice actions use only disposable doubles, never hardware or user data."""
 import asyncio
 import json
+import subprocess
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
 import pytest
+from dbus_fast import Message, MessageType
+from dbus_fast.aio import MessageBus
 
 from tigershell.areas import arrivals, networks, phone, power, stick
+from tigershell.cli import BUS, INTERFACE, OBJECT
 from tigershell.controls import ControlError
 from tigershell.run import Result
 from tigershell.service import Desk
 
 
-def test_capture_preview_is_only_in_plasma(monkeypatch):
+def test_capture_preview_is_only_in_plasma():
     async def check():
         desk = Desk(Mock())
-        published = Mock()
-        monkeypatch.setattr(desk, "Notice", published)
         desk.notifications = Mock(call_notify=AsyncMock(return_value=3))
         await desk.notice("capture", "2 words copied", "Private words")
         assert desk.notifications.call_notify.await_args.args[4] == "Private words"
-        assert json.loads(published.call_args.args[0])["text"] == ""
+        sent = desk.bus.send.call_args.args[0]
+        assert sent.destination == BUS + ".UI"
+        assert json.loads(sent.body[0])["text"] == ""
         await desk.close()
     asyncio.run(check())
+
+
+def test_only_current_owners_receive_or_answer_on_private_bus(monkeypatch):
+    monkeypatch.delenv("TIGER_STATES", raising=False)
+
+    async def check(address):
+        clients = [await MessageBus(bus_address=address).connect() for _ in range(4)]
+        service, ui, plasma, other = clients
+        desk = Desk(service)
+        desk.areas.call = AsyncMock(return_value={"ok": True})
+        desk.notifications = Mock(call_notify=AsyncMock(return_value=3))
+        service.export(OBJECT, desk)
+        await service.request_name(BUS)
+        await ui.request_name(BUS + ".UI")
+        await plasma.request_name("org.freedesktop.Notifications")
+        received = []
+
+        def listener(client):
+            def receive(message):
+                if message.member == "Notice":
+                    received.append((client, json.loads(message.body[0])["id"]))
+            return receive
+
+        for client in (ui, plasma, other):
+            client.add_message_handler(listener(client))
+            match = await client.call(Message(destination="org.freedesktop.DBus", path="/org/freedesktop/DBus",
+                                              interface="org.freedesktop.DBus", member="AddMatch", signature="s",
+                                              body=[f"type='signal',interface='{INTERFACE}',member='Notice'"]))
+            assert match.message_type == MessageType.METHOD_RETURN
+
+        async def answer(client, key, area="notice", action=None):
+            data = json.dumps({"action": "skip", "id": key})
+            return await client.call(Message(destination=BUS, path=OBJECT, interface=INTERFACE, member="Act",
+                                             signature="sss", body=[area, action or key, data]))
+
+        async def issue():
+            return await desk.notice("networks", "Compare", "Check", [{"id": "skip", "title": "Skip"}])
+
+        try:
+            first = await issue()
+            assert (await answer(other, first)).error_name == BUS + ".Error.Failed"
+            assert (await answer(other, first, "networks", "notice")).message_type == MessageType.ERROR
+            desk.areas.call.assert_not_awaited()
+            assert (await answer(ui, first)).message_type == MessageType.METHOD_RETURN
+            assert (await answer(plasma, first)).message_type == MessageType.ERROR
+            assert received == [(ui, first)]
+            desk.areas.call.assert_awaited_once_with("networks", "notice", {"id": first, "action": "skip"})
+            await ui.release_name(BUS + ".UI")
+            second = await issue()
+            assert (await answer(ui, second)).message_type == MessageType.ERROR
+            assert (await answer(plasma, second)).message_type == MessageType.METHOD_RETURN
+            await plasma.release_name("org.freedesktop.Notifications")
+            third = await issue()
+            assert (await answer(plasma, third)).message_type == MessageType.ERROR
+            assert (await answer(other, third)).message_type == MessageType.ERROR
+            assert received == [(ui, first)]
+            assert desk.areas.call.await_count == 2
+        finally:
+            await desk.close()
+            for client in clients:
+                client.disconnect()
+
+    with subprocess.Popen(["dbus-daemon", "--session", "--nofork", "--print-address=1"],
+                          stdout=subprocess.PIPE, text=True) as daemon:
+        try:
+            address = daemon.stdout.readline().strip()
+            assert address
+            asyncio.run(asyncio.wait_for(check(address), 10))
+        finally:
+            daemon.terminate()
 
 
 def test_replace_retires_previous_actions_and_close_forgets_id():

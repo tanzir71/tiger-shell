@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T03:14Z",
+ "updated": "2026-12-21T03:16Z",
  "milestones": [
   {
    "id": "M0",
@@ -1549,11 +1549,11 @@
      "summary": "Only the desk can answer the desk's notices.",
      "effort": "S",
      "feature": [],
-     "status": "todo",
+     "status": "doing",
      "note": "",
-     "started": "",
+     "started": "2026-12-21T03:16Z",
      "finished": "",
-     "by": ""
+     "by": "codex"
     },
     {
      "id": "M12-17",

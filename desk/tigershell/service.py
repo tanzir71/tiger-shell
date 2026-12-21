@@ -4,11 +4,11 @@ import json
 import logging
 from uuid import uuid4
 
-from dbus_fast import DBusError, Message, MessageType, Variant
+from dbus_fast import DBusError, Message, MessageFlag, MessageType, Variant
 from dbus_fast.service import ServiceInterface, method, signal
 
 from .areas import Areas
-from .cli import BUS, INTERFACE, WINDOWS, Request, describe, encode, local, parse
+from .cli import BUS, INTERFACE, OBJECT, WINDOWS, Request, describe, encode, local, parse
 from .controls import ControlError, Controls
 from .run import Result
 from .states import from_environment, merge
@@ -18,6 +18,12 @@ log = logging.getLogger(__name__)
 _ERRORS = {1: "Failed", 2: "Usage", 3: "Admin", 4: "Unavailable"}
 _NOTIFICATIONS = "org.freedesktop.Notifications"
 _DBUS = "org.freedesktop.DBus"
+_UI = BUS + ".UI"
+_CALLERS = {
+    "front": (("org.kde.KWin",), "Only the window manager reports the window in front."),
+    "speech": ((_UI,), "Use the SayDraft indicator."),
+    "notice": ((_UI, _NOTIFICATIONS), "Use the buttons on the notification."),
+}
 
 
 def _error(error):
@@ -39,45 +45,45 @@ class Desk(ServiceInterface):
         self.notice_tags = {}
         self.notice_lock = asyncio.Lock()
         self.pending = set()
-        self.kwin = None
         self.states = from_environment()
         if self.states:
             log.warning("Answering from %s where it has an answer (TIGER_STATES, tests only)", self.states.place)
-        bus.add_message_handler(self._front_gate)
+        bus.add_message_handler(self._caller_gate)
 
-    def _front_gate(self, message):
-        """Only KWin reports focus. Only the desk UI can request a finished transcript."""
-        if (message.message_type != MessageType.METHOD_CALL or message.interface != INTERFACE
-                or message.member != "Act" or message.signature != "sss" or message.body[0] not in ("front", "speech")):
+    def _caller_gate(self, message):
+        """dbus-fast exposes the unique sender here, before method dispatch."""
+        if (message.message_type != MessageType.METHOD_CALL or message.path != OBJECT
+                or message.interface != INTERFACE or message.member != "Act"
+                or message.signature != "sss" or message.body[0] not in _CALLERS):
             return None
-        task = self.loop.create_task(self._front(message))
+        task = self.loop.create_task(self._checked_act(message))
         self.pending.add(task)
         task.add_done_callback(self.pending.discard)
         return True
 
-    async def _front(self, message):
-        speech = message.body[0] == "speech"
-        expected = self.kwin
-        if speech or message.sender != expected:
-            # A restarted process has a new unique name.
-            owner = await self.bus.call(Message(destination=_DBUS, path="/org/freedesktop/DBus", interface=_DBUS,
-                                                member="GetNameOwner", signature="s",
-                                                body=[BUS + ".UI" if speech else "org.kde.KWin"]))
-            expected = owner.body[0] if owner.message_type == MessageType.METHOD_RETURN else None
-            if not speech:
-                self.kwin = expected
+    async def _checked_act(self, message):
+        names, refusal = _CALLERS[message.body[0]]
         try:
-            if speech and message.sender != expected:
-                raise _error(ControlError("Use the SayDraft indicator.", 1))
-            if message.sender != expected:
-                raise _error(ControlError("Only the window manager reports the window in front.", 1))
+            # Resolve each time. A process can give up a name and stay connected.
+            for name in names:
+                owner = await self.bus.call(Message(destination=_DBUS, path="/org/freedesktop/DBus",
+                                                    interface=_DBUS, member="GetNameOwner",
+                                                    signature="s", body=[name]))
+                if (message.sender and owner.message_type == MessageType.METHOD_RETURN
+                        and owner.body == [message.sender]):
+                    break
+            else:
+                raise _error(ControlError(refusal, 1))
             reply = Message.new_method_return(message, "s", [await self._reply("Act", *message.body)])
         except DBusError as error:
             reply = error._as_message(message)
+        except Exception:
+            log.exception("Could not check the caller")
+            reply = Message.new_error(message, BUS + ".Error.Failed", refusal)
         self.bus.send(reply)
 
     async def close(self):
-        self.bus.remove_message_handler(self._front_gate)
+        self.bus.remove_message_handler(self._caller_gate)
         await self.typing.close()
         await self.areas.close()
         for task in self.pending:
@@ -194,6 +200,9 @@ class Desk(ServiceInterface):
                 raise ControlError("That notification action is no longer available.")
             self._discard(action)
             return await self.areas.call(record[0], "notice", {"id": action, "action": choice})
+        if action == "notice":
+            # The area callback is internal. Only the single-use path above may invoke it.
+            raise ControlError("Use the buttons on the notification.", 1)
         return await self.areas.call(area, action, params)
 
     async def _reply(self, member, *args):
@@ -247,6 +256,8 @@ class Desk(ServiceInterface):
 
     @method()
     async def Act(self, area: "s", action: "s", args: "s") -> "s":
+        if area in _CALLERS:  # Never fall through if a call missed the sender check.
+            raise _error(ControlError(_CALLERS[area][1], 1))
         return await self._reply("Act", area, action, args)
 
     @method()
@@ -259,7 +270,8 @@ class Desk(ServiceInterface):
 
     @signal()
     def Notice(self, payload) -> "s":
-        return payload
+        # Keep the public signal in introspection. Calling the decorator would broadcast.
+        raise RuntimeError("Notice requires a destination")
 
     @signal()
     def ShowWindow(self, window) -> "s":
@@ -334,7 +346,10 @@ class Desk(ServiceInterface):
                 self._discard(next(iter(self.notice_actions)))
             self.notice_actions[key] = (area, {button["id"] for button in buttons})
         # Recognized words and screenshot URLs belong only in Plasma's notification.
-        self.Notice(encode(dict(id=key, area=area, title=title, text="" if area == "capture" else text, actions=buttons)))
+        payload = encode(dict(id=key, area=area, title=title, text="" if area == "capture" else text, actions=buttons))
+        self.bus.send(Message(message_type=MessageType.SIGNAL, destination=_UI, path=OBJECT,
+                              interface=INTERFACE, member="Notice", signature="s", body=[payload],
+                              flags=MessageFlag.NO_AUTOSTART))
         try:
             async with asyncio.timeout(5):
                 if self.notifications is None:

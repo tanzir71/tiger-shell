@@ -40,9 +40,15 @@ class DeskBus(QObject):
         self._default = json.loads((paths.THEMES / "out/monsoon/theme.json").read_text(encoding="utf-8"))
         self._appearance = {}
         self._reload()
-        for signal, slot in (("Changed", "_changed"), ("Notice", "_notice"), ("ShowWindow", "_show")):
+        for signal, slot in (("Changed", "_changed"), ("ShowWindow", "_show")):
             if not self._subscribe((BUS, OBJECT, INTERFACE), signal, f"{slot}(QString)"):
                 raise OSError(f"Could not subscribe to {signal}. Check the Plasma session bus.")
+
+    def register_window_host(self):
+        if not self._subscribe((BUS, OBJECT, INTERFACE), "Notice", "_notice(QString)"):
+            raise OSError("Could not subscribe to desk notices.")
+        if not self.connection.registerService(BUS + ".UI"):
+            raise OSError("Could not own the desk window name. Check for another window host.")
 
     def _subscribe(self, source, signal, slot):
         signature = SLOT(slot)

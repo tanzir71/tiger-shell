@@ -58,8 +58,7 @@ def start(view="main.qml"):
     states = from_environment()
     bus = StatesBus(states, app) if states else DeskBus(app)
     if not states and view == "main.qml":
-        from .cli import BUS
-        bus.connection.registerService(BUS + ".UI")
+        bus.register_window_host()
     engine.rootContext().setContextProperty("desk", bus)
     storage = StickStorage(app)
     engine.rootContext().setContextProperty("stickStorage", storage)
