@@ -17606,10 +17606,10 @@
    "have": "Phone link and per-device permissions",
    "where": "Phone settings, desktop service and KDE Connect share plugin",
    "prove": "Check the Dolphin copy, nested lists, on-demand reads, offsets, changed files, links and collisions. Keep unrelated files private.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "A temporary folder and recording peer verified duplicate names, nested lists, a 48000-byte two-chunk copy and its SHA-256, wrong offsets, changed contents, symbolic and hard links and no bytes on list.",
    "by": "codex",
-   "at": "2026-12-21T12:34Z"
+   "at": "2026-12-21T12:35Z"
   },
   {
    "id": "F75",
