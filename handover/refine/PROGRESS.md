@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**434 of 569 finished.** 113 to do, 22 built, not checked, 377 checked, 57 left out.
+**435 of 569 finished.** 113 to do, 21 built, not checked, 378 checked, 57 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-04 The private start modes keep their word | 5 of 5 | - | - |
 | M12-05 Watch | 7 of 7 | - | - |
 | M12-06 Connections | 6 of 6 | - | - |
-| M12-07 Capture | 11 of 12 | R13.12 | - |
+| M12-07 Capture | 12 of 12 | - | - |
 | M12-08 Speaking | 0 of 13 | - | R13.13-24, F44 |
 | M12-09 Look and Loadouts | 0 of 13 | - | R14.1-13 |
 | M12-10 Welcome | 0 of 10 | - | R15.1-10 |
@@ -126,6 +126,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R13.8 Read text** (2026-12-21, codex): Same count, two lines of quoted text, icon and Open in Slate. One sample on a button letter differs with software font edges. Separately copied text from Konsole with local Tesseract.
 - **R13.9 No words there** (2026-12-21, codex): Amber letters, no words, two lines and Try again align. The button centre lands on a different antialiased letter edge. Empty OCR left the clipboard alone in tests.
 - **R13.10 Stopped early** (2026-12-21, codex): Same camera, one-line explanation and height. Verified Escape during the countdown. Spectacle cancellation without a known key reports no file instead.
+- **R13.12 Padma** (2026-12-21, codex): All four colour points, camera, two actions and the light background match the compact notice fixture. The bar stayed black in Padma. A live picture also offers the preview and bin action shown in R13.7.
 - **R12.8 Everything in place** (2026-12-21, codex): All four Wi-Fi and four Bluetooth rows, state lines, switches, Compare and shield align. All 16 colour points agree. Software text and lower rows differ by a pixel.
 - **R12.9 First time** (2026-12-21, codex): Same first-use count, three links, headings and footer. One pixel of row rounding. Clicked all three in Plasma with test providers and saw Wi-Fi, Pair a phone and Add with Bluetooth.
 - **R12.10 Comparing the two routers** (2026-12-21, codex): Same masks, lock and signal columns, warning, primary Leave it and red Join anyway. Two samples land on differently antialiased button letters one pixel lower. Pointing at a router showed all six pairs.
@@ -159,4 +160,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R10.16 Files is switched off** (2026-12-20, codex): Files off fixture has the same folder, two lines and single accent Turn it on. Both sampled colours agree and the software text and corners vary slightly.
 - **R10.19 Nothing here** (2026-12-20, codex): Same folder, empty message, tab row and drop target in the small pane. Both colour points agree, with a pixel of software text rounding.
 - **R10.2 Files** (2026-12-20, codex): Double-clicked Download on a simulated phone and selected the PDF. Same six visible rows, folder counts, sizes, dates, actions and drop strip. Fixture total is six and the live clock and software edges differ.
-- **R10.22 Away** (2026-12-20, codex): Offline fixture matches Away since 16:10, dimmed picture, six disabled switches and disabled Ring it. Live clock, software edges and the neighbouring tab in the panel crop differ.
