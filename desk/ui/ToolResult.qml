@@ -23,8 +23,9 @@ C.AbstractButton {
     height: heading ? Kit.Theme.rowHeight : Math.max(rowHeight, summary.implicitHeight + 14)
     focusPolicy: Qt.StrongFocus
     hoverEnabled: true
+    readonly property string description: modelData.review?.topic ? modelData.parts[2][1] : modelData.does || ""
     Accessible.name: heading ? modelData.heading + " " + modelData.count + (expanded ? " expanded" : " collapsed") :
-        [modelData.name, modelData.does, modelData.difficulty, status].join(". ")
+        [modelData.name, description, modelData.difficulty, status].join(". ")
     background: Rectangle {
         radius: 10
         color: row.selected && !row.heading ? Kit.Theme.accentSoft :
@@ -105,7 +106,7 @@ C.AbstractButton {
             spacing: 2
             Words {
                 Layout.fillWidth: true
-                text: row.modelData.does || ""
+                text: row.description
                 maximumLineCount: 2
                 wrapMode: Text.Wrap
             }

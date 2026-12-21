@@ -166,6 +166,17 @@ def test_later_links_and_catalogue(browser, site):
     page.close()
 
 
+def test_tool_questions(browser, site):
+    page = browser.new_page()
+    page.goto(site + "toolbox/", wait_until="networkidle")
+    catalogue = data("tools")
+    names = {tool["id"]: tool["name"] for tool in catalogue["tools"]}
+    for question in catalogue["asks"]:
+        page.fill("#query", question["say"].replace("'", "’") + "?")
+        assert page.locator(".tool button strong").all_text_contents() == [names[k] for k in question["tools"]]
+    page.close()
+
+
 @pytest.mark.parametrize("desktop,phone,signed", [
     (False, False, False), (True, False, True), (False, True, True), (True, True, True),
     (False, True, False), (True, True, None), (True, True, "false"),

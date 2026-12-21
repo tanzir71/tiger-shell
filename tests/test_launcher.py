@@ -35,6 +35,15 @@ def test_intents_and_spellings(index):
     assert index.near("firmwear")["word"] == "firmware"
 
 
+def test_catalogue_questions(index):
+    rows, jobs, _, questions = tools.catalogue_data()
+    for job in jobs:
+        assert sum(any(job["id"] in rows[k]["jobs"] for k in q["tools"]) for q in questions) >= 2
+    for q in questions:
+        result = index.search(q["say"].replace("'", "’") + "?", mine=False)
+        assert [r["id"][5:] for r in result if r["id"].startswith("tool:")][:len(q["tools"])] == q["tools"], q
+
+
 def test_prefixes_and_personal_lines(index):
     assert index.search("list open ports")[0]["preview"]["command"] == "ss -l"
     for query, kind in (("> ls -a", "Command"), ("? files", "Cheat-sheet"), ("= 1/2", "Sum"),

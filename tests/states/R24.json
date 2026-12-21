@@ -13,7 +13,7 @@
   }
  },
  "R24.1": {"open": "toolbox.browse('web', false)", "click": ["On this stick"]},
- "R24.2": {"size": [1180, 600], "open": "toolbox.example('bust')"},
+ "R24.2": {"size": [1180, 600], "open": "toolbox.example('buster')"},
  "R24.3": {"size": [1180, 560], "open": "toolbox.browse('', true)", "click": ["You know 14 tools"], "answers": {"State tools": {"from": "desk", "change": {"progress": {
       "foremost": {"asked": "2026-12-03", "last": "2026-12-20", "used": 2},
       "libimage-exiftool-perl": {"asked": "2026-12-03", "last": "2026-12-19", "used": 3},

@@ -353,7 +353,7 @@ Kit.Window {
         onChosen: action => {
             if (!root.selected) return
             if (action === "put" || action === "open") root.putCurrent()
-            else if (action === "copy") desk.copy(root.selected.install || root.selected.first)
+            else if (action === "copy") desk.copy(detail.line)
             else if (action === "learn") root.choose(results.currentIndex, true)
             else if (action === "pin") {
                 const id = root.selected.id
@@ -404,6 +404,11 @@ Kit.Window {
             else if (query.text) root.browse(root.job, false)
             else root.hide()
         }
+    }
+    Quick.Shortcut {
+        sequence: "Ctrl+C"
+        enabled: root.visible && results.activeFocus && !!root.selected && detail.ready && !detail.windowApp
+        onActivated: desk.copy(detail.line)
     }
     Quick.Shortcut {
         sequence: "Ctrl+F"

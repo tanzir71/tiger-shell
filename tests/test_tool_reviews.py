@@ -7,6 +7,37 @@ from tigershell import cli, reviews
 from tigershell.areas import tools
 
 
+def test_pin_and_open_tool(tmp_path, monkeypatch):
+    import asyncio
+    from unittest.mock import Mock
+    from tigershell.areas import setup
+    from tigershell.controls import ControlError
+
+    pins = ["applications:other.desktop"]
+
+    async def dock(new=None, tool="", keep=False):
+        if tool and keep and tool not in pins:
+            pins.append(tool)
+        elif tool and not keep:
+            pins.remove(tool)
+        return pins
+
+    host = Mock()
+    monkeypatch.setattr(setup, "_dock_pins", dock)
+    monkeypatch.setattr(tools, "_host", host)
+    monkeypatch.setattr(setup.paths, "STATE", tmp_path / "tigershell")
+    with pytest.raises(ControlError):
+        asyncio.run(tools.act("pin", {"name": "../oops", "keep": True}))
+    for _ in range(2):
+        assert asyncio.run(tools.act("pin", {"name": "ffuf", "keep": True}))["pinned"] == ["ffuf"]
+    entry, = (tmp_path / "applications").glob("*.desktop")
+    assert "Exec=desk app tool-ffuf\n" in entry.read_text()
+    assert asyncio.run(tools.act("visit", {"name": "ffuf"}))["ok"]
+    host.ShowWindow.assert_called_once_with("tool:ffuf")
+    assert asyncio.run(tools.act("pin", {"name": "ffuf", "keep": False}))["pinned"] == []
+    assert not entry.exists() and pins == ["applications:other.desktop"]
+
+
 def test_each_job_and_line():
     rows, jobs = tools.catalogue()
     lines = [row for row in rows.values() if row["first"]]

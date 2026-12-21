@@ -100,7 +100,8 @@ function catalogue({ tools, jobs, fill, levels, stopWords = [], asks = [] }, exa
     label.append(node("strong", tool.name));
     if (levels[tool.level]) label.append(" ", node("small", levels[tool.level]));
     if (start) label.append(" ", node("small", "Start here", "start"));
-    label.append(node("span", tool.does, "description"));
+    const review = tool.review && examples[tool.id]?.[3]?.[tool.review.topic];
+    label.append(node("span", review || tool.does, "description"));
     button.append(label);
     let code, panel;
     if (tool.first && examples[tool.id]?.[0] === tool.first) {
