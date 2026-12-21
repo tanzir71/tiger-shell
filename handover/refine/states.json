@@ -10292,13 +10292,16 @@
    "title": "What grows and what does not",
    "sheet": "Small screens and large text: The rules",
    "note": "These replace “multiply everything”. They keep the desk recognisable.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The reference is a rules table. Compared the running 1280 by 720 Toolbox at 150%, with a 38 pixel bar, Menu, partial next row and fixed actions. Measured title 28, icon 20, popup 502 and folding below 1240 in Qt. Four large-text Toolbox states passed.",
    "by": "codex",
    "at": "2026-12-21T03:39Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T03:39Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R20/R20.1.jpg",
    "picture": "handover/design/refine/R20/R20.1.jpg",
    "numbers": "handover/design/refine/R20-small-screens.txt",
    "size": [

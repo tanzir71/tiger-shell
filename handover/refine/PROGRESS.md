@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**514 of 569 finished.** 33 to do, 22 built, not checked, 450 checked, 64 left out.
+**515 of 569 finished.** 33 to do, 21 built, not checked, 451 checked, 64 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-15 Signing in and the lock screen | 10 of 10 | - | - |
 | M12-16 The service and its notices | 1 of 1 | - | - |
 | M12-17 The website says what waits | 3 of 3 | - | - |
-| M12-18 Small screens, and the last look | 0 of 1 | R20.1 | - |
+| M12-18 Small screens, and the last look | 1 of 1 | - | - |
 | M12-19 The Shelf | 0 of 1 | - | F52 |
 
 ## Left out, and why
@@ -127,6 +127,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R20.1 What grows and what does not** (2026-12-21, codex): The reference is a rules table. Compared the running 1280 by 720 Toolbox at 150%, with a 38 pixel bar, Menu, partial next row and fixed actions. Measured title 28, icon 20, popup 502 and folding below 1240 in Qt. Four large-text Toolbox states passed.
 - **F49 The site says what waits** (2026-12-21, codex): Opened the homepage, followed the Later links and checked all 18 marks against the brief. Ingle e6ca78d has manual Quiet and clears a single profile. Both missing workspace features have their own roadmap explanation.
 - **F50 The download page is honest about the phone app** (2026-12-21, codex): At 320 px, false, missing and string signed flags gave Being signed. Not installable yet and no link. Only signed true and available true showed the APK. Checked the current file in a browser too.
 - **F51 One number of tools** (2026-12-21, codex): Counted the 396 entries in data/tools.json once each. The landing page and Everything in Toolbox agree and explain the count. The offline desk indexes the same IDs. All 11 website tests passed.
@@ -166,4 +167,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F45 A copy onto a second stick that starts by itself** (2026-12-21, codex): Kali 7.2.15 QEMU TCG. Set up and seeded 572 MiB locked space. Six unsafe requests refused. Cloned from 660 to 738 MiB removable USB with partition 3 extended to 650 MiB. SeaBIOS and GRUB booted the copy alone with no supplied kernel. Original passphrase opened ext4, marker and /persistence.conf intact. Small QA image, no UEFI or physical stick.
 - **R15.1 Language and keyboard** (2026-12-21, codex): Both language rows, checked options, key caps and live sample match. Typed কি, বাংলা and English through Fcitx in KWin. Footer dots added per brief throughout, native frame edges and text rasterisation vary.
 - **R15.2 Choose a theme** (2026-12-21, codex): Monsoon, Padma, Jonaki and Neel in the same 2 by 2 grid with matching three dots, check and navigation. Press changed the live desk. Footer dots per brief, KWin shadow differs.
-- **R15.3 Save your work: not set up yet** (2026-12-21, codex): Same two-line hint, model, free amount, fill and passphrase reminder using example stick data. Set it up opened This stick. Native KWin edges and required footer dots differ.
