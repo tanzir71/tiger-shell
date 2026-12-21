@@ -15965,10 +15965,10 @@
    "have": "\"Each field needs a visible label\"",
    "where": "web-apps.yaml",
    "prove": "the same as step 2, offline",
-   "status": "todo",
-   "said": "",
-   "by": "",
-   "at": ""
+   "status": "skip",
+   "said": "Owner chose defensive exercises. Reviewed open findings in a saved report with cut.",
+   "by": "codex",
+   "at": "2026-12-21T09:40Z"
   },
   {
    "id": "F22",
