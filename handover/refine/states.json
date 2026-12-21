@@ -6899,10 +6899,10 @@
    "title": "Recording",
    "sheet": "Capture and speaking: While it records, and after",
    "note": "The same strip as dictation. It sits outside the recorded part, and is left out of a full-screen one. The bar shows the time too.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The simulated 42 s and 18 MB strip with Stop matches the five samples. Spectacle did not produce a WebM on nested KWin with PipeWire. No custom window corners. The secondary strip opens automatically only for a window so it cannot cover an area or full-screen capture.",
    "by": "codex",
-   "at": "2026-12-21T00:47Z",
+   "at": "2026-12-21T00:54Z",
    "compared": "2026-12-21T00:53Z",
    "points": [
     5,
