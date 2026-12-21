@@ -6609,13 +6609,16 @@
    "title": "Everything in place",
    "sheet": "Watch and Connections: Connections",
    "note": "Says when and how, not only that it is on.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "All four Wi-Fi and four Bluetooth rows, state lines, switches, Compare and shield align. All 16 colour points agree. Software text and lower rows differ by a pixel.",
    "by": "codex",
-   "at": "2026-12-21T00:27Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T00:30Z",
+   "compared": "2026-12-21T00:29Z",
+   "points": [
+    16,
+    16
+   ],
+   "ours": "tests/parity/refine/R12/R12.8.jpg",
    "picture": "handover/design/refine/R12/R12.8.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [
@@ -6639,9 +6642,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:27Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:29Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R12/R12.9.jpg",
    "picture": "handover/design/refine/R12/R12.9.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [
@@ -6665,9 +6671,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:27Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:29Z",
+   "points": [
+    4,
+    6
+   ],
+   "ours": "tests/parity/refine/R12/R12.10.jpg",
    "picture": "handover/design/refine/R12/R12.10.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [
@@ -6691,9 +6700,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:27Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:30Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R12/R12.11.jpg",
    "picture": "handover/design/refine/R12/R12.11.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [
@@ -6717,9 +6729,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:27Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:30Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R12/R12.12.jpg",
    "picture": "handover/design/refine/R12/R12.12.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [
@@ -6743,9 +6758,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:27Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:30Z",
+   "points": [
+    8,
+    8
+   ],
+   "ours": "tests/parity/refine/R12/R12.13.jpg",
    "picture": "handover/design/refine/R12/R12.13.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [

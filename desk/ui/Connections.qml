@@ -47,14 +47,30 @@ Kit.Panel {
     }
     function change(action, args) {
         if (busy) return
+        if (action === "menu") {
+            handoff.menu = args.name
+            hide()
+            handoff.restart()
+            return
+        }
         message = action === "connect" ? "Connecting…" : ""
         busy = true
         Kit.Theme.act("networks", action, args, result => {
             root.busy = false
             root.message = result.ok ? "" : result.message
-            if (result.ok && action === "menu") { root.hide(); return }
             if (result.ok) root.compare = ""
             root.refresh()
+        })
+    }
+    // Let KWin finish restoring focus before Plasma takes its popup grab.
+    Timer {
+        id: handoff
+        property string menu
+        interval: 160
+        onTriggered: Kit.Theme.act("networks", "menu", {name: menu}, result => {
+            if (result.ok) return
+            root.show()
+            root.message = result.message
         })
     }
     function describe(row, wireless) {

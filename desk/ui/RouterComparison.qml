@@ -61,8 +61,12 @@ Rectangle {
             rowSpacing: 8
             Layout.fillWidth: true
             Item {}
-            Cell { small: true; Layout.preferredWidth: 1; text: "The one you know" }
-            Cell { small: true; Layout.preferredWidth: 1; text: "This one" }
+            Cell {
+                small: true
+                Layout.preferredWidth: 122
+                text: "The one you know"
+            }
+            Cell { small: true; Layout.preferredWidth: 134; text: "This one" }
             Label { text: "Router" }
             Address { mac: root.row.known || ""; color: Kit.Theme.textPrimary }
             Address { mac: root.row.unknown || ""; color: Kit.Theme.stateWarn }
