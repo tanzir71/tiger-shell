@@ -16621,10 +16621,10 @@
    "have": "10 of the 15 starting tools have no command on the desk: nmap, whatweb, sqlmap, aircrack-ng, bluez, hashid, exploitdb, eyewitness, impacket-scripts, sipvicious",
    "where": "the same two files",
    "prove": "a loop over jobs prints a command for each",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Matched exactly one explained starter to each of the 15 jobs. Local reviews work without external packages.",
    "by": "codex",
-   "at": "2026-12-21T13:48Z"
+   "at": "2026-12-21T13:49Z"
   },
   {
    "id": "F3",

@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**639 of 649 finished.** 9 to do, 1 built, not checked, 540 checked, 99 left out.
+**640 of 649 finished.** 9 to do, 0 built, not checked, 541 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -11,7 +11,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
-| M10-07 Commands for every tool | 1 of 2 | F2 | - |
+| M10-07 Commands for every tool | 2 of 2 | - | - |
 | M10-08 Find a tool | 7 of 9 | - | R7.3, F3 |
 | M10-09 The tool's own column | 17 of 21 | - | R7.5, R7.11-12, R24.11 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
@@ -171,6 +171,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 ## Checked last
 
 - **F1 A command for every tool that has one** (2026-12-21, codex): Verified all 94 lines and explanations in the offline container. All 47 new Tiger Shell reviews ran their built-in examples. A real local folder and CSV privacy checks passed.
+- **F2 The starting tool of every job has a command** (2026-12-21, codex): Matched exactly one explained starter to each of the 15 jobs. Local reviews work without external packages.
 - **X11.4 The desk asks first** (2026-12-21, codex): Compared both choices, named phone, explanation, icon and time in Plasma. All three sampled colours matched. Native padding follows the running theme.
 - **X11.5 While it is shown** (2026-12-21, codex): Compared the red Phone indicator and persistent top-right 300 by 55 Stop panel. The panel also uses a red dot so the warning stays visible without the bar. The real clock and nearby indicators vary.
 - **X11.6 It stopped by itself** (2026-12-21, codex): Both sampled colours matched. Checked the ten-minute explanation and Show it again in the desktop notification. Plasma chooses the button width.
@@ -209,4 +210,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F71 Read-only execution** (2026-12-21, codex): All 15 approved cards ran offline in the Linux worker, including a temporary photo, PEM certificate, Watch records and practice examples. Tests rejected changed commands, changed files, administrator, interactive and writing cards.
 - **F72 Live output and stop** (2026-12-21, codex): Saw the first line before exit. Stop and closing Toolbox each cancelled and cleared the running job. Tests covered lost polls, timeout, oversized output, stale permissions and a real denied write. The file kept its original contents.
 - **F73 Results and notes** (2026-12-21, codex): Checked listener columns, expanded to line 214, collapsed to 20 and ran again. The Wayland clipboard and Notes attachment matched all 3014 bytes. The separate private-line test required review before saving.
-- **F5 Map my network** (2026-12-21, codex): A marked Watch history returned the printer and its last address. Changing the connection token invalidated the previous terminal line.
