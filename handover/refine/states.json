@@ -15342,13 +15342,16 @@
    "title": "More than one path",
    "sheet": "Offline learning paths",
    "note": "Learn lists them. Offline says it needs no network. Web apps stays the first one.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "KWin 1180x690, 7/9 colours. Web apps first, three offline cards and progress. Account investigation changes the summary and tools. Added Back to Learn for small screens.",
    "by": "codex",
-   "at": "2026-12-21T09:54Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T09:55Z",
+   "compared": "2026-12-21T09:54Z",
+   "points": [
+    7,
+    9
+   ],
+   "ours": "tests/parity/refine/X4/X4.1.jpg",
    "picture": "handover/design/optional/X4/X4.1.jpg",
    "numbers": "handover/design/optional/X4-offline-path.txt",
    "size": [
@@ -15372,9 +15375,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T09:54Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T09:54Z",
+   "points": [
+    10,
+    14
+   ],
+   "ours": "tests/parity/refine/X4/X4.2.jpg",
    "picture": "handover/design/optional/X4/X4.2.jpg",
    "numbers": "handover/design/optional/X4-offline-path.txt",
    "size": [
@@ -15398,9 +15404,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T09:54Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T09:54Z",
+   "points": [
+    2,
+    4
+   ],
+   "ours": "tests/parity/refine/X4/X4.3.jpg",
    "picture": "handover/design/optional/X4/X4.3.jpg",
    "numbers": "handover/design/optional/X4-offline-path.txt",
    "size": [
@@ -15424,9 +15433,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T09:54Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T09:54Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/X4/X4.4.jpg",
    "picture": "handover/design/optional/X4/X4.4.jpg",
    "numbers": "handover/design/optional/X4-offline-path.txt",
    "size": [
@@ -15450,9 +15462,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T09:54Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T09:54Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/X4/X4.5.jpg",
    "picture": "handover/design/optional/X4/X4.5.jpg",
    "numbers": "handover/design/optional/X4-offline-path.txt",
    "size": [
@@ -15476,9 +15491,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T09:54Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T09:54Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/X4/X4.6.jpg",
    "picture": "handover/design/optional/X4/X4.6.jpg",
    "numbers": "handover/design/optional/X4-offline-path.txt",
    "size": [
