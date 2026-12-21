@@ -16635,10 +16635,10 @@
    "have": "It answers nothing: every word must match, and no job asks that question",
    "where": "02-CONTRACTS.md Search results, desk/ui/Toolbox.qml search, docs/assets/js/toolbox.js, desk/tigershell/find.py STOP",
    "prove": "the same five in the same order in the Toolbox, the launcher and the website",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Checked 35 questions with two or more for each job in the launcher and website. Curly apostrophes and punctuation preserve order. The five web results also appeared in Toolbox.",
    "by": "codex",
-   "at": "2026-12-21T13:51Z"
+   "at": "2026-12-21T13:56Z"
   },
   {
    "id": "F4",

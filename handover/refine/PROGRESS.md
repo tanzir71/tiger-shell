@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**641 of 649 finished.** 7 to do, 1 built, not checked, 547 checked, 94 left out.
+**642 of 649 finished.** 7 to do, 0 built, not checked, 548 checked, 94 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 2 of 2 | - | - |
-| M10-08 Find a tool | 8 of 9 | F3 | - |
+| M10-08 Find a tool | 9 of 9 | - | - |
 | M10-09 The tool's own column | 17 of 21 | - | R7.5, R7.11-12, R24.11 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
@@ -171,6 +171,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R24.2 Typing a name** (2026-12-21, codex): Typing buster highlights the letters and selects Gobuster with its local index example. Four matching package names in the live data account for the extra row.
 - **R24.18 Right-click on a tool** (2026-12-21, codex): Right click offers Put, Copy, Learn, Keep in dock and both links. Verified pin, loadout preservation and removal in real offline Plasma. The menu opens over the local review list.
 - **R24.21 With the keyboard** (2026-12-21, codex): The focused first match has the blue keyboard outline. Enter, Right and Esc hints appear below the shorter list in this narrow window.
+- **F3 A sentence finds tools** (2026-12-21, codex): Checked 35 questions with two or more for each job in the launcher and website. Curly apostrophes and punctuation preserve order. The five web results also appeared in Toolbox.
 - **F1 A command for every tool that has one** (2026-12-21, codex): Verified all 94 lines and explanations in the offline container. All 47 new Tiger Shell reviews ran their built-in examples. A real local folder and CSV privacy checks passed.
 - **F2 The starting tool of every job has a command** (2026-12-21, codex): Matched exactly one explained starter to each of the 15 jobs. Local reviews work without external packages.
 - **X11.4 The desk asks first** (2026-12-21, codex): Compared both choices, named phone, explanation, icon and time in Plasma. All three sampled colours matched. Native padding follows the running theme.
@@ -204,4 +205,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X6.2 Running** (2026-12-21, codex): Matched the two incoming lines, elapsed time, thin bar and Stop. The defensive version reads saved Watch addresses and observation times. The bar shows elapsed time against the 30 second limit.
 - **X6.3 What it found** (2026-12-21, codex): Compared the one-line summary, three program rows, timing and result buttons. The last column reports local or network binding without promising a firewall allows traffic. The small colour difference is at the text edge.
 - **X6.4 A long result** (2026-12-21, codex): The compact result has a 214-line expansion link, time and all three actions. The revised recipe shows dated Watch observations and a fourth scrollable row. Opened all 214 lines and collapsed to 20 in Toolbox.
-- **X6.5 It did not work** (2026-12-21, codex): Matched the amber warning, separate diagnostic, Open Connections and Run again. The example reports unavailable Watch history for the chosen connection, as required by the revised workflow.
