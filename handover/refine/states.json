@@ -7856,13 +7856,16 @@
    "title": "Language and keyboard",
    "sheet": "Welcome: The five steps",
    "note": "One thing per row. The last field is there to try the keyboard before going on.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Both language rows, checked options, key caps and live sample match. Typed কি, বাংলা and English through Fcitx in KWin. Footer dots added per brief throughout, native frame edges and text rasterisation vary.",
    "by": "codex",
-   "at": "2026-12-21T01:45Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T01:46Z",
+   "compared": "2026-12-21T01:45Z",
+   "points": [
+    9,
+    11
+   ],
+   "ours": "tests/parity/refine/R15/R15.1.jpg",
    "picture": "handover/design/refine/R15/R15.1.jpg",
    "numbers": "handover/design/refine/R15-welcome.txt",
    "size": [
@@ -7886,9 +7889,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:45Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:45Z",
+   "points": [
+    19,
+    21
+   ],
+   "ours": "tests/parity/refine/R15/R15.2.jpg",
    "picture": "handover/design/refine/R15/R15.2.jpg",
    "numbers": "handover/design/refine/R15-welcome.txt",
    "size": [
@@ -7912,9 +7918,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:45Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:45Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R15/R15.3.jpg",
    "picture": "handover/design/refine/R15/R15.3.jpg",
    "numbers": "handover/design/refine/R15-welcome.txt",
    "size": [
@@ -7938,9 +7947,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:45Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:45Z",
+   "points": [
+    3,
+    5
+   ],
+   "ours": "tests/parity/refine/R15/R15.4.jpg",
    "picture": "handover/design/refine/R15/R15.4.jpg",
    "numbers": "handover/design/refine/R15-welcome.txt",
    "size": [
@@ -7964,9 +7976,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:45Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:45Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R15/R15.5.jpg",
    "picture": "handover/design/refine/R15/R15.5.jpg",
    "numbers": "handover/design/refine/R15-welcome.txt",
    "size": [
@@ -7990,9 +8005,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:45Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:45Z",
+   "points": [
+    7,
+    8
+   ],
+   "ours": "tests/parity/refine/R15/R15.6.jpg",
    "picture": "handover/design/refine/R15/R15.6.jpg",
    "numbers": "handover/design/refine/R15-welcome.txt",
    "size": [
@@ -8016,9 +8034,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:45Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:45Z",
+   "points": [
+    3,
+    5
+   ],
+   "ours": "tests/parity/refine/R15/R15.7.jpg",
    "picture": "handover/design/refine/R15/R15.7.jpg",
    "numbers": "handover/design/refine/R15-welcome.txt",
    "size": [
@@ -8042,9 +8063,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:45Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:45Z",
+   "points": [
+    3,
+    5
+   ],
+   "ours": "tests/parity/refine/R15/R15.8.jpg",
    "picture": "handover/design/refine/R15/R15.8.jpg",
    "numbers": "handover/design/refine/R15-welcome.txt",
    "size": [
@@ -8068,9 +8092,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:45Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:45Z",
+   "points": [
+    6,
+    8
+   ],
+   "ours": "tests/parity/refine/R15/R15.9.jpg",
    "picture": "handover/design/refine/R15/R15.9.jpg",
    "numbers": "handover/design/refine/R15-welcome.txt",
    "size": [
@@ -8094,9 +8121,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:45Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:45Z",
+   "points": [
+    19,
+    21
+   ],
+   "ours": "tests/parity/refine/R15/R15.10.jpg",
    "picture": "handover/design/refine/R15/R15.10.jpg",
    "numbers": "handover/design/refine/R15-welcome.txt",
    "size": [
