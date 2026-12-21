@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**548 of 607 finished.** 58 to do, 1 built, not checked, 452 checked, 96 left out.
+**549 of 607 finished.** 58 to do, 0 built, not checked, 453 checked, 96 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
 | M10-13 The recipe page | 19 of 19 | - | - |
-| M10-14 The learning path, with real tools | 8 of 9 | F23 | - |
+| M10-14 The learning path, with real tools | 9 of 9 | - | - |
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 7 of 7 | - | - |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
@@ -162,6 +162,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **F23 Your line is compared like a command** (2026-12-21, codex): Five different invalid lines gave specific feedback on program, flag, value, file and extra words. None was delivered. All six trusted lines ran against local evidence with no network.
 - **F52 The Shelf** (2026-12-21, codex): In Wayland Plasma, a Qt app dropped three files on Home. Reading listed none until All workspaces. Drag all delivered all three original URLs to a second Qt window, then a single drag preserved spaces, # and %. Moved file greyed, removal kept the file. Service restart cleared the Shelf. Repeated in reverse at 150% and opened the file in Kate. Phone handoff tested with a mock.
 - **R20.1 What grows and what does not** (2026-12-21, codex): The reference is a sizing table. Checked the running Toolbox and Menu at 1280 by 720 with 150% text. Qt measured 28 px titles, 20 px icons, 502 px popups and a fixed question footer. The four-theme matrix gave 456 clean text checks. The separate 72-view rerun caught no missing or clipped lesson buttons.
 - **F49 The site says what waits** (2026-12-21, codex): Opened the homepage, followed the Later links and checked all 18 marks against the brief. Ingle e6ca78d has manual Quiet and clears a single profile. Both missing workspace features have their own roadmap explanation.
@@ -201,4 +202,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R16.11 Copying** (2026-12-21, codex): Same file destination, progress, amount, estimate and Stop. Estimates wait for steady progress. Size, time and filename are examples. Native shadow and text edges differ.
 - **R16.12 The other drive is too small, or is the stick itself** (2026-12-21, codex): Same three destinations, disk glyph, free label and two dim refusal rows. KWin frame edges differ. Devices are examples. Tested the wrong and right name in the actual Qt question.
 - **F45 A copy onto a second stick that starts by itself** (2026-12-21, codex): Kali 7.2.15 QEMU TCG. Set up and seeded 572 MiB locked space. Six unsafe requests refused. Cloned from 660 to 738 MiB removable USB with partition 3 extended to 650 MiB. SeaBIOS and GRUB booted the copy alone with no supplied kernel. Original passphrase opened ext4, marker and /persistence.conf intact. Small QA image, no UEFI or physical stick.
-- **R15.1 Language and keyboard** (2026-12-21, codex): Both language rows, checked options, key caps and live sample match. Typed কি, বাংলা and English through Fcitx in KWin. Footer dots added per brief throughout, native frame edges and text rasterisation vary.

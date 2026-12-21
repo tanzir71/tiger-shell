@@ -15993,8 +15993,8 @@
    "have": "Says only: Include \"fuzz\" in your line",
    "where": "desk/tigershell/learn.py check()",
    "prove": "five wrong lines give five useful sentences",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Five different invalid lines gave specific feedback on program, flag, value, file and extra words. None was delivered. All six trusted lines ran against local evidence with no network.",
    "by": "codex",
    "at": "2026-12-21T09:40Z"
   },
