@@ -1,6 +1,6 @@
 # Parity with the pictures
 
-**From M10 on, `handover/refine/` takes over.** It has 529 newer pictures, the list of what is left, and `handover/refine/COMPARE.md` on how to compare. This page stays for two things: the commands that take our pictures, and the measured rows marked FIX, which belong to whichever M10 to M12 item covers that screen. Where a row here and a newer picture disagree, the newer picture wins. The rows marked "decision" were decided on 20 December: see "Decided for the refinement" in `handover/01-DECISIONS.md`.
+**From M10 on, `handover/refine/` takes over.** It has 529 newer pictures, the list of what is left, and `handover/refine/COMPARE.md` on how to compare. This page keeps the capture commands, the earlier measurements and the current review by issue. Where a row here and a newer picture disagree, the newer picture wins. The rows marked "decision" were decided on 20 December: see "Decided for the refinement" in `handover/01-DECISIONS.md`.
 
 Every desk screen is compared with its picture in `handover/design/desk/` (the frames of the Figma file, at
 1440 by 900). This file is the map for whoever refines the interface next: how to take our pictures, which
@@ -134,64 +134,35 @@ open.
 
 ## Still different, in the order a person notices
 
-FIX means the report gives the exact change. Decision means the picture and a brief disagree, or the work is
-larger than a fix; ask the owner before building. The report column names the file in `tests/parity/`.
+The 21 December review covered the 517 desktop pictures in `state.py look`. The gallery also loads the separate Android track. [The refinement list](../handover/refine/PROGRESS.md) has the current status of each part, including missing comparisons. A skipped picture still describes a difference. The older round 6 measurements above explain the starting point.
 
-Filed on GitHub when M9-03 shipped: rows 1 to 4, 8, 11 to 13 and 31 in #30; 6, 19 to 21 and 32 (owner
-decisions) in #31; 15 to 18 in #28; 22 to 26 in #29; 27 in #24; 28 to 30 in #25; 14 in #27. Close a row's
-issue line when its fix is checked in a picture.
+### Where to look first
 
-### Theme changes (every theme but the first)
+Start at 1280 × 720 with text at 150%, open Toolbox and use Menu to switch between Learn and Find a tool.
+Choose a recovery tool and scroll its description while watching the buttons at the bottom.
+Switch to Padma and check that the waiting message on a recipe is readable.
+Open Phone and check Arrivals beside the four browsing tabs, especially what you can do with a message.
+Before relying on the stick, try the full start, save, eject and recovery sequence on the three machines in M9-08.
 
-| # | Difference | Verdict | Report |
-|---|---|---|---|
-| 1 | Check that round 6's terminal and icon fixes hold in all four themes, including Kate and Firefox | verify | desk 5.x |
-| 2 | Control centre colours: changed in round 6 (secondary colour, green stick icon). Check that Kirigami applies an icon `color` now that the icon themes follow the colour scheme; tile and card fills still drift from surface.raised (`Desk.qml` `raised`) | verify, FIX | control 4.3 #7, #39 |
-| 3 | Capture bar turns white in Padma; its fills are bluish where 4.2 is near-black neutral | FIX | control 4.2 |
-| 4 | Island dot is accent.base; 4.1 uses accent.live | FIX | control 4.1 |
+### Review by issue
 
-### Desk chrome
+| Issue | Verified work | What still differs or needs a check |
+|---|---|---|
+| [#24](https://github.com/tanzir71/tiger-shell/issues/24) | M10-10 and M10-11 added saved progress, use counts, the level key and the next step. | The newer R7.1 and R7.2 keep Recipes and Practice sites in the sidebar. The older two-row sidebar was superseded. |
+| [#25](https://github.com/tanzir71/tiger-shell/issues/25) | M12-01 to M12-03 added five phone tabs, the permission page, pairing and arrival rules. | Photos, transfers and Bluetooth-only browsing still need handsets. Messages and notices are read-only. A phone screen share is still a later idea. |
+| [#26](https://github.com/tanzir71/tiger-shell/issues/26) | M10-04, M11-01, M11-03 and M11-04 cover grouped X-ray commands, the sheet header, prefix hints and the launcher preview. | Some search results, examples and associated actions remain absent. See R6 and R9. |
+| [#27](https://github.com/tanzir71/tiger-shell/issues/27) | M11-05 and M11-06 kept the native frame and improved Files and Terminal. M12-06 added Bluetooth pairing. | Aurorae has one title colour. Native column headings, places, thumbnails, browser menus and file dialogs still differ. See R18 and R26. |
+| [#28](https://github.com/tanzir71/tiger-shell/issues/28) | M11-09, M11-11 and M12-06 cover clipboard placement, popup sizes and connection details. | Software rendering changes shadows. The extra Bluetooth action remains. The seven-adapter control centre and simultaneous notice in R20.3 need a matching session. |
+| [#29](https://github.com/tanzir71/tiger-shell/issues/29) | M10-08 to M10-14 added filters, grouped tools, progress, recipe details and narrow layouts. | R7 and R24 show different starter choices, questions, package states and follow-ups. The tool menu lacks Keep in dock. Only the reviewed local examples are available. |
+| [#30](https://github.com/tanzir71/tiger-shell/issues/30) | M11-08 to M11-12 fixed the bar, island, dock and popups. The Watch badge reads a boolean without listening to private notices. | The low-battery label in R1.19 and some capture modes are unverified. A full theme change across external apps on hardware still needs review. |
+| [#31](https://github.com/tanzir71/tiger-shell/issues/31) | The [owner decisions](../handover/01-DECISIONS.md) keep round edges, one title colour, the native task manager, a small capture bar and a source picker for speech. | R13.15 shows a live phone microphone. The current handoff receives a completed recording. KWin recording with the software renderer did not produce a verified WebM. |
+| [#33](https://github.com/tanzir71/tiger-shell/issues/33) | F47 and M12-13 isolate DVWA's PHP in the web server's private network. Both sites have private temporary storage. See [the systemd run](SECURITY.md#9-private-practice-workers-m12-13-33). | The test used a disposable Kali container and simulated approval. |
+| [#34](https://github.com/tanzir71/tiger-shell/issues/34) | F24, F44 and F48 cover the prompt, clipboard and notice answers. Only KWin reports focus. See [session access](SECURITY.md#1-who-can-call-the-service-and-type-put-and-set). | Session bus names identify current owners. Programs sharing the account can still call the service and read window titles. |
+| [#35](https://github.com/tanzir71/tiger-shell/issues/35) | M10-16 installed separate actions. The Watch helper reused one approval for four simulated requests. | KDE 6.7.4 supplies a lock icon. The actual signed-in prompts, Caps Lock warning and 30-minute Watch session still need a live check. |
 
-| # | Difference | Verdict | Report |
-|---|---|---|---|
-| 5 | Dock: smaller tiles in round 6 (owner: keep Plasma's task manager). Now 58 high, 44 tiles 14 apart, 7 below the top, 12 in from the ends; 1.1 is 64 high, 44 tiles 10 apart, 8 below the top, 10 in. The rest is the price of the stock task manager (see "The dock"). 1.1's group separators stay out (`01-DECISIONS.md`) | accepted | desk 1.1 |
-| 6 | Each window has a 4 px `surface.window` edge on its sides and bottom (the price of round bottom corners under Aurorae). It shows as a ring where the app's own colour differs: terminal, Files sidebar | decision: square bottoms, or keep | desk 1.1 #23 |
-| 7 | X-ray chip: fixed in round 6 (24 tall, 7%) | check | desk 1.1 #12 |
-| 8 | Island goes off-centre with long menus (Kate) and its clip dot falls outside the pill | FIX | desk 1.4 #7 |
-| 9 | Bar clock: fixed in round 6 (12 medium, 15 from the edge) | check | desk 1.1 #18 |
-| 10 | Cheat-sheet handle: fixed in round 6 (grey, 4 above the edge) | check | desk 1.1 #48 |
-| 11 | No app name in the bar while our own windows are in front; 1.3 shows "Desk" | FIX | desk 1.3 #1 |
-| 12 | `desk xray` did not open the X-ray panel inside the session grab | investigate | desk 1.2 |
-| 13 | Launcher: results show since round 6. "what is on my network" keeps one word, "network", which 127 tools hold through their jobs; ties now go to results with the words in their own name or description, then easiest first, so the tools read arp-scan, netmask, Nmap, Wireshark (1.3: nmap, arp-scan). The best match is Wi-Fi until a network is marked as yours, because the Map my network recipe is for marked networks only. Compare the launcher with the 100% shot: at 150% its rows grow with the text, as they should. Search glyph 16 (14), recipe results should use the Toolbox tile, the preview's facts line needs its icons and "Only looks" in state.ok; "Also" grouping | FIX / decision | desk 1.3 |
-| 14 | Window titles in one colour ("desk — Konsole"); Files' column header and places sections | filed #27 | desk 1.1 |
+### Startup and hardware
 
-### Popups
-
-| # | Difference | Verdict | Report |
-|---|---|---|---|
-| 15 | No shadow under popups (4.1 and 4.3 show 0 14 36 at 32% of `#03080F`). `frame()` writes no `shadow-*` elements for `dialogs/background`: render the shadow once with Pillow (Gaussian blur), slice it into the eight pieces with hint margins (top 22, sides 36, bottom 50). Corners: fixed in round 6 | FIX | control 4.3 #3 |
-| 16 | Clipboard: content 11 px low (Plasma's padding ignored), rows 20 in from the edge (10), times too faint, command clips mono 13 (12), "Copied" 12 (11), the island turns grey while open, a 1 px line along the top edge. Header pill against 4.1's tabs: decision | FIX / decision | control 4.1 |
-| 17 | Control centre: slider, spacing, links, bottom row and colours changed in round 6. Still open: the popup is 356 wide where 4.3 is 372 with 14 insets (Plasma's frame adds 10; recheck after the corner change), tile subtitles say "On" where 4.3 names the network or device, the bar button glyph is 16 where 4.3 has about 13 | FIX | control 4.3 #1, #5, #13, #37 |
-| 18 | Connections: layout fixed in round 6. Still open: state wording ("Joined by itself at 17:02", "Connected at 17:03, 64%") | FIX | control 4.4 #14, #15 |
-
-### Windows
-
-| # | Difference | Verdict | Report |
-|---|---|---|---|
-| 19 | 2.6: the picture's own query, "find pages my site doesn't link to", finds nothing: the search contract needs every word, and "my" matches no tool. Dropping stop words alone finds only ffuf (checked in round 6), because no job's `question` in `docs/data/tools.json` mentions pages or links. The picture's five tools (ffuf, gobuster, feroxbuster, dirsearch, wfuzz) need a job whose question is that sentence, plus the stop-word rule in `02-CONTRACTS.md`, `docs/assets/js/toolbox.js` and `desk/ui/Toolbox.qml` together | decision (content) | learn 2.6 |
-| 20 | 5.1 Look: one row of eight themes, tabs, "Next theme Super T", other cards, a borderless sheet 283 high above the dock. Ours: two rows (the second repeats), 440 high, titled window | decision | control 5.1 |
-| 21 | 4.2 Capture: 1040 wide with Scroll, Photo/Video, Show keys, Draw, Save to Slate; ours 512 with Area/Window/Screen, Record, Read text | decision (brief M4-07) | control 4.2 |
-| 22 | 2.7 path: the help panel is a lesson form, the picture has three fading-help cards and "Start step 3"; steps are two-line rows; extra Learn and Practice buttons; titles differ from the picture and M5-05 | FIX / decision | learn 2.7 |
-| 23 | 2.2 recipe: values as chips with steppers in a 54 tall mono 13 command, flag rows with title and detail and hairlines, one facts row with icons and the buttons on the right; sidebar 232 wide, a glyph per recipe, no Toolbox row or permission button | FIX | learn 2.2 |
-| 24 | 2.6 tool detail and rows: level dots, flags in two columns in the flag colour, "After this" as one sentence at the bottom, "Start here" / "N recipes" on the right, the drawback as the second line | FIX | learn 2.6 |
-| 25 | Toolbox sidebar: extra Recipe cards and Practice sites rows, labels 13 primary (12 secondary), accent selection (neutral), footer wording | FIX | learn 2.1 |
-| 26 | 2.3 cheat-sheet: six 155 px tiles with 1-6 numbers and titles at the bottom, no paging arrows, hairlines under the header and above the footer | FIX | learn 2.3 |
-| 27 | 2.1 Learn: level legend, placeholder and "Plain words work", empty dots too strong, bottom note; progress data filed | FIX / filed #24 | learn 2.1 |
-| 28 | 7.3 pairing: phones grouped under Bluetooth and Wi-Fi, 48 tall cards, corner 10, a real Pair button each, no "Phones" heading or "Look again"; the code card is one 68 px row under the lists (code Geist 20, "They match") | FIX | phone-start 7.3 |
-| 29 | 7.2 Arrivals: the inline "Do it every time" card, buttons on each row, 18 px Phone/Stick pills with filled dots, header wording with a shield; the new-file notice is Plasma's, the picture draws its own card | FIX / decision | phone-start 7.2 |
-| 30 | 7.1 Phone: the dim dulls the picture (use a text shadow or a dim on the clock area only), clock 22, "Near" | FIX | phone-start 7.1 |
-| 31 | 6.1 start menu: fixed in round 6 except the icons, which are still 20 where 6.1 has 18 | FIX (small) | phone-start 6.1 |
-| 32 | 2.4 voice strip: it ends with "Listening" where 2.4 shows the audio source ("Tanzir's phone" with a chevron); 2.4 adds a live transcript bubble above ("Bangla" and the words so far); the stop button is `state.stop` `#F08C84`, 2.4's record button is `#FB5E33`, which no token holds | decision (a `state.record` token; transcript preview in scope?) | not audited in a report yet |
+The GRUB menus were exercised under BIOS and UEFI. Plymouth's skip key is Ctrl+D, since Escape switches to details. An early physical pull may leave the final message unreadable. R17.18 remains open. The VM exercises for encrypted copies, restore and the last write used disposable drives. Sign-in and lock checks used the native test modes. See [hardware and performance checks](SECURITY.md) before drawing conclusions about a release stick.
 
 ## The dock
 
@@ -205,8 +176,7 @@ What decides its size, found in round 6 from the installed Plasma 6.7:
   task manager.
 - Separators between app groups are not something the task manager draws.
 
-So the stock task manager cannot match 1.1 exactly. An exact match would need our own dock widget built on
-`org.kde.taskmanager` (`TasksModel`). The owner chose to keep Plasma's task manager with smaller tiles
+M11-10 retains Plasma’s task manager and adds a passive widget for labels and indicators. The owner chose to keep Plasma's task manager with smaller tiles
 (20 December): the 48 px picture in `desk/icons/build.py` holds a 44 tile (`DOCK_TILE`), and `DOCK` in
 `desk/themes/build.py` sets 58 high with 5 above and below the slot.
 
@@ -218,22 +188,3 @@ So the stock task manager cannot match 1.1 exactly. An exact match would need ou
 
 Measured on row 850 of the 1440 x 900 pictures. Plasma adds 5 px at each end of the panel. A taller dock widens
 the gaps by the same amount, so 58 is the balance point.
-
-## Not looked at yet: the next round
-
-- Slate, SayDraft and Ingle (2.4, 2.5): add their packages (built in `tigershell-packages:all`) to the test
-  image and open them in `desk-shots.sh`. The voice strip is captured (`speak`) but not yet audited.
-- The paired Phone (7.1) and Arrivals with real rows (7.2): the container has no phone. A small stand-in for
-  `State("phone")` and `State("arrivals")` would show those states.
-- Hover, focus and keyboard states: dock names on hover (rule 6), focus rings, chosen rows.
-- Menus from the bar: app menus (rows 26, corner 10, 5 padding, shadow), the tiger menu, right-click menus.
-- Notices (340 wide, corner 14) and dialogs, in each theme.
-- Plasma popups at 1280 x 720 and 150% text (only the desk windows were checked at those).
-- Inactive and maximised windows, window button hover.
-- GTK and Electron apps (Firefox, VS Code) and Kate in each theme.
-- The lock screen with its password field shown (press a key in `kscreenlocker_greet --testing`).
-- Konsole tabs, scrollbar and selection; Dolphin's icon view, hover and selection.
-- Welcome, Stick setup, Loadouts and Practice have no picture: `phone-start.md` has a first pass against
-  the rules.
-- Exact numbers from Figma: the pictures are exports, and measurements came from them. With a signed-in
-  browser, Figma's inspect panel gives exact paddings, sizes and colours.

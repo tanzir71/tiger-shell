@@ -278,7 +278,9 @@ class Desk(ServiceInterface):
         return window
 
     def _discard(self, key):
-        self.notice_actions.pop(key, None)
+        record = self.notice_actions.pop(key, None)
+        if record and record[0] == "devices":
+            self.Changed("setup")
         for number, owner in list(self.notification_ids.items()):
             if owner == key:
                 del self.notification_ids[number]
@@ -345,6 +347,9 @@ class Desk(ServiceInterface):
             while len(self.notice_actions) >= 128:
                 self._discard(next(iter(self.notice_actions)))
             self.notice_actions[key] = (area, {button["id"] for button in buttons})
+            if area == "devices":
+                # The dock reads the badge from State("setup"), without receiving the notice.
+                self.Changed("setup")
         # Recognized words and screenshot URLs belong only in Plasma's notification.
         payload = encode(dict(id=key, area=area, title=title, text="" if area == "capture" else text, actions=buttons))
         self.bus.send(Message(message_type=MessageType.SIGNAL, destination=_UI, path=OBJECT,

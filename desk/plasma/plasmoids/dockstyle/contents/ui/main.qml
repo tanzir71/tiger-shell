@@ -34,7 +34,6 @@ PlasmoidItem {
     })
     Tiger.Desk {
         id: desk
-        onNoticeArea: area => { if (area === "devices") root.watchNotice = true }
         onShowWindow: name => { if (name === "watch") root.watchNotice = false }
         onChanged: area => {
             if (area === "setup") root.refresh()

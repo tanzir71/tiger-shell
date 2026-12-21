@@ -29,6 +29,22 @@ def test_capture_preview_is_only_in_plasma():
     asyncio.run(check())
 
 
+def test_watch_badge_refreshes_without_broadcasting_notice(monkeypatch):
+    from tigershell.areas import setup
+
+    async def check():
+        desk = Desk(Mock())
+        desk.notifications = Mock(call_notify=AsyncMock(return_value=17))
+        monkeypatch.setattr(setup, "_host", desk)
+        events = []
+        monkeypatch.setattr(desk, "Changed", lambda area: events.append((area, setup.state()["watchNotice"])))
+        await desk.notice("devices", "New device", "Private", [{"id": "name", "title": "I know it"}])
+        desk._closed(17, 2)
+        assert events == [("setup", True), ("setup", False)]
+        await desk.close()
+    asyncio.run(check())
+
+
 def test_only_current_owners_receive_or_answer_on_private_bus(monkeypatch):
     monkeypatch.delenv("TIGER_STATES", raising=False)
 

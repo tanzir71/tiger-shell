@@ -416,12 +416,17 @@ Rectangle {
                 Hint { text: root.tool?.id === "wireshark" ? "Capture may need admin" : "Opens in its own window." }
             }
             Item { Layout.fillHeight: true; visible: root.actionsAtFoot }
+            // Keep the layout's coordinates on this slot when the buttons move to the foot.
+            Item {
+                id: inlineActions
+                visible: !root.actionsAtFoot
+                Layout.fillWidth: true
+                Layout.preferredHeight: actions.implicitHeight
+            }
             Flow {
                 id: actions
-                parent: root.actionsAtFoot ? foot : content
-                width: parent.width
-                Layout.fillWidth: true
-                Layout.preferredHeight: implicitHeight
+                parent: root.actionsAtFoot ? foot : inlineActions
+                anchors.fill: parent
                 spacing: 6
                 Action {
                     id: main

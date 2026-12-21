@@ -481,6 +481,14 @@ def main():
             image = shown[0].grabWindow()
             image.save(str(out / f"{key}.png"))
             report[key] = inspect(shown[0], image)
+            if state == "toolbox-tool":
+                # The text audit cannot see an entire row that moved off screen.
+                frame_box = QRectF(0, 0, shown[0].width(), shown[0].height())
+                if not any(item.inherits("QQuickAbstractButton") and item.isVisible()
+                           and item.property("text") == "Back to the tool"
+                           and frame_box.contains(item.mapRectToScene(QRectF(0, 0, item.width(), item.height())))
+                           for item in walk(shown[0].contentItem())):
+                    report[key].append({"kind": "missing or clipped Back to the tool"})
             if words:
                 field.setProperty("text", "")
             script(f"{name}.hide()")
