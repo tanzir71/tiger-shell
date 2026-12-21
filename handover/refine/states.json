@@ -3976,10 +3976,10 @@
    "title": "Nothing found",
    "sheet": "Toolbox: Find a tool",
    "note": "No empty right column. Three examples you can press.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The empty results and the three suggestion buttons appeared. Two suggestions differ because the supported set uses local tasks. Their vertical position differs too.",
    "by": "codex",
-   "at": "2026-12-20T15:32Z",
+   "at": "2026-12-21T03:39Z",
    "compared": "2026-12-20T15:33Z",
    "points": [
     5,
