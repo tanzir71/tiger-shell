@@ -54,8 +54,14 @@ def article(page, section, slugs):
 
     def link(m):
         url, text = m.groups()
-        if url.startswith("../") and url[3:].rstrip("/") in slugs:
-            return f'<a class="link" href="{url.rstrip("/")}/index.html">{text}</a>'
+        local = re.fullmatch(r"\.\./([a-z0-9-]+)/?(#[a-z0-9-]+)?", url)
+        if local and local[1] in slugs:
+            target, fragment = local[1], local[2] or ""
+            if fragment:
+                other = (DOCS / "manual" / target / "index.html").read_text(encoding="utf-8")
+                if f'id="{fragment[1:]}"' not in other:
+                    sys.exit(f"Unknown manual section in {slug}: {url}")
+            return f'<a class="link" href="../{target}/index.html{fragment}">{text}</a>'
         if url.startswith("../") and not url.startswith("../../"):
             sys.exit(f"Unknown manual link in {slug}: {url}")
         # Preserve the readable address for licence, release and reporting references.
@@ -63,13 +69,13 @@ def article(page, section, slugs):
         return f'{text} <span class="online-source">(online: {escape(address)})</span>'
 
     def heading(m):
-        key = f"section-{len(outline) + 1}"
-        outline.append(f'<a href="#{key}">{m[1]}</a>')
-        return f'<h2 id="{key}">{m[1]}</h2>'
+        key = m[1] or f"section-{len(outline) + 1}"
+        outline.append(f'<a href="#{key}">{m[2]}</a>')
+        return f'<h2 id="{key}">{m[2]}</h2>'
 
     text = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', link, match[1], flags=re.S)
-    text = re.sub(r"<h2>(.*?)</h2>", heading, text)
-    if re.search(r'(?:href|src)="(?!\.\./[a-z0-9-]+/index\.html")|<script\b', text):
+    text = re.sub(r'<h2(?: id="([a-z0-9-]+)")?>(.*?)</h2>', heading, text)
+    if re.search(r'(?:href|src)="(?!\.\./[a-z0-9-]+/index\.html(?:#[a-z0-9-]+)?")|<script\b', text):
         sys.exit(f"Check local references in {slug}")
     return f'<p class="kicker">{escape(section)}</p>{text}', "".join(outline)
 
