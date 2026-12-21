@@ -8845,10 +8845,10 @@
    "title": "Locked, at rest",
    "sheet": "Starting, signing in, locking, leaving: Signing in and unlocking look the same",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Only the clock and date appear first. Press any key appeared after three seconds. Same hint and spacing, with the guest time and date.",
    "by": "codex",
-   "at": "2026-12-21T03:11Z",
+   "at": "2026-12-21T03:14Z",
    "compared": "2026-12-21T03:13Z",
    "points": [
     1,

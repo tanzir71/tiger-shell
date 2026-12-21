@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**502 of 569 finished.** 38 to do, 29 built, not checked, 438 checked, 64 left out.
+**503 of 569 finished.** 38 to do, 28 built, not checked, 439 checked, 64 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-12 Put a copy back | 1 of 1 | - | - |
 | M12-13 Practice sites | 6 of 6 | - | - |
 | M12-14 The start menu, starting and leaving | 9 of 9 | - | - |
-| M12-15 Signing in and the lock screen | 2 of 10 | R17.8-15 | - |
+| M12-15 Signing in and the lock screen | 3 of 10 | R17.9-15 | - |
 | M12-16 The service and its notices | 0 of 1 | - | F48 |
 | M12-17 The website says what waits | 0 of 3 | - | F49, F50, F51 |
 | M12-18 Small screens, and the last look | 0 of 1 | - | R20.1 |
@@ -129,6 +129,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R17.6 Signing in** (2026-12-21, codex): SDDM test mode shows one account, field, keyboard and simulated power capability in the pictured places. Time, date and account vary. Test callback selected the absolute plasma.desktop Wayland path with X11 also present.
 - **R17.7 Locked, after a key or a move** (2026-12-21, codex): Space woke the native test locker. Same clock, account row, field and keyboard. Account and time are live. Wallpaper sampling and text edges differ slightly.
+- **R17.8 Locked, at rest** (2026-12-21, codex): Only the clock and date appear first. Press any key appeared after three seconds. Same hint and spacing, with the guest time and date.
 - **R4.9 Safe to pull out** (2026-12-21, codex): The same final frame on black in Plymouth, including the tiger and both lines. The picture frames the full screen over wallpaper. Tiny type-edge differences in the guest.
 - **R17.5 Wrong passphrase** (2026-12-21, codex): The warning, field, cursor and tiger line up in QEMU with small font edge differences. Separate live-boot hook test verified the countdown and three-attempt limit.
 - **R17.16 Saving** (2026-12-21, codex): The tiger, title, black background and delayed wait detail match in QEMU with a synthetic Slate wait. Pango draws the letters a little differently.
@@ -166,4 +167,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R14.2 Wallpaper** (2026-12-21, codex): 1120 by 246. Eight pictures in order, Kash ticked. Weave and Choose open. 8/9 samples, keycap text differs. Live Kash is also behind the sheet.
 - **R14.3 Text size** (2026-12-21, codex): 1120 by 174. Four previews at 13, 14, 16 and 20 pixels, 100 checked. Label AA and the live Kash backdrop differ.
 - **R14.4 Weaving** (2026-12-21, codex): 428 by 72. The actual card at simulated 40 percent matches both samples. Real wallpaper renderer also progressed to 98 and completed. Font edges differ.
-- **R14.5 Woven** (2026-12-21, codex): Same 408 by 52 check, pattern and Weave again. Three samples match. Real second pattern differed as expected, and Put it back restored the first.
