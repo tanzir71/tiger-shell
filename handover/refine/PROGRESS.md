@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**646 of 649 finished.** 0 to do, 3 built, not checked, 575 checked, 71 left out.
+**647 of 649 finished.** 0 to do, 2 built, not checked, 576 checked, 71 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 14 of 14 | - | - |
-| M11-04 The launcher | 13 of 16 | R6.11-12, F36 | - |
+| M11-04 The launcher | 14 of 16 | R6.12, F36 | - |
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
@@ -147,6 +147,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R6.5 A tool that is not installed** (2026-12-21, codex): An absent Exifprobe shows the package warning, install line and Toolbox action. The package list does not give a reliable size, so the preview omits it.
 - **R6.8 A command** (2026-12-21, codex): A typed local review shows its tokens, facts and editable action. The explanation comes from the same exact reviewed line as Toolbox.
 - **R6.10 A setting** (2026-12-21, codex): The two inline switches use paired-device settings and Night light. The fixture shows the settings available without earbud hardware.
+- **R6.11 The phone** (2026-12-21, codex): Phone choices render in the compact launcher with ring, file and clip selection. Clipboard sharing uses a picker. This is a UI check with a simulated phone.
 - **R9.1 Terminal, with a command typed** (2026-12-21, codex): Typed-command layout has six tiles, delivery action and four explained parts. The selected inventory review uses a local CSV sample, so the sheet fits its own content.
 - **R9.5 An unknown command** (2026-12-21, codex): Unknown text stays private. The closest command and manual button appear in the empty sheet without echoing the unrecognized input.
 - **R9.11 Padma** (2026-12-21, codex): Padma shows six shortcuts and an editable capture summary with explained parts. Content height follows the local example.
@@ -181,4 +182,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X11.4 The desk asks first** (2026-12-21, codex): Compared both choices, named phone, explanation, icon and time in Plasma. All three sampled colours matched. Native padding follows the running theme.
 - **X11.5 While it is shown** (2026-12-21, codex): Compared the red Phone indicator and persistent top-right 300 by 55 Stop panel. The panel also uses a red dot so the warning stays visible without the bar. The real clock and nearby indicators vary.
 - **X11.6 It stopped by itself** (2026-12-21, codex): Both sampled colours matched. Checked the ten-minute explanation and Show it again in the desktop notification. Plasma chooses the button width.
-- **F76 Consent and pictures** (2026-12-21, codex): Verified denial, expiry, per-pair consent, Always, indicator gating and one- and four-second delivery with a recording receiver. Built the patched share plugin and read 1280 by 720 and 640 by 360 pictures from a local PipeWire test stream. The real portal prompted but virtual KWin refused the software compositor. Physical desktop and APK tests remain with the handoff.

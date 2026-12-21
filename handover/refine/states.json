@@ -3834,10 +3834,10 @@
    "title": "The phone",
    "sheet": "The launcher: Five shortcuts, typed first",
    "note": "Only what this phone allows. With no phone paired, one row: Pair a phone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Phone choices render in the compact launcher with ring, file and clip selection. Clipboard sharing uses a picker. This is a UI check with a simulated phone.",
    "by": "codex",
-   "at": "2026-12-21T14:10Z",
+   "at": "2026-12-21T14:15Z",
    "compared": "2026-12-21T14:15Z",
    "points": [
     5,
