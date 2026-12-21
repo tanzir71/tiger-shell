@@ -29,7 +29,7 @@ jobs:
 
       - name: Test, lint, and build debug APK
         working-directory: android
-        run: ./gradlew :desk:test :app:lintDebug :app:assembleDebug
+        run: ./gradlew :desk:test :link:testDebugUnitTest :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4

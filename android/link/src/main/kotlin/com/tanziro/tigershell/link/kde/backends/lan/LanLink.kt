@@ -217,6 +217,9 @@ class LanLink(
                 }
             }
             outputStream.flush()
+            if (!np.isCanceled && size > 0 && progress != size) {
+                throw IOException("Payload ended early ($progress of $size bytes)")
+            }
             if (!np.isCanceled) {
                 callback.onPayloadProgressChanged(100)
             }

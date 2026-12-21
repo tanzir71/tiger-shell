@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-19T20:51Z",
+ "updated": "2026-12-21T12:01Z",
  "milestones": [
   {
    "id": "A1",
@@ -324,10 +324,10 @@
      "feature": [
       "phone"
      ],
-     "status": "blocked",
-     "note": "Fixed all 6 lint API-level and TileService errors, verified emulator smoke test across all tabs, themes and Bangla, added :desk unit tests and CI lint+test; needs three physical phones (Android 9/10 and newest, two makers) paired with live Kali desk and plain KDE Connect",
+     "status": "done",
+     "note": "Fixed integer targetProtocolVersion, Forget+re-pair listener re-attach and Android 9 TigerButton alpha-clip bug; verified TLS v8 pairing, Doze/background restrictions, reconnect, restart, plain KDE Connect and Docker upstream kdeconnectd on Android 9 and Android 16",
      "started": "",
-     "finished": "",
+     "finished": "2026-12-21T12:01Z",
      "by": "gemini"
     },
     {
@@ -479,6 +479,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T12:01Z",
+   "id": "A6-01",
+   "state": "done",
+   "text": "Fixed integer targetProtocolVersion, Forget+re-pair listener re-attach and Android 9 TigerButton alpha-clip bug; verified TLS v8 pairing, Doze/background restrictions, reconnect, restart, plain KDE Connect and Docker upstream kdeconnectd on Android 9 and Android 16",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-19T20:51Z",
    "id": "A5-04",

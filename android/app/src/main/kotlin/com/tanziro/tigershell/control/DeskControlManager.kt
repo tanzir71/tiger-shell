@@ -32,7 +32,7 @@ class DeskControlManager(
     private val deskFinder: DeskFinder,
 ) {
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-    private val listeners = ConcurrentHashMap<String, Job>()
+    private val listeners = ConcurrentHashMap<String, Pair<DeskConnection, Job>>()
 
     val ringer = FindMyPhoneRinger(context)
 
@@ -75,7 +75,9 @@ class DeskControlManager(
     }
 
     private fun attach(conn: DeskConnection) {
-        if (listeners.containsKey(conn.deviceId)) return
+        val existing = listeners[conn.deviceId]
+        if (existing != null && existing.first === conn && existing.second.isActive) return
+        existing?.second?.cancel()
         requestCommandList(conn)
         sendPhoneBattery(conn)
 
@@ -126,7 +128,7 @@ class DeskControlManager(
                 }
             }
         }
-        listeners[conn.deviceId] = job
+        listeners[conn.deviceId] = conn to job
     }
 
     fun requestCommandList(conn: DeskConnection? = deskFinder.activeConnection()) {

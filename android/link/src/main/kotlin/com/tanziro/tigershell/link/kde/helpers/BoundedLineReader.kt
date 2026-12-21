@@ -24,7 +24,7 @@ fun readLineBounded(inputStream: InputStream, maxLineSize: Int): String {
         }
         buffer.write(b)
         if (b == '\n'.code) {
-            return buffer.toString()
+            return buffer.toString(Charsets.UTF_8.name())
         }
         if (buffer.size() >= maxLineSize) {
             throw LineTooLongException()

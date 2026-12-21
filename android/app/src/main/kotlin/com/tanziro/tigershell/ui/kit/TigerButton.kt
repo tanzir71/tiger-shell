@@ -21,7 +21,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -63,8 +62,14 @@ fun TigerButton(
         TigerButtonStyle.Stop -> colours.stateStop
     }
 
+    val disabledScale = if (enabled) 1f else 0.45f
+    val targetBg = (if (pressed && enabled) pressedBg else baseBg).let {
+        it.copy(alpha = it.alpha * disabledScale)
+    }
+    val effectiveFg = fg.copy(alpha = fg.alpha * disabledScale)
+
     val bg by animateColorAsState(
-        targetValue = if (pressed && enabled) pressedBg else baseBg,
+        targetValue = targetBg,
         animationSpec = tween(durationMillis = 120),
         label = "buttonBg",
     )
@@ -76,7 +81,6 @@ fun TigerButton(
             .defaultMinSize(minHeight = scaledMinHeight)
             .clip(TigerTheme.shapes.button)
             .background(bg)
-            .alpha(if (enabled) 1f else 0.45f)
             .clickable(
                 enabled = enabled,
                 role = Role.Button,
@@ -89,11 +93,11 @@ fun TigerButton(
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
     ) {
         if (leadingIcon != null) {
-            TigerIcon(resId = leadingIcon, size = 18.dp, tint = fg)
+            TigerIcon(resId = leadingIcon, size = 18.dp, tint = effectiveFg)
         }
         BasicText(
             text = text,
-            style = TigerTheme.type.section.copy(color = fg),
+            style = TigerTheme.type.section.copy(color = effectiveFg),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )

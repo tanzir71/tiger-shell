@@ -11,6 +11,7 @@ import com.tanziro.tigershell.files.ArrivalsManager
 import com.tanziro.tigershell.files.FileTransferManager
 import com.tanziro.tigershell.link.DeskFinder
 import com.tanziro.tigershell.notices.DeskNoticeManager
+import com.tanziro.tigershell.voice.VoiceRecorder
 
 class TigerShellApp : Application() {
     lateinit var themeRepository: ThemeRepository
@@ -33,6 +34,7 @@ class TigerShellApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        VoiceRecorder.pruneOrphanedClips(this)
         themeRepository = ThemeRepository(this)
         deskFinder = DeskFinder(this)
         fileTransferManager = FileTransferManager(this, deskFinder).apply {

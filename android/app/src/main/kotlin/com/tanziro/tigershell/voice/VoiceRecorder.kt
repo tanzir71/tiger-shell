@@ -125,5 +125,18 @@ class VoiceRecorder(private val context: Context) {
     companion object {
         private const val TAG = "TigerVoice/Recorder"
         const val MAX_DURATION_MS = 5 * 60 * 1000
+
+        /**
+         * Removes any orphaned temporary voice clips from cacheDir left behind by an abrupt process kill.
+         */
+        fun pruneOrphanedClips(context: Context) {
+            runCatching {
+                context.cacheDir.listFiles()?.forEach { file ->
+                    if (file.isFile && file.name.startsWith(TigerSmallMessages.PREFIX_VOICE)) {
+                        file.delete()
+                    }
+                }
+            }
+        }
     }
 }

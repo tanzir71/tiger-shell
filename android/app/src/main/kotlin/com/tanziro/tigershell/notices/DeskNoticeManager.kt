@@ -34,7 +34,7 @@ class DeskNoticeManager(
     private val deskFinder: DeskFinder,
 ) {
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
-    private val listeners = ConcurrentHashMap<String, Job>()
+    private val listeners = ConcurrentHashMap<String, Pair<DeskConnection, Job>>()
 
     private val _notices = MutableStateFlow<List<DeskNotice>>(emptyList())
     val notices: StateFlow<List<DeskNotice>> = _notices.asStateFlow()
@@ -61,7 +61,9 @@ class DeskNoticeManager(
     }
 
     private fun attachListener(conn: DeskConnection) {
-        if (listeners.containsKey(conn.deviceId)) return
+        val existing = listeners[conn.deviceId]
+        if (existing != null && existing.first === conn && existing.second.isActive) return
+        existing?.second?.cancel()
         val job = scope.launch {
             conn.packets.collect { np ->
                 if (np.type == PACKET_NOTIFICATION) {
@@ -69,7 +71,7 @@ class DeskNoticeManager(
                 }
             }
         }
-        listeners[conn.deviceId] = job
+        listeners[conn.deviceId] = conn to job
     }
 
     private fun handleNotificationPacket(deskId: String, np: NetworkPacket) {

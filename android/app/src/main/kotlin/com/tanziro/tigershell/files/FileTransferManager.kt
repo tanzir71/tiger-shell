@@ -10,6 +10,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.SystemClock
 import android.provider.OpenableColumns
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -51,7 +52,11 @@ class FileTransferManager(
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private val cancelHandles = ConcurrentHashMap<String, FileSendHandle>()
     private val pendingWifiUris = ConcurrentHashMap<String, Uri>()
-    private val connectionListeners = ConcurrentHashMap<String, Job>()
+    private val connectionListeners = ConcurrentHashMap<String, Pair<DeskConnection, Job>>()
+    private val verifiedDeskReceipts = ConcurrentHashMap.newKeySet<String>()
+
+    @Volatile
+    private var lastProgressNotifyMs: Long = 0L
 
     private val _transfers = MutableStateFlow<List<FileTransferItem>>(emptyList())
     val transfers: StateFlow<List<FileTransferItem>> = _transfers.asStateFlow()
@@ -90,7 +95,9 @@ class FileTransferManager(
     }
 
     private fun attachPacketListener(conn: DeskConnection) {
-        if (connectionListeners.containsKey(conn.deviceId)) return
+        val existing = connectionListeners[conn.deviceId]
+        if (existing != null && existing.first === conn && existing.second.isActive) return
+        existing?.second?.cancel()
         val job = scope.launch {
             conn.packets.collect { np ->
                 if (np.type == "kdeconnect.share.request") {
@@ -98,7 +105,7 @@ class FileTransferManager(
                 }
             }
         }
-        connectionListeners[conn.deviceId] = job
+        connectionListeners[conn.deviceId] = conn to job
     }
 
     private fun handleIncomingSharePacket(conn: DeskConnection, np: NetworkPacket) {
@@ -216,7 +223,7 @@ class FileTransferManager(
                     showProgressNotification(id, displayName, pct, isReceiving = true)
                 },
             )
-            dismissNotification(notifIdFor(id))
+            dismissNotification(PROGRESS_NOTIFICATION_ID)
 
             updateTransfer(id) {
                 it.copy(
@@ -246,7 +253,7 @@ class FileTransferManager(
             showReceivedNotification(id, saved)
         } catch (e: Exception) {
             Log.w(TAG, "Incoming file $displayName ended early: ${e.message}")
-            dismissNotification(notifIdFor(id))
+            dismissNotification(PROGRESS_NOTIFICATION_ID)
             updateTransfer(id) { it.copy(status = TransferStatus.FAILED) }
             showIncompleteNotification(id, displayName)
         } finally {
@@ -334,7 +341,7 @@ class FileTransferManager(
         pendingWifiUris.remove(transferId)
         cancelHandles.remove(transferId)?.cancel?.invoke()
         updateTransfer(transferId) { it.copy(status = TransferStatus.CANCELED) }
-        dismissNotification(notifIdFor(transferId))
+        dismissNotification(PROGRESS_NOTIFICATION_ID)
     }
 
     fun deleteReceivedTransfer(transferId: String, uri: Uri) {
@@ -344,12 +351,20 @@ class FileTransferManager(
     }
 
     fun markReceiptFromDesk(sha256: String, name: String) {
+        val normalized = sha256.trim().lowercase()
+        if (normalized.isEmpty()) return
+        if (verifiedDeskReceipts.size > 512) {
+            verifiedDeskReceipts.clear()
+        }
+        verifiedDeskReceipts.add(normalized)
         _transfers.update { list ->
             list.map { item ->
-                if ((item.sha256 != null && item.sha256.equals(sha256, ignoreCase = true)) ||
-                    (item.direction == TransferDirection.TO_DESK && item.name == name)
+                if (item.direction == TransferDirection.TO_DESK &&
+                    item.status == TransferStatus.DONE &&
+                    item.sha256 != null &&
+                    item.sha256.equals(normalized, ignoreCase = true)
                 ) {
-                    item.copy(onDesk = true, sha256 = sha256)
+                    item.copy(onDesk = true)
                 } else {
                     item
                 }
@@ -417,15 +432,17 @@ class FileTransferManager(
             },
         )
         cancelHandles.remove(id)
-        dismissNotification(notifIdFor(id))
+        dismissNotification(PROGRESS_NOTIFICATION_ID)
 
-        result.onSuccess {
-            val digest = ReceivedFileStorage.sha256OfUri(context, uri)
+        result.onSuccess { sha256 ->
+            val normalized = sha256.lowercase()
+            val alreadyVerified = verifiedDeskReceipts.contains(normalized)
             updateTransfer(id) {
                 it.copy(
                     status = TransferStatus.DONE,
                     progress = 100,
-                    sha256 = digest ?: it.sha256,
+                    sha256 = normalized,
+                    onDesk = it.onDesk || alreadyVerified,
                 )
             }
         }.onFailure { err ->
@@ -475,12 +492,18 @@ class FileTransferManager(
         progress: Int,
         isReceiving: Boolean,
     ) {
+        val now = SystemClock.elapsedRealtime()
+        if (progress in 1..99 && now - lastProgressNotifyMs < PROGRESS_THROTTLE_MS) {
+            return
+        }
+        lastProgressNotifyMs = now
         val nm = context.getSystemService<NotificationManager>() ?: return
         val openIntent = PendingIntent.getActivity(
             context,
             0,
             Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                putExtra(MainActivity.EXTRA_OPEN_TAB, "FILES")
             },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
@@ -510,7 +533,7 @@ class FileTransferManager(
             )
             builder.addAction(0, context.getString(R.string.action_cancel), cancelIntent)
         }
-        val ignored = runCatching { nm.notify(notifIdFor(transferId), builder.build()) }
+        val ignored = runCatching { nm.notify(PROGRESS_NOTIFICATION_ID, builder.build()) }
         ignored.exceptionOrNull()
     }
 
@@ -531,6 +554,15 @@ class FileTransferManager(
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
 
+        val openActivityPending = PendingIntent.getActivity(
+            context,
+            baseCode,
+            Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(saved.uri, saved.mimeType.ifBlank { "*/*" })
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
         val openPending = actionBroadcast(TransferActionReceiver.ACTION_OPEN_FILE, 1)
         val sharePending = actionBroadcast(TransferActionReceiver.ACTION_SHARE_FILE, 2)
         val deletePending = actionBroadcast(TransferActionReceiver.ACTION_DELETE_FILE, 3)
@@ -546,7 +578,7 @@ class FileTransferManager(
                 ),
             )
             .setAutoCancel(true)
-            .setContentIntent(openPending)
+            .setContentIntent(openActivityPending)
             .addAction(0, context.getString(R.string.files_action_open), openPending)
             .addAction(0, context.getString(R.string.files_action_share), sharePending)
             .addAction(0, context.getString(R.string.files_action_delete), deletePending)
@@ -605,5 +637,7 @@ class FileTransferManager(
         private const val TAG = "TigerFiles/Manager"
         const val CHANNEL_PROGRESS = "tiger_file_transfer"
         const val CHANNEL_RECEIVED = "tiger_file_received"
+        private const val PROGRESS_NOTIFICATION_ID = 2001
+        private const val PROGRESS_THROTTLE_MS = 250L
     }
 }

@@ -4,6 +4,7 @@
  */
 package com.tanziro.tigershell.service
 
+import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -11,6 +12,7 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
@@ -107,8 +109,12 @@ class DeskLinkService : Service() {
     }
 
     private fun promoteForeground(notification: Notification) {
+        val hasMicPerm = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.RECORD_AUDIO,
+        ) == PackageManager.PERMISSION_GRANTED
         val types = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            if (microphoneActive && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            if (microphoneActive && hasMicPerm && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE or
                     ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
             } else {

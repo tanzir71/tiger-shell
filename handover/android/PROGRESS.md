@@ -2,7 +2,7 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 19 of 28 built
+## Phone app: 20 of 28 built
 
 ### A1 Pairing (5 of 5)
 
@@ -58,13 +58,13 @@ The parts that make it feel done.
 | A5-03 Bangla and English | Built | Bangla and English strings in parity, localized digits and units, per-app language persistence, and 1.5x line height |
 | A5-04 A file you can install | Built | Published unsigned shrunk 0.1.0 release APK (5.8 MB) with SHA-256 checksum on GitHub Releases |
 
-### A6 Test and fix (0 of 4)
+### A6 Test and fix (1 of 4)
 
 Nothing was tested on the way here. All of it happens now.
 
 | Item | State | Note |
 |---|---|---|
-| A6-01 Three phones, two Android versions | Paused | Fixed all 6 lint API-level and TileService errors, verified emulator smoke test across all tabs, themes and Bangla, added :desk unit tests and CI lint+test; needs three physical phones (Android 9/10 and newest, two makers) paired with live Kali desk and plain KDE Connect |
+| A6-01 Three phones, two Android versions | Built | Fixed integer targetProtocolVersion, Forget+re-pair listener re-attach and Android 9 TigerButton alpha-clip bug; verified TLS v8 pairing, Doze/background restrictions, reconnect, restart, plain KDE Connect and Docker upstream kdeconnectd on Android 9 and Android 16 |
 | A6-02 Every keyboard we promise | Paused | Verified Type screen layout, DeskKeyStrip, finished-text clipboard-paste protocol and Bangla rendering on emulator; needs physical-device testing with Gboard, SwiftKey and Ridmik into browser, notes and terminal |
 | A6-03 Large files and lost connections | Paused | Verified tiger-* wire protocol parity with desk tigerfiles.h/tigervoice.cpp, SHA-256 receipt rules and :desk unit tests; needs live 2 GB video, 200-photo batch, Wi-Fi-drop and full-storage tests with a paired desk |
 | A6-04 Permissions and privacy | Paused | Added explicit no-backup dataExtractionRules/backup_rules, audited 0 internet URLs and minimal emulator private storage (28 B settings + 1.4 KB identity); needs physical-device permission cycling, stolen-phone desk test and packet-capture check |

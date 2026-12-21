@@ -18,6 +18,7 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
+import java.io.OutputStream
 import java.security.MessageDigest
 
 data class SavedFileResult(
@@ -75,6 +76,43 @@ object ReceivedFileStorage {
         }
     }
 
+    /**
+     * Streams [input] to [output], computing SHA-256 on the fly and verifying [expectedSize].
+     * Throws [IOException] if the stream ends early or [output] fails (e.g. ENOSPC).
+     */
+    @Throws(IOException::class)
+    internal fun copyStreamWithSha256(
+        input: InputStream,
+        output: OutputStream,
+        expectedSize: Long,
+        onProgress: (Int) -> Unit = {},
+    ): Pair<Long, String> {
+        val digest = MessageDigest.getInstance("SHA-256")
+        var written = 0L
+        val buffer = ByteArray(BUFFER_SIZE)
+        var lastReportedPct = -1
+
+        while (true) {
+            val read = input.read(buffer)
+            if (read == -1) break
+            output.write(buffer, 0, read)
+            digest.update(buffer, 0, read)
+            written += read
+            if (expectedSize > 0) {
+                val pct = ((100 * written) / expectedSize).toInt().coerceIn(0, 100)
+                if (pct != lastReportedPct) {
+                    lastReportedPct = pct
+                    onProgress(pct)
+                }
+            }
+        }
+        output.flush()
+        if (expectedSize > 0 && written != expectedSize) {
+            throw IOException("Transfer ended early ($written of $expectedSize bytes)")
+        }
+        return written to digest.digest().toHex()
+    }
+
     @RequiresApi(Build.VERSION_CODES.Q)
     private fun saveViaMediaStore(
         context: Context,
@@ -99,32 +137,9 @@ object ReceivedFileStorage {
             ?: throw IOException("Could not create MediaStore entry in Downloads/$SUBFOLDER")
 
         try {
-            val digest = MessageDigest.getInstance("SHA-256")
-            var written = 0L
-            val buffer = ByteArray(BUFFER_SIZE)
-            var lastReportedPct = -1
-
-            resolver.openOutputStream(uri)?.use { out ->
-                while (true) {
-                    val read = input.read(buffer)
-                    if (read == -1) break
-                    out.write(buffer, 0, read)
-                    digest.update(buffer, 0, read)
-                    written += read
-                    if (expectedSize > 0) {
-                        val pct = ((100 * written) / expectedSize).toInt().coerceIn(0, 100)
-                        if (pct != lastReportedPct) {
-                            lastReportedPct = pct
-                            onProgress(pct)
-                        }
-                    }
-                }
-                out.flush()
+            val (written, sha256) = resolver.openOutputStream(uri)?.use { out ->
+                copyStreamWithSha256(input, out, expectedSize, onProgress)
             } ?: throw IOException("Could not open MediaStore output stream")
-
-            if (expectedSize > 0 && written != expectedSize) {
-                throw IOException("Transfer ended early ($written of $expectedSize bytes)")
-            }
 
             val publish = ContentValues().apply {
                 put(MediaStore.MediaColumns.IS_PENDING, 0)
@@ -136,7 +151,7 @@ object ReceivedFileStorage {
                 uri = uri,
                 finalName = uniqueName,
                 sizeBytes = written,
-                sha256 = digest.digest().toHex(),
+                sha256 = sha256,
                 mimeType = mime,
             )
         } catch (e: Exception) {
@@ -198,31 +213,8 @@ object ReceivedFileStorage {
         }
         val partFile = File(baseDir, ".${target.name}.part")
         try {
-            val digest = MessageDigest.getInstance("SHA-256")
-            var written = 0L
-            val buffer = ByteArray(BUFFER_SIZE)
-            var lastReportedPct = -1
-
-            FileOutputStream(partFile).use { out ->
-                while (true) {
-                    val read = input.read(buffer)
-                    if (read == -1) break
-                    out.write(buffer, 0, read)
-                    digest.update(buffer, 0, read)
-                    written += read
-                    if (expectedSize > 0) {
-                        val pct = ((100 * written) / expectedSize).toInt().coerceIn(0, 100)
-                        if (pct != lastReportedPct) {
-                            lastReportedPct = pct
-                            onProgress(pct)
-                        }
-                    }
-                }
-                out.flush()
-            }
-
-            if (expectedSize > 0 && written != expectedSize) {
-                throw IOException("Transfer ended early ($written of $expectedSize bytes)")
+            val (written, sha256) = FileOutputStream(partFile).use { out ->
+                copyStreamWithSha256(input, out, expectedSize, onProgress)
             }
 
             if (!partFile.renameTo(target)) {
@@ -235,7 +227,7 @@ object ReceivedFileStorage {
                 uri = uri,
                 finalName = target.name,
                 sizeBytes = written,
-                sha256 = digest.digest().toHex(),
+                sha256 = sha256,
                 mimeType = mime,
             )
         } catch (e: Exception) {

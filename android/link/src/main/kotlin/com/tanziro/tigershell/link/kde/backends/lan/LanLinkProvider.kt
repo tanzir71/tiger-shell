@@ -233,7 +233,7 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
             val myDeviceInfo = DeviceHelper.getDeviceInfo(context)
             val myIdentity = myDeviceInfo.toIdentityPacket()
             myIdentity["targetDeviceId"] = identityPacket.getString("deviceId")
-            myIdentity["targetProtocolVersion"] = identityPacket.getString("protocolVersion")
+            myIdentity["targetProtocolVersion"] = identityPacket.getInt("protocolVersion", DeviceHelper.PROTOCOL_VERSION)
 
             val out = socket.getOutputStream()
             out.write(myIdentity.serialize().toByteArray(Charsets.UTF_8))

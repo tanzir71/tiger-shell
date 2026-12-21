@@ -32,6 +32,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import java.security.DigestInputStream
+import java.security.MessageDigest
 import java.security.cert.Certificate
 import java.util.ArrayDeque
 import java.util.concurrent.CopyOnWriteArrayList
@@ -356,7 +358,8 @@ class DeskConnection(
         sizeBytes > LARGE_FILE_THRESHOLD_BYTES && !hasWifiLink()
 
     /**
-     * Streams a content Uri to the paired desk via kdeconnect.share.request without loading it into memory.
+     * Streams a content Uri to the paired desk via kdeconnect.share.request without loading it into memory,
+     * computing its SHA-256 digest in the same single pass.
      * Files above 20 MB wait for Wi-Fi unless [allowOverBluetooth] is true.
      */
     suspend fun sendFile(
@@ -369,7 +372,7 @@ class DeskConnection(
         waitForWifi: Boolean = false,
         onProgress: (Int) -> Unit = {},
         onHandleReady: ((FileSendHandle) -> Unit)? = null,
-    ): Result<Unit> = withContext(Dispatchers.IO) {
+    ): Result<String> = withContext(Dispatchers.IO) {
         val resolver = context.contentResolver
         val (resolvedName, resolvedSize) = queryUriMeta(uri)
         val finalName = filename ?: resolvedName ?: "file"
@@ -391,8 +394,10 @@ class DeskConnection(
             bestLink() ?: return@withContext Result.failure(IOException("Desk is not reachable"))
         }
 
-        val stream = resolver.openInputStream(uri)
+        val rawStream = resolver.openInputStream(uri)
             ?: return@withContext Result.failure(IOException("Cannot open file stream"))
+        val digest = MessageDigest.getInstance("SHA-256")
+        val stream = DigestInputStream(rawStream, digest)
 
         val packet = NetworkPacket("kdeconnect.share.request")
         packet["filename"] = finalName
@@ -405,7 +410,7 @@ class DeskConnection(
 
         onHandleReady?.invoke(FileSendHandle(cancel = { packet.cancel() }))
 
-        val outcome = CompletableDeferred<Result<Unit>>()
+        val outcome = CompletableDeferred<Result<String>>()
         link.sendPacket(
             packet,
             object : SendPacketCallback {
@@ -417,7 +422,8 @@ class DeskConnection(
                     if (packet.isCanceled) {
                         outcome.complete(Result.failure(IOException("Canceled")))
                     } else {
-                        outcome.complete(Result.success(Unit))
+                        val sha256 = digest.digest().joinToString("") { "%02x".format(it) }
+                        outcome.complete(Result.success(sha256))
                     }
                 }
 
