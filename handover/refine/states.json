@@ -9047,10 +9047,10 @@
    "title": "Saving",
    "sheet": "Starting, signing in, locking, leaving: Leaving",
    "note": "Shows what it waits for if it takes more than 3 seconds.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The tiger, title, black background and delayed wait detail match in QEMU with a synthetic Slate wait. Pango draws the letters a little differently.",
    "by": "codex",
-   "at": "2026-12-21T02:54Z",
+   "at": "2026-12-21T02:55Z",
    "compared": "2026-12-21T02:54Z",
    "points": [
     0,
