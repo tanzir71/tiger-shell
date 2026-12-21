@@ -1,0 +1,132 @@
+{
+ "shared": {
+  "window": "toolbox",
+  "size": [
+   1180,
+   760
+  ],
+  "theme": "monsoon",
+  "text": 100,
+  "reset": "toolbox.page = 'catalogue'; toolbox.learning = true; toolbox.job = ''; toolbox.menuOpen = false; toolbox.practiceOpen = false",
+  "open": "toolbox.openPaths()",
+  "answers": {
+   "State tools": {
+    "from": "desk"
+   },
+   "State learn": {
+    "from": "desk",
+    "change": {
+     "steps": {
+      "see-what-a-page-sends": {
+       "known": true
+      },
+      "name-the-technology": {
+       "known": true
+      },
+      "compare-the-navigation": {
+       "known": true
+      }
+     },
+     "offline": {
+      "passwords": {
+       "steps": {
+        "failures": {
+         "done": true
+        },
+        "source": {
+         "done": true
+        }
+       }
+      }
+     }
+    }
+   },
+   "Act learn sample": {
+    "ok": true,
+    "location": "/run/lesson/factors.log",
+    "preview": ""
+   }
+  }
+ },
+ "X4.1": {
+  "size": [
+   1180,
+   690
+  ],
+  "inside": {
+   "OfflinePaths": "selected = 1"
+  }
+ },
+ "X4.2": {
+  "inside": {
+   "OfflinePaths": "open(1)"
+  }
+ },
+ "X4.3": {
+  "size": [1012, 760],
+  "inside": {
+   "OfflinePaths": "open(1); finding = 'recovery'"
+  },
+  "clickInside": "OfflinePaths",
+  "click": [
+   "Check"
+  ],
+  "answers": {
+   "Act learn answer": {
+    "ok": true,
+    "correct": true,
+    "message": "A recovery code was used. Check that the owner requested it."
+   }
+  }
+ },
+ "X4.4": {
+  "size": [1012, 760],
+  "inside": {
+   "OfflinePaths": "open(1); finding = 'authenticator'"
+  },
+  "clickInside": "OfflinePaths",
+  "click": [
+   "Check"
+  ],
+  "answers": {
+   "Act learn answer": {
+    "ok": true,
+    "correct": false,
+    "message": "Read the third field in nadia’s row, after the time and name."
+   }
+  }
+ },
+ "X4.5": {
+  "size": [1012, 760],
+  "inside": {
+   "OfflinePaths": "open(1)"
+  },
+  "answers": {
+   "Act learn sample": {
+    "ok": false,
+    "changed": true
+   }
+  }
+ },
+ "X4.6": {
+  "inside": {
+   "OfflinePaths": "open(1)"
+  },
+  "answers": {
+   "State learn": {
+    "from": "desk",
+    "change": {
+     "offline": {
+      "passwords": {
+       "steps": {
+        "*": {
+         "done": true
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

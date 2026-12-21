@@ -23,8 +23,8 @@ LIMIT = 65536
 
 
 def _steps():
-    course = learn.course()
-    return {course["id"] + "/" + step["id"]: step["title"] for step in course["steps"]}
+    return {course["id"] + "/" + step["id"]: step["title"]
+            for course in (learn.course(), *learn.offline.courses()) for step in course["steps"]}
 
 
 def _only(data, keys, prefix):
@@ -151,6 +151,8 @@ def validate(data, controls, *, local=False):
     if "rules" in data.get("arrivals", {}):
         validate_rules(data["arrivals"]["rules"])
     for name, count in data.get("learned", {}).items():
+        if learn.counter(name) == "solved" and count not in (0, 1):
+            raise ControlError(f"Check learned.{name}. Use 1 for solved or 0 for unfinished.")
         if type(count) is not int or not 0 <= count <= 1_000_000:
             raise ControlError(f"Check learned.{name}. Use a whole number from 0 to 1000000.")
     for name, record in data.get("tools", {}).items():
@@ -189,6 +191,8 @@ def _summary(data):
 
 def _row(table, name, label, old, new):
     def brief(value):
+        if table == "learned" and learn.counter(name) == "solved":
+            return "Solved" if value else "Unfinished"
         if table == "look" and value in ("monsoon", "padma", "neel", "jonaki"):
             return value.title()
         if table == "keys":
@@ -251,7 +255,7 @@ class Loadout:
             for key in _steps():
                 if whole and key not in saved:
                     continue
-                add("learned", key, lambda: saved.get(key, {}).get("times_alone", 0))
+                add("learned", key, lambda: saved.get(key, {}).get(learn.counter(key), 0))
                 if key in saved and key in data.get("learned", {}):
                     dates[key] = saved[key]["last"]
         if whole or wanted.get("tools"):

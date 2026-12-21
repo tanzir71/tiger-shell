@@ -1,0 +1,89 @@
+id: traffic
+title: Traffic
+summary: Read a recording and find what does not belong
+outcome: You can read a traffic recording, isolate a time window and identify which transfer needs review.
+steps:
+- id: protocol
+  title: Identify the protocol
+  goal: Print column three of the saved packet summary. Each row is a recorded packet.
+  tool: awk
+  file: packets.txt
+  sha256: f49ab7eb7995f895d996d9359284a4fbe30469d20c0213cfa62e18e4d3ff458b
+  guided: awk '{print $3}' packets.txt
+  gaps: awk '{print ____}' packets.txt
+  help: Print column three
+  question: What protocol appears first?
+  answer: DNS
+  hint: Use the first line of output.
+  result: The first packet is a DNS query. It precedes the connection.
+  reason: This is an invented packet recording. No live traffic is captured.
+- id: name
+  title: Read a recorded name
+  goal: Find the saved reply for the archive service in the DNS log.
+  tool: grep
+  file: dns.log
+  sha256: f1f420e8908174944b75683008546622c5ae23ba2ca5d5e2b64b316068b6c162
+  guided: grep -F archive dns.log
+  gaps: grep -F ____ dns.log
+  help: Add the service name
+  question: Which address did the reply give?
+  answer: 192.0.2.14
+  hint: Look at the address at the end of the archive row.
+  result: The recorded address is 192.0.2.14. Use it to follow the saved connection.
+  reason: A name may change addresses. Use the reply from the same time window.
+- id: flow
+  title: Follow the connection
+  goal: Select recorded flows to 192.0.2.14 and identify the destination port.
+  tool: grep
+  file: flows.log
+  sha256: 84f32228e08e05592cb61d7231c667cb8f559b339490f65bfbc8b7ca2e437429
+  guided: grep -F 192.0.2.14 flows.log
+  gaps: grep -F ____ flows.log
+  help: Use the recorded address
+  question: Which port received the connection?
+  answer: '443'
+  hint: Read the port field after the address.
+  result: The destination was port 443. A port number alone does not identify an application.
+  reason: Compare source, destination and time before connecting two records.
+- id: volume
+  title: Compare transfer sizes
+  goal: Sort the recorded byte totals from largest to smallest. The second field is the flow ID.
+  tool: sort
+  file: bytes.txt
+  sha256: b879ae190e469c7fa045287908b28251cd5e2d9563b7d0dfa3ebd956d7aeb531
+  guided: sort -nr bytes.txt
+  gaps: sort ____ bytes.txt
+  help: Use reverse numeric order
+  question: Which flow transferred the most?
+  answer: F8
+  hint: Read the ID on the first row after sorting.
+  result: F8 is much larger than the other samples. Size alone does not make it harmful.
+  reason: A backup can explain a large transfer. Check the schedule before drawing conclusions.
+- id: window
+  title: Match the time window
+  goal: Read the start time of flow F8 from the recorded timeline.
+  tool: grep
+  file: timeline.log
+  sha256: 0d174da358b4b74db15970558cf915674d96f67961ebef0f2982db7742588cb5
+  guided: grep -F F8 timeline.log
+  gaps: grep -F ____ timeline.log
+  help: Use the flow ID
+  question: At what time did F8 start?
+  answer: 09:40
+  hint: Use the first time on the matching line, in HH:MM form.
+  result: F8 started at 09:40. Compare that with the local job history.
+  reason: The sample uses one clock. In a real report, record the time zone too.
+- id: explain
+  title: Check a possible explanation
+  goal: Match 09:40 in the saved job history and identify the job name.
+  tool: grep
+  file: jobs.log
+  sha256: 28e8272e4c4cc373d5d7484860da2b4970a6315a5ee012ca3b867773604a032b
+  guided: grep -F 09:40 jobs.log
+  gaps: grep -F ____ jobs.log
+  help: Add the start time
+  question: Which job ran at that time?
+  answer: backup
+  hint: Read the word between the time and destination.
+  result: A backup to the archive started then. Confirm the job owner before closing the review.
+  reason: Correlated times suggest a cause. They cannot establish it on their own.

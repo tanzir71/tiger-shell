@@ -17,7 +17,7 @@ This is the one list of what could come next. It also holds G01 to G09, gaps in 
 | X8 | L07 | Cover before you share | Before a picture is shared or sent, what looks private is covered with solid blocks. Each can be switched off, and you can add your own | 7 | 3 h | - |
 | X1 | L09 | Hold Alt to see the command | Hold Alt over the control centre or one of our menus. Each control shows the command behind it | 6 | 45 min | - |
 
-**Check before building on a blocked item.** M10-12 and M10-14 are blocked now. Read why with `python handover/state.py states M10-12`, and tell the owner what X4 or X6 would rest on.
+**Check before building on a blocked item.** X4 uses the defensive Web apps lessons in M10-14. Check `python handover/state.py states M10-12` before building X6.
 
 ## Phone extras
 

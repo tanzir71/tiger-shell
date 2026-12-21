@@ -19,6 +19,13 @@ async def state():
 
 
 async def act(action, args):
+    if "path" in args:
+        if action in ("put", "restore"):
+            await require_unlocked(_host.bus)
+        reply = await asyncio.to_thread(learn.investigate, action, args)
+        if "command" in reply:
+            return await _host.dispatch(Request("Put", (reply["command"],), 2))
+        return reply
     if action in ("put", "restore"):
         await require_unlocked(_host.bus)
         command = await asyncio.to_thread(learn.checked_command, args.get("id"), args.get("line"), action == "restore")

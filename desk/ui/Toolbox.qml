@@ -170,7 +170,15 @@ Kit.Window {
         raise()
         requestActivate()
     }
-    function openPath() {
+    property bool fromPaths: false
+    function openPaths() {
+        page = "paths"
+        pending = job = ""
+        learning = true
+        menuOpen = detailOpen = review = false
+    }
+    function openPath(gallery = false) {
+        fromPaths = gallery
         page = "path"
         pending = job = ""
         learning = true
@@ -376,6 +384,7 @@ Kit.Window {
             else if (root.showingKnown) root.showingKnown = false
             else if (root.page === "recipes") recipes.back()
             else if (root.page === "path") pathView.back()
+            else if (root.page === "paths") pathsView.back()
             else if (root.review) root.review = false
             else if (root.narrow && root.detailOpen) detail.back()
             else if (!query.activeFocus && root.page === "catalogue" && !root.learning) query.forceActiveFocus()
@@ -585,6 +594,17 @@ Kit.Window {
             onDismiss: root.menuOpen = false
             onLeave: root.browse("", true)
         }
+        OfflinePaths {
+            id: pathsView
+            visible: root.page === "paths"
+            active: root.visible && visible
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.minimumWidth: 0
+            Layout.minimumHeight: 0
+            onWeb: root.openPath(true)
+            onLeave: root.browse("", true)
+        }
         LearningPath {
             id: pathView
             visible: root.page === "path"
@@ -592,7 +612,7 @@ Kit.Window {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.minimumWidth: 0
-            onLeave: root.browse("", true)
+            onLeave: root.fromPaths ? root.openPaths() : root.browse("", true)
             onPractice: root.practiceOpen = true
             onNetwork: root.browse("network", false)
         }
@@ -604,7 +624,13 @@ Kit.Window {
             Layout.minimumWidth: 0
             Layout.margins: root.width < 640 ? 16 : root.narrow ? 20 : 24
             spacing: 14
-            Heading { visible: root.learning && !root.showingKnown; text: "What do you want to do?" }
+            GridLayout {
+                visible: root.learning && !root.showingKnown
+                Layout.fillWidth: true
+                columns: width > Kit.Theme.grow(455) ? 2 : 1
+                Heading { Layout.fillWidth: true; text: "What do you want to do?" }
+                Kit.Button { text: "Learning paths"; glyph: "book-open"; onClicked: root.openPaths() }
+            }
             RowLayout {
                 visible: !root.showingKnown
                 Layout.fillWidth: true

@@ -1,0 +1,89 @@
+id: files
+title: Files
+summary: Find out what a file is, and what it hides
+outcome: You can check file types, compare sizes, inspect embedded text and report the source of a file.
+steps:
+- id: type
+  title: Look beyond the extension
+  goal: Ask file for the MIME type of the sample named invoice.jpg.
+  tool: file
+  file: invoice.jpg
+  sha256: 3985e7db989239f55bc5f1dbca0ad01287a9eed3b7031c449408e5be79135a2a
+  guided: file --mime-type -b invoice.jpg
+  gaps: file ____ -b invoice.jpg
+  help: Request the MIME type
+  question: Which MIME type is reported?
+  answer: text/plain
+  hint: Copy the two words separated by a slash.
+  result: The file is plain text despite its picture extension. Review its source before opening it.
+  reason: A file name is only a label. A type check gives a second piece of evidence.
+- id: size
+  title: Measure the evidence
+  goal: Count the bytes in the supplied text file, including its final newline.
+  tool: wc
+  file: note.txt
+  sha256: d09000bd06d82b7352b446d57585f7efea098e29db13b689826052caab17a6ac
+  guided: wc -c note.txt
+  gaps: wc ____ note.txt
+  help: Count bytes
+  question: How many bytes are in the note?
+  answer: '12'
+  hint: Use the number before the file name.
+  result: The note contains 12 bytes, including a newline.
+  reason: Two files can have the same size and different contents.
+- id: metadata
+  title: Inspect recorded metadata
+  goal: Read the creator entry from the exported document properties.
+  tool: grep
+  file: properties.txt
+  sha256: d4888efd2fd150a07f6a1469671ef58ae3671d0a0cb5a8e40e46cb0282b75033
+  guided: grep -F Creator properties.txt
+  gaps: grep -F ____ properties.txt
+  help: Select the creator field
+  question: Which tool created the document?
+  answer: Writer
+  hint: Use the value on the Creator line.
+  result: The metadata names Writer. This identifies a tool, not an author.
+  reason: Metadata can be edited. Corroborate it with the file history.
+- id: comments
+  title: Find a hidden comment
+  goal: Look for a comment in a plain text copy of a document’s markup.
+  tool: grep
+  file: page.txt
+  sha256: 25565242c6b5fb08b9250c72ead82c33d32225cdf3015cbc8b5bbbf5cb7cbf4f
+  guided: grep -F '<!--' page.txt
+  gaps: grep -F '____' page.txt
+  help: Supply the comment opener
+  question: What draft ID appears in the comment?
+  answer: D54
+  hint: Look between the comment markers after the word draft.
+  result: The exported page retained draft D54. Review hidden comments before sharing.
+  reason: A rendered page can omit information still present in the original file.
+- id: manifest
+  title: Review an archive inventory
+  goal: Find entries marked internal in the saved inventory. Read the names without unpacking anything.
+  tool: grep
+  file: inventory.txt
+  sha256: c45c850f021a0c75047af4535d9cbcd5785475c948e5319087d9c296131bea34
+  guided: grep -F internal inventory.txt
+  gaps: grep -F ____ inventory.txt
+  help: Add the classification
+  question: Which file needs review?
+  answer: draft.csv
+  hint: Read the file name on the internal row.
+  result: The manifest lists draft.csv as internal. Hold the export until it is reviewed.
+  reason: An inventory can help spot unintended attachments before opening an archive.
+- id: origin
+  title: Trace the source
+  goal: Read the first event in the file history for draft.csv.
+  tool: head
+  file: history.log
+  sha256: 374361b83ece4cf110175ab5197f99c37fb869a816e52469c87f18d7ac6678ed
+  guided: head -n 1 history.log
+  gaps: head -n ____ history.log
+  help: Show one line
+  question: Which folder held the original?
+  answer: Finance
+  hint: Read the folder name after the word from.
+  result: The original was in Finance. Include that folder and the file name in your report.
+  reason: Keep the source and your observations separate from any assumptions about intent.

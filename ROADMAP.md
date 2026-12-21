@@ -221,7 +221,7 @@ Offline investigations and three local alarms in Watch.
 
 | Item | State | Note |
 |---|---|---|
-| M13-01 Offline learning paths | Planned |  |
+| M13-01 Offline learning paths | Building now |  |
 | M13-02 Three alarms in Watch | Planned |  |
 
 ### Later, the desk

@@ -11,7 +11,7 @@ Good ideas, designed, and **not to be built yet**. Each is hard to do well, and 
 | L05 | A start menu that remembers | The menu runs before the disk is unlocked, so it has nowhere safe to write | M8-03: three choices every time |
 | L06 | A notebook that fills itself | Needs to read every command and result without catching passwords | M6-01: Slate, themed and ready |
 | L07 | Screenshots that hide secrets | Missing one secret is worse than not offering. Needs a tested set | M4-07: capture, record, read text |
-| L08 | Learning paths for every field | Each path is weeks of writing and checking | M5-05: web apps, all eight steps |
+| L08 | Learning paths for every field | Each path is weeks of writing and checking | M5-05 and M10-14 cover Web apps. M13-01 adds Passwords, Traffic and Files with offline investigation records. |
 | L09 | X-ray inside every real menu | Means changing other people's apps | M4-04: a panel beside the menu |
 | L10 | Browse the desk from the phone | Needs a file service on the desk that strangers can't reach | M7-03: files are sent, both ways |
 

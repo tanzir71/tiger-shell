@@ -890,6 +890,21 @@ def test_review_and_grouped_undo(tmp_path, engine):
 
 
 @pytest.mark.skipif(sys.platform != "linux", reason="Linux file flags")
+def test_loadout_findings(tmp_path, engine, monkeypatch):
+    from tigershell import learn
+
+    monkeypatch.setattr(learn, "PROGRESS", tmp_path / "learned.json")
+    path = tmp_path / "findings.toml"
+    name = "passwords/failures"
+    path.write_text(f'tiger_shell=1\n[learned]\n"{name}"=1\n')
+    assert engine.use(path, engine.check(path)["review"])["ok"]
+    assert learn.snapshot()["offline"][0]["steps"][0]["done"]
+    assert engine.snapshot({"learned": {name: 1}})[0]["learned"][name] == 1
+    assert engine.controls.undo()["loadout"]
+    assert not learn.progress()
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux file flags")
 def test_loadout_tool_progress(tmp_path, engine):
     from tigershell import tool_progress
     tool_progress.record("testdisk", answer=True)

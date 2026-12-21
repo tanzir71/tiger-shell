@@ -1,0 +1,3 @@
+09:40:00 desk DNS 79
+09:40:01 desk TCP 60
+09:40:02 desk TLS 240

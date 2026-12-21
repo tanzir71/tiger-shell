@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T09:40Z",
+ "updated": "2026-12-21T09:41Z",
  "milestones": [
   {
    "id": "M0",
@@ -1620,11 +1620,11 @@
      "feature": [
       "toolbox"
      ],
-     "status": "todo",
+     "status": "doing",
      "note": "",
-     "started": "",
+     "started": "2026-12-21T09:41Z",
      "finished": "",
-     "by": ""
+     "by": "codex"
     },
     {
      "id": "M13-02",

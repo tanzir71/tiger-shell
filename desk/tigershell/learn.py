@@ -7,7 +7,7 @@ from threading import Lock
 
 import yaml
 
-from . import evidence, paths, settings
+from . import evidence, offline, paths, settings
 from .controls import ControlError
 
 PATH = paths.REGISTRY / "paths/web-apps.yaml"
@@ -65,9 +65,11 @@ def progress():
         if not isinstance(data, dict):
             raise ValueError("Invalid progress.")
         for key, record in data.items():
+            field = counter(key)
             if (not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", key) or not isinstance(record, dict)
-                    or set(record) != {"times_alone", "last"} or type(record["times_alone"]) is not int
-                    or record["times_alone"] < 0 or not isinstance(record["last"], str)):
+                    or set(record) != {field, "last"} or type(record[field]) is not int
+                    or record[field] < 0 or (field == "solved" and record[field] != 1)
+                    or not isinstance(record["last"], str)):
                 raise ValueError("Invalid step record.")
             date.fromisoformat(record["last"])
         return data
@@ -89,7 +91,24 @@ def _public(path, saved):
 
 def snapshot():
     with _lock:
-        return _public(course(), progress())
+        saved = progress()
+        return {**_public(course(), saved), "offline": offline.public(saved)}
+
+
+def counter(key):
+    return "solved" if key.partition("/")[0] in offline.PATHS else "times_alone"
+
+
+def investigate(action, args):
+    with _lock:
+        return offline.exercise(action, args, progress, _save)
+
+
+def _save(saved):
+    try:
+        settings.write_private(PROGRESS, json.dumps(saved, indent=2, sort_keys=True) + "\n")
+    except OSError as error:
+        raise ControlError("Could not save your progress. Check the space on this desk.", 1) from error
 
 
 def import_progress(counts, dates):
@@ -99,10 +118,10 @@ def import_progress(counts, dates):
         for name, count in counts.items():
             if count:
                 last = date.fromisoformat(dates[name]) if name in dates else date.today()
-                saved[name] = {"times_alone": count, "last": last.isoformat()}
+                saved[name] = {counter(name): count, "last": last.isoformat()}
             else:
                 saved.pop(name, None)
-        settings.write_private(PROGRESS, json.dumps(saved, indent=2, sort_keys=True) + "\n")
+        _save(saved)
 
 
 def web_step(key):
@@ -149,10 +168,7 @@ def check(key, mode, line):
         name = path["id"] + "/" + key
         count = saved.get(name, {}).get("times_alone", 0) + 1
         saved[name] = {"times_alone": count, "last": date.today().isoformat()}
-        try:
-            settings.write_private(PROGRESS, json.dumps(saved, indent=2, sort_keys=True) + "\n")
-        except OSError as error:
-            raise ControlError("Could not save your progress. Check the space on this desk.", 1) from error
+        _save(saved)
         return {"ok": True, "correct": True, "path": _public(path, saved),
                 "message": "Known. You completed this step twice." if count >= 2
                 else "Correct. Try once more on your own."}

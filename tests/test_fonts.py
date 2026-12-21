@@ -13,6 +13,44 @@ from tigershell.controls import ControlError  # noqa: E402
 app = QGuiApplication.instance() or QGuiApplication([])
 
 
+def test_offline_review_and_next_path():
+    from types import SimpleNamespace
+    from PySide6.QtCore import QUrl
+    from PySide6.QtQml import QQmlEngine, QQmlComponent
+    from PySide6.QtQuick import QQuickItem
+    from tigershell import offline
+    from tigershell.bus import StatesBus
+
+    def reply(method, args):
+        if method == "State":
+            cases = offline.public({})
+            for step in cases[0]["steps"]:
+                step["done"] = True
+            return {"steps": [], "offline": cases}
+        return {"ok": True, "preview": "example", "location": "/example"}
+
+    engine = QQmlEngine()
+    desk = StatesBus(SimpleNamespace(entry=lambda: {}, answer=reply), engine)
+    engine.rootContext().setContextProperty("desk", desk)
+    component = QQmlComponent(engine, QUrl.fromLocalFile(str(paths.UI / "OfflinePaths.qml")))
+    view = component.createWithInitialProperties({"active": False, "width": 520, "height": 440})
+    assert isinstance(view, QQuickItem), component.errorString()
+    view.setProperty("active", True)
+    app.processEvents()
+    view.open(1)
+    assert view.property("finished")
+    view.choose(0)
+    app.processEvents()
+    assert view.property("count") == 6 and view.property("location") == "/example"
+    view.advance()
+    assert view.property("finished")
+    view.open(2)
+    app.processEvents()
+    assert view.property("position") == 0 and view.property("count") == 0
+    view.back()
+    assert view.property("gallery")
+
+
 def test_detail_keeps_review_available_on_second_use():
     from types import SimpleNamespace
     from PySide6.QtCore import QUrl
