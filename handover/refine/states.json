@@ -16342,8 +16342,8 @@
    "have": "Reads the dates in a certificate file",
    "where": "desk/tigershell/reports.py, recipe cards and Watch",
    "prove": "Show TLSv1.2 and TLSv1.3 from a local file and leave out comments.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "A local configuration reported TLSv1.2 and TLSv1.3. Commented directives were omitted and the example was labelled.",
    "by": "codex",
    "at": "2026-12-21T11:12Z"
   },
