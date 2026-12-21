@@ -15951,10 +15951,10 @@
    "have": "\"Show a useful message and keep database details in a private log\"",
    "where": "web-apps.yaml",
    "prove": "the same as step 2",
-   "status": "todo",
-   "said": "",
-   "by": "",
-   "at": ""
+   "status": "skip",
+   "said": "Owner chose defensive exercises. Selected visitor-facing messages from a local error log using sed.",
+   "by": "codex",
+   "at": "2026-12-21T09:40Z"
   },
   {
    "id": "F21",
