@@ -3660,10 +3660,10 @@
    "title": "A tool that is not installed",
    "sheet": "The launcher: ",
    "note": "The word is Not installed, in the same place as the kind. The preview gives the install line.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "An absent Exifprobe shows the package warning, install line and Toolbox action. The package list does not give a reliable size, so the preview omits it.",
    "by": "codex",
-   "at": "2026-12-21T14:10Z",
+   "at": "2026-12-21T14:15Z",
    "compared": "2026-12-21T14:14Z",
    "points": [
     5,

@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**643 of 649 finished.** 0 to do, 6 built, not checked, 572 checked, 71 left out.
+**644 of 649 finished.** 0 to do, 5 built, not checked, 573 checked, 71 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 14 of 14 | - | - |
-| M11-04 The launcher | 10 of 16 | R6.5, R6.8, R6.10-12, F36 | - |
+| M11-04 The launcher | 11 of 16 | R6.8, R6.10-12, F36 | - |
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
@@ -144,6 +144,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R6.2 Results, and what the chosen one does** (2026-12-21, codex): The exact page question returns six real results with the local link review selected. The preview explains the editable command and the offline input in place of network operations.
 - **R6.4 The recipe needs something first** (2026-12-21, codex): The local download check shows a missing file and the action to open its recipe. The needed item reflects the local workflow.
+- **R6.5 A tool that is not installed** (2026-12-21, codex): An absent Exifprobe shows the package warning, install line and Toolbox action. The package list does not give a reliable size, so the preview omits it.
 - **R9.1 Terminal, with a command typed** (2026-12-21, codex): Typed-command layout has six tiles, delivery action and four explained parts. The selected inventory review uses a local CSV sample, so the sheet fits its own content.
 - **R9.5 An unknown command** (2026-12-21, codex): Unknown text stays private. The closest command and manual button appear in the empty sheet without echoing the unrecognized input.
 - **R9.11 Padma** (2026-12-21, codex): Padma shows six shortcuts and an editable capture summary with explained parts. Content height follows the local example.
@@ -181,4 +182,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F76 Consent and pictures** (2026-12-21, codex): Verified denial, expiry, per-pair consent, Always, indicator gating and one- and four-second delivery with a recording receiver. Built the patched share plugin and read 1280 by 720 and 640 by 360 pictures from a local PipeWire test stream. The real portal prompted but virtual KWin refused the software compositor. Physical desktop and APK tests remain with the handoff.
 - **F77 Click and stop** (2026-12-21, codex): Linux tests verified fractional coordinates, left and right portal calls, stale and reused frames, Stop, Done, loss of the portal, lock, permission loss, disconnect, missing indicator, ten-minute expiry and a fresh session on restart. The tests used a recording pointer and no physical phone.
 - **X10.4 On the desk: one row in the menu** (2026-12-21, codex): Compared the real Dolphin menu on report.txt. Send and Share are adjacent. Dolphin puts Show the command before both and paints the highlight only on hover.
-- **X10.6 Too much at once** (2026-12-21, codex): Checked the large folder name, wait explanation and both actions in the Plasma notice. Plasma chooses the button padding and time.
