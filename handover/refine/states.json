@@ -16270,10 +16270,10 @@
    "title": "A long result",
    "sheet": "Run here and review the result",
    "note": "20 lines, then the rest on demand. The whole result is never thrown away while the window is open.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The compact result has a 214-line expansion link, time and all three actions. The revised recipe shows dated Watch observations and a fourth scrollable row. Opened all 214 lines and collapsed to 20 in Toolbox.",
    "by": "codex",
-   "at": "2026-12-21T11:29Z",
+   "at": "2026-12-21T11:33Z",
    "compared": "2026-12-21T11:33Z",
    "points": [
     5,
