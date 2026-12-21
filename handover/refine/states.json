@@ -4095,10 +4095,10 @@
    "title": "The question",
    "sheet": "Toolbox: The right column, state by state",
    "note": "Two answers, no score. The main button is gone while it is open, so nothing competes.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The two-choice question has no primary action. The real comparison pair and the local topic change the line breaks.",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T13:59Z",
    "points": [
     4,
