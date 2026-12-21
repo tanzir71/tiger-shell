@@ -16357,10 +16357,10 @@
    "title": "Why there is no Run here",
    "sheet": "Run here and review the result",
    "note": "Said on every recipe that changes something or needs admin, so the missing button is no mystery.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the file, warning, timing, two actions and Terminal explanation. Retained the existing editable file picker and file-size-dependent time. The description covers all supported files.",
    "by": "codex",
-   "at": "2026-12-21T11:29Z",
+   "at": "2026-12-21T11:33Z",
    "compared": "2026-12-21T11:33Z",
    "points": [
     3,

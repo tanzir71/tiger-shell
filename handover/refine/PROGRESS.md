@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**606 of 640 finished.** 29 to do, 5 built, not checked, 507 checked, 99 left out.
+**607 of 640 finished.** 29 to do, 4 built, not checked, 508 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
 | M13-04 Cover before you share | 11 of 11 | - | - |
-| M13-05 Run here and review the result | 6 of 11 | X6.7-8, F71, F72, F73 | - |
+| M13-05 Run here and review the result | 7 of 11 | X6.8, F71, F72, F73 | - |
 
 ## Left out, and why
 
@@ -174,6 +174,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X6.4 A long result** (2026-12-21, codex): The compact result has a 214-line expansion link, time and all three actions. The revised recipe shows dated Watch observations and a fourth scrollable row. Opened all 214 lines and collapsed to 20 in Toolbox.
 - **X6.5 It did not work** (2026-12-21, codex): Matched the amber warning, separate diagnostic, Open Connections and Run again. The example reports unavailable Watch history for the chosen connection, as required by the revised workflow.
 - **X6.6 It tried to write** (2026-12-21, codex): Matched the amber lock, command preview and two Terminal choices. The worker reports a restricted operation on the displayed command. The kernel signal does not identify a destination folder, so the warning names none.
+- **X6.7 Why there is no Run here** (2026-12-21, codex): Compared the file, warning, timing, two actions and Terminal explanation. Retained the existing editable file picker and file-size-dependent time. The description covers all supported files.
 - **F5 Map my network** (2026-12-21, codex): A marked Watch history returned the printer and its last address. Changing the connection token invalidated the previous terminal line.
 - **F6 Review a device in Watch** (2026-12-21, codex): Look closer opened the device card and preselected the Watch record. The report included count and address. A different hardware address was rejected.
 - **F8 Who is using my Wi-Fi** (2026-12-21, codex): A router export matched a known printer, flagged an unseen tablet and counted a malformed row. No contact with either device.
@@ -207,4 +208,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X5.3 What you decided** (2026-12-21, codex): KWin, 3/4 colours. Three decisions with dates, Ask again and Let it type. The sidebar highlights history and the keyboard row names the only-keyboard exception.
 - **X5.4 The router changed** (2026-12-21, codex): Plasma 340x98, 3/4 colours. Persistent router notice shows Look closer before Leave network. Live listener popup underneath is outside the measured card.
 - **X5.5 A program opens a door** (2026-12-21, codex): Plasma 340x114, 3/4 colours. Same icon, port and two actions. The wording allows for a firewall and avoids claiming an unobserved launch source.
-- **X5.6 A new keyboard** (2026-12-21, codex): Plasma 340x98, all four colours. Held keyboard with refusal first, then approval. Software shadow and text edges differ.
