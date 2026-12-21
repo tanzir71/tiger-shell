@@ -22,6 +22,8 @@ When it runs out, open the next one in the same folder and say the same thing. I
 
 **Questions that were open are answered** in `handover/01-DECISIONS.md`, "Decided for the refinement", so nobody has to wait for you. Read that table once. Change a line, and the agents follow your version.
 
+The [optional feature shortlist](FEATURE-PRIORITIES.md) groups deferred ideas and remaining gaps by ID so you can choose what to build next.
+
 **Changing the plan**: edit `docs/data/roadmap.json` and the brief, or ask an agent to. To build a later idea, move it from `later` into a milestone and write its brief.
 
 ## What only you can do
