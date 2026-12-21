@@ -2,7 +2,7 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 23 of 28 built
+## Phone app: 24 of 28 built
 
 ### A1 Pairing (5 of 5)
 
@@ -69,13 +69,13 @@ Nothing was tested on the way here. All of it happens now.
 | A6-03 Large files and lost connections | Tested | Tested 2 GiB TLS streaming SHA-256, 200/200 photo batch on Android 9 and 16, mid-transfer drop cleanup and ENOSPC full-disk cleanup |
 | A6-04 Permissions and privacy | Tested | Tested refused/granted permission cycling with 0 crashes, private storage audit, 0 external app-UID sockets and -tcpdump captures on Android 9 and Android 16 |
 
-### A7 Refine (0 of 5)
+### A7 Refine (1 of 5)
 
 The states the first pictures did not show, and a file that installs.
 
 | Item | State | Note |
 |---|---|---|
-| A7-01 Finding and pairing, in the desk's words | Building now |  |
+| A7-01 Finding and pairing, in the desk's words | Built | Finding and pairing screens now match the desk's wording, 30-second help, 8-character code and mismatch warning |
 | A7-02 When the link is not all there | Building now |  |
 | A7-03 What the phone must allow | Building now |  |
 | A7-04 Sending, speaking, and Padma | Building now |  |

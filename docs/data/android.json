@@ -387,10 +387,10 @@
      "feature": [
       "phone"
      ],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Finding and pairing screens now match the desk's wording, 30-second help, 8-character code and mismatch warning",
      "started": "2026-12-21T12:29Z",
-     "finished": "",
+     "finished": "2026-12-21T12:54Z",
      "by": "gemini"
     },
     {
@@ -479,6 +479,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T12:54Z",
+   "id": "A7-01",
+   "state": "done",
+   "text": "Finding and pairing screens now match the desk's wording, 30-second help, 8-character code and mismatch warning",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-21T12:01Z",
    "id": "A6-04",
