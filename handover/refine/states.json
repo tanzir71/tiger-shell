@@ -16212,10 +16212,10 @@
    "title": "Running",
    "sheet": "Run here and review the result",
    "note": "Lines appear as they come. Stop is always there. Nothing under it jumps.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Matched the two incoming lines, elapsed time, thin bar and Stop. The defensive version reads saved Watch addresses and observation times. The bar shows elapsed time against the 30 second limit.",
    "by": "codex",
-   "at": "2026-12-21T11:29Z",
+   "at": "2026-12-21T11:33Z",
    "compared": "2026-12-21T11:33Z",
    "points": [
     4,
