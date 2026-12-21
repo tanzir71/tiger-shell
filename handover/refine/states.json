@@ -11884,10 +11884,10 @@
    "title": "It needs a network of yours",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "The same card as a recipe. Never fills in a stranger’s network.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The scoped inventory check shows the selected local file in the quoted command, permission hint and example reset. No network switch is needed as the input is a file.",
    "by": "codex",
-   "at": "2026-12-21T14:01Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T14:04Z",
    "points": [
     2,
