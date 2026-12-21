@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T12:35Z",
+ "updated": "2026-12-21T12:53Z",
  "milestones": [
   {
    "id": "M0",
@@ -1704,10 +1704,10 @@
      "feature": [
       "phone"
      ],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Choose which phone may see the desk, approve sharing and stop it from the panel or bar.",
      "started": "2026-12-21T12:35Z",
-     "finished": "",
+     "finished": "2026-12-21T12:53Z",
      "by": "codex"
     }
    ]
@@ -1796,6 +1796,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T12:53Z",
+   "id": "M13-07",
+   "state": "done",
+   "text": "Choose which phone may see the desk, approve sharing and stop it from the panel or bar.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T12:35Z",
    "id": "M13-06",
@@ -2347,13 +2354,6 @@
    "id": "M9-03",
    "state": "doing",
    "text": "Round 6, second batch, checked in fresh Plasma pictures: X-ray chip 24 high at 7%, clock 12 medium 15 from the edge, grey cheat-sheet handle 4 above the edge, popups corner 14 (new token shape.radius.panel), control centre text and icon colours, spacing, slider and power row as 4.3, Connections corner and height, start menu icons centred on their rows with 13 px titles. tests/PARITY.md lists every fix with its cause and the 32 open rows; the dock needs our own widget (owner decision).",
-   "by": "claude"
-  },
-  {
-   "at": "2026-12-19T22:11Z",
-   "id": "M9-03",
-   "state": "doing",
-   "text": "Round 6, full parity check: every desk picture now has a matching shot (window states, X-ray open, arranged windows, login, lock, start menu booted in QEMU, four themes), audited in four measured reports in tests/parity/. Fixed: open terminals and icons now follow theme changes (Konsole setProfile, FollowsColorScheme), start menu descriptions were hidden by GRUB's draw order, login shows one field, sharp tiger mark, control centre insets, launcher stop words. Next agent: read tests/PARITY.md 'Still different' (31 items in the order people notice them, each with its report), verify round 6 in all four themes, then the FIX rows; the dock needs our own widget (see 'The dock').",
    "by": "claude"
   }
  ]
