@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T01:32Z",
+ "updated": "2026-12-21T01:46Z",
  "milestones": [
   {
    "id": "M0",
@@ -1477,10 +1477,10 @@
      "summary": "Five steps, each of which you can skip.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Try a Bangla keyboard, see themes change and check where your files will stay in the five steps of Welcome.",
      "started": "2026-12-21T01:32Z",
-     "finished": "",
+     "finished": "2026-12-21T01:46Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T01:46Z",
+   "id": "M12-10",
+   "state": "done",
+   "text": "Try a Bangla keyboard, see themes change and check where your files will stay in the five steps of Welcome.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T01:32Z",
    "id": "M12-09",
@@ -2228,13 +2235,6 @@
    "id": "M9-01",
    "state": "tested",
    "text": "Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:25Z",
-   "id": "M1-09",
-   "state": "tested",
-   "text": "Verified 38 unique titles, one main heading and description per page, the error page and 37 sitemap entries.",
    "by": "codex"
   }
  ]
