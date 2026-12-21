@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T02:16Z",
+ "updated": "2026-12-21T02:33Z",
  "milestones": [
   {
    "id": "M0",
@@ -1513,10 +1513,10 @@
      "summary": "Both sites in one list, with no way out of this computer.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Practice sites show when they are running, with separate Copy buttons and a private PHP service for DVWA",
      "started": "2026-12-21T02:16Z",
-     "finished": "",
+     "finished": "2026-12-21T02:33Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T02:33Z",
+   "id": "M12-13",
+   "state": "done",
+   "text": "Practice sites show when they are running, with separate Copy buttons and a private PHP service for DVWA",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T02:16Z",
    "id": "M12-12",
@@ -2228,13 +2235,6 @@
    "id": "M9-02",
    "state": "doing",
    "text": "Dolphin is now required, widget warnings are gone and setup waits longer for a busy Plasma. 109 tests pass, including every control's undo. Next: theme restore on uninstall (#20) and the VM undo failure (#19).",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:35Z",
-   "id": "M9-02",
-   "state": "doing",
-   "text": "Kali restored the original panels and assigned all six Tiger Shell keys. 62 tests cover storage, phones, Zsh and loadouts. Next: check login, the app menus and uninstall in the VM.",
    "by": "codex"
   }
  ]
