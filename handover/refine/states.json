@@ -17218,10 +17218,10 @@
    "have": "Send to phone stands in menus and notices without a phone",
    "where": "one shared answer, State(\"phone\").link, read by capture, arrivals, clips, speech, launcher, xray and the dock",
    "prove": "desk phone link off, then the file menu, a saved picture, the Speaking list, the launcher, Arrivals, the shelf and the control centre: no word about a phone but the switch itself",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the off file menu, saved capture, mic list, control centre and explicit ring query. Verified the phone gates in Shelf and Arrivals and ran the desktop suite. Local files remain available.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z"
+   "at": "2026-12-21T12:29Z"
   },
   {
    "id": "F57",
