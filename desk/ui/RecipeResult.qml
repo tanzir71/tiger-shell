@@ -33,6 +33,8 @@ ColumnLayout {
             font.family: Kit.Theme.family
             font.pixelSize: root.done ? Kit.Theme.body : Kit.Theme.label
             font.weight: root.done ? Font.Medium : Font.Normal
+            lineHeightMode: Text.FixedHeight
+            lineHeight: Kit.Theme.grow(root.done ? 18 : 16)
             text: root.result.summary || ""
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
@@ -59,10 +61,13 @@ ColumnLayout {
             C.ScrollBar.vertical: Kit.ScrollBar {}
             onModelChanged: if (root.running) Qt.callLater(positionViewAtEnd)
             delegate: Text {
+                id: row
                 required property int index
                 required property string modelData
+                readonly property bool highlight: root.done && root.listeners && index > 0 && width > Kit.Theme.grow(320)
                 width: ListView.view.width - 8
-                text: modelData
+                leftPadding: highlight ? program.implicitWidth : 0
+                text: highlight ? modelData.slice(15) : modelData
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 lineHeightMode: Text.FixedHeight
@@ -72,6 +77,16 @@ ColumnLayout {
                 font.pixelSize: Kit.Theme.label
                 color: root.done && root.listeners && index === 0 ? Kit.Theme.textTertiary :
                     root.running || root.done ? Kit.Theme.textSecondary : Kit.Theme.textTertiary
+                Text {
+                    id: program
+                    visible: row.highlight
+                    text: visible ? row.modelData.slice(0, 15) : ""
+                    textFormat: Text.PlainText
+                    lineHeightMode: Text.FixedHeight
+                    lineHeight: root.lineHeight
+                    font: row.font
+                    color: Kit.Theme.textPrimary
+                }
             }
         }
         Kit.Button {

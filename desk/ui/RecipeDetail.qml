@@ -281,7 +281,12 @@ Item {
                     font.pixelSize: Kit.Theme.title
                     font.weight: Font.DemiBold
                 }
-                Hint { text: root.summary; font.pixelSize: Kit.Theme.body }
+                Hint {
+                    text: root.summary
+                    font.pixelSize: Kit.Theme.body
+                    lineHeightMode: Text.FixedHeight
+                    lineHeight: Kit.Theme.grow(18)
+                }
             }
             Rectangle {
                 visible: !root.reviewing && root.scoped && !root.folded

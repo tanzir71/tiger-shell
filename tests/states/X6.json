@@ -8,7 +8,7 @@
   "answers": {
    "State recipes": {"from":"desk","change":{"network":{"mine":true,"name":"Home lab","token":"dddddddddddddddddddddddddddddddd","interface":"wlan0","options":[]}}},
    "Act recipes preview": {"ok":true,"line":"ss -lntup"},
-   "Act recipes run": {"ok":true,"job":"sample","phase":"done","when":"17:46","seconds":0.1,"summary":"3 listeners. 2 use a network address.","lines":["Who             Door    Bound to","kdeconnectd     1716    network interface","python3         8000    network interface","mariadbd        3306    this computer only"]},
+   "Act recipes run": {"ok":true,"job":"sample","phase":"done","when":"17:46","seconds":0.1,"summary":"3 listeners. 2 use a network address.","lines":["Who            Door    Bound to","kdeconnectd    1716    network interface","python3        8000    network interface","mariadbd       3306    this computer only"]},
    "Act recipes stop": {"ok":true},
    "Act recipes poll": {"ok":true,"unchanged":true}
   }

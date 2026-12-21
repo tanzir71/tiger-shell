@@ -46,7 +46,7 @@ def stamp(path):
 
 
 def _listeners(lines):
-    table = ["Who             Door    Bound to"]
+    table = ["Who            Door    Bound to"]
     seen = set()
     outside = 0
     for line in lines:
@@ -68,7 +68,8 @@ def _listeners(lines):
                 continue
             seen.add(key)
             outside += not local
-            table.append(f"{name:<15} {port:<7} {'this computer only' if local else 'network interface'}")
+            display = name if len(name) <= 14 else name[:13] + "…"
+            table.append(f"{display:<15}{port:<8}{'this computer only' if local else 'network interface'}")
     n = len(seen)
     if not n:
         return "No listening sockets were reported.", []

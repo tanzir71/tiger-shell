@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**600 of 640 finished.** 29 to do, 11 built, not checked, 501 checked, 99 left out.
+**601 of 640 finished.** 29 to do, 10 built, not checked, 502 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
 | M13-04 Cover before you share | 11 of 11 | - | - |
-| M13-05 Run here and review the result | 0 of 11 | X6.1-8, F71, F72, F73 | - |
+| M13-05 Run here and review the result | 1 of 11 | X6.2-8, F71, F72, F73 | - |
 
 ## Left out, and why
 
@@ -168,6 +168,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **X6.1 Run here** (2026-12-21, codex): Compared the command, three facts and three buttons at 644 by 208. The subtitle explains the addresses that ss reports because a local listening socket alone cannot establish reachability. The sampled accent crosses the button text.
 - **F5 Map my network** (2026-12-21, codex): A marked Watch history returned the printer and its last address. Changing the connection token invalidated the previous terminal line.
 - **F6 Review a device in Watch** (2026-12-21, codex): Look closer opened the device card and preselected the Watch record. The report included count and address. A different hardware address was rejected.
 - **F8 Who is using my Wi-Fi** (2026-12-21, codex): A router export matched a known printer, flagged an unseen tablet and counted a malformed row. No contact with either device.
@@ -207,4 +208,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F62 A new listener** (2026-12-21, codex): In a network-disabled container, opened real wildcard and loopback listeners. Ignored baseline and loopback. Remembered approval and reversed it. Rejected wrong process identity, closed ports and unknown owners. Stopped only the verified child via pidfd.
 - **F63 A new keyboard** (2026-12-21, codex): Simulated USB add, approval, refusal, review, unplug, node reuse, missing last keyboard and lease loss. Verified systemd units, udev rule and actual socket handshake in Docker. Physical USB and compositor timing remain untested.
 - **F64 Review alarm decisions** (2026-12-21, codex): Verified opt-outs, private bus caller checks, notice actions, expired and stale decisions and private storage. Reviewed three KWin screens and four Plasma notices. 414 Linux desktop tests and 11 website tests passed.
-- **X4.1 More than one path** (2026-12-21, codex): KWin 1180x690, 7/9 colours. Web apps first, three offline cards and progress. Account investigation changes the summary and tools. Added Back to Learn for small screens.

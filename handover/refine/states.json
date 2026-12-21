@@ -16183,13 +16183,16 @@
    "title": "Run here",
    "sheet": "Run here and review the result",
    "note": "Only on recipes that change nothing and need no admin. Put in Terminal stays, for who wants to see it happen.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the command, three facts and three buttons at 644 by 208. The subtitle explains the addresses that ss reports because a local listening socket alone cannot establish reachability. The sampled accent crosses the button text.",
    "by": "codex",
-   "at": "2026-12-21T11:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T11:33Z",
+   "compared": "2026-12-21T11:33Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/X6/X6.1.jpg",
    "picture": "handover/design/optional/X6/X6.1.jpg",
    "numbers": "handover/design/optional/X6-run-it-here.txt",
    "size": [
@@ -16213,9 +16216,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T11:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T11:33Z",
+   "points": [
+    4,
+    4
+   ],
+   "ours": "tests/parity/refine/X6/X6.2.jpg",
    "picture": "handover/design/optional/X6/X6.2.jpg",
    "numbers": "handover/design/optional/X6-run-it-here.txt",
    "size": [
@@ -16239,9 +16245,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T11:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T11:33Z",
+   "points": [
+    5,
+    6
+   ],
+   "ours": "tests/parity/refine/X6/X6.3.jpg",
    "picture": "handover/design/optional/X6/X6.3.jpg",
    "numbers": "handover/design/optional/X6-run-it-here.txt",
    "size": [
@@ -16265,9 +16274,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T11:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T11:33Z",
+   "points": [
+    5,
+    6
+   ],
+   "ours": "tests/parity/refine/X6/X6.4.jpg",
    "picture": "handover/design/optional/X6/X6.4.jpg",
    "numbers": "handover/design/optional/X6-run-it-here.txt",
    "size": [
@@ -16291,9 +16303,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T11:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T11:33Z",
+   "points": [
+    5,
+    5
+   ],
+   "ours": "tests/parity/refine/X6/X6.5.jpg",
    "picture": "handover/design/optional/X6/X6.5.jpg",
    "numbers": "handover/design/optional/X6-run-it-here.txt",
    "size": [
@@ -16317,9 +16332,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T11:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T11:33Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/X6/X6.6.jpg",
    "picture": "handover/design/optional/X6/X6.6.jpg",
    "numbers": "handover/design/optional/X6-run-it-here.txt",
    "size": [
@@ -16343,9 +16361,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T11:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T11:33Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/X6/X6.7.jpg",
    "picture": "handover/design/optional/X6/X6.7.jpg",
    "numbers": "handover/design/optional/X6-run-it-here.txt",
    "size": [
@@ -16369,9 +16390,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T11:29Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T11:33Z",
+   "points": [
+    5,
+    6
+   ],
+   "ours": "tests/parity/refine/X6/X6.8.jpg",
    "picture": "handover/design/optional/X6/X6.8.jpg",
    "numbers": "handover/design/optional/X6-run-it-here.txt",
    "size": [
