@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T04:00Z",
+ "updated": "2026-12-21T04:01Z",
  "milestones": [
   {
    "id": "M0",
@@ -1139,7 +1139,7 @@
      "summary": "Practice, Watch and the sign-in screen each say what the password is for.",
      "effort": "S",
      "feature": [],
-     "status": "blocked",
+     "status": "doing",
      "note": "Nine installed Polkit actions verified with pkaction. Four Watch requests in a simulated 30 minutes used one helper, ended on EOF and refused a changed scope. Live auth needs a signed-in logind session. R5.12–16 compared with KDE 6.7.4 QuickAuthDialog.qml rendered read-only. policykitlistener.cpp ignores the policy icon. The agent supplies the lock icon, its own buttons and failure handling. R5.17 and F25 still need live verification.",
      "started": "2026-12-20T16:49Z",
      "finished": "",

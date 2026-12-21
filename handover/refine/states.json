@@ -3312,11 +3312,11 @@
    "title": "Wrong passphrase",
    "sheet": "Notices and questions: Admin prompts: each one names its own job",
    "note": "Says it under the field. The text stays chosen, so typing replaces it.",
-   "status": "todo",
-   "said": "",
-   "by": "",
-   "at": "",
-   "compared": "2026-12-20T16:57Z",
+   "status": "skip",
+   "said": "KDE 6.7.4 QuickAuthDialog showed its own red failure banner, lock icon and OK button in the read-only layout check. No credentials were submitted.",
+   "by": "codex",
+   "at": "2026-12-21T04:02Z",
+   "compared": "2026-12-21T04:02Z",
    "points": [
     1,
     4
@@ -3345,9 +3345,12 @@
    "said": "",
    "by": "",
    "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T04:02Z",
+   "points": [
+    2,
+    4
+   ],
+   "ours": "tests/parity/refine/R5/R5.17.jpg",
    "picture": "handover/design/refine/R5/R5.17.jpg",
    "numbers": "handover/design/refine/R5-notices-and-questions.txt",
    "size": [

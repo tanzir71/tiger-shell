@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**537 of 569 finished.** 32 to do, 0 built, not checked, 452 checked, 85 left out.
+**538 of 569 finished.** 31 to do, 0 built, not checked, 452 checked, 86 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-13 The recipe page | 19 of 19 | - | - |
 | M10-14 The learning path, with real tools | 1 of 9 | - | R7.13, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 6 of 6 | - | - |
-| M10-16 Admin prompts that name their job | 5 of 7 | - | R5.16-17 |
+| M10-16 Admin prompts that name their job | 6 of 7 | - | R5.17 |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
@@ -67,6 +67,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R5.13 Watch**: The Watch approval names the network and interval. KDE policykitlistener.cpp supplies a lock in place of the Watch icon.
 - **R5.14 The sign-in screen**: The sign-in approval explains the colour change. KDE policykitlistener.cpp ignores the policy icon and QuickAuthDialog shows a lock.
 - **R5.15 Set up saving**: The storage approval names the stick operation. KDE policykitlistener.cpp ignores the policy icon and QuickAuthDialog shows a lock.
+- **R5.16 Wrong passphrase**: KDE 6.7.4 QuickAuthDialog showed its own red failure banner, lock icon and OK button in the read-only layout check. No credentials were submitted.
 - **R6.2 Results, and what the chosen one does**: Compared six results, group labels, highlighted row, preview, facts and actions. Used a local file recipe. Mapping commands and related actions excluded.
 - **R6.4 The recipe needs something first**: A file recipe shows its missing download before opening the card. The pictured network action was excluded. The existing network permission stays in Recipes.
 - **R6.5 A tool that is not installed**: Compared the missing-package badge, install preview and two actions with exifprobe. No offensive tool setup was added. The package database did not supply a download size.
