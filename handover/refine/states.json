@@ -15235,10 +15235,10 @@
    "have": "KDE Connect listens on every network in every mode, because asking it anything starts it",
    "where": "phone.py _call (NO_AUTO_START), an autostart condition on the kernel command line",
    "prove": "ss -ltnup shows no 1716 in Touch nothing, and shows it after Phone was opened",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "In QEMU Touch nothing, ss -ltnup found no 1716 after login, State phone or Arrivals. Opening Phone started kdeconnectd on TCP and UDP 1716.",
    "by": "codex",
-   "at": "2026-12-20T23:49Z"
+   "at": "2026-12-21T00:01Z"
   },
   {
    "id": "F41",
