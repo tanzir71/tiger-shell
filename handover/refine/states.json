@@ -8001,10 +8001,10 @@
    "title": "Try the launcher",
    "sheet": "Welcome: The five steps",
    "note": "Ends by doing the thing. The answer opens for real.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Key caps, example, cursor, Finish and Try it match. Opened the launcher with the entire question and no command run. Foot dots as specified, frame shadow varies.",
    "by": "codex",
-   "at": "2026-12-21T01:45Z",
+   "at": "2026-12-21T01:46Z",
    "compared": "2026-12-21T01:45Z",
    "points": [
     7,
