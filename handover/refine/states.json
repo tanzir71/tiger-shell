@@ -6754,10 +6754,10 @@
    "title": "Padma",
    "sheet": "Watch and Connections: ",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Padma matches all eight colour points and the three device rows. The picture omits Add despite an active Bluetooth device. Kept the working pairing link on all themes when the adapter is present, adding 44 px.",
    "by": "codex",
-   "at": "2026-12-21T00:27Z",
+   "at": "2026-12-21T00:30Z",
    "compared": "2026-12-21T00:30Z",
    "points": [
     8,
