@@ -8146,10 +8146,10 @@
    "title": "Saving is on",
    "sheet": "The stick and practice sites: Storage",
    "note": "What uses the space, in words a person would use. Dot folders are added up as App files.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same saved status, four folder bars, right-aligned sizes and three actions. Bars use byte ratios and the KWin surround and type edges differ. Passphrase change opens Disks, not exercised on hardware.",
    "by": "codex",
-   "at": "2026-12-21T02:07Z",
+   "at": "2026-12-21T02:10Z",
    "compared": "2026-12-21T02:08Z",
    "points": [
     3,
@@ -8179,7 +8179,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:09Z",
-   "compared": "2026-12-21T02:08Z",
+   "compared": "2026-12-21T02:10Z",
    "points": [
     3,
     5
@@ -8353,7 +8353,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:08Z",
-   "compared": "2026-12-21T02:08Z",
+   "compared": "2026-12-21T02:10Z",
    "points": [
     4,
     4
@@ -8382,7 +8382,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:08Z",
-   "compared": "2026-12-21T02:08Z",
+   "compared": "2026-12-21T02:10Z",
    "points": [
     1,
     3
@@ -8411,7 +8411,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:08Z",
-   "compared": "2026-12-21T02:08Z",
+   "compared": "2026-12-21T02:10Z",
    "points": [
     2,
     3
@@ -8440,7 +8440,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:09Z",
-   "compared": "2026-12-21T02:08Z",
+   "compared": "2026-12-21T02:10Z",
    "points": [
     1,
     2
@@ -8469,7 +8469,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:09Z",
-   "compared": "2026-12-21T02:08Z",
+   "compared": "2026-12-21T02:10Z",
    "points": [
     4,
     5

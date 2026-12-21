@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**471 of 569 finished.** 64 to do, 34 built, not checked, 413 checked, 58 left out.
+**472 of 569 finished.** 64 to do, 33 built, not checked, 414 checked, 58 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-08 Speaking | 13 of 13 | - | - |
 | M12-09 Look and Loadouts | 13 of 13 | - | - |
 | M12-10 Welcome | 10 of 10 | - | - |
-| M12-11 The stick | 0 of 13 | R16.1-12, F45 | - |
+| M12-11 The stick | 1 of 13 | R16.2-12, F45 | - |
 | M12-12 Put a copy back | 0 of 1 | - | F46 |
 | M12-13 Practice sites | 0 of 6 | - | R16.13-17, F47 |
 | M12-14 The start menu, starting and leaving | 0 of 9 | - | R4.9, R17.1-5, R17.16-18 |
@@ -121,6 +121,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R16.1 Saving is on** (2026-12-21, codex): Same saved status, four folder bars, right-aligned sizes and three actions. Bars use byte ratios and the KWin surround and type edges differ. Passphrase change opens Disks, not exercised on hardware.
 - **R15.1 Language and keyboard** (2026-12-21, codex): Both language rows, checked options, key caps and live sample match. Typed কি, বাংলা and English through Fcitx in KWin. Footer dots added per brief throughout, native frame edges and text rasterisation vary.
 - **R15.2 Choose a theme** (2026-12-21, codex): Monsoon, Padma, Jonaki and Neel in the same 2 by 2 grid with matching three dots, check and navigation. Press changed the live desk. Footer dots per brief, KWin shadow differs.
 - **R15.3 Save your work: not set up yet** (2026-12-21, codex): Same two-line hint, model, free amount, fill and passphrase reminder using example stick data. Set it up opened This stick. Native KWin edges and required footer dots differ.
@@ -160,4 +161,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R13.6 Taking the picture in 3 seconds** (2026-12-21, codex): The small dark 64 px timer, corner and white numeral align. Shift with Photo counted down to a saved, copied screenshot. The live Konsole frame and contents differ. Used Spectacle XCB over Xvfb because KWin QPainter cancelled ScreenShot2.
 - **R13.7 Saved** (2026-12-21, codex): All six colour points, preview size and Open, Send to phone and Delete align. The thumbnail shows the actual test screen. Repeated under the debugger after preserving the native layout on dismissal. No more grid warnings or crash.
 - **R13.8 Read text** (2026-12-21, codex): Same count, two lines of quoted text, icon and Open in Slate. One sample on a button letter differs with software font edges. Separately copied text from Konsole with local Tesseract.
-- **R13.9 No words there** (2026-12-21, codex): Amber letters, no words, two lines and Try again align. The button centre lands on a different antialiased letter edge. Empty OCR left the clipboard alone in tests.
