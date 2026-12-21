@@ -325,10 +325,10 @@
    "title": "Padma",
    "sheet": "The phone’s side: Sending, speaking, and Padma",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Matches R21.12 on Padma light theme (crisp #ffffff/#f7f9f9/#0f6e86/#166e4c surfaces, progress bar, On both and Waiting for Wi-Fi); Android status bar and gesture pill are allowed differences.",
    "by": "gemini",
-   "at": "2026-12-21T12:54Z",
+   "at": "2026-12-21T12:55Z",
    "compared": "2026-12-21T12:54Z",
    "points": [
     6,

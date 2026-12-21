@@ -2,19 +2,20 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**11 of 13 finished.** 1 to do, 1 built, not checked, 11 checked, 0 left out.
+**12 of 13 finished.** 1 to do, 0 built, not checked, 12 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
 | A7-01 Finding and pairing, in the desk's words | 3 of 3 | - | - |
 | A7-02 When the link is not all there | 3 of 3 | - | - |
 | A7-03 What the phone must allow | 3 of 3 | - | - |
-| A7-04 Sending, speaking, and Padma | 2 of 3 | R21.12 | - |
+| A7-04 Sending, speaking, and Padma | 3 of 3 | - | - |
 | A7-05 An app that installs | 0 of 1 | - | F53 |
 
 ## Checked last
 
 - **R21.11 Nothing heard** (2026-12-21, gemini): Matches R21.11 on Monsoon (3 of 3 colour points agree, Bangla transcript kept at top, warn note and orange hold-to-talk mic button); Android status bar and gesture pill are allowed differences.
+- **R21.12 Padma** (2026-12-21, gemini): Matches R21.12 on Padma light theme (crisp #ffffff/#f7f9f9/#0f6e86/#166e4c surfaces, progress bar, On both and Waiting for Wi-Fi); Android status bar and gesture pill are allowed differences.
 - **R21.1 Nothing found** (2026-12-21, gemini): Matches R21.1 on Monsoon (7 of 7 colour points agree); Android status bar and gesture nav inset shift bottom buttons up slightly, which is allowed.
 - **R21.2 Compare the code** (2026-12-21, gemini): Matches R21.2 on Monsoon (5 of 5 colour points agree, 44dp tiger icon, 8-char code 4F2A 91C7); Android status bar and gesture bar inset are allowed differences.
 - **R21.3 The codes were different** (2026-12-21, gemini): Matches R21.3 on Monsoon (2 of 2 colour points agree, mismatch warning and Look again button); Android status bar and gesture nav inset are allowed differences.
