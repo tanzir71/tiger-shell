@@ -15603,10 +15603,10 @@
    "title": "The router changed",
    "sheet": "Three alarms in Watch",
    "note": "Stays until answered. Leave is never the first button, because it cuts you off.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Plasma 340x98, 3/4 colours. Persistent router notice shows Look closer before Leave network. Live listener popup underneath is outside the measured card.",
    "by": "codex",
-   "at": "2026-12-21T10:07Z",
+   "at": "2026-12-21T10:09Z",
    "compared": "2026-12-21T10:07Z",
    "points": [
     3,
