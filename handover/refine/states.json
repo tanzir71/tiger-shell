@@ -15564,10 +15564,10 @@
    "have": "PHP runs outside the private network",
    "where": "desk/practice/",
    "prove": "a page on the site cannot reach another container",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Kali systemd container on an internal network. Normal PHP read a static page in a sibling container. The same page through DVWA could not. Nginx and private FPM shared a separate network namespace. Login returned HTTP 200. Stop closed the workers, nginx and loopback socket. See tests/SECURITY.md section 9.",
    "by": "codex",
-   "at": "2026-12-21T02:30Z"
+   "at": "2026-12-21T02:33Z"
   },
   {
    "id": "F48",

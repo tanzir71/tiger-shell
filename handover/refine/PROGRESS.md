@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**490 of 569 finished.** 57 to do, 22 built, not checked, 428 checked, 62 left out.
+**491 of 569 finished.** 57 to do, 21 built, not checked, 429 checked, 62 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-10 Welcome | 10 of 10 | - | - |
 | M12-11 The stick | 13 of 13 | - | - |
 | M12-12 Put a copy back | 1 of 1 | - | - |
-| M12-13 Practice sites | 5 of 6 | F47 | - |
+| M12-13 Practice sites | 6 of 6 | - | - |
 | M12-14 The start menu, starting and leaving | 0 of 9 | - | R4.9, R17.1-5, R17.16-18 |
 | M12-15 Signing in and the lock screen | 0 of 10 | - | R17.6-15 |
 | M12-16 The service and its notices | 0 of 1 | - | F48 |
@@ -128,6 +128,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R16.13 Both stopped** (2026-12-21, codex): Two 59 px rows, flasks, text and Start actions line up in Toolbox. The crop is inside the window, and software text edges differ at the button samples.
 - **R16.14 Starting** (2026-12-21, codex): The passphrase, Stop and the muted second Start match, including all seven colour points. Only text edges and the crop inside Toolbox differ.
 - **R16.16 It did not start** (2026-12-21, codex): Warning, message, Which one and Try again match with all five colour points. Font edges and the crop inside the window differ.
+- **F47 The practice site has no way out** (2026-12-21, codex): Kali systemd container on an internal network. Normal PHP read a static page in a sibling container. The same page through DVWA could not. Nginx and private FPM shared a separate network namespace. Login returned HTTP 200. Stop closed the workers, nginx and loopback socket. See tests/SECURITY.md section 9.
 - **F46 Put a copy back** (2026-12-21, codex): Two virtual USB drives in Kali QEMU. Copied 599785472 locked bytes to a file, replaced the boot disk with a clean ISO, restored and read back all bytes. Reopening with the original passphrase recovered the marker and /persistence.conf. Rejected text, symlink, root-only file and a second restore. UI wrong and right name tested with simulated writes.
 - **R16.1 Saving is on** (2026-12-21, codex): Same saved status, four folder bars, right-aligned sizes and three actions. Bars use byte ratios and the KWin surround and type edges differ. Passphrase change opens Disks, not exercised on hardware.
 - **R16.3 On an installed system** (2026-12-21, codex): This computer, one meter, four rows and no stick actions as drawn. Percentages use each real fraction of bytes used, so the last bar is 53.8 of 72 rather than the longer illustrative fill. KWin surround differs.
@@ -164,4 +165,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R14.12 Changed, with a way back** (2026-12-21, codex): 644 by 108. The preview action leaves a checked summary and Put it back. Text edges differ. Also applied one real arrival rule and undid it from the sheet.
 - **R14.13 Padma** (2026-12-21, codex): Padma, 1120 by 226. Light sheet and dock, second tile selected, shortcut and swatches. 22/24 samples, keycap text and live dock apps differ. Rechecked all four themes after panel refresh.
 - **F44 Spoken words are not kept** (2026-12-21, codex): tests/type-qa.sh with tiger-qa:typing exited 0. All 52 checks passed across Konsole, Kate, Firefox, VS Code, Slate and Ingle. Read all three Ingle pictures. No private line in 18 live Klipper checks or its data and SQLite journal. The earlier public copy remained.
-- **R13.22 Near the 2 minute limit** (2026-12-21, codex): 260 by 38. Amber 1:48 and 12 seconds left. Three samples agree. A separate two-minute PipeWire loopback reached the warning then wrote automatically with stub recognition. Wallpaper crop and shadow differ.
