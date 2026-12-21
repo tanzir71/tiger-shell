@@ -6783,13 +6783,16 @@
    "title": "An area",
    "sheet": "Capture and speaking: Choosing what to take",
    "note": "The bar is #08080A with white ink in all four themes, so it never turns white over Padma. 50 high, corner 12, as wide as what is in it.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The 566 by 50 bar, Area and Photo match. Spectacle owns the rectangle and size label after the picker hides. Its native selection does not show these four corners alongside the bar.",
    "by": "codex",
-   "at": "2026-12-21T00:47Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T00:54Z",
+   "compared": "2026-12-21T00:48Z",
+   "points": [
+    6,
+    7
+   ],
+   "ours": "tests/parity/refine/R13/R13.1.jpg",
    "picture": "handover/design/refine/R13/R13.1.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -6813,9 +6816,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:47Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:48Z",
+   "points": [
+    6,
+    8
+   ],
+   "ours": "tests/parity/refine/R13/R13.2.jpg",
    "picture": "handover/design/refine/R13/R13.2.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -6839,9 +6845,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:47Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:47Z",
+   "points": [
+    5,
+    7
+   ],
+   "ours": "tests/parity/refine/R13/R13.3.jpg",
    "picture": "handover/design/refine/R13/R13.3.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -6865,9 +6874,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:47Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:48Z",
+   "points": [
+    2,
+    5
+   ],
+   "ours": "tests/parity/refine/R13/R13.4.jpg",
    "picture": "handover/design/refine/R13/R13.4.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -6891,9 +6903,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:47Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:53Z",
+   "points": [
+    5,
+    5
+   ],
+   "ours": "tests/parity/refine/R13/R13.5.jpg",
    "picture": "handover/design/refine/R13/R13.5.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -6917,9 +6932,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:47Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:53Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R13/R13.6.jpg",
    "picture": "handover/design/refine/R13/R13.6.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -6943,9 +6961,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:47Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:53Z",
+   "points": [
+    6,
+    6
+   ],
+   "ours": "tests/parity/refine/R13/R13.7.jpg",
    "picture": "handover/design/refine/R13/R13.7.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -6969,9 +6990,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:47Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:53Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R13/R13.8.jpg",
    "picture": "handover/design/refine/R13/R13.8.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -6995,9 +7019,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:47Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:53Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R13/R13.9.jpg",
    "picture": "handover/design/refine/R13/R13.9.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7021,9 +7048,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:47Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:53Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R13/R13.10.jpg",
    "picture": "handover/design/refine/R13/R13.10.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7047,9 +7077,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:47Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:53Z",
+   "points": [
+    4,
+    4
+   ],
+   "ours": "tests/parity/refine/R13/R13.11.jpg",
    "picture": "handover/design/refine/R13/R13.11.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7073,9 +7106,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:47Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:53Z",
+   "points": [
+    4,
+    4
+   ],
+   "ours": "tests/parity/refine/R13/R13.12.jpg",
    "picture": "handover/design/refine/R13/R13.12.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [

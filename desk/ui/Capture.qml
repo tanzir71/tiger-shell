@@ -127,7 +127,7 @@ Kit.Panel {
         repeat: true
         onTriggered: {
             if (root.countdown > 1) --root.countdown
-            else { stop(); root.dispatch() }
+            else { waitThree.stop(); root.dispatch() }
         }
     }
     Timer {
@@ -153,6 +153,7 @@ Kit.Panel {
         repeat: true
         onTriggered: root.refresh()
     }
+    Component.onCompleted: refresh()
     onVisibleChanged: {
         if (visible) {
             message = ""
@@ -169,7 +170,7 @@ Kit.Panel {
     Qml.Connections {
         target: desk
         function onChanged(area) {
-            if (area === "capture" && (root.visible || root.ownRecording)) root.refresh()
+            if (area === "capture") root.refresh()
         }
     }
 
@@ -353,7 +354,7 @@ Kit.Panel {
         y: 6
         spacing: 10
         C.AbstractButton {
-            id: stop
+            id: stopButton
             implicitWidth: Math.round(26 * root.factor)
             implicitHeight: implicitWidth
             Accessible.name: "Stop recording"
@@ -362,7 +363,7 @@ Kit.Panel {
             background: Rectangle {
                 color: Kit.Theme.stateRecord
                 radius: height / 2
-                border.width: stop.visualFocus ? 1 : 0
+                border.width: stopButton.visualFocus ? 1 : 0
                 border.color: "white"
                 Rectangle { width: 9; height: 9; radius: 2; anchors.centerIn: parent; color: "white" }
             }

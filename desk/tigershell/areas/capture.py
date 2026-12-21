@@ -117,10 +117,9 @@ async def _copy(path, mode):
     return words
 
 
-async def _result(path, mode, identity, title, detail, choices, *, icon="tiger-camera", preview=False):
+async def _result(path, mode, identity, title, detail, choices, *, icon="tiger-camera"):
     actions = [{"id": key, "title": label} for key, label in choices]
-    key = await _host.notice("capture", title, detail, actions, icon=icon,
-                             preview=path if preview else None)
+    key = await _host.notice("capture", title, detail, actions, icon=icon)
     if actions:
         while len(_notices) >= 128:
             _notices.pop(next(iter(_notices)))
@@ -165,7 +164,7 @@ async def _finished(path, mode):
         choices.append(("send", "Send to phone"))
     if not video:
         choices.append(("delete", "Delete"))
-    await _result(path, mode, identity, heading, detail, choices, preview=not video)
+    await _result(path, mode, identity, heading, detail, choices)
 
 
 async def _no_room(path, mode):
@@ -376,6 +375,18 @@ async def _respond(args):
 
 
 async def act(action, args):
+    if action == "preview":
+        number = args.get("notification")
+        if type(number) is not int:
+            raise ControlError("Choose a picture notification.")
+        await require_unlocked(_host.bus)
+        record = _notices.get(_host.notification_ids.get(number))
+        if record and record[1] in ("area", "window", "screen"):
+            path, _, identity, _ = record
+            with suppress(OSError, ControlError):
+                if identity and _identity(path) == identity:
+                    return {"url": path.as_uri()}
+        return {"url": ""}
     if action == "cancelDelay" and not args:
         await _host.notice("capture", "Nothing was captured", "You pressed Escape.", icon="tiger-camera")
         return {"ok": True}

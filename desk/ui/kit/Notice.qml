@@ -29,8 +29,21 @@ Item {
     readonly property bool folded: grouped && popup.index > 2
     readonly property bool styled: more || ours || transfer || (phone && (popup.hasReplyAction || popup.iconName === "tiger-phone"))
     readonly property bool symbol: /^(tiger-(check|warning|battery-low|usb|headphones|camera|text-aa))$/.test(mark)
-    readonly property string picture: ours && mark === "tiger-camera" && popup.urls?.length === 1
-        && /^file:\/\/\/.*\/Captures\/[^/]+\.png$/.test(String(popup.urls[0])) ? String(popup.urls[0]) : ""
+    property string picture: ""
+    // Ask only for this notification's live file. Plasma's attachment layout
+    // must not compete for space with this card when the popup expires.
+    Timer {
+        id: preview
+        interval: 120
+        running: card.ours && card.mark === "tiger-camera" && card.popup.summary === "Picture saved"
+        onTriggered: {
+            const id = card.popup.notificationId
+            card.bridge.act("capture", "preview", {notification: Number(id)}, data => {
+                if (card && card.popup?.notificationId === id && data.url?.startsWith("file:///"))
+                    card.picture = data.url
+            })
+        }
+    }
     // Bodies can contain arbitrary markup. Do not load images or links from it.
     readonly property string detail: transfer ? transferText() : (popup.body || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
         .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&")
@@ -51,7 +64,10 @@ Item {
 
     // Restore every original binding on unload or when an unrelated app
     // leaves the folded row. Its own delegate continues to manage timeouts.
-    Binding { target: card.original; property: "visible"; when: card.styled; value: false }
+    // Toggling visibility collapses Plasma's internal GridLayout during
+    // teardown. Keep its geometry intact and disable both drawing and input.
+    Binding { target: card.original; property: "opacity"; when: card.styled; value: 0 }
+    Binding { target: card.original; property: "enabled"; when: card.styled; value: false }
     Binding { target: card.parent; property: "implicitWidth"; when: card.styled; value: Math.round(340 * card.factor) - card.popup.leftPadding - card.popup.rightPadding }
     Binding { target: card.parent; property: "implicitHeight"; when: card.styled; value: card.height }
     Binding { target: card.popup; property: "modelTimeout"; when: card.replying; value: 0 }

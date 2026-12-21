@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**423 of 569 finished.** 113 to do, 33 built, not checked, 371 checked, 52 left out.
+**424 of 569 finished.** 113 to do, 32 built, not checked, 371 checked, 53 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-04 The private start modes keep their word | 5 of 5 | - | - |
 | M12-05 Watch | 7 of 7 | - | - |
 | M12-06 Connections | 6 of 6 | - | - |
-| M12-07 Capture | 0 of 12 | R13.1-12 | - |
+| M12-07 Capture | 1 of 12 | R13.2-12 | - |
 | M12-08 Speaking | 0 of 13 | - | R13.13-24, F44 |
 | M12-09 Look and Loadouts | 0 of 13 | - | R14.1-13 |
 | M12-10 Welcome | 0 of 10 | - | R15.1-10 |
@@ -92,6 +92,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R11.12 Something found**: The flagged file warning and actions are in place. Move to bin remains disabled for a sole copy because the brief requires a matching phone receipt.
 - **R12.1 A new device**: Compared the amber dot, new and known rows, naming and forget controls in KWin. Look closer still opens the existing local list. The device-specific active probing recipe from M10-12 remains out of scope.
 - **R12.13 Padma**: Padma matches all eight colour points and the three device rows. The picture omits Add despite an active Bluetooth device. Kept the working pairing link on all themes when the adapter is present, adding 44 px.
+- **R13.1 An area**: The 566 by 50 bar, Area and Photo match. Spectacle owns the rectangle and size label after the picker hides. Its native selection does not show these four corners alongside the bar.
 - **R18.10 The list**: Compared 6/7. Plain headers, filled row and no Remote or Recent at a fresh login. Solid exposes the container root with no display name. No physical labeled volumes here, and Dolphin keeps its native header type size.
 - **R18.11 As pictures**: Compared 6/7. All selected files share the fill. Dolphin shows a generic icon in this image despite enabled previews and does not publish the combined size in its title. Full paths remain for X-ray.
 - **R18.13 Tabs, a selection and the scrollbar**: Compared 4/7. A real background completion added a dot and returning cleared it. Another scroll shot measured 6 px. Konsole preserves command colours but computes its own grey selection fill instead of exact accent.soft.

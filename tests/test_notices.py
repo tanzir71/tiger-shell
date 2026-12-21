@@ -1,5 +1,6 @@
 """Notice actions use only disposable doubles, never hardware or user data."""
 import asyncio
+import json
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
@@ -9,6 +10,19 @@ from tigershell.areas import arrivals, networks, phone, power, stick
 from tigershell.controls import ControlError
 from tigershell.run import Result
 from tigershell.service import Desk
+
+
+def test_capture_preview_is_only_in_plasma(monkeypatch):
+    async def check():
+        desk = Desk(Mock())
+        published = Mock()
+        monkeypatch.setattr(desk, "Notice", published)
+        desk.notifications = Mock(call_notify=AsyncMock(return_value=3))
+        await desk.notice("capture", "2 words copied", "Private words")
+        assert desk.notifications.call_notify.await_args.args[4] == "Private words"
+        assert json.loads(published.call_args.args[0])["text"] == ""
+        await desk.close()
+    asyncio.run(check())
 
 
 def test_replace_retires_previous_actions_and_close_forgets_id():

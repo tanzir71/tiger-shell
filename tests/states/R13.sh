@@ -30,6 +30,7 @@ sleep .7
 grab R13.10
 sleep 6
 state Bar.recording
+sleep .4
 desk ui toggle capture
 sleep .65
 grab R13.5

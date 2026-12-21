@@ -308,12 +308,12 @@ class Desk(ServiceInterface):
                 self._forget_notifications()
 
     async def notice(self, area, title, text, actions=(), *, tag="", icon="", timeout=6000,
-                     urgent=False, resident=False, preview=None):
+                     urgent=False, resident=False):
         """Replace a tagged event in Plasma, issuing a fresh single-use action id each time."""
         async with self.notice_lock:
-            return await self._notify(area, title, text, actions, tag, icon, timeout, urgent, resident, preview)
+            return await self._notify(area, title, text, actions, tag, icon, timeout, urgent, resident)
 
-    async def _notify(self, area, title, text, actions, tag, icon, timeout, urgent, resident, preview=None):
+    async def _notify(self, area, title, text, actions, tag, icon, timeout, urgent, resident):
         key = uuid4().hex
         previous = self.notice_tags.get(tag, 0)
         if previous in self.notification_ids:
@@ -340,8 +340,6 @@ class Desk(ServiceInterface):
                         self.notifications.on_notification_closed(self._closed)
                 flat = [field for button in buttons for field in (button["id"], button["title"])]
                 hints = {"urgency": Variant("y", 2 if urgent else 1), "resident": Variant("b", resident)}
-                if area == "capture" and preview is not None:
-                    hints["x-kde-urls"] = Variant("as", [preview.as_uri()])
                 number = await self.notifications.call_notify("Tiger Shell", previous, icon, title, text,
                                                                flat, hints, timeout)
                 if tag:

@@ -39,9 +39,12 @@ def test_local_photo_copy_and_thumbnail_but_no_stale_delete(fixture):
     host, path = fixture
     asyncio.run(capture._finished(path, "window"))
     assert capture.run.call_args.kwargs["stdin"] == b"test"
-    assert host.notice.await_args.kwargs["preview"] == path
+    host.notification_ids = {14: "one"}
+    assert asyncio.run(capture.act("preview", {"notification": 14})) == {"url": path.as_uri()}
+    assert asyncio.run(capture.act("preview", {"notification": 15})) == {"url": ""}
     assert host.notice.await_args.args[2] == "In Captures, and copied"
     path.write_bytes(b"changed")
+    assert asyncio.run(capture.act("preview", {"notification": 14})) == {"url": ""}
     with pytest.raises(ControlError):
         asyncio.run(capture.act("notice", {"id": "one", "action": "delete"}))
     assert path.read_bytes() == b"changed"
