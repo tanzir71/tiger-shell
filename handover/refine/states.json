@@ -15660,8 +15660,8 @@
    "have": "It offers an APK that Android refuses to install",
    "where": "docs/assets/js (download), docs/data/android-release.json field signed",
    "prove": "with signed false there is no Download button",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "At 320 px, false, missing and string signed flags gave Being signed. Not installable yet and no link. Only signed true and available true showed the APK. Checked the current file in a browser too.",
    "by": "codex",
    "at": "2026-12-21T03:23Z"
   },
