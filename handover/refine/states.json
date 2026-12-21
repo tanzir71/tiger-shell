@@ -11823,10 +11823,10 @@
    "title": "Can’t install: gone after shut down",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "Shown in Leave no trace, before the line and not after.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The temporary-install warning appeared in the local recovery trial. It has extra requirements and follow-up rows.",
    "by": "codex",
-   "at": "2026-12-20T15:45Z",
+   "at": "2026-12-21T03:40Z",
    "compared": "2026-12-20T15:46Z",
    "points": [
     2,
