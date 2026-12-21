@@ -9076,10 +9076,10 @@
    "title": "Safe to pull out",
    "sheet": "Starting, signing in, locking, leaving: Leaving",
    "note": "Only after the last write. Then the computer turns off.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "QEMU kept Saving for a writable USB volume. After a read-only remount the hook drew the tiger and both lines in position. Pango edges differ. No physical power-off test.",
    "by": "codex",
-   "at": "2026-12-21T02:54Z",
+   "at": "2026-12-21T02:55Z",
    "compared": "2026-12-21T02:54Z",
    "points": [
     0,
