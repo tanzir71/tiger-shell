@@ -11797,10 +11797,10 @@
    "title": "Can’t install: offline",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "The tool that is already here is the main button.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Offline state replaces installation with a local alternative and Open Wi-Fi. TestDisk is the fixture.",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T14:01Z",
    "points": [
     2,
