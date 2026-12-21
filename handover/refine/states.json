@@ -4182,10 +4182,10 @@
    "title": "Line is in Terminal",
    "sheet": "Toolbox: The right column, state by state",
    "note": "The button’s place holds the answer for 6 seconds.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Confirmed delivery shows the local line, green confirmation and terminal return hint.",
    "by": "codex",
-   "at": "2026-12-21T14:01Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T14:04Z",
    "points": [
     2,
