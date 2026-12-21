@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**645 of 649 finished.** 1 to do, 3 built, not checked, 567 checked, 78 left out.
+**646 of 649 finished.** 1 to do, 2 built, not checked, 568 checked, 78 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-16 Admin prompts that name their job | 7 of 7 | - | - |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
-| M11-03 The full sheet, with every command | 11 of 14 | R9.11, F32, F33 | - |
+| M11-03 The full sheet, with every command | 12 of 14 | F32, F33 | - |
 | M11-04 The launcher | 15 of 16 | - | F36 |
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
@@ -151,6 +151,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R9.1 Terminal, with a command typed** (2026-12-21, codex): Typed-command layout has six tiles, delivery action and four explained parts. The selected inventory review uses a local CSV sample, so the sheet fits its own content.
 - **R9.5 An unknown command** (2026-12-21, codex): Unknown text stays private. The closest command and manual button appear in the empty sheet without echoing the unrecognized input.
+- **R9.11 Padma** (2026-12-21, codex): Padma shows six shortcuts and an editable capture summary with explained parts. Content height follows the local example.
 - **R7.5 Not installed** (2026-12-21, codex): Exifprobe shows its missing state, install preview, requirements and alternative. No unverified download size is displayed.
 - **R7.6 A tool with a window** (2026-12-21, codex): Wireshark has Open and Learn together and the capture privilege note. Current catalogue text and difficulty dots change the spacing.
 - **R7.7 Described only** (2026-12-21, codex): The information-only tool has one manual action and a short hint. There is no empty follow-up block.
@@ -188,4 +189,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F75 Only for the selected phone** (2026-12-21, codex): Tested opt-in, identity replacement, lock, loss of Files permission, forgetting, the Bluetooth wait notice, its single-use action, Wi-Fi and explicit send in the desktop harness. APK and radio tests are in the handoff.
 - **R29.1 Phone settings** (2026-12-21, codex): Compared the four settings, grouped rows, sidebar, heading and dock button. Aurorae reduces the client by its frame and the kit supplies a gear.
 - **R29.2 The link is off** (2026-12-21, codex): The remembered phone, subdued controls and Turn it on match. Only Arrivals remains available because the other tabs require a link.
-- **R29.3 No phone yet** (2026-12-21, codex): Compared the small welcome view, tiger, three uses and two actions. Desk naming is available during pairing when KDE Connect can announce the name.
