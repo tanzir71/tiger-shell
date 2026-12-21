@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**484 of 569 finished.** 63 to do, 22 built, not checked, 424 checked, 60 left out.
+**485 of 569 finished.** 63 to do, 21 built, not checked, 425 checked, 60 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-09 Look and Loadouts | 13 of 13 | - | - |
 | M12-10 Welcome | 10 of 10 | - | - |
 | M12-11 The stick | 13 of 13 | - | - |
-| M12-12 Put a copy back | 0 of 1 | F46 | - |
+| M12-12 Put a copy back | 1 of 1 | - | - |
 | M12-13 Practice sites | 0 of 6 | - | R16.13-17, F47 |
 | M12-14 The start menu, starting and leaving | 0 of 9 | - | R4.9, R17.1-5, R17.16-18 |
 | M12-15 Signing in and the lock screen | 0 of 10 | - | R17.6-15 |
@@ -123,6 +123,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **F46 Put a copy back** (2026-12-21, codex): Two virtual USB drives in Kali QEMU. Copied 599785472 locked bytes to a file, replaced the boot disk with a clean ISO, restored and read back all bytes. Reopening with the original passphrase recovered the marker and /persistence.conf. Rejected text, symlink, root-only file and a second restore. UI wrong and right name tested with simulated writes.
 - **R16.1 Saving is on** (2026-12-21, codex): Same saved status, four folder bars, right-aligned sizes and three actions. Bars use byte ratios and the KWin surround and type edges differ. Passphrase change opens Disks, not exercised on hardware.
 - **R16.3 On an installed system** (2026-12-21, codex): This computer, one meter, four rows and no stick actions as drawn. Percentages use each real fraction of bytes used, so the last bar is 53.8 of 72 rather than the longer illustrative fill. KWin surround differs.
 - **R16.4 Leave no trace** (2026-12-21, codex): Same temporary warning, memory meter, Open Files and Send to phone. Real detected media can also offer setup or copying. Frame edges and percent use native drawing and live values.
@@ -162,4 +163,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R13.23 A microphone with a long name** (2026-12-21, codex): 343 by 38, headset icon and Sony name elided after of, caret visible. All three samples agree. Fixture, different wallpaper and text edges.
 - **R13.13 Starting** (2026-12-21, codex): Starting… follows 16 muted dots and the white stop square on record red. All three samples agree. One pixel from rounding and a different wallpaper crop.
 - **R13.14 Listening** (2026-12-21, codex): 274 by 38, real bottom layer, record orange, sixteen bars, 0:06, divider and This laptop with caret. Three samples match. Synthetic levels. Font edges differ.
-- **R13.16 Choosing the source** (2026-12-21, codex): Clicked the source caret. 210 by 88 upwards with the selected tick, three device icons and names. Four colours match. Synthetic devices and different wallpaper crop.

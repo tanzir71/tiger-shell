@@ -15535,8 +15535,8 @@
    "have": "Nothing reads the file again, and the manual does not say how",
    "where": "the same files, docs/manual/save-your-work",
    "prove": "copy, wipe, put back in QEMU: the files are there",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Two virtual USB drives in Kali QEMU. Copied 599785472 locked bytes to a file, replaced the boot disk with a clean ISO, restored and read back all bytes. Reopening with the original passphrase recovered the marker and /persistence.conf. Rejected text, symlink, root-only file and a second restore. UI wrong and right name tested with simulated writes.",
    "by": "codex",
    "at": "2026-12-21T02:16Z"
   },
