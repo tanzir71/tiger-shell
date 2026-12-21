@@ -17204,10 +17204,10 @@
    "have": "In the normal mode KDE Connect runs from the first sign-in, phone or no phone",
    "where": "areas/phone.py, desk/phone-start, first-login",
    "prove": "a fresh home: no kdeconnectd and no 1716 after signing in and opening every one of our windows. Pair a phone starts it",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The fresh session opened desk windows with no listener until Pair. Tests checked automatic, manual and both private command lines and session marker removal.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z"
+   "at": "2026-12-21T12:29Z"
   },
   {
    "id": "F56",
