@@ -16328,10 +16328,10 @@
    "title": "It tried to write",
    "sheet": "Run here and review the result",
    "note": "Run here has no right to save or change files. If a line tries, it stops and says which one.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Matched the amber lock, command preview and two Terminal choices. The worker reports a restricted operation on the displayed command. The kernel signal does not identify a destination folder, so the warning names none.",
    "by": "codex",
-   "at": "2026-12-21T11:29Z",
+   "at": "2026-12-21T11:33Z",
    "compared": "2026-12-21T11:33Z",
    "points": [
     3,
