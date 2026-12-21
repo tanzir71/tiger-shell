@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**407 of 569 finished.** 138 to do, 24 built, not checked, 358 checked, 49 left out.
+**408 of 569 finished.** 138 to do, 23 built, not checked, 359 checked, 49 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-01 Pairing | 9 of 9 | - | - |
 | M12-02 The phone's window | 18 of 18 | - | - |
 | M12-03 Arrivals | 19 of 19 | - | - |
-| M12-04 The private start modes keep their word | 2 of 5 | F41, F42, F43 | - |
+| M12-04 The private start modes keep their word | 3 of 5 | F42, F43 | - |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
 | M12-06 Connections | 0 of 6 | - | R12.8-13 |
 | M12-07 Capture | 0 of 12 | - | R13.1-12 |
@@ -114,6 +114,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **F39 Bluetooth for the phone starts when asked** (2026-12-21, codex): A fresh QEMU Leave no trace login reported Bluetooth disabled and LAN enabled before and after State phone. In Touch nothing, opening Phone for the first time enabled the provider. No radio was attached.
 - **F40 Touch nothing starts no phone link** (2026-12-21, codex): In QEMU Touch nothing, ss -ltnup found no 1716 after login, State phone or Arrivals. Opening Phone started kdeconnectd on TCP and UDP 1716.
+- **F41 Touch nothing opens no drive** (2026-12-21, codex): QEMU with a writable second ext4 disk showed UDISKS_AUTO=0 and UDISKS_SYSTEM=1. Clicking TestDrive twice in Dolphin brought up the KDE password prompt for mounting /dev/vdb each time. Canceled, no mount, SHA-256 unchanged after power off.
 - **R11.1 Arrivals, with something new** (2026-12-20, codex): Compared the 1080 by 660 KWin window. Five entries, four actions, paired marks and the rule below agree. Live clock, total, file times, title buttons and text edges vary. The contrast probe flags the date over the photo and the absent device at 4.35.
 - **R11.4 On both, and proved** (2026-12-20, codex): Both device dots, green On both and the matching fingerprint time agree. Text edges differ slightly.
 - **R11.5 The copies are different** (2026-12-20, codex): Changed copy warning and Compare match, including the inactive Phone dot. Only text rendering differs.
@@ -151,4 +152,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R18.25 One that will not shrink** (2026-12-20, codex): Wide left column retained the 864 client minimum plus 8 for the frame. Other apps shared the remaining 538 wide column with 10 px gaps. Full Padma screenshot includes the titles.
 - **R18.26 Pressed again** (2026-12-20, codex): Second press restored all three overlapping windows to exactly the recorded positions and sizes. Also verified maximize mode 3 and the original half tile on both outputs. The diagram leaves out native titles and dock.
 - **R18.27 1280 by 720** (2026-12-20, codex): At 1280 by 720, two columns only. Third window behind the right app with a 12 px offset. Real Padma bar and captions appear in the saved full desktop.
-- **R25.18 Padma** (2026-12-20, codex): Light Padma menu, four icons, titles, corners and selected second tile match. Software thumbnails use app icons and shadow is lighter.
