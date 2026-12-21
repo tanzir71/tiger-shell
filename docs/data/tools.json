@@ -3032,7 +3032,8 @@
 ],
 "does": "Speaks the languages Windows computers use with each other.",
 "level": 3,
-"first": "impacket-smbclient {name}@{target}",
+"first": "desk review access-review --example",
+"review": {"topic": "access-review", "kind": "csv", "field": "access_review", "values": ["retained", "revoked", "pending"]},
 "start": "after",
 "instead": [
 {
@@ -3244,7 +3245,8 @@
 ],
 "does": "Tests whether scrambled passwords can be guessed.",
 "level": 1,
-"first": "john --wordlist={list} {file}",
+"first": "desk review account-recovery --example",
+"review": {"topic": "account-recovery", "kind": "csv", "field": "recovery", "values": ["enrolled", "missing", "exempt"]},
 "start": "",
 "instead": [
 {
@@ -3359,7 +3361,8 @@
 ],
 "does": "Lists the wireless networks and devices around you, without joining any.",
 "level": 2,
-"first": "kismet",
+"first": "desk review wireless-ownership --example",
+"review": {"topic": "wireless-ownership", "kind": "csv", "field": "ownership", "values": ["managed", "guest", "unassigned"]},
 "start": "",
 "instead": [
 {
@@ -3650,7 +3653,8 @@
 ],
 "does": "Checks thousands of addresses for open doors, very quickly.",
 "level": 3,
-"first": "sudo masscan {network} -p80,443 --rate 1000",
+"first": "desk review asset-lifecycle --example",
+"review": {"topic": "asset-lifecycle", "kind": "csv", "field": "lifecycle", "values": ["active", "retired", "unknown"]},
 "start": "",
 "instead": [
 {
@@ -3806,7 +3810,8 @@
 ],
 "does": "Demonstrates the impact of known security flaws in a controlled lab.",
 "level": 3,
-"first": "msfconsole",
+"first": "desk review fix-retest --example",
+"review": {"topic": "fix-retest", "kind": "csv", "field": "retest", "values": ["passed", "failed", "scheduled"]},
 "start": "",
 "instead": [
 {
@@ -3903,7 +3908,8 @@
 ],
 "does": "Shows what an app sends and receives, in the terminal.",
 "level": 2,
-"first": "mitmproxy",
+"first": "desk review proxy-policy --example",
+"review": {"topic": "proxy-policy", "kind": "csv", "field": "proxy_action", "values": ["allowed", "denied", "exception"]},
 "start": "",
 "instead": [
 {
@@ -4094,7 +4100,8 @@
 ],
 "does": "Waits quietly and lists devices as they speak.",
 "level": 1,
-"first": "sudo netdiscover -p",
+"first": "desk review device-coverage --example",
+"review": {"topic": "device-coverage", "kind": "csv", "field": "check_in", "values": ["recent", "overdue", "never"]},
 "start": "",
 "instead": [
 {
@@ -4213,7 +4220,8 @@
 ],
 "does": "Asks which devices are on a network, and what each one is running.",
 "level": 1,
-"first": "nmap -sn {network}",
+"first": "desk review device-inventory --example",
+"review": {"topic": "device-inventory", "kind": "csv", "field": "device_type", "values": ["computer", "printer", "other"]},
 "start": "network",
 "instead": [
 {
@@ -4237,7 +4245,8 @@
 ],
 "does": "Checks a site against a long list of known mistakes.",
 "level": 2,
-"first": "nuclei -u {url}",
+"first": "desk review review-findings --example",
+"review": {"topic": "review-findings", "kind": "csv", "field": "triage", "values": ["confirmed", "dismissed", "pending"]},
 "start": "",
 "instead": [
 {
@@ -5257,7 +5266,8 @@
 ],
 "does": "A workbench for public research, with one command per question.",
 "level": 3,
-"first": "recon-ng",
+"first": "desk review asset-sources --example",
+"review": {"topic": "asset-sources", "kind": "csv", "field": "record_source", "values": ["inventory", "owner", "unknown"]},
 "start": "",
 "instead": [
 {
