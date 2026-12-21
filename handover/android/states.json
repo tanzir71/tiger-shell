@@ -576,8 +576,8 @@
    "have": "Not implemented on Android yet",
    "where": "android/desk PhoneExtrasModels, android/app SharedFolderManager & FilesScreen",
    "prove": "Unit and manager tests cover two paired desks, re-pairing cert change, zero-byte/multi-chunk SHA-256, stop, refresh, wait/send-now, disk full, path traversal and offline queue",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Verified via PhoneExtrasProtocolTest and PhoneExtrasManagersTest: strict peer+cert+request correlation across two desks and cert replacement, leaf name sanitization, zero-byte and multi-chunk SHA-256 copy, folder group download, Stop, Bluetooth wait/retry, ENOSPC disk full cleanup, changed-file prompt without name redirect, and offline Comes later queue.",
    "by": "gemini",
    "at": "2026-12-21T14:23Z"
   },
