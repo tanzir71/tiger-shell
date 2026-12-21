@@ -15674,8 +15674,8 @@
    "have": "The site says 600+, the Toolbox 396",
    "where": "docs/index.html, docs/toolbox, Toolbox.qml",
    "prove": "the sentence names what is counted",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Counted the 396 entries in data/tools.json once each. The landing page and Everything in Toolbox agree and explain the count. The offline desk indexes the same IDs. All 11 website tests passed.",
    "by": "codex",
    "at": "2026-12-21T03:23Z"
   },

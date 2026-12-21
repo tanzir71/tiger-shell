@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**513 of 569 finished.** 34 to do, 22 built, not checked, 449 checked, 64 left out.
+**514 of 569 finished.** 34 to do, 21 built, not checked, 450 checked, 64 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-14 The start menu, starting and leaving | 9 of 9 | - | - |
 | M12-15 Signing in and the lock screen | 10 of 10 | - | - |
 | M12-16 The service and its notices | 1 of 1 | - | - |
-| M12-17 The website says what waits | 2 of 3 | F51 | - |
+| M12-17 The website says what waits | 3 of 3 | - | - |
 | M12-18 Small screens, and the last look | 0 of 1 | - | R20.1 |
 | M12-19 The Shelf | 0 of 1 | - | F52 |
 
@@ -129,6 +129,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **F49 The site says what waits** (2026-12-21, codex): Opened the homepage, followed the Later links and checked all 18 marks against the brief. Ingle e6ca78d has manual Quiet and clears a single profile. Both missing workspace features have their own roadmap explanation.
 - **F50 The download page is honest about the phone app** (2026-12-21, codex): At 320 px, false, missing and string signed flags gave Being signed. Not installable yet and no link. Only signed true and available true showed the APK. Checked the current file in a browser too.
+- **F51 One number of tools** (2026-12-21, codex): Counted the 396 entries in data/tools.json once each. The landing page and Everything in Toolbox agree and explain the count. The offline desk indexes the same IDs. All 11 website tests passed.
 - **F48 Only our window answers our notices** (2026-12-21, codex): On a private session bus a second subscriber saw no Notice and could not answer it or call the area callback. Current UI and Plasma owners succeeded once each. Repeats and former owners were refused. The Qt window host received one redacted notice. 384 tests passed.
 - **R17.6 Signing in** (2026-12-21, codex): SDDM test mode shows one account, field, keyboard and simulated power capability in the pictured places. Time, date and account vary. Test callback selected the absolute plasma.desktop Wayland path with X11 also present.
 - **R17.7 Locked, after a key or a move** (2026-12-21, codex): Space woke the native test locker. Same clock, account row, field and keyboard. Account and time are live. Wallpaper sampling and text edges differ slightly.
@@ -166,4 +167,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R15.1 Language and keyboard** (2026-12-21, codex): Both language rows, checked options, key caps and live sample match. Typed কি, বাংলা and English through Fcitx in KWin. Footer dots added per brief throughout, native frame edges and text rasterisation vary.
 - **R15.2 Choose a theme** (2026-12-21, codex): Monsoon, Padma, Jonaki and Neel in the same 2 by 2 grid with matching three dots, check and navigation. Press changed the live desk. Footer dots per brief, KWin shadow differs.
 - **R15.3 Save your work: not set up yet** (2026-12-21, codex): Same two-line hint, model, free amount, fill and passphrase reminder using example stick data. Set it up opened This stick. Native KWin edges and required footer dots differ.
-- **R15.4 Save your work: already on** (2026-12-21, codex): Locked badge, amount used and short meter agree for the open encrypted fixture. Native frame, text edges and the brief's foot dots differ.
