@@ -3979,10 +3979,10 @@
    "title": "Nothing found",
    "sheet": "Toolbox: Find a tool",
    "note": "No empty right column. Three examples you can press.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The empty state echoes the query and offers three usable local suggestions. The two extra examples reflect the revised tasks and sit under the hint.",
    "by": "codex",
-   "at": "2026-12-21T13:51Z",
+   "at": "2026-12-21T13:56Z",
    "compared": "2026-12-21T13:56Z",
    "points": [
     5,
