@@ -4150,10 +4150,10 @@
    "title": "Not that one",
    "sheet": "Toolbox: The right column, state by state",
    "note": "Names what the wrong answer really is. You learn two things.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The wrong-answer cross and recovery action appear. The second answer and correction use a different comparison from the reference.",
    "by": "codex",
-   "at": "2026-12-20T15:48Z",
+   "at": "2026-12-21T03:40Z",
    "compared": "2026-12-20T15:49Z",
    "points": [
     3,
