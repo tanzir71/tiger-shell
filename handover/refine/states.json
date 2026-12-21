@@ -16328,8 +16328,8 @@
    "have": "Prints the first 80 lines of a local file (head)",
    "where": "desk/tigershell/reports.py, recipe cards and Watch",
    "prove": "Identify PHP and Nginx from the sample and local project, plus Express from the other example.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The built-in examples and a temporary project identified PHP, Nginx and Express from project files. No site contacted.",
    "by": "codex",
    "at": "2026-12-21T11:12Z"
   },

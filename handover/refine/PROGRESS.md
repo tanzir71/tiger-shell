@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**595 of 629 finished.** 29 to do, 5 built, not checked, 496 checked, 99 left out.
+**596 of 629 finished.** 29 to do, 4 built, not checked, 497 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-09 The tool's own column | 17 of 21 | - | R7.5, R7.11-12, R24.11 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
-| M10-12 Recipes that do what they say | 7 of 12 | F11, F12, F13, F14, F15 | - |
+| M10-12 Recipes that do what they say | 8 of 12 | F12, F13, F14, F15 | - |
 | M10-13 The recipe page | 19 of 19 | - | - |
 | M10-14 The learning path, with real tools | 9 of 9 | - | - |
 | M10-15 Before you leave | 6 of 6 | - | - |
@@ -171,6 +171,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F6 Review a device in Watch** (2026-12-21, codex): Look closer opened the device card and preselected the Watch record. The report included count and address. A different hardware address was rejected.
 - **F8 Who is using my Wi-Fi** (2026-12-21, codex): A router export matched a known printer, flagged an unseen tablet and counted a malformed row. No contact with either device.
 - **F9 Check my router certificate** (2026-12-21, codex): OpenSSL read the generated local PEM, showed both dates and matched the saved gateway. Changing permission prevented delivery to Terminal.
+- **F11 What is this site built with** (2026-12-21, codex): The built-in examples and a temporary project identified PHP, Nginx and Express from project files. No site contacted.
 - **X8.1 What it found, already covered** (2026-12-21, codex): Same two panes, five solid masks and five switches. The fictional source uses documentation addresses. Blocks are square and padded to cover even the edge pixels of each character.
 - **X8.2 You switch one off** (2026-12-21, codex): The first switch is off, the address has an amber mark and four places remain covered. KDE draws the frame and the example uses a different local address.
 - **X8.3 You add your own** (2026-12-21, codex): The added rectangle covers the heading, the sixth switch says Your own and the count updates. Its edges follow the actual drag across this sample.
@@ -206,4 +207,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X4.3 Right** (2026-12-21, codex): Compared the answer section, 2/4 colours. Green interpretation and next action. Account recovery and its longer next step replace guessing.
 - **X4.4 Not yet** (2026-12-21, codex): Compared the wrong finding, 2/3 colours. Amber clue points to a column in the local log and withholds the result. Uses a real field.
 - **X4.5 The file is gone, or changed** (2026-12-21, codex): Compared the changed sample warning and restore action, 2/2 colours. It covers missing files too and names factors.log.
-- **X4.6 The path is finished** (2026-12-21, codex): Compared the finish section, 2/3 colours. Outcome, review and Traffic. The first action revisits incident evidence as requested for defensive work.
