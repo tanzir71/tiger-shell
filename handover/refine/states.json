@@ -8552,10 +8552,10 @@
    "title": "Running",
    "sheet": "The stick and practice sites: Practice sites",
    "note": "The sign-in is there to read. A quiet bar icon shows while any site is on.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The row, status, local address, flask and exit note were compared in KWin. Kept the two visible Copy glyphs required for discoverability by the brief. They are absent in the picture. Both sample values reached Klipper separately.",
    "by": "codex",
-   "at": "2026-12-21T02:32Z",
+   "at": "2026-12-21T02:33Z",
    "compared": "2026-12-21T02:32Z",
    "points": [
     4,
