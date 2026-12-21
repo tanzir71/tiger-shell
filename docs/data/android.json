@@ -366,8 +366,8 @@
      "feature": [
       "phone"
      ],
-     "status": "done",
-     "note": "Added CHANGE_NETWORK_STATE, mic FGS permission check, Selected Photos Access, no-backup rules and orphan voice clip cleanup; verified refused-to-granted permissions, clean private storage, 0 external UID sockets and -tcpdump captures",
+     "status": "tested",
+     "note": "Tested refused/granted permission cycling with 0 crashes, private storage audit, 0 external app-UID sockets and -tcpdump captures on Android 9 and Android 16",
      "started": "",
      "finished": "2026-12-21T12:01Z",
      "by": "gemini"
@@ -479,6 +479,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T12:01Z",
+   "id": "A6-04",
+   "state": "tested",
+   "text": "Tested refused/granted permission cycling with 0 crashes, private storage audit, 0 external app-UID sockets and -tcpdump captures on Android 9 and Android 16",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-21T12:01Z",
    "id": "A6-04",
