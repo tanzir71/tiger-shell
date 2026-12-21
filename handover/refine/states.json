@@ -17060,10 +17060,10 @@
    "have": "See the optional brief",
    "where": "Keep it in notes",
    "prove": "Check workspace separation, midnight rollover, six-second undo, concurrent edits, linked files and a likely secret. No note before a decision. Exercise discard, cover and keep.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Temporary homes verified midnight and separate workspace choices, undo expiry and subsequent edits, symlink refusal and a password warning before any file. All three answers and refusal of repeat actions passed.",
    "by": "codex",
-   "at": "2026-12-21T10:34Z"
+   "at": "2026-12-21T10:37Z"
   },
   {
    "id": "F67",
