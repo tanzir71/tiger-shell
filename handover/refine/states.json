@@ -17414,10 +17414,10 @@
    "have": "Recipe previews and Terminal delivery",
    "where": "Toolbox recipe cards",
    "prove": "Check listener columns and long results. Copy the full result, keep it through Notes and run again with a fresh review.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Checked listener columns, expanded to line 214, collapsed to 20 and ran again. The Wayland clipboard and Notes attachment matched all 3014 bytes. The separate private-line test required review before saving.",
    "by": "codex",
-   "at": "2026-12-21T11:29Z"
+   "at": "2026-12-21T11:33Z"
   }
  ]
 }
