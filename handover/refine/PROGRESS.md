@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**558 of 607 finished.** 38 to do, 11 built, not checked, 462 checked, 96 left out.
+**559 of 607 finished.** 38 to do, 10 built, not checked, 463 checked, 96 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-19 The Shelf | 1 of 1 | - | - |
 | M12-20 Phone switches | 0 of 18 | - | R29.1-14, F54, F55, F56, F57 |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
-| M13-02 Three alarms in Watch | 0 of 11 | X5.1-7, F61, F62, F63, F64 | - |
+| M13-02 Three alarms in Watch | 1 of 11 | X5.2-7, F61, F62, F63, F64 | - |
 
 ## Left out, and why
 
@@ -162,6 +162,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **X5.1 One alarm, explained before you trust it** (2026-12-21, codex): KWin at 860x470. All five colours agree. The four alarms, On switch, source, limits, actions and actual frequency are visible. Added a history entry and a return control for access without a network.
 - **X4.1 More than one path** (2026-12-21, codex): KWin 1180x690, 7/9 colours. Web apps first, three offline cards and progress. Account investigation changes the summary and tools. Added Back to Learn for small screens.
 - **X4.2 A step with a file and an answer** (2026-12-21, codex): KWin 1180x760, 10/14 colours. Six selectable rows, file, command gap, finding and two help modes. Defensive recovery record replaces word list. Standard field and sidebar metrics shift the lower controls.
 - **X4.3 Right** (2026-12-21, codex): Compared the answer section, 2/4 colours. Green interpretation and next action. Account recovery and its longer next step replace guessing.
@@ -201,4 +202,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F47 The practice site has no way out** (2026-12-21, codex): Kali systemd container on an internal network. Normal PHP read a static page in a sibling container. The same page through DVWA could not. Nginx and private FPM shared a separate network namespace. Login returned HTTP 200. Stop closed the workers, nginx and loopback socket. See tests/SECURITY.md section 9.
 - **F46 Put a copy back** (2026-12-21, codex): Two virtual USB drives in Kali QEMU. Copied 599785472 locked bytes to a file, replaced the boot disk with a clean ISO, restored and read back all bytes. Reopening with the original passphrase recovered the marker and /persistence.conf. Rejected text, symlink, root-only file and a second restore. UI wrong and right name tested with simulated writes.
 - **R16.1 Saving is on** (2026-12-21, codex): Same saved status, four folder bars, right-aligned sizes and three actions. Bars use byte ratios and the KWin surround and type edges differ. Passphrase change opens Disks, not exercised on hardware.
-- **R16.3 On an installed system** (2026-12-21, codex): This computer, one meter, four rows and no stick actions as drawn. Percentages use each real fraction of bytes used, so the last bar is 53.8 of 72 rather than the longer illustrative fill. KWin surround differs.

@@ -15516,13 +15516,16 @@
    "title": "One alarm, explained before you trust it",
    "sheet": "Three alarms in Watch",
    "note": "Alarms sit under the devices in Watch. Each says what it looks at, what it can’t know, and what you can do. No numbers of certainty.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "KWin at 860x470. All five colours agree. The four alarms, On switch, source, limits, actions and actual frequency are visible. Added a history entry and a return control for access without a network.",
    "by": "codex",
-   "at": "2026-12-21T10:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:09Z",
+   "compared": "2026-12-21T10:07Z",
+   "points": [
+    5,
+    5
+   ],
+   "ours": "tests/parity/refine/X5/X5.1.jpg",
    "picture": "handover/design/optional/X5/X5.1.jpg",
    "numbers": "handover/design/optional/X5-three-alarms.txt",
    "size": [
@@ -15546,9 +15549,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T10:07Z",
+   "points": [
+    7,
+    7
+   ],
+   "ours": "tests/parity/refine/X5/X5.2.jpg",
    "picture": "handover/design/optional/X5/X5.2.jpg",
    "numbers": "handover/design/optional/X5-three-alarms.txt",
    "size": [
@@ -15572,9 +15578,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T10:07Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/X5/X5.3.jpg",
    "picture": "handover/design/optional/X5/X5.3.jpg",
    "numbers": "handover/design/optional/X5-three-alarms.txt",
    "size": [
@@ -15598,9 +15607,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T10:07Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/X5/X5.4.jpg",
    "picture": "handover/design/optional/X5/X5.4.jpg",
    "numbers": "handover/design/optional/X5-three-alarms.txt",
    "size": [
@@ -15624,9 +15636,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T10:07Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/X5/X5.5.jpg",
    "picture": "handover/design/optional/X5/X5.5.jpg",
    "numbers": "handover/design/optional/X5-three-alarms.txt",
    "size": [
@@ -15650,9 +15665,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T10:07Z",
+   "points": [
+    4,
+    4
+   ],
+   "ours": "tests/parity/refine/X5/X5.6.jpg",
    "picture": "handover/design/optional/X5/X5.6.jpg",
    "numbers": "handover/design/optional/X5-three-alarms.txt",
    "size": [
@@ -15676,9 +15694,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T10:08Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/X5/X5.7.jpg",
    "picture": "handover/design/optional/X5/X5.7.jpg",
    "numbers": "handover/design/optional/X5-three-alarms.txt",
    "size": [
