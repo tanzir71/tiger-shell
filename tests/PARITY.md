@@ -132,6 +132,14 @@ Photos, Files, Messages and Notices, with transfers and a drop zone; Arrivals be
 on the pairing page until the phone app and the desk agree what it holds. M9-03 may ship with #24 to #27
 open.
 
+## Large text and the last look
+
+On 21 December the matrix ran all 19 window states in Monsoon, Padma, Jonaki and Neel at 1280 × 720, 1440 × 900 and 1920 × 1080. Each screen ran at 100% and 150% text. The first pass found a faint disabled message on the light recipe page. With the secondary text colour, the 456 captures had no text, contrast or window-size findings.
+
+Visual review caught a whole row disappearing after a lesson replaced the inline tool details. The row now moves into a separate fixed foot with its own coordinates. The harness checks the bounds of the Back to the tool button. The follow-up ran the three affected Toolbox views at all six screen and text combinations in the four themes. Separate tests cover the 28 px title, 20 px icon, 502 px popup and scrolling above the answers to a long question. The comparison for R20.1 shows a live 150% Toolbox against the sizing table.
+
+The R27.1 capture also flagged the dimmed Review again button behind the question. The modal intentionally covers the inactive owner. The active question and its answers were legible. No real monitor or hardware compositor was used.
+
 ## Still different, in the order a person notices
 
 The 21 December review covered the 517 desktop pictures in `state.py look`. The gallery also loads the separate Android track. [The refinement list](../handover/refine/PROGRESS.md) has the current status of each part, including missing comparisons. A skipped picture still describes a difference. The older round 6 measurements above explain the starting point.

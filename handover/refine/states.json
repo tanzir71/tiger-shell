@@ -10292,11 +10292,11 @@
    "title": "What grows and what does not",
    "sheet": "Small screens and large text: The rules",
    "note": "These replace “multiply everything”. They keep the desk recognisable.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The reference is a sizing table. Checked the running Toolbox and Menu at 1280 by 720 with 150% text. Qt measured 28 px titles, 20 px icons, 502 px popups and a fixed question footer. The four-theme matrix gave 456 clean text checks. The separate 72-view rerun caught no missing or clipped lesson buttons.",
    "by": "codex",
-   "at": "2026-12-21T03:45Z",
-   "compared": "2026-12-21T03:39Z",
+   "at": "2026-12-21T03:46Z",
+   "compared": "2026-12-21T03:46Z",
    "points": [
     1,
     1
