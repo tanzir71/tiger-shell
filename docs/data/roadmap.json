@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T10:09Z",
+ "updated": "2026-12-21T10:19Z",
  "milestones": [
   {
    "id": "M0",
@@ -1610,7 +1610,7 @@
   {
    "id": "M13",
    "title": "Optional",
-   "summary": "Offline investigations and three local alarms in Watch.",
+   "summary": "Offline investigations, local alarms, notes and screenshot privacy.",
    "items": [
     {
      "id": "M13-01",
@@ -1639,6 +1639,34 @@
      "started": "2026-12-21T09:55Z",
      "finished": "2026-12-21T10:09Z",
      "by": "codex"
+    },
+    {
+     "id": "M13-03",
+     "title": "Keep it in notes",
+     "summary": "Save a result, selection, picture or dictation to a workspace sheet.",
+     "effort": "L",
+     "feature": [
+      "reports"
+     ],
+     "status": "doing",
+     "note": "",
+     "started": "2026-12-21T10:19Z",
+     "finished": "",
+     "by": "codex"
+    },
+    {
+     "id": "M13-04",
+     "title": "Cover before you share",
+     "summary": "Review likely private details and save a separate covered picture.",
+     "effort": "L",
+     "feature": [
+      "reports"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
     }
    ]
   }

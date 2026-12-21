@@ -12,11 +12,11 @@ import stat
 from time import monotonic
 from uuid import uuid4
 
-from .. import paths
+from .. import notebook, paths
 from ..controls import ControlError
 from ..portal import _call, require_unlocked
 from ..run import arguments, interactive, launch, run
-from . import front
+from . import front, notes
 
 _MODES = ("area", "window", "screen", "record", "text")
 _host = None
@@ -154,11 +154,13 @@ async def _finished(path, mode):
                 if len(short) > 66:
                     short = short[:65].rsplit(" ", 1)[0] + "…"
                 return await _result(path, mode, identity, f"{count} word{'s' if count != 1 else ''} copied",
-                                     "“" + escape(short, quote=False) + "”", [("slate", "Open in Slate")],
+                                     "“" + escape(short, quote=False) + "”", [("slate", "Open in Slate"), ("keep", "Keep in notes")],
                                      icon="tiger-text-aa")
             detail = "In Captures, and copied"
     else:
         choices.append(("copy", "Copy"))
+    if not video:
+        choices.append(("keep", "Keep in notes"))
     choices.append(("open", "Open"))
     if "phone" in _host.areas.modules and (paths.UI / "Phone.qml").is_file():
         choices.append(("send", "Send to phone"))
@@ -346,6 +348,14 @@ async def _respond(args):
             return start("text")
         if _identity(path) != identity:
             raise ControlError("The file changed. Check it in Files first.", 1)
+        if choice == "keep":
+            if mode == "text":
+                entry = notebook.Entry("Capture", await _read_text(path))
+            else:
+                entry = notebook.Entry("Capture", picture=await asyncio.to_thread(path.read_bytes))
+            if _identity(path) != identity:
+                raise ControlError("The picture changed. Choose it again.")
+            return await notes.keep(entry)
         if choice == "send":
             return await _host.areas.call("phone", "send", {"files": [str(path)]})
         if choice == "open":

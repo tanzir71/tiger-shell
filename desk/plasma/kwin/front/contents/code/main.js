@@ -28,6 +28,12 @@ function report(window) {
              JSON.stringify(info));
 }
 let active = null;
+function notes(action) {
+    callDBus("io.github.tanzir71.TigerShell", "/io/github/tanzir71/TigerShell",
+             "io.github.tanzir71.TigerShell.Desk", "Act", "notes", action, "{}");
+}
+registerShortcut("Tiger Shell Keep", "Keep in notes", "Meta+N", function () { notes("keep"); });
+registerShortcut("Tiger Shell Open Sheet", "Open sheet in Slate", "Meta+Shift+N", function () { notes("open"); });
 function titleChanged() {
     if (active === workspace.activeWindow) report(active);
 }

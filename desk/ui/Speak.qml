@@ -337,6 +337,12 @@ Windows.Window {
                     text: root.phase === "changed" ? "Copy the words" : root.phase === "silent" ? "Change" : "Use the phone"
                 }
             }
+            Choice {
+                visible: root.result && !!root.words
+                Accessible.name: "Keep in notes"
+                onClicked: root.report("keep")
+                contentItem: Label { text: "Keep in notes"; color: Kit.Theme.accentBase }
+            }
         }
     }
 }

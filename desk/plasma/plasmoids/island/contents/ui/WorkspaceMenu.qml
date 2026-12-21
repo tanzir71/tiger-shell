@@ -30,7 +30,8 @@ PlasmaCore.Dialog {
                     .concat([{label: "New workspace", action: "new", name: "Workspace " + (data.length + 1),
                               divider: true, disabled: data.length >= 20},
                              {label: "Rename this one…", action: "name", key: current.id, name: current.name},
-                             {label: "Remove this one", action: "remove", key: current.id, disabled: data.length === 1}])
+                             {label: "Remove this one", action: "remove", key: current.id, disabled: data.length === 1},
+                             {label: "Super N keeps into…", action: "sheets", divider: true}])
             }
             list.currentIndex = -1
             menu.visible = true
@@ -40,12 +41,29 @@ PlasmaCore.Dialog {
     }
     function select(row) {
         if (!row || row.disabled) return
+        if (row.action === "sheets") {
+            bridge.act("notes", "menu", {}, data => {
+                if (!data.ok) {
+                    menu.rows = [{label: data.message, disabled: true}]
+                    return
+                }
+                const choices = ["", ...data.sheets].map(n => ({label: n || "Today’s sheet",
+                    checked: data.selected === n, key: data.workspace, name: n, action: "choose"}))
+                menu.rows = [{label: "Super N keeps into", disabled: true}].concat(choices, [
+                    {label: "New sheet…", action: "newSheet", key: data.workspace, divider: true},
+                    {label: "Open it in Slate     Super Shift N", action: "open", divider: true},
+                    {label: "Review sheet", action: "review"}])
+                list.currentIndex = -1
+                list.contentY = 0
+            })
+            return
+        }
         visible = false
         choose(row.action, row.key || "", row.name || "")
     }
     mainItem: Item {
-        width: Math.round(200 * menu.textScale)
-        height: Math.min(Math.round(menu.rows.length * 26 * menu.textScale + 27), Screen.height - 95)
+        width: Math.round(230 * menu.textScale)
+        height: Math.min(Math.round(menu.rows.length * 26 * menu.textScale + 36), Screen.height - 95)
         Rectangle {
             anchors.fill: parent
             anchors.topMargin: 6
@@ -105,7 +123,7 @@ PlasmaCore.Dialog {
                                 height: 14
                             }
                             Text {
-                                x: entry.modelData.action === "go" ? 30 : 8
+                                x: ["go", "choose", "newSheet"].includes(entry.modelData.action) ? 30 : 8
                                 width: parent.width - x - 8
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: entry.modelData.label

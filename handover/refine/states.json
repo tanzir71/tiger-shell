@@ -15712,6 +15712,422 @@
     340,
     114
    ]
+  },
+  {
+   "id": "X3.1",
+   "item": "M13-03",
+   "title": "Super N after a command",
+   "sheet": "Keep it in notes",
+   "note": "The last command, its result and the time go into today’s sheet. The island says so, and Undo takes it back for 6 seconds.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T10:34Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X3/X3.1.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    644,
+    270
+   ],
+   "part": [
+    22,
+    5,
+    600,
+    249
+   ]
+  },
+  {
+   "id": "X3.2",
+   "item": "M13-03",
+   "title": "Nothing to keep yet",
+   "sheet": "Keep it in notes",
+   "note": "Says what would work.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T10:34Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X3/X3.2.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    644,
+    270
+   ],
+   "part": [
+    22,
+    5,
+    600,
+    249
+   ]
+  },
+  {
+   "id": "X3.3",
+   "item": "M13-03",
+   "title": "The sheet it makes",
+   "sheet": "Keep it in notes",
+   "note": "Plain Markdown in Notes, so it opens anywhere. Your own words go between the kept ones. Nothing arrives that you did not keep.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T10:34Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X3/X3.3.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    900,
+    600
+   ],
+   "part": [
+    20,
+    20,
+    860,
+    560
+   ]
+  },
+  {
+   "id": "X3.4",
+   "item": "M13-03",
+   "title": "A long result",
+   "sheet": "Keep it in notes",
+   "note": "The first 20 lines, and a link to all of it.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T10:34Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X3/X3.4.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    532,
+    187
+   ],
+   "part": [
+    0,
+    0,
+    532,
+    187
+   ]
+  },
+  {
+   "id": "X3.5",
+   "item": "M13-03",
+   "title": "Where it goes",
+   "sheet": "Keep it in notes",
+   "note": "Right-click the island. Each workspace remembers its own sheet.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T10:34Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X3/X3.5.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    300,
+    232
+   ],
+   "part": [
+    20,
+    14,
+    230,
+    182
+   ]
+  },
+  {
+   "id": "X3.6",
+   "item": "M13-03",
+   "title": "From Capture",
+   "sheet": "Keep it in notes",
+   "note": "One more button on the notice that is there already. The same after speaking.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T10:34Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X3/X3.6.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    412,
+    140
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X3.7",
+   "item": "M13-03",
+   "title": "Looks like a secret",
+   "sheet": "Keep it in notes",
+   "note": "Asked before it is written, not after. The line with the password is named, never shown.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T10:34Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X3/X3.7.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X3.8",
+   "item": "M13-03",
+   "title": "Padma",
+   "sheet": "Keep it in notes",
+   "note": "",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T10:34Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X3/X3.8.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    532,
+    167
+   ],
+   "part": [
+    0,
+    0,
+    532,
+    167
+   ]
+  },
+  {
+   "id": "X8.1",
+   "item": "M13-04",
+   "title": "What it found, already covered",
+   "sheet": "Cover before you share",
+   "note": "Opens from Cover on the notice, and before a picture goes to the phone. Solid blocks, never a blur: a blur can be undone.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X8/X8.1.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X8.2",
+   "item": "M13-04",
+   "title": "You switch one off",
+   "sheet": "Cover before you share",
+   "note": "The place turns amber, so you still see where it is. The list and the picture do the same thing.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X8/X8.2.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X8.3",
+   "item": "M13-04",
+   "title": "You add your own",
+   "sheet": "Cover before you share",
+   "note": "Drag over anything. Press a block to take it away.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X8/X8.3.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X8.4",
+   "item": "M13-04",
+   "title": "Nothing found",
+   "sheet": "Cover before you share",
+   "note": "Never says it is safe. The button is off until something is covered.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X8/X8.4.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X8.5",
+   "item": "M13-04",
+   "title": "Still reading",
+   "sheet": "Cover before you share",
+   "note": "A second or two. You can draw while it reads.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X8/X8.5.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X8.6",
+   "item": "M13-04",
+   "title": "Too small to read",
+   "sheet": "Cover before you share",
+   "note": "It names what it could not check, and marks the place.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X8/X8.6.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X8.7",
+   "item": "M13-04",
+   "title": "Saved",
+   "sheet": "Cover before you share",
+   "note": "Says how many, and that the first picture is still there.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X8/X8.7.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    412,
+    150
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X8.8",
+   "item": "M13-04",
+   "title": "Padma",
+   "sheet": "Cover before you share",
+   "note": "",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X8/X8.8.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
   }
  ],
  "checks": [
@@ -16596,6 +17012,90 @@
    "said": "Verified opt-outs, private bus caller checks, notice actions, expired and stale decisions and private storage. Reviewed three KWin screens and four Plasma notices. 414 Linux desktop tests and 11 website tests passed.",
    "by": "codex",
    "at": "2026-12-21T10:09Z"
+  },
+  {
+   "id": "F65",
+   "item": "M13-03",
+   "from": "X3",
+   "title": "Keep only on request",
+   "want": "Run a real terminal command, press Keep and check the time, result and status",
+   "have": "See the optional brief",
+   "where": "Keep it in notes",
+   "prove": "Run a real terminal command, press Keep and check the time, result and status. Verify selection, empty and long results with a full local attachment.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T10:34Z"
+  },
+  {
+   "id": "F66",
+   "item": "M13-03",
+   "from": "X3",
+   "title": "Private notes and undo",
+   "want": "Check workspace separation, midnight rollover, six-second undo, concurrent edits, linked files and a likely secret",
+   "have": "See the optional brief",
+   "where": "Keep it in notes",
+   "prove": "Check workspace separation, midnight rollover, six-second undo, concurrent edits, linked files and a likely secret. No note before a decision. Exercise discard, cover and keep.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T10:34Z"
+  },
+  {
+   "id": "F67",
+   "item": "M13-03",
+   "from": "X3",
+   "title": "Pictures and speech",
+   "want": "Keep a verified capture and dictated words",
+   "have": "See the optional brief",
+   "where": "Keep it in notes",
+   "prove": "Keep a verified capture and dictated words. Reject expired or changed inputs. Review the sheet and open the Markdown file in Slate.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T10:34Z"
+  },
+  {
+   "id": "F68",
+   "item": "M13-04",
+   "from": "X8",
+   "title": "Read locally",
+   "want": "Read a real sample locally with Tesseract",
+   "have": "See the optional brief",
+   "where": "Cover before you share",
+   "prove": "Read a real sample locally with Tesseract. Check addresses, mail, hardware addresses, machine names and long random strings. Mark unreadable regions and explain an empty result.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F69",
+   "item": "M13-04",
+   "from": "X8",
+   "title": "Review and flatten",
+   "want": "Toggle suggestions, draw and remove a custom rectangle, and inspect exported pixels, size and metadata",
+   "have": "See the optional brief",
+   "where": "Cover before you share",
+   "prove": "Toggle suggestions, draw and remove a custom rectangle, and inspect exported pixels, size and metadata. Leave the source unchanged. Refuse stale or empty exports.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F70",
+   "item": "M13-04",
+   "from": "X8",
+   "title": "Check sharing",
+   "want": "Exercise the Capture notice and phone handoff with a test receiver",
+   "have": "See the optional brief",
+   "where": "Cover before you share",
+   "prove": "Exercise the Capture notice and phone handoff with a test receiver. No original leaves before review. Check cancellation, changed pictures, the covered-copy notice and Keep in notes.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
   }
  ]
 }

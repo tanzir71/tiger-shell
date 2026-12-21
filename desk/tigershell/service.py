@@ -27,6 +27,11 @@ _CALLERS = {
 
 
 def _caller(area, action):
+    if area == "notes":
+        allowed = {"keep": ("org.kde.KWin",), "open": ("org.kde.KWin", "org.kde.plasmashell", _UI),
+                   "read": (_UI,), "undo": ("org.kde.plasmashell",), "choose": ("org.kde.plasmashell",),
+                   "menu": ("org.kde.plasmashell",), "review": ("org.kde.plasmashell",)}
+        return allowed.get(action, ()), "Use Keep in the island or press Super N."
     if area == "devices" and action in ("alarm", "decide", "review"):
         return (_UI,), "Use the alarm controls in Watch."
     if (area, action) == ("clips", "shelf"):

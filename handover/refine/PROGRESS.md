@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**569 of 607 finished.** 38 to do, 0 built, not checked, 473 checked, 96 left out.
+**569 of 629 finished.** 49 to do, 11 built, not checked, 473 checked, 96 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -60,6 +60,8 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-20 Phone switches | 0 of 18 | - | R29.1-14, F54, F55, F56, F57 |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
+| M13-03 Keep it in notes | 0 of 11 | X3.1-8, F65, F66, F67 | - |
+| M13-04 Cover before you share | 0 of 11 | - | X8.1-8, F68, F69, F70 |
 
 ## Left out, and why
 

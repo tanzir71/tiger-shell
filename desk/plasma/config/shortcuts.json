@@ -1,5 +1,7 @@
 {
   "Meta+Return": ["kwin", "Tiger Shell Arrange"],
+  "Meta+N": ["kwin", "Tiger Shell Keep"],
+  "Meta+Shift+N": ["kwin", "Tiger Shell Open Sheet"],
   "Meta+Space": ["io.github.tanzir71.tigershell.launcher.desktop", "_launch"],
   "Meta+V": ["io.github.tanzir71.tigershell.clips.desktop", "_launch"],
   "Meta+/": ["io.github.tanzir71.tigershell.cheats.desktop", "_launch"],

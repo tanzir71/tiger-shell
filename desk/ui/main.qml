@@ -16,6 +16,7 @@ QtObject {
     }
     readonly property Xray xray: Xray {}
     readonly property Capture capture: Capture {}
+    readonly property KeptSheet kept: KeptSheet {}
     readonly property Speak speak: Speak {}
     readonly property Toolbox toolbox: Toolbox {}
     readonly property Cheats cheats: Cheats {
@@ -50,7 +51,7 @@ QtObject {
     readonly property DeskUI.Connections networks: DeskUI.Connections {}
     readonly property var windows: ({look: look, launcher: launcher, capture: capture, connections: networks,
                                      toolbox: toolbox, cheats: cheats, phone: phone, arrivals: arrivals,
-                                     watch: watch, stick: stick, welcome: welcome})
+                                     watch: watch, stick: stick, welcome: welcome, kept: kept})
     property Qml.Connections signalsFromDesk: Qml.Connections {
         target: desk
         function onFeedback(icon, text, value, maximum) {
@@ -80,6 +81,7 @@ QtObject {
                 const xy = name.split(":")[1].split(",")
                 host.shortcut.point(Number(xy[0]), Number(xy[1]))
             }
+            else if (name === "kept") host.kept.present()
             else if (name === "leave") host.leave.present()
             else if (name.startsWith("toolbox:")) host.toolbox.openLesson(name.slice(8))
             else if (name.startsWith("toolbox.")) host.toolbox.openSection(name.slice(8))

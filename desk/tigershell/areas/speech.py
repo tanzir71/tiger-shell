@@ -103,6 +103,12 @@ async def act(action, args):
         raise ControlError("That recording has finished.")
     if action == "result" and clip.phase in ("written", "changed"):
         return {"ok": True, "words": clip.words}
+    if action == "keep" and clip.phase in ("written", "changed"):
+        from ..notebook import Entry
+        from . import notes
+        result = await notes.keep(Entry("SayDraft", clip.words))
+        clip.cancel()
+        return result
     if action == "copy" and clip.phase == "changed":
         await _host.typing.copy_private(clip.words)
         clip.cancel()

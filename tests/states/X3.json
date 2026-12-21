@@ -1,0 +1,120 @@
+{
+ "shared": {
+  "window": "kept",
+  "reset": "kept.hide()",
+  "size": [
+   860,
+   560
+  ],
+  "text": 100,
+  "theme": "monsoon"
+ },
+ "X3.3": {
+  "answers": {
+   "Act notes read": {
+    "ok": true,
+    "title": "2026-12-19",
+    "today": "2026-12-19",
+    "sheets": [
+     "2026-12-19",
+     "Router report",
+     "Welcome"
+    ],
+    "workspace": "Home lab",
+    "rows": [
+     {
+      "kind": "heading",
+      "text": "Saturday 19 December"
+     },
+     {
+      "kind": "text",
+      "text": "Checking what is on my own network before I update the router."
+     },
+     {
+      "kind": "code",
+      "command": "cat devices.txt",
+      "time": "17:44",
+      "text": "192.0.2.1      router\n192.0.2.44     pi-lab\n192.0.2.60     studio-pc",
+      "result": "Done in 3 s"
+     },
+     {
+      "kind": "text",
+      "text": "pi-lab is new. Find out what runs there."
+     },
+     {
+      "kind": "image",
+      "text": "Kept from Capture",
+      "time": "17:45",
+      "url": "file:///out/X3.1.png"
+     },
+     {
+      "kind": "voice",
+      "text": "The printer still answers on its old address.",
+      "time": "17:46"
+     }
+    ]
+   }
+  }
+ },
+ "X3.4": {
+  "size": [
+   532,
+   400
+  ],
+  "answers": {
+   "Act notes read": {
+    "ok": true,
+    "title": "2026-12-19",
+    "today": "2026-12-19",
+    "sheets": [
+     "2026-12-19",
+     "Router report",
+     "Welcome"
+    ],
+    "workspace": "Home lab",
+    "rows": [
+     {
+      "kind": "code",
+      "command": "cat review.log",
+      "time": "17:52",
+      "text": "Review started\nFile type checked\nPrivate fields covered",
+      "result": "Done in 41 s",
+      "link": "file:///tmp/result.txt",
+      "label": "The first 20 of 812 lines. All of it"
+     }
+    ]
+   }
+  },
+  "open": "kept.width = 532; kept.height = 400"
+ },
+ "X3.8": {
+  "size": [
+   532,
+   400
+  ],
+  "theme": "padma",
+  "answers": {
+   "Act notes read": {
+    "ok": true,
+    "title": "2026-12-19",
+    "today": "2026-12-19",
+    "sheets": [
+     "2026-12-19",
+     "Router report",
+     "Welcome"
+    ],
+    "workspace": "Home lab",
+    "rows": [
+     {
+      "kind": "code",
+      "command": "cat devices.txt",
+      "time": "17:44",
+      "text": "192.0.2.1      router\n192.0.2.44     pi-lab\n192.0.2.60     studio-pc",
+      "result": "Done in 3 s"
+     }
+    ]
+   }
+  },
+  "open": "kept.width = 532; kept.height = 400"
+ }
+}

@@ -367,7 +367,15 @@ The window and `desk stick restore FILE` invoke `restore FILE` locally under `io
 
 `image/build.sh` also writes `tiger-shell-VERSION-amd64.commit` with the source revision. `bash image/release.sh prepare`, `sign DIRECTORY` (offline), `publish` and `verify` use `image/output/release-VERSION/`. See `image/README.md` for the environment. GitHub tag `vVERSION` points to the image source revision. `docs/data/release.json` stays at schema 1. `file`, `bytes`, `publicKey`, `fingerprint` (full primary key), `packages` and `notes` accompany `version`, `date`, `size`, `url`, `torrent`, `sha256`, `checksums`, `signature` and `available`. Only verified public downloads set `available: true`.
 
+## Keep in notes
+
+KWin owns `Tiger Shell Keep` (Meta+N) and `Tiger Shell Open Sheet` (Meta+Shift+N). `Act("notes", "keep", {})` requires KWin and an unlocked seat. The idle Zsh widget responds over a short-lived private `keep-PID` socket only on request. The desk checks the peer, active Konsole tab, finished command and visible result. A selection can include scrollback. Nothing is rerun. Likely secrets require a single-use notice decision within 30 seconds.
+
+The island uses `menu`, `choose` (workspace, name, create), `review`, `open` and `undo` (id). Only feedback and a six-second undo ID are in `State("notes")`. `ShowWindow("kept")` opens the review. Only the desk UI can `read` a sheet. Per-workspace destinations live in `note-sheets.json` under the state folder. Default sheets are `~/Notes/YYYY-MM-DD.md`. Pictures and long results use private relative links under `~/Notes/Kept/`. Capture and SayDraft each offer `keep` for their own live result.
+
 ## Watch
+
+### Local alarms
 
 `State("devices")` adds `alarms` (join, router, listener, keyboard), `alarmEvents` (live events with IDs, facts and allowed actions), `decisions`, `alarmNote` and `volatile`. Only the desk UI can call `Act("devices", "alarm", {id, enabled})`, `decide` with an event ID and action, or `review` with a decision ID. Plasma uses the existing single-use notice route. `ShowWindow("watch:alarm:ID")` opens the current detail. Alarm switches and up to 512 local records live in `~/.local/share/tigershell/watch-alarms.json`. Records expire after 30 days. Unsaved live sessions keep them in memory only.
 

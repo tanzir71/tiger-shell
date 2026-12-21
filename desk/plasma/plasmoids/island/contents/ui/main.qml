@@ -25,6 +25,20 @@ PlasmoidItem {
     property string latest: ""
     property string editing: ""
     property string editingId: ""
+    property var kept: ({})
+    Timer { id: clearKeep; onTriggered: root.kept = ({}) }
+    function showKeep(data) {
+        root.kept = data || {}
+        clearKeep.interval = data?.undo ? 6000 : 4000
+        clearKeep.restart()
+    }
+    function noteAction(action, key, name) {
+        const args = {workspace: key, name: name, create: action === "newSheet"}
+        if (action === "undo") args.id = root.kept.undo
+        desk.act("notes", action === "newSheet" ? "choose" : action, args, data => {
+            if (!data.ok) root.showKeep({message: data.message, error: true})
+        })
+    }
     signal nameWorkspace(string action, string key, string name)
     Timer { id: resetCopy; interval: 1500; onTriggered: root.copied = "" }
     property string workspace: ""
@@ -56,6 +70,7 @@ PlasmoidItem {
         id: desk
         onChanged: area => {
             if (area === "clips") root.refresh()
+            if (area === "notes") desk.state("notes", data => root.showKeep(data))
             if (area === "phone") root.phone()
             if (area === "front") checkFit.restart()
         }
@@ -281,7 +296,8 @@ PlasmoidItem {
         id: island
         activeFocusOnTab: true
         readonly property bool naming: root.editing !== ""
-        readonly property bool flashing: !naming && !!root.copied
+        readonly property bool keeping: !naming && !!root.kept.message
+        readonly property bool flashing: !naming && !keeping && !!root.copied
         leftPadding: 13
         rightPadding: naming ? 6 : 11
         topPadding: 0
@@ -291,7 +307,7 @@ PlasmoidItem {
         Layout.preferredWidth: implicitWidth
         onImplicitWidthChanged: checkFit.restart()
         Layout.preferredHeight: desk.grow(24, 30)
-        Accessible.name: root.workspace + (countLabel.visible ? ", " + countLabel.text : "")
+        Accessible.name: keeping ? root.kept.message : root.workspace + (countLabel.visible ? ", " + countLabel.text : "")
         onClicked: if (!naming) root.expanded = !root.expanded
         DropArea {
             id: landing
@@ -324,7 +340,8 @@ PlasmoidItem {
             bridge: desk
             onOpening: { root.expanded = false; root.editing = ""; root.copied = "" }
             onChoose: (action, key, name) => {
-                if (action === "new" || action === "name") root.nameWorkspace(action, key, name)
+                if (["new", "name", "newSheet"].includes(action)) root.nameWorkspace(action, key, name)
+                else if (["open", "review", "choose"].includes(action)) root.noteAction(action, key, name)
                 else root.changeWorkspace(action, key, "")
             }
         }
@@ -405,7 +422,13 @@ PlasmoidItem {
                 selectionColor: desk.accent
                 selectedTextColor: desk.onAccent
                 Accessible.name: "Workspace name"
-                onAccepted: if (text.trim()) root.changeWorkspace(root.editing, root.editingId, text.trim())
+                onAccepted: {
+                    if (!text.trim()) return
+                    if (root.editing === "newSheet") {
+                        root.noteAction("newSheet", root.editingId, text.trim())
+                        root.editing = ""
+                    } else root.changeWorkspace(root.editing, root.editingId, text.trim())
+                }
                 Keys.onEscapePressed: root.editing = ""
             }
             C.AbstractButton {
@@ -427,12 +450,17 @@ PlasmoidItem {
                 onClicked: editor.accepted()
             }
             Glyph { visible: island.flashing; name: "check"; color: desk.palette.stateOk || desk.ok }
+            Glyph {
+                visible: island.keeping
+                name: root.kept.error ? "info" : "check"
+                color: root.kept.error ? root.muted : desk.palette.stateOk || desk.ok
+            }
             PC.Label {
                 visible: !island.naming
                 Layout.minimumWidth: 0
                 Layout.fillWidth: true
-                Layout.maximumWidth: desk.showXray ? 140 : 105
-                text: island.flashing ? "Copied" : root.workspace
+                Layout.maximumWidth: island.keeping ? Math.min(320, Screen.width / 3) : desk.showXray ? 140 : 105
+                text: island.keeping ? root.kept.message : island.flashing ? "Copied" : root.workspace
                 textFormat: Text.PlainText
                 color: root.ink
                 font.family: "Geist"
@@ -440,9 +468,19 @@ PlasmoidItem {
                 font.weight: Font.Medium
                 elide: Text.ElideRight
             }
+            C.AbstractButton {
+                visible: island.keeping && !!root.kept.undo
+                text: "Undo"
+                Accessible.name: "Undo keep"
+                onClicked: root.noteAction("undo", "", "")
+                contentItem: Text {
+                    text: "Undo"; color: root.muted
+                    font { family: "Geist"; pixelSize: desk.grow(12) }
+                }
+            }
             PC.Label {
                 id: countLabel
-                visible: !island.naming && (island.flashing || root.offline || root.total > 0)
+                visible: !island.keeping && !island.naming && (island.flashing || root.offline || root.total > 0)
                 Layout.maximumWidth: island.flashing ? 112 : implicitWidth
                 text: island.flashing ? root.copied : root.offline ? "clips off"
                       : !desk.showXray ? String(root.total) : root.total === 1 ? "1 clip" : root.total + " clips"
@@ -453,7 +491,7 @@ PlasmoidItem {
                 font.pixelSize: desk.grow(11)
             }
             Rectangle {
-                visible: root.linked && !island.flashing && !island.naming
+                visible: root.linked && !island.keeping && !island.flashing && !island.naming
                 implicitHeight: 6
                 implicitWidth: 6
                 radius: 3

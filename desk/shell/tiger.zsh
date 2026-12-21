@@ -46,11 +46,19 @@ _tiger_tab() {
   fi
   return 0
 }
-_tiger_started() { _tiger_ran=1 }
+typeset -g _tiger_last='' _tiger_start='' _tiger_elapsed=0 _tiger_status=0
+_tiger_started() {
+  _tiger_ran=1
+  _tiger_start=$EPOCHSECONDS
+  _tiger_last=$1
+}
 _tiger_finished() {
+  local exit_code=$?
   emulate -L zsh
   _tiger_behind=0
   (( _tiger_ran )) || return 0
+  _tiger_status=$exit_code
+  _tiger_elapsed=$(( EPOCHSECONDS - _tiger_start ))
   _tiger_ran=0
   [[ -n $KONSOLE_DBUS_SERVICE && $KONSOLE_DBUS_SESSION == /Sessions/<-> &&
      $KONSOLE_DBUS_WINDOW == /Windows/<-> && -n $commands[qdbus6] ]] || return 0
@@ -167,9 +175,27 @@ _tiger_receive() {
 }
 
 TRAPUSR1() {
-  [[ $_tiger_ready == 1 ]] && zle && zle _tiger_receive
+  if [[ $_tiger_ready == 1 ]] && zle; then
+    if [[ -S $_tiger_dir/keep-$$ && -O $_tiger_dir/keep-$$ ]]; then
+      zle _tiger_keep
+    else
+      zle _tiger_receive
+    fi
+  fi
   return 0
 }
+# An explicit Keep reads one finished command in memory. Never send a pending edit.
+_tiger_keep() {
+  emulate -L zsh
+  [[ -z $BUFFER && -n $_tiger_last && ${#_tiger_last} -le 4096 ]] || return 0
+  zmodload zsh/net/socket || return 0
+  local REPLY
+  zsocket "$_tiger_dir/keep-$$" 2>/dev/null || return 0
+  printf '%s\0' "$_tiger_id" "$KONSOLE_DBUS_SERVICE" "$KONSOLE_DBUS_SESSION" "$KONSOLE_DBUS_WINDOW" \
+    "$_tiger_status" "$_tiger_elapsed" "$_tiger_last" >&$REPLY
+  exec {REPLY}>&-
+}
+zle -N _tiger_keep
 _tiger_exit() {
   zf_rm -f -- "$_tiger_dir/shells/$$" "$_tiger_dir/shells/.$$" "$_tiger_dir/.typing-$$" "$_tiger_dir/.answer-$$"
 }
