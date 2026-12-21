@@ -15951,11 +15951,11 @@
    "title": "What it found, already covered",
    "sheet": "Cover before you share",
    "note": "Opens from Cover on the notice, and before a picture goes to the phone. Solid blocks, never a blur: a blur can be undone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same two panes, five solid masks and five switches. The fictional source uses documentation addresses. Blocks are square and padded to cover even the edge pixels of each character.",
    "by": "codex",
    "at": "2026-12-21T10:53Z",
-   "compared": "2026-12-21T10:50Z",
+   "compared": "2026-12-21T10:53Z",
    "points": [
     20,
     21
@@ -15984,9 +15984,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:53Z",
-   "compared": "2026-12-21T10:50Z",
+   "compared": "2026-12-21T10:53Z",
    "points": [
-    18,
+    19,
     22
    ],
    "ours": "tests/parity/refine/X8/X8.2.jpg",
@@ -16013,7 +16013,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:53Z",
-   "compared": "2026-12-21T10:50Z",
+   "compared": "2026-12-21T10:53Z",
    "points": [
     23,
     24
@@ -16042,7 +16042,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:53Z",
-   "compared": "2026-12-21T10:50Z",
+   "compared": "2026-12-21T10:53Z",
    "points": [
     4,
     5
@@ -16071,7 +16071,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:53Z",
-   "compared": "2026-12-21T10:50Z",
+   "compared": "2026-12-21T10:53Z",
    "points": [
     4,
     5
@@ -16100,7 +16100,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:53Z",
-   "compared": "2026-12-21T10:50Z",
+   "compared": "2026-12-21T10:53Z",
    "points": [
     14,
     15
@@ -16129,7 +16129,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:53Z",
-   "compared": "2026-12-21T10:50Z",
+   "compared": "2026-12-21T10:53Z",
    "points": [
     5,
     5
@@ -16158,7 +16158,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T10:53Z",
-   "compared": "2026-12-21T10:50Z",
+   "compared": "2026-12-21T10:53Z",
    "points": [
     20,
     21

@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**580 of 629 finished.** 38 to do, 11 built, not checked, 481 checked, 99 left out.
+**581 of 629 finished.** 38 to do, 10 built, not checked, 482 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
-| M13-04 Cover before you share | 0 of 11 | X8.1-8, F68, F69, F70 | - |
+| M13-04 Cover before you share | 1 of 11 | X8.2-8, F68, F69, F70 | - |
 
 ## Left out, and why
 
@@ -167,6 +167,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **X8.1 What it found, already covered** (2026-12-21, codex): Same two panes, five solid masks and five switches. The fictional source uses documentation addresses. Blocks are square and padded to cover even the edge pixels of each character.
 - **X3.1 Super N after a command** (2026-12-21, codex): The real KWin shortcut shows the check, daily sheet message and Undo in the island. Konsole draws its own title and prompt. The sample prints a local file of fictional devices with no live scan.
 - **X3.2 Nothing to keep yet** (2026-12-21, codex): The empty prompt gives the same short instruction with an info icon. The title and cursor are the installed Konsole profile.
 - **X3.4 A long result** (2026-12-21, codex): Same terminal block, first 20 summary, working full result link, time and status. Sample output comes from a local review log. KWin rounds the edges.
@@ -206,4 +207,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R17.7 Locked, after a key or a move** (2026-12-21, codex): Space woke the native test locker. Same clock, account row, field and keyboard. Account and time are live. Wallpaper sampling and text edges differ slightly.
 - **R17.8 Locked, at rest** (2026-12-21, codex): Only the clock and date appear first. Press any key appeared after three seconds. Same hint and spacing, with the guest time and date.
 - **R17.9 Wrong passphrase** (2026-12-21, codex): Simulated sign-in refusal shows the same empty field and warning below it. Time and account differ, keyboard stays reachable outside the measured area.
-- **R17.10 Caps Lock, and another keyboard** (2026-12-21, codex): Toggled Caps Lock on the private display. The arrow, warning and four masked characters align, with Probhat as a fixture. Account and date are live.
