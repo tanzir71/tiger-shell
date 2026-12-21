@@ -16578,10 +16578,10 @@
    "have": "See the optional brief",
    "where": "Watch",
    "prove": "Exercise a new USB keyboard, approval, refusal, unplug and removal of the last working keyboard. Hold the extra keyboard until answered. Always let the only keyboard work.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Simulated USB add, approval, refusal, review, unplug, node reuse, missing last keyboard and lease loss. Verified systemd units, udev rule and actual socket handshake in Docker. Physical USB and compositor timing remain untested.",
    "by": "codex",
-   "at": "2026-12-21T10:07Z"
+   "at": "2026-12-21T10:09Z"
   },
   {
    "id": "F64",
