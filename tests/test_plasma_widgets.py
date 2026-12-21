@@ -66,6 +66,10 @@ def test_bar_does_not_redeclare_final_item_properties():
         source = (PLASMA / f"tigershell/{name}.qml").read_text(encoding="utf-8")
         assert not re.search(r"\bproperty\s+\w+\s+(left|right|top|bottom|horizontalCenter|verticalCenter)\b", source)
     assert "freeLabel" in (PLASMA / "tigershell/Indicators.qml").read_text(encoding="utf-8")
+    for name in ("Greeter", "Main"):
+        source = (PLASMA.parent / f"sddm/tiger-shell/{name}.qml").read_text(encoding="utf-8")
+        assert not re.search(r"\bproperty\s+\w+\s+(left|right|top|bottom|horizontalCenter|verticalCenter)\b", source)
+        assert "property color onAccent" not in source
 
 
 def test_clock_keeps_notification_service_and_one_history_button():

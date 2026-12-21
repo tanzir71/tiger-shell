@@ -1,5 +1,6 @@
 """Remember the Plasma settings the desk replaces. Put back only the ones nobody changed since."""
 import json
+import os
 import re
 import sys
 
@@ -8,7 +9,9 @@ from .controls import ControlError
 from .run import run
 
 KVANTUM = "Kvantum/kvantum.kvconfig"
-APPLETS = "plasma-org.kde.plasma.desktop-appletsrc"
+TIGER_SHELL = "io.github.tanzir71.tigershell.desktop"
+APPLETS = ("plasma-" + TIGER_SHELL + "-appletsrc" if os.environ.get("PLASMA_DEFAULT_SHELL") == TIGER_SHELL
+           else "plasma-org.kde.plasma.desktop-appletsrc")
 FILES = ("kdeglobals", "kwinrc", "konsolerc", "kscreenlockerrc", "plasmarc", KVANTUM, "katerc", "dolphinrc",
          APPLETS, "kiorc", "kwalletrc", "kded5rc", "KDE/UserFeedback.conf")
 _GTK = ("gtk-3.0", "gtk-4.0")

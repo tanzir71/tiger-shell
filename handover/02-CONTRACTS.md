@@ -29,7 +29,11 @@ Window frames live in `plasma/aurorae/Tiger<Name>/`. In `kwinrc` the group `org.
 
 The icon theme is `TigerShell` for dark themes and `TigerShell-Light` for Padma. Tiger Shell app icons use `tiger-<app>`; Kali apps keep the names in their own desktop files. `icons/build.py` maps the aliases.
 
-SDDM and Plymouth both use the theme name `tiger-shell`. The SDDM `theme.conf` group `General` holds `Background` (an absolute wallpaper path), `Surface`, `Raised`, `Text`, `Secondary`, `Accent`, `OnAccent`, `Warning` and `Session=plasma.desktop`. Plymouth uses the supplied 128 px tiger mark as `tiger-shell.png`. Locking the session uses Plasma's own greeter and `kscreenlockerrc`.
+SDDM and Plymouth both use the theme name `tiger-shell`. The SDDM `theme.conf` group `General` holds `Background` (an absolute wallpaper path), `Surface`, `Raised`, `Text`, `Secondary`, `Accent`, `OnAccent`, `Warning` and `Session=plasma.desktop`. Only that Wayland session is offered. Plymouth uses the supplied 128 px tiger mark as `tiger-shell.png`.
+
+KScreenLocker owns authentication and loads the wallpaper from `kscreenlockerrc`. Plasma 6.7 resolves `lockscreenmainscript` from the shell package. The desk installs its own `/usr/share/plasma/shells/io.github.tanzir71.tigershell.desktop` with the look-and-feel’s `contents/lockscreen/LockScreen.qml`, the same `Greeter.qml` as SDDM and the standard Plasma desktop as fallback. Neither greeter sends responses to the desk. The locker shows counts only and counts down longer delays reported by PAM.
+
+On first sign-in, the session environment sets `PLASMA_DEFAULT_SHELL=io.github.tanzir71.tigershell.desktop` only when no shell is selected and no standard Plasma panel file exists. Its panel file is `plasma-io.github.tanzir71.tigershell.desktop-appletsrc`. Existing profiles keep their own shell, lock screen and panel file. No system Plasma file is replaced.
 
 `wallpaper.picture(choice, theme, palette)` returns a supplied JPEG or a private PNG in `wallpapers/` in the state folder. `mine` uses the current theme's recipe and primary display size. Build `wallpapers/weave.c` beside `delta.c` with `cc -O3 -ffast-math -fopenmp ... -lpng -lm` and install it as `/usr/lib/tigershell/weave`.
 

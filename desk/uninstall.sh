@@ -37,6 +37,7 @@ if [[ $(readlink /usr/bin/desk || true) == "$lib/desk" ]]; then
 fi
 rm -f -- /usr/lib/systemd/user/app-io.github.tanzir71.tigershell{,.ui}.service
 rm -f -- /usr/lib/systemd/system/tiger-practice@.{service,socket}
+rm -f -- /usr/lib/systemd/system/tiger-practice-php.service
 rm -f -- /usr/lib/systemd/system/tiger-site-{42000,42001}.service
 rm -f -- /usr/share/polkit-1/actions/io.github.tanzir71.tigershell.{stick,practice,login,watch}.policy
 systemctl daemon-reload
@@ -46,6 +47,7 @@ rm -rf -- /usr/share/kwin/scripts/io.github.tanzir71.tigershell.{front,arrange}
 rm -rf -- /usr/share/kwin/tabbox/io.github.tanzir71.tigershell.switcher
 rm -rf -- /usr/share/kwin/outline/io.github.tanzir71.tigershell
 rm -rf -- /usr/share/plasma/look-and-feel/io.github.tanzir71.tigershell.desktop
+rm -rf -- /usr/share/plasma/shells/io.github.tanzir71.tigershell.desktop
 rm -f -- /etc/skel/.config/tigershell/shortcuts-first-login
 rm -rf -- /usr/share/aurorae/themes/Tiger{Monsoon,Padma,Jonaki,Neel}
 for theme in Tiger{Monsoon,Padma,Jonaki,Neel}; do

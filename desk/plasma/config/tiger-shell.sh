@@ -3,6 +3,17 @@
 # Use the desktop's FileChooser portal for toolkit-native open and save dialogs.
 export GTK_USE_PORTAL="${GTK_USE_PORTAL:-1}"
 export QT_QPA_PLATFORMTHEME="${QT_QPA_PLATFORMTHEME:-xdgdesktopportal}"
+# Plasma and its locker resolve the same shell. A different shell also means
+# a different panel file, so leave established Plasma profiles alone.
+tiger_config=${XDG_CONFIG_HOME:-$HOME/.config}
+tiger_package=io.github.tanzir71.tigershell.desktop
+if [ -z "${PLASMA_DEFAULT_SHELL:-}" ] &&
+   [ -r "/usr/share/plasma/shells/$tiger_package/contents/lockscreen/LockScreen.qml" ] &&
+   [ ! -e "$tiger_config/plasma-org.kde.plasma.desktop-appletsrc" ] &&
+   [ -z "$(kreadconfig6 --file plasmashellrc --group Shell --key ShellPackage)" ]; then
+    export PLASMA_DEFAULT_SHELL=$tiger_package
+fi
+unset tiger_config tiger_package
 # Last place Plasma looks for launcher IDs. Real packages always win.
 fallback=/usr/share/tigershell/plasma/fallback
 case ":${XDG_DATA_DIRS:-}:" in

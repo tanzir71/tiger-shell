@@ -38,6 +38,10 @@ if (( EUID == 0 )); then
     cp -r plasma/tabbox/tiger /usr/share/kwin/tabbox/io.github.tanzir71.tigershell.switcher
     cp -r plasma/outline /usr/share/kwin/outline/io.github.tanzir71.tigershell
     cp -r plasma/look-and-feel /usr/share/plasma/look-and-feel/io.github.tanzir71.tigershell.desktop
+    shell_theme=/usr/share/plasma/shells/io.github.tanzir71.tigershell.desktop
+    install -Dm0644 plasma/lock/metadata.json "$shell_theme/metadata.json"
+    install -Dm0644 plasma/look-and-feel/contents/lockscreen/LockScreen.qml sddm/tiger-shell/Greeter.qml \
+        -t "$shell_theme/contents/lockscreen"
     for script in plasma/kwin/*; do
         cp -r "$script" "/usr/share/kwin/scripts/io.github.tanzir71.tigershell.${script##*/}"
     done

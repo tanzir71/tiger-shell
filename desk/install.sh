@@ -37,6 +37,7 @@ if [[ ! -f $lib/.checkout-install ]]; then
                   /usr/share/kwin/tabbox/io.github.tanzir71.tigershell.switcher \
                   /usr/share/kwin/outline/io.github.tanzir71.tigershell \
                   /usr/share/plasma/look-and-feel/io.github.tanzir71.tigershell.desktop \
+                  /usr/share/plasma/shells/io.github.tanzir71.tigershell.desktop \
                   /usr/share/kwin/scripts/io.github.tanzir71.tigershell.{front,arrange} "$units"/app-io.github.tanzir71.tigershell{,.ui}.service; do
         if [[ -e $target || -L $target ]]; then
             echo "Already installed: $target. Remove the existing installation first." >&2
@@ -97,6 +98,10 @@ copy_tree plasma/kwin/arrange /usr/share/kwin/scripts/io.github.tanzir71.tigersh
 copy_tree plasma/tabbox/tiger /usr/share/kwin/tabbox/io.github.tanzir71.tigershell.switcher
 copy_tree plasma/outline /usr/share/kwin/outline/io.github.tanzir71.tigershell
 copy_tree plasma/look-and-feel /usr/share/plasma/look-and-feel/io.github.tanzir71.tigershell.desktop
+shell_theme=/usr/share/plasma/shells/io.github.tanzir71.tigershell.desktop
+install -Dm0644 plasma/lock/metadata.json "$shell_theme/metadata.json"
+install -Dm0644 plasma/look-and-feel/contents/lockscreen/LockScreen.qml sddm/tiger-shell/Greeter.qml \
+    -t "$shell_theme/contents/lockscreen"
 copy_tree plasma/aurorae /usr/share/aurorae/themes
 copy_tree sddm/tiger-shell /usr/share/sddm/themes/tiger-shell
 install -m 0755 sddm/set-login-theme "$lib/set-login-theme"

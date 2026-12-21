@@ -20,6 +20,10 @@ tree docs "$core$share/docs"
 tree desk/plasma/tabbox/tiger "$core/usr/share/kwin/tabbox/$prefix.switcher"
 tree desk/plasma/outline "$core/usr/share/kwin/outline/$prefix"
 tree desk/plasma/look-and-feel "$core/usr/share/plasma/look-and-feel/$prefix.desktop"
+shell_theme=$core/usr/share/plasma/shells/$prefix.desktop
+install -Dm0644 desk/plasma/lock/metadata.json "$shell_theme/metadata.json"
+install -Dm0644 desk/plasma/look-and-feel/contents/lockscreen/LockScreen.qml desk/sddm/tiger-shell/Greeter.qml \
+    -t "$shell_theme/contents/lockscreen"
 python3 -I desk/offline.py "$core$share/docs"
 tree tldr "$learn$share/tldr"
 install -Dm0644 docs/assets/fonts/OFL-Geist.txt -t "$look/usr/share/doc/tiger-shell-look"

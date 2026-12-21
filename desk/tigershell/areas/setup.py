@@ -106,6 +106,7 @@ async def act(action, args):
         try:
             if action == "apply":
                 script = _layout.read_text(encoding="utf-8")
+                script = script.replace("plasma-org.kde.plasma.desktop-appletsrc", appearance.APPLETS)
                 if not _backup.exists():
                     data = bytes(await _plasma("dumpCurrentLayoutJS", timeout=60)).decode("utf-8")
                     # Parse only the serialized object. Never save or execute code from the dump.

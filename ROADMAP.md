@@ -208,7 +208,7 @@ The less common moments, and the last look at all of them.
 | M12-12 Put a copy back | Built | Put an encrypted backup on a fresh stick and check every byte before restarting into My desk. |
 | M12-13 Practice sites | Built | Practice sites show when they are running, with separate Copy buttons and a private PHP service for DVWA |
 | M12-14 The start menu, starting and leaving | Built | More opens without an error, the stick counts down unlock tries and shutdown checks for writes before showing when to unplug |
-| M12-15 Signing in and the lock screen | Planned |  |
+| M12-15 Signing in and the lock screen | Building now |  |
 | M12-16 The service and its notices | Planned |  |
 | M12-17 The website says what waits | Planned |  |
 | M12-18 Small screens, and the last look | Planned |  |
