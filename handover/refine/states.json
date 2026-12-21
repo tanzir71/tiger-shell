@@ -7189,10 +7189,10 @@
    "title": "From the phone",
    "sheet": "Capture and speaking: Speaking: one strip, one bubble",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared at 574,772. The simulated phone label, waveform and three colours agree, but KDE Connect sends finished Opus only. A live phone waveform and timer need a streaming protocol.",
    "by": "codex",
-   "at": "2026-12-21T01:04Z",
+   "at": "2026-12-21T01:10Z",
    "compared": "2026-12-21T01:05Z",
    "points": [
     3,

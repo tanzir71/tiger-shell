@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**437 of 569 finished.** 100 to do, 32 built, not checked, 380 checked, 57 left out.
+**438 of 569 finished.** 100 to do, 31 built, not checked, 380 checked, 58 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-05 Watch | 7 of 7 | - | - |
 | M12-06 Connections | 6 of 6 | - | - |
 | M12-07 Capture | 12 of 12 | - | - |
-| M12-08 Speaking | 2 of 13 | R13.15-24, F44 | - |
+| M12-08 Speaking | 3 of 13 | R13.16-24, F44 | - |
 | M12-09 Look and Loadouts | 0 of 13 | - | R14.1-13 |
 | M12-10 Welcome | 0 of 10 | - | R15.1-10 |
 | M12-11 The stick | 0 of 13 | - | R16.1-12, F45 |
@@ -97,6 +97,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R13.4 Video: what to record with it**: Inspected installed Spectacle 6.7.4, spectacle.kcfg, SpectacleCore.cpp and VideoPlatformWayland.cpp. Background recording accepts region, window and screen with --pointer. No settings for recording mic or desk sound, so only the pointer switch is shown.
 - **R13.5 Recording**: The simulated 42 s and 18 MB strip with Stop matches the five samples. Spectacle did not produce a WebM on nested KWin with PipeWire. No custom window corners. The secondary strip opens automatically only for a window so it cannot cover an area or full-screen capture.
 - **R13.11 No room**: The full-storage notice and both actions match. Without a verified media duration a partial WebM gets Check the partial recording in Captures. The desk does not promise four usable minutes.
+- **R13.15 From the phone**: Compared at 574,772. The simulated phone label, waveform and three colours agree, but KDE Connect sends finished Opus only. A live phone waveform and timer need a streaming protocol.
 - **R18.10 The list**: Compared 6/7. Plain headers, filled row and no Remote or Recent at a fresh login. Solid exposes the container root with no display name. No physical labeled volumes here, and Dolphin keeps its native header type size.
 - **R18.11 As pictures**: Compared 6/7. All selected files share the fill. Dolphin shows a generic icon in this image despite enabled previews and does not publish the combined size in its title. Full paths remain for X-ray.
 - **R18.13 Tabs, a selection and the scrollbar**: Compared 4/7. A real background completion added a dot and returning cleared it. Another scroll shot measured 6 px. Konsole preserves command colours but computes its own grey selection fill instead of exact accent.soft.
