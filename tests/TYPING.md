@@ -39,10 +39,10 @@ display.
 The three lines: a Bangla sentence with conjuncts ("আমি আজ বাড়ি থেকে কাজ করছি, সন্ধ্যায় ফিরব।"), an English
 one, and one with both ("Meeting at 3pm, ঠিক আছে? ফাইলটা পাঠাও।"). Before each paste the clipboard holds
 "Copied earlier: ক্ষমা 42", and it must hold exactly that afterwards. Each app's text is read back and
-compared byte for byte. Public Nabbit samples start with a middle dot so the private lines stay distinct.
-After each Type paste the test reads Klipper’s history. It requires the earlier public copy and rejects
-any of the three private entries. Missing apps fail the check. The six-app run includes the visual
-read-back in Ingle.
+compared byte for byte. Nabbit uses different public lines in the same three languages so its deliberate
+copy cannot hide a leak. After each Type paste the test reads Klipper’s history. It requires the earlier
+public copy and rejects any of the three private lines. The same check runs on Klipper’s saved files
+and SQLite journal. Missing apps fail the check. Ingle needs visual read-back.
 
 | App | How the test reads it back |
 |---|---|

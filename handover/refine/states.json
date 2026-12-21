@@ -7131,13 +7131,16 @@
    "title": "Starting",
    "sheet": "Capture and speaking: Speaking: one strip, one bubble",
    "note": "Grey dots until the microphone answers. Under a second, usually.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Starting… follows 16 muted dots and the white stop square on record red. All three samples agree. One pixel from rounding and a different wallpaper crop.",
    "by": "codex",
-   "at": "2026-12-21T01:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T01:10Z",
+   "compared": "2026-12-21T01:05Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R13/R13.13.jpg",
    "picture": "handover/design/refine/R13/R13.13.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7161,9 +7164,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:05Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R13/R13.14.jpg",
    "picture": "handover/design/refine/R13/R13.14.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7187,9 +7193,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:05Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R13/R13.15.jpg",
    "picture": "handover/design/refine/R13/R13.15.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7213,9 +7222,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:05Z",
+   "points": [
+    4,
+    4
+   ],
+   "ours": "tests/parity/refine/R13/R13.16.jpg",
    "picture": "handover/design/refine/R13/R13.16.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7239,9 +7251,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:05Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R13/R13.17.jpg",
    "picture": "handover/design/refine/R13/R13.17.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7265,9 +7280,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:05Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R13/R13.18.jpg",
    "picture": "handover/design/refine/R13/R13.18.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7291,9 +7309,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:05Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R13/R13.19.jpg",
    "picture": "handover/design/refine/R13/R13.19.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7317,9 +7338,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:05Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R13/R13.20.jpg",
    "picture": "handover/design/refine/R13/R13.20.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7343,9 +7367,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:05Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R13/R13.21.jpg",
    "picture": "handover/design/refine/R13/R13.21.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7369,9 +7396,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:05Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R13/R13.22.jpg",
    "picture": "handover/design/refine/R13/R13.22.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7395,9 +7425,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:05Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R13/R13.23.jpg",
    "picture": "handover/design/refine/R13/R13.23.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [
@@ -7421,9 +7454,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:04Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:05Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R13/R13.24.jpg",
    "picture": "handover/design/refine/R13/R13.24.jpg",
    "numbers": "handover/design/refine/R13-capture-and-speaking.txt",
    "size": [

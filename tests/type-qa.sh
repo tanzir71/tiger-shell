@@ -11,11 +11,13 @@
 #     -e TYPE_QA=1 tiger-qa:editors bash /panel.sh
 # Add -e TYPE_APPS="kate code" to try some of konsole, kate, firefox, code, slate and ingle.
 set -u
+[[ ${TIGER_DISPOSABLE_SESSION:-} == 1 && -f /.dockerenv ]] || exit 1
 cd /src/desk
 function desk { python3 -Es -m tigershell.cli "$@"; }
 LINES=("আমি আজ বাড়ি থেকে কাজ করছি, সন্ধ্যায় ফিরব।" "The report is ready, please check page 3." \
        "Meeting at 3pm, ঠিক আছে? ফাইলটা পাঠাও।")
 OLD="Copied earlier: ক্ষমা 42"
+PUBLIC=("আজ বই পড়ব।" "Read the book." "Book তিনটি।")
 work=$(mktemp -d)
 checks=0
 function wanted { [[ " ${TYPE_APPS:-konsole kate firefox code slate ingle} " == *" $1 "* ]]; }
@@ -101,7 +103,7 @@ function history_check {
         return
     fi
     for line in "${LINES[@]}"; do
-        if grep -Fxq "$line" <<<"$menu"; then
+        if grep -Fq "$line" <<<"$menu"; then
             echo "FAIL  $1: a private paste reached Klipper"
             failures=$((failures + 1))
             return
@@ -112,17 +114,18 @@ function history_check {
 
 # Each way in, then each line, into the app in front. The reader prints everything the app holds so far.
 function feed {
-    local app=$1 class=$2 reader=$3 sofar="" how line answer
+    local app=$1 class=$2 reader=$3 sofar="" how line answer i
     raise "$class"
     for how in type clip; do
-        for line in "${LINES[@]}"; do
+        for i in "${!LINES[@]}"; do
             printf '%s' "$OLD" | wl-copy
             sleep .6
             if [[ $how == type ]]; then
+                line=${LINES[i]}
                 answer=$(desk type "$line" 2>&1)
             else
-                # Nabbit deliberately copies a public clip. Keep its text distinct from Type.
-                   line="·$line"
+                # Nabbit deliberately copies public words. Keep them distinct from Type.
+                line=${PUBLIC[i]}
                 answer=$(python3 -Es /src/tests/type-clip.py "$line" "$OLD" 2>&1)
             fi
             sleep 1.5
@@ -249,6 +252,17 @@ if [[ $checks != "$expected" ]]; then
     echo "FAIL  expected $expected checks, ran $checks"
     failures=$((failures + 1))
 fi
+history="$HOME/.local/share/klipper"
+checks=$((checks + 1))
+if ! grep -aFrq "$OLD" "$history/data"; then
+    echo "FAIL  could not confirm persisted Klipper history"
+    failures=$((failures + 1))
+elif printf '%s\n' "${LINES[@]}" | grep -aFrq -f - "$history"; then
+    echo "FAIL  private words reached Klipper storage"
+    failures=$((failures + 1))
+else
+    echo "ok    Klipper storage kept the public copy and no private lines"
+fi
 echo "M9-04 / F44: $checks checks, $failures failed"
 grep -iE 'registry|Traceback|Error' /tmp/service.log | cut -c1-220 | head -8
-[[ $failures == 0 && $checks -gt 0 ]]
+[[ $failures == 0 && $checks -gt 1 ]]

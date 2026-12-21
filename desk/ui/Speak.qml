@@ -226,7 +226,8 @@ Windows.Window {
         color: Kit.Theme.islandSurface
         radius: 12
         height: root.rowSize + 12
-        width: root.recording ? live.implicitWidth + 20 : status.implicitWidth + (action.visible ? 34 : 40)
+        width: root.recording ? live.implicitWidth + (root.phase === "starting" || root.nearLimit ? 20 : 16)
+                              : status.implicitWidth + (action.visible ? 30 : 34)
         focus: true
         Row {
             id: live
@@ -293,7 +294,7 @@ Windows.Window {
                     Label {
                         id: sourceName
                         height: root.rowSize
-                        width: Math.min(Math.ceil(implicitWidth), Math.round(129 * root.factor))
+                        width: Math.min(Math.ceil(implicitWidth), Math.round(130 * root.factor))
                         text: root.sourceInfo.name || "This laptop"
                     }
                     SymbolIcon { name: "caret-down"; edge: 10 }
@@ -313,7 +314,7 @@ Windows.Window {
             }
             Label {
                 height: root.rowSize
-                width: Math.min(Math.ceil(implicitWidth), root.maxWidth - 220)
+                width: Math.min(Math.ceil(implicitWidth), Math.max(100, root.maxWidth - 220))
                 color: root.phase === "writing" ? root.muted : Kit.Theme.islandInk
                 text: root.phase === "writing" ? "Writing…" : root.phase === "written" ? "In " + root.app
                     : root.phase === "changed" ? root.app + " is not in front any more"

@@ -127,7 +127,7 @@ async def act(action, args):
                 clip.cancel()
                 await _host.notice("speech", "Microphone changed", "Hold the shortcut to speak into " + choice["name"] + ".")
         return {"ok": True, "message": "Source chosen"}
-    if action == "phone" and clip.phase == "missing":
+    if action == "phone" and clip.phase in ("missing", "silent"):
         clip.cancel()
         _host.ShowWindow("phone")
         return {"ok": True, "message": "Opened Phone"}
@@ -150,7 +150,7 @@ class Dictation:
         self.target = front.state()
         self.app = self.target["bar"]["name"]
         if not self.target["bar"].get("id", "").startswith("io.github.tanzir71.tigershell"):
-            self.app = self.app.split(".")[-1].removesuffix(".desktop").capitalize()
+            self.app = self.app.removesuffix(".desktop").split(".")[-1].capitalize()
         self.sources = []
         self.source = ""
         self.words = ""
@@ -200,6 +200,7 @@ class Dictation:
 
     async def record_source(self, pcm, deadline):
         self.switch.clear()
+        start = len(pcm)
         process = await session(["/usr/bin/pw-record", "--target", self.source,
                                  "--properties", "{ node.dont-reconnect = true }",
                                  "--rate=16000", "--channels=1", "--format=s16", "--raw", "-"])
@@ -220,12 +221,16 @@ class Dictation:
                 await require_unlocked(_host.bus)
             if reader.done():
                 await reader
+            interrupted = False
             if process.returncode is None:
                 with suppress(ProcessLookupError):
                     process.send_signal(signal.SIGINT)
+                    interrupted = True
             async with asyncio.timeout(3):
                 await reader
-                if await process.wait() not in (0, -signal.SIGINT):
+                code = await process.wait()
+                # pw-record 1.6 exits 1 on SIGINT even after successfully delivering PCM.
+                if code != 0 and not (interrupted and code in (1, -signal.SIGINT) and len(pcm) > start):
                     raise ControlError("Check the microphone and try again.", 1)
         finally:
             for task in (reader, release, switch):

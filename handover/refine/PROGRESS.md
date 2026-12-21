@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**435 of 569 finished.** 100 to do, 34 built, not checked, 378 checked, 57 left out.
+**436 of 569 finished.** 100 to do, 33 built, not checked, 379 checked, 57 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-05 Watch | 7 of 7 | - | - |
 | M12-06 Connections | 6 of 6 | - | - |
 | M12-07 Capture | 12 of 12 | - | - |
-| M12-08 Speaking | 0 of 13 | R13.13-24, F44 | - |
+| M12-08 Speaking | 1 of 13 | R13.14-24, F44 | - |
 | M12-09 Look and Loadouts | 0 of 13 | - | R14.1-13 |
 | M12-10 Welcome | 0 of 10 | - | R15.1-10 |
 | M12-11 The stick | 0 of 13 | - | R16.1-12, F45 |
@@ -120,6 +120,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R13.13 Starting** (2026-12-21, codex): Starting… follows 16 muted dots and the white stop square on record red. All three samples agree. One pixel from rounding and a different wallpaper crop.
 - **R13.3 A screen, with two monitors** (2026-12-21, codex): Two 200 by 118 cards, numbers, dark overlay and Screen segment align on two 644 by 360 KWin outputs. Display names were X11-0 and X11-1 and the desktop shows behind the translucent fill. Key 2 changed the active KWin output to X11-1. Image saving used a separate X11 test.
 - **R13.6 Taking the picture in 3 seconds** (2026-12-21, codex): The small dark 64 px timer, corner and white numeral align. Shift with Photo counted down to a saved, copied screenshot. The live Konsole frame and contents differ. Used Spectacle XCB over Xvfb because KWin QPainter cancelled ScreenShot2.
 - **R13.7 Saved** (2026-12-21, codex): All six colour points, preview size and Open, Send to phone and Delete align. The thumbnail shows the actual test screen. Repeated under the debugger after preserving the native layout on dismissal. No more grid warnings or crash.
@@ -159,4 +160,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R10.15 The phone is away** (2026-12-20, codex): Same tabs, last link, 16:10, Look again and drop-later strip with the offline fixture. Text edges and the inset inside the Plasma frame differ by a pixel.
 - **R10.16 Files is switched off** (2026-12-20, codex): Files off fixture has the same folder, two lines and single accent Turn it on. Both sampled colours agree and the software text and corners vary slightly.
 - **R10.19 Nothing here** (2026-12-20, codex): Same folder, empty message, tab row and drop target in the small pane. Both colour points agree, with a pixel of software text rounding.
-- **R10.2 Files** (2026-12-20, codex): Double-clicked Download on a simulated phone and selected the PDF. Same six visible rows, folder counts, sizes, dates, actions and drop strip. Fixture total is six and the live clock and software edges differ.
