@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 117 of 125 built
+## The desk: 118 of 125 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -141,7 +141,7 @@ Nothing was tested on the way here. All of it happens now.
 | M9-08 Three real computers | Paused | Needs hardware: the built ISO on a USB stick and three computers of different makes, one with Wi-Fi that Kali finds hard. Unblock: run the brief there (start, set up saving, work, Save and eject, start on the next; pull the stick out while working; Secure Boot on and off, then replace the manual's 'may need to be off' in make-the-stick with what was seen). Do issue 36's checks on the same stick: password-free root, ss -ltnup with everything on, swap, read-only probing, LVM and RAID. |
 | M9-09 The first build | Paused | Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor. |
 
-### M10 Refine the Toolbox (13 of 16)
+### M10 Refine the Toolbox (14 of 16)
 
 The Toolbox, menus and questions, held against the design, with the thinner parts finished.
 
@@ -154,7 +154,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-05 One widget theme for every program's windows | Built | Files, Terminal and Kate now share the desk’s buttons, menus and lists across all four themes. Kate opens a blank document and uses the desk’s colours for code. |
 | M10-06 What Files, Plasma and other programs ask | Built | Files asks before permanent deletion and launching scripts. A short crash notice offers to reopen supported apps. |
 | M10-07 Commands for every tool | Built | All 94 starting lines are explained, with offline reviews for local files and a starter for every job. |
-| M10-08 Find a tool | Building now | Shared stop words and 12 local questions verified in the launcher and on the website. Groups, filters, keyboard navigation, menu and empty results are built. Seven desktop comparisons, no harness warnings. F3 and the full search examples require directed offensive discovery or credential guidance. Leave the other comparisons open for the detail and responsive work. The menu still lacks dock pinning. |
+| M10-08 Find a tool | Built | Ask 35 questions in Toolbox, the launcher or the website, and keep a tool in the dock. |
 | M10-09 The tool's own column | Paused | Real Konsole kept the half-typed line in F24. Checked the file picker, install states, collapsed and expanded parts, and second-use feedback. Layout trials used local recovery examples. R7.5, R7.11, R7.12 and R24.11 still depend on the unavailable offensive examples. |
 | M10-10 Learn, and what you know | Built | Learn remembers the tools you know, suggests what to try next and carries progress in your loadout. |
 | M10-11 The Toolbox in smaller windows | Built | Toolbox keeps search and navigation within reach in smaller windows and at larger text sizes. |
