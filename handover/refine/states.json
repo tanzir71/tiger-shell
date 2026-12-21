@@ -17126,8 +17126,8 @@
    "have": "See the optional brief",
    "where": "Cover before you share",
    "prove": "Toggle suggestions, draw and remove a custom rectangle, and inspect exported pixels, size and metadata. Leave the source unchanged. Refuse stale or empty exports.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Qt input turned a suggestion off and back on, dragged a new box, then removed it. Pixel tests verified the full masks, dimensions, unchanged source, no metadata and private output. Empty, stale and out-of-bounds exports were refused.",
    "by": "codex",
    "at": "2026-12-21T10:53Z"
   },
