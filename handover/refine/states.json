@@ -17657,10 +17657,10 @@
    "have": "Phone link and per-device permissions",
    "where": "Phone settings, desktop service and KDE Connect share plugin",
    "prove": "Check left and right clicks, reject stale and invalid points, stop locally, disconnect, lock, permission changes and ten-minute expiry.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Linux tests verified fractional coordinates, left and right portal calls, stale and reused frames, Stop, Done, loss of the portal, lock, permission loss, disconnect, missing indicator, ten-minute expiry and a fresh session on restart. The tests used a recording pointer and no physical phone.",
    "by": "codex",
-   "at": "2026-12-21T12:49Z"
+   "at": "2026-12-21T12:53Z"
   }
  ]
 }
