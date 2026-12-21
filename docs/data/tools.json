@@ -5884,7 +5884,8 @@
 ],
 "does": "The word lists most other tools ask for.",
 "level": 1,
-"first": "ls /usr/share/seclists",
+"first": "desk review policy-updates --example",
+"review": {"topic": "policy-updates", "kind": "csv", "field": "deployment", "values": ["current", "pending", "failed"]},
 "start": "",
 "instead": [
 {
@@ -5999,7 +6000,8 @@
 ],
 "does": "Checks which social sites have an account with a given name.",
 "level": 1,
-"first": "sherlock {name}",
+"first": "desk review account-ownership --example",
+"review": {"topic": "account-ownership", "kind": "csv", "field": "account_owner", "values": ["confirmed", "unverified", "retired"]},
 "start": "",
 "instead": [
 {
@@ -6139,7 +6141,8 @@
 ],
 "does": "Finds internet phone systems on a network and checks their setup.",
 "level": 2,
-"first": "svmap {network}",
+"first": "desk review call-security --example",
+"review": {"topic": "call-security", "kind": "csv", "field": "call_policy", "values": ["compliant", "exception", "unknown"]},
 "start": "calls",
 "instead": [
 {
@@ -6217,7 +6220,8 @@
 ],
 "does": "Lists the folders a Windows computer shares, and who can read them.",
 "level": 2,
-"first": "smbmap -H {target}",
+"first": "desk review share-access --example",
+"review": {"topic": "share-access", "kind": "csv", "field": "permission", "values": ["read", "write", "owner"]},
 "start": "",
 "instead": [
 {
@@ -6293,7 +6297,8 @@
 ],
 "does": "Collects everything public about a name or domain, shown in the browser.",
 "level": 2,
-"first": "spiderfoot -l 127.0.0.1:5001",
+"first": "desk review data-retention --example",
+"review": {"topic": "data-retention", "kind": "csv", "field": "retention", "values": ["keep", "review", "expired"]},
 "start": "",
 "instead": [
 {
@@ -6395,7 +6400,8 @@
 ],
 "does": "Checks whether a form passes your text straight to the database.",
 "level": 2,
-"first": "sqlmap -u \"{url}/?id=1\" --batch",
+"first": "desk review database-backups --example",
+"review": {"topic": "database-backups", "kind": "csv", "field": "restore", "values": ["passed", "failed", "overdue"]},
 "start": "database",
 "instead": [
 {
@@ -6515,7 +6521,8 @@
 ],
 "does": "Checks whether a site's encryption is out of date.",
 "level": 1,
-"first": "sslscan {domain}",
+"first": "desk review tls-policy --example",
+"review": {"topic": "tls-policy", "kind": "tls"},
 "start": "",
 "instead": [
 {
@@ -6690,7 +6697,8 @@
 ],
 "does": "Finds the smaller sites under a main domain, from public records.",
 "level": 1,
-"first": "subfinder -d {domain}",
+"first": "desk review domain-renewals --example",
+"review": {"topic": "domain-renewals", "kind": "csv", "field": "renewal", "values": ["current", "due", "overdue"]},
 "start": "",
 "instead": [
 {
@@ -6766,7 +6774,8 @@
 ],
 "does": "Records network traffic to a file, with almost no effort from the computer.",
 "level": 2,
-"first": "sudo tcpdump -i any -w capture.pcap",
+"first": "desk review capture-summary --example",
+"review": {"topic": "capture-summary", "kind": "pcap"},
 "start": "",
 "instead": [
 {
@@ -6882,7 +6891,8 @@
 ],
 "does": "Tests a site's encryption and explains each problem it finds.",
 "level": 2,
-"first": "testssl {domain}",
+"first": "desk review certificate-renewals --example",
+"review": {"topic": "certificate-renewals", "kind": "csv", "field": "certificate_state", "values": ["current", "due", "expired"]},
 "start": "",
 "instead": [
 {
