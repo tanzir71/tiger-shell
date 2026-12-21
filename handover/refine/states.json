@@ -8758,10 +8758,10 @@
    "title": "Wrong passphrase",
    "sheet": "Starting, signing in, locking, leaving: Between the menu and the desk",
    "note": "Counts down, and says what happens at 0.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The warning, field, cursor and tiger line up in QEMU with small font edge differences. Separate live-boot hook test verified the countdown and three-attempt limit.",
    "by": "codex",
-   "at": "2026-12-21T02:54Z",
+   "at": "2026-12-21T02:55Z",
    "compared": "2026-12-21T02:54Z",
    "points": [
     1,
