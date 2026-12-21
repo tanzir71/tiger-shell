@@ -73,8 +73,10 @@ async def _candidates():
         # A lease change also invalidates the previous preview and network permission.
         config = objects.get(active.get("Ip4Config"), {}).get(net.NM + ".IP4Config", {})
         addresses = net.properties(config).get("AddressData", [])
-        me = net.properties(addresses[0]).get("address", "") if addresses else ""
-        candidates.append((owner, path, active["Uuid"], router, name, active["Id"], me))
+        local = net.properties(addresses[0]) if addresses else {}
+        prefix = local.get("prefix")
+        too_large = type(prefix) is int and 0 <= prefix < 24
+        candidates.append((owner, path, active["Uuid"], router, name, active["Id"], local.get("address", ""), too_large))
     return candidates
 
 
@@ -92,10 +94,16 @@ async def _refresh():
     if changed or identity != _identity:
         _identity = identity
         _scope = {"token": uuid4().hex if identity else "", "mine": False,
+                  "wireless": bool(identity and identity[3]), "tooLarge": bool(identity and identity[7]),
                   "name": identity[5] if identity else "", "interface": identity[4] if identity else ""}
         _host.Changed("recipes")
         _host.Changed("find")
         _watch_changed()
+
+
+def watch_choices():
+    """Only expose names and the same short-lived choices as the network picker."""
+    return [{"id": key, "name": row[5], "wireless": bool(row[3])} for key, row in _options.items()]
 
 
 def _visible(card):

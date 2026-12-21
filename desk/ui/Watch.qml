@@ -2,30 +2,35 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQml as Qml
-import QtQuick.Controls.Basic as C
-import QtQuick.Layouts
 import "kit" as Kit
 
 Kit.Window {
     id: root
     title: "Watch"
-    width: Math.min(800 * Kit.Theme.scale, screen.desktopAvailableWidth - 32)
-    height: Math.min(570 * Kit.Theme.scale, screen.desktopAvailableHeight - 48)
-    minimumWidth: Math.min(580, screen.desktopAvailableWidth - 32)
-    minimumHeight: Math.min(420, screen.desktopAvailableHeight - 48)
+    width: Math.min(852 * Kit.Theme.scale, screen.desktopAvailableWidth - 40)
+    height: Math.min((device && !settings ? 430 : settings ? 360 : dataSet.mine ? 320 : 260) * Kit.Theme.scale,
+                     screen.desktopAvailableHeight - 64)
+    minimumWidth: Math.min(580, screen.desktopAvailableWidth - 40)
+    minimumHeight: Math.min(260, screen.desktopAvailableHeight - 64)
     property var dataSet: ({devices: [], network: "", token: "", mine: false, checks: false})
     property string selected: ""
     property string requested: ""
     property string token: ""
     property string note: ""
+    property string acknowledged: ""
     property int revision: 0
     property bool busy: false
     property bool failed: false
+    property bool settings: false
     readonly property var device: dataSet.devices.find(d => d.mac === selected)
-
+    readonly property bool choose: !dataSet.token && (dataSet.options?.length || 0) > 1
+    readonly property bool moved: !!dataSet.previous && !dataSet.mine && !!dataSet.token && acknowledged !== dataSet.token
+    readonly property bool configure: choose || (!!dataSet.token && !moved && (!dataSet.mine || settings))
+    readonly property string message: dataSet.note || note
     function pick(key) {
         selected = key
-        deviceName.text = device ? device.label : ""
+        settings = false
+        details.edit()
         note = ""
     }
     function rename(scope, key) {
@@ -40,21 +45,22 @@ Kit.Window {
         const version = ++revision
         Kit.Theme.call("State", ["devices"], function(data) {
             if (version !== root.revision) return
-            if (data.ok === false) {
+            if (data.ok === false || !Array.isArray(data.devices)) {
                 root.dataSet = {devices: [], network: "", token: "", mine: false, checks: false}
                 root.failed = true
-                root.note = data.message
+                root.note = data.message || "Could not read the device list."
                 return
             }
             const changed = data.token !== root.dataSet.token
+            const firstNew = data.devices.find(d => d.isNew)
             root.dataSet = data
             if (root.requested && data.token === root.token && data.devices.some(d => d.mac === root.requested)) {
                 root.pick(root.requested)
-                deviceName.forceActiveFocus()
-                deviceName.selectAll()
-            } else if (changed || !root.device) {
-                root.pick(data.devices.length ? data.devices[0].mac : "")
-            }
+                details.focusName()
+            } else if (changed || (!root.device && !root.settings && firstNew)) {
+                root.pick(firstNew?.mac || "")
+                if (firstNew && root.visible) details.focusName()
+            } else if (root.selected && !root.device) root.pick("")
             root.requested = ""
         })
     }
@@ -62,20 +68,17 @@ Kit.Window {
         if (busy) return
         busy = true
         note = ""
-        args.token = dataSet.token
-        Kit.Theme.act("devices", action, args, function(data) {
+        const scope = dataSet.token
+        if (action !== "select") args.token = scope
+        Kit.Theme.act(action === "select" ? "recipes" : "devices", action, args, function(data) {
             root.busy = false
-            root.failed = !data.ok
-            root.note = data.message
+            if (scope === root.dataSet.token) {
+                root.failed = !data.ok
+                if (data.ok && action === "forget") root.pick("")
+                root.note = data.message || ""
+            }
             root.refresh()
         })
-    }
-    // One sentence about a device, as the pictures write details.
-    function about(d) {
-        if (!d) return ""
-        const when = t => Qt.formatDateTime(new Date(t), "d MMM, hh:mm")
-        return [d.maker && d.maker !== "Unknown" ? d.maker : "", d.name ? "Calls itself " + d.name : "",
-                "First seen " + when(d.first), "Last seen " + when(d.last)].filter(x => x).join(". ") + "."
     }
     onVisibleChanged: if (visible) refresh()
     Qml.Connections {
@@ -84,195 +87,101 @@ Kit.Window {
             if (root.visible && (area === "devices" || area === "recipes")) root.refresh()
         }
     }
-    component Label: Text {
-        Layout.fillWidth: true
-        font.family: Kit.Theme.family
-        font.pixelSize: Kit.Theme.body
-        color: Kit.Theme.textPrimary
-        textFormat: Text.PlainText
-        wrapMode: Text.Wrap
+    Timer {
+        interval: 60000
+        repeat: true
+        running: root.visible
+        onTriggered: root.refresh()
     }
-    component Detail: Label {
-        color: Kit.Theme.textSecondary
-        font.pixelSize: Kit.Theme.label
+    WatchList {
+        id: list
+        host: root
+        width: Math.min(parent.width * .42, 272 * Kit.Theme.scale - 4)
+        height: parent.height
     }
-    component Heading: Label {
-        font.weight: Font.DemiBold
-        font.pixelSize: Kit.Theme.section
-    }
-    RowLayout {
-        anchors.fill: parent
-        spacing: 0
-        Rectangle {
-            color: Kit.Theme.surfaceSidebar
-            Layout.fillHeight: true
-            Layout.preferredWidth: Math.round(240 * Kit.Theme.scale)
-            ColumnLayout {
-                anchors.fill: parent
-                anchors.margins: 10
-                spacing: 4
-                Text {
-                    text: "New on this network"
-                    font.family: Kit.Theme.family
-                    font.pixelSize: Kit.Theme.caption
-                    color: Kit.Theme.textTertiary
-                    leftPadding: 10
-                    topPadding: 6
-                    bottomPadding: 4
-                }
-                ListView {
-                    id: devices
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    clip: true
-                    model: root.dataSet.devices
-                    spacing: 2
-                    boundsBehavior: Flickable.StopAtBounds
-                    C.ScrollBar.vertical: Kit.ScrollBar {}
-                    delegate: Kit.Row {
-                        required property var modelData
-                        width: devices.width
-                        text: modelData.title
-                        detail: modelData.address + (modelData.private ? " · Private address" : "")
-                        hint: Qt.formatDateTime(new Date(modelData.first), "hh:mm")
-                        glyph: modelData.private ? "device-mobile" : "network"
-                        selected: root.selected === modelData.mac
-                        onClicked: root.pick(modelData.mac)
-                    }
-                    Text {
-                        visible: !root.dataSet.devices.length
-                        width: devices.width
-                        leftPadding: 10
-                        text: "None yet"
-                        font.family: Kit.Theme.family
-                        font.pixelSize: Kit.Theme.label
-                        color: Kit.Theme.textTertiary
-                    }
-                }
-            }
+    Item {
+        anchors {
+            left: list.right
+            right: parent.right
+            top: parent.top
+            bottom: feedback.top
+            leftMargin: 24
+            rightMargin: 20
+            topMargin: 22
+            bottomMargin: 18
         }
-        ColumnLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            Layout.margins: 24
-            spacing: 12
-            RowLayout {
-                spacing: 12
-                ColumnLayout {
-                    spacing: 4
-                    Heading {
-                        text: root.dataSet.network || "No single connection"
-                        font.pixelSize: Kit.Theme.title
-                    }
-                    Detail {
-                        id: permission
-                        text: root.dataSet.token ? "I own this network, or have written permission to test it."
-                            : "Connect to one Wi-Fi or wired network to start."
-                    }
-                }
-                Kit.Switch {
-                    visible: !!root.dataSet.token
-                    checked: root.dataSet.mine
-                    working: root.busy
-                    Accessible.name: permission.text
-                    onAsked: on => root.act("mark", {mine: on})
-                }
+        WatchDevice {
+            id: details
+            anchors.fill: parent
+            visible: !root.configure && !!root.device
+            host: root
+        }
+        WatchNetwork {
+            anchors.fill: parent
+            visible: root.configure
+            host: root
+        }
+        Column {
+            visible: !root.device && !root.configure
+            anchors.centerIn: parent
+            width: parent.width
+            spacing: 2
+            Kit.Icon {
+                anchors.horizontalCenter: parent.horizontalCenter
+                name: root.moved ? "warning" : root.dataSet.mine ? "shield-check" : "wifi-slash"
+                edge: 22
+                tint: Kit.Theme.textTertiary
             }
-            Rectangle {
-                Layout.fillWidth: true
-                visible: !!root.dataSet.mine
-                color: Kit.Theme.surfaceSidebar
-                radius: 10
-                implicitHeight: check.implicitHeight + 20
-                RowLayout {
-                    id: check
-                    anchors.centerIn: parent
-                    width: parent.width - 28
-                    spacing: 12
-                    Kit.Icon { name: "shield-check"; tint: Kit.Theme.textSecondary }
-                    ColumnLayout {
-                        spacing: 3
-                        Label { id: extra; text: "Check my home network every 10 minutes" }
-                        Detail {
-                            text: root.dataSet.checking ? "Waiting for approval or replies…" :
-                                "Optional. Asks nearby devices to reply. Needs administrator approval."
-                        }
-                    }
-                    Kit.Switch {
-                        checked: !!root.dataSet.checks
-                        working: root.busy
-                        Accessible.name: extra.text
-                        onAsked: on => root.act("checks", {enabled: on})
-                    }
-                }
-            }
-            Detail {
-                text: root.dataSet.note || root.note
-                visible: !!text
-                color: root.failed || root.dataSet.note ? Kit.Theme.stateWarn : Kit.Theme.textSecondary
-            }
-            Detail {
-                visible: !root.device && !!root.dataSet.token
-                Layout.fillHeight: true
+            Item { width: 1; height: 6 }
+            Text {
+                width: parent.width
                 horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                text: root.dataSet.mine ? "No devices seen yet. Watch will tell you when a new one appears." :
-                    "Watch is off. Mark a network you own to see the devices this desk knows about."
+                text: root.moved ? "You are on " + root.dataSet.network + " now" :
+                       root.dataSet.mine ? "Nothing new on " + root.dataSet.network : "No network yet"
+                color: Kit.Theme.textPrimary
+                textFormat: Text.PlainText
+                font { family: Kit.Theme.family; pixelSize: Kit.Theme.section; weight: Font.DemiBold }
+                elide: Text.ElideRight
             }
-            Item {
-                visible: !root.device && !root.dataSet.token
-                Layout.fillHeight: true
+            Text {
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                text: {
+                    if (root.moved) return "The " + root.dataSet.previous + " list is safe. It comes back when you do."
+                    if (!root.dataSet.mine) return "Join one, and Watch starts by itself."
+                    const n = root.dataSet.devices.length
+                    const last = root.dataSet.checked
+                    return (n ? n + (n === 1 ? " device, known." : " devices, all known.") : "No devices seen yet.") +
+                        (last ? " Last looked at " + Qt.formatTime(new Date(last), "hh:mm") + "." : "")
+                }
+                color: Kit.Theme.textSecondary
+                textFormat: Text.PlainText
+                font { family: Kit.Theme.family; pixelSize: Kit.Theme.label }
+                wrapMode: Text.Wrap
+                maximumLineCount: 2
+                elide: Text.ElideRight
             }
-            Flickable {
-                visible: !!root.device
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.topMargin: 8
-                contentHeight: details.implicitHeight
-                clip: true
-                boundsBehavior: Flickable.StopAtBounds
-                C.ScrollBar.vertical: Kit.ScrollBar {}
-                ColumnLayout {
-                    id: details
-                    width: parent.width - 6
-                    spacing: 8
-                    Heading { text: root.device?.title || "" }
-                    Label {
-                        text: (root.device?.address || "") + "   " + root.selected
-                        font.family: Kit.Theme.mono
-                        font.pixelSize: Kit.Theme.label
-                        color: Kit.Theme.textSecondary
-                    }
-                    Detail { text: root.about(root.device) }
-                    Detail { text: root.device?.hint || ""; visible: !!text }
-                    Kit.Field {
-                        id: deviceName
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: 0
-                        Layout.topMargin: 8
-                        maximumLength: 60
-                        placeholderText: "Give this device a name"
-                        onAccepted: if (save.enabled) save.click()
-                    }
-                }
-            }
-            RowLayout {
-                visible: !!root.device
-                Layout.alignment: Qt.AlignRight
-                spacing: 8
-                Kit.Button {
-                    text: "Look closer"
-                    enabled: !root.busy && !!root.device
-                    onClicked: root.act("look", {mac: root.selected})
-                }
-                Kit.Button {
-                    id: save
-                    text: "Save"
-                    kind: "primary"
-                    enabled: !root.busy && !!deviceName.text.trim() && !!root.device
-                    onClicked: root.act("save", {mac: root.selected, label: deviceName.text.trim()})
-                }
+            Item { visible: !root.dataSet.mine; width: 1; height: 10 }
+            Kit.Button {
+                visible: !root.dataSet.mine
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: root.moved ? "Is this one yours too?" : "Open Connections"
+                onClicked: if (root.moved) root.acknowledged = root.dataSet.token
+                           else Kit.Theme.call("Toggle", ["connections"])
             }
         }
+    }
+    Text {
+        id: feedback
+        anchors { left: list.right; right: parent.right; bottom: parent.bottom; leftMargin: 24; rightMargin: 20 }
+        height: text ? implicitHeight + 12 : 0
+        text: root.message
+        textFormat: Text.PlainText
+        color: root.failed || root.dataSet.note ? Kit.Theme.stateWarn : Kit.Theme.stateOk
+        font.family: Kit.Theme.family
+        font.pixelSize: Kit.Theme.label
+        wrapMode: Text.Wrap
+        maximumLineCount: 3
+        elide: Text.ElideRight
     }
 }

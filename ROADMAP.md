@@ -198,7 +198,7 @@ The less common moments, and the last look at all of them.
 | M12-02 The phone's window | Built | Browse a paired phone’s files, photos, texts and notices, and keep selected copies in Downloads |
 | M12-03 Arrivals | Built | Arrivals groups downloads, captures and phone files with copy rules and a check before removal |
 | M12-04 The private start modes keep their word | Built | Touch nothing waits for Phone and asks before opening drives. My desk asks only for the stick’s encrypted space |
-| M12-05 Watch | Planned |  |
+| M12-05 Watch | Building now |  |
 | M12-06 Connections | Planned |  |
 | M12-07 Capture | Planned |  |
 | M12-08 Speaking | Planned |  |

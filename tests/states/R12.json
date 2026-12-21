@@ -1,0 +1,389 @@
+{
+ "shared": {
+  "theme": "monsoon",
+  "text": 100,
+  "window": "watch",
+  "reset": "watch.selected=\"\"; watch.settings=false; watch.acknowledged=\"\"",
+  "answers": {
+   "State xray": {
+    "active": false
+   },
+   "State capture": {
+    "busy": false,
+    "mode": "",
+    "modes": []
+   },
+   "State speech": {},
+   "State front": {},
+   "State cheats": {
+    "ok": false,
+    "message": "No active app"
+   },
+   "Act devices": {
+    "ok": true
+   },
+   "Act recipes select": {
+    "ok": true
+   }
+  }
+ },
+ "R12.1": {
+  "size": [
+   860,
+   470
+  ],
+  "answers": {
+   "State devices": {
+    "devices": [
+     {
+      "title": "pi-lab",
+      "mac": "00:00:00:00:00:09",
+      "name": "pi-lab",
+      "label": "",
+      "address": "192.168.1.44",
+      "maker": "Raspberry Pi",
+      "count": 3,
+      "here": true,
+      "first": "2026-12-21T17:12:00",
+      "last": "2026-12-21T17:46:00",
+      "isNew": true
+     },
+     {
+      "title": "Router",
+      "label": "Router",
+      "name": "",
+      "mac": "00:00:00:00:00:00",
+      "first": "2026-12-02T10:00:00",
+      "last": "2026-12-21T17:45:02",
+      "count": 4,
+      "maker": "",
+      "address": "192.0.2.1",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "Tanzir’s phone",
+      "label": "Tanzir’s phone",
+      "name": "",
+      "mac": "00:00:00:00:00:01",
+      "first": "2026-12-02T10:00:00",
+      "last": "2026-12-21T17:45:02",
+      "count": 4,
+      "maker": "",
+      "address": "192.0.2.2",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "studio-pc",
+      "label": "studio-pc",
+      "name": "",
+      "mac": "00:00:00:00:00:02",
+      "first": "2026-12-02T10:00:00",
+      "last": "2026-12-21T17:45:02",
+      "count": 4,
+      "maker": "",
+      "address": "192.0.2.3",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "Printer",
+      "label": "Printer",
+      "name": "",
+      "mac": "00:00:00:00:00:03",
+      "first": "2026-12-02T10:00:00",
+      "last": "2026-12-17T11:16:00",
+      "count": 4,
+      "maker": "",
+      "address": "192.0.2.4",
+      "here": false,
+      "isNew": false
+     }
+    ],
+    "network": "Home lab",
+    "token": "home",
+    "mine": true,
+    "wireless": true,
+    "checks": false,
+    "checking": false,
+    "awaiting": false,
+    "note": "",
+    "previous": "",
+    "since": "2026-12-02T10:00:00",
+    "checked": "2026-12-21T17:46:00",
+    "options": []
+   }
+  }
+ },
+ "R12.2": {
+  "size": [
+   860,
+   360
+  ],
+  "answers": {
+   "State devices": {
+    "devices": [
+     {
+      "title": "Router",
+      "label": "Router",
+      "name": "",
+      "mac": "00:00:00:00:00:00",
+      "first": "2026-12-02T10:00:00",
+      "last": "2026-12-21T17:45:02",
+      "count": 4,
+      "maker": "",
+      "address": "192.0.2.1",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "Tanzir’s phone",
+      "label": "Tanzir’s phone",
+      "name": "",
+      "mac": "00:00:00:00:00:01",
+      "first": "2026-12-02T10:00:00",
+      "last": "2026-12-21T17:45:02",
+      "count": 4,
+      "maker": "",
+      "address": "192.0.2.2",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "studio-pc",
+      "label": "studio-pc",
+      "name": "",
+      "mac": "00:00:00:00:00:02",
+      "first": "2026-12-02T10:00:00",
+      "last": "2026-12-21T17:45:02",
+      "count": 4,
+      "maker": "",
+      "address": "192.0.2.3",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "Printer",
+      "label": "Printer",
+      "name": "",
+      "mac": "00:00:00:00:00:03",
+      "first": "2026-12-02T10:00:00",
+      "last": "2026-12-17T11:16:00",
+      "count": 4,
+      "maker": "",
+      "address": "192.0.2.4",
+      "here": false,
+      "isNew": false
+     }
+    ],
+    "network": "Home lab",
+    "token": "home",
+    "mine": true,
+    "wireless": true,
+    "checks": false,
+    "checking": false,
+    "awaiting": false,
+    "note": "",
+    "previous": "",
+    "since": "2026-12-02T10:00:00",
+    "checked": "2026-12-21T17:46:00",
+    "options": []
+   }
+  }
+ },
+ "R12.3": {
+  "size": [
+   860,
+   300
+  ],
+  "answers": {
+   "State devices": {
+    "devices": [],
+    "network": "Home 5G",
+    "token": "up",
+    "mine": false,
+    "wireless": true,
+    "checks": false,
+    "checking": false,
+    "awaiting": false,
+    "note": "",
+    "previous": "",
+    "since": "",
+    "checked": "",
+    "options": []
+   }
+  }
+ },
+ "R12.4": {
+  "size": [
+   860,
+   300
+  ],
+  "answers": {
+   "State devices": {
+    "devices": [],
+    "network": "",
+    "token": "",
+    "mine": false,
+    "wireless": true,
+    "checks": false,
+    "checking": false,
+    "awaiting": false,
+    "note": "",
+    "previous": "",
+    "since": "",
+    "checked": "",
+    "options": []
+   }
+  }
+ },
+ "R12.5": {
+  "size": [
+   860,
+   300
+  ],
+  "answers": {
+   "State devices": {
+    "devices": [],
+    "network": "",
+    "token": "",
+    "mine": false,
+    "wireless": true,
+    "checks": false,
+    "checking": false,
+    "awaiting": false,
+    "note": "",
+    "previous": "",
+    "since": "",
+    "checked": "",
+    "options": [
+     {
+      "id": "one",
+      "name": "Home 5G",
+      "wireless": true,
+      "since": "2026-12-02T10:00:00"
+     },
+     {
+      "id": "two",
+      "name": "Wired",
+      "wireless": false
+     }
+    ]
+   }
+  }
+ },
+ "R12.6": {
+  "size": [
+   860,
+   400
+  ],
+  "answers": {
+   "State devices": {
+    "devices": [
+     {
+      "title": "pi-lab",
+      "mac": "00:00:00:00:00:09",
+      "name": "pi-lab",
+      "label": "",
+      "address": "192.168.1.44",
+      "maker": "Raspberry Pi",
+      "count": 3,
+      "here": true,
+      "first": "2026-12-21T17:12:00",
+      "last": "2026-12-21T17:46:00",
+      "isNew": true
+     },
+     {
+      "title": "Router",
+      "label": "Router",
+      "name": "",
+      "mac": "00:00:00:00:00:00",
+      "first": "2026-12-02T10:00:00",
+      "last": "2026-12-21T17:45:02",
+      "count": 4,
+      "maker": "",
+      "address": "192.0.2.1",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "Tanzir’s phone",
+      "label": "Tanzir’s phone",
+      "name": "",
+      "mac": "00:00:00:00:00:01",
+      "first": "2026-12-02T10:00:00",
+      "last": "2026-12-21T17:45:02",
+      "count": 4,
+      "maker": "",
+      "address": "192.0.2.2",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "studio-pc",
+      "label": "studio-pc",
+      "name": "",
+      "mac": "00:00:00:00:00:02",
+      "first": "2026-12-02T10:00:00",
+      "last": "2026-12-21T17:45:02",
+      "count": 4,
+      "maker": "",
+      "address": "192.0.2.3",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "Printer",
+      "label": "Printer",
+      "name": "",
+      "mac": "00:00:00:00:00:03",
+      "first": "2026-12-02T10:00:00",
+      "last": "2026-12-17T11:16:00",
+      "count": 4,
+      "maker": "",
+      "address": "192.0.2.4",
+      "here": false,
+      "isNew": false
+     }
+    ],
+    "network": "Home lab",
+    "token": "home",
+    "mine": true,
+    "wireless": true,
+    "checks": true,
+    "checking": false,
+    "awaiting": true,
+    "note": "",
+    "previous": "",
+    "since": "2026-12-02T10:00:00",
+    "checked": "2026-12-21T17:46:00",
+    "options": []
+   }
+  },
+  "open": "watch.settings=true"
+ },
+ "R12.7": {
+  "size": [
+   860,
+   300
+  ],
+  "answers": {
+   "State devices": {
+    "devices": [],
+    "network": "Cafe Guest",
+    "token": "changed",
+    "mine": false,
+    "wireless": true,
+    "checks": false,
+    "checking": false,
+    "awaiting": false,
+    "note": "",
+    "previous": "Home lab",
+    "since": "",
+    "checked": "",
+    "options": []
+   }
+  }
+ }
+}

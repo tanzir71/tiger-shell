@@ -69,9 +69,10 @@ function placeNotices() {
     }
 }
 function watchPopup(window) {
-    if (window.resourceClass === "io.github.tanzir71.tigershell.ui" && window.caption === "Pair a phone") {
-        // Wayland keeps the small pairing window's top-left corner on resize.
-        // Move it only when the larger phone view would extend off this output.
+    if (window.resourceClass === "io.github.tanzir71.tigershell.ui" &&
+            (window.caption === "Pair a phone" || window.caption === "Watch")) {
+        // Wayland preserves the old top-left corner as the window grows to show details.
+        // Move it only when the larger view would extend off this output.
         // The QRectF exposed by KWin is live. Save values, not the rectangle.
         let width = window.frameGeometry.width;
         let height = window.frameGeometry.height;

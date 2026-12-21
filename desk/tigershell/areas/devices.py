@@ -30,6 +30,10 @@ _monitor = _checks = None
 _scope = {"mine": False, "token": "", "name": "", "interface": ""}
 _note = ""
 _running = False
+_awaiting = False
+_checked = ""
+_since = ""
+_previous = ""
 _recent = {}
 
 
@@ -68,6 +72,8 @@ def _load():
         for mac, row in rows.items():
             if not _mac(mac) or not isinstance(row, dict) or not all(isinstance(row.get(field), str)
                     for field in ("address", "maker", "name", "first", "last", "label")):
+                raise ValueError
+            if type(row.get("count", 1)) is not int or row.get("count", 1) < 1:
                 raise ValueError
     return data
 
@@ -141,13 +147,13 @@ async def _update(token, line, check, baseline):
         if len(_rows()) >= 1024:
             return
         maker = "" if private else _vendors.get(mac.replace(":", "")[:6], "")
-        current = {"first": stamp, "maker": maker, "name": "", "label": ""}
+        current = {"first": stamp, "maker": maker, "name": "", "label": "", "introduced": not baseline}
     name = current["name"]
     if not name and not baseline:
         name = await _name(address, _scope["interface"])
     if not _valid(token):
         return
-    current.update(address=address, last=stamp, name=name)
+    current.update(address=address, last=stamp, name=name, count=1 if new else current.get("count", 1) + 1)
     _rows()[mac] = current
     if not baseline:
         _save()
@@ -180,7 +186,7 @@ async def _stop(process):
 
 
 async def _listen(token):
-    global _note
+    global _note, _checked
     interface = _scope["interface"]
     process = None
     try:
@@ -189,6 +195,7 @@ async def _listen(token):
         if initial.ok and _valid(token):
             for line in initial.output.splitlines():
                 await _seen(token, line, baseline=True)
+            _checked = datetime.now().astimezone().isoformat(timespec="seconds")
             _save()
         while line := await process.stdout.readline():
             if _valid(token):
@@ -204,7 +211,7 @@ async def _listen(token):
 
 
 async def _check(token, process):
-    global _running
+    global _running, _checked
     _running = True
     _host.Changed("devices")
     try:
@@ -227,13 +234,14 @@ async def _check(token, process):
         if _valid(token) and await recipes.connection() == _scope:
             for line in output:
                 await _seen(token, line, check=True)
+            _checked = datetime.now().astimezone().isoformat(timespec="seconds")
     finally:
         _running = False
         _host.Changed("devices")
 
 
 async def _repeat(token):
-    global _checks, _note
+    global _checks, _note, _awaiting
     process = None
     try:
         await require_unlocked(_host.bus)
@@ -242,6 +250,7 @@ async def _repeat(token):
         process = await session(_command("check"))
         if await asyncio.wait_for(process.stdout.readline(), 90) != b"ready\n":
             raise ControlError("Administrator approval was cancelled or unavailable.", 3)
+        _awaiting = False
         while _valid(token):
             await _check(token, process)
             try:
@@ -254,12 +263,13 @@ async def _repeat(token):
     finally:
         if process:
             await _stop(process)
+        _awaiting = False
         _checks = None
         _host.Changed("devices")
 
 
 async def _sync():
-    global _scope, _monitor, _checks, _note, _vendors
+    global _scope, _monitor, _checks, _note, _vendors, _previous, _since, _checked, _awaiting
     async with _lock:
         scope = await recipes.connection()
         if scope == _scope:
@@ -271,6 +281,13 @@ async def _sync():
         _monitor = _checks = None
         _recent.clear()
         _notices.clear()
+        if _scope["mine"] and scope["token"] != _scope["token"]:
+            _previous = _clean(_scope["name"])
+        if scope["mine"] or scope["name"] == _previous:
+            _previous = ""
+        _since = datetime.now().astimezone().isoformat(timespec="seconds") if scope["mine"] else ""
+        _checked = ""
+        _awaiting = False
         _scope = scope
         _note = ""
         if scope["mine"] and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,14}", scope["interface"]):
@@ -285,19 +302,27 @@ async def state():
     allowed = _valid(_scope["token"])
     rows = []
     if allowed:
+        now = time.monotonic()
         for mac, row in _rows().items():
             private = bool(int(mac[:2], 16) & 2)
             rows.append({**row, "mac": mac, "private": private, "hint": _PRIVATE if private else "",
+                         "isNew": row.get("introduced") is True and not row["label"],
+                         "count": row.get("count", 1),
+                         "here": now - _recent.get((mac, row["address"]), -600) < 600,
                          "title": row["label"] or row["name"] or row["maker"] or "Device"})
     rows.sort(key=lambda r: r["last"], reverse=True)
+    rows.sort(key=lambda r: not r["isNew"])
     text = "\n".join(f"{r['title']} · {r['address']} · {r['mac']} · {r['last']}" for r in rows)
     return {"network": _clean(_scope["name"]), "token": _scope["token"], "mine": allowed,
+            "wireless": _scope.get("wireless", False), "tooLarge": _scope.get("tooLarge", False),
+            "options": recipes.watch_choices(), "awaiting": _awaiting, "checked": _checked if allowed else "",
+            "previous": _previous, "since": _since if allowed else "",
             "devices": rows, "checks": bool(_checks), "checking": _running, "note": _note,
             "text": text or ("No devices seen yet." if allowed else "Choose your own network in Watch first.")}
 
 
 async def act(action, args):
-    global _checks, _note
+    global _checks, _note, _awaiting
     await require_unlocked(_host.bus)
     await _sync()
     key = args.get("id")
@@ -318,11 +343,17 @@ async def act(action, args):
     if action == "checks" and type(args.get("enabled")) is bool:
         _note = ""
         if args["enabled"] and not _checks:
+            if _scope.get("tooLarge"):
+                raise ControlError("This network has more than 256 addresses.")
+            _awaiting = True
             _checks = asyncio.create_task(_repeat(token))
+            _host.Changed("devices")
         elif not args["enabled"] and _checks:
             _checks.cancel()
             await asyncio.gather(_checks, return_exceptions=True)
             _checks = None
+            _awaiting = False
+            _host.Changed("devices")
         return {"ok": True, "message": "Saved"}
     if not isinstance(mac, str) or mac not in _rows():
         raise ControlError("Choose a device on the current network.")
@@ -331,6 +362,14 @@ async def act(action, args):
     if action == "name":
         _host.ShowWindow("watch:" + token + ":" + mac)
         return {"ok": True, "message": "Choose a name"}
+    if action == "forget":
+        previous = _rows().pop(mac)
+        try:
+            _save()
+        except OSError as error:
+            _rows()[mac] = previous
+            raise ControlError("Could not forget that device. Check your storage.", 1) from error
+        return {"ok": True, "message": "Forgotten"}
     label = args.get("label")
     if action != "save" or not isinstance(label, str) or not label.strip() or label != _clean(label, 60):
         raise ControlError("Use a name of 1 to 60 characters.")
