@@ -8494,13 +8494,13 @@
    "title": "Both stopped",
    "sheet": "The stick and practice sites: Practice sites",
    "note": "Two cards. What they are for, and who can reach them.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Two 59 px rows, flasks, text and Start actions line up in Toolbox. The crop is inside the window, and software text edges differ at the button samples.",
    "by": "codex",
-   "at": "2026-12-21T02:32Z",
-   "compared": "2026-12-21T02:31Z",
+   "at": "2026-12-21T02:33Z",
+   "compared": "2026-12-21T02:32Z",
    "points": [
-    3,
+    5,
     7
    ],
    "ours": "tests/parity/refine/R16/R16.13.jpg",
@@ -8527,9 +8527,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:32Z",
-   "compared": "2026-12-21T02:30Z",
+   "compared": "2026-12-21T02:32Z",
    "points": [
-    5,
+    7,
     7
    ],
    "ours": "tests/parity/refine/R16/R16.14.jpg",
@@ -8556,9 +8556,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:32Z",
-   "compared": "2026-12-21T02:30Z",
+   "compared": "2026-12-21T02:32Z",
    "points": [
-    3,
+    4,
     5
    ],
    "ours": "tests/parity/refine/R16/R16.15.jpg",
@@ -8585,9 +8585,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:32Z",
-   "compared": "2026-12-21T02:30Z",
+   "compared": "2026-12-21T02:32Z",
    "points": [
-    3,
+    5,
     5
    ],
    "ours": "tests/parity/refine/R16/R16.16.jpg",
@@ -8614,7 +8614,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:32Z",
-   "compared": "2026-12-21T02:30Z",
+   "compared": "2026-12-21T02:32Z",
    "points": [
     4,
     5
