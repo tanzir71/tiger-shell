@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**568 of 607 finished.** 38 to do, 1 built, not checked, 472 checked, 96 left out.
+**569 of 607 finished.** 38 to do, 0 built, not checked, 473 checked, 96 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-19 The Shelf | 1 of 1 | - | - |
 | M12-20 Phone switches | 0 of 18 | - | R29.1-14, F54, F55, F56, F57 |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
-| M13-02 Three alarms in Watch | 10 of 11 | F64 | - |
+| M13-02 Three alarms in Watch | 11 of 11 | - | - |
 
 ## Left out, and why
 
@@ -172,6 +172,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F61 A changed router** (2026-12-21, codex): Replayed two MACs for one IPv4 gateway. Verified persistent notice, comparison, leave via exact NetworkManager object, trust across reload, Keep watching and refusal on changed MAC, token or disabled alarm. No real connection disconnected.
 - **F62 A new listener** (2026-12-21, codex): In a network-disabled container, opened real wildcard and loopback listeners. Ignored baseline and loopback. Remembered approval and reversed it. Rejected wrong process identity, closed ports and unknown owners. Stopped only the verified child via pidfd.
 - **F63 A new keyboard** (2026-12-21, codex): Simulated USB add, approval, refusal, review, unplug, node reuse, missing last keyboard and lease loss. Verified systemd units, udev rule and actual socket handshake in Docker. Physical USB and compositor timing remain untested.
+- **F64 Review alarm decisions** (2026-12-21, codex): Verified opt-outs, private bus caller checks, notice actions, expired and stale decisions and private storage. Reviewed three KWin screens and four Plasma notices. 414 Linux desktop tests and 11 website tests passed.
 - **X4.1 More than one path** (2026-12-21, codex): KWin 1180x690, 7/9 colours. Web apps first, three offline cards and progress. Account investigation changes the summary and tools. Added Back to Learn for small screens.
 - **X4.2 A step with a file and an answer** (2026-12-21, codex): KWin 1180x760, 10/14 colours. Six selectable rows, file, command gap, finding and two help modes. Defensive recovery record replaces word list. Standard field and sidebar metrics shift the lower controls.
 - **X4.3 Right** (2026-12-21, codex): Compared the answer section, 2/4 colours. Green interpretation and next action. Account recovery and its longer next step replace guessing.
@@ -201,4 +202,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R4.9 Safe to pull out** (2026-12-21, codex): The same final frame on black in Plymouth, including the tiger and both lines. The picture frames the full screen over wallpaper. Tiny type-edge differences in the guest.
 - **R17.5 Wrong passphrase** (2026-12-21, codex): The warning, field, cursor and tiger line up in QEMU with small font edge differences. Separate live-boot hook test verified the countdown and three-attempt limit.
 - **R17.16 Saving** (2026-12-21, codex): The tiger, title, black background and delayed wait detail match in QEMU with a synthetic Slate wait. Pango draws the letters a little differently.
-- **R17.17 Safe to pull out** (2026-12-21, codex): QEMU kept Saving for a writable USB volume. After a read-only remount the hook drew the tiger and both lines in position. Pango edges differ. No physical power-off test.

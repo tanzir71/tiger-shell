@@ -16592,10 +16592,10 @@
    "have": "See the optional brief",
    "where": "Watch",
    "prove": "Verify opt-outs, notice actions, stale actions, review and expiry. Check the explanations, detail, history and four notices in the desktop.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Verified opt-outs, private bus caller checks, notice actions, expired and stale decisions and private storage. Reviewed three KWin screens and four Plasma notices. 414 Linux desktop tests and 11 website tests passed.",
    "by": "codex",
-   "at": "2026-12-21T10:07Z"
+   "at": "2026-12-21T10:09Z"
   }
  ]
 }
