@@ -4037,10 +4037,10 @@
    "title": "A tool with a window",
    "sheet": "Toolbox: The right column, state by state",
    "note": "Opens it. No command to learn, so no command block.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Wireshark has Open and Learn together and the capture privilege note. Current catalogue text and difficulty dots change the spacing.",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T13:59Z",
    "points": [
     1,
