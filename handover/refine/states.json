@@ -8030,10 +8030,10 @@
    "title": "Started in Leave no trace",
    "sheet": "Welcome: When a step cannot be done",
    "note": "Explains the choice already made, and how to make the other one.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same private-session explanation and restart card, no setup action. Text edges and KWin surround vary, dots at the foot per brief.",
    "by": "codex",
-   "at": "2026-12-21T01:45Z",
+   "at": "2026-12-21T01:46Z",
    "compared": "2026-12-21T01:45Z",
    "points": [
     3,
