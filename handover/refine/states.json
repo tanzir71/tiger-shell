@@ -12029,10 +12029,10 @@
    "title": "The question, a third try",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "After two wrong answers it tells you, and moves on. It comes back another day.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Two incorrect attempts reveal the correct choice with a tick and name it in the hint. The recovery example uses longer text.",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T14:01Z",
    "points": [
     4,
