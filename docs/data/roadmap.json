@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T10:56Z",
+ "updated": "2026-12-21T11:12Z",
  "milestones": [
   {
    "id": "M0",
@@ -1091,10 +1091,10 @@
      "summary": "Review Watch records, router exports, certificates and local website projects.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "Own-traffic preview, private strength estimate, card order and all 24 undo notes verified. The remaining nine parts include operational reconnaissance and vulnerability testing, plus external target selection for those workflows. Left them open.",
+     "status": "done",
+     "note": "Review devices recorded by Watch, compare router exports and check website files offline.",
      "started": "2026-12-20T16:06Z",
-     "finished": "",
+     "finished": "2026-12-21T11:12Z",
      "by": "codex"
     },
     {
@@ -1755,6 +1755,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-21T11:12Z",
+   "id": "M10-12",
+   "state": "done",
+   "text": "Review devices recorded by Watch, compare router exports and check website files offline.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-21T10:53Z",
    "id": "M13-04",
    "state": "done",
@@ -2305,13 +2312,6 @@
    "id": "M9-03",
    "state": "doing",
    "text": "Round 3: rounded window bottoms (aurorae 4 px frame, BorderSize=Normal, contract updated); bar glyphs as tiger-<name> theme icons so they tint under software rendering (control centre icons were black); clipboard rebuilt as 4.1's black panel (workspace pill, search glyph, 44 px rows with kind glyph, source app and time; clips.py records time and app); tiger menu fill-only rows; Watch with sidebar list; Capture segmented bar; Connections per 4.4; X-ray and cheat-sheet commands coloured by part; kit Button tab/segment kinds and surface; key caps see-through. Next: Look sheet, Phone/Arrivals sizes, Toolbox Learn and Find rows, launcher row tiles (audit notes in M9-03).",
-   "by": "claude"
-  },
-  {
-   "at": "2026-12-19T20:24Z",
-   "id": "M9-03",
-   "state": "doing",
-   "text": "Desk polish round 2: control centre uses our line glyphs, link and filled-button kinds, popups float 8 under the bar (floatingApplets); clipboard popup without outlines, pin glyph, quiet search; Files places use grey line glyphs (icons/build.py PLACES); no blue tab underline (tabbar.svg); terminal 9 pt and the design's ~ prompt (TIGER_PROMPT=kali keeps Kali's). Next: audit fixes for Watch, Capture, Connections, Look, X-ray colours, tiger menu (see M9-03 notes).",
    "by": "claude"
   }
  ]

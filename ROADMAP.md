@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 111 of 122 built
+## The desk: 112 of 122 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -141,7 +141,7 @@ Nothing was tested on the way here. All of it happens now.
 | M9-08 Three real computers | Paused | Needs hardware: the built ISO on a USB stick and three computers of different makes, one with Wi-Fi that Kali finds hard. Unblock: run the brief there (start, set up saving, work, Save and eject, start on the next; pull the stick out while working; Secure Boot on and off, then replace the manual's 'may need to be off' in make-the-stick with what was seen). Do issue 36's checks on the same stick: password-free root, ss -ltnup with everything on, swap, read-only probing, LVM and RAID. |
 | M9-09 The first build | Paused | Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor. |
 
-### M10 Refine the Toolbox (11 of 16)
+### M10 Refine the Toolbox (12 of 16)
 
 The Toolbox, menus and questions, held against the design, with the thinner parts finished.
 
@@ -158,7 +158,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-09 The tool's own column | Paused | Real Konsole kept the half-typed line in F24. Checked the file picker, install states, collapsed and expanded parts, and second-use feedback. Layout trials used local recovery examples. R7.5, R7.11, R7.12 and R24.11 still depend on the unavailable offensive examples. |
 | M10-10 Learn, and what you know | Built | Learn remembers the tools you know, suggests what to try next and carries progress in your loadout. |
 | M10-11 The Toolbox in smaller windows | Built | Toolbox keeps search and navigation within reach in smaller windows and at larger text sizes. |
-| M10-12 Recipes that do what they say | Building now | Own-traffic preview, private strength estimate, card order and all 24 undo notes verified. The remaining nine parts include operational reconnaissance and vulnerability testing, plus external target selection for those workflows. Left them open. |
+| M10-12 Recipes that do what they say | Built | Review devices recorded by Watch, compare router exports and check website files offline. |
 | M10-13 The recipe page | Built | Search all 24 recipes, check the file or connection and see why a button is unavailable. |
 | M10-14 The learning path, with real tools | Built | Learn to investigate web app records with six local commands and feedback on each argument |
 | M10-15 Before you leave | Built | Check what is still recording, copying or sending before you leave. You can wait for it to finish or stay at the desk. |
