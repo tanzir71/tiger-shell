@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**481 of 569 finished.** 64 to do, 24 built, not checked, 421 checked, 60 left out.
+**482 of 569 finished.** 64 to do, 23 built, not checked, 422 checked, 60 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-08 Speaking | 13 of 13 | - | - |
 | M12-09 Look and Loadouts | 13 of 13 | - | - |
 | M12-10 Welcome | 10 of 10 | - | - |
-| M12-11 The stick | 10 of 13 | R16.11-12, F45 | - |
+| M12-11 The stick | 11 of 13 | R16.12, F45 | - |
 | M12-12 Put a copy back | 0 of 1 | - | F46 |
 | M12-13 Practice sites | 0 of 6 | - | R16.13-17, F47 |
 | M12-14 The start menu, starting and leaving | 0 of 9 | - | R4.9, R17.1-5, R17.16-18 |
@@ -131,6 +131,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R16.7 A letter that start-up cannot type** (2026-12-21, codex): Same warning quotes the unsupported letter, hides the repeat field and disables Set up. Cursor and glyph edges vary with Qt drawing.
 - **R16.8 Working** (2026-12-21, codex): Same four steps, first check, active dot and size. Fixture illustrates the real helper steps observed in QEMU. Only text and frame edges differ.
 - **R16.9 Done** (2026-12-21, codex): Same check, restart guidance and two actions. Software-rendered glyphs and frame surround differ. No real restart was requested.
+- **R16.11 Copying** (2026-12-21, codex): Same file destination, progress, amount, estimate and Stop. Estimates wait for steady progress. Size, time and filename are examples. Native shadow and text edges differ.
 - **R15.1 Language and keyboard** (2026-12-21, codex): Both language rows, checked options, key caps and live sample match. Typed কি, বাংলা and English through Fcitx in KWin. Footer dots added per brief throughout, native frame edges and text rasterisation vary.
 - **R15.2 Choose a theme** (2026-12-21, codex): Monsoon, Padma, Jonaki and Neel in the same 2 by 2 grid with matching three dots, check and navigation. Press changed the live desk. Footer dots per brief, KWin shadow differs.
 - **R15.3 Save your work: not set up yet** (2026-12-21, codex): Same two-line hint, model, free amount, fill and passphrase reminder using example stick data. Set it up opened This stick. Native KWin edges and required footer dots differ.
@@ -162,4 +163,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R13.16 Choosing the source** (2026-12-21, codex): Clicked the source caret. 210 by 88 upwards with the selected tick, three device icons and names. Four colours match. Synthetic devices and different wallpaper crop.
 - **R13.17 Writing** (2026-12-21, codex): 80 by 38 Writing… alone. Island shade matches. Font edges and shadow differ.
 - **R13.18 Written** (2026-12-21, codex): 312 by 80, Bangla with the same sentence above In Slate and a green tick. Two island samples agree. Font edges differ. Also timed a synthetic result pasted into real Kate.
-- **R13.19 The window changed** (2026-12-21, codex): The same final words over an amber warning and Copy the words. Both sampled colours agree. Switched real Kate windows, recovered from the button and verified the secret MIME value. Text edges differ.

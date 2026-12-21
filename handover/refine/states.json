@@ -8436,10 +8436,10 @@
    "title": "Copying",
    "sheet": "The stick and practice sites: Copying the stick",
    "note": "Time left only once it is steady. Stop is safe, and says so.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same file destination, progress, amount, estimate and Stop. Estimates wait for steady progress. Size, time and filename are examples. Native shadow and text edges differ.",
    "by": "codex",
-   "at": "2026-12-21T02:09Z",
+   "at": "2026-12-21T02:10Z",
    "compared": "2026-12-21T02:10Z",
    "points": [
     1,
