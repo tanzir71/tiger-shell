@@ -24,6 +24,22 @@ def test_grub_and_syslinux_offer_the_same_private_start_options():
         assert options[:3] == expected, menu
 
 
+def test_grub_submenu_has_no_zero_sized_icons_or_front_page_details():
+    base = Path(__file__).resolve().parents[1] / "image/variant-tiger/bootloaders/grub-pc"
+    for name in ("theme", "more"):
+        theme = (base / f"theme/{name}.txt").read_text(encoding="utf-8")
+        assert "icon_width = 1" in theme and "icon_height = 1" in theme
+    assert "icons/" not in theme and "__timeout__" not in theme
+    assert "item_height = 18" in theme and "item_spacing = 20" in theme
+    menu = (base / "grub.cfg").read_text(encoding="utf-8")
+    assert "--class" not in menu and "set theme=/boot/grub/theme/more.txt" in menu
+    assert "@LINUX_LIVE@" in menu and "fwsetup" in menu and "memtest.cfg" in menu
+    for kind, tag in (("text", "DI"), ("gui", "GI")):
+        entry = (base / f"install_start_{kind}.cfg").read_text(encoding="utf-8")
+        assert entry.count(f"@KERNEL_{tag}@") == entry.count(f"@INITRD_{tag}@") == 2
+        assert "speakup.synth=soft" in entry
+
+
 @pytest.fixture
 def helper(monkeypatch):
     pytest.importorskip("fcntl")

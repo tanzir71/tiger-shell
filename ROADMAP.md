@@ -207,7 +207,7 @@ The less common moments, and the last look at all of them.
 | M12-11 The stick | Built | See which folders use the most space, check a passphrase as you type and make a bootable copy on another stick. |
 | M12-12 Put a copy back | Built | Put an encrypted backup on a fresh stick and check every byte before restarting into My desk. |
 | M12-13 Practice sites | Built | Practice sites show when they are running, with separate Copy buttons and a private PHP service for DVWA |
-| M12-14 The start menu, starting and leaving | Planned |  |
+| M12-14 The start menu, starting and leaving | Building now |  |
 | M12-15 Signing in and the lock screen | Planned |  |
 | M12-16 The service and its notices | Planned |  |
 | M12-17 The website says what waits | Planned |  |

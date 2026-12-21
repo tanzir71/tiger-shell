@@ -2,30 +2,92 @@ title-text: ""
 desktop-color: "#0A0F14"
 desktop-image: "kalo.png"
 desktop-image-scale-method: "crop"
-+ boot_menu {
-    left = 50%-270
-    top = 50%-172
-    width = 540
-    height = 344
-    item_font = "Geist Regular 14"
-    item_color = "#CED2DA"
-    selected_item_color = "#FFFFFF"
-    item_height = 26
-    item_padding = 0
-    item_spacing = 44
-    icon_width = 0
-    icon_height = 0
-    item_icon_space = 4
-    item_pixmap_style = "row_*.png"
-    selected_item_pixmap_style = "focus_*.png"
-    scrollbar = false
+terminal-font: "Geist Regular 14"
+
++ image {
+    left = 50%-26
+    top = 50%-246
+    width = 52
+    height = 52
+    file = "tiger.png"
 }
+
 + label {
     left = 0
-    top = 50%+185
+    top = 50%-169
     width = 100%
     align = "center"
-    text = "Press Esc to go back."
+    text = "Other ways to start"
+    font = "Geist Regular 15"
+    color = "#E8EBEF"
+}
++ boot_menu {
+    left = 50%-230
+    top = 50%-140
+    width = 462
+    height = 262
+    item_font = "Geist Regular 13"
+    item_color = "#E8EBEF"
+    selected_item_color = "#FFFFFF"
+    item_height = 18
+    item_padding = 0
+    item_spacing = 20
+    icon_width = 1
+    icon_height = 1
+    item_icon_space = 0
+    item_pixmap_style = "option_*.png"
+    selected_item_pixmap_style = "chosen_*.png"
+    scrollbar = false
+}
++ image {
+    left = 50%-105
+    top = 50%+242
+    width = 32
+    height = 18
+    file = "esc.png"
+}
++ label {
+    left = 50%-105
+    top = 50%+242
+    width = 32
+    height = 18
+    align = "center"
+    text = "Esc"
     font = "Geist Regular 12"
     color = "#D9DDE1"
+}
++ label {
+    left = 50%-65
+    top = 50%+242
+    width = 44
+    height = 18
+    text = "Back"
+    font = "Geist Regular 12"
+    color = "#9EA3AA"
+}
++ image {
+    left = 50%-14
+    top = 50%+242
+    width = 20
+    height = 18
+    file = "key.png"
+}
++ label {
+    left = 50%-14
+    top = 50%+242
+    width = 20
+    height = 18
+    align = "center"
+    text = "E"
+    font = "Geist Regular 12"
+    color = "#D9DDE1"
+}
++ label {
+    left = 50%+13
+    top = 50%+242
+    width = 200
+    height = 18
+    text = "Edit how it starts"
+    font = "Geist Regular 12"
+    color = "#9EA3AA"
 }

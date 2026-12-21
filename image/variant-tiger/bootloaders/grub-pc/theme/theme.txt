@@ -5,46 +5,46 @@ desktop-image-scale-method: "crop"
 terminal-font: "Geist Regular 14"
 
 + image {
-    left = 50%-32
-    top = 50%-212
-    width = 64
-    height = 64
+    left = 50%-26
+    top = 50%-246
+    width = 52
+    height = 52
     file = "tiger.png"
 }
 
 # GRUB draws the last component first, so the labels come before the menu to stay on top of its rows.
 + image {
     left = 50%-214
-    top = 50%-97
-    width = 20
-    height = 20
+    top = 50%-146
+    width = 18
+    height = 18
     file = "icons/usb.png"
 }
 + image {
     left = 50%-214
-    top = 50%-25
-    width = 20
-    height = 20
+    top = 50%-78
+    width = 18
+    height = 18
     file = "icons/eye-slash.png"
 }
 + image {
     left = 50%-214
-    top = 50%+47
-    width = 20
-    height = 20
+    top = 50%-10
+    width = 18
+    height = 18
     file = "icons/fingerprint.png"
 }
 + image {
     left = 50%-214
-    top = 50%+119
-    width = 20
-    height = 20
+    top = 50%+58
+    width = 18
+    height = 18
     file = "icons/gear-six.png"
 }
 
 + label {
     left = 50%-182
-    top = 50%-84
+    top = 50%-135
     width = 392
     height = 18
     text = "Everything you saved, locked with your passphrase."
@@ -53,7 +53,7 @@ terminal-font: "Geist Regular 14"
 }
 + label {
     left = 50%-182
-    top = 50%-12
+    top = 50%-67
     width = 392
     height = 18
     text = "Runs in memory. Forgets everything when you shut down."
@@ -62,7 +62,7 @@ terminal-font: "Geist Regular 14"
 }
 + label {
     left = 50%-182
-    top = 50%+60
+    top = 50%+1
     width = 392
     height = 18
     text = "For evidence. Never opens the drives of this computer."
@@ -71,17 +71,17 @@ terminal-font: "Geist Regular 14"
 }
 + label {
     left = 50%-182
-    top = 50%+132
+    top = 50%+69
     width = 392
     height = 18
-    text = "Other Kali start options and utilities"
+    text = "Other ways to start, and installing"
     font = "Geist Regular 12"
     color = "#9EA3AA"
 }
 + label {
     id = "__timeout__"
     left = 0
-    top = 50%+190
+    top = 50%+120
     width = 100%
     height = 20
     align = "center"
@@ -90,15 +90,15 @@ terminal-font: "Geist Regular 14"
     color = "#9EA3AA"
 }
 + image {
-    left = 50%-62
-    top = 100%-53
+    left = 50%-59
+    top = 50%+242
     width = 20
     height = 18
     file = "key.png"
 }
 + label {
-    left = 50%-62
-    top = 100%-53
+    left = 50%-59
+    top = 50%+242
     width = 20
     height = 18
     align = "center"
@@ -107,8 +107,8 @@ terminal-font: "Geist Regular 14"
     color = "#D9DDE1"
 }
 + label {
-    left = 50%-34
-    top = 100%-53
+    left = 50%-33
+    top = 50%+242
     width = 200
     height = 18
     text = "Edit how it starts"
@@ -117,18 +117,18 @@ terminal-font: "Geist Regular 14"
 }
 + boot_menu {
     left = 50%-230
-    top = 50%-118
-    width = 460
-    height = 282
+    top = 50%-168
+    width = 462
+    height = 270
     item_font = "Geist Regular 13"
     item_color = "#E8EBEF"
     selected_item_color = "#FFFFFF"
-    item_height = 26
+    item_height = 24
     item_padding = 0
-    item_spacing = 46
-    icon_width = 0
-    icon_height = 0
-    item_icon_space = 32
+    item_spacing = 44
+    icon_width = 1
+    icon_height = 1
+    item_icon_space = 30
     item_pixmap_style = "row_*.png"
     selected_item_pixmap_style = "focus_*.png"
     scrollbar = false
