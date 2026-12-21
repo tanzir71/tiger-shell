@@ -16515,10 +16515,10 @@
    "have": "See the optional brief",
    "where": "Learn",
    "prove": "Reopen Learn after answering, carry progress in a loadout, then review a completed path and move to the next. Keep answers out of saved state.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "All 18 findings survived a new state read without saved answers. Loadout import, snapshot and undo passed. Qt reopened a finished path, reviewed it and advanced to Traffic. 111 desktop and 11 website tests passed.",
    "by": "codex",
-   "at": "2026-12-21T09:54Z"
+   "at": "2026-12-21T09:55Z"
   },
   {
    "id": "F61",
