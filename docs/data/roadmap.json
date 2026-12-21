@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T09:41Z",
+ "updated": "2026-12-21T09:55Z",
  "milestones": [
   {
    "id": "M0",
@@ -1620,10 +1620,10 @@
      "feature": [
       "toolbox"
      ],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Investigate account events, recorded traffic and files in 18 offline lessons.",
      "started": "2026-12-21T09:41Z",
-     "finished": "",
+     "finished": "2026-12-21T09:55Z",
      "by": "codex"
     },
     {
@@ -1726,6 +1726,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T09:55Z",
+   "id": "M13-01",
+   "state": "done",
+   "text": "Investigate account events, recorded traffic and files in 18 offline lessons.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T09:40Z",
    "id": "M10-14",
@@ -2278,13 +2285,6 @@
    "state": "doing",
    "text": "Window matrix harness (tests/theme-windows.py) opens 12 windows in 4 themes at 1280x720 and 1920x1080, 100 and 150 percent. Fixed Black-weight fonts (#22), cut Toolbox job names, blank previews without shaders. 133 tests pass. Next: read the rerun, compare with handover/design pictures.",
    "by": "claude"
-  },
-  {
-   "at": "2026-12-19T18:27Z",
-   "id": "M9-02",
-   "state": "done",
-   "text": "Tested on Kali with Plasma: install, every key and window, setup undo that brings back your colours and wallpaper, and a clean uninstall",
-   "by": "codex"
   }
  ]
 }
