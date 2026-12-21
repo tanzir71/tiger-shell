@@ -99,6 +99,7 @@ def test_without_scripts(browser, site):
     assert not page.locator("input").is_visible()
     page.goto(site + "download/")
     assert page.locator("#apk .mono").inner_text() == data("android-release")["size"]
+    assert not page.locator("#apk a").count()
     page.set_viewport_size({"width": 1440, "height": 900})
     page.goto(site + "manual/security/")
     assert page.locator("article").bounding_box()["width"] == 680
@@ -147,8 +148,29 @@ def test_keyboard(browser, site):
     page.close()
 
 
-@pytest.mark.parametrize("desktop,phone", [(False, False), (True, False), (False, True), (True, True)])
-def test_release_states(browser, site, desktop, phone):
+def test_later_links_and_catalogue(browser, site):
+    page = browser.new_page()
+    count = len(data("tools")["tools"])
+    page.goto(site, wait_until="networkidle")
+    assert page.locator("[data-tool-count]").inner_text() == str(count)
+    assert "Each catalogue entry counts once" in page.locator(".numbers").inner_text()
+    for key, total in {"L01": 2, "L02": 6, "L03": 1, "L06": 2, "L07": 4, "L09": 1, "ingle": 2}.items():
+        marks = page.locator(f'a.later[href="roadmap/#{key}"]')
+        assert marks.all_inner_texts() == ["Later"] * total
+    page.locator('a.later[href="roadmap/#L01"]').first.click()
+    page.wait_for_selector("#L01.linked")
+    assert page.url == site + "roadmap/#L01"
+    assert 0 <= page.locator("#L01").bounding_box()["y"] < 160
+    page.goto(site + "toolbox/", wait_until="networkidle")
+    assert page.locator("#title").inner_text() == f"Everything, {count} tools"
+    page.close()
+
+
+@pytest.mark.parametrize("desktop,phone,signed", [
+    (False, False, False), (True, False, True), (False, True, True), (True, True, True),
+    (False, True, False), (True, True, None), (True, True, "false"),
+])
+def test_release_states(browser, site, desktop, phone, signed):
     page = browser.new_page(viewport={"width": 320, "height": 720})
 
     def handler(obj):
@@ -157,12 +179,18 @@ def test_release_states(browser, site, desktop, phone):
     for name, enabled in (("release", desktop), ("android-release", phone)):
         release = dict(data(name), available=enabled, version="1.2.3", date="2026-01-02",
                        file="tiger-shell-1.2.3-amd64.iso", sha256="a" * 64, fingerprint="B" * 40)
+        if name == "android-release":
+            release.pop("signed", None)
+            if signed is not None:
+                release["signed"] = signed
         for key in ("url", "checksums", "signature", "torrent", "publicKey", "packages", "notes"):
             release[key] = f"https://example.org/{key}"
         page.route(f"**/data/{name}.json?*", handler(release))
     page.goto(site + "download/", wait_until="networkidle")
     assert page.locator("#image a").count() == int(desktop)
-    assert page.locator("#apk a").count() == int(phone)
+    assert page.locator("#apk a").count() == int(phone and signed is True)
+    if signed is not True:
+        assert page.locator("#apk .file").inner_text() == "Being signed. Not installable yet"
     assert page.locator("#fingerprint").is_visible() == desktop
     assert page.locator("#checks a").count() == int(desktop) * 2
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

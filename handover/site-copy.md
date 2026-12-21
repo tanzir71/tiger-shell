@@ -19,14 +19,14 @@ Two layouts. **Wide**: picture across the full 1200, then three columns of text.
 
 ## Numbers (4 columns)
 
-| 600+ | 11.5 GB | 72,000+ | 1 file |
+| 396 | 11.5 GB | 72,000+ | 1 file |
 |---|---|---|---|
-| Kali tools, all on the stick. Nothing to download when you are on site. | is the room they take, compressed. A 32 GB stick leaves space for your work. | packages from Kali still one search away. Nothing is taken from you. | holds your whole setup, readable by you, ready for the next stick. |
+| tools in the offline Toolbox. Each catalogue entry counts once, even if it covers several jobs. | is the room they take, compressed. A 32 GB stick leaves space for your work. | packages from Kali still one search away. Nothing is taken from you. | holds your whole setup, readable by you, ready for the next stick. |
 
 ## 01 X-ray `id="xray"` feature `xray`, wide, page colour
 
 - Title: Every menu shows the command behind it
-- Lead: Graphical tools ask for trust and hide their work. This one shows it, in place, in the same menu you were already using.
+- Lead: Graphical tools ask for trust and hide their work. This one shows it, in place, in the same menu you were already using. [Later](../docs/roadmap/index.html#L09)
 - Picture: `desk/1.2-x-ray`
 - The problem: Click a button in most security tools and you can't say what ran. That is no use in a report, and no way to learn.
 - What it does: Turn on X-ray and every menu item shows its command, with one line on what it reads, changes or needs. Copy it, or send it to the terminal.
@@ -35,7 +35,7 @@ Two layouts. **Wide**: picture across the full 1200, then three columns of text.
 ## 02 Toolbox `id="toolbox"` feature `toolbox`, white, three side rows
 
 - Title: Every Kali tool is here, / and it teaches you to use them
-- Lead: All six hundred, from the start. Ask in plain words, compare the tools that do the job, and learn one at a time.
+- Lead: Search the offline catalogue. Ask in plain words, compare the tools that do the job, and learn one at a time.
 - Row 1, picture left `desk/2.1-toolbox`
   - The problem: Kali sorts its tools by stage of attack. You need to know the craft before you can find the tool.
   - What it does: Say what you want to do. It shows which tools do it, how they differ, and which one to start with.
@@ -46,18 +46,18 @@ Two layouts. **Wide**: picture across the full 1200, then three columns of text.
   - Practise where it is safe: Practice sites come on the stick, broken on purpose and shut off from your network.
   - Nothing is locked: Levels only sort the list. If you already know the tool, go straight to the command.
 - Row 3, picture left `desk/2.2-recipe`
-  - Recipes explain before they run: Every flag in plain words. Every value you can change, marked. What it touches, how long it takes, and how to undo it.
+  - Recipes explain before they run: Every flag in plain words. Every value you can change, marked. What it touches, how long it takes, and how to undo it. [Later](../docs/roadmap/index.html#L01)
   - Scope is checked first: A recipe only runs on networks and devices you have marked as yours. It prevents mistakes. It doesn't replace permission.
-  - Under the hood: Recipes are small text files you can read, signed before they reach you, and never run by opening them.
+  - Under the hood: Recipes are text files you can read. Opening one never runs it. They are signed before they reach you. [Later](../docs/roadmap/index.html#L01)
 
 ## 03 Watch `id="watch"` feature `watch`, wide, page colour
 
-- Title: It notices behaviour, then helps you decide
-- Lead: Names can be faked. Habits are harder. Watch looks at how a device or a keyboard behaves, tells you what changed, and waits for your call.
+- Title: It notices behaviour, then helps you decide [Later](../docs/roadmap/index.html#L02)
+- Lead: Names can be faked. Habits are harder. Watch looks at how a device or a keyboard behaves, tells you what changed, and waits for your call. [Later](../docs/roadmap/index.html#L02)
 - Picture: `desk/3.2-flag-to-decision`
 - The problem: Alerts arrive without a reason, so people learn to close them. A blocked address with no context is how you cut off your own printer.
-- What it does: Four steps: what changed, how sure, what it is part of, decide. It always shows the innocent explanation, and what your action will affect.
-- Under the hood: Sensors run on the stick and send nothing out. Each rule starts by asking only. Every decision is logged with its reason and can be undone.
+- What it does: Four steps show what changed, how certain it is, the context and your choices. [Later](../docs/roadmap/index.html#L02) It shows possible innocent explanations and what each action affects. [Later](../docs/roadmap/index.html#L02)
+- Under the hood: Sensors run on the stick and send nothing out. Each rule starts by asking only. [Later](../docs/roadmap/index.html#L02) Every decision is logged with its reason and can be undone. [Later](../docs/roadmap/index.html#L02)
 
 ## 04 Shortcut `id="shortcut"` feature `shortcut`, white, side, picture right `desk/2.3-cheat-sheet`
 
@@ -70,22 +70,22 @@ Two layouts. **Wide**: picture across the full 1200, then three columns of text.
 ## 05 Slate, SayDraft, Capture `id="reports"` feature `reports`, page colour, two side rows
 
 - Title: The report is half written before you start it
-- Lead: Commands, results, screenshots and spoken notes land in one Markdown sheet as you work, with the time on each.
+- Lead: Commands, results, screenshots and spoken notes land in one Markdown sheet as you work, with the time on each. [Later](../docs/roadmap/index.html#L06)
 - Row 1, picture left `desk/2.4-slate-saydraft`
   - The problem: Good testers lose marks and clients on paperwork. Evidence sits in four apps and nobody wrote down when.
-  - What it does: Run a block inside your notes. Hold a key and talk, or talk into your phone, in Bangla or English. Send it as a PDF when you are done.
+  - What it does: Run a block inside your notes. [Later](../docs/roadmap/index.html#L06) Hold a key and talk, or talk into your phone, in Bangla or English. Send it as a PDF when you are done.
   - Under the hood: Plain Markdown files on your stick. Speech is turned into text on the device, not in a cloud.
 - Row 2, picture right `desk/4.2-capture`
-  - Screenshots that keep secrets: Addresses, hardware IDs and machine names are found and covered before you save. You check the result before it leaves.
-  - Record the screen too: The same bar records video, shows the keys you press and reads text out of an image.
-  - Solid blocks, never blur: Blurred text can sometimes be recovered. Covered text can't.
+  - Screenshots that keep secrets [Later](../docs/roadmap/index.html#L07): Addresses, hardware IDs and machine names are found and covered before you save. [Later](../docs/roadmap/index.html#L07) You check the result before it leaves.
+  - Record the screen too: The same bar records video and reads text from images. It also shows the keys you press. [Later](../docs/roadmap/index.html#L07)
+  - Solid blocks, never blur [Later](../docs/roadmap/index.html#L07): Blurred text can sometimes be recovered. Covered text can't.
 
 ## 06 Ingle `id="ingle"` feature `ingle`, white, side, picture left `desk/2.5-ingle`
 
 - Title: Every client gets / a workspace of its own
 - Lead: Chat, mail and any web app in one window, sorted by client. Each app keeps its own sign-in, so accounts never mix.
 - The problem: Two clients, the same chat app, one browser. Sooner or later a message goes to the wrong one.
-- What it does: Ctrl Alt 1 to 9 switches client. It goes quiet while you share your screen. When the job ends, one button signs out and erases it.
+- What it does: Ctrl Alt 1 to 9 switches client. You can silence a workspace or clear an app’s sign-in data. Ingle goes quiet while you share your screen. [Later](../docs/roadmap/index.html#ingle) When the job ends, one button signs out and erases the workspace. [Later](../docs/roadmap/index.html#ingle)
 - Under the hood: Open source, written in Rust. Sign-ins travel on the locked stick, so you stay signed in on the next computer. Take calls in the browser for now.
 
 ## 07 Phone `id="phone"` feature `phone`, dark, five phones in a row, then three columns
@@ -94,7 +94,7 @@ Two layouts. **Wide**: picture across the full 1200, then three columns of text.
 - Lead: Pair once, over Bluetooth or Wi-Fi. Swipe, speak or type phonetic Bangla on the keyboard you already like, and finished words appear on the desk.
 - Pictures, 216 wide, 30 apart, corner 18: `phone/8.1-trackpad`, `8.2-type`, `8.4-arrivals`, `8.6-no-monitor`, `8.9-pinch-zoom`. On small screens the row scrolls sideways inside itself
 - The problem: A plain Bluetooth keyboard sends key presses, not words. Swipe typing and Bangla never survive the trip.
-- What it does: Trackpad gestures, finished text in any language, a microphone for SayDraft. No monitor? The phone shows the desk, and you pinch to zoom.
+- What it does: Trackpad gestures, finished text in any language, a microphone for SayDraft. No monitor? The phone shows the desk, and you pinch to zoom. [Later](../docs/roadmap/index.html#L03)
 - Under the hood: One pairing sets up both links, and if one drops the other carries on. Wi-Fi is the faster, so files and the picture prefer it. Both are encrypted.
 
 ## 08 Connections `id="connections"` feature `connections`, page colour, side, picture right `desk/4.4-connections`

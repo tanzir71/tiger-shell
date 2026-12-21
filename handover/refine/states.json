@@ -15646,10 +15646,10 @@
    "have": "Signed recipes with undo, Watch by behaviour, the phone as a screen, a notebook that fills itself and hidden secrets read as if they exist",
    "where": "docs/index.html, site.js, landing.css",
    "prove": "each sentence on the list below has the mark",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-21T03:23Z"
   },
   {
    "id": "F50",
@@ -15660,10 +15660,10 @@
    "have": "It offers an APK that Android refuses to install",
    "where": "docs/assets/js (download), docs/data/android-release.json field signed",
    "prove": "with signed false there is no Download button",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-21T03:23Z"
   },
   {
    "id": "F51",
@@ -15674,10 +15674,10 @@
    "have": "The site says 600+, the Toolbox 396",
    "where": "docs/index.html, docs/toolbox, Toolbox.qml",
    "prove": "the sentence names what is counted",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-21T03:23Z"
   },
   {
    "id": "F52",

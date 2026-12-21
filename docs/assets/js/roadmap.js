@@ -99,6 +99,10 @@ function contents(tracks) {
   function follow() {
     const id = location.hash.slice(1);
     expand.get(id)?.();
+    // The browser can resolve :target before the roadmap data arrives.
+    for (const card of document.querySelectorAll("#later article")) {
+      card.classList.toggle("linked", card.id === id);
+    }
     if (id) $(id)?.scrollIntoView({ behavior: "instant" });
     mark();
   }
@@ -112,7 +116,11 @@ try {
   $("progress").replaceChildren(...tracks.map(progress));
   $("miles").replaceChildren(...tracks[0].milestones.map(milestone));
   $("phone-miles").replaceChildren(...tracks[1].milestones.map(milestone));
-  $("later-cards").replaceChildren(...tracks.flatMap((t) => t.later).map((l) => el("article", "card", el("h3", "", l.title), el("p", "", l.why))));
+  $("later-cards").replaceChildren(...tracks.flatMap((t) => t.later).map((l) => {
+    const card = el("article", "card", el("h3", "", l.title), el("p", "", l.why));
+    card.id = l.id;
+    return card;
+  }));
   const log = tracks.flatMap((t) => t.log.map((l) => ({ ...l, repo: t.repo }))).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 12);
   // Progress notes are written for the next builder, so visitors see the item's name instead.
   const titles = new Map(tracks.flatMap(itemsOf).map((i) => [i.id, i.title]));

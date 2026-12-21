@@ -20,6 +20,14 @@ const place = () => { const li = nav?.querySelector(".only-small"); if (li) li.h
 small.addEventListener("change", place);
 place();
 
+// The offline Toolbox indexes one row per catalogue entry, across all jobs.
+const count = document.querySelector("[data-tool-count]");
+if (count) {
+  getData("tools").then(({ tools }) => {
+    count.textContent = tools.length;
+  }).catch(() => {}); // Keep the checked HTML count when offline.
+}
+
 // <span data-feature="xray"></span> becomes a chip, plus "part later" when some of it waits.
 const spots = [...document.querySelectorAll("[data-feature]")];
 const release = [...document.querySelectorAll("[data-release]")];

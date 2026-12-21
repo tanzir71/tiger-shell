@@ -32,7 +32,11 @@ function desk(release) {
 
 function phone(release) {
   $("#apk .mono").textContent = release.size;
-  if (!release.available) return;
+  if (release.signed !== true) return;
+  if (!release.available) {
+    $("#apk .chip").textContent = "Planned";
+    return;
+  }
   $("#files").textContent = "Downloads";
   $("#apk .file").replaceChildren(link("Download the APK", release.url));
 }

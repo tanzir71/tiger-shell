@@ -210,7 +210,7 @@ The less common moments, and the last look at all of them.
 | M12-14 The start menu, starting and leaving | Built | More opens without an error, the stick counts down unlock tries and shutdown checks for writes before showing when to unplug |
 | M12-15 Signing in and the lock screen | Built | Sign-in and locking share a quieter clock and keyboard warnings, with only counts for notices on the lock screen |
 | M12-16 The service and its notices | Built | Only the window host receives desk notices, and only it or Plasma can answer their buttons |
-| M12-17 The website says what waits | Planned |  |
+| M12-17 The website says what waits | Building now |  |
 | M12-18 Small screens, and the last look | Planned |  |
 | M12-19 The Shelf | Planned |  |
 

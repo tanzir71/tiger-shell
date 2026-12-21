@@ -6,6 +6,9 @@
 .mile .more { min-height: 40px; margin-block: 6px -8px; }
 .mile > header > .mono { flex-shrink: 0; }
 .now dt { flex-shrink: 0; }
+#ingle { margin-top: 16px; }
+#later article { scroll-margin-top: 80px; }
+#later article.linked { background: var(--sunk); }
 @media (max-width: 760px) {
   .headline h1 br, .legend .chip { display: none; }
   .headline { gap: 24px; }

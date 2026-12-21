@@ -16,6 +16,8 @@ picture { display: block; min-width: 0; }
 .case .head > p { flex: 0 0 450px; max-width: 450px; }
 .case .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .case .three { margin-top: 48px; }
+.later { display: inline-block; vertical-align: middle; color: var(--accent); font: var(--label); letter-spacing: normal; text-decoration: underline; text-underline-offset: 3px; }
+.dark .later { color: var(--accent-light); }
 .side { display: grid; grid-template-columns: minmax(0, 776fr) minmax(300px, 380fr); gap: 44px; align-items: center; }
 .side + .side { margin-top: 52px; }
 .side.right { grid-template-columns: minmax(300px, 380fr) minmax(0, 776fr); }

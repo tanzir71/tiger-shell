@@ -1,6 +1,7 @@
 .head > p { width: 420px; max-width: 100%; }
 .row { padding: 18px 20px; }
 .row .mono { width: 140px; }
+#apk .chip { white-space: normal; }
 .file { display: flex; gap: 12px; align-items: center; justify-content: end; min-width: 120px; }
 #fingerprint { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; margin-top: 24px; }
 #fingerprint h3 { grid-column: 1 / -1; }
