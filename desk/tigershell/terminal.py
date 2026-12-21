@@ -127,9 +127,14 @@ def _deliver(line: str, front_pid: int, complete: str = "", recipe: bool = False
         raise ControlError("Supply one line without control characters or line breaks.")
     if len(line) > LONGEST:
         raise ControlError(f"Supply one line of at most {LONGEST} characters.")
-    if complete and (not re.fullmatch(r"[a-z][a-z0-9.+-]{0,63}", complete)
-                     or line.partition(" ")[0] != complete or front_pid <= 0):
-        raise ControlError("Choose an example for the command in front.")
+    if complete:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9._+-]{0,63}", complete) or front_pid <= 0:
+            raise ControlError("Choose an example for the command in front.")
+        if line.partition(" ")[0] != complete:
+            # A package name can expand only to its own reviewed Tiger Shell example.
+            from .areas.cheats import _tool_lines
+            if line != _tool_lines().get(complete, {}).get("first"):
+                raise ControlError("Choose an example for the command in front.")
     if not hasattr(os, "pidfd_open") or not hasattr(signal, "pidfd_send_signal"):
         raise ControlError("This needs a Linux desktop with a running zsh prompt.", 4)
     import fcntl

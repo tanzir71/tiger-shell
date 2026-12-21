@@ -1182,7 +1182,7 @@
      "summary": "Type any command and see examples for it, offline.",
      "effort": "M",
      "feature": [],
-     "status": "blocked",
+     "status": "doing",
      "note": "The full sheet, personal lines, command completion, 70 selected pages and reviewed file examples are in place. F32 and F33 still lack the requested offensive-tool examples and scanner-specific proof. Verified the local manual through ls in offline Plasma. Do not count this as full coverage.",
      "started": "2026-12-20T17:52Z",
      "finished": "",

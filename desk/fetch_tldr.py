@@ -18,6 +18,9 @@ def stage(destination):
     if sha256(payload).hexdigest() != DIGEST:
         sys.exit("The tldr-pages archive differs from the pinned source. No pages installed.")
     names = (Path(__file__).parent / "registry/tldr.txt").read_text(encoding="utf-8").split()
+    if len(names) != len(set(names)) or not all(n and n[0].isalnum() and
+            all(c.isalnum() or c in ".+_-" for c in n) for n in names):
+        sys.exit("Check for duplicate or invalid command names in tldr.txt.")
     prefix = f"tldr-{REVISION}/"
     pages = {}
     with ZipFile(BytesIO(payload)) as archive:

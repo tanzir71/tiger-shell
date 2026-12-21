@@ -1,0 +1,51 @@
+.TH DESK-REVIEW 1 "Tiger Shell" "Tiger Shell" "User Commands"
+.SH NAME
+desk-review \- summarize local evidence or a built-in example
+.SH SYNOPSIS
+.B desk review
+.I topic
+.RB { \-\-example " | " path }
+.RB [ \-\-json ]
+.SH DESCRIPTION
+Shortcut shows the topic beside each tool name. A local review runs inside
+Tiger Shell, even when the named package is absent. The review neither
+contacts a site nor launches that package.
+.PP
+Start with the example. Its output names the expected input and explains
+what the result cannot tell you. Choose a file or project you may read in
+Toolbox to replace the example with its quoted path.
+.SH INPUTS
+.TP
+.B CSV exports
+Keep the header. Use the column and labels printed by the example.
+Values are grouped without regard to case. Other values appear together
+as unclassified. Other columns do not appear in the summary.
+.TP
+.B Website projects
+Choose a local directory containing saved pages. A missing link means
+that the review did not see one in those files. Check generated menus
+before drawing a conclusion.
+.TP
+.B Captures
+Use a classic pcap file. The summary counts saved records and byte lengths.
+It does not print packet contents.
+.TP
+.B Settings and forms
+Choose a local text file containing the configuration or a saved form.
+.PP
+Each input file may be up to 2 MB. Links to files are not followed.
+.SH EXAMPLES
+.EX
+desk review device\-inventory \-\-example
+desk review page\-links './site copy'
+desk review capture\-summary \-\-example \-\-json
+.EE
+.SH OPTIONS
+.TP
+.B \-\-example
+Use data supplied by Tiger Shell.
+.TP
+.B \-\-json
+Print the topic, summary, input instructions, result lines and limits as JSON.
+.SH EXIT STATUS
+Zero on success. On failure check the topic, the path and the input format.

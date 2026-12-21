@@ -146,7 +146,7 @@ _tiger_receive() {
     hint='  Enter runs it'
   elif [[ $request == "$_tiger_id:"* ]]; then
     expected=${request#*:}
-    [[ -n $expected && $expected != *[^a-z0-9.+-]* ]] || return 0
+    [[ -n $expected && $expected != *[^a-z0-9._+-]* ]] || return 0
   elif [[ $request != "$_tiger_id" ]]; then
     return 0
   fi

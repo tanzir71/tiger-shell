@@ -4788,10 +4788,10 @@
    "title": "Terminal, with a command typed",
    "sheet": "Shortcut, the full sheet: Keys and commands",
    "note": "It follows the word at the prompt. 6 tiles, 155 wide, 8 apart. The sheet is as tall as what is in it: never half empty.",
-   "status": "skip",
-   "said": "Compared all six tiles, five rows and footer at 1000 by 378 using Git. The pictured offensive examples are outside this pass.",
+   "status": "built",
+   "said": "",
    "by": "codex",
-   "at": "2026-12-20T18:07Z",
+   "at": "2026-12-21T14:06Z",
    "compared": "2026-12-20T18:06Z",
    "points": [
     19,
@@ -4904,10 +4904,10 @@
    "title": "An unknown command",
    "sheet": "Shortcut, the full sheet: When there is nothing for this app",
    "note": "",
-   "status": "skip",
-   "said": "Compared the same empty-state size and suggestion button. The brief requires hiding unknown text. The button opens the suggested local manual, and the requested offensive examples are absent.",
+   "status": "built",
+   "said": "",
    "by": "codex",
-   "at": "2026-12-20T18:07Z",
+   "at": "2026-12-21T14:06Z",
    "compared": "2026-12-20T18:06Z",
    "points": [
     2,
@@ -5078,10 +5078,10 @@
    "title": "Padma",
    "sheet": "Shortcut, the full sheet: The handle, and Padma",
    "note": "",
-   "status": "skip",
-   "said": "Compared Padma with Git. Same two rows, selected second line, six tiles, pale fills and header. Pictured offensive examples excluded.",
+   "status": "built",
+   "said": "",
    "by": "codex",
-   "at": "2026-12-20T18:07Z",
+   "at": "2026-12-21T14:06Z",
    "compared": "2026-12-20T18:06Z",
    "points": [
     19,
@@ -17044,10 +17044,10 @@
    "have": "It knows 63 basic commands (ls, cat, date). It stays empty for every security tool",
    "where": "desk/registry/tldr.txt, desk/fetch_tldr.py, areas/cheats.py _supported",
    "prove": "nmap, ffuf, hydra, tcpdump and git show examples offline",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-21T14:06Z"
   },
   {
    "id": "F33",
@@ -17058,10 +17058,10 @@
    "have": "Works only for the same 63",
    "where": "areas/cheats.py act manual",
    "prove": "man nmap opens from the sheet",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-21T14:06Z"
   },
   {
    "id": "F34",

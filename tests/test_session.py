@@ -540,6 +540,48 @@ def test_sheet_known_words_and_manual(monkeypatch, tmp_path):
     assert not cheats._typed()
 
 
+def test_review_sheet(tmp_path, monkeypatch):
+    from tigershell.areas import cheats, tools
+    monkeypatch.setattr(cheats, "_supported", lambda: set())
+    monkeypatch.setattr(cheats, "_manuals", lambda: set())
+    monkeypatch.setattr(cheats, "_host", SimpleNamespace(bus=None))
+    monkeypatch.setattr(cheats, "require_unlocked", AsyncMock())
+    monkeypatch.setattr(cheats, "run", lambda *args, **kwargs: pytest.fail("Offline review called a process"))
+    monkeypatch.setattr(cheats, "_selection", lambda: ("konsole", "nmap", 17, False, ""))
+    launch = Mock(return_value=SimpleNamespace(ok=True))
+    monkeypatch.setattr(cheats, "launch", launch)
+    cheats._page.cache_clear()
+    try:
+        for word, tool in tools.catalogue()[0].items():
+            if tool["first"]:
+                assert cheats._match(word)[0] == word
+                assert cheats._page(word)[0]["line"] == tool["first"]
+        for word in ("nmap", "ffuf", "hydra", "tcpdump"):
+            assert cheats._page(word)[0]["line"].startswith("desk review ")
+        assert cheats._page("git")[0]["line"] == "git status"
+        assert cheats._page("ewfinfo")[0]["parts"]
+        assert asyncio.run(cheats.act("manual", {"word": "nmap"}))["ok"]
+        launch.assert_called_once_with(["konsole", "--new-tab", "-e", "man", "-l", str(cheats._REVIEW_MANUAL)])
+    finally:
+        cheats._page.cache_clear()
+
+
+def test_installed_page_index(tmp_path, monkeypatch):
+    from tigershell.areas import cheats
+    monkeypatch.setattr(cheats, "_CACHE", tmp_path)
+    files = tmp_path / "tldr-pages/pages.en/linux"
+    files.mkdir(parents=True)
+    (files / "localviewer.md").touch()
+    (files / "ignore.md").symlink_to(files / "localviewer.md")
+    cheats._supported.cache_clear()
+    try:
+        assert cheats._supported() == {"localviewer"}
+        page = "- Write a report:\n`localviewer -o {{FILE}}`\n- Chain:\n`localviewer | cat`"
+        assert cheats._examples("localviewer", page) == [{"line": "localviewer -o FILE", "title": "Write a report"}]
+    finally:
+        cheats._supported.cache_clear()
+
+
 def test_personal_sheet_private_lines(monkeypatch, tmp_path):
     from tigershell.areas import cheats
 
@@ -798,6 +840,13 @@ def test_editable_prompt(tmp_path, monkeypatch):
         assert terminal.put("git --help", os.getpid(), complete="git")["ok"]
         os.write(fd, b"\x07")
         read_until(fd, b"BUFFER=[git --help]")
+        os.write(fd, b"ffuf\x14")
+        read_until(fd, b"WORD=[ffuf]")
+        with pytest.raises(ControlError, match="command in front"):
+            terminal.put("desk review other --example", os.getpid(), complete="ffuf")
+        assert terminal.put("desk review page-links --example", os.getpid(), complete="ffuf")["ok"]
+        os.write(fd, b"\x07")
+        read_until(fd, b"BUFFER=[desk review page-links --example]")
         assert terminal.put("pwd", os.getpid(), recipe=True)["ok"]
         read_until(fd, b"Enter runs it")
         os.write(fd, b"\x02\x07")  # Move left. The hint goes away without changing the line.

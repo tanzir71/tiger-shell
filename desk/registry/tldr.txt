@@ -5,3 +5,14 @@ findmnt lsusb lspci rfkill which whereis whatis man help
 echo printf seq factor fmt fold nl column paste tac rev
 sha256sum sha512sum b2sum exiftool mediainfo ffprobe
 git tar gzip zip unzip touch mkdir
+base32 base64 basenc cksum expand unexpand numfmt join tsort shuf split
+csplit pathchk nproc logname groups locale localectl timedatectl tty stty
+lsattr lslocks lsns lsof find fd rg bat eza fzf zoxide ripgrep namei
+filefrag blkid lsipc lslogins uuidgen bzgrep bzip2 awk jq sed dos2unix
+unix2dos zcat zgrep zless zstd xz xzcat unxz gunzip 7z zipinfo unrar od
+hexdump strings size readelf addr2line nm objdump pdfinfo pdftotext
+pdftoppm identify pandoc iconv groff colrm line pr watch time sleep apropos
+manpath info type clear tput pwdx pstree top htop ps vmstat iostat pidof
+pgrep nano vim emacs micro kate fc-list fc-match python python3 node gcc
+clang make cmake ninja cargo rustc go perl ncal bc units expr true false
+test systemd-analyze journalctl

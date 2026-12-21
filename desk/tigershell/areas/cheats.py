@@ -32,7 +32,7 @@ _ALIASES = {"firefox-esr": "firefox", "burp-startburp": "burpsuite", "burp": "bu
             "chromium-browser": "chromium"}
 _MINE = paths.STATE / "mine.yaml"
 _CACHE = paths.SHARE / "tldr"
-_FALLBACK = {"exifprobe": "exifprobe", "ewfinfo": "ewf-tools", "foremost": "foremost"}
+_REVIEW_MANUAL = paths.REGISTRY / "desk-review.1"
 _PASSWORD = re.compile(r"(?:^|\s)--password(?:=|\s+)\S", re.I)
 _host = None
 _lock = asyncio.Lock()
@@ -60,11 +60,28 @@ def _keys(app):
 @lru_cache(maxsize=1)
 def _supported():
     pages = _CACHE / "tldr-pages/pages.en"
-    selected = set((paths.REGISTRY / "tldr.txt").read_text(encoding="utf-8").split())
-    if not pages.is_dir():
-        return frozenset(selected)  # Report a missing cache on a development desk.
     return frozenset(p.stem for system in ("linux", "common")
-                     for p in (pages / system).glob("*.md") if p.stem in selected)
+                     for p in (pages / system).glob("*.md")
+                     if re.fullmatch(r"[a-z0-9][a-z0-9._+-]{0,63}", p.stem) and p.is_file() and not p.is_symlink())
+
+
+@lru_cache(maxsize=1)
+def _tool_lines():
+    from .tools import catalogue
+    tools, _ = catalogue()
+    entries = {key: row for key, row in tools.items() if row["first"]}
+    for row in list(entries.values()):
+        if not row["review"]:
+            entries.setdefault(row["first"].removeprefix("sudo ").split()[0], row)
+    return entries
+
+
+def _review(word):
+    return bool(word and _tool_lines().get(word, {}).get("review"))
+
+
+def _manual(word):
+    return _REVIEW_MANUAL.is_file() if _review(word) else word in _manuals()
 
 
 @lru_cache(maxsize=1)
@@ -87,13 +104,14 @@ def _typed():
     except (FileNotFoundError, UnicodeError):
         return ""
     # Unrecognized text stays out of the UI, process arguments and logs.
-    return value if re.fullmatch(r"[a-z][a-z0-9.+-]*", value) else ""
+    return value if re.fullmatch(r"[a-z0-9][a-z0-9._+-]*", value) else ""
 
 
 def _match(value):
-    if not value or value in _supported() or value in _FALLBACK or value in _manuals():
+    if not value or value == "git" or value in _supported() or value in _tool_lines() or value in _manuals():
         return value, False, ""
-    guesses = get_close_matches(value, sorted(_supported()), n=1, cutoff=.65) if len(value) >= 2 else []
+    choices = _supported() | _tool_lines().keys() | {"git"}
+    guesses = get_close_matches(value, sorted(choices), n=1, cutoff=.65) if len(value) >= 2 else []
     return "", True, guesses[0] if guesses else ""
 
 
@@ -321,7 +339,7 @@ def _examples(word, source):
             line = re.sub(r"\{\{([^{}]+)\}\}", lambda m: m[1].split("|")[0], text[1:-1])
             # Only a single invocation of the requested program. Keep paths editable.
             if (line.split()[:1] == [word] and _valid(line, 240) and _valid(title, 240)
-                    and not re.search(r"[;&|<>`$\\{}]|(?:^|\s)(?:-o|--output)(?:\s|=)", line)
+                    and not re.search(r"[;&|<>`$\\{}]", line)
                     and (word != "rfkill" or line in ("rfkill", "rfkill list"))
                     and (word != "hostname" or len(line.split()) == 1 or line.split()[1].startswith("-"))
                     and (word != "date" or not re.search(r"(?:^|\s)(?:-s|--set|\d{6})", line))):
@@ -330,22 +348,27 @@ def _examples(word, source):
     return rows
 
 
+def _fallback(word):
+    tool = _tool_lines().get(word)
+    if tool:
+        title = "Local review · " + tool["parts"][2][1] if tool["review"] else tool["does"]
+        return [{"line": tool["first"], "title": title, "parts": tool["parts"]}]
+    if word == "git":
+        return [{"line": "git status", "title": "Show changes in the current repository."},
+                {"line": "git diff", "title": "Read unstaged changes."}]
+    return []
+
+
 @lru_cache(maxsize=64)
 def _page(word):
-    if word in _FALLBACK and word not in _supported():
-        from .tools import catalogue
-        tool = catalogue()[0].get(_FALLBACK[word])
-        if tool and tool["first"].partition(" ")[0] == word:
-            return [{"line": tool["first"], "title": tool["does"], "parts": tool["parts"]}]
-        return []
-    if word not in _supported():
-        return []
+    if _review(word) or word not in _supported():
+        return _fallback(word)
     result = run(["tldr", "--raw", "--no-auto-update", "--language", "en", word],
                  env={"TEALDEER_CACHE_DIR": str(_CACHE), "TEALDEER_CONFIG_DIR": str(_CACHE),
                       "TEALDEER_CUSTOM_PAGES_DIR": str(_CACHE / "custom")}, timeout=3)
-    if not result.ok:
+    if not result.ok and not _fallback(word):
         raise ControlError("Could not open the offline examples. Check tealdeer and the installed pages.", 4)
-    return _examples(word, result.output)
+    return (_examples(word, result.output) if result.ok else []) or _fallback(word)
 
 
 async def state():
@@ -365,7 +388,7 @@ async def state():
                 message = str(error)
         return {"app": app, "name": _names(data).get(app, app), "word": word, "target": pid,
                 "unknownCommand": missing, "suggestion": guess,
-                "manual": bool((word or guess) and (word or guess) in _manuals()),
+                "known": bool(word), "review": _review(word or guess), "manual": _manual(word or guess),
                 "enabled": data.get(app, {}).get("enabled", True),
                 "className": window.get("resourceClass", "").casefold().removesuffix(".desktop"),
                 "keys": _rows(app, data), "examples": rows, "message": message,
@@ -454,14 +477,18 @@ async def act(action, args):
         app, word, pid, missing, guess = await asyncio.to_thread(_selection)
         if action == "manual":
             name = word or guess
-            if not name or name != args.get("word") or name not in _manuals():
+            if not name or name != args.get("word") or not _manual(name):
                 raise ControlError("Type a command with a local manual in Terminal first.")
-            check = await asyncio.to_thread(run, ["man", "-w", "--", name], timeout=3)
-            if not check.ok or not check.output.strip():
-                raise ControlError("There is no local manual for that command.")
+            if _review(name):
+                page = ["-l", str(_REVIEW_MANUAL)]
+            else:
+                check = await asyncio.to_thread(run, ["man", "-w", "--", name], timeout=3)
+                if not check.ok or not check.output.strip():
+                    raise ControlError("There is no local manual for that command.")
+                page = ["--", name]
             if (app, word, pid, missing, guess) != _selection():
                 raise ControlError("The command changed. Reopen Shortcut.")
-            result = await asyncio.to_thread(launch, ["konsole", "--new-tab", "-e", "man", "--", name])
+            result = await asyncio.to_thread(launch, ["konsole", "--new-tab", "-e", "man", *page])
             if not result.ok:
                 raise ControlError(result.message, 4)
             return {"ok": True, "message": "Opened"}

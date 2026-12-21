@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**646 of 649 finished.** 3 to do, 0 built, not checked, 565 checked, 81 left out.
+**643 of 649 finished.** 1 to do, 5 built, not checked, 565 checked, 78 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-16 Admin prompts that name their job | 7 of 7 | - | - |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
-| M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
+| M11-03 The full sheet, with every command | 9 of 14 | R9.1, R9.5, R9.11, F32, F33 | - |
 | M11-04 The launcher | 15 of 16 | - | F36 |
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
@@ -86,9 +86,6 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R6.12 Padma**: Compared the Padma six-result layout using an offline file check. The network mapping action is excluded here too.
 - **R7.13 One step open**: Live Toolbox showed the three help levels, a specific correction and disabled Put. Defensive examples, button placement and follow-up text differ from the drawing.
 - **R8.6 Yours, and ready**: The marked network view was exercised with local traffic, but the depicted network mapping recipe is still unavailable under M10-12. Not claiming that command as verified.
-- **R9.1 Terminal, with a command typed**: Compared all six tiles, five rows and footer at 1000 by 378 using Git. The pictured offensive examples are outside this pass.
-- **R9.5 An unknown command**: Compared the same empty-state size and suggestion button. The brief requires hiding unknown text. The button opens the suggested local manual, and the requested offensive examples are absent.
-- **R9.11 Padma**: Compared Padma with Git. Same two rows, selected second line, six tiles, pale fills and header. Pictured offensive examples excluded.
 - **R10.1 Photos**: Native 185 by 104 gallery, 8 gaps and two selections compared. Completed rows include size and Show per the transfer brief. Only incoming copies expose byte progress and Stop. KDE Connect share reports aggregate outgoing counts.
 - **R10.3 Messages**: Tested simulated SMS conversations and the real history reader against a simulated bus. M12-02 explicitly makes phone contents read-only, so reply stays on the handset despite the Send field in the drawing.
 - **R10.4 Notices**: Same three notices with titles, app names and text in the native desktop. Followed the read-only brief over Reply and Dismiss. KDE Connect notification.h gives no posting time.

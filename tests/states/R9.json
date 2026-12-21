@@ -15,34 +15,37 @@
     "from": "desk",
     "change": {
      "app": "konsole",
-     "word": "git",
+     "word": "nmap",
      "manual": true,
      "examples": [
       {
-       "line": "git subcommand",
-       "title": "Execute a Git subcommand"
-      },
-      {
-       "line": "git -C path/to/repo subcommand",
-       "title": "Execute a Git subcommand on a custom repository root path"
-      },
-      {
-       "line": "git --help",
-       "title": "Display help"
-      },
-      {
-       "line": "git help subcommand",
-       "title": "Display help for a specific subcommand"
-      },
-      {
-       "line": "git --version",
-       "title": "Display version"
+       "line": "desk review device-inventory --example",
+       "title": "Local review · Count device types in an existing inventory without contacting them.",
+       "parts": [
+        [
+         "desk",
+         "Tiger Shell reads local evidence without starting the package."
+        ],
+        [
+         "review",
+         "Summarize a local input without changing it."
+        ],
+        [
+         "device-inventory",
+         "Count device types in an existing inventory without contacting them."
+        ],
+        [
+         "--example",
+         "Use sample rows or replace this flag with a CSV file. Column device_type counts computer, printer, other."
+        ]
+       ]
       }
-     ]
+     ],
+     "review": true
     }
    }
   },
-  "open": "cheats.current = 1"
+  "open": "cheats.current = 0"
  },
  "R9.2": {
   "answers": {
@@ -139,21 +142,36 @@
     "from": "desk",
     "change": {
      "app": "konsole",
-     "word": "git",
+     "word": "tcpdump",
      "manual": true,
      "examples": [
       {
-       "line": "git help subcommand",
-       "title": "Display help for a specific subcommand"
-      },
-      {
-       "line": "git --version",
-       "title": "Display version"
+       "line": "desk review capture-summary --example",
+       "title": "Local review · Count packet records and bytes in a saved classic pcap file.",
+       "parts": [
+        [
+         "desk",
+         "Tiger Shell reads local evidence without starting the package."
+        ],
+        [
+         "review",
+         "Summarize a local input without changing it."
+        ],
+        [
+         "capture-summary",
+         "Count packet records and bytes in a saved classic pcap file."
+        ],
+        [
+         "--example",
+         "Use the sample or replace this flag with the path to a classic pcap file."
+        ]
+       ]
       }
-     ]
+     ],
+     "review": true
     }
    }
   },
-  "open": "cheats.current = 1"
+  "open": "cheats.current = 0"
  }
 }

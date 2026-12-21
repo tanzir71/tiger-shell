@@ -221,7 +221,7 @@ Kit.Panel {
                 onClicked: root.section(true)
             }
             Kit.Button {
-                text: "Full manual"; kind: "tab"
+                text: root.sheet.review ? "Review manual" : "Full manual"; kind: "tab"
                 enabled: !!root.sheet.manual
                 onClicked: root.manual()
             }
@@ -310,7 +310,7 @@ Kit.Panel {
                         Kit.Button {
                             kind: "primary"
                             text: root.mine ? "Add a line" : root.commandMissing && root.sheet.manual ?
-                                  "Open the " + root.manualName + " manual" : "Add my own line"
+                                  (root.sheet.review ? "Open the review manual" : "Open the " + root.manualName + " manual") : "Add my own line"
                             onClicked: {
                                 if (root.mine) root.beginEdit()
                                 else if (root.commandMissing && root.sheet.manual) root.manual()
