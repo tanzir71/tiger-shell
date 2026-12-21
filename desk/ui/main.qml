@@ -30,6 +30,7 @@ QtObject {
     }
     readonly property ShortcutSettings shortcutSettings: ShortcutSettings {}
     readonly property Phone phone: Phone {}
+    readonly property PhoneView phoneView: PhoneView {}
     readonly property var arrivals: phone.arrivals
     readonly property Watch watch: Watch {}
     readonly property Stick stick: Stick { onSendFiles: host.phone.chooseFiles() }

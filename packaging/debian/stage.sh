@@ -44,7 +44,7 @@ install -Dm0644 docs/assets/brand/tiger-shell-128.png "$look/usr/share/plymouth/
 cd desk
 for folder in tigershell ui; do tree "$folder" "$core$lib/$folder"; done
 for folder in plasma registry shell; do tree "$folder" "$core$share/$folder"; done
-for file in arrivals commands devices phone; do
+for file in arrivals commands devices phone phoneextras _phone_view; do
     install -d "$phone$lib/tigershell/areas"
     mv "$core$lib/tigershell/areas/$file.py" "$phone$lib/tigershell/areas/"
 done

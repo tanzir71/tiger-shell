@@ -16,6 +16,7 @@ RowLayout {
     property string adapter: ""
     property string vpn: ""
     property string phone: ""
+    property var phoneView: ({})
     property string practice: ""
     readonly property bool recording: elapsed >= 0
     readonly property bool quiet: Notices.Server.inhibited || quietSettings.notificationsInhibitedUntil > Date.now()
@@ -24,6 +25,7 @@ RowLayout {
     spacing: 0
 
     function refresh(area) {
+        if (area === "phoneextras") bridge.state(area, d => strip.phoneView = d.view || ({}))
         if (area === "practice") bridge.state("practice", d => {
             strip.practice = (d.sites || []).filter(site => site.ready).map(site => site.name).join(", ")
         })
@@ -52,6 +54,7 @@ RowLayout {
         refresh("panel")
         refresh("networks")
         refresh("phone")
+        refresh("phoneextras")
     }
     Connections {
         target: strip.bridge
@@ -146,7 +149,7 @@ RowLayout {
     }
     BarIcon {
         desk: strip.bridge
-        visible: strip.recording || screen.runningCount > 0
+        visible: strip.recording || screen.runningCount > (strip.phoneView.id ? 1 : 0)
         glyph: "record"
         ink: desk.palette.stateRecord || desk.warning
         words: desk.ink
@@ -158,6 +161,15 @@ RowLayout {
                 strip.problem = d.ok ? "" : d.message
             })
         }
+    }
+    BarIcon {
+        desk: strip.bridge
+        visible: !!strip.phoneView.id
+        glyph: "record"
+        ink: desk.palette.stateRecord || desk.warning
+        text: "Phone"
+        hint: "Stop showing this screen on " + (strip.phoneView.name || "the phone")
+        onClicked: desk.act("phoneextras", "stop", {id:strip.phoneView.id}, () => strip.refresh("phoneextras"))
     }
     BarIcon {
         desk: strip.bridge

@@ -1,0 +1,157 @@
+{
+ "shared": {
+  "window": "phone",
+  "theme": "monsoon",
+  "text": 100,
+  "size": [
+   1072,
+   620
+  ],
+  "open": "phone.preferences=true",
+  "answers": {
+   "Act phone": {
+    "ok": true
+   },
+   "Act phonefiles": {
+    "ok": true,
+    "items": []
+   },
+   "State panel": {
+    "tiles": [
+     {
+      "key": "wifi",
+      "title": "Wi-Fi",
+      "active": true,
+      "subtitle": "Home 5G",
+      "icon": "wifi-high"
+     },
+     {
+      "key": "bluetooth",
+      "title": "Bluetooth",
+      "active": true,
+      "subtitle": "Tanzir’s phone",
+      "icon": "bluetooth"
+     },
+     {
+      "key": "vpn",
+      "title": "VPN",
+      "active": false,
+      "subtitle": "Off",
+      "icon": "shield-check"
+     },
+     {
+      "key": "sound.mic",
+      "title": "Microphone",
+      "active": true,
+      "subtitle": "On",
+      "icon": "microphone"
+     }
+    ],
+    "controls": {
+     "screen.brightness": {
+      "title": "Brightness",
+      "value": "62",
+      "step": 1
+     },
+     "sound.volume": {
+      "title": "Volume",
+      "value": "41",
+      "step": 1
+     }
+    },
+    "cards": [
+     {
+      "name": "test0",
+      "label": "Built in",
+      "listening": false,
+      "text": "Online"
+     },
+     {
+      "name": "test1",
+      "label": "USB adapter",
+      "listening": false,
+      "text": "Not connected"
+     }
+    ],
+    "stick": {
+     "live": true,
+     "saved": true,
+     "encrypted": true,
+     "mode": "My desk",
+     "label": "My desk",
+     "used": 19,
+     "total": 60,
+     "usage": "19 of 60 GB used"
+    },
+    "canBackup": true,
+    "sliders": [
+     "screen.brightness",
+     "sound.volume"
+    ],
+    "blocked": {}
+   },
+   "State phone": {
+    "desk": "Tanzir’s stick",
+    "manual": "file:///src/docs/manual/connect-your-phone/index.html",
+    "main": "galaxy",
+    "wifi": true,
+    "bluetooth": true,
+    "devices": [
+     {
+      "id": "galaxy",
+      "name": "Tanzir’s phone",
+      "links": [
+       "lan",
+       "bluetooth"
+      ],
+      "reachable": true,
+      "paired": true,
+      "request": "",
+      "code": "",
+      "permissions": {
+       "input": true,
+       "microphone": true,
+       "clipboard": true,
+       "files": true,
+       "notices": true,
+       "commands": true,
+       "ring": true
+      },
+      "main": true,
+      "battery": 82,
+      "type": "phone",
+      "extras": {
+       "folder": true,
+       "view": true,
+       "always": false
+      }
+     }
+    ],
+    "picture": "file:///src/desk/wallpapers/sundar.jpg",
+    "link": true,
+    "pairedOnce": true,
+    "start": true,
+    "savedName": "Tanzir’s phone"
+   },
+   "State arrivals": {
+    "items": [],
+    "rules": [],
+    "kinds": []
+   },
+   "State networks": {},
+   "State phoneextras": {
+    "sharing": true,
+    "view": {}
+   }
+  }
+ },
+ "ExtraSettings.1": {},
+ "ExtraSettings.2": {
+  "theme": "padma",
+  "size": [
+   900,
+   590
+  ],
+  "text": 125
+ }
+}

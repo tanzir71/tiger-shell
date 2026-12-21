@@ -22,7 +22,7 @@ Rectangle {
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
     }
-    // The clock casts a shadow so the wallpaper stays as bright as the original.
+    // Keep the clock readable over the bright part of the wallpaper.
     component ClockText: Caption {
         anchors.horizontalCenter: parent.horizontalCenter
         color: "white"
@@ -51,6 +51,15 @@ Rectangle {
                 source: pane.host.info.picture || ""
                 sourceSize.width: 480
                 fillMode: Image.PreserveAspectCrop
+            }
+            Rectangle {
+                width: parent.width
+                height: parent.height * .55
+                gradient: Gradient {
+                    GradientStop { position: 0; color: "#44000000" }
+                    GradientStop { position: .62; color: "#44000000" }
+                    GradientStop { position: 1; color: "transparent" }
+                }
             }
             Column {
                 id: clock

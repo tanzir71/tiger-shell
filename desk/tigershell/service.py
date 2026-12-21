@@ -28,6 +28,8 @@ _CALLERS = {
 
 
 def _caller(area, action):
+    if (area, action) == ("phoneextras", "stop"):
+        return (_UI, "org.kde.plasmashell"), "Use Stop on the desk."
     if area == "phoneextras" and action != "share":
         return (_UI,), "Use Phone settings on the desk."
     if area == "recipes" and action in ("markSite", "choices", "run", "poll", "stop", "copyResult", "keep"):

@@ -185,6 +185,18 @@ Item {
                         label: "Share a folder"
                         detail: "Shared with phone, in Home. Phones with this switch on can copy its files."
                     }
+                    Setting {
+                        key: "view"; icon: "monitor"; extra: true
+                        label: "Show this desk on the phone"
+                        detail: page.extras.always ? "This phone can see and press everything while the desk is unlocked"
+                                                   : "A picture every second. Asks here first."
+                    }
+                    Setting {
+                        visible: !!page.extras.view
+                        key: "always"; icon: "device-mobile"; extra: true
+                        label: "Always allow this phone"
+                        detail: "Skip the desk question for this pairing. Plasma may still ask."
+                    }
                 }
             }
         }

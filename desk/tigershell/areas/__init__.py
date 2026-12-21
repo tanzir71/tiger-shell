@@ -75,7 +75,7 @@ class Areas:
             if action is not None and name not in ("find", "tools", "recipes", "phonefiles", "speech", "notes", "cover") and (name, action) not in {
                     ("look", "progress"), ("networks", "vpn"), ("panel", "indicators"), ("pairing", "check"), ("xray", "show"), ("cheats", "mine"), ("cheats", "lists"),
                     ("cheats", "apps"), ("cheats", "press"), ("stick", "usage"), ("clips", "search"),
-                    ("clips", "shelf"), ("learn", "sample")}:
+                    ("clips", "shelf"), ("learn", "sample"), ("phoneextras", "visible")}:
                 self.host.Changed(name)
             return value
         except ControlError:

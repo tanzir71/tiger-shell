@@ -227,7 +227,7 @@ Offline investigations, local alarms, notes and screenshot privacy.
 | M13-04 Cover before you share | Built | Review pictures before sending them to your phone and save a covered copy with private details removed. |
 | M13-05 Run here and review the result | Built | Run read-only recipes in Toolbox, watch results arrive and keep a copy in Notes. |
 | M13-06 A folder both can open | Built | Share a folder in Home with selected phones and let large copies wait for Wi-Fi. |
-| M13-07 A slow look at the desk | Planned |  |
+| M13-07 A slow look at the desk | Building now |  |
 
 ### Later, the desk
 

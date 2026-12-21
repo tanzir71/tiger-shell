@@ -1,0 +1,4 @@
+{
+ "PhoneView.active": {"answers": {"State phoneextras": {"view": {"id": "demo", "name": "Tanzir’s phone", "since": "17:44"}}, "Act phoneextras visible": {"ok": true}}},
+ "PhoneView.off": {"answers": {"State phoneextras": {"view": {}}}}
+}

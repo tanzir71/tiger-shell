@@ -6,7 +6,7 @@ Good ideas, designed, and **not to be built yet**. Each is hard to do well, and 
 |---|---|---|---|
 | L01 | Recipes that run, with undo | Undo has to be true. That needs scope checks, real tests and a signed recipe format | M13-05 runs approved read-only cards inside Toolbox. Other cards stay in Terminal. |
 | L02 | Watch, by behaviour | Learning what is normal takes weeks of real data and a way to avoid false alarms | M7-06 covers new devices. M13-02 adds changes to the local gateway, listening TCP ports and USB keyboards. |
-| L03 | The phone as the only screen | Needs a graphics session with no monitor, and a fast picture link. ExtraMonitor's engine is the likely start | Nothing |
+| L03 | The phone as the only screen | Needs a graphics session with no monitor, and a fast picture link. ExtraMonitor's engine is the likely start | M13-07 supplies occasional pictures and clicks from a running, unlocked Plasma session. It requires a selectable screen. The APK is with Gemini Neon. |
 | L04 | Any phone keyboard, live in any app | KDE Connect's newer code has a direct text path. Kali's version does not yet | A2-02: finished text, sent whole |
 | L05 | A start menu that remembers | The menu runs before the disk is unlocked, so it has nowhere safe to write | M8-03: three choices every time |
 | L06 | A notebook that fills itself | Needs to read every command and result without catching passwords | M13-03 keeps a selected result, capture or dictation in a workspace sheet on request. |

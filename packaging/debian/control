@@ -65,7 +65,8 @@ Architecture: all
 Depends: ${misc:Depends}, tiger-shell-core (= ${binary:Version}),
  kdeconnect (= 26.08.3-1+tiger2), kdeconnect-libs (= 26.08.3-1+tiger2),
  qml6-module-org-kde-kdeconnect (= 26.08.3-1+tiger2),
- ieee-data, avahi-daemon, arp-scan, sound-theme-freedesktop
+ ieee-data, avahi-daemon, arp-scan, sound-theme-freedesktop,
+ pipewire, gstreamer1.0-pipewire, gstreamer1.0-tools, gstreamer1.0-plugins-base
 Suggests: clamav, kate, mat2
 Description: Tiger Shell phone link, Arrivals and Watch
  Uses a paired KDE Connect device for sharing and phone controls.

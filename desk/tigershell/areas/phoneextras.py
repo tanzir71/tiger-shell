@@ -7,6 +7,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+import sys
 from time import monotonic, time_ns
 
 from .. import paths, phone_link, settings, shared_folder as folder
@@ -14,6 +15,7 @@ from ..controls import ControlError
 from ..portal import require_unlocked
 from ..stick import format_size
 from . import phone, phonefiles
+from ._phone_view import View
 
 _FILE = paths.CONFIG / "phone-extras.json"
 _LARGE = 10 * 1024 * 1024
@@ -24,6 +26,7 @@ _grants = {}
 _jobs = {}
 _transfers = {}
 _update = asyncio.Lock()
+_view = View(sys.modules[__name__])
 
 
 def bind(host):
@@ -56,7 +59,7 @@ async def choices(peer):
     if prefs:
         with suppress(ControlError):
             if prefs.get("pair") == list(await phonefiles._identity(peer)):
-                return {k: prefs.get(k) is True for k in ("folder",)}
+                return {k: prefs.get(k) is True for k in ("folder", "view", "always")}
     return {}
 
 
@@ -65,16 +68,26 @@ async def _allowed(peer, feature):
         raise ControlError("Check More this phone can do in Phone settings.")
     await require_unlocked(_host.bus)
     await phone.authorized(peer, "files")
+    if feature == "view":
+        await phone.authorized(peer, "input")
 
 
-def revoke(peer=None, forget=False):
+def _clear_folder(peer=None):
     for key, job in list(_jobs.items()):
-        if peer is None or peer == key[0]:
+        if key[1] == "folder" and (peer is None or peer == key[0]):
             job.cancel()
     for table in (_catalogues, _pending, _grants, _transfers):
         for key in list(table):
             if peer is None or key == peer:
                 del table[key]
+
+
+def revoke(peer=None, forget=False):
+    _view.stop(peer)
+    _clear_folder(peer)
+    for key, job in list(_jobs.items()):
+        if key[1] == "view" and (peer is None or peer == key[0]):
+            job.cancel()
     if forget:
         data = _load()
         if data.pop(peer, None):
@@ -82,12 +95,16 @@ def revoke(peer=None, forget=False):
 
 
 async def state():
-    return {"sharing": sharing()}
+    return {"sharing": sharing(), "view": _view.state()}
 
 
 async def act(action, args):
     try:
+        if action in ("stop", "visible"):
+            return {"ok": await _view.local(action, args)}
         await require_unlocked(_host.bus)
+        if await _view.local(action, args):
+            return {"ok": True}
         if action == "notice":
             for key, (notice, item, expiry) in list(_pending.items()):
                 if notice == args.get("id") and expiry > monotonic():
@@ -101,7 +118,7 @@ async def act(action, args):
             return {"ok": True, "message": f"Copied {name} to Shared with phone"}
         peer = args.get("id")
         enabled, feature = args.get("enabled"), args.get("name")
-        if (action != "set" or feature not in ("folder",) or type(enabled) is not bool
+        if (action != "set" or feature not in ("folder", "view", "always") or type(enabled) is not bool
                 or not phone_link.enabled()):
             raise ControlError("Check the phone link and the selected setting.")
         phone._path(peer)
@@ -113,9 +130,19 @@ async def act(action, args):
                 pair = list(await phonefiles._identity(peer))
                 if prefs.get("pair") != pair:
                     prefs = {"pair": pair}
-                await asyncio.to_thread(folder.ensure)
+                if feature == "folder":
+                    await asyncio.to_thread(folder.ensure)
+                else:
+                    await phone.authorized(peer, "input")
+                    if feature == "always" and not prefs.get("view"):
+                        raise ControlError("Turn on Show this desk on the phone first.")
             else:
-                revoke(peer)
+                if feature in ("view", "always"):
+                    _view.stop(peer)
+                    prefs.pop("restore", None)
+                    prefs.pop("always", None)
+                else:
+                    _clear_folder(peer)
             prefs[feature] = enabled
             data[peer] = prefs
             _save(data)
@@ -129,6 +156,8 @@ async def _send(peer, feature, payload):
     if len(body) > 65536:
         raise ValueError("Message is too big.")
     await _allowed(peer, feature)
+    if payload.get("op") == "picture" and (not _view.visible() or payload["session"] != _view.session):
+        return
     await phone.small_message(peer, f"tiger-{feature}-{time_ns() // 1000}.json", body)
 
 
@@ -212,7 +241,7 @@ async def _receive(peer, feature, raw):
             return
         await _allowed(peer, feature)
         try:
-            reply = await _folder(peer, msg)
+            reply = await (_folder(peer, msg) if feature == "folder" else _view.message(peer, msg))
         except (KeyError, ValueError, OSError, OverflowError):
             reply = {"op": "refresh"}
         await _send(peer, feature, {"request": request, **reply})
@@ -221,7 +250,7 @@ async def _receive(peer, feature, raw):
 
 
 def receive(peer, name, raw):
-    match = re.fullmatch(r"tiger-(folder)-[0-9]{1,16}\.json", name)
+    match = re.fullmatch(r"tiger-(folder|view)-[0-9]{1,16}\.json", name)
     if not match:
         return False
     key = peer, match[1]
@@ -233,12 +262,20 @@ def receive(peer, name, raw):
 
 async def watch():
     try:
+        check = 0
         while True:
-            await asyncio.sleep(15)
+            await asyncio.sleep(1)
+            await _view.tick()
+            if monotonic() < check:
+                continue
+            check = monotonic() + 15
             for peer in list(_catalogues):
                 try:
                     await _allowed(peer, "folder")
                 except (ControlError, OSError, TimeoutError):
-                    revoke(peer)
+                    _clear_folder(peer)
     finally:
+        task = _view.task
         revoke()
+        if task:
+            await asyncio.gather(task, return_exceptions=True)
