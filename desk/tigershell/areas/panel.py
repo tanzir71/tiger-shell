@@ -166,9 +166,11 @@ async def act(action, args):
     if action == "indicators" and not args:
         # The bar needs one adapter status, not every slider and switch.
         _, info = await asyncio.to_thread(_read, "wifi.cards")
-        for adapter in cards(info.get("value", "")):
+        adapters = cards(info.get("value", ""))
+        for adapter in adapters:
             if adapter["listening"]:
-                return {"listening": "USB adapter" if adapter["label"] == "USB adapter" else "Wi-Fi card"}
+                return {"listening": "USB adapter" if adapter["label"] == "USB adapter" else "Wi-Fi card",
+                        "onlyCard": adapter["name"] if len(adapters) == 1 else ""}
         return {"listening": ""}
     raise ControlError("Use Set with the control id to make a change.")
 

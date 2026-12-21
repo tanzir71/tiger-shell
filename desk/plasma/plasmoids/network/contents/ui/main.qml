@@ -11,7 +11,10 @@ PlasmoidItem {
     preferredRepresentation: compactRepresentation
     toolTipMainText: "Wi-Fi"
     toolTipSubText: joined?.name || (wifi.powered ? "Not connected" : wifi.available ? "Off" : "No Wi-Fi adapter")
-    Tiger.Desk { id: desk }
+    Tiger.Desk {
+        id: desk
+        onShowWindow: name => { if (name === "connections.wifi") root.expanded = true }
+    }
     WifiSource {
         id: wifi
         bridge: desk

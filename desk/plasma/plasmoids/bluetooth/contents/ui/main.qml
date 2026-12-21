@@ -12,7 +12,14 @@ PlasmoidItem {
     Plasmoid.status: radio.available ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.HiddenStatus
     toolTipMainText: "Bluetooth"
     toolTipSubText: !radio.powered ? "Off" : radio.devices.find(d => d.connected)?.name || "Not connected"
-    Tiger.Desk { id: desk }
+    Tiger.Desk {
+        id: desk
+        onShowWindow: name => {
+            if (name !== "connections.bluetooth" || !radio.available) return
+            root.expanded = true
+            if (!root.selected) root.adding = radio.powered
+        }
+    }
     readonly property var bridge: desk
     Radio {
         id: radio

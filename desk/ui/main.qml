@@ -86,6 +86,7 @@ QtObject {
             else if (name === "phone.send") host.phone.chooseFiles()
             else if (name.startsWith("recipe:")) host.toolbox.openRecipe(name.slice(7))
             else if (name === "phone:pair") host.phone.pair()
+            else if (name.startsWith("connections:")) host.networks.reveal(name.slice(12))
             else if (name === "stick:setup") host.stick.openSetup()
             else if (name.startsWith("arrivals:")) host.arrivals.reveal(name.slice(9))
             else if (name.startsWith("watch:")) host.watch.rename(name.slice(6, 38), name.slice(39))

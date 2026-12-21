@@ -10,9 +10,15 @@ Kit.Panel {
     id: root
     title: "Connections"
     corner: 14
-    width: Math.min(screen.width - 24, 420 * Kit.Theme.scale)
+    width: Math.min(screen.width - 24, 420 * Kit.Theme.scale, 502)
     height: Math.min(screen.height - 100, content.implicitHeight + 28)
     property var dataSet: ({wifi: [], devices: [], vpns: [], errors: []})
+    property var phones: []
+    property string listening: ""
+    readonly property bool temporary: !!dataSet.temporary
+    readonly property bool empty: !dataSet.wifi.length && !dataSet.devices.length && !dataSet.vpns.length && !dataSet.wired
+    readonly property bool noWifi: dataSet.hasWifi === false && !listening
+    readonly property int line: Math.round(44 * Kit.Theme.scale)
     property bool busy: false
     property string message: ""
     property string compare: ""
@@ -20,31 +26,69 @@ Kit.Panel {
     property int revision: 0
     function refresh() {
         const n = ++revision
-        Kit.Theme.call("State", ["networks"], function(result) {
+        Kit.Theme.call("State", ["networks"], result => {
             if (n !== root.revision) return
             if (result.ok === false) root.message = result.message
             else root.dataSet = result
         })
+        Kit.Theme.call("State", ["phone"], result => {
+            if (n === root.revision) root.phones = (result.devices || []).filter(
+                d => d.paired && d.reachable && d.links?.includes("lan"))
+        })
+        Kit.Theme.act("panel", "indicators", {}, result => {
+            if (n === root.revision) root.listening = result.onlyCard || ""
+        })
+    }
+    function reveal(pair) {
+        if (!visible) show()
+        compare = pair
+        refresh()
+        requestActivate()
     }
     function change(action, args) {
         if (busy) return
-        message = action === "connect" ? "Connecting…" : "Saving…"
+        message = action === "connect" ? "Connecting…" : ""
         busy = true
-        Kit.Theme.act("networks", action, args, function(result) {
+        Kit.Theme.act("networks", action, args, result => {
             root.busy = false
-            root.message = result.message
+            root.message = result.ok ? "" : result.message
+            if (result.ok && action === "menu") { root.hide(); return }
             if (result.ok) root.compare = ""
             root.refresh()
         })
     }
+    function describe(row, wireless) {
+        const at = row.since ? " at " + row.since : ""
+        if (row.error) return row.error
+        if (row.unknown) return "Same name, different router"
+        if (wireless) {
+            if (row.active) {
+                const joined = row.automatic ? "Joined by itself" : "Joined"
+                return joined + at + (temporary ? ". Forgotten at shut down." : "")
+            }
+            if (row.otherActive) return "Connected through another profile"
+            if (row.spare) return "Takes over when Wi-Fi drops"
+            if (!row.managed) return "Managed by Plasma"
+            return row.inRange ? "In range" : "Not in range"
+        }
+        if (row.active) {
+            if (row.kind === "Phone" && phones.some(d => d.name === row.name)) return "Near, on Wi-Fi too"
+            return "Connected" + at + (typeof row.charge === "number" ? ", " + row.charge + "%" : "")
+        }
+        if (row.powered === false) return "Bluetooth is off"
+        if (row.auto) return "Needs one press on a new computer"
+        return row.last && row.last !== "No date yet" ? "Last used " + row.last : "Paired"
+    }
     onVisibleChanged: {
         message = compare = open = ""
+        scroll.contentY = 0
         if (visible) refresh()
+        else ++revision
     }
     Qml.Connections {
         target: desk
         function onChanged(area) {
-            if (root.visible && area === "networks") root.refresh()
+            if (root.visible && ["networks", "phone", "panel"].includes(area)) root.refresh()
         }
     }
     component Words: Text {
@@ -54,32 +98,65 @@ Kit.Panel {
         color: Kit.Theme.textPrimary
         wrapMode: Text.Wrap
     }
+    component Caption: Words {
+        color: Kit.Theme.textSecondary
+        font.pixelSize: Kit.Theme.caption
+    }
     component Group: Rectangle {
         id: group
-        property string heading
+        required property string heading
         property string hint: ""
         default property alias items: stack.data
         Layout.fillWidth: true
-        implicitHeight: stack.implicitHeight + 24
-        radius: 10
+        implicitHeight: Math.round(stack.implicitHeight) + 18
+        radius: 12
         color: Kit.Theme.surfaceRaised
         ColumnLayout {
             id: stack
-            width: group.width - 28
-            x: 14
-            y: 12
-            spacing: 4
+            width: group.width - 24
+            x: 12
+            y: 10
+            spacing: 0
             RowLayout {
                 Layout.fillWidth: true
+                Layout.minimumHeight: Kit.Theme.caption + 3
                 Layout.bottomMargin: 4
-                Words {
-                    text: group.heading
-                    color: Kit.Theme.textTertiary
-                    font.pixelSize: Kit.Theme.caption
-                    Layout.fillWidth: true
-                }
-                Words { text: group.hint; color: Kit.Theme.textTertiary; font.pixelSize: Kit.Theme.caption }
+                Caption { text: group.heading; Layout.fillWidth: true }
+                Caption { text: group.hint }
             }
+        }
+    }
+    component LinkRow: C.AbstractButton {
+        id: link
+        required property string glyph
+        property string detail: ""
+        property string menu: ""
+        Layout.fillWidth: true
+        implicitHeight: Math.max(root.line, labels.implicitHeight + 10)
+        enabled: !!menu && !root.busy
+        topPadding: 0
+        bottomPadding: 2
+        Keys.onReturnPressed: click()
+        Accessible.description: detail
+        onClicked: root.change("menu", {name: menu})
+        background: Rectangle {
+            radius: 6
+            color: link.visualFocus || link.hovered ? Kit.Theme.surfaceHover : "transparent"
+        }
+        contentItem: RowLayout {
+            spacing: 12
+            Kit.Icon {
+                name: link.glyph
+                tint: link.glyph === "plus" ? Kit.Theme.textSecondary : Kit.Theme.accentBase
+            }
+            ColumnLayout {
+                id: labels
+                Layout.fillWidth: true
+                spacing: 1
+                Words { text: link.text; font.weight: Font.Medium; Layout.fillWidth: true }
+                Caption { text: link.detail; visible: !!text; Layout.fillWidth: true }
+            }
+            Kit.Icon { name: "caret-right"; edge: 12; visible: !!link.menu; tint: Kit.Theme.textTertiary }
         }
     }
     component Device: ColumnLayout {
@@ -88,59 +165,57 @@ Kit.Panel {
         property bool wireless: false
         readonly property bool warning: wireless && !!modelData.unknown
         readonly property string prompt: modelData.id + "/" + (modelData.unknown || "")
+        readonly property bool comparing: warning && root.compare === prompt
         Layout.fillWidth: true
-        spacing: 4
+        spacing: 0
         RowLayout {
             Layout.fillWidth: true
-            Layout.minimumHeight: 42
+            Layout.minimumHeight: root.line
             spacing: 12
             Kit.Icon {
                 name: item.warning ? "warning" : item.modelData.spare || item.modelData.kind === "Phone" ? "device-mobile"
                     : item.wireless ? "wifi-high" : ({"Mouse": "mouse", "Keyboard": "keyboard", "Headset": "headphones",
                         "Headphones": "headphones"})[item.modelData.kind] || "bluetooth"
-                tint: item.warning ? Kit.Theme.stateWarn : Kit.Theme.textSecondary
+                tint: item.warning ? Kit.Theme.stateWarn : item.modelData.active || item.modelData.spare
+                    ? Kit.Theme.accentBase : item.wireless ? Kit.Theme.textTertiary : Kit.Theme.textSecondary
             }
             C.AbstractButton {
                 id: about
                 Layout.fillWidth: true
-                implicitHeight: words.implicitHeight
-                enabled: item.wireless && !item.warning
+                implicitHeight: words.implicitHeight + 10
+                enabled: item.wireless && !item.warning && !root.temporary
                 focusPolicy: enabled ? Qt.StrongFocus : Qt.NoFocus
                 Accessible.name: item.modelData.name
-                Accessible.description: item.modelData.spare ? "Remove as spare" : "Use as spare"
+                Accessible.description: enabled ? item.modelData.spare ? "Remove as spare" : "Use as spare" : detail.text
                 Keys.onReturnPressed: click()
                 onClicked: root.open = root.open === item.modelData.id ? "" : item.modelData.id
+                background: Rectangle {
+                    radius: 6
+                    color: about.visualFocus || about.hovered ? Kit.Theme.surfaceHover : "transparent"
+                }
                 contentItem: ColumnLayout {
                     id: words
-                    spacing: 2
-                    Words { Layout.fillWidth: true; text: item.modelData.name }
-                    Words {
+                    spacing: 1
+                    Item { Layout.fillHeight: true }
+                    Words { Layout.fillWidth: true; font.weight: Font.Medium; text: item.modelData.name }
+                    Caption {
+                        id: detail
                         Layout.fillWidth: true
-                        font.pixelSize: Kit.Theme.caption
                         color: item.warning || item.modelData.error ? Kit.Theme.stateWarn : Kit.Theme.textSecondary
-                        text: {
-                            const row = item.modelData
-                            const last = row.last && row.last !== "No date yet" ? row.last : ""
-                            if (row.error) return row.error
-                            if (item.warning) return "Same name, different router. Asked you first."
-                            if (item.wireless && row.spare) return "Backup when Wi-Fi drops"
-                            if (row.active) return item.wireless ? "Connected now" : row.kind + ", connected"
-                            if (!item.wireless) return row.kind + (last ? ", last used " + last : "")
-                            if (!row.managed) return "Managed by Plasma"
-                            return last ? "Last joined " + last : "Not in range"
-                        }
+                        text: root.describe(item.modelData, item.wireless)
                     }
+                    Item { Layout.fillHeight: true }
                 }
             }
             Kit.Button {
                 visible: item.warning
-                text: "Compare"
-                surface: Kit.Theme.surfaceHover
-                onClicked: root.compare = root.compare === item.prompt ? "" : item.prompt
+                text: item.comparing ? "Close" : "Compare"
+                surface: Qt.alpha(Kit.Theme.textPrimary, .07)
+                onClicked: root.compare = item.comparing ? "" : item.prompt
             }
             Kit.Switch {
-                visible: !item.warning
-                checked: item.modelData.auto
+                visible: !item.warning && !root.temporary
+                checked: !!item.modelData.auto
                 working: root.busy
                 Accessible.name: item.modelData.name + ": " + (item.wireless ? "Join by itself" : "Connect by itself")
                 onAsked: on => root.change(item.wireless ? "auto" : "bluetooth",
@@ -148,7 +223,7 @@ Kit.Panel {
             }
         }
         Kit.Button {
-            visible: item.wireless && root.open === item.modelData.id && !item.warning
+            visible: item.wireless && root.open === item.modelData.id && !item.warning && !root.temporary
             Layout.leftMargin: 28
             Layout.bottomMargin: 6
             text: item.modelData.spare ? "Remove spare" : "Use as spare"
@@ -156,22 +231,16 @@ Kit.Panel {
             enabled: !root.busy
             onClicked: root.change("spare", {id: item.modelData.id, enabled: !item.modelData.spare})
         }
-        Words {
+        RouterComparison {
+            id: comparison
+            visible: item.comparing
             Layout.fillWidth: true
-            visible: root.compare === item.prompt && item.warning
-            text: "Router: " + (item.modelData.unknown || "") + ". Check this address with the network owner first."
-            color: Kit.Theme.stateWarn
-        }
-        RowLayout {
-            visible: root.compare === item.prompt && item.warning
-            Layout.leftMargin: 28
-            Kit.Button {
-                text: "Connect"
-                surface: Kit.Theme.surfaceHover
-                enabled: !root.busy
-                onClicked: root.change("connect", {id: item.modelData.id, router: item.modelData.unknown})
-            }
-            Kit.Button { text: "Not now"; surface: Kit.Theme.surfaceHover; onClicked: root.compare = "" }
+            row: item.modelData
+            busy: root.busy
+            onLeave: root.compare = ""
+            onJoin: root.change("connect", {id: item.modelData.id, router: item.modelData.unknown,
+                                             allowOpen: comparison.downgrade})
+            onVisibleChanged: if (visible) Qt.callLater(() => root.expose(comparison))
         }
     }
     Flickable {
@@ -189,10 +258,11 @@ Kit.Panel {
             spacing: 10
             RowLayout {
                 Layout.fillWidth: true
-                Layout.leftMargin: 10
-                Layout.rightMargin: 10
+                Layout.leftMargin: 4
+                Layout.rightMargin: 4
                 Layout.topMargin: 2
-                Layout.bottomMargin: 4
+                Layout.bottomMargin: 2
+                Layout.minimumHeight: Kit.Theme.section + 5
                 Words {
                     text: "Connections"
                     font.pixelSize: Kit.Theme.section
@@ -200,41 +270,80 @@ Kit.Panel {
                     Layout.fillWidth: true
                 }
                 Words {
-                    text: root.dataSet.temporary ? "Nothing is saved this session" : "Saved on this stick"
-                    font.pixelSize: Kit.Theme.caption
-                    color: root.dataSet.temporary ? Kit.Theme.stateWarn : Kit.Theme.stateOk
+                    text: root.temporary ? "Nothing is saved" : root.empty ? "Nothing saved yet"
+                        : root.dataSet.live === false ? "Saved on this computer" : "Saved on this stick"
+                    color: root.temporary ? Kit.Theme.textSecondary : root.empty ? Kit.Theme.textTertiary : Kit.Theme.stateOk
                 }
             }
             Words {
                 Layout.fillWidth: true
-                Layout.leftMargin: 10
+                Layout.leftMargin: 4
                 text: [root.message, ...root.dataSet.errors].filter(Boolean).join("\n")
                 visible: !!text
                 color: Kit.Theme.textSecondary
             }
             Group {
+                heading: "Wired"
+                visible: !!root.dataSet.wired
+                LinkRow {
+                    glyph: "network"
+                    text: "Connected"
+                    detail: root.dataSet.wired?.since ? "Since " + root.dataSet.wired.since : ""
+                }
+            }
+            Group {
                 heading: "Wi-Fi"
-                hint: "Join by itself"
-                Repeater { model: root.dataSet.wifi; delegate: Device { wireless: true } }
-                Words {
+                visible: !root.noWifi || root.dataSet.wifi.length > 0
+                hint: root.temporary ? "Only for this session" : root.dataSet.wifi.length ? "Join by itself" : ""
+                RowLayout {
+                    visible: !!root.listening
                     Layout.fillWidth: true
-                    visible: root.dataSet.wifi.length === 0
-                    text: "Choose a network from the Wi-Fi icon in the bar."
-                    font.pixelSize: Kit.Theme.caption
-                    color: Kit.Theme.textTertiary
+                    Layout.minimumHeight: root.line
+                    Words {
+                        Layout.fillWidth: true
+                        color: Kit.Theme.stateWarn
+                        text: "Your only Wi-Fi card is listening. Stop listening to browse."
+                    }
+                    Kit.Button {
+                        text: "Back to normal"
+                        surface: Kit.Theme.surfaceHover
+                        enabled: !root.busy
+                        onClicked: {
+                            root.busy = true
+                            Kit.Theme.call("Set", ["wifi.normal", root.listening], result => {
+                                root.busy = false
+                                root.message = result.ok ? "" : result.message
+                                root.refresh()
+                            })
+                        }
+                    }
+                }
+                Repeater { model: root.dataSet.wifi; delegate: Device { wireless: true } }
+                LinkRow {
+                    visible: !root.dataSet.wifi.length && !root.listening && !root.noWifi
+                    glyph: "wifi-high"
+                    text: "Choose a network"
+                    detail: typeof root.dataSet.wifiCount === "number" ? root.dataSet.wifiCount + " in range" : ""
+                    menu: "wifi"
                 }
             }
             Group {
                 heading: "Bluetooth"
-                hint: "Connect by itself"
+                visible: root.dataSet.devices.length > 0 || !!root.dataSet.hasBluetooth && !root.temporary
+                hint: root.dataSet.devices.length && !root.temporary ? "Connect by itself" : ""
                 Repeater { model: root.dataSet.devices; delegate: Device {} }
-                Words {
-                    Layout.fillWidth: true
-                    Layout.bottomMargin: 4
-                    text: root.dataSet.devices.length ? "Earbuds need one press the first time they meet a new computer."
-                        : "No Bluetooth devices paired yet."
-                    font.pixelSize: Kit.Theme.caption
-                    color: Kit.Theme.textTertiary
+                LinkRow {
+                    visible: root.empty
+                    glyph: "device-mobile"
+                    text: "Pair a phone"
+                    detail: "For files, typing and notices"
+                    menu: "phone"
+                }
+                LinkRow {
+                    visible: !!root.dataSet.hasBluetooth && !root.temporary
+                    glyph: "plus"
+                    text: "Add headphones, a keyboard or a mouse"
+                    menu: "bluetooth"
                 }
             }
             Group {
@@ -257,24 +366,28 @@ Kit.Panel {
             }
             RowLayout {
                 Layout.fillWidth: true
-                Layout.leftMargin: 10
-                Layout.topMargin: 2
+                Layout.leftMargin: 4
+                Layout.rightMargin: 4
+                Layout.bottomMargin: 2
+                Layout.minimumHeight: Kit.Theme.label + 4
                 spacing: 8
-                Kit.Icon { name: "shield-check"; tint: Kit.Theme.stateOk }
+                Kit.Icon { name: "shield-check"; edge: 14; tint: Kit.Theme.stateOk }
                 Words {
                     Layout.fillWidth: true
-                    text: "Leave no trace uses none of these and saves nothing new."
+                    text: root.temporary ? "Saved networks are locked away until you start My desk."
+                        : root.noWifi ? "No Wi-Fi card here. A USB one works as soon as you plug it in."
+                        : "Leave no trace uses none of these and saves nothing new."
                     color: Kit.Theme.textSecondary
                 }
             }
         }
     }
-    onActiveFocusItemChanged: {
-        const item = activeFocusItem
+    function expose(item) {
         if (!item || !visible || item === contentItem) return
         const y = item.mapToItem(content, 0, 0).y
         if (y < scroll.contentY) scroll.contentY = Math.max(0, y - 8)
         else if (y + item.height > scroll.contentY + scroll.height)
-            scroll.contentY = Math.min(scroll.contentHeight - scroll.height, y + item.height - scroll.height + 8)
+            scroll.contentY = Math.max(0, Math.min(scroll.contentHeight - scroll.height, y + item.height - scroll.height + 8))
     }
+    onActiveFocusItemChanged: expose(activeFocusItem)
 }

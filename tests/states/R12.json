@@ -434,5 +434,413 @@
    }
   },
   "open": "watch.settings=true"
+ },
+ "R12.8": {
+  "size": [
+   420,
+   526
+  ],
+  "window": "networks",
+  "theme": "monsoon",
+  "text": 100,
+  "reset": "",
+  "open": "",
+  "answers": {
+   "State networks": {
+    "wifi": [
+     {
+      "id": "home",
+      "name": "Home 5G",
+      "active": true,
+      "auto": true,
+      "managed": true,
+      "since": "17:02",
+      "automatic": true
+     },
+     {
+      "id": "backup",
+      "name": "Tanzir’s phone hotspot",
+      "active": false,
+      "auto": true,
+      "managed": true,
+      "spare": true
+     },
+     {
+      "id": "work",
+      "name": "Office",
+      "active": false,
+      "auto": true,
+      "managed": true,
+      "inRange": false
+     },
+     {
+      "id": "cafe",
+      "name": "Cafe Guest",
+      "active": false,
+      "managed": true,
+      "unknown": "E8:9F:00:00:00:C2",
+      "known": "A4:2B:00:00:00:19",
+      "locked": true,
+      "newLocked": false,
+      "signal": "Good",
+      "newSignal": "Very strong"
+     }
+    ],
+    "devices": [
+     {
+      "id": "mobile",
+      "kind": "Phone",
+      "name": "Tanzir’s phone",
+      "auto": true,
+      "active": true
+     },
+     {
+      "id": "buds",
+      "kind": "Headphones",
+      "name": "Earbuds",
+      "auto": true,
+      "active": true,
+      "since": "17:03",
+      "charge": 64
+     },
+     {
+      "id": "mouse",
+      "kind": "Mouse",
+      "name": "Travel mouse",
+      "auto": true,
+      "active": false
+     }
+    ],
+    "live": true,
+    "temporary": false,
+    "hasWifi": true,
+    "hasBluetooth": true,
+    "wifiCount": 4,
+    "vpns": [],
+    "errors": [],
+    "wired": null
+   },
+   "Act panel indicators": {
+    "onlyCard": ""
+   },
+   "State phone": {
+    "devices": [
+     {
+      "name": "Tanzir’s phone",
+      "paired": true,
+      "reachable": true,
+      "links": [
+       "lan"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "R12.9": {
+  "size": [
+   420,
+   306
+  ],
+  "window": "networks",
+  "theme": "monsoon",
+  "text": 100,
+  "reset": "",
+  "open": "",
+  "answers": {
+   "State networks": {
+    "wifi": [],
+    "devices": [],
+    "live": true,
+    "temporary": false,
+    "hasWifi": true,
+    "hasBluetooth": true,
+    "wifiCount": 4,
+    "vpns": [],
+    "errors": [],
+    "wired": null
+   },
+   "Act panel indicators": {
+    "onlyCard": ""
+   },
+   "State phone": {
+    "devices": []
+   }
+  }
+ },
+ "R12.10": {
+  "size": [
+   420,
+   352
+  ],
+  "window": "networks",
+  "theme": "monsoon",
+  "text": 100,
+  "reset": "",
+  "open": "networks.reveal(\"cafe/E8:9F:00:00:00:C2\")",
+  "answers": {
+   "State networks": {
+    "wifi": [
+     {
+      "id": "cafe",
+      "name": "Cafe Guest",
+      "active": false,
+      "managed": true,
+      "unknown": "E8:9F:00:00:00:C2",
+      "known": "A4:2B:00:00:00:19",
+      "locked": true,
+      "newLocked": false,
+      "signal": "Good",
+      "newSignal": "Very strong"
+     }
+    ],
+    "devices": [],
+    "live": true,
+    "temporary": false,
+    "hasWifi": true,
+    "hasBluetooth": false,
+    "wifiCount": 4,
+    "vpns": [],
+    "errors": [],
+    "wired": null
+   },
+   "Act panel indicators": {
+    "onlyCard": ""
+   },
+   "State phone": {
+    "devices": []
+   }
+  }
+ },
+ "R12.11": {
+  "size": [
+   420,
+   172
+  ],
+  "window": "networks",
+  "theme": "monsoon",
+  "text": 100,
+  "reset": "",
+  "open": "",
+  "answers": {
+   "State networks": {
+    "wifi": [
+     {
+      "id": "home",
+      "name": "Hotel",
+      "active": true,
+      "auto": true,
+      "managed": true,
+      "since": "17:02",
+      "automatic": false
+     }
+    ],
+    "devices": [],
+    "live": true,
+    "temporary": true,
+    "hasWifi": true,
+    "hasBluetooth": true,
+    "wifiCount": 4,
+    "vpns": [],
+    "errors": [],
+    "wired": null
+   },
+   "Act panel indicators": {
+    "onlyCard": ""
+   },
+   "State phone": {
+    "devices": []
+   }
+  }
+ },
+ "R12.12": {
+  "size": [
+   420,
+   262
+  ],
+  "window": "networks",
+  "theme": "monsoon",
+  "text": 100,
+  "reset": "",
+  "open": "",
+  "answers": {
+   "State networks": {
+    "wifi": [],
+    "devices": [],
+    "live": true,
+    "temporary": false,
+    "hasWifi": false,
+    "hasBluetooth": true,
+    "wifiCount": 4,
+    "vpns": [],
+    "errors": [],
+    "wired": {
+     "since": "17:02"
+    }
+   },
+   "Act panel indicators": {
+    "onlyCard": ""
+   },
+   "State phone": {
+    "devices": []
+   }
+  }
+ },
+ "R12.13": {
+  "size": [
+   420,
+   350
+  ],
+  "window": "networks",
+  "theme": "padma",
+  "text": 100,
+  "reset": "",
+  "open": "",
+  "answers": {
+   "State networks": {
+    "wifi": [
+     {
+      "id": "home",
+      "name": "Home 5G",
+      "active": true,
+      "auto": true,
+      "managed": true,
+      "since": "17:02",
+      "automatic": true
+     },
+     {
+      "id": "cafe",
+      "name": "Cafe Guest",
+      "active": false,
+      "managed": true,
+      "unknown": "E8:9F:00:00:00:C2",
+      "known": "A4:2B:00:00:00:19",
+      "locked": true,
+      "newLocked": false,
+      "signal": "Good",
+      "newSignal": "Very strong"
+     }
+    ],
+    "devices": [
+     {
+      "id": "buds",
+      "kind": "Headphones",
+      "name": "Earbuds",
+      "auto": true,
+      "active": true,
+      "since": "17:03",
+      "charge": 64
+     }
+    ],
+    "live": true,
+    "temporary": false,
+    "hasWifi": true,
+    "hasBluetooth": true,
+    "wifiCount": 4,
+    "vpns": [],
+    "errors": [],
+    "wired": null
+   },
+   "Act panel indicators": {
+    "onlyCard": ""
+   },
+   "State phone": {
+    "devices": []
+   }
+  }
+ },
+ "R12.single": {
+  "size": [
+   420,
+   172
+  ],
+  "window": "networks",
+  "theme": "monsoon",
+  "text": 100,
+  "reset": "",
+  "open": "",
+  "answers": {
+   "State networks": {
+    "wifi": [],
+    "devices": [],
+    "live": true,
+    "temporary": false,
+    "hasWifi": true,
+    "hasBluetooth": false,
+    "wifiCount": 4,
+    "vpns": [],
+    "errors": [],
+    "wired": null
+   },
+   "Act panel indicators": {
+    "onlyCard": "wifi0"
+   },
+   "State phone": {
+    "devices": []
+   }
+  }
+ },
+ "R12.networkLarge": {
+  "size": [
+   502,
+   560
+  ],
+  "window": "networks",
+  "theme": "monsoon",
+  "text": 150,
+  "reset": "",
+  "open": "networks.reveal(\"cafe/E8:9F:00:00:00:C2\")",
+  "answers": {
+   "State networks": {
+    "wifi": [
+     {
+      "id": "home",
+      "name": "Home 5G",
+      "active": true,
+      "auto": true,
+      "managed": true,
+      "since": "17:02",
+      "automatic": true
+     },
+     {
+      "id": "cafe",
+      "name": "Cafe Guest",
+      "active": false,
+      "managed": true,
+      "unknown": "E8:9F:00:00:00:C2",
+      "known": "A4:2B:00:00:00:19",
+      "locked": true,
+      "newLocked": false,
+      "signal": "Good",
+      "newSignal": "Very strong"
+     }
+    ],
+    "devices": [
+     {
+      "id": "buds",
+      "kind": "Headphones",
+      "name": "Earbuds",
+      "auto": true,
+      "active": true,
+      "since": "17:03",
+      "charge": 64
+     }
+    ],
+    "live": true,
+    "temporary": false,
+    "hasWifi": true,
+    "hasBluetooth": true,
+    "wifiCount": 4,
+    "vpns": [],
+    "errors": [],
+    "wired": null
+   },
+   "Act panel indicators": {
+    "onlyCard": ""
+   },
+   "State phone": {
+    "devices": []
+   }
+  }
  }
 }

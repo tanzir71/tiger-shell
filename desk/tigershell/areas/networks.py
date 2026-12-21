@@ -1,6 +1,7 @@
 """Bind automatic Wi-Fi connections to previously approved routers."""
 import asyncio
 from copy import deepcopy
+from datetime import datetime
 import json
 from time import time
 
@@ -20,6 +21,8 @@ _dirty = asyncio.Event()
 _asked = set()
 _attempted = set()
 _connected = set()
+_connected_at = {}
+_sessions = {}
 _audio_ready = False
 _notices = {}
 _snapshot = None
@@ -96,7 +99,7 @@ def _best(profile, record):
 
 
 def _unknown(profile, record):
-    if profile["active"] or any(r in profile["nearby"] for r in record["routers"]):
+    if profile["active"] or profile.get("connected") or any(r in profile["nearby"] for r in record["routers"]):
         return ""
     return max(profile["nearby"], key=profile["nearby"].get, default="")
 
@@ -128,22 +131,52 @@ async def _load_live():
         raise ControlError("Wait for the desktop connection service to start.", 4)
     if _prefs is None:
         _prefs = _load()
-    errors = []
+    errors, overview = [], {}
     available = True
     try:
-        profiles = await net.profiles(_bus, _temporary())
+        profiles = await net.profiles(_bus, _temporary(), overview=overview)
     except (ControlError, TimeoutError):
         profiles = []
         available = False
         errors.append("Open NetworkManager to check Wi-Fi.")
     bluetooth_available = True
     try:
-        devices = await net.bluetooth(_bus)
+        devices = await net.bluetooth(_bus, overview=overview)
     except (ControlError, TimeoutError):
         bluetooth_available = False
         devices = []
         errors.append("Bluetooth is unavailable.")
-    return profiles, devices, errors, available, bluetooth_available
+    return profiles, devices, errors, available, bluetooth_available, overview
+
+
+def _signal(value):
+    if value is None:
+        return ""
+    return "Very strong" if value >= 80 else "Good" if value >= 55 else "Fair" if value >= 30 else "Weak"
+
+
+def _comparison(profile, record, unknown):
+    known = _best(profile, record) if record else ""
+    if known and profile["current"] == known and known in profile["nearby"]:
+        record["signal"] = _signal(profile["nearby"][known])
+        record["lastRouter"] = known
+    if not unknown:
+        return {}
+    return {"known": known, "locked": profile["locked"], "newLocked": profile["locks"].get(unknown),
+            "signal": record.get("signal", "") if record.get("lastRouter") == known else "",
+            "newSignal": _signal(profile["nearby"].get(unknown))}
+
+
+async def _joined(profile, sessions):
+    key = (profile["id"], profile["session"])
+    if key in _sessions:
+        info = _sessions[key]
+    else:
+        info = await asyncio.to_thread(net.activation, profile["id"])
+        if not info:
+            info = (datetime.now().strftime("%H:%M") if _previous is not None else "", False)
+    sessions[key] = info
+    return info
 
 
 async def _headphones(device):
@@ -159,7 +192,11 @@ async def _headphones(device):
 
 async def _refresh():
     global _previous, _snapshot, _audio_ready
-    profiles, devices, errors, available, bluetooth_available = await _load_live()
+    profiles, devices, errors, available, bluetooth_available, overview = await _load_live()
+    sessions = {}
+    if overview.get("wired"):
+        since, _ = await _joined(overview["wired"], sessions)
+        overview["wired"] = {"since": since}
     session = stick.state()
     temporary = session["live"] and not session["saved"]
     data = deepcopy(_prefs)
@@ -199,7 +236,10 @@ async def _refresh():
                         await _warn(profile, unknown)
             except ControlError as error:
                 problem = str(error)
+        since, automatic = await _joined(profile, sessions) if profile["active"] else ("", False)
         wifi.append({"id": uid, "name": profile["name"], "active": profile["active"],
+                     "otherActive": bool(profile.get("connected") and not profile["active"]),
+                     "since": since, "automatic": automatic, **_comparison(profile, record, unknown),
                      "last": profile["last"], "managed": bool(record), "unknown": unknown,
                      "auto": bool(record and record["auto"]), "spare": spare,
                      "inRange": bool(profile["nearby"]), "error": problem})
@@ -207,6 +247,8 @@ async def _refresh():
         # A profile can disappear briefly while NetworkManager restarts or
         # permissions change. Its return is not consent to manage it.
         _previous = seen
+        _sessions.clear()
+        _sessions.update(sessions)
         _asked.intersection_update(visible)
     powered = set()
     for device in devices:
@@ -216,7 +258,9 @@ async def _refresh():
             powered.add(uid)
         if device["active"]:
             if uid not in _connected:
-                prefs["last"] = int(time())
+                if _audio_ready:
+                    prefs["last"] = int(time())
+                    _connected_at[uid] = datetime.now().strftime("%H:%M")
                 if _audio_ready and device["kind"] in ("Headset", "Headphones"):
                     await _headphones(device)
             _attempted.add(uid)
@@ -226,16 +270,23 @@ async def _refresh():
                 await _call(_bus, net.BLUEZ, device["path"], net.DEVICE, "Connect")
             except (ControlError, TimeoutError):
                 errors.append("Check that the paired device is awake and nearby.")
+        charge = device.get("charge")
         paired.append({"id": uid, "kind": device["kind"], "name": device["name"],
+                       "since": _connected_at.get(uid, "") if device["active"] else "",
+                       "charge": charge if type(charge) is int and 0 <= charge <= 100 else None,
+                       "powered": device["powered"],
                        "active": device["active"], "auto": prefs["auto"], "last": net.last_used(prefs["last"])})
     _attempted.intersection_update(powered)
     if bluetooth_available:
         _audio_ready = True
         _connected.clear()
         _connected.update(d["id"] for d in devices if d["active"])
+        for uid in _connected_at.keys() - _connected:
+            del _connected_at[uid]
     _save(data)
     summary = [f"{row['name']}: {'Connected' if row['active'] else row['last']}" for row in wifi + paired]
-    _snapshot = {"wifi": wifi, "devices": paired, "vpns": vpns, "temporary": temporary,
+    _snapshot = {**overview, "wifi": wifi, "devices": paired, "vpns": vpns, "temporary": temporary,
+                 "live": session["live"],
                  "errors": errors, "text": "\n".join(summary + errors) or "No saved connections."}
     return _snapshot
 
@@ -254,13 +305,14 @@ async def _change(action, args):
         pair = _notices.pop(key, None) if isinstance(key, str) else None
         if not pair or args.get("action") not in ("connect", "compare", "skip"):
             raise ControlError("This router notice has expired.")
-        if args["action"] in ("skip", "compare"):
+        if args["action"] == "compare":
+            await require_unlocked(_host.bus)
+            await _host.dismiss("router:" + pair[0])
+            _host.ShowWindow("connections:" + pair[0] + "/" + pair[1])
+            return
+        if args["action"] == "skip":
             name = next((row["name"] for row in (_snapshot or {}).get("wifi", []) if row["id"] == pair[0]), "Wi-Fi")
-            if args["action"] == "compare":
-                _host.ShowWindow("connections")
-                message = "Compare the saved router with " + pair[1] + "."
-            else:
-                message = "Left alone. The desk will ask again next time."
+            message = "Left alone. The desk will ask again next time."
             await _host.notice("networks", name + " has a different router", message,
                                tag="router:" + pair[0], timeout=4000, icon="tiger-check")
             return
@@ -270,7 +322,7 @@ async def _change(action, args):
     if not isinstance(uid, str):
         raise ControlError("Choose a saved connection.")
     await require_unlocked(_host.bus)
-    profiles, devices, _, _, _ = await _load_live()
+    profiles, devices, *_ = await _load_live()
     data = deepcopy(_prefs)
     value = args.get("enabled")
     if action in {"auto", "bluetooth", "spare"} and type(value) is not bool:
@@ -299,6 +351,14 @@ async def _change(action, args):
         router = args.get("router")
         if not router or router != _unknown(profile, record):
             raise ControlError("The router changed. Check the network name and address again.")
+        if profile["locked"] and profile["locks"].get(router) is False:
+            if args.get("allowOpen") is not True:
+                _host.ShowWindow("connections:" + uid + "/" + router)
+                return
+            await net.join_open_once(_bus, profile, router)
+            return
+        if args.get("allowOpen"):
+            raise ControlError("The router lock changed. Compare again before joining.")
         previous = profile["pinned"], profile["auto"], profile["priority"]
         await net.modify(profile, router, False, profile["priority"], temporary=_temporary())
         try:
@@ -343,6 +403,14 @@ async def _check_portal():
 async def act(action, args):
     async with _lock:
         try:
+            if action == "menu":
+                targets = {"wifi": "connections.wifi", "bluetooth": "connections.bluetooth", "phone": "phone:pair"}
+                name = args.get("name")
+                if not isinstance(name, str) or name not in targets:
+                    raise ControlError("Choose Wi-Fi, Bluetooth or Phone.")
+                await require_unlocked(_host.bus)
+                _host.ShowWindow(targets[name])
+                return {"ok": True}
             if action == "notice" and args.get("action") in ("later", "signIn"):
                 if not _portal_notice or _portal_notice[1] != args.get("id"):
                     raise ControlError("This network has changed.")
@@ -384,7 +452,7 @@ async def watch():
                               "AccessPointAdded", "AccessPointRemoved", "NameOwnerChanged"}:
             _dirty.set()
         elif message.member == "PropertiesChanged" and len(message.body) == 3:
-            keys = {"Connected", "Paired", "Powered", "Blocked", "ActiveAccessPoint", "ActiveConnections",
+            keys = {"Connected", "Paired", "Powered", "Blocked", "Percentage", "ActiveAccessPoint", "ActiveConnections",
                     "Ssid", "HwAddress", "Unsaved", "Flags", "Alias", "Ip4Config", "AddressData", "Connectivity"}
             if keys.intersection(message.body[1]) or keys.intersection(message.body[2]):
                 _dirty.set()
