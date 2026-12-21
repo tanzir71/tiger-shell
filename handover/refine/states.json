@@ -6986,10 +6986,10 @@
    "title": "Read text",
    "sheet": "Capture and speaking: What it tells you",
    "note": "Shows the first words, so you know it worked.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same count, two lines of quoted text, icon and Open in Slate. One sample on a button letter differs with software font edges. Separately copied text from Konsole with local Tesseract.",
    "by": "codex",
-   "at": "2026-12-21T00:47Z",
+   "at": "2026-12-21T00:54Z",
    "compared": "2026-12-21T00:53Z",
    "points": [
     2,
