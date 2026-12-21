@@ -7073,10 +7073,10 @@
    "title": "No room",
    "sheet": "Capture and speaking: What it tells you",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The full-storage notice and both actions match. Without a verified media duration a partial WebM gets Check the partial recording in Captures. The desk does not promise four usable minutes.",
    "by": "codex",
-   "at": "2026-12-21T00:47Z",
+   "at": "2026-12-21T00:54Z",
    "compared": "2026-12-21T00:53Z",
    "points": [
     4,
