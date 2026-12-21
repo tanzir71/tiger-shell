@@ -17112,8 +17112,8 @@
    "have": "See the optional brief",
    "where": "Cover before you share",
    "prove": "Read a real sample locally with Tesseract. Check addresses, mail, hardware addresses, machine names and long random strings. Mark unreadable regions and explain an empty result.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Tesseract read a real PNG in the isolated desk container and found an IP address, hardware address, email, local computer name and random token. Checked an empty sample, weak text and full-picture warning if the reader fails.",
    "by": "codex",
    "at": "2026-12-21T10:53Z"
   },
