@@ -15458,10 +15458,10 @@
    "title": "The file is gone, or changed",
    "sheet": "Offline learning paths",
    "note": "Its fingerprint is checked before each step.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the changed sample warning and restore action, 2/2 colours. It covers missing files too and names factors.log.",
    "by": "codex",
-   "at": "2026-12-21T09:54Z",
+   "at": "2026-12-21T09:55Z",
    "compared": "2026-12-21T09:54Z",
    "points": [
     2,

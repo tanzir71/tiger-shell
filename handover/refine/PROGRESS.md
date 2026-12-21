@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**553 of 607 finished.** 49 to do, 5 built, not checked, 457 checked, 96 left out.
+**554 of 607 finished.** 49 to do, 4 built, not checked, 458 checked, 96 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-18 Small screens, and the last look | 1 of 1 | - | - |
 | M12-19 The Shelf | 1 of 1 | - | - |
 | M12-20 Phone switches | 0 of 18 | - | R29.1-14, F54, F55, F56, F57 |
-| M13-01 Offline learning paths | 4 of 9 | X4.5-6, F58, F59, F60 | - |
+| M13-01 Offline learning paths | 5 of 9 | X4.6, F58, F59, F60 | - |
 | M13-02 Three alarms in Watch | 0 of 11 | - | X5.1-7, F61, F62, F63, F64 |
 
 ## Left out, and why
@@ -166,6 +166,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X4.2 A step with a file and an answer** (2026-12-21, codex): KWin 1180x760, 10/14 colours. Six selectable rows, file, command gap, finding and two help modes. Defensive recovery record replaces word list. Standard field and sidebar metrics shift the lower controls.
 - **X4.3 Right** (2026-12-21, codex): Compared the answer section, 2/4 colours. Green interpretation and next action. Account recovery and its longer next step replace guessing.
 - **X4.4 Not yet** (2026-12-21, codex): Compared the wrong finding, 2/3 colours. Amber clue points to a column in the local log and withholds the result. Uses a real field.
+- **X4.5 The file is gone, or changed** (2026-12-21, codex): Compared the changed sample warning and restore action, 2/2 colours. It covers missing files too and names factors.log.
 - **F23 Your line is compared like a command** (2026-12-21, codex): Five different invalid lines gave specific feedback on program, flag, value, file and extra words. None was delivered. All six trusted lines ran against local evidence with no network.
 - **F52 The Shelf** (2026-12-21, codex): In Wayland Plasma, a Qt app dropped three files on Home. Reading listed none until All workspaces. Drag all delivered all three original URLs to a second Qt window, then a single drag preserved spaces, # and %. Moved file greyed, removal kept the file. Service restart cleared the Shelf. Repeated in reverse at 150% and opened the file in Kate. Phone handoff tested with a mock.
 - **R20.1 What grows and what does not** (2026-12-21, codex): The reference is a sizing table. Checked the running Toolbox and Menu at 1280 by 720 with 150% text. Qt measured 28 px titles, 20 px icons, 502 px popups and a fixed question footer. The four-theme matrix gave 456 clean text checks. The separate 72-view rerun caught no missing or clipped lesson buttons.
@@ -201,4 +202,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R16.5 What will happen** (2026-12-21, codex): Three rows show the named stick, allocation and labels above Cancel and Choose a passphrase. The meter reflects actual bytes. Two pixels of Qt rounding and native frame shadows differ.
 - **R16.6 Choosing a passphrase** (2026-12-21, codex): Same masked entries, reveal controls, length feedback, mismatch and disabled action. The dots count the synthetic input. Text edges and KWin frame vary. Tested typed confirmation separately.
 - **R16.7 A letter that start-up cannot type** (2026-12-21, codex): Same warning quotes the unsupported letter, hides the repeat field and disables Set up. Cursor and glyph edges vary with Qt drawing.
-- **R16.8 Working** (2026-12-21, codex): Same four steps, first check, active dot and size. Fixture illustrates the real helper steps observed in QEMU. Only text and frame edges differ.
