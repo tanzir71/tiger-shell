@@ -52,13 +52,14 @@ function desk(release) {
 
 function phone(release) {
   $("#apk .mono").textContent = release.size;
-  if (release.signed !== true) return;
-  if (!release.available) {
-    $("#apk .chip").textContent = "Planned";
+  if (release.available !== true) {
+    if (release.signed === true) $("#apk .chip").textContent = "Planned";
     return;
   }
+  if (typeof release.signed !== "boolean") return;
+  const label = release.signed ? "Download the APK" : "Unsigned APK";
   $("#files").textContent = "Downloads";
-  $("#apk .file").replaceChildren(link("Download the APK", release.url));
+  $("#apk .file").replaceChildren(link(label, release.url));
 }
 
 // The two release schedules are independent.

@@ -201,11 +201,18 @@ def test_unsigned_iso(browser, site, mirror):
     page.close()
 
 
-@pytest.mark.parametrize("desktop,phone,signed", [
-    (False, False, False), (True, False, True), (False, True, True), (True, True, True),
-    (False, True, False), (True, True, None), (True, True, "false"),
+@pytest.mark.parametrize("desktop,phone,signed,apk_label", [
+    (False, False, False, None),
+    (True, False, True, None),
+    (False, True, True, "Download the APK"),
+    (True, True, True, "Download the APK"),
+    (False, True, False, "Unsigned APK"),
+    (True, True, False, "Unsigned APK"),
+    (False, "true", False, None),
+    (True, True, None, None),
+    (True, True, "false", None),
 ])
-def test_release_states(browser, site, desktop, phone, signed):
+def test_release_states(browser, site, desktop, phone, signed, apk_label):
     page = browser.new_page(viewport={"width": 320, "height": 720})
 
     def handler(obj):
@@ -214,18 +221,25 @@ def test_release_states(browser, site, desktop, phone, signed):
     for name, enabled in (("release", desktop), ("android-release", phone)):
         release = dict(data(name), available=enabled, version="1.2.3", date="2026-01-02",
                        file="tiger-shell-1.2.3-amd64.iso", sha256="a" * 64, fingerprint="B" * 40)
+        for key in ("url", "checksums", "signature", "torrent", "publicKey", "packages", "notes"):
+            release[key] = f"https://example.org/{key}"
         if name == "android-release":
+            release["url"] = "https://example.org/phone.apk"
             release.pop("signed", None)
             if signed is not None:
                 release["signed"] = signed
-        for key in ("url", "checksums", "signature", "torrent", "publicKey", "packages", "notes"):
-            release[key] = f"https://example.org/{key}"
         page.route(f"**/data/{name}.json?*", handler(release))
     page.goto(site + "download/", wait_until="networkidle")
     assert page.locator("#image a").count() == int(desktop)
-    assert page.locator("#apk a").count() == int(phone and signed is True)
-    if signed is not True:
-        assert page.locator("#apk .file").inner_text() == "Being signed. Not installable yet"
+    apk = page.locator("#apk a")
+    if apk_label:
+        assert apk.all_text_contents() == [apk_label]
+        assert apk.get_attribute("href") == "https://example.org/phone.apk"
+        assert page.locator("#files").inner_text() == "Downloads"
+    else:
+        assert not apk.count()
+        status = "Planned" if signed is True else "Being signed. Not installable yet"
+        assert page.locator("#apk .file").inner_text() == status
     assert page.locator("#fingerprint").is_visible() == desktop
     assert page.locator("#checks a").count() == int(desktop) * 2
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
