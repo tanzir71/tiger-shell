@@ -220,6 +220,19 @@
   explain: Asks before taking a picture. The request expires after 30 seconds. Sending is a separate choice.
   touches: Nothing until you approve
   admin: false
+- id: phone.link
+  title: Phone link
+  words: [paired, phone, connect, sharing]
+  kind: switch
+  get: desk phone link
+  set: desk phone link {value}
+  undo: desk phone link {before}
+  values: {"on": "on", "off": "off"}
+  on_value: "on"
+  explain: Turns the connection to paired phones on or off. Pairings are kept.
+  touches: KDE Connect on this desk
+  admin: false
+
 - id: phone.ring
   title: Ring my phone
   words: [find phone, lost phone]

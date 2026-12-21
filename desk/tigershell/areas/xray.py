@@ -88,7 +88,9 @@ def state():
     folder = str(Path(file).parent) if file else _folder(current.get("title", "")) if app == "dolphin" else "FOLDER"
     rows = []
     if _enabled and not why:
-        rows = [_row(row, file, folder) for row in _menu(app)]
+        from .. import phone_link
+        rows = [_row(row, file, folder) for row in _menu(app)
+                if not row["command"].startswith("desk phone ") or phone_link.enabled()]
     return {"enabled": _enabled, "app": app, "name": _APPS.get(app, name.capitalize()),
             "apps": list(_APPS.values()), "window": current.get("window", ""), "why": why,
             "file": file, "rows": rows, "text": "on" if _enabled else "off"}

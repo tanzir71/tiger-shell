@@ -35,7 +35,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
             text: root.needsPhone ? "Pair a phone first. Downloads still show up here without one." :
-                  "Downloads, captures and files from the phone show up here, newest first."
+                  "Downloads and captures show up here, newest first."
         }
         Kit.Button {
             Layout.alignment: Qt.AlignHCenter

@@ -18,6 +18,8 @@ PlasmoidItem {
     property bool reading: false
     property bool again: false
     property bool confirming: false
+    property var phone: ({})
+    readonly property var paired: (phone.devices || []).find(d => d.main && d.paired)
     property bool soundPage: false
     Outputs {
         id: outputs
@@ -47,7 +49,7 @@ PlasmoidItem {
         id: desk
         onShowWindow: name => { if (name === "control") root.expanded = !root.expanded }
         onChanged: area => {
-            if (["panel", "controls", "stick", "xray", "networks"].includes(area)) root.refresh()
+            if (["panel", "controls", "stick", "xray", "networks", "phone"].includes(area)) root.refresh()
         }
     }
     onExpandedChanged: {
@@ -94,6 +96,7 @@ PlasmoidItem {
         }
         reading = true
         again = false
+        desk.state("phone", data => { root.phone = data.ok === false ? {} : data })
         desk.state("panel", function(data) {
             root.reading = false
             if (data.ok === false) root.message = data.message
@@ -442,12 +445,53 @@ PlasmoidItem {
                                             id: status
                                             Layout.fillWidth: true
                                             pixels: 11
-                                            text: tile.pending ? "Turning on…" : !tile.failure ? tile.entry.subtitle || ""
+                                            text: tile.pending ? "Turning on…" :
+                                                tile.key === "bluetooth" && tile.active && !root.phone.link &&
+                                                tile.entry.subtitle === root.phone.savedName ? "On" : !tile.failure ? tile.entry.subtitle || ""
                                                 : tile.failure.reason === "hard" ? "Blocked by a switch" : "Could not turn on"
                                             color: tile.failure ? root.warn : root.secondary
                                             C.ToolTip.visible: truncated && (tile.hovered || tile.visualFocus)
                                             C.ToolTip.text: text
                                         }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Group {
+                        visible: root.phone.pairedOnce === true
+                        implicitHeight: desk.grow(55)
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.margins: 12
+                            spacing: 10
+                            Symbol { glyphName: "device-mobile"; color: root.secondary }
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 1
+                                Label { text: "Phone link"; font.weight: Font.Medium }
+                                Label {
+                                    Layout.fillWidth: true
+                                    pixels: 11
+                                    color: root.secondary
+                                    text: !root.phone.link ? "Off" : root.paired ?
+                                        root.paired.name + (root.paired.battery != null ? ", " + root.paired.battery + "%" : "") : "On"
+                                }
+                            }
+                            C.Switch {
+                                checked: root.phone.link === true
+                                checkable: false
+                                padding: 0
+                                enabled: !root.writing
+                                Accessible.name: "Phone link"
+                                onClicked: root.choose("phone.link", checked ? "off" : "on")
+                                indicator: Rectangle {
+                                    implicitWidth: 30; implicitHeight: 18; radius: 9
+                                    color: root.phone.link ? root.accent : root.track
+                                    Rectangle {
+                                        x: root.phone.link ? 14 : 2; y: 2
+                                        width: 14; height: 14; radius: 7
+                                        color: root.phone.link ? desk.palette.accentOn || desk.onAccent : root.ink
                                     }
                                 }
                             }

@@ -14,6 +14,12 @@ Kit.Window {
     height: Math.min(Math.max(content.implicitHeight + 38, question ? question.requestedHeight + 32 : 0, 142),
                      screen.desktopAvailableHeight - 96)
     signal sendFiles()
+    property bool linked: false
+    function checkLink() { Kit.Theme.call("State", ["phone"], data => { root.linked = data.link === true }) }
+    Qml.Connections {
+        target: desk
+        function onChanged(area) { if (root.visible && area === "phone") root.checkLink() }
+    }
     property string page: "overview"
     property var info: ({})
     property var folders: []
@@ -120,6 +126,7 @@ Kit.Window {
         })
     }
     onVisibleChanged: {
+        if (visible) checkLink()
         if (!visible) { cancel(); return }
         if (!writing) { info = {}; folders = []; refresh() }
     }
@@ -386,14 +393,14 @@ Kit.Window {
             }
             Line {
                 visible: root.page === "overview" && root.privateBoot && !root.info.missing
-                text: "To keep something, copy it to another drive or to your phone."
+                text: root.linked ? "To keep something, copy it to another drive or to your phone." : "To keep something, copy it to another drive."
             }
             RowLayout {
                 visible: root.page === "overview" && !!root.info.live && !root.info.missing
                 enabled: !root.checking
                 spacing: 6
                 Kit.Button { visible: root.privateBoot; text: "Open Files"; onClicked: root.open("files") }
-                Kit.Button { visible: root.privateBoot; text: "Send to phone"; onClicked: root.sendFiles() }
+                Kit.Button { visible: root.privateBoot && root.linked; text: "Send to phone"; onClicked: root.sendFiles() }
                 Kit.Button {
                     visible: root.allowed && !root.locked && (!root.privateBoot || !!root.medium.total)
                     text: "Set up saving"

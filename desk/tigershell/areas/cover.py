@@ -133,7 +133,7 @@ async def _finish(review, boxes):
         return {"ok": True, "next": review.id}
     _end(review.id)
     actions = []
-    if "phone" in _host.areas.modules:
+    if phone.phone_link.enabled() and "phone" in _host.areas.modules:
         actions.append(("send", "Send to phone"))
     if len(review.files) > 1:
         title = f"{len(review.files)} files reviewed"

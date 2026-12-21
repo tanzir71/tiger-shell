@@ -38,6 +38,7 @@ Rectangle {
         C.ScrollBar.vertical: Kit.ScrollBar {}
         Rectangle {
             id: picture
+            opacity: pane.host.linked ? 1 : .42
             visible: !pane.host.compact
             x: Math.round((pane.width - width) / 2) - 2
             y: 20 * pane.unit
@@ -132,7 +133,7 @@ Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
                 font.pixelSize: Kit.Theme.caption
                 color: Kit.Theme.textSecondary
-                text: !pane.here ? "It links again by itself" : pane.host.low ? "Charge the phone soon"
+                text: !pane.host.linked ? "Still paired" : !pane.here ? "It links again by itself" : pane.host.low ? "Charge the phone soon"
                       : "Linked over " + pane.host.link(pane.phone)
             }
         }
@@ -221,10 +222,18 @@ Rectangle {
                 Kit.Button {
                     text: "Forget"
                     kind: "link"
+                    enabled: pane.host.linked
                     onClicked: {
                         pane.host.forgetId = pane.phone.id
                         Qt.callLater(() => { scroll.contentY = Math.max(0, scroll.contentHeight - scroll.height) })
                     }
+                }
+                Kit.Button {
+                    glyph: "gear-six"
+                    Accessible.name: "Phone settings"
+                    surface: Kit.Theme.surfaceHover
+                    onClicked: pane.host.settings()
+                    Kit.Tip { text: "Phone settings"; visible: parent.hovered || parent.visualFocus }
                 }
             }
         }

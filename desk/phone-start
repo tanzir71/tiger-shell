@@ -1,10 +1,22 @@
 #!/bin/sh
 # The live image uses this for both XDG autostart and session bus activation.
 set -eu
+case "${XDG_CONFIG_HOME:-}" in
+    /*) config=$XDG_CONFIG_HOME ;;
+    *) config=$HOME/.config ;;
+esac
+policy=$config/tigershell/phone-link
+# A successful activation without a bus owner leaves clients waiting for 25s.
+inactive() {
+    [ -z "${DBUS_STARTER_BUS_TYPE:-}" ] || exit 1
+    exit 0
+}
+[ -f "$policy" ] && read -r link < "$policy" && [ "$link" = on ] || inactive
 read -r options < /proc/cmdline || exit 1
-case " $options " in
-    *" noautomount "*)
-        [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -f "$XDG_RUNTIME_DIR/tigershell/phone-requested" ] || exit 0
+start=$(sed -n '2p' "$policy")
+case "$start $options " in
+    manual\ *|*" noautomount "*)
+        [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -f "$XDG_RUNTIME_DIR/tigershell/phone-requested" ] || inactive
         ;;
 esac
 exec /usr/bin/kdeconnectd

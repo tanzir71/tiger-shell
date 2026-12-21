@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Service
+Name=Tiger Shell phone actions
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/octet-stream;
+X-KDE-Protocol=file
+X-KDE-MaxNumberOfUrls=1
+X-KDE-Priority=TopLevel
+Actions=tigerSend;
+
+[Desktop Action tigerSend]
+Name=Send to phone
+Icon=tiger-phone
+Exec=desk phone send %f

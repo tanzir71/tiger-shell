@@ -110,7 +110,28 @@ def _shell(undo):
             f.write(_HOOK)
 
 
+def _phone_gate(undo):
+    gate = paths.LIB / "phone-start"
+    if not undo and not gate.is_file():
+        return
+    marker = "# Tiger Shell phone activation\n"
+    for directory, filename, header in (
+        (paths.CONFIG.parent / "autostart", "org.kde.kdeconnect.daemon.desktop",
+         "[Desktop Entry]\nType=Application\nName=KDE Connect"),
+        (paths.STATE.parent / "dbus-1/services", "org.kde.kdeconnect.service",
+         "[D-BUS Service]\nName=org.kde.kdeconnect"),
+    ):
+        path = directory / filename
+        if path.is_symlink() or (path.exists() and not path.read_bytes().startswith(marker.encode())):
+            continue
+        if undo:
+            path.unlink(missing_ok=True)
+        else:
+            settings.write_private(path, f"{marker}{header}\nExec={gate}\n")
+
+
 def _restore(saved):
+    _phone_gate(True)
     _shell(True)
     _scripts(saved, True)
     for unit, (enabled, active) in reversed(list(saved["units"].items())):
@@ -144,4 +165,5 @@ async def setup(request, invoke):
         else:
             await asyncio.to_thread(_system, "enable", *saved["units"])
             await asyncio.to_thread(_shell, False)
+            await asyncio.to_thread(_phone_gate, False)
     return result

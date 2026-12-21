@@ -199,7 +199,7 @@ Item {
                 x: -12
                 spacing: 4
                 Repeater {
-                    model: view.titles
+                    model: view.host.linked ? view.titles : ["Arrivals"]
                     delegate: Kit.Button {
                         required property int index
                         required property string modelData
@@ -220,19 +220,19 @@ Item {
                 y: head.wrap ? buttons.height + 4 : Math.round((buttons.height - height) / 2)
                 spacing: 6
                 RowLayout {
-                    visible: view.tab === 0 && arrivals.total > 0 && !arrivals.allRules
+                    visible: view.host.linked && view.tab === 0 && arrivals.total > 0 && !arrivals.allRules
                     spacing: 6
                     Kit.Icon { name: "shield-check"; edge: 14; tint: Kit.Theme.stateOk }
                     Label { text: arrivals.summary }
                     TapHandler { onTapped: arrivals.allRules = true }
                 }
                 Kit.Button {
-                    visible: !view.tab && !arrivals.total && !arrivals.allRules
+                    visible: view.host.linked && !view.tab && !arrivals.total && !arrivals.allRules
                     text: "Rules"
                     onClicked: arrivals.allRules = true
                 }
                 Kit.Button {
-                    visible: !view.tab && (arrivals.allRules ? !!view.peer : !view.peer)
+                    visible: view.host.linked && !view.tab && (arrivals.allRules ? !!view.peer : !view.peer)
                     text: "Pair a phone"
                     onClicked: view.host.pair()
                 }

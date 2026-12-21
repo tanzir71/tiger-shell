@@ -29,6 +29,7 @@ HELP = """desk — control Tiger Shell from the terminal
   practice start|open|stop SITE  Use dvwa or juice-shop on this computer
   report KIND SCOPE [INPUT]    Read local evidence using a recipe from Toolbox
   phone list|pair|ring|forget  Manage your phone
+  phone link [on|off]          Read or change the phone link
   phone send FILE...           Send files to your phone
   arrivals | networks | devices See files, connections or devices
   loadout show                 Read your setup
@@ -87,6 +88,10 @@ def parse(words: list[str]) -> Request:
     if cmd == "practice" and count == 2 and args[0] in ("start", "open", "stop") and args[1] in ("dvwa", "juice-shop"):
         return act("practice", args[0], 5, site=args[1])
     if cmd == "phone" and args:
+        if args == ["link"]:
+            return act("phone", "link", 7)
+        if count == 2 and args[0] == "link" and args[1] in ("on", "off"):
+            return act("phone", "link", 7, enabled=args[1] == "on")
         if args[0] == "send" and count > 1:
             return act("phone", "send", 7, files=[str(Path(p).expanduser().absolute()) for p in args[1:]])
         if count == 1 and args[0] in ("list", "pair", "ring", "forget"):

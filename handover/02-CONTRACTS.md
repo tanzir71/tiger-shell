@@ -83,7 +83,7 @@ desk put "command line"      place it in the terminal in front, without running 
 desk type "text" [--terminal] put finished text into the app in front
 desk theme [ID [--login] | --next]    show or change, optionally include the login screen
 desk wallpaper [ID | mine]
-desk phone list | pair | send FILE... | ring | forget
+desk phone list | pair | send FILE... | ring | forget | link [on|off]
 desk arrivals | desk networks | desk devices
 desk practice start|open|stop dvwa|juice-shop
 desk loadout show | save FILE | check FILE | use FILE
@@ -322,7 +322,7 @@ The desk window process owns `io.github.tanzir71.TigerShell.UI`. Only that conne
 
 ## Phone
 
-Opening Phone calls `Act("phone", "open", {})` after unlocking. It asks D-Bus to start KDE Connect, then configures the Bluetooth provider once. A pairing search (`refresh`) does the same. Passive state reads, including Arrivals, never start it. With `noautomount` the image gates both XDG and D-Bus launch through `/usr/lib/tigershell/phone-start` until the request creates `$XDG_RUNTIME_DIR/tigershell/phone-requested`. No permission carries across sign-out.
+Opening Phone calls `Act("phone", "open", {})` after unlocking. Only an enabled link can start KDE Connect or configure its Bluetooth provider. A fresh home starts off. Pair a phone or `desk phone link on` enables it. Passive state reads, including Arrivals, never start it. Both XDG and D-Bus launch through `/usr/lib/tigershell/phone-start`. When startup is manual or the kernel has `noautomount`, opening Phone creates `$XDG_RUNTIME_DIR/tigershell/phone-requested` for this login. Actions `resume` and `unpin` dismiss the pending question and remove Phone from the dock respectively.
 
 Build `tools/kdeconnect/build.sh` against the pinned Kali source. Install `kdeconnect`, `kdeconnect-libs` and `qml6-module-org-kde-kdeconnect` at `26.08.3-1+tiger1` together. Bluetooth is required at compile time. `phone-bluetooth-configured` in the configuration folder records the initial provider setup so later user preferences win. `main-phone` holds a KDE Connect device ID. A single paired phone becomes the main one. An offline main phone is never replaced with another reachable device.
 

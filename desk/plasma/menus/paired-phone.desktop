@@ -6,7 +6,12 @@ Icon=tiger-phone
 Exec=desk app phone
 Terminal=false
 Categories=Network;
-Actions=Send;Arrivals;Ring;
+Actions=Send;Arrivals;Ring;Off;
+
+[Desktop Action Off]
+Name=Turn the link off
+Icon=tiger-device-mobile
+Exec=desk phone link off
 
 [Desktop Action Send]
 Name=Send a file…

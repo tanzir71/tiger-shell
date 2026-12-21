@@ -9,7 +9,7 @@ from time import monotonic, time
 
 from dbus_fast import DBusError, Message, MessageFlag, MessageType
 
-from .. import paths, settings
+from .. import paths, settings, phone_link
 from ..controls import ControlError
 from ..portal import require_unlocked
 
@@ -32,6 +32,8 @@ _input_requests = {}
 _input_notices = {}
 _last_seen = {}
 _host = None
+_pending_off = False
+_question = {}
 PLUGINS = {"input": "mousepad", "clipboard": "clipboard", "files": "share",
            "notices": "sendnotifications", "microphone": "tigervoice", "ring": "findmyphone",
            "commands": "runcommand"}
@@ -51,6 +53,8 @@ def _path(key):
 
 
 async def _call(path, interface, method, signature="", body=None, *, destination=BUS):
+    if destination == BUS and method != "quit" and not phone_link.enabled():
+        raise ControlError("The phone link is off.", 4)
     try:
         # Status readers include the bar, search and the actions watcher. None is a request to start Phone.
         flags = MessageFlag.NO_AUTOSTART if destination == BUS else MessageFlag.NONE
@@ -96,7 +100,10 @@ async def _running():
 
 
 async def _open():
-    if "noautomount" in _CMDLINE.read_text(encoding="utf-8", errors="replace").split():
+    prefs = phone_link.preferences()
+    if not prefs["link"]:
+        return
+    if not prefs["start"] or _private():
         # The image also gates XDG and D-Bus activation. This permission lasts for this login only.
         settings.write_private(paths.runtime() / "phone-requested", "1\n")
     if not await _running():
@@ -194,7 +201,7 @@ def _remember_status(device):
     device["lastSeen"] = _last_seen.get(key, {})
 
 
-def _dock_actions(paired):
+def _dock_actions(paired, off=False):
     """Plasma reads desktop actions from disk. Keep the system launcher for unpaired users."""
     name = "io.github.tanzir71.tigershell.phone.desktop"
     original = Path("/usr/share/applications") / name
@@ -205,10 +212,10 @@ def _dock_actions(paired):
     previous = override.read_text(encoding="utf-8") if override.exists() else None
     if previous is not None and not previous.startswith(marker):
         return  # A personal launcher always wins.
-    if not paired:
+    if not paired and not off:
         override.unlink(missing_ok=True)
         return
-    menu = marker + (paths.PLASMA / "menus/paired-phone.desktop").read_text(encoding="utf-8")
+    menu = marker + (paths.PLASMA / "menus" / ("phone-off.desktop" if off else "paired-phone.desktop")).read_text(encoding="utf-8")
     if previous != menu:
         settings.write_private(override, menu)
 
@@ -236,13 +243,15 @@ def _describe(data):
 async def state():
     async with _lock:
         try:
-            if not await _running():
-                return {"desk": "", "main": "", "wifi": False, "bluetooth": False, "devices": [],
-                        "sending": {}, "text": "Open Phone to look for devices.",
+            prefs = phone_link.preferences()
+            prefs.update(private=_private(), question=_question, pendingOff=_pending_off, alone=False)
+            if not prefs["link"] or not await _running():
+                return {**prefs, "desk": "", "main": "", "wifi": False, "bluetooth": False, "devices": [],
+                        "sending": {}, "text": "Open Phone to look for devices." if prefs["link"] else "The phone link is off.",
                         "picture": (paths.WALLPAPERS / "sundar.jpg").as_uri(),
                         "manual": (paths.DATA.parent / "manual/connect-your-phone/index.html").as_uri()}
             data = await _snapshot()
-            return {**data, "text": _describe(data), "sending": transfer_status()}
+            return {**prefs, **data, "alone": _alone(data), "text": _describe(data), "sending": transfer_status()}
         except (OSError, ValueError) as error:
             raise ControlError("Check the main phone setting.", 1) from error
 
@@ -357,7 +366,8 @@ async def authorized(key, permission):
 
 
 async def from_daemon(sender):
-    return sender == await _call("/org/freedesktop/DBus", _DBUS, "GetNameOwner", "s", [BUS], destination=_DBUS)
+    return phone_link.enabled() and sender == await _call(
+        "/org/freedesktop/DBus", _DBUS, "GetNameOwner", "s", [BUS], destination=_DBUS)
 
 
 async def _input_prompts(data):
@@ -494,6 +504,141 @@ async def _progress():
                 _totals.pop(path, None)
 
 
+def _private():
+    return "noautomount" in _CMDLINE.read_text(encoding="utf-8", errors="replace").split()
+
+
+def _alone(data, key=None):
+    inputs = [d["id"] for d in data["devices"] if d.get("paired") and d.get("reachable")
+              and d.get("permissions", {}).get("input")]
+    return bool(inputs) and (not key or inputs == [key]) and not phone_link.local_input()
+
+
+def _ask(kind, key=""):
+    global _question
+    _question = {"kind": kind, "id": key}
+    _host.ShowWindow("phone:settings")
+    return {"ok": False, "alone": True, "message": "Nothing else can type here. Check Phone settings."}
+
+
+def _clear_question():
+    global _pending_off, _question
+    _pending_off, _question = False, {}
+
+
+def _moving():
+    transfers = _host.areas.modules.get("phonefiles")
+    if transfers and (job := transfers.moving()):
+        return {"name": job["name"], "amount": job["done"] + " of " + job["size"]}
+    if _outgoing:
+        return {"name": "A file", "amount": ""}
+    return {}
+
+
+async def _stop():
+    # Stop the current session bus owner only. Its launcher already checks the saved switch.
+    if await _running():
+        with suppress(ControlError):
+            await _call("/MainApplication", "org.qtproject.Qt.QCoreApplication", "quit")
+        for _ in range(40):
+            if not await _running():
+                return
+            await asyncio.sleep(.1)
+        raise ControlError("KDE Connect is still running. Close it or sign out.", 1)
+
+
+def _file_actions(active):
+    folder = paths.STATE.parent / "kio/servicemenus"
+    target = folder / "tiger-phone.desktop"
+    marker = "# Generated by Tiger Shell\n"
+    if target.is_symlink() or (target.exists() and not target.read_text(encoding="utf8").startswith(marker)):
+        return
+    if not active:
+        target.unlink(missing_ok=True)
+        return
+    text = marker + (paths.PLASMA / "menus/phone-files.desktop").read_text(encoding="utf8")
+    if not target.exists() or target.read_text(encoding="utf8") != text:
+        settings.write_private(target, text)
+        target.chmod(0o700)
+
+
+async def _disable():
+    phone_link.save(link=False)
+    _clear_question()
+    (paths.runtime() / "phone-requested").unlink(missing_ok=True)
+    _dirty.set()
+    _outgoing.clear()
+    _totals.clear()
+    _input_requests.clear()
+    _input_notices.clear()
+    if transfers := _host.areas.modules.get("phonefiles"):
+        transfers.disconnect()
+    if speech := _host.areas.modules.get("speech"):
+        for key in _last_seen:
+            speech.revoke(key)
+    await _stop()
+
+
+async def _setting(action, args):
+    global _pending_off, _question
+    if action == "unpin":
+        from . import setup
+        pins = await setup.dock()
+        await setup.dock([key for key in pins if key != "phone"])
+        return {"ok": True, "message": "Removed from the dock"}
+    if action == "resume":
+        _clear_question()
+        return {"ok": True, "message": "Kept on"}
+    enabled = args.get("enabled")
+    if type(enabled) is not bool or type(args.get("now", False)) is not bool:
+        raise ControlError("Choose on or off.")
+    if action == "link":
+        if enabled:
+            _clear_question()
+            phone_link.save(link=True)
+            _dirty.set()
+            await _open()
+        else:
+            if phone_link.enabled() and not args.get("now"):
+                if await _running() and _alone(await _snapshot()):
+                    return _ask("link")
+                if job := _moving():
+                    _pending_off = True
+                    _question = {"kind": "busy", **job}
+                    _dirty.set()
+                    _host.ShowWindow("phone:settings")
+                    return {"ok": False, "busy": True, "message": "The link will turn off after the file arrives."}
+            await _disable()
+    elif not phone_link.enabled():
+        raise ControlError("Turn on the phone link first.")
+    elif action == "start":
+        if not enabled:
+            if await _running():
+                settings.write_private(paths.runtime() / "phone-requested", "1\n")
+        phone_link.save(start=enabled)
+    elif action == "way":
+        name = args.get("name")
+        if name not in ("wifi", "bluetooth"):
+            raise ControlError("Choose Wi-Fi or Bluetooth.")
+        way = "lan" if name == "wifi" else name
+        providers = await _providers()
+        if way not in providers:
+            raise ControlError("This connection is unavailable.")
+        if not enabled and not args.get("now"):
+            data = await _snapshot()
+            if _alone(data) and not any(d["permissions"].get("input") and set(d["links"]) - {way}
+                                        for d in data["devices"] if d["reachable"]):
+                return _ask("way", name)
+        await _call(ROOT, DAEMON, "setLinkProviderState", "sb", [providers[way][1], enabled])
+        if (await _providers()).get(way, (None, None, None))[2] is not enabled:
+            raise ControlError("KDE Connect could not change that connection.")
+        if way == "bluetooth":
+            settings.write_private(_BLUETOOTH, "1\n")
+        _clear_question()
+        _dirty.set()
+    return {"ok": True, "message": "Saved"}
+
+
 async def act(action, args):
     if action == "notice" and isinstance(args.get("id"), str):
         if args.get("action") == "retry":
@@ -504,19 +649,27 @@ async def act(action, args):
             return await _answer_input(args)
     if action == "list" and not args:
         return {"ok": True, **await state()}
+    if action == "link" and not args:
+        return {"ok": True, "text": "on" if phone_link.enabled() else "off"}
     if action not in ("pair", "accept", "reject", "forget", "main", "permission", "ring", "send", "refresh",
+                      "link", "start", "way", "unpin", "resume",
                       "finish", "rename", "bluetooth", "open"):
         raise ControlError("Choose a phone and a pairing action.")
     async with _lock:
         try:
             await require_unlocked(_host.bus)
+            if action in ("link", "start", "way", "unpin", "resume"):
+                return await _setting(action, args)
             if action == "pair" and not args:
+                await _setting("link", {"enabled": True})
                 _host.ShowWindow("phone:pair")
                 return {"ok": True, "message": "Choose a phone and compare the code on both screens."}
             if action in ("open", "refresh"):
                 await _open()
                 if action == "open":
                     return {"ok": True}
+            if not phone_link.enabled():
+                raise ControlError("Turn on the phone link first.", 4)
             if action == "rename":
                 message = await _rename(args.get("name"))
                 _dirty.set()
@@ -538,7 +691,11 @@ async def act(action, args):
                 finally:
                     _dirty.set()
             elif action == "permission":
+                if (args.get("name") == "input" and args.get("enabled") is False
+                        and _alone(data, args.get("id")) and args.get("now") is not True):
+                    return _ask("input", args.get("id"))
                 message = await _permission(data, args)
+                _clear_question()
             elif action in ("ring", "send"):
                 message = await _transfer(action, data, args)
                 if isinstance(message, dict):
@@ -552,6 +709,7 @@ async def act(action, args):
 
 
 async def watch():
+    global _question
     rules = (f"type='signal',sender='{BUS}',path_namespace='{ROOT}'",
              f"type='signal',sender='{_DBUS}',interface='{_DBUS}',member='NameOwnerChanged',arg0='{BUS}'")
 
@@ -573,16 +731,17 @@ async def watch():
             await _call("/org/freedesktop/DBus", _DBUS, "AddMatch", "s", [rule], destination=_DBUS)
         _dirty.set()
         while True:
-            if _outgoing:
+            if _outgoing or _pending_off:
                 try:
                     await asyncio.wait_for(_dirty.wait(), 1)
                 except TimeoutError:
-                    async with _lock:
-                        before = transfer_status()
-                        await _progress()
-                        if before != transfer_status():
-                            _host.Changed("phone")
-                    continue
+                    if not _pending_off:
+                        async with _lock:
+                            before = transfer_status()
+                            await _progress()
+                            if before != transfer_status():
+                                _host.Changed("phone")
+                        continue
             else:
                 await _dirty.wait()
             await asyncio.sleep(.15)
@@ -590,18 +749,38 @@ async def watch():
             async with _lock:
                 await _progress()
                 with suppress(ControlError, OSError, ValueError):
-                    data = await _snapshot()
-                    await _input_prompts(data)
-                    if not _remembered() and data["main"]:
-                        settings.write_private(_MAIN, data["main"] + "\n")
+                    if _pending_off:
+                        if job := _moving():
+                            _question = {"kind": "busy", **job}
+                        elif await _running() and _alone(await _snapshot()):
+                            _clear_question()
+                            _ask("link")
+                        else:
+                            await _disable()
+                    if not phone_link.enabled():
+                        await _stop()
+                    elif await _running():
+                        data = await _snapshot()
+                        await _input_prompts(data)
+                        if not _remembered() and data["main"]:
+                            settings.write_private(_MAIN, data["main"] + "\n")
+                        paired = next((d for d in data["devices"] if d.get("main")), None)
+                        if not paired:
+                            paired = next((d for d in data["devices"] if d["paired"]), None)
+                        if paired and phone_link.preferences()["savedName"] != paired["name"]:
+                            phone_link.save(pairedOnce=True, savedName=paired["name"])
+                with suppress(OSError, ValueError):
+                    prefs = phone_link.preferences()
+                    await asyncio.to_thread(_file_actions, prefs["link"])
                     if (paths.STATE / "panels.json").exists():
-                        await asyncio.to_thread(_dock_actions, any(d["paired"] for d in data["devices"]))
+                        await asyncio.to_thread(_dock_actions, prefs["pairedOnce"], not prefs["link"] and prefs["pairedOnce"])
             _host.Changed("phone")
             if "commands" in _host.areas.modules:
                 _host.areas.modules["commands"].refresh()
     finally:
         with suppress(OSError, ValueError):
             _dock_actions(False)
+            _file_actions(False)
         _outgoing.clear()
         _totals.clear()
         _input_requests.clear()

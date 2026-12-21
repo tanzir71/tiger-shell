@@ -74,6 +74,8 @@ def test_watch_one_session(monkeypatch):
 
 @pytest.fixture
 def desk(monkeypatch, tmp_path):
+    monkeypatch.setattr(phone.phone_link, "FILE", tmp_path / "phone-link")
+    phone.phone_link.save(link=True)
     host = SimpleNamespace(bus=object(), Changed=Mock(), notice=AsyncMock(), controls=Controls(),
                            areas=SimpleNamespace(call=AsyncMock()), dispatch=AsyncMock())
     for module in (commands, arrivals):

@@ -151,6 +151,10 @@ async def state():
             main = phone._remembered()
             _expire(time.time())
             rows = list(_landing.values()) + [_public(row, main) for row in _rows]
+            if not phone.phone_link.enabled():
+                main = ""
+                rows = [dict(r, phone=False, confirmed=False, canRemove=False, other="", source="stick")
+                        for r in rows if r["stick"] or r.get("status") == "landing"]
             rows = rows[:256]
             checked = max((r.get("checked", "") for r in rows if r.get("confirmed") and r["stick"]), default="")
             text = "\n".join(f"{r['name']} · {r['size']} bytes · {r['when']} · from {r['source']}" for r in rows)
@@ -396,7 +400,7 @@ async def act(action, args):
 
 
 async def _announce(row):
-    main = phone._remembered()
+    main = phone._remembered() if phone.phone_link.enabled() else ""
     decision = files.decision(loadout.read_rules(), row)
     if decision == "do nothing" or (row.get("origin") == "Capture" and decision == "ask me"):
         return
@@ -411,7 +415,7 @@ async def _announce(row):
             pass
     if row["source"] == "stick":
         title = "Landed on the stick"
-        choices = [("send", "Send to phone"), ("check", "Check it")]
+        choices = ([("send", "Send to phone")] if main else []) + [("check", "Check it")]
     else:
         title = "Received from the phone" if row["path"] else "Landed on the phone"
         choices = ([("open", "Open")] if row["path"] else []) + [("keep", "Keep on both"), ("show", "Show")]

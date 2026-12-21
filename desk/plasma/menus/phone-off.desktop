@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Phone
+Icon=tiger-phone
+Exec=desk app phone
+Terminal=false
+Categories=Network;
+Actions=Enable;Arrivals;
+
+[Desktop Action Enable]
+Name=Turn the link on
+Icon=tiger-device-mobile
+Exec=desk phone link on
+
+[Desktop Action Arrivals]
+Name=Open Arrivals
+Icon=tiger-download-simple
+Exec=desk ui toggle arrivals

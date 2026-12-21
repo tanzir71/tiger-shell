@@ -90,6 +90,8 @@ def test_export_coordinates_metadata_and_source(tmp_path):
 
 @pytest.fixture
 def desk(tmp_path, monkeypatch):
+    monkeypatch.setattr(phone.phone_link, "FILE", tmp_path / "phone-link")
+    phone.phone_link.save(link=True)
     host = SimpleNamespace(bus=None, notice=AsyncMock(return_value="saved"), Changed=Mock(), ShowWindow=Mock(),
                            areas=SimpleNamespace(modules={"phone": phone}))
     for area in (capture, phone, cover):

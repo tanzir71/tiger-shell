@@ -286,7 +286,7 @@ FocusScope {
             {id: "send", label: "Send to " + (shelf.host.recipient?.name || "phone"),
              disabled: !row?.there || !shelf.host.recipient},
             {id: "remove", label: "Take off the shelf", key: "Del", divider: true}
-        ]
+        ].filter(a => a.id !== "send" || !!shelf.host.recipient)
         function showFor(entry) {
             files.currentIndex = entry.index
             row = entry.modelData

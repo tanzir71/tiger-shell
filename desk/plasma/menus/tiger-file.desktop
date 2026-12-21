@@ -6,12 +6,7 @@ MimeType=application/octet-stream;
 X-KDE-Protocol=file
 X-KDE-MaxNumberOfUrls=1
 X-KDE-Priority=TopLevel
-Actions=tigerSend;tigerExplain;
-
-[Desktop Action tigerSend]
-Name=Send to phone
-Icon=tiger-phone
-Exec=desk phone send %f
+Actions=tigerExplain;
 
 [Desktop Action tigerExplain]
 Name=Show the command

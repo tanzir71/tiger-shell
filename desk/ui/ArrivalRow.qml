@@ -165,7 +165,7 @@ Rectangle {
             Row {
                 visible: !card.flagged
                 spacing: 4
-                Mark { label: "Phone"; present: !!(card.row.phone || card.row.other) }
+                Mark { visible: card.hasPhone; label: "Phone"; present: !!(card.row.phone || card.row.other) }
                 Mark { label: "Stick"; present: !!card.row.stick }
             }
             Item {

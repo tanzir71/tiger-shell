@@ -54,7 +54,11 @@ Kit.Panel {
     readonly property var selected: results[list.currentIndex] || null
     readonly property var preview: selected?.preview || {}
     readonly property var signs: [[">", "a command"], ["?", "cheat-sheets"], ["=", "work it out"],
-                                  ["$", "settings"], ["@", "phone"]]
+                                  ["$", "settings"], ["@", "phone"]].filter(p => p[0] !== "@" || root.linked)
+    property bool linked: false
+    function phoneState() {
+        Kit.Theme.call("State", ["phone"], data => { root.linked = data.link === true })
+    }
     readonly property var hints: ({">": "Put an editable line in Terminal", "?": "Find a cheat-sheet",
                                    "=": "Try (3 + 2) * 4 or 2 GiB in MiB", "$": "Find a setting",
                                    "@": "Ring it, send a file, or choose a clip"})
@@ -148,7 +152,8 @@ Kit.Panel {
                 query.forceActiveFocus()
             }
         }
-        if (miss) Kit.Theme.act("find", "web", {query: value}, done)
+        if (row.id === "resume:ring") Kit.Theme.call("Open", [row.id, "resume"], done)
+        else if (miss) Kit.Theme.act("find", "web", {query: value}, done)
         else if (sign === "@") Kit.Theme.act("find", "phone", {id: row.id, phone: row.phone}, done)
         else if (sign === ">") Kit.Theme.call("Put", [row.preview.command], done)
         else Kit.Theme.call("Open", [row.id, choice], done)
@@ -172,7 +177,7 @@ Kit.Panel {
         status = ""
     }
     onVisibleChanged: {
-        if (visible) { query.forceActiveFocus(); search() }
+        if (visible) { phoneState(); query.forceActiveFocus(); search() }
         else {
             ++generation
             waiting.stop()
@@ -187,6 +192,7 @@ Kit.Panel {
     Qml.Connections {
         target: desk
         function onChanged(area) {
+            if (area === "phone" && root.visible) root.phoneState()
             if (area === "find" || (area === "phone" && root.sign === "@")
                     || (area === "controls" && root.sign === "$")) root.search()
         }

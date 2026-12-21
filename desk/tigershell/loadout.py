@@ -18,7 +18,7 @@ RULES = paths.CONFIG / "arrival-rules.json"
 KINDS = ("a photo or PDF", "a photo", "a PDF", "a screenshot", "a file")
 DEVICES = {"phone": "stick", "stick": "phone"}
 CONTROLS = ("wifi", "bluetooth", "sound.mic", "sound.mute", "sound.volume",
-            "screen.brightness", "screen.night", "notifications.quiet", "xray")
+            "screen.brightness", "screen.night", "notifications.quiet", "xray", "phone.link")
 LIMIT = 65536
 
 

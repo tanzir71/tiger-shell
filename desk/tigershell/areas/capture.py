@@ -164,7 +164,8 @@ async def _finished(path, mode):
         choices.append(("cover", "Cover"))
         choices.append(("keep", "Keep in notes"))
     choices.append(("open", "Open"))
-    if "phone" in _host.areas.modules and (paths.UI / "Phone.qml").is_file():
+    from .. import phone_link
+    if phone_link.enabled() and "phone" in _host.areas.modules and (paths.UI / "Phone.qml").is_file():
         choices.append(("send", "Send to phone"))
     if not video:
         choices.append(("delete", "Delete"))

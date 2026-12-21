@@ -213,7 +213,7 @@ The less common moments, and the last look at all of them.
 | M12-17 The website says what waits | Built | See which features are still ideas, how Toolbox counts its tools and when the phone app can be installed |
 | M12-18 Small screens, and the last look | Built | Larger text leaves room for the main buttons and folds sidebars into Menu on small screens |
 | M12-19 The Shelf | Built | Drop files on the island and drag them out in another workspace |
-| M12-20 Phone switches | Planned |  |
+| M12-20 Phone switches | Building now |  |
 
 ### M13 Optional (5 of 5)
 

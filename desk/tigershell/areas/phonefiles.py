@@ -288,6 +288,17 @@ def queued(token):
     return _jobs.get(token, {}).get("status", "")
 
 
+def moving():
+    return next((_row(job) for job in _jobs.values() if job["status"] in ("moving", "sending")), {})
+
+
+def disconnect():
+    _sources.clear()
+    for job in _jobs.values():
+        if job["status"] in ("waiting", "moving", "sending"):
+            _set(job, "stopped")
+
+
 async def act(action, args):
     await require_unlocked(_host.bus)
     key = args.get("id")

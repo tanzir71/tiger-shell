@@ -32,6 +32,7 @@ Windows.Window {
     property bool announced: false
     property bool choosing: false
     property var sources: []
+    property bool linked: false
     property string sourceId: ""
     property string app: ""
     property string words: ""
@@ -78,6 +79,7 @@ Windows.Window {
             }
             root.app = data.app || "The app"
             root.sources = data.sources || []
+            root.linked = data.link === true
             root.sourceId = data.source || ""
             root.seconds = data.seconds || 0
             root.levels = data.levels || []
@@ -90,7 +92,7 @@ Windows.Window {
     Qml.Connections {
         target: desk
         function onChanged(area) {
-            if (area === "speech") root.refresh()
+            if (area === "speech" || area === "phone") root.refresh()
         }
         function onDownChanged() {
             if (desk.down) {
@@ -323,7 +325,8 @@ Windows.Window {
             }
             Choice {
                 id: action
-                visible: ["changed", "missing", "silent"].includes(root.phase)
+                visible: root.phase === "changed" || (root.phase === "missing" && root.linked)
+                         || (root.phase === "silent" && (root.linked || root.sources.length > 0))
                 Accessible.name: link.text
                 onClicked: {
                     if (root.phase === "changed") root.report("copy")

@@ -96,6 +96,19 @@ async def act(action, args):
     mine = bool(recipes and recipes.marked())
     query = args.get("query")
     if action == "search":
+        from .. import phone_link
+        if isinstance(query, str) and not phone_link.enabled():
+            key = query.lower().strip().lstrip("@$").strip()
+            if key in ("ring", "ring my phone", "ring phone", "find my phone", "lost phone"):
+                return [dict(find.Entry("resume:ring", "Setting", "Turn the phone link on, and ring it",
+                                        "The phone link is off", "device-mobile").public(1),
+                             actions=[{"id": "resume", "title": "Turn on and ring"}]),
+                        dict(find.Entry("resume:manual", "Page", "Connect your phone", "Manual", "book").public(2),
+                             actions=[{"id": "read", "title": "Read the manual"}])]
+            if query.lstrip().startswith("@"):
+                return []
+            return [row for row in index.search(query, mine=mine) if row["id"] not in
+                    ("control:phone.ring", "control:phone.confirm")]
         if isinstance(query, str) and len(query) <= 256 and query.lstrip().startswith("@"):
             return find.phone_rows(await _host.areas.call("phone"), query.lstrip()[1:].strip())
         return index.search(query, mine=mine)
@@ -132,6 +145,22 @@ async def act(action, args):
     if action != "open":
         raise ControlError("Choose a search result first.")
     choice = args.get("action")
+    if args.get("id") == "resume:manual" and choice == "read":
+        from .. import paths
+        result = await asyncio.to_thread(launch, ["xdg-open", str(paths.DATA.parent / "manual/connect-your-phone/index.html")])
+        if not result.ok:
+            raise ControlError(result.message, 4)
+        return {"ok": True, "message": "Opened the manual"}
+    if args.get("id") == "resume:ring" and choice == "resume":
+        await _host.areas.call("phone", "link", {"enabled": True})
+        for _ in range(12):
+            data = await _host.areas.call("phone")
+            if not data["link"]:
+                break
+            if any(d["main"] and d["reachable"] for d in data["devices"]):
+                return await _host.areas.call("phone", "ring", {"id": data["main"]})
+            await asyncio.sleep(.5)
+        raise ControlError("The main phone is still away. Open Phone to check the link.")
     item = index.resolve(args.get("id"), choice)
     if item.mine_only and not mine:
         raise ControlError("The connection changed. Open Recipes to check it.")

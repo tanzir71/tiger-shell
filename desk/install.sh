@@ -109,6 +109,7 @@ install -m 0755 sddm/set-login-theme "$lib/set-login-theme"
 install -m 0755 practice/practice-session "$lib/practice-session"
 install -m 0644 practice/practice-php.conf "$lib/practice-php.conf"
 install -m 0755 watch/check-home-network "$lib/check-home-network"
+install -m 0755 phone-start "$lib/phone-start"
 install -Dm0644 watch/tiger-keyboard.{socket,service} -t /usr/lib/systemd/system
 install -Dm0644 udev/91-tiger-keyboard.rules -t /usr/lib/udev/rules.d
 if [[ -d /run/systemd/system ]]; then

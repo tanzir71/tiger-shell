@@ -77,7 +77,8 @@ def state():
         return {"phase": "idle", "bound": _bound}
     return {"phase": clip.phase, "bound": _bound, "id": clip.id, "phone": bool(clip.peer),
             "levels": list(clip.levels), "seconds": clip.frames // _RATE,
-            "sources": clip.sources, "source": clip.source, "app": clip.app}
+            "sources": [s for s in clip.sources if not s["id"].startswith("phone:") or phone.phone_link.enabled()],
+            "link": phone.phone_link.enabled(), "source": clip.source, "app": clip.app}
 
 
 async def act(action, args):
@@ -133,7 +134,7 @@ async def act(action, args):
                 clip.cancel()
                 await _host.notice("speech", "Microphone changed", "Hold the shortcut to speak into " + choice["name"] + ".")
         return {"ok": True, "message": "Source chosen"}
-    if action == "phone" and clip.phase in ("missing", "silent"):
+    if action == "phone" and phone.phone_link.enabled() and clip.phase in ("missing", "silent"):
         clip.cancel()
         _host.ShowWindow("phone")
         return {"ok": True, "message": "Opened Phone"}

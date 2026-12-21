@@ -184,7 +184,7 @@ PlasmoidItem {
             DropArea {
                 id: files
                 anchors.fill: parent
-                enabled: style.phone && !style.unavailable
+                enabled: style.phone && !style.unavailable && !!root.recipient
                 keys: ["text/uri-list"]
                 property string hint
                 property string targetId
