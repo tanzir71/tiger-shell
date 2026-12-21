@@ -7276,10 +7276,10 @@
    "title": "Written",
    "sheet": "Capture and speaking: Speaking: one strip, one bubble",
    "note": "The words show for 4 seconds above where they went. Nothing is shown while you speak: SayDraft reads the whole sentence first.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "312 by 80, Bangla with the same sentence above In Slate and a green tick. Two island samples agree. Font edges differ. Also timed a synthetic result pasted into real Kate.",
    "by": "codex",
-   "at": "2026-12-21T01:04Z",
+   "at": "2026-12-21T01:10Z",
    "compared": "2026-12-21T01:05Z",
    "points": [
     2,
