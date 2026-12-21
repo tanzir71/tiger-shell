@@ -470,10 +470,10 @@
    "title": "All of it",
    "sheet": "X11 A slow look at the desk",
    "note": "A picture every second, not a film. Press to click, hold for right-click.",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": "",
+   "by": "gemini",
+   "at": "2026-12-21T14:23Z",
    "picture": "handover/design/optional/X11/X11.1.jpg",
    "numbers": "handover/design/optional/X11-slow-look.txt",
    "size": [
@@ -499,10 +499,10 @@
    "title": "Closer",
    "sheet": "X11 A slow look at the desk",
    "note": "Pinch, or press Zoom. The small picture shows where you are.",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": "",
+   "by": "gemini",
+   "at": "2026-12-21T14:23Z",
    "picture": "handover/design/optional/X11/X11.2.jpg",
    "numbers": "handover/design/optional/X11-slow-look.txt",
    "size": [
@@ -528,10 +528,10 @@
    "title": "Over Bluetooth",
    "sheet": "X11 A slow look at the desk",
    "note": "Says how old the picture is, so nobody presses on something that moved.",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": "",
+   "by": "gemini",
+   "at": "2026-12-21T14:23Z",
    "picture": "handover/design/optional/X11/X11.3.jpg",
    "numbers": "handover/design/optional/X11-slow-look.txt",
    "size": [
@@ -590,10 +590,10 @@
    "have": "Not implemented on Android yet",
    "where": "android/desk PhoneExtrasModels, android/app DeskViewManager & DeskViewScreen",
    "prove": "Unit and manager tests cover denial, timeout, 1s/4s polling, reverse coords, stale/replay rejection, permission loss, Done, background pause and peer change",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "gemini",
+   "at": "2026-12-21T14:23Z"
   }
  ]
 }

@@ -88,7 +88,7 @@ The shared folder and slow look at the desk, chosen by the owner.
 | Item | State | Note |
 |---|---|---|
 | A8-01 Shared folder from the desk | Built | Added X10 shared folder browser over paired tiger-folder channel with SHA-256 verified copies, Stop, Bluetooth wait retry and offline Comes later |
-| A8-02 Slow look at the desk | Planned |  |
+| A8-02 Slow look at the desk | Building now |  |
 
 ### Later, phone app
 
