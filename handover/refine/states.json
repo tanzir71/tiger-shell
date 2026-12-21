@@ -6435,10 +6435,10 @@
    "title": "Nothing is new",
    "sheet": "Watch and Connections: Watch",
    "note": "The resting state. It says when it last looked, so quiet reads as working.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Shield, grouped list and last observation time agree. The total is four for four simulated entries. Text edges differ in software.",
    "by": "codex",
-   "at": "2026-12-21T00:10Z",
+   "at": "2026-12-21T00:14Z",
    "compared": "2026-12-21T00:13Z",
    "points": [
     2,
