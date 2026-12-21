@@ -16457,13 +16457,16 @@
    "title": "On the desk: one row in the menu",
    "sheet": "A folder both can open",
    "note": "Files gets one more row. The folder itself is Shared with phone, in Home.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the real Dolphin menu on report.txt. Send and Share are adjacent. Dolphin puts Show the command before both and paints the highlight only on hover.",
    "by": "codex",
-   "at": "2026-12-21T12:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T12:35Z",
+   "compared": "2026-12-21T12:34Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/X10/X10.4.jpg",
    "picture": "handover/design/optional/X10/X10.4.jpg",
    "numbers": "handover/design/optional/X10-shared-folder.txt",
    "size": [
@@ -16487,9 +16490,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:34Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:34Z",
+   "points": [
+    1,
+    3
+   ],
+   "ours": "tests/parity/refine/X10/X10.6.jpg",
    "picture": "handover/design/optional/X10/X10.6.jpg",
    "numbers": "handover/design/optional/X10-shared-folder.txt",
    "size": [
