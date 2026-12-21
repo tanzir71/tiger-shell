@@ -36,7 +36,7 @@ RowLayout {
         })
         if (area === "speech") bridge.state("speech", d => { strip.dictating = d.phase === "listening" })
         if (area === "capture") bridge.state("capture", d => {
-            strip.elapsed = d.busy && d.mode === "record" ? d.elapsed || 0 : -1
+            strip.elapsed = d.busy && d.mode === "record" && typeof d.elapsed === "number" ? d.elapsed : -1
             if (strip.elapsed < 0) strip.problem = ""
         })
     }

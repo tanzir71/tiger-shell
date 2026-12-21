@@ -13,6 +13,14 @@ ROUTER = "Cafe Guest has a different router"
 WATCH = ("devices", "A new device joined Home lab", "Calls itself pi-lab. First seen 17:12.", ["I know it", "Look closer"])
 REPLY = ("phone", "Rafi", "Did the router update go through?", ["Reply"])
 CASES = {
+    "R13.8": ("capture", "42 words copied", "“Firmware 4.2.1, released 9 December. Before you update, save the…”",
+              ["Open in Slate"], "tiger-text-aa"),
+    "R13.9": ("capture", "No words found", "Choose a smaller part, with the text larger on the screen.",
+              ["Try again"], "tiger-text-aa"),
+    "R13.10": ("capture", "Nothing was captured", "You pressed Escape.", [], "tiger-camera"),
+    "R13.11": ("capture", "The recording stopped", "The stick is full. Check the partial recording in Captures.",
+               ["Make room", "Show"], "tiger-warning"),
+    "R13.12": ("capture", "Picture saved", "In Captures, and copied", ["Open", "Send to phone"], "tiger-camera"),
     "R5.1": ARRIVAL,
     "R5.2": ("tools", "Map my network finished", "5 devices answered. One is new since Thursday and has no name yet. "
              "It joined at 17:12 and has asked the router for its address 4 times since then.", ["See what changed"]),

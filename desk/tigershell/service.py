@@ -308,12 +308,12 @@ class Desk(ServiceInterface):
                 self._forget_notifications()
 
     async def notice(self, area, title, text, actions=(), *, tag="", icon="", timeout=6000,
-                     urgent=False, resident=False):
+                     urgent=False, resident=False, preview=None):
         """Replace a tagged event in Plasma, issuing a fresh single-use action id each time."""
         async with self.notice_lock:
-            return await self._notify(area, title, text, actions, tag, icon, timeout, urgent, resident)
+            return await self._notify(area, title, text, actions, tag, icon, timeout, urgent, resident, preview)
 
-    async def _notify(self, area, title, text, actions, tag, icon, timeout, urgent, resident):
+    async def _notify(self, area, title, text, actions, tag, icon, timeout, urgent, resident, preview=None):
         key = uuid4().hex
         previous = self.notice_tags.get(tag, 0)
         if previous in self.notification_ids:
@@ -326,7 +326,8 @@ class Desk(ServiceInterface):
             while len(self.notice_actions) >= 128:
                 self._discard(next(iter(self.notice_actions)))
             self.notice_actions[key] = (area, {button["id"] for button in buttons})
-        self.Notice(encode(dict(id=key, area=area, title=title, text=text, actions=buttons)))
+        # Recognized words and screenshot URLs belong only in Plasma's notification.
+        self.Notice(encode(dict(id=key, area=area, title=title, text="" if area == "capture" else text, actions=buttons)))
         try:
             async with asyncio.timeout(5):
                 if self.notifications is None:
@@ -339,6 +340,8 @@ class Desk(ServiceInterface):
                         self.notifications.on_notification_closed(self._closed)
                 flat = [field for button in buttons for field in (button["id"], button["title"])]
                 hints = {"urgency": Variant("y", 2 if urgent else 1), "resident": Variant("b", resident)}
+                if area == "capture" and preview is not None:
+                    hints["x-kde-urls"] = Variant("as", [preview.as_uri()])
                 number = await self.notifications.call_notify("Tiger Shell", previous, icon, title, text,
                                                                flat, hints, timeout)
                 if tag:

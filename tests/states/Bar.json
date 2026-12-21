@@ -15,6 +15,11 @@
    }
   }
  },
+ "Bar.recording": {
+  "answers": {
+   "State capture": {"busy":true, "mode":"record", "elapsed":42, "bytes":18000000, "target":"window"}
+  }
+ },
  "Bar.21": {
   "answers": {
    "State speech": {

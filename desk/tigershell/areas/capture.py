@@ -2,8 +2,12 @@
 import asyncio
 from contextlib import suppress
 from datetime import datetime
+import errno
+from html import escape
+import os
 from pathlib import Path
 import re
+import shutil
 import stat
 from time import monotonic
 from uuid import uuid4
@@ -18,7 +22,10 @@ _MODES = ("area", "window", "screen", "record", "text")
 _host = None
 _job = None
 _mode = ""
-_started = 0
+_started = None
+_output = None
+_target = "area"
+_pointer = True
 _recorder = None
 _notices = {}
 
@@ -29,13 +36,18 @@ def bind(host):
 
 
 def recording():
-    if _mode == "record" and _job and not _job.done():
+    if _mode == "record" and _job and not _job.done() and _started is not None:
         return int(monotonic() - _started)
     return None
 
 
 def state():
+    size = 0
+    if _output and _mode == "record":
+        with suppress(OSError):
+            size = _output.lstat().st_size
     return {"busy": bool(_job and not _job.done()), "mode": _mode, "elapsed": recording(),
+            "target": _target, "pointer": _pointer, "bytes": size,
             "modes": [{"id": mode, "title": _entry(mode)["title"]} for mode in _MODES]}
 
 
@@ -75,13 +87,25 @@ def _identity(path):
     return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns
 
 
+class NoWords(ControlError):
+    pass
+
+
+async def _read_text(path):
+    result = await asyncio.to_thread(run, arguments(_entry("text")["set"], {"file": str(path)}), timeout=90)
+    if not result.ok:
+        raise ControlError("Check the English and Bangla language packs.", 1)
+    if not result.output.strip():
+        raise NoWords("Choose a smaller part, with the text larger on the screen.", 1)
+    return result.output.rstrip("\f\n")
+
+
 async def _copy(path, mode):
     await require_unlocked(_host.bus)
+    words = ""
     if mode == "text":
-        result = await asyncio.to_thread(run, arguments(_entry(mode)["set"], {"file": path}), timeout=90)
-        if not result.ok or not result.output.strip():
-            raise ControlError("No words copied. Check the selection and the English and Bangla language packs.", 1)
-        data, mime = result.output.rstrip("\f\n").encode("utf-8"), "text/plain;charset=utf-8"
+        words = await _read_text(path)
+        data, mime = words.encode("utf-8"), "text/plain;charset=utf-8"
     elif mode == "record":
         data, mime = (path.as_uri() + "\r\n").encode("ascii"), "text/uri-list"
     else:
@@ -90,27 +114,83 @@ async def _copy(path, mode):
     result = await asyncio.to_thread(run, ["wl-copy", "--type", mime], stdin=data, forks=True)
     if not result.ok:
         raise ControlError("Could not copy from this capture. Open the file to try again.", 1)
+    return words
+
+
+async def _result(path, mode, identity, title, detail, choices, *, icon="tiger-camera", preview=False):
+    actions = [{"id": key, "title": label} for key, label in choices]
+    key = await _host.notice("capture", title, detail, actions, icon=icon,
+                             preview=path if preview else None)
+    if actions:
+        while len(_notices) >= 128:
+            _notices.pop(next(iter(_notices)))
+        _notices[key] = (path, mode, identity, {action["id"] for action in actions})
+
+
+def _arrived(path):
+    if "arrivals" in _host.areas.modules:
+        _host.areas.modules["arrivals"].captured(path)
 
 
 async def _finished(path, mode):
     identity = _identity(path)
-    if "arrivals" in _host.areas.modules:
-        _host.areas.modules["arrivals"].captured(path)
-    heading = "Recording saved" if mode == "record" else "Picture saved"
-    detail = path.name
-    if mode == "text":
+    _arrived(path)
+    video = mode == "record"
+    heading = "Recording saved" if video else "Picture saved"
+    detail = "In Captures"
+    choices = []
+    if not video:
         try:
-            await _copy(path, mode)
-            heading = "Text copied"
+            words = await _copy(path, mode)
+        except NoWords as error:
+            return await _result(path, mode, identity, "No words found", str(error),
+                                 [("retry", "Try again")], icon="tiger-text-aa")
         except ControlError as error:
-            detail = f"{path.name}\n{error}"
-    actions = [{"id": "copy", "title": "Copy"}, {"id": "open", "title": "Open"}]
+            detail = f"Saved in Captures. {error}"
+            choices.append(("copy", "Copy"))
+        else:
+            if mode == "text":
+                count = len(words.split())
+                short = " ".join(words.split())
+                if len(short) > 66:
+                    short = short[:65].rsplit(" ", 1)[0] + "…"
+                return await _result(path, mode, identity, f"{count} word{'s' if count != 1 else ''} copied",
+                                     "“" + escape(short, quote=False) + "”", [("slate", "Open in Slate")],
+                                     icon="tiger-text-aa")
+            detail = "In Captures, and copied"
+    else:
+        choices.append(("copy", "Copy"))
+    choices.append(("open", "Open"))
     if "phone" in _host.areas.modules and (paths.UI / "Phone.qml").is_file():
-        actions.append({"id": "send", "title": "Send to phone"})
-    key = await _host.notice("capture", heading, detail, actions)
-    while len(_notices) >= 128:
-        _notices.pop(next(iter(_notices)))
-    _notices[key] = (path, mode, identity, {a["id"] for a in actions})
+        choices.append(("send", "Send to phone"))
+    if not video:
+        choices.append(("delete", "Delete"))
+    await _result(path, mode, identity, heading, detail, choices, preview=not video)
+
+
+async def _no_room(path, mode):
+    identity = None
+    detail = "The stick is full. Make room and try again."
+    choices = [("room", "Make room")]
+    if path and mode == "record":
+        with suppress(OSError, ControlError):
+            identity = _identity(path)
+            _arrived(path)
+            detail = "The stick is full. Check the partial recording in Captures."
+            choices.append(("open", "Show"))
+    await _result(path, mode, identity, "The recording stopped" if mode == "record" else "No room for the picture",
+                  detail, choices, icon="tiger-warning")
+
+
+def _open_note(words):
+    folder = Path.home() / "Notes"
+    folder.mkdir(mode=0o700, exist_ok=True)
+    note = folder / f"Capture {datetime.now():%Y-%m-%d %H-%M-%S} {uuid4().hex[:8]}.md"
+    # Write a literal Markdown code block, even for recognized links or markup.
+    with os.fdopen(os.open(note, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as stream:
+        for line in words.splitlines():
+            stream.write("    " + line + "\n")
+    return launch(["slate", str(note)])
 
 
 def _remember_recorder(process):
@@ -146,17 +226,83 @@ async def _stop():
     raise ControlError("Finish selecting the area or stop the recording in Spectacle.")
 
 
-async def _take(mode, app, pid, recipient=""):
-    global _mode, _recorder
+def _spectacle(mode, path):
+    source = _entry("area" if mode == "text" else mode)
+    argv = arguments(source["set"], {"file": str(path)})
+    if mode == "record":
+        argv[argv.index("-R") + 1] = {"area": "region", "screen": "screen", "window": "window"}[_target]
+        if _pointer:
+            argv.append("--pointer")
+    return argv
+
+
+async def _recording_progress(path):
+    global _started
+    # Spectacle creates the WebM after the selection. Its tray item also
+    # becomes available at that point, not when the process is launched.
+    while not path.is_file():
+        await asyncio.sleep(.25)
+    _started = monotonic()
+    _host.Changed("capture")
+    while True:
+        await asyncio.sleep(1)
+        with suppress(OSError, ControlError, TimeoutError):
+            if _full(path):
+                await _stop()
+                return True
+
+
+def _full(path):
+    # Leave room for the recorder to finish its container and write the index.
+    return shutil.disk_usage(path.parent).free < 8 * 1024 * 1024
+
+
+async def _choose_screen(output):
+    """Use Spectacle's active-screen mode only after KWin confirms the requested output."""
+    name, index = output
+    kwin = ("org.kde.KWin", "/KWin", "org.kde.KWin", "activeOutputName")
+    active, = await _call(_host.bus, *kwin)
+    if active != name:
+        await _call(_host.bus, "org.kde.kglobalaccel", "/component/kwin", "org.kde.kglobalaccel.Component",
+                    "invokeShortcut", "s", [f"Switch to Screen {index}"])
+        for _ in range(8):
+            await asyncio.sleep(.05)
+            active, = await _call(_host.bus, *kwin)
+            if active == name:
+                break
+        else:
+            raise ControlError("The displays changed. Choose the screen again.")
+
+
+async def _take(mode, app, pid, recipient="", output=None):
+    global _mode, _recorder, _started, _output
+    path = progress = None
     try:
         path = await asyncio.to_thread(_path, mode, app)
-        source = _entry("area" if mode == "text" else mode)
+        _output = path
+        if _full(path):
+            await _no_room(path, mode)
+            return
         await require_unlocked(_host.bus)
         if mode == "window":
             await front.return_to(pid)
+        if output:
+            await _choose_screen(output)
+            await require_unlocked(_host.bus)
         # -i keeps this request independent of any already open Spectacle editor.
-        options = {"started": _remember_recorder} if mode == "record" else {}
-        result = await interactive(arguments(source["set"], {"file": path}), **options)
+        if mode == "record":
+            progress = asyncio.create_task(_recording_progress(path))
+        options = {"started": _remember_recorder} if progress else {}
+        result = await interactive(_spectacle(mode, path), **options)
+        if progress:
+            progress.cancel()
+            with suppress(asyncio.CancelledError):
+                if await progress:
+                    await _no_room(path, mode)
+                    return
+        if _full(path) and (not result.ok or mode == "record" or not path.exists()):
+            await _no_room(path, mode)
+            return
         if not result.ok:
             raise ControlError(result.message, 1)
         if path.exists():
@@ -170,11 +316,18 @@ async def _take(mode, app, pid, recipient=""):
                 return
             await _finished(path, mode)
         else:
-            await _host.notice("capture", "Capture cancelled", "No file was saved.")
+            await _host.notice("capture", "Nothing was captured", "No file was saved.", icon="tiger-camera")
     except (OSError, ValueError, ControlError, TimeoutError) as error:
-        await _host.notice("capture", "Capture stopped", str(error))
+        if isinstance(error, OSError) and error.errno in (errno.ENOSPC, errno.EDQUOT):
+            await _no_room(path, mode)
+        else:
+            await _host.notice("capture", "Capture stopped", str(error), icon="tiger-warning")
     finally:
-        _recorder = None
+        if progress and not progress.done():
+            progress.cancel()
+            with suppress(asyncio.CancelledError):
+                await progress
+        _recorder = _started = _output = None
         _mode = ""
         _host.Changed("capture")
 
@@ -187,6 +340,11 @@ async def _respond(args):
     path, mode, identity, _ = record
     try:
         await require_unlocked(_host.bus)
+        if choice == "room":
+            _host.ShowWindow("stick")
+            return {"ok": True}
+        if choice == "retry":
+            return start("text")
         if _identity(path) != identity:
             raise ControlError("The file changed. Check it in Files first.", 1)
         if choice == "send":
@@ -196,6 +354,20 @@ async def _respond(args):
             if not result.ok:
                 raise ControlError(result.message, 1)
             return {"ok": True, "message": "Opened"}
+        if choice == "delete":
+            result = await asyncio.to_thread(run, ["gio", "trash", "--", str(path)])
+            if not result.ok:
+                raise ControlError("Could not move the picture to the bin.")
+            return {"ok": True, "message": "Moved to the bin"}
+        if choice == "slate":
+            words = await _read_text(path)
+            await require_unlocked(_host.bus)
+            if _identity(path) != identity:
+                raise ControlError("The picture changed. Read it again.")
+            result = await asyncio.to_thread(_open_note, words)
+            if not result.ok:
+                raise ControlError("The words are in Notes. Check that Slate is installed.")
+            return {"ok": True, "message": "Opened in Slate"}
         await _copy(path, mode)
         return {"ok": True, "message": "Copied"}
     except (OSError, ValueError, ControlError, TimeoutError) as error:
@@ -204,23 +376,40 @@ async def _respond(args):
 
 
 async def act(action, args):
+    if action == "cancelDelay" and not args:
+        await _host.notice("capture", "Nothing was captured", "You pressed Escape.", icon="tiger-camera")
+        return {"ok": True}
     if action == "stop" and not args:
         return await _stop()
     if action == "notice":
         return await _respond(args)
+    if action == "record":
+        target = args.get("target", "area")
+        pointer = args.get("pointer", _pointer)
+        if set(args) - {"target", "pointer"} or target not in ("area", "window", "screen") or type(pointer) is not bool:
+            raise ControlError("Choose a recording area, window or screen and a pointer setting.")
+        return start(action, target=target, pointer=pointer)
+    if action == "screen" and args:
+        name, index = args.get("output"), args.get("index")
+        if (set(args) != {"output", "index"} or not isinstance(name, str) or not name or len(name) > 128
+                or type(index) is not int or not 0 <= index <= 7):
+            raise ControlError("Choose an available screen.")
+        return start(action, output=(name, index))
     if action not in _MODES or args:
         raise ControlError("Choose area, window, screen, record or text.")
     return start(action)
 
 
-def start(action, recipient=""):
-    global _job, _mode, _started
+def start(action, recipient="", *, target="area", pointer=None, output=None):
+    global _job, _mode, _target, _pointer
     if _job and not _job.done():
         raise ControlError("Finish the current capture in Spectacle first.", 1)
     current = front.behind_panel()
     _mode = action
-    _started = monotonic()
-    _job = asyncio.create_task(_take(action, current.get("resourceClass", ""), current.get("pid", 0), recipient))
+    _target = target
+    if pointer is not None:
+        _pointer = pointer
+    _job = asyncio.create_task(_take(action, current.get("resourceClass", ""), current.get("pid", 0), recipient, output))
     _host.Changed("capture")
     return {"ok": True, "message": "Capture requested"}
 

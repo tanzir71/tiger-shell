@@ -200,7 +200,7 @@ The less common moments, and the last look at all of them.
 | M12-04 The private start modes keep their word | Built | Touch nothing waits for Phone and asks before opening drives. My desk asks only for the stick’s encrypted space |
 | M12-05 Watch | Built | Watch puts new devices first and keeps names and history separate for each connection |
 | M12-06 Connections | Built | Connections shows when devices joined, compares a changed router and opens pairing from the same panel. |
-| M12-07 Capture | Planned |  |
+| M12-07 Capture | Building now |  |
 | M12-08 Speaking | Planned |  |
 | M12-09 Look and Loadouts | Planned |  |
 | M12-10 Welcome | Planned |  |

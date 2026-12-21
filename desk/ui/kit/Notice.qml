@@ -28,7 +28,9 @@ Item {
     readonly property bool more: grouped && popup.index === 2
     readonly property bool folded: grouped && popup.index > 2
     readonly property bool styled: more || ours || transfer || (phone && (popup.hasReplyAction || popup.iconName === "tiger-phone"))
-    readonly property bool symbol: /^(tiger-(check|warning|battery-low|usb|headphones))$/.test(mark)
+    readonly property bool symbol: /^(tiger-(check|warning|battery-low|usb|headphones|camera|text-aa))$/.test(mark)
+    readonly property string picture: ours && mark === "tiger-camera" && popup.urls?.length === 1
+        && /^file:\/\/\/.*\/Captures\/[^/]+\.png$/.test(String(popup.urls[0])) ? String(popup.urls[0]) : ""
     // Bodies can contain arbitrary markup. Do not load images or links from it.
     readonly property string detail: transfer ? transferText() : (popup.body || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
         .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&amp;/g, "&")
@@ -187,7 +189,8 @@ Item {
             isMask: card.symbol
             color: card.mark === "tiger-check" ? card.colours.stateOk || card.bridge.ok
                  : card.mark === "tiger-warning" && /^(Could not|The stick is full)/.test(card.popup.summary)
-                 ? card.stop : /warning|battery/.test(card.mark) ? card.bridge.warning : card.muted
+                 ? card.stop : /warning|battery/.test(card.mark) || card.popup.summary === "No words found"
+                 ? card.bridge.warning : card.muted
             source: card.symbol ? card.mark : ""
         }
         Image {
@@ -268,6 +271,25 @@ Item {
                     width: parent.width * Math.min(100, parseInt(card.percent || "0")) / 100
                     height: 4; radius: 2; color: card.accent
                 }
+            }
+        }
+        Item { width: 1; height: 10; visible: thumbnail.visible }
+        Rectangle {
+            id: thumbnail
+            width: parent.width
+            height: Math.round(96 * card.factor)
+            color: card.colours.surfaceTerminal || card.bridge.raised
+            radius: 8
+            visible: shot.status === Image.Ready
+            Image {
+                id: shot
+                anchors.fill: parent
+                anchors.margins: 3
+                cache: false
+                asynchronous: true
+                source: card.picture
+                sourceSize: Qt.size(width * 2, height * 2)
+                fillMode: Image.PreserveAspectFit
             }
         }
         Item { width: 1; height: 10; visible: buttons.visible || editor.visible }

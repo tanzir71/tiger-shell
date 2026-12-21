@@ -161,31 +161,31 @@
   words: [screenshot, selection, region]
   kind: action
   set: "spectacle -b -n -i -r -o {file}"
-  explain: Select a rectangle to save as a picture.
-  touches: Pictures/Captures
+  explain: Select a rectangle to save and copy as a picture.
+  touches: Pictures/Captures and clipboard
   admin: false
 - id: capture.window
   title: Window
   words: [screenshot, active]
   kind: action
   set: "spectacle -b -n -i -a -o {file}"
-  explain: Saves a picture of the active window.
-  touches: Pictures/Captures
+  explain: Saves and copies a picture of the active window.
+  touches: Pictures/Captures and clipboard
   admin: false
 - id: capture.screen
   title: Screen
   words: [screenshot, monitor]
   kind: action
   set: "spectacle -b -n -i -m -o {file}"
-  explain: Saves a picture of the screen with the pointer.
-  touches: Pictures/Captures
+  explain: Saves and copies a picture of the active screen.
+  touches: Pictures/Captures and clipboard
   admin: false
 - id: capture.record
   title: Record
   words: [video, region]
   kind: action
   set: "spectacle -R region -b -n -i -o {file}"
-  explain: Records a selected area until you stop it in Spectacle.
+  explain: Records a selection until you stop it in the bar or Spectacle.
   touches: Videos/Captures
   admin: false
 - id: capture.text
