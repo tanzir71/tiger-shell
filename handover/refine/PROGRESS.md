@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**638 of 649 finished.** 3 to do, 8 built, not checked, 557 checked, 81 left out.
+**639 of 649 finished.** 3 to do, 7 built, not checked, 558 checked, 81 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 2 of 2 | - | - |
 | M10-08 Find a tool | 9 of 9 | - | - |
-| M10-09 The tool's own column | 13 of 21 | R24.7-9, R24.11-13, R24.16-17 | - |
+| M10-09 The tool's own column | 14 of 21 | R24.8-9, R24.11-13, R24.16-17 | - |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 12 of 12 | - | - |
@@ -161,6 +161,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R7.11 Line is in Terminal** (2026-12-21, codex): Confirmed delivery shows the local line, green confirmation and terminal return hint.
 - **R7.12 Terminal is busy** (2026-12-21, codex): Busy prompt shows the exact warning with Try again and Copy instead. The shorter local line moves the warning up.
 - **R24.6 Installing** (2026-12-21, codex): TestDisk shows the handoff, Enter instruction and automatic refresh hint. The prompt is editable, so it only claims delivery.
+- **R24.7 Just installed** (2026-12-21, codex): The package refresh changes to On this stick now and an available command. TestDisk also needs an admin explanation.
 - **R7.3 Found, and the first one chosen** (2026-12-21, codex): Five local reviews in the shared order with the first selected and explained. The detail shows a saved project and an example instead of a live site. KWin adds title buttons.
 - **R7.4 Nothing found** (2026-12-21, codex): The empty state echoes the query and offers three usable local suggestions. The two extra examples reflect the revised tasks and sit under the hint.
 - **R24.1 One job, with everything in it** (2026-12-21, codex): Web job with the installed filter, level groups and first level open. Counts reflect the catalogue and the selected starter is its local site component review.
@@ -191,4 +192,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R29.10 Speaking** (2026-12-21, codex): The live input picker shows only the laptop and headset. Plasma draws the actual recording timer.
 - **R29.11 The launcher** (2026-12-21, codex): The ring query shows a deliberate turn-on action and the manual. The desktop launcher also keeps its two-pane preview.
 - **R29.12 A file is still moving** (2026-12-21, codex): Compared the moving filename, progress, pending shutdown and Turn off now button. The network name is optional when the panel is unavailable.
-- **R29.13 The phone is the only keyboard** (2026-12-21, codex): Checked the keyboard warning, Keep it on and Turn off above connection controls. The heading and warning use the shared kit.

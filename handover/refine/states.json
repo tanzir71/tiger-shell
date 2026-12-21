@@ -11768,10 +11768,10 @@
    "title": "Just installed",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "Says it for 6 seconds. Then it is an ordinary tool.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The package refresh changes to On this stick now and an available command. TestDisk also needs an admin explanation.",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T14:01Z",
    "points": [
     2,
