@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T02:55Z",
+ "updated": "2026-12-21T03:14Z",
  "milestones": [
   {
    "id": "M0",
@@ -1537,10 +1537,10 @@
      "summary": "One look for both, and no surprise about Caps Lock.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Sign-in and locking share a quieter clock and keyboard warnings, with only counts for notices on the lock screen",
      "started": "2026-12-21T02:55Z",
-     "finished": "",
+     "finished": "2026-12-21T03:14Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T03:14Z",
+   "id": "M12-15",
+   "state": "done",
+   "text": "Sign-in and locking share a quieter clock and keyboard warnings, with only counts for notices on the lock screen",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T02:55Z",
    "id": "M12-14",
@@ -2228,13 +2235,6 @@
    "id": "M9-02",
    "state": "doing",
    "text": "GTK menu bars stay in their windows on Wayland: the appmenu module now loads only in X11 sessions. Ingle packaging no longer collides with the shared control folder. 124 tests pass. Next: KWin QPainter crash in the TCG guest (#19), ingle-only rebuild result.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:56Z",
-   "id": "M9-02",
-   "state": "doing",
-   "text": "desk setup --undo now restores colours, frames, terminal profile, lock screen, wallpaper and GTK imports from appearance.json, keeping later edits. 118 tests pass. Next: KWin crash after setup in the QEMU guest (#19), then GTK and code-oss menus with tiger-qa:editors.",
    "by": "codex"
   }
  ]
