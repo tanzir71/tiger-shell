@@ -36,4 +36,6 @@ Test denial, timeout, a one-time grant, Always for one named device, permission 
 
 Desktop verification used an isolated Plasma session, a recording peer and a synthetic PipeWire video source. The virtual KWin compositor displayed the permission dialog but reported “Unsupported compositing type” when starting the real screen stream. Verify the complete screen path on a GPU-backed Plasma desktop. Do not treat a portal prompt or a successful JPEG test alone as proof of live sharing.
 
+The desktop sign-in test used a disposable offline pairing. Both Tiger Shell and KDE Connect still listed it after switching off, signing in again and switching back on. TCP and UDP port 1716 closed when switched off. Check reconnection with a physical phone on Wi-Fi and Bluetooth separately.
+
 Report the Android commit, package ID, version, signed APK artifact location and checksum, Android and Plasma versions, selected display and scale, tested transports, transfer results and any deviations. Use the existing Android release process. Keep signing materials, pairing identifiers, real file names and captured screens out of the repository. Desktop tests use a recording peer and synthetic content. They cannot certify the APK or the radio link.

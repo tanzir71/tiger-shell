@@ -145,7 +145,7 @@
    }
   }
  },
- "ExtraSettings.1": {},
+ "ExtraSettings.1": {"size": [1080, 660]},
  "ExtraSettings.2": {
   "theme": "padma",
   "size": [

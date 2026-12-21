@@ -16515,13 +16515,16 @@
    "title": "The desk asks first",
    "sheet": "A slow look at the desk",
    "note": "Each time, unless Phone says Always: that is for the day no monitor works. No answer is no.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared both choices, named phone, explanation, icon and time in Plasma. All three sampled colours matched. Native padding follows the running theme.",
    "by": "codex",
-   "at": "2026-12-21T12:49Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T12:53Z",
+   "compared": "2026-12-21T12:49Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/X11/X11.4.jpg",
    "picture": "handover/design/optional/X11/X11.4.jpg",
    "numbers": "handover/design/optional/X11-slow-look.txt",
    "size": [
@@ -16545,9 +16548,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:49Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:49Z",
+   "points": [
+    3,
+    5
+   ],
+   "ours": "tests/parity/refine/X11/X11.5.jpg",
    "picture": "handover/design/optional/X11/X11.5.jpg",
    "numbers": "handover/design/optional/X11-slow-look.txt",
    "size": [
@@ -16571,9 +16577,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:49Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:49Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/X11/X11.6.jpg",
    "picture": "handover/design/optional/X11/X11.6.jpg",
    "numbers": "handover/design/optional/X11-slow-look.txt",
    "size": [

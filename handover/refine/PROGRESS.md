@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**633 of 649 finished.** 11 to do, 5 built, not checked, 534 checked, 99 left out.
+**634 of 649 finished.** 11 to do, 4 built, not checked, 535 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -64,7 +64,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-04 Cover before you share | 11 of 11 | - | - |
 | M13-05 Run here and review the result | 11 of 11 | - | - |
 | M13-06 A folder both can open | 4 of 4 | - | - |
-| M13-07 A slow look at the desk | 0 of 5 | X11.4-6, F76, F77 | - |
+| M13-07 A slow look at the desk | 1 of 5 | X11.5-6, F76, F77 | - |
 
 ## Left out, and why
 
@@ -170,6 +170,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **X11.4 The desk asks first** (2026-12-21, codex): Compared both choices, named phone, explanation, icon and time in Plasma. All three sampled colours matched. Native padding follows the running theme.
 - **X10.4 On the desk: one row in the menu** (2026-12-21, codex): Compared the real Dolphin menu on report.txt. Send and Share are adjacent. Dolphin puts Show the command before both and paints the highlight only on hover.
 - **X10.6 Too much at once** (2026-12-21, codex): Checked the large folder name, wait explanation and both actions in the Plasma notice. Plasma chooses the button padding and time.
 - **F74 Shared files** (2026-12-21, codex): A temporary folder and recording peer verified duplicate names, nested lists, a 48000-byte two-chunk copy and its SHA-256, wrong offsets, changed contents, symbolic and hard links and no bytes on list.
@@ -209,4 +210,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F9 Check my router certificate** (2026-12-21, codex): OpenSSL read the generated local PEM, showed both dates and matched the saved gateway. Changing permission prevented delivery to Terminal.
 - **F11 What is this site built with** (2026-12-21, codex): The built-in examples and a temporary project identified PHP, Nginx and Express from project files. No site contacted.
 - **F12 Review site encryption settings** (2026-12-21, codex): A local configuration reported TLSv1.2 and TLSv1.3. Commented directives were omitted and the example was labelled.
-- **F13 Find unlinked pages** (2026-12-21, codex): Scanned saved HTML and PHP links in a temporary folder. The orphan and the example setup page appeared. Linked files and symlinks stayed out.
