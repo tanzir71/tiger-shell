@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 113 of 123 built
+## The desk: 114 of 123 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -188,7 +188,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-16 Alt Tab, keys and screens | Built | Switch windows with Alt+Tab, see volume and brightness under the bar, and preview where windows will land |
 | M11-17 Arranging windows | Built | Arrange respects each app’s minimum width and leaves older windows within reach |
 
-### M12 Refine phone and start (19 of 20)
+### M12 Refine phone and start (20 of 20)
 
 The less common moments, and the last look at all of them.
 
@@ -213,7 +213,7 @@ The less common moments, and the last look at all of them.
 | M12-17 The website says what waits | Built | See which features are still ideas, how Toolbox counts its tools and when the phone app can be installed |
 | M12-18 Small screens, and the last look | Built | Larger text leaves room for the main buttons and folds sidebars into Menu on small screens |
 | M12-19 The Shelf | Built | Drop files on the island and drag them out in another workspace |
-| M12-20 Phone switches | Building now |  |
+| M12-20 Phone switches | Built | Turn the phone link on or off, choose when it starts and keep local Arrivals available. |
 
 ### M13 Optional (5 of 5)
 
