@@ -222,7 +222,7 @@ Offline investigations and three local alarms in Watch.
 | Item | State | Note |
 |---|---|---|
 | M13-01 Offline learning paths | Built | Investigate account events, recorded traffic and files in 18 offline lessons. |
-| M13-02 Three alarms in Watch | Planned |  |
+| M13-02 Three alarms in Watch | Building now |  |
 
 ### Later, the desk
 

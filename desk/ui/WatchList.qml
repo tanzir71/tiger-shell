@@ -86,9 +86,53 @@ Rectangle {
             x: 4
             width: scroll.width - 12
             y: !rail.fresh.length && rail.known.length ? 22 : 16
-            spacing: 12
+            spacing: rail.host.dataSet.alarms ? 9 : 12
             Section { label: "New"; visible: rail.fresh.length > 0; entries: rail.fresh }
             Section { label: "Known"; entries: rail.known }
+            Column {
+                visible: !!rail.host.dataSet.alarms
+                width: groups.width
+                spacing: 2
+                Text {
+                    x: 10
+                    text: "Alarms"
+                    color: Kit.Theme.textTertiary
+                    font { family: Kit.Theme.family; pixelSize: Kit.Theme.caption }
+                    bottomPadding: 4
+                }
+                Repeater {
+                    model: rail.host.dataSet.alarms || []
+                    Kit.Row {
+                        id: alarm
+                        required property var modelData
+                        width: groups.width
+                        implicitHeight: Kit.Theme.grow(34)
+                        text: modelData.title
+                        glyph: modelData.icon
+                        hint: modelData.waiting ? modelData.waiting.toString() : ""
+                        selected: rail.host.alarm === modelData.id
+                        rightPadding: 24
+                        Accessible.description: modelData.waiting ? "Alert waiting" : modelData.enabled ? "On" : "Off"
+                        onClicked: {
+                            rail.host.openAlarm(modelData.id)
+                            rail.chosen()
+                        }
+                        Rectangle {
+                            anchors { verticalCenter: parent.verticalCenter; right: parent.right; rightMargin: 10 }
+                            width: 6; height: 6; radius: 3
+                            color: alarm.modelData.waiting || alarm.modelData.error ? Kit.Theme.stateWarn :
+                                   alarm.modelData.enabled ? Kit.Theme.stateOk : Kit.Theme.lineStrong
+                        }
+                    }
+                }
+                Kit.Row {
+                    width: groups.width
+                    text: "What you decided"
+                    glyph: "clock"
+                    selected: rail.host.alarm === "history"
+                    onClicked: { rail.host.openAlarm("history"); rail.chosen() }
+                }
+            }
         }
     }
     Kit.Row {
@@ -104,6 +148,6 @@ Rectangle {
                 "Network settings"
         Accessible.description: detail + ". Network settings"
         hint: lit || marked ? (rail.host.settings ? "Back" : "Settings") : ""
-        onClicked: { rail.host.settings = !rail.host.settings; rail.chosen() }
+        onClicked: { rail.host.alarm = ""; rail.host.eventKey = ""; rail.host.settings = !rail.host.settings; rail.chosen() }
     }
 }

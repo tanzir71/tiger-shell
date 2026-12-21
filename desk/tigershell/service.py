@@ -27,6 +27,8 @@ _CALLERS = {
 
 
 def _caller(area, action):
+    if area == "devices" and action in ("alarm", "decide", "review"):
+        return (_UI,), "Use the alarm controls in Watch."
     if (area, action) == ("clips", "shelf"):
         return ("org.kde.plasmashell",), "Use the Shelf in the bar."
     return _CALLERS.get(area)

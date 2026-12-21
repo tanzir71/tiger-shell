@@ -28,7 +28,7 @@ Item {
     readonly property bool more: grouped && popup.index === 2
     readonly property bool folded: grouped && popup.index > 2
     readonly property bool styled: more || ours || transfer || (phone && (popup.hasReplyAction || popup.iconName === "tiger-phone"))
-    readonly property bool symbol: /^(tiger-(check|warning|battery-low|usb|headphones|camera|text-aa))$/.test(mark)
+    readonly property bool symbol: /^(tiger-(check|warning|battery-low|usb|headphones|camera|text-aa|network|terminal|keyboard))$/.test(mark)
     property string picture: ""
     // Ask only for this notification's live file. Plasma's attachment layout
     // must not compete for space with this card when the popup expires.
@@ -204,6 +204,9 @@ Item {
             height: width
             isMask: card.symbol
             color: card.mark === "tiger-check" ? card.colours.stateOk || card.bridge.ok
+                 : card.mark === "tiger-network" || card.mark === "tiger-terminal" ||
+                   (card.mark === "tiger-keyboard" && card.popup.summary.includes("waiting"))
+                 ? card.bridge.warning
                  : card.mark === "tiger-warning" && /^(Could not|The stick is full)/.test(card.popup.summary)
                  ? card.stop : /warning|battery/.test(card.mark) || card.popup.summary === "No words found"
                  ? card.bridge.warning : card.muted

@@ -1,0 +1,10 @@
+[Unit]
+Description=Tiger Shell Watch keyboard requests
+
+[Socket]
+ListenSequentialPacket=/run/tiger-keyboard.sock
+SocketMode=0666
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

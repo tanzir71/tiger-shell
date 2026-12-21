@@ -5,7 +5,7 @@ Good ideas, designed, and **not to be built yet**. Each is hard to do well, and 
 | Id | Idea | Why it waits | What this version does instead |
 |---|---|---|---|
 | L01 | Recipes that run, with undo | Undo has to be true. That needs scope checks, real tests and a signed recipe format | M5-04: cards explain, then place the line in the terminal |
-| L02 | Watch, by behaviour | Learning what is normal takes weeks of real data and a way to avoid false alarms | M7-06: says when a new device joins your own network |
+| L02 | Watch, by behaviour | Learning what is normal takes weeks of real data and a way to avoid false alarms | M7-06 covers new devices. M13-02 adds changes to the local gateway, listening TCP ports and USB keyboards. |
 | L03 | The phone as the only screen | Needs a graphics session with no monitor, and a fast picture link. ExtraMonitor's engine is the likely start | Nothing |
 | L04 | Any phone keyboard, live in any app | KDE Connect's newer code has a direct text path. Kali's version does not yet | A2-02: finished text, sent whole |
 | L05 | A start menu that remembers | The menu runs before the disk is unlocked, so it has nowhere safe to write | M8-03: three choices every time |

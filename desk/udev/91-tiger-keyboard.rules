@@ -1,0 +1,2 @@
+# Run before udev publishes the new input node. Only the service can hold it.
+ACTION=="add", SUBSYSTEM=="input", KERNEL=="event[0-9]*", SUBSYSTEMS=="usb", ENV{ID_INPUT_KEYBOARD}=="1", RUN+="/usr/bin/python3 -I -B /usr/lib/tigershell/tigershell/keyboard_guard.py add %k"

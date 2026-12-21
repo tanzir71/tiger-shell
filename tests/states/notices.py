@@ -13,6 +13,14 @@ ROUTER = "Cafe Guest has a different router"
 WATCH = ("devices", "A new device joined Home lab", "Calls itself pi-lab. First seen 17:12.", ["I know it", "Look closer"])
 REPLY = ("phone", "Rafi", "Did the router update go through?", ["Reply"])
 CASES = {
+    "X5.4": ("devices", "Another device answers as your router", "Home 5G. Same address, other hardware.",
+             ["Look closer", "Leave network"], "tiger-network"),
+    "X5.5": ("devices", "python3 opened a door", "Port 8000. Other devices on Home 5G may reach it.",
+             ["It was me", "Close it"], "tiger-terminal"),
+    "X5.6": ("devices", "A new keyboard is waiting", "“USB Keyboard”. It can’t type until you say yes.",
+             ["Keep it off", "Let it type"], "tiger-keyboard"),
+    "X5.7": ("devices", "A new keyboard", "It is the only one here, so it works. Not yours? Pull it out.",
+             ["It is mine"], "tiger-keyboard"),
     "R13.8": ("capture", "42 words copied", "“Firmware 4.2.1, released 9 December. Before you update, save the…”",
               ["Open in Slate"], "tiger-text-aa"),
     "R13.9": ("capture", "No words found", "Choose a smaller part, with the text larger on the screen.",
@@ -75,8 +83,10 @@ async def show(which):
         tags.append(tag)
         buttons = [{"id": "inline-reply" if label == "Reply" else str(i), "title": label}
                    for i, label in enumerate(labels)]
+        persistent = which in ("X5.4", "X5.6")
         await desk.notice(area, title, detail, buttons, tag=tag, icon=icon,
-                          timeout=10000, urgent=which == "R5.11", resident=which == "R5.4")
+                          timeout=0 if persistent else 10000, urgent=persistent or which == "R5.11",
+                          resident=persistent or which == "R5.4")
         await asyncio.sleep(.14)
 
     if which == "R5.8":

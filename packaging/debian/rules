@@ -18,4 +18,5 @@ override_dh_installsystemduser:
 	dh_installsystemduser --no-enable
 
 override_dh_installsystemd:
-	dh_installsystemd --no-enable --no-start
+	dh_installsystemd -ptiger-shell-phone tiger-keyboard.socket
+	dh_installsystemd -Ntiger-shell-phone --no-enable --no-start

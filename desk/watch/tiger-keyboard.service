@@ -1,0 +1,20 @@
+[Unit]
+Description=Hold extra USB keyboards for the active Watch session
+Requires=tiger-keyboard.socket
+After=tiger-keyboard.socket
+
+[Service]
+ExecStart=/usr/bin/python3 -I -B /usr/lib/tigershell/tigershell/keyboard_guard.py serve
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+DevicePolicy=closed
+DeviceAllow=char-input r
+RestrictSUIDSGID=yes
+LockPersonality=yes

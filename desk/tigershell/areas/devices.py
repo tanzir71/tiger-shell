@@ -17,6 +17,7 @@ from ..controls import ControlError
 from ..portal import _call, require_unlocked
 from ..run import arguments, run, session
 from . import networks, recipes
+from ._alarms import Alarms
 
 _FILE = paths.STATE / "devices.json"
 _PRIVATE = "This may be a phone you know, using a private address."
@@ -35,6 +36,7 @@ _checked = ""
 _since = ""
 _previous = ""
 _recent = {}
+_alarms = None
 
 
 def bind(host):
@@ -157,8 +159,10 @@ async def _update(token, line, check, baseline):
     _rows()[mac] = current
     if not baseline:
         _save()
-    if not new or baseline:
+    if not new or baseline or (_alarms and not _alarms.switches["join"]):
         return
+    if _alarms:
+        _alarms.record("join", "Something new joins")
     label = current["name"] or current["maker"]
     line = (f"Calls itself {label}." if current["name"] else f"{label or address}.")
     line += f" First seen {stamp[11:16]}."
@@ -313,7 +317,8 @@ async def state():
     rows.sort(key=lambda r: r["last"], reverse=True)
     rows.sort(key=lambda r: not r["isNew"])
     text = "\n".join(f"{r['title']} · {r['address']} · {r['mac']} · {r['last']}" for r in rows)
-    return {"network": _clean(_scope["name"]), "token": _scope["token"], "mine": allowed,
+    return {**(_alarms.state() if _alarms else {}),
+            "network": _clean(_scope["name"]), "token": _scope["token"], "mine": allowed,
             "wireless": _scope.get("wireless", False), "tooLarge": _scope.get("tooLarge", False),
             "options": recipes.watch_choices(), "awaiting": _awaiting, "checked": _checked if allowed else "",
             "previous": _previous, "since": _since if allowed else "",
@@ -323,6 +328,9 @@ async def state():
 
 async def act(action, args):
     global _checks, _note, _awaiting
+    if _alarms and (action in ("alarm", "decide", "review") or
+                    (action == "notice" and isinstance(args.get("id"), str) and args["id"] not in _notices)):
+        return await _alarms.act(action, args)
     await require_unlocked(_host.bus)
     await _sync()
     key = args.get("id")
@@ -384,8 +392,10 @@ async def act(action, args):
 
 
 async def watch():
-    global _records
+    global _records, _alarms
     _records = _load()
+    _alarms = Alarms(_host, networks._temporary(), lambda: _vendors if _vendors is not None else _manufacturers())
+    alarms_task = asyncio.create_task(_alarms.watch())
     network_changed()
     try:
         while True:
@@ -394,8 +404,9 @@ async def watch():
             with suppress(TimeoutError):
                 await asyncio.wait_for(_dirty.wait(), 10)
     finally:
-        for task in (_monitor, _checks):
+        for task in (_monitor, _checks, alarms_task):
             if task:
                 task.cancel()
                 await asyncio.gather(task, return_exceptions=True)
         _notices.clear()
+        _alarms = None

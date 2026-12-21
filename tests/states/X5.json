@@ -1,0 +1,304 @@
+{
+ "shared": {
+  "window": "watch",
+  "size": [
+   860,
+   470
+  ],
+  "theme": "monsoon",
+  "text": 100,
+  "reset": "watch.pick(''); watch.settings = false",
+  "answers": {
+   "State devices": {
+    "network": "Home lab",
+    "mine": true,
+    "token": "demo",
+    "since": "2026-12-02T12:10:00",
+    "previous": "",
+    "checks": false,
+    "note": "",
+    "devices": [
+     {
+      "title": "Router",
+      "maker": "",
+      "mac": "00:00:00:00:00:00",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "Test phone",
+      "maker": "",
+      "mac": "00:00:00:00:00:01",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "studio-pc",
+      "maker": "",
+      "mac": "00:00:00:00:00:02",
+      "here": true,
+      "isNew": false
+     }
+    ],
+    "alarms": [
+     {
+      "id": "join",
+      "title": "Something new joins",
+      "icon": "plus",
+      "enabled": true,
+      "count": 1,
+      "waiting": 0,
+      "error": ""
+     },
+     {
+      "id": "router",
+      "title": "The router changed",
+      "icon": "network",
+      "enabled": true,
+      "count": 1,
+      "waiting": 0,
+      "error": ""
+     },
+     {
+      "id": "listener",
+      "title": "A program opens a door",
+      "icon": "terminal",
+      "enabled": true,
+      "count": 1,
+      "waiting": 0,
+      "error": ""
+     },
+     {
+      "id": "keyboard",
+      "title": "A new keyboard",
+      "icon": "keyboard",
+      "enabled": false,
+      "count": 1,
+      "waiting": 0,
+      "error": ""
+     }
+    ],
+    "alarmEvents": [],
+    "decisions": []
+   }
+  }
+ },
+ "X5.1": {
+  "open": "watch.openAlarm('router')"
+ },
+ "X5.2": {
+  "open": "watch.openAlarm('router', 'sample')",
+  "answers": {
+   "State devices": {
+    "network": "Home lab",
+    "mine": true,
+    "token": "demo",
+    "since": "2026-12-02T12:10:00",
+    "previous": "",
+    "checks": false,
+    "note": "",
+    "devices": [
+     {
+      "title": "Router",
+      "maker": "",
+      "mac": "00:00:00:00:00:00",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "Test phone",
+      "maker": "",
+      "mac": "00:00:00:00:00:01",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "studio-pc",
+      "maker": "",
+      "mac": "00:00:00:00:00:02",
+      "here": true,
+      "isNew": false
+     }
+    ],
+    "alarms": [
+     {
+      "id": "join",
+      "title": "Something new joins",
+      "icon": "plus",
+      "enabled": true,
+      "count": 1,
+      "waiting": 0,
+      "error": ""
+     },
+     {
+      "id": "router",
+      "title": "The router changed",
+      "icon": "network",
+      "enabled": true,
+      "count": 1,
+      "waiting": 0,
+      "error": ""
+     },
+     {
+      "id": "listener",
+      "title": "A program opens a door",
+      "icon": "terminal",
+      "enabled": true,
+      "count": 1,
+      "waiting": 0,
+      "error": ""
+     },
+     {
+      "id": "keyboard",
+      "title": "A new keyboard",
+      "icon": "keyboard",
+      "enabled": false,
+      "count": 1,
+      "waiting": 0,
+      "error": ""
+     }
+    ],
+    "alarmEvents": [
+     {
+      "id": "sample",
+      "at": 1797848400,
+      "kind": "router",
+      "title": "Another device answers as your router",
+      "detail": "Home 5G. Same address, other hardware.",
+      "facts": [
+       [
+        "Before",
+        "A4:2B:…:19, TP-Link"
+       ],
+       [
+        "Now",
+        "5C:E9:00:00:00:07"
+       ],
+       [
+        "Address",
+        "192.168.1.1"
+       ]
+      ],
+      "actions": [
+       {
+        "id": "leave",
+        "title": "Leave network"
+       },
+       {
+        "id": "trust",
+        "title": "It is my router"
+       },
+       {
+        "id": "watch",
+        "title": "Keep watching"
+       }
+      ]
+     }
+    ],
+    "decisions": []
+   }
+  }
+ },
+ "X5.3": {
+  "open": "watch.openAlarm('history')",
+  "answers": {
+   "State devices": {
+    "network": "Home lab",
+    "mine": true,
+    "token": "demo",
+    "since": "2026-12-02T12:10:00",
+    "previous": "",
+    "checks": false,
+    "note": "",
+    "devices": [
+     {
+      "title": "Router",
+      "maker": "",
+      "mac": "00:00:00:00:00:00",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "Test phone",
+      "maker": "",
+      "mac": "00:00:00:00:00:01",
+      "here": true,
+      "isNew": false
+     },
+     {
+      "title": "studio-pc",
+      "maker": "",
+      "mac": "00:00:00:00:00:02",
+      "here": true,
+      "isNew": false
+     }
+    ],
+    "alarms": [
+     {
+      "id": "join",
+      "title": "Something new joins",
+      "icon": "plus",
+      "enabled": true,
+      "count": 1,
+      "waiting": 0,
+      "error": ""
+     },
+     {
+      "id": "router",
+      "title": "The router changed",
+      "icon": "network",
+      "enabled": true,
+      "count": 1,
+      "waiting": 0,
+      "error": ""
+     },
+     {
+      "id": "listener",
+      "title": "A program opens a door",
+      "icon": "terminal",
+      "enabled": true,
+      "count": 1,
+      "waiting": 0,
+      "error": ""
+     },
+     {
+      "id": "keyboard",
+      "title": "A new keyboard",
+      "icon": "keyboard",
+      "enabled": false,
+      "count": 1,
+      "waiting": 0,
+      "error": ""
+     }
+    ],
+    "alarmEvents": [],
+    "decisions": [
+     {
+      "kind": "router",
+      "id": "router",
+      "title": "The router changed",
+      "detail": "You left Cafe Guest",
+      "at": 1797848400,
+      "review": ""
+     },
+     {
+      "kind": "listener",
+      "id": "listener",
+      "title": "python3 opened a door",
+      "detail": "You approved this program on port 8000.",
+      "at": 1797762000,
+      "review": "Ask again"
+     },
+     {
+      "kind": "keyboard",
+      "id": "keyboard",
+      "title": "A new keyboard",
+      "detail": "Kept off until unplugged or it is the only keyboard.",
+      "at": 1797675600,
+      "review": "Let it type"
+     }
+    ]
+   }
+  }
+ }
+}

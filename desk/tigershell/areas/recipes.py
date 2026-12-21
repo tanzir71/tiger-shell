@@ -32,6 +32,20 @@ def marked():
     return bool(_scope["mine"] and not _dirty.is_set() and bus and bus.connected)
 
 
+def alarm_scope():
+    """A passive router alarm needs no permission to contact other devices."""
+    bus = networks.system_bus()
+    if not (_identity and bus and bus.connected):
+        return {}
+    return {**_scope, "owner": _identity[0], "active": _identity[1], "uuid": _identity[2]}
+
+
+async def alarm_connection():
+    async with _lock:
+        await _refresh()
+        return alarm_scope()
+
+
 def _watch_changed():
     if "devices" in _host.areas.modules:
         _host.areas.modules["devices"].network_changed()

@@ -7,8 +7,8 @@ import "kit" as Kit
 Kit.Window {
     id: root
     title: "Watch"
-    width: Math.min(Kit.Theme.grow(852), screen.desktopAvailableWidth - 64)
-    height: Math.min((device && !settings ? 430 : settings ? 360 : dataSet.mine ? 320 : 260) * Kit.Theme.scale,
+    width: Math.min(Kit.Theme.grow(860), screen.desktopAvailableWidth - 64)
+    height: Math.min((dataSet.alarms ? 510 : device && !settings ? 430 : settings ? 360 : dataSet.mine ? 320 : 260) * Kit.Theme.scale,
                      screen.desktopAvailableHeight - 64)
     minimumWidth: Math.min(580, screen.desktopAvailableWidth - 64)
     minimumHeight: Math.min(260, screen.desktopAvailableHeight - 64)
@@ -22,12 +22,31 @@ Kit.Window {
     property bool busy: false
     property bool failed: false
     property bool settings: false
+    property string alarm: ""
+    property string eventKey: ""
+    property string requestedEvent: ""
+    readonly property var alert: dataSet.alarmEvents?.find(e => e.id === eventKey)
+    function showAlarm(key) {
+        requestedEvent = key
+        show()
+        raise()
+        requestActivate()
+        refresh()
+    }
+    function openAlarm(kind, key = "") {
+        settings = false
+        selected = note = ""
+        alarm = kind
+        eventKey = key
+        alarmPage.reset()
+    }
     readonly property var device: dataSet.devices.find(d => d.mac === selected)
     readonly property bool choose: !dataSet.token && (dataSet.options?.length || 0) > 1
     readonly property bool moved: !!dataSet.previous && !dataSet.mine && !!dataSet.token && acknowledged !== dataSet.token
     readonly property bool configure: choose || (!!dataSet.token && !moved && (!dataSet.mine || settings))
-    readonly property string message: dataSet.note || note
+    readonly property string message: alarm ? dataSet.alarmNote || note : dataSet.note || note
     function pick(key) {
+        alarm = eventKey = ""
         selected = key
         settings = false
         details.edit()
@@ -54,9 +73,16 @@ Kit.Window {
             const changed = data.token !== root.dataSet.token
             const firstNew = data.devices.find(d => d.isNew)
             root.dataSet = data
-            if (root.requested && data.token === root.token && data.devices.some(d => d.mac === root.requested)) {
+            if (root.requestedEvent) {
+                const e = data.alarmEvents?.find(e => e.id === root.requestedEvent)
+                root.requestedEvent = ""
+                root.openAlarm(e?.kind || "router", e?.id || "")
+                if (!e) root.note = "That alert has expired."
+            } else if (root.requested && data.token === root.token && data.devices.some(d => d.mac === root.requested)) {
                 root.pick(root.requested)
                 details.focusName()
+            } else if (root.alarm) {
+                if (root.eventKey && !root.alert) root.eventKey = ""
             } else if (changed || (!root.device && !root.settings && firstNew)) {
                 root.pick(firstNew?.mac || "")
                 if (firstNew && root.visible) details.focusName()
@@ -72,7 +98,7 @@ Kit.Window {
         if (action !== "select") args.token = scope
         Kit.Theme.act(action === "select" ? "recipes" : "devices", action, args, function(data) {
             root.busy = false
-            if (scope === root.dataSet.token) {
+            if (root.alarm || scope === root.dataSet.token) {
                 root.failed = !data.ok
                 if (data.ok && action === "forget") root.pick("")
                 root.note = data.message || ""
@@ -133,19 +159,25 @@ Kit.Window {
             topMargin: navigation.compact ? menuButton.y + menuButton.height + 8 : 22
             bottomMargin: 18 + (feedback.visible ? feedback.height : 0)
         }
+        AlarmDetail {
+            id: alarmPage
+            anchors.fill: parent
+            visible: !!root.alarm
+            host: root
+        }
         WatchDevice {
             id: details
             anchors.fill: parent
-            visible: !root.configure && !!root.device
+            visible: !root.alarm && !root.configure && !!root.device
             host: root
         }
         WatchNetwork {
             anchors.fill: parent
-            visible: root.configure
+            visible: !root.alarm && root.configure
             host: root
         }
         Column {
-            visible: !root.device && !root.configure
+            visible: !root.alarm && !root.device && !root.configure
             anchors.centerIn: parent
             anchors.verticalCenterOffset: root.dataSet.mine ? -6 : 0
             width: parent.width
@@ -202,7 +234,7 @@ Kit.Window {
         bottomPadding: 12
         text: root.message
         textFormat: Text.PlainText
-        color: root.failed || root.dataSet.note ? Kit.Theme.stateWarn : Kit.Theme.stateOk
+        color: root.failed || root.dataSet.note || root.dataSet.alarmNote ? Kit.Theme.stateWarn : Kit.Theme.stateOk
         font.family: Kit.Theme.family
         font.pixelSize: Kit.Theme.label
         wrapMode: Text.Wrap
