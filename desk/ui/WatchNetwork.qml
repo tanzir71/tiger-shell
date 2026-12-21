@@ -64,23 +64,26 @@ Flickable {
         id: content
         width: panel.width
         spacing: 6
-        Line {
+        Column {
             width: parent.width
-            text: panel.host.choose ? "Which one should Watch look at?" :
-                  panel.dataSet.mine ? panel.dataSet.network : "Is " + panel.dataSet.network + " yours?"
-            font.pixelSize: Kit.Theme.title
-            font.weight: Font.DemiBold
-            color: Kit.Theme.textPrimary
-        }
-        Line {
-            width: parent.width
-            topPadding: -4
-            bottomPadding: 8
-            font.pixelSize: Kit.Theme.body
-            text: panel.host.choose ? (panel.dataSet.options.length === 2 ? "You are on two networks." :
-                    "You are on " + panel.dataSet.options.length + " networks.") : panel.dataSet.mine ?
-                    "Watch hears most devices when they talk. Asking finds the quiet ones too." :
-                    "Watch tells you when something new joins a network you own. It never looks at anyone else’s."
+            spacing: 2
+            Line {
+                width: parent.width
+                text: panel.host.choose ? "Which one should Watch look at?" :
+                      panel.dataSet.mine ? panel.dataSet.network : "Is " + panel.dataSet.network + " yours?"
+                font.pixelSize: Kit.Theme.title
+                font.weight: Font.DemiBold
+                color: Kit.Theme.textPrimary
+            }
+            Line {
+                width: parent.width
+                bottomPadding: 10
+                font.pixelSize: Kit.Theme.body
+                text: panel.host.choose ? (panel.dataSet.options.length === 2 ? "You are on two networks." :
+                        "You are on " + panel.dataSet.options.length + " networks.") : panel.dataSet.mine ?
+                        "Watch hears most devices when they talk. Asking finds the quiet ones too." :
+                        "Watch tells you when something new joins a network you own. It never looks at anyone else’s."
+            }
         }
         Repeater {
             model: panel.host.choose ? panel.dataSet.options : []

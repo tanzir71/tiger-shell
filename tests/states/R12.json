@@ -385,5 +385,54 @@
     "options": []
    }
   }
+ },
+ "R12.large": {
+  "size": [
+   860,
+   400
+  ],
+  "answers": {
+   "State devices": {
+    "devices": [],
+    "network": "Home lab",
+    "token": "home",
+    "mine": true,
+    "wireless": true,
+    "checks": false,
+    "checking": false,
+    "awaiting": false,
+    "note": "",
+    "previous": "",
+    "since": "2026-12-02T10:00:00",
+    "checked": "2026-12-21T17:46:00",
+    "options": [],
+    "tooLarge": true
+   }
+  },
+  "open": "watch.settings=true"
+ },
+ "R12.refused": {
+  "size": [
+   860,
+   400
+  ],
+  "answers": {
+   "State devices": {
+    "devices": [],
+    "network": "Home lab",
+    "token": "home",
+    "mine": true,
+    "wireless": true,
+    "checks": false,
+    "checking": false,
+    "awaiting": false,
+    "note": "Administrator approval was cancelled or unavailable.",
+    "previous": "",
+    "since": "2026-12-02T10:00:00",
+    "checked": "2026-12-21T17:46:00",
+    "options": []
+   }
+  },
+  "open": "watch.settings=true"
  }
 }

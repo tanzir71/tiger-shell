@@ -6410,9 +6410,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:10Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:12Z",
+   "points": [
+    6,
+    7
+   ],
+   "ours": "tests/parity/refine/R12/R12.1.jpg",
    "picture": "handover/design/refine/R12/R12.1.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [
@@ -6436,9 +6439,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:10Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:12Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R12/R12.2.jpg",
    "picture": "handover/design/refine/R12/R12.2.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [
@@ -6462,9 +6468,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:10Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:12Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R12/R12.3.jpg",
    "picture": "handover/design/refine/R12/R12.3.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [
@@ -6488,9 +6497,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:10Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T00:12Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R12/R12.4.jpg",
    "picture": "handover/design/refine/R12/R12.4.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [
@@ -6510,13 +6522,16 @@
    "title": "Two networks at once",
    "sheet": "Watch and Connections: Watch",
    "note": "Watches the one you choose. The bar icon names it.",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "by": "codex",
+   "at": "2026-12-21T00:13Z",
+   "compared": "2026-12-21T00:12Z",
+   "points": [
+    6,
+    6
+   ],
+   "ours": "tests/parity/refine/R12/R12.5.jpg",
    "picture": "handover/design/refine/R12/R12.5.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [
@@ -6536,13 +6551,16 @@
    "title": "Looking every 10 minutes",
    "sheet": "Watch and Connections: Watch",
    "note": "Asks for admin once. While it waits, the switch is on and the line says so.",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "by": "codex",
+   "at": "2026-12-21T00:13Z",
+   "compared": "2026-12-21T00:12Z",
+   "points": [
+    7,
+    7
+   ],
+   "ours": "tests/parity/refine/R12/R12.6.jpg",
    "picture": "handover/design/refine/R12/R12.6.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [
@@ -6562,13 +6580,16 @@
    "title": "You moved to another network",
    "sheet": "Watch and Connections: Watch",
    "note": "The list is put away, not mixed with the new one.",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": "",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "by": "codex",
+   "at": "2026-12-21T00:13Z",
+   "compared": "2026-12-21T00:12Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R12/R12.7.jpg",
    "picture": "handover/design/refine/R12/R12.7.jpg",
    "numbers": "handover/design/refine/R12-watch-and-connections.txt",
    "size": [

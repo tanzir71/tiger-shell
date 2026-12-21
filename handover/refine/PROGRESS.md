@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**410 of 569 finished.** 134 to do, 25 built, not checked, 360 checked, 50 left out.
+**410 of 569 finished.** 131 to do, 28 built, not checked, 360 checked, 50 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-02 The phone's window | 18 of 18 | - | - |
 | M12-03 Arrivals | 19 of 19 | - | - |
 | M12-04 The private start modes keep their word | 5 of 5 | - | - |
-| M12-05 Watch | 0 of 7 | R12.1-4 | R12.5-7 |
+| M12-05 Watch | 0 of 7 | R12.1-7 | - |
 | M12-06 Connections | 0 of 6 | - | R12.8-13 |
 | M12-07 Capture | 0 of 12 | - | R13.1-12 |
 | M12-08 Speaking | 0 of 13 | - | R13.13-24, F44 |

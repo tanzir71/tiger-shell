@@ -36,7 +36,7 @@ Rectangle {
             text: section.label
             color: Kit.Theme.textTertiary
             font { family: Kit.Theme.family; pixelSize: Kit.Theme.caption }
-            bottomPadding: 4
+            bottomPadding: 3
         }
         Repeater {
             model: section.entries
@@ -96,12 +96,13 @@ Rectangle {
         width: rail.width - 12
         visible: rail.host.dataSet.mine
         anchors.bottom: parent.bottom
-        height: visible ? implicitHeight + 12 : 0
+        height: visible ? implicitHeight + 16 : 0
         typeSize: Kit.Theme.label
         text: rail.host.dataSet.network || ""
         detail: rail.host.dataSet.since ? "Yours since " + Qt.formatDate(new Date(rail.host.dataSet.since), "d MMMM") :
                 "Network settings"
         Accessible.description: detail + ". Network settings"
+        hint: lit || marked ? (rail.host.settings ? "Back" : "Settings") : ""
         onClicked: rail.host.settings = !rail.host.settings
     }
 }

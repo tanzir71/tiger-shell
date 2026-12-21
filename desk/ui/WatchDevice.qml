@@ -57,7 +57,7 @@ Flickable {
             font.pixelSize: Kit.Theme.body
             text: panel.record.isNew ? panel.record.name ? "A new device. It calls itself this." : "A new device." :
                   panel.record.name ? "Calls itself " + panel.record.name : "A known device."
-            bottomPadding: 12
+            bottomPadding: 10
         }
         Repeater {
             model: [
@@ -82,7 +82,7 @@ Flickable {
                 }
             }
         }
-        Words { topPadding: 6; bottomPadding: 4; text: "What is it?"; font.weight: Font.Medium }
+        Words { topPadding: 9; bottomPadding: 4; text: "What is it?"; font.weight: Font.Medium }
         RowLayout {
             width: parent.width
             spacing: 6

@@ -45,7 +45,7 @@ Kit.Window {
         const version = ++revision
         Kit.Theme.call("State", ["devices"], function(data) {
             if (version !== root.revision) return
-            if (data.ok === false || !Array.isArray(data.devices)) {
+            if (data.ok === false || !data.devices || typeof data.devices.find !== "function") {
                 root.dataSet = {devices: [], network: "", token: "", mine: false, checks: false}
                 root.failed = true
                 root.note = data.message || "Could not read the device list."
@@ -104,11 +104,11 @@ Kit.Window {
             left: list.right
             right: parent.right
             top: parent.top
-            bottom: feedback.top
+            bottom: parent.bottom
             leftMargin: 24
             rightMargin: 20
             topMargin: 22
-            bottomMargin: 18
+            bottomMargin: 18 + (feedback.visible ? feedback.height : 0)
         }
         WatchDevice {
             id: details
@@ -124,6 +124,7 @@ Kit.Window {
         Column {
             visible: !root.device && !root.configure
             anchors.centerIn: parent
+            anchors.verticalCenterOffset: root.dataSet.mine ? -6 : 0
             width: parent.width
             spacing: 2
             Kit.Icon {
@@ -174,7 +175,8 @@ Kit.Window {
     Text {
         id: feedback
         anchors { left: list.right; right: parent.right; bottom: parent.bottom; leftMargin: 24; rightMargin: 20 }
-        height: text ? implicitHeight + 12 : 0
+        visible: !!text
+        bottomPadding: 12
         text: root.message
         textFormat: Text.PlainText
         color: root.failed || root.dataSet.note ? Kit.Theme.stateWarn : Kit.Theme.stateOk
