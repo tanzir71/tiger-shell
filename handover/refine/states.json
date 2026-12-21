@@ -15326,10 +15326,10 @@
    "title": "The phone is the only keyboard",
    "sheet": "Phone switches: Turning it off at a bad moment",
    "note": "Asked only when no other mouse or keyboard is connected, also for Trackpad and keyboard alone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Checked the keyboard warning, Keep it on and Turn off above connection controls. The heading and warning use the shared kit.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
+   "at": "2026-12-21T12:29Z",
    "compared": "2026-12-21T12:28Z",
    "points": [
     9,
