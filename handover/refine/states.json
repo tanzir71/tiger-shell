@@ -8237,9 +8237,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:08Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R16/R16.4.jpg",
    "picture": "handover/design/refine/R16/R16.4.jpg",
    "numbers": "handover/design/refine/R16-stick-and-practice.txt",
    "size": [
@@ -8263,9 +8266,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:08Z",
+   "points": [
+    4,
+    6
+   ],
+   "ours": "tests/parity/refine/R16/R16.5.jpg",
    "picture": "handover/design/refine/R16/R16.5.jpg",
    "numbers": "handover/design/refine/R16-stick-and-practice.txt",
    "size": [
@@ -8289,9 +8295,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:08Z",
+   "points": [
+    5,
+    5
+   ],
+   "ours": "tests/parity/refine/R16/R16.6.jpg",
    "picture": "handover/design/refine/R16/R16.6.jpg",
    "numbers": "handover/design/refine/R16-stick-and-practice.txt",
    "size": [
@@ -8415,10 +8424,10 @@
    "title": "Copying",
    "sheet": "The stick and practice sites: Copying the stick",
    "note": "Time left only once it is steady. Stop is safe, and says so.",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": "",
+   "by": "codex",
+   "at": "2026-12-21T02:08Z",
    "compared": "",
    "points": [],
    "ours": "",
@@ -8441,10 +8450,10 @@
    "title": "The other drive is too small, or is the stick itself",
    "sheet": "The stick and practice sites: Copying the stick",
    "note": "",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": "",
+   "by": "codex",
+   "at": "2026-12-21T02:08Z",
    "compared": "",
    "points": [],
    "ours": "",
@@ -15494,10 +15503,10 @@
    "have": "Only a file of the saved space",
    "where": "desk/polkit/stick-storage, stick.py, Stick.qml",
    "prove": "QEMU starts the copy and opens the saved space",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-21T02:08Z"
   },
   {
    "id": "F46",
@@ -15592,4 +15601,10 @@
    "have": "Not built: it was in the picture, not in the brief",
    "where": "island main.qml",
    "prove": "three files dropped, taken out in another workspace",
-   
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  }
+ ]
+}
