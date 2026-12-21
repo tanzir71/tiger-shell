@@ -15268,10 +15268,10 @@
    "title": "The launcher",
    "sheet": "Phone switches: What goes away while it is off",
    "note": "Asked for something that needs it, it offers the switch first, then does what was asked. “@ phone” leaves the foot too.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The ring query shows a deliberate turn-on action and the manual. The desktop launcher also keeps its two-pane preview.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
+   "at": "2026-12-21T12:29Z",
    "compared": "2026-12-21T12:25Z",
    "points": [
     3,
