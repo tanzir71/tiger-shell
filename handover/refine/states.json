@@ -15937,10 +15937,10 @@
    "have": "\"I can edit the name before I submit the form\"",
    "where": "web-apps.yaml",
    "prove": "Burp opens with the practice site as its target",
-   "status": "todo",
-   "said": "",
-   "by": "",
-   "at": ""
+   "status": "skip",
+   "said": "Owner chose defensive exercises. Followed a form edit in the recorded request log.",
+   "by": "codex",
+   "at": "2026-12-21T09:40Z"
   },
   {
    "id": "F20",

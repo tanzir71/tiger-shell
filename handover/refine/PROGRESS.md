@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**544 of 607 finished.** 62 to do, 1 built, not checked, 452 checked, 92 left out.
+**545 of 607 finished.** 61 to do, 1 built, not checked, 452 checked, 93 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
 | M10-13 The recipe page | 19 of 19 | - | - |
-| M10-14 The learning path, with real tools | 4 of 9 | F23 | F19, F20, F21, F22 |
+| M10-14 The learning path, with real tools | 5 of 9 | F23 | F20, F21, F22 |
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 7 of 7 | - | - |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
@@ -153,6 +153,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R28.11 Terminal**: The Terminal panel matches the grid and command row with ten colours passing. Exercised the live command slot using ls. The pictured scanner example set is outside this implementation.
 - **F17 Step 2 uses WhatWeb**: Owner chose defensive exercises. Read the supplied server deployment record with grep offline.
 - **F18 Step 3 uses ffuf**: Owner chose defensive exercises. Compared an existing site map with the menu in awk without requesting pages.
+- **F19 Step 4 uses Burp Suite**: Owner chose defensive exercises. Followed a form edit in the recorded request log.
 - **F25 Each admin prompt names its job**: Nine installed actions checked with pkaction. Disposable Watch simulation made four requests on one approval across 30 simulated minutes. A real half hour with a signed-in Polkit agent was not verified.
 - **F43 Memory is cleared in the two private modes**: Both menus set init_on_free=1 and the guest command lines confirmed it. Twelve isolated QEMU TCG boots to console login gave median overhead of 8.81% in Leave no trace and 11.56% in Touch nothing. The latter missed the 10% limit. Keep clearing enabled and measure on hardware.
 
