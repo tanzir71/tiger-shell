@@ -157,7 +157,7 @@ def check_secret(secret, repeat):
 
 def targets():
     """List USB disks for review only. The privileged helper checks the actual selection."""
-    result = subprocess.run(["lsblk", "--json", "-b", "-o", "PATH,MODEL,VENDOR,RM,RO,SIZE,TRAN,TYPE,MOUNTPOINTS"],
+    result = subprocess.run(["lsblk", "--json", "-b", "-o", "PATH,MODEL,VENDOR,RM,RO,SIZE,TRAN,TYPE,MOUNTPOINTS,LABEL,FSAVAIL"],
                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=8)
     if result.returncode:
         raise ControlError("Could not list USB sticks.")
@@ -170,6 +170,19 @@ def targets():
     for device in json.loads(result.stdout)["blockdevices"]:
         path = device["path"]
         if device["tran"] != "usb" or device["type"] != "disk" or not re.fullmatch(r"/dev/sd[a-z]+", path):
+            continue
+        mounts = []
+        for volume in [device, *device.get("children", [])]:
+            if volume["type"] not in ("disk", "part") or volume["ro"]:
+                continue
+            for mount in volume.get("mountpoints") or []:
+                if not mount or not os.path.isabs(mount) or not os.access(mount, os.W_OK):
+                    continue
+                free = int(volume.get("fsavail") or 0)
+                mounts.append(dict(path=path, folder=Path(mount).as_uri(), name=volume.get("label") or Path(mount).name,
+                                   size=free, amount=format_size(free) + " free"))
+        if mounts:
+            rows.extend(mounts)
             continue
         name = " ".join((device["vendor"] or "", device["model"] or "")).strip() or "USB stick"
         size = int(device["size"])

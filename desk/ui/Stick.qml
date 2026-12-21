@@ -29,6 +29,7 @@ Kit.Window {
     property int percent: 0
     property real started: 0
     property string remaining: ""
+    property var rates: []
     property string copyTo: ""
     readonly property var medium: info.medium || ({})
     readonly property bool privateBoot: ["Leave no trace", "Touch nothing"].includes(info.mode)
@@ -139,6 +140,7 @@ Kit.Window {
         stage = 1
         percent = 0
         started = Date.now()
+        rates = []
         remaining = ""
         note = ""
     }
@@ -203,8 +205,13 @@ Kit.Window {
         function onProgress(value) {
             root.percent = value
             const seconds = (Date.now() - root.started) / 1000
-            if (seconds >= 10 && value >= 3 && value < 100)
-                root.remaining = "About " + Math.ceil(seconds * (100 - value) / value / 60) + " min left"
+            if (value > 0) {
+                root.rates = root.rates.slice(-3).concat([seconds / value])
+                const steady = root.rates.length === 4 && Math.max(...root.rates) <= 1.25 * Math.min(...root.rates)
+                const minutes = Math.ceil(seconds * (100 - value) / value / 60)
+                root.remaining = seconds >= 10 && steady
+                    ? "About " + minutes + (minutes === 1 ? " minute left" : " minutes left") : ""
+            }
             if (value === 100) root.remaining = "Finishing…"
         }
         function onFinished(ok, message) {
@@ -604,7 +611,7 @@ Kit.Window {
                         required property var modelData
                         readonly property bool same: modelData.path === root.medium.disk
                         readonly property string reason: same ? "A copy on the same stick would not help"
-                            : modelData.size < root.medium.required ? "Too small" : modelData.reason || ""
+                            : modelData.size < (modelData.folder ? root.medium.locked : root.medium.required) ? "Too small" : modelData.reason || ""
                         Layout.fillWidth: true
                         implicitHeight: 53 * Kit.Theme.scale
                         padding: 10
@@ -613,21 +620,31 @@ Kit.Window {
                         enabled: !reason && !root.checking
                         text: same ? "This stick" : modelData.name
                         Accessible.description: reason || modelData.path
-                        surface: reason ? Qt.alpha(Kit.Theme.surfaceRaised, .6) : Kit.Theme.surfaceRaised
-                        onClicked: root.prepare("clone", modelData.path)
+                        background: Rectangle {
+                            radius: 10
+                            color: drive.reason ? Qt.alpha(Kit.Theme.surfaceRaised, .6) : drive.marked ? Kit.Theme.accentSoft
+                                : drive.lit ? Kit.Theme.surfaceHover : Kit.Theme.surfaceRaised
+                        }
+                        onClicked: {
+                            if (modelData.folder) {
+                                destination.currentFolder = modelData.folder
+                                root.prepare("copy")
+                            } else root.prepare("clone", modelData.path)
+                        }
                         contentItem: RowLayout {
                             spacing: 8
-                            Kit.Icon { name: "usb"; tint: drive.reason ? Kit.Theme.textTertiary : Kit.Theme.textSecondary }
+                            Kit.Icon { name: drive.modelData.folder ? "hard-drives" : "usb"; tint: drive.reason ? Kit.Theme.textTertiary : Kit.Theme.textSecondary }
                             ColumnLayout {
                                 spacing: 1
                                 Line { text: drive.text; font.pixelSize: Kit.Theme.body; color: drive.ink }
-                                Line { text: drive.reason || drive.modelData.path; font.pixelSize: Kit.Theme.caption }
+                                Line { text: drive.reason || drive.modelData.amount || drive.modelData.path; font.pixelSize: Kit.Theme.caption }
                             }
                             Line { visible: !drive.reason; Layout.fillWidth: false; text: "Choose"; color: Kit.Theme.textPrimary }
                         }
                     }
                 }
                 RowLayout {
+                    visible: !root.items.some(row => row.folder && row.path !== root.medium.disk && row.size >= root.medium.locked)
                     enabled: !root.checking
                     spacing: 6
                     Kit.Button { text: "Save a file"; kind: "primary"; onClicked: root.prepare("copy") }

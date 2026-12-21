@@ -69,7 +69,7 @@
         "folders": []
       }
     },
-    "open": "stick.page = \"room\"; stick.items = [{id:\"cache\",name:\"Picture previews\",bytes:6200000000,size:\"6.2 GB\"},{id:\"bin\",name:\"Files in the Bin\",bytes:2800000000,size:\"2.8 GB\"},{id:\"video\",name:\"Recordings older than 30 days\",bytes:9100000000,size:\"9.1 GB\"}]; stick.selected = [\"cache\"]",
+    "open": "stick.info = Object.assign({}, stick.info, {low:true}); stick.page = \"room\"; stick.items = [{id:\"cache\",name:\"Picture previews\",bytes:6200000000,size:\"6.2 GB\"},{id:\"bin\",name:\"Files in the Bin\",bytes:2800000000,size:\"2.8 GB\"},{id:\"video\",name:\"Recordings older than 30 days\",bytes:9100000000,size:\"9.1 GB\"}]; stick.selected = [\"cache\"]",
     "wait": 0.4
   },
   "R16.3": {
@@ -286,7 +286,7 @@
         "folders": []
       }
     },
-    "open": "stick.page = \"targets\"; stick.items = [{name:\"Backup drive, 512 GB\",size:512000000000,path:\"/dev/sdd\"},{name:\"Kingston, 32 GB\",size:32000000000,path:\"/dev/sdc\"},{name:\"SanDisk Ultra\",size:64000000000,path:\"/dev/sdb\"}]",
+    "open": "stick.page = \"targets\"; stick.items = [{name:\"Backup drive\",folder:\"file:///run/media/backup\",amount:\"412 GB free\",size:412000000000,path:\"/dev/sdd\"},{name:\"Kingston, 32 GB\",size:32000000000,path:\"/dev/sdc\"},{name:\"SanDisk Ultra\",size:64000000000,path:\"/dev/sdb\"}]",
     "wait": 0.4
   }
 }
