@@ -86,6 +86,19 @@ def test_private_counts(tmp_path):
             reviews.review("wifi-policy", str(export))
 
 
+def test_review_progress_accepts_one_path(monkeypatch):
+    from tigershell import tool_progress
+    import shlex
+
+    monkeypatch.setattr(tool_progress, "record", lambda name: name)
+    line = "desk review page-links "
+    path = shlex.quote("/tmp/site's first copy")
+    assert tool_progress.delivered(line + path) == "ffuf"
+    assert tool_progress.delivered(line + "--example") == "ffuf"
+    assert tool_progress.delivered(line + path + " another") is None
+    assert tool_progress.delivered(line + "relative") is None
+
+
 def test_truncated_capture(tmp_path):
     capture = tmp_path / "partial.pcap"
     capture.write_bytes(struct.pack(">IHHIIII", 0xa1b2c3d4, 2, 4, 0, 0, 512, 1) + b"x")

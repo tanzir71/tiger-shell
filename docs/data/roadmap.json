@@ -1055,7 +1055,7 @@
      "summary": "One command, its parts, one sensible next step.",
      "effort": "M",
      "feature": [],
-     "status": "blocked",
+     "status": "doing",
      "note": "Real Konsole kept the half-typed line in F24. Checked the file picker, install states, collapsed and expanded parts, and second-use feedback. Layout trials used local recovery examples. R7.5, R7.11, R7.12 and R24.11 still depend on the unavailable offensive examples.",
      "started": "2026-12-20T15:34Z",
      "finished": "",

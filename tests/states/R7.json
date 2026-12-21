@@ -49,14 +49,16 @@
  },
  "R7.3": {"open": "toolbox.browse('', false)", "type": "find pages my site doesn't link to", "then": "toolbox.search('')"},
  "R7.4": {"size": [1180, 444], "open": "toolbox.browse('', false)", "type": "zebra wallpaper", "then": "toolbox.search('')"},
- "R7.5": {"open": "toolbox.visit('wfuzz', false)"},
+ "R7.5": {"size": [1180, 470], "open": "toolbox.visit('exifprobe', false)",
+          "answers": {"State tools": {"from": "desk", "change": {"offline": false, "tools": {"exifprobe": {"installed": false, "install": "sudo apt install exifprobe"}}}}}},
  "R7.6": {"size": [1180, 470], "open": "toolbox.visit('wireshark', false)"},
  "R7.7": {"size": [1180, 470], "open": "toolbox.visit('voiphopper', false)"},
  "R7.8": {"size": [1180, 470], "open": "toolbox.openLesson('ffuf')"},
  "R7.9": {"size": [1180, 470], "open": "toolbox.openLesson('ffuf')", "click": ["Tries common page names and lists the ones that exist."]},
  "R7.10": {"size": [1180, 470], "open": "toolbox.openLesson('ffuf')", "clickInside": "ToolDetail", "click": ["Finds pages a site doesn't link to, by trying names from a list."]},
- "R7.11": {"open": "toolbox.visit('ffuf', false)", "click": ["Put in Terminal"]},
+ "R7.11": {"size": [1180, 470], "open": "toolbox.visit('ffuf', false)", "click": ["Put in Terminal"]},
  "R7.12": {
+  "size": [1180, 470],
   "open": "toolbox.visit('ffuf', false)",
   "click": ["Put in Terminal"],
   "answers": {"Put": {"ok": false, "message": "There is a half-typed line in Terminal. Finish or clear it first."}}

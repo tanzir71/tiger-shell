@@ -89,7 +89,8 @@ def delivered(line):
             continue
         pattern = shlex.split(tool["first"])
         if len(words) == len(pattern) and all(
-                actual.startswith("/") if expected in {"FILE", "FOLDER"} else actual == expected
+                actual.startswith("/") if expected in {"FILE", "FOLDER"} else
+                actual == expected or (expected == "--example" and bool(tool.get("review")) and actual.startswith("/"))
                 for actual, expected in zip(words, pattern)):
             return record(name)
     return None

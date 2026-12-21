@@ -172,7 +172,7 @@ KDE Connect's paired device emits `org.kde.kdeconnect.device.inputRequested()` w
 
 The private `tools.json` in the state folder maps package IDs to
 `{"asked":"2026-12-20","used":2,"last":"2026-12-20"}`. Empty dates mean no answer or use yet.
-A correct answer sets `asked`. A confirmed delivery of a reviewed tool line or a successful
+The review picker can substitute one quoted absolute path for the final `--example` token. This counts as a use of the same reviewed line. A correct answer sets `asked`. A confirmed delivery of a reviewed tool line or a successful
 window launch increments `used`. Neither a copy nor an install line counts. No commands,
 selected files or destinations are stored. A known tool has an answer and at least two uses.
 `State("tools")` returns progress, known IDs, job counts and six suggestions where available.

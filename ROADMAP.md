@@ -155,7 +155,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-06 What Files, Plasma and other programs ask | Built | Files asks before permanent deletion and launching scripts. A short crash notice offers to reopen supported apps. |
 | M10-07 Commands for every tool | Built | All 94 starting lines are explained, with offline reviews for local files and a starter for every job. |
 | M10-08 Find a tool | Built | Ask 35 questions in Toolbox, the launcher or the website, and keep a tool in the dock. |
-| M10-09 The tool's own column | Paused | Real Konsole kept the half-typed line in F24. Checked the file picker, install states, collapsed and expanded parts, and second-use feedback. Layout trials used local recovery examples. R7.5, R7.11, R7.12 and R24.11 still depend on the unavailable offensive examples. |
+| M10-09 The tool's own column | Building now | Real Konsole kept the half-typed line in F24. Checked the file picker, install states, collapsed and expanded parts, and second-use feedback. Layout trials used local recovery examples. R7.5, R7.11, R7.12 and R24.11 still depend on the unavailable offensive examples. |
 | M10-10 Learn, and what you know | Built | Learn remembers the tools you know, suggests what to try next and carries progress in your loadout. |
 | M10-11 The Toolbox in smaller windows | Built | Toolbox keeps search and navigation within reach in smaller windows and at larger text sizes. |
 | M10-12 Recipes that do what they say | Built | Review devices recorded by Watch, compare router exports and check website files offline. |

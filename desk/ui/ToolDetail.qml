@@ -38,8 +38,10 @@ Rectangle {
     readonly property bool windowApp: !!tool?.window && !missing
     readonly property var other: lookup?.[tool?.instead[0]?.id] || null
     readonly property var alternative: tool?.instead.map(item => lookup[item.id]).find(t => t?.installed === true) || null
-    readonly property bool needsFolder: /\bFOLDER\b/.test(tool?.first || "")
-    readonly property bool needsPath: needsFolder || /\bFILE\b/.test(tool?.first || "")
+    readonly property bool needsFolder: localReview ?
+        ["pages", "titles", "images", "pageforms", "extensions", "stack"].includes(tool.review.kind) :
+        /\bFOLDER\b/.test(tool?.first || "")
+    readonly property bool needsPath: !localReview && (needsFolder || /\bFILE\b/.test(tool?.first || ""))
     readonly property bool choosing: needsPath && !file && !missing
     readonly property bool ready: !unavailable && (installing || (!!tool?.first && (!needsPath || !!file)))
     readonly property bool normal: !learning && !comparing
@@ -48,8 +50,10 @@ Rectangle {
     readonly property bool received: phase === "sent" || phase === "install"
     readonly property bool explaining: normal && !received && !failed && !installing && !choosing && !milestone
     readonly property var parts: tool?.parts.filter((part, i) => i !== (tool.first.startsWith("sudo ") ? 1 : 0)) || []
+    readonly property string quoted: "'" + file.replace(/'/g, "'\\''") + "'"
     readonly property string line: installing ? tool.install : !tool?.first ? "" :
-        tool.first.replace(/\b(FILE|FOLDER)\b/g, word => file ? "'" + file.replace(/'/g, "'\\''") + "'" : word.toLowerCase())
+        localReview ? (file ? tool.first.replace(/--example$/, () => quoted) : tool.first) :
+        tool.first.replace(/\b(FILE|FOLDER)\b/g, word => file ? quoted : word.toLowerCase())
     signal study()
     signal back()
     signal visit(string toolId)
@@ -146,7 +150,7 @@ Rectangle {
     FolderDialog { id: folder; onAccepted: root.pick(selectedFolder) }
     DropArea {
         anchors.fill: parent
-        enabled: root.normal && root.needsPath && !root.needsFolder && !root.missing
+        enabled: root.normal && (root.needsPath || root.localReview) && !root.needsFolder && !root.missing && !root.busy
         onEntered: drag => { drag.accepted = drag.hasUrls && drag.urls.length === 1 }
         onDropped: drop => { if (drop.urls.length === 1) root.pick(drop.urls[0]) }
     }
@@ -340,7 +344,8 @@ Rectangle {
             }
             Hint {
                 visible: root.normal && root.localReview && !root.received
-                text: "Local review in Tiger Shell. Works without " + (root.tool?.name || "the package") + "."
+                text: root.file ? "Tiger Shell reads only your selection. Use files you may review." :
+                      "Tiger Shell uses sample data. No connection or installation needed."
             }
             Hint {
                 visible: root.normal && !root.tool?.first
@@ -374,7 +379,8 @@ Rectangle {
                 text: "Needs internet and administrator approval."
             }
             Rectangle {
-                visible: root.normal && root.needsPath && !root.missing && !root.received && !root.failed
+                visible: root.normal && (root.needsPath || root.localReview) && !root.missing && !root.received && !root.failed
+                enabled: !root.busy
                 Layout.fillWidth: true
                 implicitHeight: selection.implicitHeight + 16
                 radius: 10
@@ -384,7 +390,10 @@ Rectangle {
                     width: parent.width - 24
                     anchors.centerIn: parent
                     Hint {
-                        text: root.file ? root.file.split("/").pop() : root.needsFolder ? "Which folder?" : "Which file?"
+                        text: root.file ? root.file.split("/").pop() : root.localReview ? "Example" :
+                              root.needsFolder ? "Which folder?" : "Which file?"
+                        Kit.Tip { text: root.file; visible: !!root.file && pathHover.hovered }
+                        HoverHandler { id: pathHover }
                         wrapMode: Text.NoWrap
                         elide: Text.ElideMiddle
                     }
@@ -395,6 +404,13 @@ Rectangle {
                         onClicked: root.needsFolder ? folder.open() : picker.open()
                     }
                 }
+            }
+            Action {
+                visible: root.localReview && !!root.file && root.explaining
+                enabled: !root.busy
+                kind: "link"
+                text: "Use the example again"
+                onClicked: { root.file = ""; root.message = root.phase = "" }
             }
             Repeater {
                 model: root.explaining ? root.parts.slice(0, root.more ? root.parts.length : 4) : []
@@ -407,11 +423,13 @@ Rectangle {
                         Layout.fillWidth: false
                         Layout.preferredWidth: Math.min(content.width * .43, Math.max(40, implicitWidth))
                         font.family: Kit.Theme.mono
-                        text: part.modelData[0]
+                        text: part.modelData[0] === "--example" && root.file ? "Path" : part.modelData[0]
                         color: text.startsWith("-") ? Kit.Theme.codeFlag : Kit.Theme.codeValue
                         Layout.alignment: Qt.AlignTop
                     }
-                    Hint { text: part.modelData[1] }
+                    Hint { text: part.modelData[0] === "--example" && root.file ?
+                                 (root.needsFolder ? "Read the selected project folder." : "Read the selected file.") :
+                                 part.modelData[1] }
                 }
             }
             Action {

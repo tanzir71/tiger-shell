@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**642 of 649 finished.** 7 to do, 0 built, not checked, 548 checked, 94 left out.
+**629 of 649 finished.** 3 to do, 17 built, not checked, 548 checked, 81 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 2 of 2 | - | - |
 | M10-08 Find a tool | 9 of 9 | - | - |
-| M10-09 The tool's own column | 17 of 21 | - | R7.5, R7.11-12, R24.11 |
+| M10-09 The tool's own column | 4 of 21 | R7.5-12, R24.6-9, R24.11-13, R24.16-17 | - |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 12 of 12 | - | - |
@@ -84,11 +84,6 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R6.10 A setting**: Compared the two inline switches, selected command and list. The current index offers Bluetooth and Night light. No connected earbud controls in this environment. A real X-ray switch changed in the test session.
 - **R6.11 The phone**: The three permission-filtered rows and pairing fallback work. The third opens the clipboard picker instead of previewing or sending the most recent clip. No paired handset for a transfer.
 - **R6.12 Padma**: Compared the Padma six-result layout using an offline file check. The network mapping action is excluded here too.
-- **R7.6 A tool with a window**: The app opens from the correct button. The live catalogue labels capture as possibly needing admin. The status dots, facts and follow-up wording differ.
-- **R7.7 Described only**: The manual action and no-example hint appear. The catalogue description differs and the empty follow-up block is absent.
-- **R7.8 The question**: The two-choice question is present. The live catalogue pairs different answers and the rows wrap differently.
-- **R7.9 Right**: The confirmation colour and tick appear. The example has no runnable line. The command and next-tool buttons from the picture are absent.
-- **R7.10 Not that one**: The wrong-answer cross and recovery action appear. The second answer and correction use a different comparison from the reference.
 - **R7.13 One step open**: Live Toolbox showed the three help levels, a specific correction and disabled Put. Defensive examples, button placement and follow-up text differ from the drawing.
 - **R8.6 Yours, and ready**: The marked network view was exercised with local traffic, but the depicted network mapping recipe is still unavailable under M10-12. Not claiming that command as verified.
 - **R9.1 Terminal, with a command typed**: Compared all six tiles, five rows and footer at 1000 by 378 using Git. The pictured offensive examples are outside this pass.
@@ -138,14 +133,6 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R23.11 Work or university**: The installed Plasma Handler.addAndActivateConnection takes a device, access point and one password. It has no identity or certificate fields. Verified eduroam opens systemsettings kcm_networkmanagement as the brief allows. The editor has its own layout.
 - **R23.12 Battery**: Plasma with simulated 82% and four hours, all six colours, profiles and switch match. BatteryControlModel has no estimate of the additional time Quiet saves. Used a general savings note instead of claiming one hour.
 - **R23.17 Icons from other apps**: After reloading Plasma the Tiger caret by Wi-Fi opens Ingle and Vault from the test StatusNotifierItems. Plasma systemtray HiddenItemsView.qml uses its own grid, title and system items. hiddenItems and shownItems control membership, not this layout.
-- **R24.6 Installing**: The local TestDisk trial showed the install handoff. Its instruction to press Enter and the back action differ from the pictured progress and Show Terminal.
-- **R24.7 Just installed**: The local recovery trial showed the installed status. It includes the administrator and disk warnings and a different example.
-- **R24.8 Can’t install: offline**: The offline warning and Wi-Fi action were present. The recovery trial showed an alternate local tool and an extra follow-up section.
-- **R24.9 Can’t install: gone after shut down**: The temporary-install warning appeared in the local recovery trial. It has extra requirements and follow-up rows.
-- **R24.12 Many parts**: The Foremost layout trial showed four parts, then expanded to six and kept both buttons in the foot. It uses a local recovery example and includes a warning, so the words and spacing differ from the picture.
-- **R24.13 You know it now**: The second use showed a tick, the new count and Ask me again at once. Clicking opened the question, and a repeat use did not repeat the tick. The TestDisk example, line length and follow-up differ from the picture.
-- **R24.16 The question, a third try**: The third-attempt hint appeared with the two recovery tools. The answers and wrapping differ from the reference.
-- **R24.17 Which of the two?**: Compared the two local recovery cards. The tool names, comparison text and final guidance differ from the picture.
 - **R25.14 Super P, or a screen was plugged in**: KScreen 6.7 osd/osd.cpp loads org.kde.kscreen.osd OsdSelector directly. Super P opens the native six choices in Tiger colours, Escape dismissed them. Package cannot supply the four illustrated options. One virtual display.
 - **R25.15 Keep this?**: KScreen Display Configuration owns the countdown in its KCM. Tested 105% in the disposable session, saw Keep and Revert, Escape restored 100%. The native question has its own wording and dimensions.
 - **R26.17 A drive that is locked**: The isolated test container has no loop block device. The locked-drive question needs a real device path and UDisks. M10-06 allows skipping it.

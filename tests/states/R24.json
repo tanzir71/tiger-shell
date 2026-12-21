@@ -53,6 +53,8 @@
   "answers": {"State tools": {"from": "desk", "change": {"temporary": true, "offline": false, "tools": {"testdisk": {"installed": false, "install": "sudo apt install testdisk"}}}}}
  },
  "R24.10": {"size": [1180, 470], "open": "toolbox.visit('binwalk', false)"},
+ "R24.11": {"size": [1180, 470], "open": "toolbox.visit('nmap', false)",
+            "inside": {"ToolDetail": "pick('file:///home/tiger/My%20inventory.csv')"}},
  "R24.12": {
   "size": [1180, 470], "open": "toolbox.visit('foremost', false)",
   "answers": {"State tools": {"from": "desk", "change": {"tools": {"foremost": {
