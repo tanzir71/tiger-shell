@@ -17643,10 +17643,10 @@
    "have": "Phone link and per-device permissions",
    "where": "Phone settings, desktop service and KDE Connect share plugin",
    "prove": "Check initial denial, expiry, consent, Always for one phone, indicator and paired frame delivery. Test the Wi-Fi and Bluetooth intervals.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Verified denial, expiry, per-pair consent, Always, indicator gating and one- and four-second delivery with a recording receiver. Built the patched share plugin and read 1280 by 720 and 640 by 360 pictures from a local PipeWire test stream. The real portal prompted but virtual KWin refused the software compositor. Physical desktop and APK tests remain with the handoff.",
    "by": "codex",
-   "at": "2026-12-21T12:49Z"
+   "at": "2026-12-21T12:53Z"
   },
   {
    "id": "F77",
