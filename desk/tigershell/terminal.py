@@ -132,8 +132,8 @@ def _deliver(line: str, front_pid: int, complete: str = "", recipe: bool = False
             raise ControlError("Choose an example for the command in front.")
         if line.partition(" ")[0] != complete:
             # A package name can expand only to its own reviewed Tiger Shell example.
-            from .areas.cheats import _tool_lines
-            if line != _tool_lines().get(complete, {}).get("first"):
+            from .areas.cheats import _fallback
+            if not any(row["line"] == line for row in _fallback(complete)):
                 raise ControlError("Choose an example for the command in front.")
     if not hasattr(os, "pidfd_open") or not hasattr(signal, "pidfd_send_signal"):
         raise ControlError("This needs a Linux desktop with a running zsh prompt.", 4)

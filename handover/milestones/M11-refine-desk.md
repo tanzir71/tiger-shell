@@ -24,6 +24,8 @@ Recording keys: a focused field that takes every key press until Enter or a clic
 Mouse buttons, off at first: Plasma has this built in, `kcminputrc [ButtonRebinds][Mouse] ExtraButton1=Key,Meta+/`. The same for every app. Opening at the pointer: the front KWin script adds `workspace.cursorPos` to what it sends. If a layer window can't be placed there, open from the line and mark R28.19 with that.
 
 ### M11-03 The full sheet, with every command
+
+**Defensive workflow revision for M11-03 and M11-04.** Use the same 94 reviewed examples as Toolbox. The 47 offline reviews open the local review manual. Stage general utility pages from the pinned archive and discover installed pages from the cache. Keep the launcher’s page question on the offline project review, use permission-filtered phone choices and leave clipboard selection to the person. These details replace the operational examples below.
 Pictures: R9.1-11. Features: F32-F34. Files: `Cheats.qml`, `areas/cheats.py`, `fetch_tldr.py`, `registry/tldr.txt`.
 
 Now: `tldr.txt` names 63 everyday commands, and the service treats any other word as nothing. So typing `nmap` shows an empty sheet, which is the one thing picture 2.3 promises. `fetch_tldr.py` already downloads the whole pinned archive: keep every page in `pages/linux` and `pages/common` whose command exists in Kali (compare with `Contents-amd64` or simply keep all, about 4 MB), and build `_supported` from the installed folder instead of the list. `_examples` drops lines with `;`, `|`, `$` or an output flag. Keep dropping those that chain commands, but let `-o FILE` through: nmap without it loses its best example. The order stays the page's own.

@@ -573,6 +573,7 @@ Kit.Panel {
             Caption {
                 visible: !root.narrow
                 text: root.mine ? "~/.local/share/tigershell/mine.yaml" : root.parts.length ? "From Toolbox" :
+                      root.rows[0]?.local ? "From Tiger Shell" :
                       root.rows.length ? "From tldr-pages, CC BY 4.0" : ""
             }
         }

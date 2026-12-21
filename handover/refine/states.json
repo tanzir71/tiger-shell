@@ -4788,13 +4788,13 @@
    "title": "Terminal, with a command typed",
    "sheet": "Shortcut, the full sheet: Keys and commands",
    "note": "It follows the word at the prompt. 6 tiles, 155 wide, 8 apart. The sheet is as tall as what is in it: never half empty.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Typed-command layout has six tiles, delivery action and four explained parts. The selected inventory review uses a local CSV sample, so the sheet fits its own content.",
    "by": "codex",
-   "at": "2026-12-21T14:06Z",
-   "compared": "2026-12-20T18:06Z",
+   "at": "2026-12-21T14:09Z",
+   "compared": "2026-12-21T14:08Z",
    "points": [
-    19,
+    17,
     22
    ],
    "ours": "tests/parity/refine/R9/R9.1.jpg",
@@ -4908,7 +4908,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T14:06Z",
-   "compared": "2026-12-20T18:06Z",
+   "compared": "2026-12-21T14:08Z",
    "points": [
     2,
     3
@@ -5082,9 +5082,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T14:06Z",
-   "compared": "2026-12-20T18:06Z",
+   "compared": "2026-12-21T14:08Z",
    "points": [
-    19,
+    17,
     22
    ],
    "ours": "tests/parity/refine/R9/R9.11.jpg",

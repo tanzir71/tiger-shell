@@ -33,6 +33,21 @@ _ALIASES = {"firefox-esr": "firefox", "burp-startburp": "burpsuite", "burp": "bu
 _MINE = paths.STATE / "mine.yaml"
 _CACHE = paths.SHARE / "tldr"
 _REVIEW_MANUAL = paths.REGISTRY / "desk-review.1"
+# Some packaged pages are aliases or contain only pipelines. Keep the
+# replacement a single, editable invocation and attribute it to the desk.
+_SIMPLE = {
+    "blkid": ("blkid --help", "Show the available device information options."),
+    "column": ("column -t FILE", "Align the columns in a local text file."),
+    "groff": ("groff --version", "Check the document formatter version."),
+    "identify": ("identify FILE", "Read an image’s format and dimensions."),
+    "ncal": ("ncal", "Show this month’s calendar."),
+    "python3": ("python3 --version", "Check the installed Python version."),
+    "ripgrep": ("rg --version", "Check the version of ripgrep, whose command is rg."),
+    "tr": ("tr --help", "Read about character translation and deletion."),
+    "uniq": ("uniq FILE", "Show adjacent duplicate lines just once."),
+    "unxz": ("unxz --list FILE.xz", "Show archive sizes without extracting the file."),
+    "xzcat": ("xzcat --version", "Check the XZ utility version."),
+}
 _PASSWORD = re.compile(r"(?:^|\s)--password(?:=|\s+)\S", re.I)
 _host = None
 _lock = asyncio.Lock()
@@ -356,6 +371,9 @@ def _fallback(word):
     if word == "git":
         return [{"line": "git status", "title": "Show changes in the current repository."},
                 {"line": "git diff", "title": "Read unstaged changes."}]
+    if word in _SIMPLE:
+        line, title = _SIMPLE[word]
+        return [{"line": line, "title": title, "local": True}]
     return []
 
 
