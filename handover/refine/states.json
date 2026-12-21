@@ -8320,10 +8320,10 @@
    "title": "A letter that start-up cannot type",
    "sheet": "The stick and practice sites: Setting up saving",
    "note": "Start-up only knows the US keyboard.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same warning quotes the unsupported letter, hides the repeat field and disables Set up. Cursor and glyph edges vary with Qt drawing.",
    "by": "codex",
-   "at": "2026-12-21T02:07Z",
+   "at": "2026-12-21T02:10Z",
    "compared": "2026-12-21T02:08Z",
    "points": [
     4,
