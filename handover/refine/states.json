@@ -16370,8 +16370,8 @@
    "have": "Opens the practice site and says to leave a field empty",
    "where": "desk/tigershell/reports.py, recipe cards and Watch",
    "prove": "Show a search field in the labelled example and omit values from a local form.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The sample identified the search field. A saved POST form showed its field name and type without its private value.",
    "by": "codex",
    "at": "2026-12-21T11:12Z"
   },
