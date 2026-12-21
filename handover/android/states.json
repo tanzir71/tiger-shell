@@ -354,8 +354,8 @@
    "title": "The desk’s shared folder",
    "sheet": "X10 A folder both can open",
    "note": "Only names and sizes come across. A file comes when you press it.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Matches X10.1 on Monsoon (6 of 6 colour points agree: Files header, Shared with this phone, download icons, Home lab folder row, Send something and bottom bar); Android status bar and gesture pill are allowed differences.",
    "by": "gemini",
    "at": "2026-12-21T14:23Z",
    "picture": "handover/design/optional/X10/X10.1.jpg",
@@ -370,7 +370,7 @@
     421,
     844
    ],
-   "compared": "2026-12-21T14:21Z",
+   "compared": "2026-12-21T14:23Z",
    "points": [
     6,
     6
@@ -399,7 +399,7 @@
     421,
     844
    ],
-   "compared": "2026-12-21T14:21Z",
+   "compared": "2026-12-21T14:23Z",
    "points": [
     6,
     7
@@ -428,7 +428,7 @@
     421,
     844
    ],
-   "compared": "2026-12-21T14:22Z",
+   "compared": "2026-12-21T14:23Z",
    "points": [
     5,
     5
@@ -457,7 +457,7 @@
     412,
     107
    ],
-   "compared": "2026-12-21T14:22Z",
+   "compared": "2026-12-21T14:23Z",
    "points": [
     1,
     1
