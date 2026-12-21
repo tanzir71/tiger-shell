@@ -8668,10 +8668,10 @@
    "title": "More",
    "sheet": "Starting, signing in, locking, leaving: The start menu",
    "note": "Today a GRUB error comes first. One line each, no icons, 34 high.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "No scaling error in either QEMU boot. Seven 34 px rows on UEFI, no icons or first-page help. End revealed the extra live entry, Esc went back. BIOS omits firmware. Full-screen Kalo crop and GRUB bitmap font edges differ.",
    "by": "codex",
-   "at": "2026-12-21T02:39Z",
+   "at": "2026-12-21T02:41Z",
    "compared": "2026-12-21T02:40Z",
    "points": [
     7,
