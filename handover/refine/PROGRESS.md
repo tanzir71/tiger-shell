@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**453 of 569 finished.** 87 to do, 29 built, not checked, 395 checked, 58 left out.
+**454 of 569 finished.** 87 to do, 28 built, not checked, 396 checked, 58 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-06 Connections | 6 of 6 | - | - |
 | M12-07 Capture | 12 of 12 | - | - |
 | M12-08 Speaking | 13 of 13 | - | - |
-| M12-09 Look and Loadouts | 5 of 13 | R14.6-13 | - |
+| M12-09 Look and Loadouts | 6 of 13 | R14.7-13 | - |
 | M12-10 Welcome | 0 of 10 | - | R15.1-10 |
 | M12-11 The stick | 0 of 13 | - | R16.1-12, F45 |
 | M12-12 Put a copy back | 0 of 1 | - | F46 |
@@ -126,6 +126,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R14.3 Text size** (2026-12-21, codex): 1120 by 174. Four previews at 13, 14, 16 and 20 pixels, 100 checked. Label AA and the live Kash backdrop differ.
 - **R14.4 Weaving** (2026-12-21, codex): 428 by 72. The actual card at simulated 40 percent matches both samples. Real wallpaper renderer also progressed to 98 and completed. Font edges differ.
 - **R14.5 Woven** (2026-12-21, codex): Same 408 by 52 check, pattern and Weave again. Three samples match. Real second pattern differed as expected, and Put it back restored the first.
+- **R14.6 Could not change it** (2026-12-21, codex): The warning card with supplied failure detail is the same size and label as the reference. Antialiasing on Try again differs. Live failures name the parts that could not change.
 - **F44 Spoken words are not kept** (2026-12-21, codex): tests/type-qa.sh with tiger-qa:typing exited 0. All 52 checks passed across Konsole, Kate, Firefox, VS Code, Slate and Ingle. Read all three Ingle pictures. No private line in 18 live Klipper checks or its data and SQLite journal. The earlier public copy remained.
 - **R13.22 Near the 2 minute limit** (2026-12-21, codex): 260 by 38. Amber 1:48 and 12 seconds left. Three samples agree. A separate two-minute PipeWire loopback reached the warning then wrote automatically with stub recognition. Wallpaper crop and shadow differ.
 - **R13.23 A microphone with a long name** (2026-12-21, codex): 343 by 38, headset icon and Sony name elided after of, caret visible. All three samples agree. Fixture, different wallpaper and text edges.
@@ -160,4 +161,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F40 Touch nothing starts no phone link** (2026-12-21, codex): In QEMU Touch nothing, ss -ltnup found no 1716 after login, State phone or Arrivals. Opening Phone started kdeconnectd on TCP and UDP 1716.
 - **F41 Touch nothing opens no drive** (2026-12-21, codex): QEMU with a writable second ext4 disk showed UDISKS_AUTO=0 and UDISKS_SYSTEM=1. Clicking TestDrive twice in Dolphin brought up the KDE password prompt for mounting /dev/vdb each time. Canceled, no mount, SHA-256 unchanged after power off.
 - **F42 My desk asks for your stick only** (2026-12-21, codex): QEMU with two LUKS2 volumes, both in partition 3 and labeled tiger-persistence, prompted once for /dev/vda3 and started. No prompt for /dev/vdb3 and its whole disk checksum stayed the same. Repeated with a whole second encrypted disk.
-- **R11.1 Arrivals, with something new** (2026-12-20, codex): Compared the 1080 by 660 KWin window. Five entries, four actions, paired marks and the rule below agree. Live clock, total, file times, title buttons and text edges vary. The contrast probe flags the date over the photo and the absent device at 4.35.
