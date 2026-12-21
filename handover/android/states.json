@@ -470,8 +470,8 @@
    "title": "All of it",
    "sheet": "X11 A slow look at the desk",
    "note": "A picture every second, not a film. Press to click, hold for right-click.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Matches X11.1 on Monsoon (2 of 2 colour points agree, every measured colour and size agrees: The desk header, A picture a second over Wi-Fi, 358x224 frame, hint caption and 5-item Point/Type/Zoom/Fit all/Done bottom bar); Android status bar, gesture pill and synthetic preview frame content are allowed differences.",
    "by": "gemini",
    "at": "2026-12-21T14:23Z",
    "picture": "handover/design/optional/X11/X11.1.jpg",
@@ -486,7 +486,7 @@
     421,
     844
    ],
-   "compared": "2026-12-21T14:22Z",
+   "compared": "2026-12-21T14:23Z",
    "points": [
     2,
     2
@@ -515,7 +515,7 @@
     421,
     844
    ],
-   "compared": "2026-12-21T14:22Z",
+   "compared": "2026-12-21T14:23Z",
    "points": [
     3,
     3
@@ -544,7 +544,7 @@
     421,
     844
    ],
-   "compared": "2026-12-21T14:22Z",
+   "compared": "2026-12-21T14:23Z",
    "points": [
     2,
     2
