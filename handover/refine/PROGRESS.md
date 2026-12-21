@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**584 of 629 finished.** 38 to do, 7 built, not checked, 485 checked, 99 left out.
+**585 of 629 finished.** 38 to do, 6 built, not checked, 486 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
-| M13-04 Cover before you share | 4 of 11 | X8.5-8, F68, F69, F70 | - |
+| M13-04 Cover before you share | 5 of 11 | X8.6-8, F68, F69, F70 | - |
 
 ## Left out, and why
 
@@ -171,6 +171,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X8.2 You switch one off** (2026-12-21, codex): The first switch is off, the address has an amber mark and four places remain covered. KDE draws the frame and the example uses a different local address.
 - **X8.3 You add your own** (2026-12-21, codex): The added rectangle covers the heading, the sixth switch says Your own and the count updates. Its edges follow the actual drag across this sample.
 - **X8.4 Nothing found** (2026-12-21, codex): Same Nothing found message, reminder and disabled save. Our sample has square corners so all source pixels remain visible.
+- **X8.5 Still reading** (2026-12-21, codex): Reading dims the preview and disables Save without blocking drawing. The source is a synthetic local picture and KWin draws the frame.
 - **X3.1 Super N after a command** (2026-12-21, codex): The real KWin shortcut shows the check, daily sheet message and Undo in the island. Konsole draws its own title and prompt. The sample prints a local file of fictional devices with no live scan.
 - **X3.2 Nothing to keep yet** (2026-12-21, codex): The empty prompt gives the same short instruction with an info icon. The title and cursor are the installed Konsole profile.
 - **X3.4 A long result** (2026-12-21, codex): Same terminal block, first 20 summary, working full result link, time and status. Sample output comes from a local review log. KWin rounds the edges.
@@ -206,4 +207,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F50 The download page is honest about the phone app** (2026-12-21, codex): At 320 px, false, missing and string signed flags gave Being signed. Not installable yet and no link. Only signed true and available true showed the APK. Checked the current file in a browser too.
 - **F51 One number of tools** (2026-12-21, codex): Counted the 396 entries in data/tools.json once each. The landing page and Everything in Toolbox agree and explain the count. The offline desk indexes the same IDs. All 11 website tests passed.
 - **F48 Only our window answers our notices** (2026-12-21, codex): On a private session bus a second subscriber saw no Notice and could not answer it or call the area callback. Current UI and Plasma owners succeeded once each. Repeats and former owners were refused. The Qt window host received one redacted notice. 384 tests passed.
-- **R17.6 Signing in** (2026-12-21, codex): SDDM test mode shows one account, field, keyboard and simulated power capability in the pictured places. Time, date and account vary. Test callback selected the absolute plasma.desktop Wayland path with X11 also present.
