@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T18:04Z",
+ "updated": "2026-12-21T21:35Z",
  "milestones": [
   {
    "id": "M0",
@@ -941,7 +941,7 @@
      "effort": "S",
      "feature": [],
      "status": "doing",
-     "note": "Built the 18.92 GB unsigned amd64 ISO from cd0878b. Its manifest matches all 24 pinned versions. BIOS and UEFI reached the boot menu in virtual machines. Secure Boot support is limited. Upload checks are pending.",
+     "note": "Tiger Shell 0.1.0 is available as an unsigned 18.92 GB ISO on Hugging Face and a 19-part GitHub backup. Both hosts’ file hashes match. The ISO reached the desktop in a virtual machine. Physical USB and phone testing remain open.",
      "started": "2026-12-21T14:42Z",
      "finished": "",
      "by": "codex"
@@ -1797,6 +1797,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-21T21:35Z",
+   "id": "M9-09",
+   "state": "doing",
+   "text": "Tiger Shell 0.1.0 is available as an unsigned 18.92 GB ISO on Hugging Face and a 19-part GitHub backup. Both hosts’ file hashes match. The ISO reached the desktop in a virtual machine. Physical USB and phone testing remain open.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-21T18:04Z",
    "id": "M9-09",
    "state": "doing",
@@ -2347,13 +2354,6 @@
    "id": "M10-01",
    "state": "done",
    "text": "Any screen can now be shown in a test without a phone, a weak signal or a full stick, and held against its picture: the test images are built from one file, and the Toolbox, the menus and the shared parts are the first sheets with every state on demand.",
-   "by": "claude"
-  },
-  {
-   "at": "2026-12-20T09:25Z",
-   "id": "M10-01",
-   "state": "doing",
-   "text": "The double and both runners work. desk/tigershell/states.py looks answers up; bus.py StatesBus answers windows from TIGER_STATES and never reaches the bus; the service answers what the file answers (Act states use), so Desk.qml widgets see it. tests/theme-windows.py --states SHEET OUT and desk-shots.sh STATE_SHOTS take them; R7 made 14 pictures with KWin's frame and compare.py found each (tests/parity/refine/R7). Being checked now: R22.sh (whole-screen menus, xdotool needs DISPLAY=:99, not --display) and R19.json with tests/states/Parts.qml. Left: PARITY.md commands, the grub stage build, ship.",
    "by": "claude"
   }
  ]
