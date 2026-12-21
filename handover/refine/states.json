@@ -16299,10 +16299,10 @@
    "title": "It did not work",
    "sheet": "Run here and review the result",
    "note": "What happened in one sentence. The program’s own words are under it, small.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Matched the amber warning, separate diagnostic, Open Connections and Run again. The example reports unavailable Watch history for the chosen connection, as required by the revised workflow.",
    "by": "codex",
-   "at": "2026-12-21T11:29Z",
+   "at": "2026-12-21T11:33Z",
    "compared": "2026-12-21T11:33Z",
    "points": [
     5,
