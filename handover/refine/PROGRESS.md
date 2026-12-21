@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**586 of 629 finished.** 38 to do, 5 built, not checked, 487 checked, 99 left out.
+**587 of 629 finished.** 38 to do, 4 built, not checked, 488 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
-| M13-04 Cover before you share | 6 of 11 | X8.7-8, F68, F69, F70 | - |
+| M13-04 Cover before you share | 7 of 11 | X8.8, F68, F69, F70 | - |
 
 ## Left out, and why
 
@@ -173,6 +173,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X8.4 Nothing found** (2026-12-21, codex): Same Nothing found message, reminder and disabled save. Our sample has square corners so all source pixels remain visible.
 - **X8.5 Still reading** (2026-12-21, codex): Reading dims the preview and disables Save without blocking drawing. The source is a synthetic local picture and KWin draws the frame.
 - **X8.6 Too small to read** (2026-12-21, codex): Three places covered and the lower area marked amber. The warning mentions unclear text too because the reader reports low confidence as well as small type.
+- **X8.7 Saved** (2026-12-21, codex): Same shield, title, detail and three actions. All five colour checks pass. Another live Plasma notice is below this one.
 - **X3.1 Super N after a command** (2026-12-21, codex): The real KWin shortcut shows the check, daily sheet message and Undo in the island. Konsole draws its own title and prompt. The sample prints a local file of fictional devices with no live scan.
 - **X3.2 Nothing to keep yet** (2026-12-21, codex): The empty prompt gives the same short instruction with an info icon. The title and cursor are the installed Konsole profile.
 - **X3.4 A long result** (2026-12-21, codex): Same terminal block, first 20 summary, working full result link, time and status. Sample output comes from a local review log. KWin rounds the edges.
@@ -206,4 +207,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R20.1 What grows and what does not** (2026-12-21, codex): The reference is a sizing table. Checked the running Toolbox and Menu at 1280 by 720 with 150% text. Qt measured 28 px titles, 20 px icons, 502 px popups and a fixed question footer. The four-theme matrix gave 456 clean text checks. The separate 72-view rerun caught no missing or clipped lesson buttons.
 - **F49 The site says what waits** (2026-12-21, codex): Opened the homepage, followed the Later links and checked all 18 marks against the brief. Ingle e6ca78d has manual Quiet and clears a single profile. Both missing workspace features have their own roadmap explanation.
 - **F50 The download page is honest about the phone app** (2026-12-21, codex): At 320 px, false, missing and string signed flags gave Being signed. Not installable yet and no link. Only signed true and available true showed the APK. Checked the current file in a browser too.
-- **F51 One number of tools** (2026-12-21, codex): Counted the 396 entries in data/tools.json once each. The landing page and Everything in Toolbox agree and explain the count. The offline desk indexes the same IDs. All 11 website tests passed.
