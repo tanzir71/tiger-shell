@@ -82,7 +82,7 @@ ColumnLayout {
                     text: {
                         const data = row.modelData
                         if (row.moving) return (data.done || Math.round(data.progress * 100) + "%") + " of " + data.size
-                        const status = {waiting: "Waiting", stopped: "Stopped", sending: "Sending",
+                        const status = {waiting: "Waiting", stopped: "Stopped", sending: "Sending", review: "Sent to review",
                             handed: "Check the phone", here: "Here, " + Qt.formatTime(new Date((data.time || 0)*1000), "hh:mm")}
                         return [data.size, status[row.stateName]].filter(Boolean).join(" · ")
                     }

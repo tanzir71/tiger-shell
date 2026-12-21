@@ -13,7 +13,7 @@ MILESTONES = {
     "find": 4, "panel": 4, "xray": 4, "clips": 4, "capture": 4, "networks": 4,
     "tools": 5, "cheats": 5, "recipes": 5, "learn": 5, "practice": 5, "loadout": 6, "speech": 6,
     "phone": 7, "arrivals": 7, "commands": 7, "devices": 7, "stick": 8, "welcome": 8,
-    "leave": 10, "workspaces": 11, "power": 11, "pairing": 11, "phonefiles": 12, "notes": 13,
+    "leave": 10, "workspaces": 11, "power": 11, "pairing": 11, "phonefiles": 12, "notes": 13, "cover": 13,
 }
 
 
@@ -71,7 +71,7 @@ class Areas:
             value = module.state() if action is None else module.act(action, args or {})
             if inspect.isawaitable(value):
                 value = await value
-            if action is not None and name not in ("find", "tools", "recipes", "phonefiles", "speech", "notes") and (name, action) not in {
+            if action is not None and name not in ("find", "tools", "recipes", "phonefiles", "speech", "notes", "cover") and (name, action) not in {
                     ("look", "progress"), ("networks", "vpn"), ("panel", "indicators"), ("pairing", "check"), ("xray", "show"), ("cheats", "mine"), ("cheats", "lists"),
                     ("cheats", "apps"), ("cheats", "press"), ("stick", "usage"), ("clips", "search"),
                     ("clips", "shelf"), ("learn", "sample")}:

@@ -13,8 +13,10 @@ ROUTER = "Cafe Guest has a different router"
 WATCH = ("devices", "A new device joined Home lab", "Calls itself pi-lab. First seen 17:12.", ["I know it", "Look closer"])
 REPLY = ("phone", "Rafi", "Did the router update go through?", ["Reply"])
 CASES = {
+    "X8.7": ("capture", "A covered copy is ready", "5 places are gone from it, and its details too.",
+             ["Send to phone", "Open", "Keep in notes"], "tiger-shield-check"),
     "X3.6": ("capture", "Picture saved", "In Captures, and copied",
-             ["Keep in notes", "Open", "Delete"], "tiger-camera"),
+             ["Cover", "Keep in notes", "Open", "Delete"], "tiger-camera"),
     "X3.7": ("notes", "Line 4 looks like a password", "It would be in your notes as plain words.",
              ["Don’t keep", "Cover it", "Keep it"], "tiger-lock-simple"),
     "X5.4": ("devices", "Another device answers as your router", "Home 5G. Same address, other hardware.",

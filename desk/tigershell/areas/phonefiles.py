@@ -236,8 +236,12 @@ async def _run(job):
         # The share plugin reports only aggregate in-flight counts. A handoff
         # is neither progress in bytes nor a receipt from the other end.
         _set(job, "sending")
-        await _host.areas.call("phone", "send", {"id": job["key"], "files": [str(job["source"])]})
-        _set(job, "handed")
+        if job.get("reviewed"):
+            await phone.send_reviewed([(job["source"], tuple(job["stamp"]))], job["key"])
+            _set(job, "handed")
+        else:
+            result = await _host.areas.call("phone", "send", {"id": job["key"], "files": [str(job["source"])]})
+            _set(job, "review" if isinstance(result, dict) and result.get("review") else "handed")
     except FileExistsError:
         _set(job, "failed", "A file with that name is already in Downloads.")
     except ControlError as error:
@@ -258,7 +262,7 @@ def forget(key):
             del _jobs[token]
 
 
-def _queue(key, direction, entries, identity, open_here=False):
+def _queue(key, direction, entries, identity, open_here=False, *, reviewed=False):
     if not entries:
         raise ControlError("Choose a file first.")
     if len(_jobs) + len(entries) > 256:
@@ -266,7 +270,8 @@ def _queue(key, direction, entries, identity, open_here=False):
     for path, stamp in entries:
         token = uuid4().hex
         _jobs[token] = {"id": token, "key": key, "source": path, "stamp": stamp, "direction": direction,
-                        "identity": identity, "status": "waiting", "progress": 0, "open": open_here}
+                        "identity": identity, "status": "waiting", "progress": 0, "open": open_here,
+                        "reviewed": reviewed}
     _changed.set()
     _host.Changed("phonefiles")
     return token
@@ -338,6 +343,10 @@ async def act(action, args):
             entries = await asyncio.to_thread(_paths, args.get("files"))
         if action == "measure":
             return {"ok": True, "size": format_size(sum(stamp[2] for _, stamp in entries))}
+        if action == "send":
+            from . import cover
+            if await cover.begin([path for path, _ in entries], key):
+                return {"ok": True, "message": "Review the picture before sending."}
         _queue(key, "to" if action == "send" else "from", entries, await _identity(key), action == "open")
         return {"ok": True, "message": ""}
     raise ControlError("Choose a phone tab or a transfer.")

@@ -219,7 +219,9 @@ async def _copy(row, action, main):
             job = await transfers.queue_arrival(main, path, row["stamp"])
             _pending[row["id"]] = (main, job)
             return "Waiting for the phone."
-    await _host.areas.call("phone", "send", {"id": main, "files": [str(path)]})
+    response = await _host.areas.call("phone", "send", {"id": main, "files": [str(path)]})
+    if isinstance(response, dict) and response.get("review"):
+        return response["message"]
     return "Sent to KDE Connect. Waiting for a matching receipt."
 
 

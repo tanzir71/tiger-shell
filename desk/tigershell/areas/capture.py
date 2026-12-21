@@ -84,7 +84,7 @@ def _identity(path):
     info = path.lstat()
     if not stat.S_ISREG(info.st_mode) or info.st_size == 0:
         raise ControlError("The capture is empty or has moved.", 1)
-    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
 
 
 class NoWords(ControlError):
@@ -124,6 +124,7 @@ async def _result(path, mode, identity, title, detail, choices, *, icon="tiger-c
         while len(_notices) >= 128:
             _notices.pop(next(iter(_notices)))
         _notices[key] = (path, mode, identity, {action["id"] for action in actions})
+    return key
 
 
 def _arrived(path):
@@ -160,6 +161,7 @@ async def _finished(path, mode):
     else:
         choices.append(("copy", "Copy"))
     if not video:
+        choices.append(("cover", "Cover"))
         choices.append(("keep", "Keep in notes"))
     choices.append(("open", "Open"))
     if "phone" in _host.areas.modules and (paths.UI / "Phone.qml").is_file():
@@ -308,12 +310,11 @@ async def _take(mode, app, pid, recipient="", output=None):
             raise ControlError(result.message, 1)
         if path.exists():
             if recipient:
-                from . import phone
+                from . import cover, phone
                 _identity(path)
                 await require_unlocked(_host.bus)
                 await phone.authorized(recipient, "commands")
-                await _host.areas.call("phone", "send", {"id": recipient, "files": [str(path)]})
-                await _host.notice("capture", "Picture sent to KDE Connect", path.name)
+                await cover.begin([path], recipient, remote=True)
                 return
             await _finished(path, mode)
         else:
@@ -348,6 +349,10 @@ async def _respond(args):
             return start("text")
         if _identity(path) != identity:
             raise ControlError("The file changed. Check it in Files first.", 1)
+        if choice == "cover":
+            from . import cover
+            await cover.begin([path])
+            return {"ok": True}
         if choice == "keep":
             if mode == "text":
                 entry = notebook.Entry("Capture", await _read_text(path))
@@ -357,6 +362,9 @@ async def _respond(args):
                 raise ControlError("The picture changed. Choose it again.")
             return await notes.keep(entry)
         if choice == "send":
+            if mode == "reviewed":
+                from . import cover
+                return await cover.send(key)
             return await _host.areas.call("phone", "send", {"files": [str(path)]})
         if choice == "open":
             result = await asyncio.to_thread(launch, ["xdg-open", str(path)])

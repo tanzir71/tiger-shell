@@ -17,6 +17,7 @@ QtObject {
     readonly property Xray xray: Xray {}
     readonly property Capture capture: Capture {}
     readonly property KeptSheet kept: KeptSheet {}
+    readonly property Cover cover: Cover {}
     readonly property Speak speak: Speak {}
     readonly property Toolbox toolbox: Toolbox {}
     readonly property Cheats cheats: Cheats {
@@ -82,6 +83,7 @@ QtObject {
                 host.shortcut.point(Number(xy[0]), Number(xy[1]))
             }
             else if (name === "kept") host.kept.present()
+            else if (name.startsWith("cover:")) host.cover.present(name.slice(6))
             else if (name === "leave") host.leave.present()
             else if (name.startsWith("toolbox:")) host.toolbox.openLesson(name.slice(8))
             else if (name.startsWith("toolbox.")) host.toolbox.openSection(name.slice(8))

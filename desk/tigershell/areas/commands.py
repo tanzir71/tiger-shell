@@ -20,7 +20,7 @@ _MENU = {
     "lock": ("Lock", ("power.lock",)),
     "theme": ("Next theme", ("look.theme",)),
     "arrange": ("Arrange windows", ("desk.arrange",)),
-    "capture": ("Capture screen and send", ("capture.screen", "phone.confirm")),
+    "capture": ("Ask for a screenshot", ("capture.screen", "phone.confirm")),
     "ring": ("Ring the desk", ("desk.ring",)),
     "temporary": (_GUIDE, ()),
 }

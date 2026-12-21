@@ -410,7 +410,17 @@ async def share_clip(key, text):
     await _call(path + "/share", DEVICE + ".share", "shareText", "s", [text])
 
 
-async def _transfer(action, data, args):
+async def send_reviewed(files, recipient):
+    """Called only by the single-use review notice. No public action accepts a review flag."""
+    async with _lock:
+        await require_unlocked(_host.bus)
+        data = await _snapshot()
+        args = {"id": recipient or data["main"], "files": [str(path) for path, _ in files]}
+        message = await _transfer("send", data, args, reviewed=files)
+        return {"ok": True, "message": message}
+
+
+async def _transfer(action, data, args, *, reviewed=None):
     phone = _find(data, args.get("id", data["main"]), paired=True, online=True)
     path = _path(phone["id"])
     if action == "ring":
@@ -424,6 +434,14 @@ async def _transfer(action, data, args):
         urls = await asyncio.to_thread(_files, args.get("files"))
     except OSError as error:
         raise ControlError("Check the files and their permissions.", 1) from error
+    if reviewed is None:
+        from . import cover
+        if await cover.begin(args["files"], phone["id"]):
+            return {"ok": True, "review": True, "message": "Review the picture before sending."}
+    else:
+        from .. import redaction
+        if any(redaction.identity(file) != stamp for file, stamp in reviewed):
+            raise ControlError("A reviewed file changed. Choose the files again.")
     share = path + "/share"
     _totals[share] = (_outgoing.get(share, ("", 0))[1] or 0) + len(urls)
     _outgoing[share] = (phone["name"], _totals[share])
@@ -523,6 +541,8 @@ async def act(action, args):
                 message = await _permission(data, args)
             elif action in ("ring", "send"):
                 message = await _transfer(action, data, args)
+                if isinstance(message, dict):
+                    return message
             else:
                 message = await _pairing(action, data, args)
             _dirty.set()

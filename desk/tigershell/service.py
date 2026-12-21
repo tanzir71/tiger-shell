@@ -22,6 +22,7 @@ _UI = BUS + ".UI"
 _CALLERS = {
     "front": (("org.kde.KWin",), "Only the window manager reports the window in front."),
     "speech": ((_UI,), "Use the SayDraft indicator."),
+    "cover": ((_UI,), "Use Cover before you share."),
     "notice": ((_UI, _NOTIFICATIONS), "Use the buttons on the notification."),
 }
 

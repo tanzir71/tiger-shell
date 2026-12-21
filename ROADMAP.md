@@ -224,7 +224,7 @@ Offline investigations, local alarms, notes and screenshot privacy.
 | M13-01 Offline learning paths | Built | Investigate account events, recorded traffic and files in 18 offline lessons. |
 | M13-02 Three alarms in Watch | Built | Watch can warn you about router changes, new listening programs and extra USB keyboards. |
 | M13-03 Keep it in notes | Built | Keep a terminal result, selected words, a picture or dictation in the notes for your workspace. |
-| M13-04 Cover before you share | Planned |  |
+| M13-04 Cover before you share | Building now |  |
 
 ### Later, the desk
 

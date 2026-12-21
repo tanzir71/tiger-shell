@@ -315,7 +315,7 @@ The voice plugin accepts a single recording up to 16 MiB. `State("speech")` sets
 
 `State("commands")` returns the available keys and labels in `commands`. The Tiger version of KDE Connect's `runcommand` plugin accepts a live list from the owner of the Tiger Shell bus name at `devices/<id>/runcommand`, `org.kde.kdeconnect.device.runcommand.setDeskCommands(s)`. It replaces the list as a whole, leaves every `command` string empty, disables remote setup and directs `DeskCommand(s)` only to the desk. The regular KDE Connect command file is ignored and left intact for users returning to the stock package.
 
-Only a paired phone with the `commands` permission can use the list. `lock` uses `power.lock`, `theme` cycles the built-in `look.theme` options, `arrange` invokes `desk.arrange`, `ring` plays `desk.ring` at the current volume. `capture` requires Files, a 30-second `phone.confirm` prompt and `capture.screen`; it sends only to the requesting phone. `temporary` explains how to choose Leave no trace. It cannot reboot the computer. No administrative entries.
+Only a paired phone with the `commands` permission can use the list. `lock` uses `power.lock`, `theme` cycles the built-in `look.theme` options, `arrange` invokes `desk.arrange`, `ring` plays `desk.ring` at the current volume. `capture` requires Files, a 30-second `phone.confirm` prompt and `capture.screen`. After review, a separate Send action sends only to the requesting phone. `temporary` explains how to choose Leave no trace. It cannot reboot the computer. No administrative entries.
 
 ## Arrivals
 
@@ -366,6 +366,14 @@ The window and `desk stick restore FILE` invoke `restore FILE` locally under `io
 ## Signed downloads
 
 `image/build.sh` also writes `tiger-shell-VERSION-amd64.commit` with the source revision. `bash image/release.sh prepare`, `sign DIRECTORY` (offline), `publish` and `verify` use `image/output/release-VERSION/`. See `image/README.md` for the environment. GitHub tag `vVERSION` points to the image source revision. `docs/data/release.json` stays at schema 1. `file`, `bytes`, `publicKey`, `fingerprint` (full primary key), `packages` and `notes` accompany `version`, `date`, `size`, `url`, `torrent`, `sha256`, `checksums`, `signature` and `available`. Only verified public downloads set `available: true`.
+
+## Cover before you share
+
+The Capture notice adds `cover` for still pictures and `keep` for pictures or recognized words. Phone file sends can return `{ok:true, review:true, message}` to indicate a pending review. A phone screenshot request requires approval before capture, followed by review and a separate send action. A queued transfer handed to the reviewer uses status `review`.
+
+`ShowWindow("cover:ID")` opens one local review. Only the desk UI can use `Act("cover", "read" | "save" | "original" | "cancel", {id})`. The read result includes a preview, oriented source width and height, reading status, suggestions, warnings and the number of pictures remaining. Save takes `boxes` in integer source pixels with `x, y, w, h`. The result can contain a `next` review ID. Original is available only when preparing a phone transfer. Reviews expire after ten minutes. Public state is empty.
+
+The export is a fresh RGB PNG in Captures. A single-use notice offers Open, Keep in notes and, when available, Send to phone. Only an explicit send on that notice can hand the reviewed selection to KDE Connect. Changed files and changed pairings invalidate the selection. The authorization expires in five minutes.
 
 ## Keep in notes
 

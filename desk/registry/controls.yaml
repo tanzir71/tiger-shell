@@ -213,11 +213,11 @@
   touches: The active audio output
   admin: false
 - id: phone.confirm
-  title: Approve sending a screenshot
+  title: Review a phone screenshot request
   words: [permission, screen, phone]
   kind: action
-  set: "kdialog --warningyesno 'Allow your paired phone to take a picture of this screen and receive a copy now?' --title 'Tiger Shell'"
-  explain: Asks before taking and sharing a picture of the screen. The request expires after 30 seconds.
+  set: "kdialog --warningyesno 'Take a picture of this screen for the paired phone? You can check it before you send it.' --title 'Tiger Shell'"
+  explain: Asks before taking a picture. The request expires after 30 seconds. Sending is a separate choice.
   touches: Nothing until you approve
   admin: false
 - id: phone.ring
