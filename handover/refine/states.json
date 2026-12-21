@@ -6464,10 +6464,10 @@
    "title": "Connected, not marked as yours",
    "sheet": "Watch and Connections: Watch",
    "note": "One question. Nothing is asked of any device until the switch is on.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The connection question, ownership switch and written permission line agree. The sampled edge falls on the rounded switch.",
    "by": "codex",
-   "at": "2026-12-21T00:10Z",
+   "at": "2026-12-21T00:14Z",
    "compared": "2026-12-21T00:13Z",
    "points": [
     4,
