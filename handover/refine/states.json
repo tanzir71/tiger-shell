@@ -15094,10 +15094,10 @@
    "title": "Control centre, off",
    "sheet": "Phone switches: Where else it is switched",
    "note": "Bluetooth stays on for other things, and no longer names the phone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Checked the shorter panel with Off, no paired name in Bluetooth and the usual stick and power actions.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
+   "at": "2026-12-21T12:29Z",
    "compared": "2026-12-21T12:25Z",
    "points": [
     13,
