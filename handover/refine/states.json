@@ -17044,10 +17044,10 @@
    "have": "It knows 63 basic commands (ls, cat, date). It stays empty for every security tool",
    "where": "desk/registry/tldr.txt, desk/fetch_tldr.py, areas/cheats.py _supported",
    "prove": "nmap, ffuf, hydra, tcpdump and git show examples offline",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Indexed 191 staged pages and read 802 examples offline with no empty page. Checked all 94 catalogue fallbacks, including the four review topics and Git. Confirmed the editable word replacement in an interactive Zsh.",
    "by": "codex",
-   "at": "2026-12-21T14:06Z"
+   "at": "2026-12-21T14:09Z"
   },
   {
    "id": "F33",
