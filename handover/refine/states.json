@@ -3225,10 +3225,10 @@
    "title": "Watch",
    "sheet": "Notices and questions: Admin prompts: each one names its own job",
    "note": "You approve once. It holds until you log out, so it never asks every 10 minutes.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The Watch approval names the network and interval. KDE policykitlistener.cpp supplies a lock in place of the Watch icon.",
    "by": "codex",
-   "at": "2026-12-20T16:57Z",
+   "at": "2026-12-21T03:39Z",
    "compared": "2026-12-20T16:57Z",
    "points": [
     2,
