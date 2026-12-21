@@ -401,10 +401,10 @@
      "feature": [
       "phone"
      ],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Out-of-reach, Bluetooth-only file cost and locked-desk states now keep the last tab and explain what waits",
      "started": "2026-12-21T12:54Z",
-     "finished": "",
+     "finished": "2026-12-21T12:54Z",
      "by": "gemini"
     },
     {
@@ -479,6 +479,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T12:54Z",
+   "id": "A7-02",
+   "state": "done",
+   "text": "Out-of-reach, Bluetooth-only file cost and locked-desk states now keep the last tab and explain what waits",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-21T12:54Z",
    "id": "A7-01",
