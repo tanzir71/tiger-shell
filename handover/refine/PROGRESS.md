@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**648 of 649 finished.** 1 to do, 0 built, not checked, 570 checked, 78 left out.
+**641 of 649 finished.** 0 to do, 8 built, not checked, 570 checked, 71 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 14 of 14 | - | - |
-| M11-04 The launcher | 15 of 16 | - | F36 |
+| M11-04 The launcher | 8 of 16 | R6.2, R6.4-5, R6.8, R6.10-12, F36 | - |
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
@@ -77,13 +77,6 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R5.15 Set up saving**: The storage approval names the stick operation. KDE policykitlistener.cpp ignores the policy icon and QuickAuthDialog shows a lock.
 - **R5.16 Wrong passphrase**: KDE 6.7.4 QuickAuthDialog showed its own red failure banner, lock icon and OK button in the read-only layout check. No credentials were submitted.
 - **R5.17 Caps Lock is on**: Confirmed Caps Lock on the virtual keyboard. The read-only KDE dialog was identical with it on or off. No amber warning appeared. A live agent session is still unverified.
-- **R6.2 Results, and what the chosen one does**: Compared six results, group labels, highlighted row, preview, facts and actions. Used a local file recipe. Mapping commands and related actions excluded.
-- **R6.4 The recipe needs something first**: A file recipe shows its missing download before opening the card. The pictured network action was excluded. The existing network permission stays in Recipes.
-- **R6.5 A tool that is not installed**: Compared the missing-package badge, install preview and two actions with exifprobe. No offensive tool setup was added. The package database did not supply a download size.
-- **R6.8 A command**: Tried ls -a in the real launcher. Saw the coloured line, flag explanation, admin status and editable delivery. Offensive command explanations excluded.
-- **R6.10 A setting**: Compared the two inline switches, selected command and list. The current index offers Bluetooth and Night light. No connected earbud controls in this environment. A real X-ray switch changed in the test session.
-- **R6.11 The phone**: The three permission-filtered rows and pairing fallback work. The third opens the clipboard picker instead of previewing or sending the most recent clip. No paired handset for a transfer.
-- **R6.12 Padma**: Compared the Padma six-result layout using an offline file check. The network mapping action is excluded here too.
 - **R7.13 One step open**: Live Toolbox showed the three help levels, a specific correction and disabled Put. Defensive examples, button placement and follow-up text differ from the drawing.
 - **R8.6 Yours, and ready**: The marked network view was exercised with local traffic, but the depicted network mapping recipe is still unavailable under M10-12. Not claiming that command as verified.
 - **R10.1 Photos**: Native 185 by 104 gallery, 8 gaps and two selections compared. Completed rows include size and Show per the transfer brief. Only incoming copies expose byte progress and Stop. KDE Connect share reports aggregate outgoing counts.

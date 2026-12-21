@@ -141,7 +141,7 @@ Kit.Panel {
         const choice = action || row.actions?.[0]?.id
         busy = true
         status = ""
-        const leave = sign === ">" || sign === "@" || ["put", "install", "window", "card", "learn", "open"].includes(choice)
+        const leave = sign === ">" || sign === "@" || ["put", "install", "window", "card", "learn", "visit", "open"].includes(choice)
         if (leave) hide()
         function done(data) {
             root.busy = false
@@ -364,7 +364,8 @@ Kit.Panel {
                     detail: result.problem || result.modelData.text || ""
                     previewed: true
                     hint: (root.miss || root.sign === "@") ? (selected ? "Enter" : "") :
-                          result.switching ? "" : result.modelData.installed === false ? "Not installed" :
+                          result.switching ? "" : result.modelData.review ? "Local review" :
+                          result.modelData.installed === false ? "Not installed" :
                           (["File", "Sheet"].includes(result.modelData.kind) ? "Note" : result.modelData.kind || "")
                     selected: list.currentIndex === result.index
                     focusPolicy: Qt.NoFocus
@@ -445,7 +446,7 @@ Kit.Panel {
                         color: Kit.Theme.textPrimary; font.pixelSize: Kit.Theme.title; font.weight: Font.DemiBold
                         text: root.selected?.title || ""
                     }
-                    Words { visible: root.selected?.installed === false; text: "Not on this stick"; color: Kit.Theme.stateWarn }
+                    Words { visible: root.selected?.installed === false && !root.selected?.review; text: "Not on this stick"; color: Kit.Theme.stateWarn }
                     Item { Layout.fillWidth: true }
                 }
                 Words {
@@ -523,10 +524,10 @@ Kit.Panel {
                         Words { text: parent.label; color: parent.ink }
                     }
                     Fact {
-                        label: root.selected?.installed === false ? "Needs internet" :
+                        label: root.selected?.review ? "Works offline" : root.selected?.installed === false ? "Needs internet" :
                                root.preview.changes === "Nothing" ? "Only looks" : root.preview.changes || ""
                         ink: label === "Only looks" ? Kit.Theme.stateOk : Kit.Theme.textSecondary
-                        glyph: label === "Only looks" ? "shield-check" : root.selected?.installed === false ? "globe" : "info"
+                        glyph: label === "Only looks" || root.selected?.review ? "shield-check" : root.selected?.installed === false ? "globe" : "info"
                     }
                     Fact { visible: !!root.preview.time; label: root.preview.time || ""; glyph: "clock" }
                     Fact { label: root.preview.admin ? "Asks for admin" : "No admin"; glyph: "lock-simple" }

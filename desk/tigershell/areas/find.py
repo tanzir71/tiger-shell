@@ -179,6 +179,8 @@ async def act(action, args):
 
 
 async def _open(item, choice):
+    if choice == "visit":
+        return await _host.areas.call("tools", "visit", {"name": item.id.removeprefix("tool:")})
     if choice == "card":
         return await _host.areas.call("recipes", "open", {"id": item.id.removeprefix("recipe:")})
     if choice == "learn":

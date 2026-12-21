@@ -59,6 +59,7 @@ class Entry:
     needs: str = ""
 
     def public(self, score):
+        review = self.kind == "Tool" and self.command.startswith("desk review ")
         actions = []
         if self.path:
             actions.append({"id": "open", "title": "Open"})
@@ -66,17 +67,19 @@ class Entry:
             actions.append({"id": "window", "title": "Open Appearance" if self.window == "look" else "Open Shortcut"})
         if self.command:
             actions.append({"id": "put", "title": "Put in Terminal"})
-        if self.kind == "Tool":
+        if review:
+            actions.append({"id": "visit", "title": "Open in Toolbox"})
+        elif self.kind == "Tool":
             actions.append({"id": "learn", "title": "Learn it"})
         actions.append({"id": "copy", "title": "Copy command" if self.command else "Copy name"})
         if self.kind == "Recipe":
             actions = [{"id": "card", "title": "Open recipe"}]
-        if self.kind == "Tool" and self.installed is False and not self.command.startswith("desk review "):
+        if self.kind == "Tool" and self.installed is False and not review:
             actions = [{"id": "install", "title": "Put install line in Terminal"}] if self.command else []
             actions.append({"id": "learn", "title": "Open in Toolbox"})
         return {"id": self.id, "kind": self.kind, "title": self.title, "text": self.text,
                 "icon": self.icon, "score": score, "actions": actions, "installed": self.installed,
-                "switch": self.switch, "needs": self.needs,
+                "switch": self.switch, "needs": self.needs, "review": review,
                 "preview": {"command": self.command, "explain": self.explain,
                             "reads": self.reads, "changes": self.changes,
                             "time": self.time, "admin": self.admin}}
@@ -150,7 +153,7 @@ def _catalogue():
         summary = "Local review · " + tool["parts"][2][1] if tool.get("review") else tool["does"]
         yield Entry("tool:" + key, "Tool", tool["name"], summary, "terminal", words, line,
                     [] if missing else tool["parts"],
-                    "Selected files" if "FILE" in line or "FOLDER" in line else "",
+                    "Built-in example" if tool.get("review") else "Selected files" if "FILE" in line or "FOLDER" in line else "",
                     "Installs a package" if missing else
                     "Creates a folder of recovered copies" if key == "foremost" else "Nothing",
                     admin=line.startswith("sudo "), level=tool["level"] or 4, installed=available["installed"])
@@ -296,6 +299,12 @@ class Index:
                 if not query or not query.isprintable():
                     return []
                 words = query.split()
+                if words[:2] == ["desk", "review"]:
+                    row = next((entry for entry in self.entries.values()
+                                if entry.kind == "Tool" and entry.command == query), None)
+                    if row:
+                        return [Entry("result:line", "Command", query, row.text, "terminal",
+                                      command=query, explain=row.explain, reads=row.reads).public(1)]
                 help_text = {"-a": "Include hidden files.", "-l": "Show details for each file.",
                              "-h": "Use readable sizes."} if words[0] == "ls" else {}
                 return [Entry("result:line", "Command", query, "Check the line before running it.", "terminal",

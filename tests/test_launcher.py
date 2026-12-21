@@ -97,6 +97,25 @@ def test_phone_permissions_and_stale_selection(index, monkeypatch):
     calls.assert_awaited_once_with("phone")
 
 
+def test_hidden_pages_stays_local(index, monkeypatch):
+    rows = index.search("find hidden pages")
+    assert rows[0]["id"] == "tool:ffuf"
+    row = rows[0]
+    assert row["review"] and row["installed"] is False
+    assert row["preview"]["command"] == "desk review page-links --example"
+    assert row["preview"]["reads"] == "Built-in example"
+    assert [a["id"] for a in row["actions"]] == ["put", "visit", "copy"]
+    assert index.search("> " + row["preview"]["command"])[0]["preview"]["explain"] == row["preview"]["explain"]
+    assert not index.search("> desk review page-links --example extra")[0]["preview"]["explain"]
+    with pytest.raises(ControlError):
+        index.resolve(row["id"], "install")
+    item = index.resolve(row["id"], "visit")
+    areas = SimpleNamespace(call=AsyncMock(return_value={"ok": True}))
+    monkeypatch.setattr(service, "_host", SimpleNamespace(areas=areas))
+    assert asyncio.run(service._open(item, "visit"))["ok"]
+    areas.call.assert_awaited_once_with("tools", "visit", {"name": "ffuf"})
+
+
 def test_unavailable_tool_actions(index):
     result = index.search("exifprobe")[0]
     assert result["installed"] is False and result["actions"][0]["id"] == "install"
