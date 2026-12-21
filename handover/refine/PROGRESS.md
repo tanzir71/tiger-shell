@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**631 of 649 finished.** 3 to do, 15 built, not checked, 550 checked, 81 left out.
+**632 of 649 finished.** 3 to do, 14 built, not checked, 551 checked, 81 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 2 of 2 | - | - |
 | M10-08 Find a tool | 9 of 9 | - | - |
-| M10-09 The tool's own column | 6 of 21 | R7.7-12, R24.6-9, R24.11-13, R24.16-17 | - |
+| M10-09 The tool's own column | 7 of 21 | R7.8-12, R24.6-9, R24.11-13, R24.16-17 | - |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 12 of 12 | - | - |
@@ -154,6 +154,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R7.5 Not installed** (2026-12-21, codex): Exifprobe shows its missing state, install preview, requirements and alternative. No unverified download size is displayed.
 - **R7.6 A tool with a window** (2026-12-21, codex): Wireshark has Open and Learn together and the capture privilege note. Current catalogue text and difficulty dots change the spacing.
+- **R7.7 Described only** (2026-12-21, codex): The information-only tool has one manual action and a short hint. There is no empty follow-up block.
 - **R7.3 Found, and the first one chosen** (2026-12-21, codex): Five local reviews in the shared order with the first selected and explained. The detail shows a saved project and an example instead of a live site. KWin adds title buttons.
 - **R7.4 Nothing found** (2026-12-21, codex): The empty state echoes the query and offers three usable local suggestions. The two extra examples reflect the revised tasks and sit under the hint.
 - **R24.1 One job, with everything in it** (2026-12-21, codex): Web job with the installed filter, level groups and first level open. Counts reflect the catalogue and the selected starter is its local site component review.
@@ -191,4 +192,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F56 What needs the phone goes with it** (2026-12-21, codex): Compared the off file menu, saved capture, mic list, control centre and explicit ring query. Verified the phone gates in Shelf and Arrivals and ran the desktop suite. Local files remain available.
 - **F57 It never locks you out** (2026-12-21, codex): On Linux both Input and link off asked with just a power button, cancelled on Keep it on and continued after adding a keyboard record. Checked the busy and force paths.
 - **X6.1 Run here** (2026-12-21, codex): Compared the command, three facts and three buttons at 644 by 208. The subtitle explains the addresses that ss reports because a local listening socket alone cannot establish reachability. The sampled accent crosses the button text.
-- **X6.2 Running** (2026-12-21, codex): Matched the two incoming lines, elapsed time, thin bar and Stop. The defensive version reads saved Watch addresses and observation times. The bar shows elapsed time against the 30 second limit.

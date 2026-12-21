@@ -4066,10 +4066,10 @@
    "title": "Described only",
    "sheet": "Toolbox: The right column, state by state",
    "note": "Says so once, and offers the manual. No dead button.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The information-only tool has one manual action and a short hint. There is no empty follow-up block.",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T13:59Z",
    "points": [
     2,
