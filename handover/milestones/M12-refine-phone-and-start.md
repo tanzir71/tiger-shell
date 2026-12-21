@@ -109,3 +109,21 @@ Then the last look. `python handover/state.py states` must show nothing built an
 Features: F52. Files: `island/contents/ui/main.qml`, `areas/clips.py`.
 
 Picture 4.1 shows it beside the clipboard, and it is part of Nabbit. Files dropped on the island are held as references, not copies, in a second column: name, size, where from. Drag one out, or all. Send to phone, Open, Take off the shelf. It belongs to the workspace, and forgets everything when you sign out. A file that moved is grey with "It is no longer there". Rows and colours as the clips beside it.
+
+### M12-20 Phone switches
+Pictures: R29.1-14. Features: F54-F57. Files: `Phone.qml`, `areas/phone.py`, `desk/phone-start`, `controls.yaml`, `control/contents/ui/main.qml`, `cli.py`, the manual page `connect-your-phone`.
+
+M12-01 to M12-04 are built: build on them. Owner's decision of 20 December: the phone is an extra, and whoever uses the desk can switch it off. There are two layers.
+
+- **The link**, new: one switch for everything about phones. It is in Phone settings (R29.1), the control centre (R29.4, R29.5), the dock's menu (R29.6, R29.7), the launcher, and `desk phone link on|off`. All are the one registry entry `phone.link`, so a loadout can carry it
+- **The six switches** in the left column stay as they are: what one paired phone may do, all on after pairing
+
+Phone settings opens from a new button at the foot of the left column. The pictures R10.1-4 and R10.22-26 are older and don't show that button: it is an allowed difference there. Wi-Fi and Bluetooth are KDE Connect's own link providers (`setLinkProviderState`). "Start with the desk" off means the link waits until Phone is opened. In the two private modes it always waits (M12-04).
+
+**Off means off.** KDE Connect starts in two ways: at sign-in, and whenever any program asks D-Bus for `org.kde.kdeconnect`. M12-04 already sends both through `desk/phone-start`. Add one check there, before the private-mode one: when `phone-link` in the configuration folder says off, exit. Then stop the running `kdeconnectd`. With "Start with the desk" off, the script waits for `phone-requested`, as it does in the private modes, and `_open()` writes it. With the link off, `_open()` does neither, and Phone opens on R29.2. Our own `_call` must not ask while the link is off: the gate holds, but the person would see an error sentence.
+
+**Gone, not grey** (rule 10 in `03-DESIGN.md`). `State("phone").link` is the one answer. Send to phone, Ring, the phone as a microphone, "@ phone" in the launcher, the phone's side of Arrivals and the shelf: all ask it, and leave when it is false. Arrivals still opens, because those files are here. The dock keeps its Phone tile until the person takes it out.
+
+**Two bad moments.** A file is moving: the link goes off when it has arrived, and says so (R29.12). The phone is the only mouse and keyboard: ask first, with Keep it on as the cautious answer (R29.13). The same question comes before Trackpad and keyboard alone is switched off.
+
+Leave a place under "When it starts" for a group called More this phone can do. Ideas from `LATER.md` that need a phone get their switch there when one is built, off at first. Show no empty group now.

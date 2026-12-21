@@ -1,0 +1,134 @@
+X7 Open the desk with your finger
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== X7.1  The desk is locked  [monsoon]
+   One card on Home, only while the phone is linked to the desk.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 69x22 "My desk" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 112x16 "Near, over Bluetooth" 12/16 400 text.secondary
+16,119 358x136 r18 surface.raised @195,187
+34,147 20x20 icon lock-simple text.secondary
+68,137 157x22 "Your desk is locked" 17/23 600 text.primary
+68,161 192x16 "Since 17:31, when you walked away" 12/16 400 text.secondary
+34,193 322x44 r10 accent.base @53,215
+118,206 154x18 "Open it with your finger" 14/18 500 accent.on
+16,265 174x92 r14 surface.raised @26,311
+32,279 20x20 icon lock-simple accent.base
+32,324 32x18 "Lock" 14/19 500 text.primary
+200,265 174x92 r14 surface.raised @210,311
+216,279 20x20 icon bell accent.base
+216,324 90.5x18 "Ring the desk" 14/19 500 text.primary
+16,367 174x92 r14 surface.raised @26,413
+32,381 20x20 icon palette accent.base
+32,426 76.5x18 "Next theme" 14/19 500 text.primary
+200,367 174x92 r14 surface.raised @210,413
+216,381 20x20 icon squares-four accent.base
+216,426 113.5x18 "Arrange windows" 14/19 500 text.primary
+0,764 390x80 surface.sidebar @195,774
+46.5,779.5 20x20 icon squares-four accent.base
+41.5,804.5 29.5x14 "Home" 11/14 400 accent.base
+139,779.5 20x20 icon corners-out text.secondary
+125.5,804.5 46.5x14 "Trackpad" 11/14 400 text.secondary
+231.5,779.5 20x20 icon keyboard text.secondary
+229.5,804.5 24x14 "Type" 11/14 400 text.secondary
+324,779.5 20x20 icon arrows-clockwise text.secondary
+322,804.5 23.5x14 "Files" 11/14 400 text.secondary
+
+== X7.2  Refused, and why  [monsoon]
+   After the desk was started, or after 5 wrong fingers, only the passphrase works. The phone never learns it.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 69x22 "My desk" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 112x16 "Near, over Bluetooth" 12/16 400 text.secondary
+16,119 358x92 r18 surface.raised @195,130
+34,155 20x20 icon lock-simple text.secondary
+68,137 245.5x22 "Use your passphrase this time" 17/23 600 text.primary
+68,161 253x32 "The desk was started at 17:02. The first time is always by hand." 12/16 400 text.secondary
+16,221 174x92 r14 surface.raised @26,267
+32,235 20x20 icon lock-simple accent.base
+32,280 32x18 "Lock" 14/19 500 text.primary
+200,221 174x92 r14 surface.raised @210,267
+216,235 20x20 icon bell accent.base
+216,280 90.5x18 "Ring the desk" 14/19 500 text.primary
+16,323 174x92 r14 surface.raised @26,369
+32,337 20x20 icon palette accent.base
+32,382 76.5x18 "Next theme" 14/19 500 text.primary
+200,323 174x92 r14 surface.raised @210,369
+216,337 20x20 icon squares-four accent.base
+216,382 113.5x18 "Arrange windows" 14/19 500 text.primary
+0,764 390x80 surface.sidebar @195,774
+46.5,779.5 20x20 icon squares-four accent.base
+41.5,804.5 29.5x14 "Home" 11/14 400 accent.base
+139,779.5 20x20 icon corners-out text.secondary
+125.5,804.5 46.5x14 "Trackpad" 11/14 400 text.secondary
+231.5,779.5 20x20 icon keyboard text.secondary
+229.5,804.5 24x14 "Type" 11/14 400 text.secondary
+324,779.5 20x20 icon arrows-clockwise text.secondary
+322,804.5 23.5x14 "Files" 11/14 400 text.secondary
+
+== X7.3  On the desk  [monsoon]
+   It opens, and says by whom for 4 seconds.
+   picture 428x330, the part that counts 115,44 199x230
+139,37 149.5x83 "17:46" 64/70 600 #ffffff
+135,114 158x19 "Saturday 19 December" 15/20 500 #ffffff
+179.5,212 24x24 r12 #090e14 70% @192,224
+188.5,217 6.5x14 "T" 11/18 600 text.primary
+211.5,215 37x17 "Tanzir" 13/18 500 #ffffff
+114.5,246 198.5x28 r8 #090e14 82% @127,249
+126.5,253 14x14 icon check #8fe0ae
+147.5,252 153.5x16 "Opened from Tanzir’s phone" 12/16 400 #8fe0ae
+
+== X7.4  Where it is allowed  [monsoon]
+   Second under More this phone can do. Off at first, and off again after the phone was forgotten.
+   picture 428x282, the part that counts 0,0 428x282
+0,0 428x282 r12 surface.window @4,141
+18,16 118x14 "More this phone can do" 11/14 400 text.tertiary
+18,36 392x228 r10 surface.raised @22,150
+32,54 16x16 icon lock-simple accent.base
+60,45.5 137.5x17 "Lock when I walk away" 13/18 400 text.primary
+60,64.5 178x14 "30 seconds after the phone is gone" 11/14 400 text.secondary
+366,53 30x18 r9 accent.base @374,62
+380,55 14x14 r7 accent.on @387,62
+32,98 16x16 icon fingerprint accent.base
+60,89.5 175.5x17 "Open the desk with my finger" 13/18 400 text.primary
+60,108.5 222.5x14 "Asks for your finger on the phone, each time" 11/14 400 text.secondary
+366,97 30x18 r9 accent.base @374,106
+380,99 14x14 r7 accent.on @387,106
+32,142 16x16 icon keyboard text.tertiary
+60,133.5 135.5x17 "Type straight into apps" 13/18 400 text.primary
+60,152.5 162x14 "Words appear as you write them" 11/14 400 text.secondary
+366,141 30x18 r9 line.strong @389,150
+368,143 14x14 r7 text.primary @375,150
+32,186 16x16 icon folder text.tertiary
+60,177.5 83.5x17 "Share a folder" 13/18 400 text.primary
+60,196.5 141x14 "Shared with phone, in Home" 11/14 400 text.secondary
+366,185 30x18 r9 line.strong @389,194
+368,187 14x14 r7 text.primary @375,194
+32,230 16x16 icon monitor text.tertiary
+60,221.5 172.5x17 "Show this desk on the phone" 13/18 400 text.primary
+60,240.5 192x14 "A picture every second. Asks here first" 11/14 400 text.secondary
+366,229 30x18 r9 line.strong @389,238
+368,231 14x14 r7 text.primary @375,238
+
+== X7.5  Someone tried  [monsoon]
+   Three wrong fingers in a row. Said on the desk, once it is open.
+   picture 412x150, the part that counts 52,14 340x98
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 app phone
+102,26 199x17 "Someone tried to open the desk" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 234.5x16 "3 wrong fingers on Tanzir’s phone, at 17:40." 12/16 400 text.secondary
+102,72 77x28 r6 surface.hover @140,86
+114,78 53x16 "It was me" 12/16 400 text.primary
+185,72 89.5x28 r6 surface.hover @230,86
+197,78 65.5x16 "Switch it off" 12/16 400 text.primary

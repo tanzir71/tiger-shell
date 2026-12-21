@@ -51,7 +51,7 @@ Each item is a list of small parts, in `handover/refine/states.json`: pictures (
 ## Rules
 
 1. **Look at what you built.** Until M9 the rule was to build now and test later. That has ended. From M10 on, run the desk in the container and compare, as above. Still no test plans and no new test frameworks: the harness from M10-01 is enough.
-2. **Build only what is in the roadmap file.** Everything in `handover/LATER.md` is off limits, even when it looks easy. If an item needs a later idea, leave the place for it and move on.
+2. **Build only what is in the roadmap file.** Everything in `handover/LATER.md` is off limits, even when it looks easy. Asked to build an optional idea? Read `handover/optional/MENU.md` and ask the owner which one. If an item needs a later idea, leave the place for it and move on.
 3. **Commit straight to `main`.** No branches, no pull requests, no force push, no rewriting history. One item, one `ship`.
 4. **Decisions are made.** `handover/01-DECISIONS.md` lists them. Don't reopen them. If one turns out to be impossible, `block` the item and say why.
 5. **Names are fixed.** Commands, services, files and data shapes are in `handover/02-CONTRACTS.md`. Need a new public name? Add it there in the same push.
@@ -98,4 +98,4 @@ Full rules in `handover/03-DESIGN.md`. The ones people break:
 | `android/` | The phone app. Not yours |
 | `handover/` | Decisions, contracts, design, briefs, `state.py`, `site.py` |
 | `handover/refine/` | The audit, the parts and how far each is, how to compare, and a page that shows every picture beside ours |
-| `handover/design/refine/` | 529 pictures on 28 sheets, with their exact numbers (`R4-*.txt`) and the same as a web page (`R4-*.html`) |
+| `handover/design/refine/` | 543 pictures on 29 sheets, with their exact numbers (`R4-*.txt`) and the same as a web page (`R4-*.html`) |

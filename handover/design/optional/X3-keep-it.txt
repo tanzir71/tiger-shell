@@ -1,0 +1,169 @@
+X3 Keep it: one key into your notes
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== X3.1  Super N after a command  [monsoon]
+   The last command, its result and the time go into today’s sheet. The island says so, and Undo takes it back for 6 seconds.
+   picture 644x270, the part that counts 22,5 600x249
+0,0 644x34 surface.bar @39,17
+220.5,5 203.5x24 r12 island.surface @251,17
+233.5,10.5 13x13 icon check #6ccf9a
+256.5,9 117.5x16 "Kept in today’s sheet" 12/16 500 island.ink
+383.5,9 29x16 "Undo" 12/16 400 island.muted
+22,48 600x206 r12 surface.window shadow @322,229
+22,48 600x36 surface.sidebar @322,66
+36,58 47.5x16 "Terminal" 12/16 500 text.primary
+91.5,58 52x16 "Home lab" 12/16 400 text.tertiary
+36,98 7x16 "~" 12/20 400 mono text.tertiary
+50.5,98 29x16 "nmap" 12/20 400 mono code.command
+86.5,98 21.5x16 "-sn" 12/20 400 mono code.flag
+115,98 101x16 "192.168.1.0/24" 12/20 400 mono code.value
+30,118 584x60 r4 accent.soft @322,148
+36,120 79x16 "192.168.1.1" 12/20 400 mono code.value
+115,120 72x16 "router" 12/20 400 mono text.primary
+36,140 86.5x16 "192.168.1.44" 12/20 400 mono code.value
+122.5,140 65x16 "pi-lab" 12/20 400 mono text.primary
+36,160 86.5x16 "192.168.1.60" 12/20 400 mono code.value
+122.5,160 86.5x16 "studio-pc" 12/20 400 mono text.primary
+36,182 7x16 "~" 12/20 400 mono text.tertiary
+50.5,183 2x14 accent.base
+
+== X3.2  Nothing to keep yet  [monsoon]
+   Says what would work.
+   picture 644x270, the part that counts 22,5 600x249
+0,0 644x34 surface.bar @39,17
+177.5,5 289x24 r12 island.surface @182,17
+190.5,10.5 13x13 icon info island.muted
+213.5,9 242x16 "Run a command first, or select some words" 12/16 500 island.ink
+22,48 600x206 r12 surface.window shadow @322,151
+22,48 600x36 surface.sidebar @322,66
+36,58 47.5x16 "Terminal" 12/16 500 text.primary
+91.5,58 52x16 "Home lab" 12/16 400 text.tertiary
+36,98 7x16 "~" 12/20 400 mono text.tertiary
+51,99 2x14 accent.base
+
+== X3.3  The sheet it makes  [monsoon]
+   Plain Markdown in Notes, so it opens anywhere. Your own words go between the kept ones. Nothing arrives that you did not keep.
+   picture 900x600, the part that counts 20,20 860x560
+20,20 860x560 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 126.5x16 "Saturday 19 December" 12/16 500 text.primary
+168.5,30 52x16 "Home lab" 12/16 400 text.tertiary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 200x524 surface.sidebar @120,318
+38,72 30x14 "Notes" 11/14 400 text.tertiary
+28,92 184x30 r6 surface.hover @120,107
+38,99 16x16 icon calendar-blank text.primary
+64,98 35x17 "Today" 13/18 400 text.primary
+38,131 16x16 icon file-text text.secondary
+64,130 79x17 "Router report" 13/18 400 text.secondary
+38,163 16x16 icon file-text text.secondary
+64,162 55x17 "Welcome" 13/18 400 text.secondary
+38,200 23x14 "Kept" 11/14 400 text.tertiary
+38,227 16x16 icon image text.secondary
+64,226 49x17 "Pictures" 13/18 400 text.secondary
+195,228 7x14 "4" 11/14 400 text.tertiary
+38,259 16x16 icon file-text text.secondary
+64,258 73x17 "Long results" 13/18 400 text.secondary
+198,260 4x14 "1" 11/14 400 text.tertiary
+254,82 211.5x26 "Saturday 19 December" 20/26 600 text.primary
+254,122 372.5x17 "Checking what is on my own network before the router update." 13/18 400 text.secondary
+254,154 592x127 r8 surface.terminal
+266,164 29x16 "nmap" 12/16 400 mono code.command
+302,164 21.5x16 "-sn" 12/16 400 mono code.flag
+331,164 101x16 "192.168.1.0/24" 12/16 400 mono code.value
+808,165 26x14 "17:44" 11/14 400 text.tertiary
+254,190 592x91 surface.raised @258,236
+266,200 173x52 "192.168.1.1 router 192.168.1.44 pi-lab 192.168.1.60 studio-pc" 12/18 400 mono text.secondary
+266,259 12x12 icon check state.ok
+283,258 80x14 "3 devices, in 3 s" 11/14 400 state.ok
+254,295 205.5x17 "pi-lab is new. Find out what it runs." 13/18 400 text.primary
+254,327 236x112 r8 surface.terminal @476,383
+266,339 26.5x14 "curl" 11/14 400 mono code.command
+299,339 13x14 "-I" 11/14 400 mono code.flag
+319,339 66x14 "router.lan" 11/14 400 mono code.value
+266,353 99x14 "HTTP/1.1 200 OK" 11/14 400 mono text.secondary
+266,367 132x14 "Server: lighttpd/1.4" 11/14 400 mono text.secondary
+504,327 69x16 "Router page" 12/16 500 text.primary
+504,344 124x14 "Kept from Capture, 17:45" 11/14 400 text.secondary
+254,455 14x14 icon microphone text.secondary
+276,453 261.5x17 "“The printer still answers on its old address.”" 13/18 400 text.primary
+545.5,455 26x14 "17:46" 11/14 400 text.tertiary
+
+== X3.4  A long result  [monsoon]
+   The first 20 lines, and a link to all of it.
+   picture 532x187, the part that counts 0,0 532x187
+0,0 532x187 r12 surface.window @4,94
+20,20 492x147 r8 surface.terminal
+32,30 43x16 "nuclei" 12/16 400 mono code.command
+82.5,30 14.5x16 "-u" 12/16 400 mono code.flag
+104,30 158.5x16 "http://127.0.0.1:42001" 12/16 400 mono code.value
+473.5,31 26.5x14 "17:52" 11/14 400 text.tertiary
+20,56 492x111 surface.raised @24,112
+32,66 259x52 "[tech-detect:php] [http] [info] [apache-detect] [http] [info] [http-missing-headers] [http] [info]" 12/18 400 mono text.secondary
+32,125 119.5x14 "The first 20 of 812 lines." 11/14 400 text.tertiary
+157.5,125 35.5x14 "All of it" 11/14 400 accent.base
+32,145 12x12 icon check state.ok
+49,144 60.5x14 "Done in 41 s" 11/14 400 state.ok
+
+== X3.5  Where it goes  [monsoon]
+   Right-click the island. Each workspace remembers its own sheet.
+   picture 300x232, the part that counts 20,14 230x182
+20,14 230x182 r10 surface.menu shadow @24,69
+33,25 96x14 "Super N keeps into" 11/14 400 text.tertiary
+33,49 14x14 icon check accent.base
+55,48 74.5x16 "Today’s sheet" 12/16 400 text.primary
+55,74 52x16 "Home lab" 12/16 400 text.primary
+55,100 73x16 "Router report" 12/16 400 text.primary
+33,125 204x1 line.hairline
+55,135 66x16 "New sheet…" 12/16 400 text.primary
+33,160 204x1 line.hairline
+33,170 84x16 "Open it in Slate" 12/16 400 text.primary
+151,171 86x14 "Super Shift N" 11/14 400 mono text.tertiary
+
+== X3.6  From Capture  [monsoon]
+   One more button on the notice that is there already. The same after speaking.
+   picture 412x140, the part that counts 52,14 340x98
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon camera text.secondary
+102,26 85x17 "Picture saved" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 129x16 "In Captures, and copied" 12/16 400 text.secondary
+102,72 98x28 r6 surface.hover @151,86
+114,78 74x16 "Keep in notes" 12/16 400 text.primary
+206,72 53.5x28 r6 surface.hover @233,86
+218,78 29.5x16 "Open" 12/16 400 text.primary
+265.5,72 60x28 r6 surface.hover @296,86
+277.5,78 36x16 "Delete" 12/16 400 text.primary
+
+== X3.7  Looks like a secret  [monsoon]
+   Asked before it is written, not after. The line with the password is named, never shown.
+   picture 412x180, the part that counts 52,14 340x98
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon lock-simple state.warn
+102,26 173.5x17 "Line 4 looks like a password" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 219.5x16 "It would be in your notes as plain words." 12/16 400 text.secondary
+102,72 83x28 r6 surface.hover @144,86
+114,78 59x16 "Don’t keep" 12/16 400 text.primary
+191,72 66.5x28 r6 surface.hover @224,86
+203,78 42.5x16 "Cover it" 12/16 400 text.primary
+263.5,72 61.5x28 r6 surface.hover @294,86
+275.5,78 37.5x16 "Keep it" 12/16 400 text.primary
+
+== X3.8  Padma  [padma]
+   picture 532x167, the part that counts 0,0 532x167
+0,0 532x167 r12 surface.window @4,84
+20,20 492x127 r8 surface.terminal
+32,30 29x16 "nmap" 12/16 400 mono code.command
+68,30 21.5x16 "-sn" 12/16 400 mono code.flag
+97,30 101x16 "192.168.1.0/24" 12/16 400 mono code.value
+474,31 26x14 "17:44" 11/14 400 text.tertiary
+20,56 492x91 surface.raised @24,102
+32,66 173x52 "192.168.1.1 router 192.168.1.44 pi-lab 192.168.1.60 studio-pc" 12/18 400 mono text.secondary
+32,125 12x12 icon check code.value
+49,124 80x14 "3 devices, in 3 s" 11/14 400 code.value

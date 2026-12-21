@@ -1,0 +1,531 @@
+R29 Phone switches
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== R29.1  Phone settings  [monsoon]
+   The button at the foot of the left column opens this, in place of the tabs. The first switch turns everything about phones off. The six switches on the left stay what one phone may do.
+   picture 1312x706, the part that counts 116,22 1080x660
+116,22 1080x660 r12 surface.window shadow
+116,22 1080x36 surface.sidebar @656,40
+130,32 81x16 "Tanzir’s phone" 12/16 500 text.primary
+1112,34 12x12 icon minus text.secondary
+1140,34 12x12 icon square text.secondary
+1168,34 12x12 icon x text.secondary
+116,58 272x624 surface.sidebar @132,370
+227.5,107 49x26 "17:46" 20/24 600 #ffffff
+225.5,132 53x14 "Sat 19 Dec" 11/14 400 #ffffff
+207,306 90x17 "Tanzir’s phone" 13/18 600 text.primary
+218,332 6x6 r3 state.ok
+230,327 55.5x16 "Near, 82%" 12/16 400 text.primary
+171.5,345 160.5x14 "Linked over Bluetooth and Wi-Fi" 11/14 400 text.secondary
+136,383 16x16 icon keyboard accent.base
+164,375.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+164,392.5 91.5x14 "Controls this desk" 11/14 400 text.secondary
+338,382 30x18 r9 accent.base @346,391
+352,384 14x14 r7 accent.on @359,391
+136,423 16x16 icon microphone accent.base
+164,415.5 102x16 "Be my microphone" 12/16 400 text.primary
+164,432.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+338,422 30x18 r9 accent.base @346,431
+352,424 14x14 r7 accent.on @359,431
+136,463 16x16 icon copy accent.base
+164,455.5 98x16 "Share what I copy" 12/16 400 text.primary
+164,472.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,462 30x18 r9 accent.base @346,471
+352,464 14x14 r7 accent.on @359,471
+136,503 16x16 icon folder accent.base
+164,495.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+164,512.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+338,502 30x18 r9 accent.base @346,511
+352,504 14x14 r7 accent.on @359,511
+136,543 16x16 icon bell accent.base
+164,535.5 42x16 "Notices" 12/16 400 text.primary
+164,552.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,542 30x18 r9 accent.base @346,551
+352,544 14x14 r7 accent.on @359,551
+136,583 16x16 icon lightning accent.base
+164,575.5 95.5x16 "Quick commands" 12/16 400 text.primary
+164,592.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+338,582 30x18 r9 accent.base @346,591
+352,584 14x14 r7 accent.on @359,591
+136,638 59x28 r6 surface.hover @166,652
+148,644 35x16 "Ring it" 12/16 400 text.primary
+207,644 35.5x16 "Forget" 12/16 400 accent.base
+340,638 28x28 r6 accent.soft @344,641
+346,644 16x16 icon sliders-horizontal accent.base
+406,81 14x14 icon arrow-left text.secondary
+430,78 107x19 "Phone settings" 15/20 600 text.primary
+410,116 764x52 r10 surface.raised @414,142
+424,134 16x16 icon device-mobile accent.base
+452,125.5 62.5x17 "Phone link" 13/18 400 text.primary
+452,144.5 172.5x14 "Paired phones can reach this desk" 11/14 400 text.secondary
+1130,133 30x18 r9 accent.base @1138,142
+1144,135 14x14 r7 accent.on @1151,142
+410,184 117.5x14 "How a phone reaches it" 11/14 400 text.tertiary
+410,204 764x96 r10 surface.raised @414,252
+424,222 16x16 icon wifi-high accent.base
+452,213.5 31x17 "Wi-Fi" 13/18 400 text.primary
+452,232.5 140.5x14 "On Home 5G. Uses port 1716" 11/14 400 text.secondary
+1130,221 30x18 r9 accent.base @1138,230
+1144,223 14x14 r7 accent.on @1151,230
+424,266 16x16 icon bluetooth accent.base
+452,257.5 58x17 "Bluetooth" 13/18 400 text.primary
+452,276.5 144.5x14 "Near only. Needs no network" 11/14 400 text.secondary
+1130,265 30x18 r9 accent.base @1138,274
+1144,267 14x14 r7 accent.on @1151,274
+410,316 70x14 "When it starts" 11/14 400 text.tertiary
+410,336 764x52 r10 surface.raised @414,362
+424,354 16x16 icon clock accent.base
+452,345.5 113.5x17 "Start with the desk" 13/18 400 text.primary
+452,364.5 171.5x14 "If off, it waits until you open Phone" 11/14 400 text.secondary
+1130,353 30x18 r9 accent.base @1138,362
+1144,355 14x14 r7 accent.on @1151,362
+410,642 220x16 "You don’t need a phone to use this desk." 12/16 400 text.secondary
+1000,636 174x28 r6 surface.raised @1087,650
+1012,642 150x16 "Take Phone out of the dock" 12/16 400 text.primary
+
+== R29.2  The link is off  [monsoon]
+   Off means off: the service stops, port 1716 closes, and Bluetooth is not started for phones. The phone stays paired. Arrivals still opens, because those files are here.
+   picture 1312x706, the part that counts 116,22 1080x660
+116,22 1080x660 r12 surface.window shadow
+116,22 1080x36 surface.sidebar @656,40
+130,32 81x16 "Tanzir’s phone" 12/16 500 text.primary
+1112,34 12x12 icon minus text.secondary
+1140,34 12x12 icon square text.secondary
+1168,34 12x12 icon x text.secondary
+116,58 272x624 surface.sidebar @132,370
+227.5,107 49x26 "17:46" 20/24 600 #ffffff
+225.5,132 53x14 "Sat 19 Dec" 11/14 400 #ffffff
+200,78 104x216 #080c10 55% @252,186
+207,306 90x17 "Tanzir’s phone" 13/18 600 text.primary
+219.5,332 6x6 r3 text.tertiary
+231.5,327 53x16 "Link is off" 12/16 400 text.primary
+225,345 53.5x14 "Still paired" 11/14 400 text.secondary
+136,383 16x16 icon keyboard text.tertiary
+164,375.5 128x16 "Trackpad and keyboard" 12/16 400 text.primary
+164,392.5 91.5x14 "Controls this desk" 11/14 400 text.secondary
+338,382 30x18 r9 accent.base @346,391
+352,384 14x14 r7 accent.on @359,391
+136,423 16x16 icon microphone text.tertiary
+164,415.5 102x16 "Be my microphone" 12/16 400 text.primary
+164,432.5 141x14 "For SayDraft and recordings" 11/14 400 text.secondary
+338,422 30x18 r9 accent.base @346,431
+352,424 14x14 r7 accent.on @359,431
+136,463 16x16 icon copy text.tertiary
+164,455.5 98x16 "Share what I copy" 12/16 400 text.primary
+164,472.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,462 30x18 r9 accent.base @346,471
+352,464 14x14 r7 accent.on @359,471
+136,503 16x16 icon folder text.tertiary
+164,495.5 120.5x16 "Send and receive files" 12/16 400 text.primary
+164,512.5 78.5x14 "Into Downloads" 11/14 400 text.secondary
+338,502 30x18 r9 accent.base @346,511
+352,504 14x14 r7 accent.on @359,511
+136,543 16x16 icon bell text.tertiary
+164,535.5 42x16 "Notices" 12/16 400 text.primary
+164,552.5 52.5x14 "Both ways" 11/14 400 text.secondary
+338,542 30x18 r9 accent.base @346,551
+352,544 14x14 r7 accent.on @359,551
+136,583 16x16 icon lightning text.tertiary
+164,575.5 95.5x16 "Quick commands" 12/16 400 text.primary
+164,592.5 92x14 "Lock, arrange, ring" 11/14 400 text.secondary
+338,582 30x18 r9 accent.base @346,591
+352,584 14x14 r7 accent.on @359,591
+136,638 59x28 r6 surface.raised @166,652
+148,644 35x16 "Ring it" 12/16 400 text.tertiary
+207,644 35.5x16 "Forget" 12/16 400 accent.base
+346,644 16x16 icon sliders-horizontal text.secondary
+410,80 41x16 "Arrivals" 12/16 400 text.secondary
+467,74 62.5x28 r6 surface.hover @498,88
+479,80 38.5x16 "Photos" 12/16 400 text.primary
+545.5,80 25.5x16 "Files" 12/16 400 text.secondary
+599,80 56x16 "Messages" 12/16 400 text.secondary
+683,80 42x16 "Notices" 12/16 400 text.secondary
+781,336 22x22 icon device-mobile text.tertiary
+731,368 122x17 "The phone link is off" 13/18 500 text.primary
+617.5,388 349x16 "Nothing listens, and nothing is sent. Tanzir’s phone stays paired." 12/16 400 text.secondary
+754.5,416 74.5x28 r6 accent.base @792,430
+766.5,422 50.5x16 "Turn it on" 12/16 400 accent.on
+
+== R29.3  No phone yet  [monsoon]
+   What Phone opens on until one is paired. The link starts with Pair a phone, not before.
+   picture 900x376, the part that counts 20,20 860x336
+20,20 860x336 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 69.5x16 "Pair a phone" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 280x300 surface.sidebar @37,206
+124,132 72x72 r20 surface.hover @128,168
+140,148 40x40 icon x text.primary
+114,220 92x14 "This desk is called" 11/14 400 text.tertiary
+102.5,238 95x19 "Tanzir’s stick" 15/20 600 text.primary
+203.5,241 14x14 icon note-pencil text.secondary
+70,264 180x16 "Look for this name on the phone." 12/16 400 text.secondary
+324,78 309x26 "Connect a phone, if you want one" 20/26 600 text.primary
+324,118 339x17 "The desk does everything without it. A phone adds these:" 13/18 400 text.secondary
+324,151 16x16 icon keyboard text.secondary
+352,150 249x17 "A trackpad and a keyboard, also in Bangla" 13/18 400 text.primary
+324,181 16x16 icon folder text.secondary
+352,180 189x17 "Files both ways, without a cable" 13/18 400 text.primary
+324,211 16x16 icon microphone text.secondary
+352,210 249x17 "A microphone, for a computer without one" 13/18 400 text.primary
+330,312 150x16 "Take Phone out of the dock" 12/16 400 accent.base
+763.5,306 92.5x28 r6 accent.base @810,320
+775.5,312 68.5x16 "Pair a phone" 12/16 400 accent.on
+
+== R29.4  Control centre, on  [monsoon]
+   A row of its own under the tiles. It is there only after a phone was paired once.
+   picture 412x580, the part that counts 20,14 372x541
+20,14 372x541 r14 surface.menu shadow @24,285
+34,28 167x52 r12 accent.soft @118,34
+46,40 28x28 r14 accent.base @70,54
+53,47 14x14 icon wifi-high accent.on
+84,38.5 29.5x16 "Wi-Fi" 12/16 500 text.primary
+84,55.5 47x14 "Home 5G" 11/14 400 text.secondary
+211,28 167x52 r12 accent.soft @295,34
+223,40 28x28 r14 accent.base @247,54
+230,47 14x14 icon bluetooth accent.on
+261,38.5 55x16 "Bluetooth" 12/16 500 text.primary
+261,55.5 72x14 "Tanzir’s phone" 11/14 400 text.secondary
+34,90 167x52 r12 surface.raised @118,96
+46,102 28x28 r14 surface.hover @70,116
+53,109 14x14 icon shield-check text.secondary
+84,100.5 24.5x16 "VPN" 12/16 500 text.primary
+84,117.5 15.5x14 "Off" 11/14 400 text.secondary
+211,90 167x52 r12 surface.raised @295,96
+223,102 28x28 r14 surface.hover @247,116
+230,109 14x14 icon microphone text.secondary
+261,100.5 66x16 "Microphone" 12/16 500 text.primary
+261,117.5 14.5x14 "On" 11/14 400 text.secondary
+34,152 344x55 r12 surface.raised @206,159
+46,171.5 16x16 icon device-mobile text.secondary
+72,164 59x16 "Phone link" 12/16 500 text.primary
+72,181 99.5x14 "Tanzir’s phone, 82%" 11/14 400 text.secondary
+336,170.5 30x18 r9 accent.base @344,180
+350,172.5 14x14 r7 accent.on @357,180
+34,217 344x122 r12 surface.raised @38,278
+46,229 63.5x16 "Wi-Fi cards" 12/16 500 text.primary
+323.5,229 42.5x16 "Change" 12/16 400 accent.base
+46,262.5 16x16 icon wifi-high state.ok
+72,255 38x16 "Built in" 12/16 400 text.primary
+72,272 32.5x14 "Online" 11/14 400 text.secondary
+46,303.5 16x16 icon broadcast text.secondary
+72,296 70x16 "USB adapter" 12/16 400 text.primary
+72,313 74x14 "Not connected" 11/14 400 text.secondary
+34,349 344x80 r12 surface.raised @38,389
+46,361 16x16 icon usb state.ok
+70,361 53.5x16 "This stick" 12/16 500 text.primary
+269,361 97x16 "Saved and locked" 12/16 400 state.ok
+46,387 320x4 r2 line.strong
+46,387 102.5x4 r2 accent.base
+46,402 85.5x14 "19 of 60 GB used" 11/14 400 text.secondary
+297,401 69x16 "Make a copy" 12/16 400 accent.base
+34,439 344x74 r12 surface.raised @206,476
+46,453 16x16 icon sun text.secondary
+74,458 292x6 r3 line.strong
+74,458 181x6 r3 text.primary
+46,483 16x16 icon speaker-high text.secondary
+74,488 292x6 r3 line.strong
+74,488 119.5x6 r3 text.primary
+38,525 27x16 "Lock" 12/16 400 text.secondary
+81,525 31x16 "Sleep" 12/16 400 text.secondary
+291.5,525 82.5x16 "Save and eject" 12/16 500 text.primary
+
+== R29.5  Control centre, off  [monsoon]
+   Bluetooth stays on for other things, and no longer names the phone.
+   picture 412x372, the part that counts 20,14 372x325
+20,14 372x325 r14 surface.menu shadow @206,300
+34,28 167x52 r12 accent.soft @118,34
+46,40 28x28 r14 accent.base @70,54
+53,47 14x14 icon wifi-high accent.on
+84,38.5 29.5x16 "Wi-Fi" 12/16 500 text.primary
+84,55.5 47x14 "Home 5G" 11/14 400 text.secondary
+211,28 167x52 r12 accent.soft @295,34
+223,40 28x28 r14 accent.base @247,54
+230,47 14x14 icon bluetooth accent.on
+261,38.5 55x16 "Bluetooth" 12/16 500 text.primary
+261,55.5 14.5x14 "On" 11/14 400 text.secondary
+34,90 167x52 r12 surface.raised @118,96
+46,102 28x28 r14 surface.hover @70,116
+53,109 14x14 icon shield-check text.secondary
+84,100.5 24.5x16 "VPN" 12/16 500 text.primary
+84,117.5 15.5x14 "Off" 11/14 400 text.secondary
+211,90 167x52 r12 surface.raised @295,96
+223,102 28x28 r14 surface.hover @247,116
+230,109 14x14 icon microphone text.secondary
+261,100.5 66x16 "Microphone" 12/16 500 text.primary
+261,117.5 14.5x14 "On" 11/14 400 text.secondary
+34,152 344x55 r12 surface.raised @206,159
+46,171.5 16x16 icon device-mobile text.tertiary
+72,164 59x16 "Phone link" 12/16 500 text.primary
+72,181 15.5x14 "Off" 11/14 400 text.secondary
+336,170.5 30x18 r9 line.strong @359,180
+338,172.5 14x14 r7 text.primary @345,180
+34,217 344x80 r12 surface.raised @38,257
+46,229 16x16 icon usb state.ok
+70,229 53.5x16 "This stick" 12/16 500 text.primary
+269,229 97x16 "Saved and locked" 12/16 400 state.ok
+46,255 320x4 r2 line.strong
+46,255 102.5x4 r2 accent.base
+46,270 85.5x14 "19 of 60 GB used" 11/14 400 text.secondary
+297,269 69x16 "Make a copy" 12/16 400 accent.base
+38,309 27x16 "Lock" 12/16 400 text.secondary
+81,309 31x16 "Sleep" 12/16 400 text.secondary
+291.5,309 82.5x16 "Save and eject" 12/16 500 text.primary
+
+== R29.6  The dock, with the link on  [monsoon]
+   Takes the place of R22.5: one row more.
+   picture 300x222, the part that counts 24,20 216x149
+24,20 216x149 r10 surface.menu shadow @28,50
+37,31 14x14 icon export text.secondary
+59,30 65x16 "Send a file…" 12/16 400 text.primary
+37,57 14x14 icon tray text.secondary
+59,56 73.5x16 "Open Arrivals" 12/16 400 text.primary
+37,83 14x14 icon bell text.secondary
+59,82 35x16 "Ring it" 12/16 400 text.primary
+37,107 190x1 line.hairline
+37,118 14x14 icon device-mobile text.secondary
+59,117 85.5x16 "Turn the link off" 12/16 400 text.primary
+37,144 14x14 icon check accent.base
+59,143 71x16 "Keep in dock" 12/16 400 text.primary
+
+== R29.7  The dock, with the link off  [monsoon]
+   What cannot work is left out.
+   picture 300x170, the part that counts 24,20 216x97
+24,20 216x97 r10 surface.menu shadow @27,69
+37,31 14x14 icon device-mobile text.secondary
+59,30 84.5x16 "Turn the link on" 12/16 400 text.primary
+37,57 14x14 icon tray text.secondary
+59,56 73.5x16 "Open Arrivals" 12/16 400 text.primary
+37,81 190x1 line.hairline
+37,92 14x14 icon check accent.base
+59,91 71x16 "Keep in dock" 12/16 400 text.primary
+
+== R29.8  A file’s menu  [monsoon]
+   No Send to phone. Not grey: gone.
+   picture 300x292, the part that counts 24,20 236x245
+24,20 236x245 r10 surface.menu shadow @27,143
+37,30 29.5x16 "Open" 12/16 400 text.primary
+214,31 33x14 "Enter" 11/14 400 mono text.tertiary
+37,56 56x16 "Open with" 12/16 400 text.primary
+235,58 12x12 icon caret-right text.tertiary
+37,81 210x1 line.hairline
+37,91 19.5x16 "Cut" 12/16 400 text.primary
+207.5,92 39.5x14 "Ctrl X" 11/14 400 mono text.tertiary
+37,117 28.5x16 "Copy" 12/16 400 text.primary
+207.5,118 39.5x14 "Ctrl C" 11/14 400 mono text.tertiary
+37,143 45x16 "Rename" 12/16 400 text.primary
+234,144 13x14 "F2" 11/14 400 mono text.tertiary
+37,168 210x1 line.hairline
+37,179 14x14 icon fingerprint text.secondary
+59,178 95.5x16 "Check fingerprint" 12/16 400 text.primary
+37,205 14x14 icon eye-slash text.tertiary
+59,204 106.5x16 "Strip hidden details" 12/16 400 text.tertiary
+37,229 210x1 line.hairline
+37,239 64x16 "Move to bin" 12/16 400 text.primary
+227,240 20x14 "Del" 11/14 400 mono text.tertiary
+
+== R29.9  A picture was saved  [monsoon]
+   Two buttons, not three.
+   picture 412x250, the part that counts 52,14 340x204
+52,14 340x204 r14 surface.menu shadow @72,116
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon camera text.secondary
+102,26 85x17 "Picture saved" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 129x16 "In Captures, and copied" 12/16 400 text.secondary
+102,72 276x96 r8 surface.terminal @361,120
+114,84 26.5x14 "nmap" 11/14 400 mono code.command
+147,84 20x14 "-sn" 11/14 400 mono code.flag
+173.5,84 92.5x14 "192.168.1.0/24" 11/14 400 mono code.value
+114,98 72.5x14 "192.168.1.1" 11/14 400 mono code.value
+186.5,98 46x14 "router" 11/14 400 mono text.primary
+114,112 79x14 "192.168.1.44" 11/14 400 mono code.value
+193,112 46x14 "pi-lab" 11/14 400 mono text.primary
+102,178 53.5x28 r6 surface.hover @129,192
+114,184 29.5x16 "Open" 12/16 400 text.primary
+161.5,178 60x28 r6 surface.hover @191,192
+173.5,184 36x16 "Delete" 12/16 400 text.primary
+
+== R29.10  Speaking  [monsoon]
+   The phone is not in the list of microphones.
+   picture 428x176, the part that counts 124,48 180x62
+124,48 180x62 r10 surface.menu shadow @128,79
+137,59 14x14 icon check accent.base
+159,58 60x16 "This laptop" 12/16 400 text.primary
+159,84 46x16 "Headset" 12/16 400 text.primary
+77,118 274x38 r12 island.surface shadow @187,137
+83,124 26x26 r13 state.record @87,137
+91.5,132.5 9x9 r2 #ffffff @96,137
+119,134 2x6 r1 island.ink
+123,131 2x12 r1 island.ink
+127,133 2x8 r1 island.ink
+131,129 2x16 r1 island.ink
+135,132 2x10 r1 island.ink
+139,128 2x18 r1 island.ink
+143,130.5 2x13 r1 island.ink
+147,133.5 2x7 r1 island.ink
+151,129.5 2x15 r1 island.ink
+155,132.5 2x9 r1 island.ink
+159,128.5 2x17 r1 island.ink
+163,131.5 2x11 r1 island.ink
+167,134 2x6 r1 island.ink
+171,130 2x14 r1 island.ink
+175,133 2x8 r1 island.ink
+179,131 2x12 r1 island.ink
+191,129 29x16 "0:06" 12/16 400 mono #a9aaaf
+241,130 14x14 icon microphone #a9aaaf
+261,129 60x16 "This laptop" 12/16 400 island.ink
+327,132 10x10 icon caret-down #a9aaaf
+
+== R29.11  The launcher  [monsoon]
+   Asked for something that needs it, it offers the switch first, then does what was asked. “@ phone” leaves the foot too.
+   picture 936x262, the part that counts 28,22 880x220
+28,22 880x220 r12 surface.menu shadow
+46,42 16x16 icon magnifying-glass text.secondary
+74,40 97.5x19 "ring my phone" 15/20 400 text.primary
+172.5,41 2x18 accent.base
+858,41 32x18 r4 #eef3f8 9% @874,50
+864,43 20x14 "Esc" 11/14 400 mono text.secondary
+28,78 880x1 line.hairline
+46,95 57.5x14 "Best match" 11/14 400 text.tertiary
+36,113 864x42 r6 accent.soft @848,134
+46,121 26x26 r7 surface.raised @66,124
+52,127 14x14 icon device-mobile text.secondary
+84,117.5 197x17 "Turn the phone link on, and ring it" 13/18 400 text.primary
+84,136.5 100.5x14 "The phone link is off" 11/14 400 text.secondary
+854,127 36x14 "Setting" 11/14 400 text.tertiary
+46,163 26x26 r7 surface.raised @66,166
+52,169 14x14 icon book-open text.secondary
+84,159.5 120x17 "Connect your phone" 13/18 400 text.primary
+84,178.5 37x14 "Manual" 11/14 400 text.secondary
+864.5,169 25.5x14 "Page" 11/14 400 text.tertiary
+28,207 880x1 line.hairline
+46,217 7x16 ">" 12/16 400 mono code.command
+59,217 64x16 "a command" 12/16 400 text.secondary
+141,217 7x16 "?" 12/16 400 mono code.command
+154.5,217 72x16 "cheat-sheets" 12/16 400 text.secondary
+244.5,217 7x16 "=" 12/16 400 mono code.command
+258,217 58.5x16 "work it out" 12/16 400 text.secondary
+334.5,217 7x16 "$" 12/16 400 mono code.command
+347.5,217 43.5x16 "settings" 12/16 400 text.secondary
+
+== R29.12  A file is still moving  [monsoon]
+   Under the switch. It waits by itself if nothing is pressed.
+   picture 808x470, the part that counts 0,0 808x470
+0,0 808x470 r12 surface.window
+18,21.5 14x14 icon arrow-left text.secondary
+42,18.5 107x19 "Phone settings" 15/20 600 text.primary
+22,55 764x52 r10 surface.raised @26,81
+36,73 16x16 icon device-mobile accent.base
+64,64.5 62.5x17 "Phone link" 13/18 400 text.primary
+64,83.5 172.5x14 "Paired phones can reach this desk" 11/14 400 text.secondary
+742,72 30x18 r9 accent.base @750,81
+756,74 14x14 r7 accent.on @763,81
+22,121 764x55 r10 accent.soft @740,128
+34,140.5 16x16 icon file-text text.secondary
+62,131 196.5x17 "router-manual.pdf is still moving" 13/18 500 text.primary
+62,150 265.5x16 "11 of 18 MB. The link turns off when it has arrived." 12/16 400 text.secondary
+682.5,134.5 91.5x28 r6 surface.raised @728,149
+694.5,140.5 67.5x16 "Turn off now" 12/16 400 text.primary
+22,192 117.5x14 "How a phone reaches it" 11/14 400 text.tertiary
+22,212 764x96 r10 surface.raised @26,260
+36,230 16x16 icon wifi-high accent.base
+64,221.5 31x17 "Wi-Fi" 13/18 400 text.primary
+64,240.5 140.5x14 "On Home 5G. Uses port 1716" 11/14 400 text.secondary
+742,229 30x18 r9 accent.base @750,238
+756,231 14x14 r7 accent.on @763,238
+36,274 16x16 icon bluetooth accent.base
+64,265.5 58x17 "Bluetooth" 13/18 400 text.primary
+64,284.5 144.5x14 "Near only. Needs no network" 11/14 400 text.secondary
+742,273 30x18 r9 accent.base @750,282
+756,275 14x14 r7 accent.on @763,282
+22,324 70x14 "When it starts" 11/14 400 text.tertiary
+22,344 764x52 r10 surface.raised @26,370
+36,362 16x16 icon clock accent.base
+64,353.5 113.5x17 "Start with the desk" 13/18 400 text.primary
+64,372.5 171.5x14 "If off, it waits until you open Phone" 11/14 400 text.secondary
+742,361 30x18 r9 accent.base @750,370
+756,363 14x14 r7 accent.on @763,370
+22,430 220x16 "You don’t need a phone to use this desk." 12/16 400 text.secondary
+612,424 174x28 r6 surface.raised @699,438
+624,430 150x16 "Take Phone out of the dock" 12/16 400 text.primary
+
+== R29.13  The phone is the only keyboard  [monsoon]
+   Asked only when no other mouse or keyboard is connected, also for Trackpad and keyboard alone.
+   picture 808x470, the part that counts 0,0 808x470
+0,0 808x470 r12 surface.window
+18,21.5 14x14 icon arrow-left text.secondary
+42,18.5 107x19 "Phone settings" 15/20 600 text.primary
+22,55 764x52 r10 surface.raised @26,81
+36,73 16x16 icon device-mobile accent.base
+64,64.5 62.5x17 "Phone link" 13/18 400 text.primary
+64,83.5 172.5x14 "Paired phones can reach this desk" 11/14 400 text.secondary
+742,72 30x18 r9 accent.base @750,81
+756,74 14x14 r7 accent.on @763,81
+22,121 764x55 r10 accent.soft @740,128
+34,140.5 16x16 icon keyboard state.warn
+62,131 163x17 "Nothing else can type here" 13/18 500 text.primary
+62,150 445x16 "No mouse or keyboard is connected. Without the phone you cannot use this desk." 12/16 400 text.secondary
+618,134.5 78.5x28 r6 surface.raised @657,149
+630,140.5 54.5x16 "Keep it on" 12/16 400 text.primary
+708.5,134.5 65.5x28 r6 surface.raised @741,149
+720.5,140.5 41.5x16 "Turn off" 12/16 400 state.stop
+22,192 117.5x14 "How a phone reaches it" 11/14 400 text.tertiary
+22,212 764x96 r10 surface.raised @26,260
+36,230 16x16 icon wifi-high accent.base
+64,221.5 31x17 "Wi-Fi" 13/18 400 text.primary
+64,240.5 140.5x14 "On Home 5G. Uses port 1716" 11/14 400 text.secondary
+742,229 30x18 r9 accent.base @750,238
+756,231 14x14 r7 accent.on @763,238
+36,274 16x16 icon bluetooth accent.base
+64,265.5 58x17 "Bluetooth" 13/18 400 text.primary
+64,284.5 144.5x14 "Near only. Needs no network" 11/14 400 text.secondary
+742,273 30x18 r9 accent.base @750,282
+756,275 14x14 r7 accent.on @763,282
+22,324 70x14 "When it starts" 11/14 400 text.tertiary
+22,344 764x52 r10 surface.raised @26,370
+36,362 16x16 icon clock accent.base
+64,353.5 113.5x17 "Start with the desk" 13/18 400 text.primary
+64,372.5 171.5x14 "If off, it waits until you open Phone" 11/14 400 text.secondary
+742,361 30x18 r9 accent.base @750,370
+756,363 14x14 r7 accent.on @763,370
+22,430 220x16 "You don’t need a phone to use this desk." 12/16 400 text.secondary
+612,424 174x28 r6 surface.raised @699,438
+624,430 150x16 "Take Phone out of the dock" 12/16 400 text.primary
+
+== R29.14  Padma  [padma]
+   picture 808x410, the part that counts 0,0 808x410
+0,0 808x410 r12 surface.window
+18,23 14x14 icon arrow-left text.secondary
+42,20 107x19 "Phone settings" 15/20 600 text.primary
+22,58 764x52 r10 surface.raised @26,84
+36,76 16x16 icon device-mobile accent.base
+64,67.5 62.5x17 "Phone link" 13/18 400 text.primary
+64,86.5 172.5x14 "Paired phones can reach this desk" 11/14 400 text.secondary
+742,75 30x18 r9 accent.base @750,84
+756,77 14x14 r7 surface.window @763,84
+22,126 117.5x14 "How a phone reaches it" 11/14 400 text.tertiary
+22,146 764x96 r10 surface.raised @26,194
+36,164 16x16 icon wifi-high accent.base
+64,155.5 31x17 "Wi-Fi" 13/18 400 text.primary
+64,174.5 140.5x14 "On Home 5G. Uses port 1716" 11/14 400 text.secondary
+742,163 30x18 r9 accent.base @750,172
+756,165 14x14 r7 surface.window @763,172
+36,208 16x16 icon bluetooth accent.base
+64,199.5 58x17 "Bluetooth" 13/18 400 text.primary
+64,218.5 144.5x14 "Near only. Needs no network" 11/14 400 text.secondary
+742,207 30x18 r9 accent.base @750,216
+756,209 14x14 r7 surface.window @763,216
+22,258 70x14 "When it starts" 11/14 400 text.tertiary
+22,278 764x52 r10 surface.raised @26,304
+36,296 16x16 icon clock accent.base
+64,287.5 113.5x17 "Start with the desk" 13/18 400 text.primary
+64,306.5 171.5x14 "If off, it waits until you open Phone" 11/14 400 text.secondary
+742,295 30x18 r9 accent.base @750,304
+756,297 14x14 r7 surface.window @763,304
+22,370 220x16 "You don’t need a phone to use this desk." 12/16 400 text.secondary
+612,364 174x28 r6 surface.raised @699,378
+624,370 150x16 "Take Phone out of the dock" 12/16 400 text.primary

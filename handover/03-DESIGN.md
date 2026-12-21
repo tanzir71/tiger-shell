@@ -5,7 +5,7 @@ The designs are finished. Build them, don't redesign them. Every screen is here 
 - `handover/design/desk/` 26 desk screens, 1440 by 900
 - `handover/design/phone/` 11 phone screens, 390 by 844, saved at double size
 - `handover/design/site/` 6 pages at 1440 wide, and 2 at 390
-- `handover/design/refine/` **529 states on 28 sheets, newer than the ones above.** Menus, popups, questions, notices, small screens, what happens when something is missing, slow or wrong. `R4/R4.1.jpg` is one picture, `R4-popups-from-the-bar.txt` has its exact numbers, the `.html` beside it is the same thing to inspect in a browser. Where an older picture disagrees, these win
+- `handover/design/refine/` **543 states on 29 sheets, newer than the ones above.** Menus, popups, questions, notices, small screens, what happens when something is missing, slow or wrong. `R4/R4.1.jpg` is one picture, `R4-popups-from-the-bar.txt` has its exact numbers, the `.html` beside it is the same thing to inspect in a browser. Where an older picture disagrees, these win
 
 The Figma file is `zXWdTxqoXvkygDe19Asfa3`, for anyone with access. The pictures are enough.
 
@@ -36,7 +36,7 @@ The Figma file is `zXWdTxqoXvkygDe19Asfa3`, for anyone with access. The pictures
 7. **No italics, no gradients behind text, no capitals for style.**
 8. **Say it plainly.** Titles say what it is for. Sentences under 15 words. Numbers are numerals.
 9. **Every screen works at 1280 by 720 and at 150% text.** Words, rows and buttons grow. Corners, gaps, shadows and the dock's tiles don't. The bar goes from 34 to 38. R20.1 has the table.
-10. **What isn't there isn't shown.** No tile says Unavailable. A button that can't be pressed says why, beside it.
+10. **What isn't there isn't shown.** No tile says Unavailable. A button that can't be pressed says why, beside it. With the phone link off, nothing on the desk speaks of a phone but its switch (R29).
 11. **Waiting has one clock** (R19.8). Under 0.2 seconds nothing. Then the button says the verb: Saving. After 1 second a line of words, or grey shapes where the content will be. After 5 seconds how long, and Stop. After 10 what may be in the way. Never a spinner.
 12. **Nothing found, failed, stopped** each say what happened and one thing to do. Never a raw message from a program.
 13. **The filled button is the next sensible thing.** One for each window. Never Close, never Delete.

@@ -16,3 +16,5 @@ Good ideas, designed, and **not to be built yet**. Each is hard to do well, and 
 | L10 | Browse the desk from the phone | Needs a file service on the desk that strangers can't reach | M7-03: files are sent, both ways |
 
 Want to start one? Don't. Ask the owner to move it into `docs/data/roadmap.json` first.
+
+Eleven of these were cut down to a first version, ranked and designed: `handover/optional/MENU.md`. The same rule holds there. The owner picks.

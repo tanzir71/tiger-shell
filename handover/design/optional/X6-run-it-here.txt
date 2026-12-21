@@ -1,0 +1,176 @@
+X6 Run it here, when it only looks
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== X6.1  Run here  [monsoon]
+   Only on recipes that change nothing and need no admin. Put in Terminal stays, for who wants to see it happen.
+   picture 644x208, the part that counts 0,0 644x208
+0,0 644x208 r12 surface.window @322,146
+24,22 330.5x26 "What is listening on this computer?" 20/26 600 text.primary
+24,52 449.5x17 "Lists the programs that wait for others to connect, and who can reach them." 13/18 400 text.secondary
+24,86 596x54 r8 surface.terminal @322,113
+40,104 15.5x17 "ss" 13/20 400 mono code.command
+63.5,104 47x17 "-lntup" 13/20 400 mono code.flag
+24,165 14x14 icon shield-check state.ok
+43,164 57.5x16 "Only looks" 12/16 400 state.ok
+116.5,165 14x14 icon clock text.secondary
+135.5,164 56.5x16 "A moment" 12/16 400 text.secondary
+207.5,165 14x14 icon arrow-u-up-left text.secondary
+226.5,164 88.5x16 "Nothing to undo" 12/16 400 text.secondary
+377.5,158 52.5x28 r6 surface.raised @404,172
+389.5,164 28.5x16 "Copy" 12/16 400 text.primary
+436,158 105x28 r6 surface.raised @488,172
+448,164 81x16 "Put in Terminal" 12/16 400 text.primary
+547,158 73x28 r6 accent.base @583,172
+559,164 49x16 "Run here" 12/16 400 accent.on
+
+== X6.2  Running  [monsoon]
+   Lines appear as they come. Stop is always there. Nothing under it jumps.
+   picture 644x310, the part that counts 0,0 644x310
+0,0 644x310 r12 surface.window @4,155
+24,22 156.5x26 "Map my network" 20/26 600 text.primary
+24,52 474.5x17 "Asks every address on your network if anyone is home, then lists who answered." 13/18 400 text.secondary
+24,86 596x54 r8 surface.terminal @322,113
+40,104 31x17 "nmap" 13/20 400 mono code.command
+79,104 23.5x17 "-sn" 13/20 400 mono code.flag
+110,104 109x17 "192.168.1.0/24" 13/20 400 mono code.value
+24,156 596x86 r8 surface.terminal @28,199
+38,170 151x36 "192.168.1.1 router 192.168.1.44 pi-lab" 12/20 400 mono text.secondary
+38,221.5 538.5x3 r2 line.strong
+38,221.5 204.5x3 r2 accent.base
+586.5,216 19.5x14 "12 s" 11/14 400 text.tertiary
+24,266 192.5x16 "You can close this window. It stops." 12/16 400 text.tertiary
+570,260 50x28 r6 surface.raised @595,274
+582,266 26x16 "Stop" 12/16 400 text.primary
+
+== X6.3  What it found  [monsoon]
+   One sentence first, then the lines, in columns. The sentence is written by the recipe, not guessed.
+   picture 644x362, the part that counts 0,0 644x362
+0,0 644x362 r12 surface.window @322,181
+24,22 330.5x26 "What is listening on this computer?" 20/26 600 text.primary
+24,52 449.5x17 "Lists the programs that wait for others to connect, and who can reach them." 13/18 400 text.secondary
+24,86 596x54 r8 surface.terminal @322,113
+40,104 15.5x17 "ss" 13/20 400 mono code.command
+63.5,104 47x17 "-lntup" 13/20 400 mono code.flag
+24,156 426.5x17 "3 programs are listening. 2 of them can be reached from your network." 13/18 500 text.primary
+24,190 596x104 r8 surface.terminal @28,242
+38,204 21.5x16 "Who" 12/20 400 mono text.tertiary
+146,204 29x16 "Door" 12/20 400 mono text.tertiary
+203.5,204 50.5x16 "Open to" 12/20 400 mono text.tertiary
+38,224 79x16 "kdeconnectd" 12/20 400 mono text.primary
+117,224 173x16 "1716 your network" 12/20 400 mono text.secondary
+38,244 50.5x16 "python3" 12/20 400 mono text.primary
+88.5,244 201.5x16 "8000 your network" 12/20 400 mono text.secondary
+38,264 57.5x16 "mariadbd" 12/20 400 mono text.primary
+95.5,264 237.5x16 "3306 this computer only" 12/20 400 mono text.secondary
+24,319 64x14 "17:46, in 0.1 s" 11/14 400 text.tertiary
+344.5,312 86.5x28 r6 surface.raised @388,326
+356.5,318 62.5x16 "Copy result" 12/16 400 text.primary
+437,312 98x28 r6 surface.raised @486,326
+449,318 74x16 "Keep in notes" 12/16 400 text.primary
+541,312 79x28 r6 surface.raised @581,326
+553,318 55x16 "Run again" 12/16 400 text.primary
+
+== X6.4  A long result  [monsoon]
+   20 lines, then the rest on demand. The whole result is never thrown away while the window is open.
+   picture 644x386, the part that counts 0,0 644x386
+0,0 644x386 r12 surface.window @4,193
+24,22 156.5x26 "Map my network" 20/26 600 text.primary
+24,52 474.5x17 "Asks every address on your network if anyone is home, then lists who answered." 13/18 400 text.secondary
+24,86 596x54 r8 surface.terminal @322,113
+40,104 31x17 "nmap" 13/20 400 mono code.command
+79,104 23.5x17 "-sn" 13/20 400 mono code.flag
+110,104 109x17 "192.168.1.0/24" 13/20 400 mono code.value
+24,156 152.5x17 "214 addresses answered." 13/18 500 text.primary
+24,190 596x128 r8 surface.terminal @28,254
+38,204 173x76 "192.168.1.1 router 192.168.1.4 printer 192.168.1.7 studio-pc …" 12/20 400 mono text.secondary
+38,290 97.5x16 "Show all 214 lines" 12/16 400 accent.base
+24,343 57.5x14 "17:46, in 9 s" 11/14 400 text.tertiary
+344.5,336 86.5x28 r6 surface.raised @388,350
+356.5,342 62.5x16 "Copy result" 12/16 400 text.primary
+437,336 98x28 r6 surface.raised @486,350
+449,342 74x16 "Keep in notes" 12/16 400 text.primary
+541,336 79x28 r6 surface.raised @581,350
+553,342 55x16 "Run again" 12/16 400 text.primary
+
+== X6.5  It did not work  [monsoon]
+   What happened in one sentence. The program’s own words are under it, small.
+   picture 644x300, the part that counts 0,0 644x300
+0,0 644x300 r12 surface.window @322,150
+24,22 156.5x26 "Map my network" 20/26 600 text.primary
+24,52 474.5x17 "Asks every address on your network if anyone is home, then lists who answered." 13/18 400 text.secondary
+24,86 596x54 r8 surface.terminal @322,113
+40,104 31x17 "nmap" 13/20 400 mono code.command
+79,104 23.5x17 "-sn" 13/20 400 mono code.flag
+110,104 109x17 "192.168.1.0/24" 13/20 400 mono code.value
+24,157 14x14 icon warning state.warn
+46,156 337x16 "There is no network to look at. Connect first, then run it again." 12/16 400 state.warn
+24,188 596x44 r8 surface.terminal @322,193
+38,202 338.5x16 "Failed to resolve "192.168.1.0/24". 0 hosts up." 12/20 400 mono text.tertiary
+410,250 125x28 r6 surface.raised @472,264
+422,256 101x16 "Open Connections" 12/16 400 text.primary
+541,250 79x28 r6 surface.raised @581,264
+553,256 55x16 "Run again" 12/16 400 text.primary
+
+== X6.6  It tried to write  [monsoon]
+   Run here has no right to save or change files. If a line tries, it stops and says which one.
+   picture 644x240, the part that counts 0,0 644x240
+0,0 644x240 r12 surface.window @4,120
+24,22 330.5x26 "What is listening on this computer?" 20/26 600 text.primary
+24,52 449.5x17 "Lists the programs that wait for others to connect, and who can reach them." 13/18 400 text.secondary
+24,86 596x54 r8 surface.terminal @322,113
+40,104 15.5x17 "ss" 13/20 400 mono code.command
+63.5,104 47x17 "-lntup" 13/20 400 mono code.flag
+24,157 14x14 icon lock-simple state.warn
+46,156 310.5x16 "It tried to save a file in Downloads. Run here never saves." 12/16 400 state.warn
+24,196 201x16 "Run it in Terminal if you want the file." 12/16 400 text.tertiary
+456.5,190 52.5x28 r6 surface.raised @483,204
+468.5,196 28.5x16 "Copy" 12/16 400 text.primary
+515,190 105x28 r6 accent.base @567,204
+527,196 81x16 "Put in Terminal" 12/16 400 accent.on
+
+== X6.7  Why there is no Run here  [monsoon]
+   Said on every recipe that changes something or needs admin, so the missing button is no mystery.
+   picture 644x240, the part that counts 0,0 644x240
+0,0 644x240 r12 surface.window @4,120
+24,22 183x26 "Strip hidden details" 20/26 600 text.primary
+24,52 378x17 "Makes a clean copy without the place, the date and the camera." 13/18 400 text.secondary
+24,86 596x54 r8 surface.terminal @322,113
+40,104 31x17 "mat2" 13/20 400 mono code.command
+79,104 148x17 "~/Pictures/rack.jpg" 13/20 400 mono code.value
+24,165 14x14 icon file-text state.warn
+43,164 90.5x16 "Writes a new file" 12/16 400 state.warn
+149.5,165 14x14 icon clock text.secondary
+168.5,164 56.5x16 "A moment" 12/16 400 text.secondary
+456.5,158 52.5x28 r6 surface.raised @483,172
+468.5,164 28.5x16 "Copy" 12/16 400 text.primary
+515,158 105x28 r6 accent.base @567,172
+527,164 81x16 "Put in Terminal" 12/16 400 accent.on
+24,202 341x16 "This one changes something, so you run it yourself in Terminal." 12/16 400 text.tertiary
+
+== X6.8  Padma  [padma]
+   picture 644x362, the part that counts 0,0 644x362
+0,0 644x362 r12 surface.window @322,181
+24,22 330.5x26 "What is listening on this computer?" 20/26 600 text.primary
+24,52 449.5x17 "Lists the programs that wait for others to connect, and who can reach them." 13/18 400 text.secondary
+24,86 596x54 r8 surface.terminal @322,113
+40,104 15.5x17 "ss" 13/20 400 mono code.command
+63.5,104 47x17 "-lntup" 13/20 400 mono code.flag
+24,156 426.5x17 "3 programs are listening. 2 of them can be reached from your network." 13/18 500 text.primary
+24,190 596x104 r8 surface.terminal @28,242
+38,204 21.5x16 "Who" 12/20 400 mono text.tertiary
+146,204 29x16 "Door" 12/20 400 mono text.tertiary
+203.5,204 50.5x16 "Open to" 12/20 400 mono text.tertiary
+38,224 79x16 "kdeconnectd" 12/20 400 mono text.primary
+117,224 173x16 "1716 your network" 12/20 400 mono text.secondary
+38,244 50.5x16 "python3" 12/20 400 mono text.primary
+88.5,244 201.5x16 "8000 your network" 12/20 400 mono text.secondary
+38,264 57.5x16 "mariadbd" 12/20 400 mono text.primary
+95.5,264 237.5x16 "3306 this computer only" 12/20 400 mono text.secondary
+24,319 64x14 "17:46, in 0.1 s" 11/14 400 text.tertiary
+344.5,312 86.5x28 r6 surface.raised @388,326
+356.5,318 62.5x16 "Copy result" 12/16 400 text.primary
+437,312 98x28 r6 surface.raised @486,326
+449,318 74x16 "Keep in notes" 12/16 400 text.primary
+541,312 79x28 r6 surface.raised @581,326
+553,318 55x16 "Run again" 12/16 400 text.primary

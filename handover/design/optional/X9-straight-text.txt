@@ -1,0 +1,111 @@
+X9 Text that goes straight in
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== X9.1  As I write  [monsoon]
+   Finished words are grey: they are on the desk. The word in accent can still change.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 39x22 "Type" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 131x16 "Into Slate, Router report" 12/16 400 text.secondary
+16,119 358x40 r12 surface.raised @195,154
+20,123 175x32 r9 surface.hover @31,139
+79.5,130 56.5x17 "As I write" 13/18 500 text.primary
+234.5,130 96.5x17 "Write, then send" 13/18 400 text.secondary
+16,169 358x300 r18 surface.raised @20,319
+34,189 183x23 "তারপর আবার নেটওয়ার্কটা" 17/28 400 bangla text.secondary
+220.5,189 37x23 "দেখব" 17/28 400 bangla accent.base
+34,435 245.5x16 "Each word goes when you start the next one." 12/16 400 text.secondary
+16,479 60x34 r9 surface.raised @20,496
+30,487 32x17 "Enter" 13/18 400 text.primary
+84,479 59.5x34 r9 surface.raised @87,496
+98,487 31.5x17 "Undo" 13/18 400 text.primary
+151.5,479 49x34 r9 surface.raised @154,496
+165.5,487 21x17 "Tab" 13/18 400 text.primary
+208.5,479 49.5x34 r9 surface.raised @211,496
+222.5,487 21.5x17 "Esc" 13/18 400 text.primary
+0,630 390x214 surface.sidebar @23,737
+71,729 248x16 "Your own keyboard: Gboard, SwiftKey, Ridmik" 12/16 400 text.tertiary
+
+== X9.2  Mending the last word  [monsoon]
+   Your keyboard changed its mind. The desk takes the word back and puts the new one in.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 39x22 "Type" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 131x16 "Into Slate, Router report" 12/16 400 text.secondary
+16,119 358x40 r12 surface.raised @195,154
+20,123 175x32 r9 surface.hover @31,139
+79.5,130 56.5x17 "As I write" 13/18 500 text.primary
+234.5,130 96.5x17 "Write, then send" 13/18 400 text.secondary
+16,169 358x300 r18 surface.raised @20,319
+34,189 98x23 "তারপর আবার" 17/28 400 bangla text.secondary
+135,189 67x23 "নেটওয়ার্ক" 17/28 400 bangla accent.base
+34,419 268.5x32 "Only the last word can still change. For more, use Backspace." 12/16 400 text.secondary
+16,479 60x34 r9 surface.raised @20,496
+30,487 32x17 "Enter" 13/18 400 text.primary
+84,479 59.5x34 r9 surface.raised @87,496
+98,487 31.5x17 "Undo" 13/18 400 text.primary
+151.5,479 49x34 r9 surface.raised @154,496
+165.5,487 21x17 "Tab" 13/18 400 text.primary
+208.5,479 49.5x34 r9 surface.raised @211,496
+222.5,487 21.5x17 "Esc" 13/18 400 text.primary
+0,630 390x214 surface.sidebar @23,737
+71,729 248x16 "Your own keyboard: Gboard, SwiftKey, Ridmik" 12/16 400 text.tertiary
+
+== X9.3  This app wants it whole  [monsoon]
+   Some windows take no text this way. It switches by itself, and says so once.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 39x22 "Type" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 81.5x16 "Into Burp Suite" 12/16 400 text.secondary
+16,119 358x40 r12 surface.raised @195,154
+80,130 55x17 "As I write" 13/18 400 text.secondary
+195,123 175x32 r9 surface.hover @206,139
+233,130 99x17 "Write, then send" 13/18 500 text.primary
+16,169 358x300 r18 surface.raised @20,319
+34,189 224.5x23 "তারপর আবার নেটওয়ার্কটা দেখব" 17/28 400 bangla text.primary
+34,419 291x32 "This window only takes whole sentences. Press Send when you are done." 12/16 400 state.warn
+16,479 358x48 r12 accent.base @37,503
+178,494 34x18 "Send" 14/20 500 accent.on
+0,630 390x214 surface.sidebar @23,737
+71,729 248x16 "Your own keyboard: Gboard, SwiftKey, Ridmik" 12/16 400 text.tertiary
+
+== X9.4  A password field  [monsoon]
+   The desk says so before the first letter. Nothing is kept, on either side.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 39x22 "Type" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 137.5x16 "Into Browser, a password" 12/16 400 text.secondary
+16,119 358x40 r12 surface.raised @195,154
+20,123 175x32 r9 surface.hover @31,139
+79.5,130 56.5x17 "As I write" 13/18 500 text.primary
+234.5,130 96.5x17 "Write, then send" 13/18 400 text.secondary
+16,169 358x300 r18 surface.raised @20,319
+34,190 74.5x22 "••••••••" 17/28 400 text.primary
+34,419 296x32 "A password field. Not kept, not in the list of things you sent." 12/16 400 text.secondary
+16,479 60x34 r9 surface.raised @20,496
+30,487 32x17 "Enter" 13/18 400 text.primary
+84,479 59.5x34 r9 surface.raised @87,496
+98,487 31.5x17 "Undo" 13/18 400 text.primary
+151.5,479 49x34 r9 surface.raised @154,496
+165.5,487 21x17 "Tab" 13/18 400 text.primary
+208.5,479 49.5x34 r9 surface.raised @211,496
+222.5,487 21.5x17 "Esc" 13/18 400 text.primary
+0,630 390x214 surface.sidebar @23,737
+71,729 248x16 "Your own keyboard: Gboard, SwiftKey, Ridmik" 12/16 400 text.tertiary

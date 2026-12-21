@@ -1,0 +1,226 @@
+X5 Three alarms that need no learning
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== X5.1  One alarm, explained before you trust it  [monsoon]
+   Alarms sit under the devices in Watch. Each says what it looks at, what it can’t know, and what you can do. No numbers of certainty.
+   picture 900x546, the part that counts 20,20 860x470
+20,20 860x470 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 35.5x16 "Watch" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 272x434 surface.sidebar @24,273
+38,72 34.5x14 "Known" 11/14 400 text.tertiary
+38,105 16x16 icon network text.secondary
+64,96.5 40x17 "Router" 13/18 400 text.primary
+64,115.5 48x14 "Here now" 11/14 400 text.secondary
+38,149 16x16 icon device-mobile text.secondary
+64,140.5 85.5x17 "Tanzir’s phone" 13/18 400 text.primary
+64,159.5 48x14 "Here now" 11/14 400 text.secondary
+38,193 16x16 icon monitor text.secondary
+64,184.5 57x17 "studio-pc" 13/18 400 text.primary
+64,203.5 48x14 "Here now" 11/14 400 text.secondary
+38,236 35x14 "Alarms" 11/14 400 text.tertiary
+38,265 16x16 icon plus text.secondary
+64,264 124x17 "Something new joins" 13/18 400 text.primary
+268,270 6x6 r3 state.ok
+28,292 256x34 r6 accent.soft @156,296
+38,301 16x16 icon network text.secondary
+64,300 115x17 "The router changed" 13/18 400 text.primary
+268,306 6x6 r3 state.ok
+38,337 16x16 icon terminal text.secondary
+64,336 142x17 "A program opens a door" 13/18 400 text.primary
+268,342 6x6 r3 state.ok
+38,373 16x16 icon keyboard text.secondary
+64,372 95.5x17 "A new keyboard" 13/18 400 text.primary
+268,378 6x6 r3 line.strong
+38,441 53x16 "Home lab" 12/16 500 text.primary
+38,458 121.5x14 "Yours since 2 December" 11/14 400 text.secondary
+316,78 182x26 "The router changed" 20/26 600 text.primary
+802,83 16x16 "On" 12/16 400 text.secondary
+826,82 30x18 r9 accent.base @834,91
+840,84 14x14 r7 accent.on @847,91
+316,106 372.5x17 "Warns you when another device answers in your router’s place." 13/18 400 text.secondary
+316,138 87x16 "What it looks at" 12/16 500 text.primary
+316,156 514.5x32 "The hardware address behind your router’s number. This computer knows it already. Nothing is asked of the network." 12/16 400 text.secondary
+316,202 104.5x16 "What it can’t know" 12/16 500 text.primary
+316,220 314.5x16 "Who did it, or why. A new router looks the same as a trick." 12/16 400 text.secondary
+316,250 93.5x16 "What you can do" 12/16 500 text.primary
+316,268 281.5x16 "Leave the network with one press, or say it is yours." 12/16 400 text.secondary
+316,298 105.5x16 "How often it spoke" 12/16 500 text.primary
+316,316 304.5x16 "Once in the last 30 days, when the router was replaced." 12/16 400 text.secondary
+
+== X5.2  What changed, and what now  [monsoon]
+   The way 3.2 does it, with only what is known for sure. Opens from the notice.
+   picture 900x546, the part that counts 20,20 860x470
+20,20 860x470 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 35.5x16 "Watch" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 272x434 surface.sidebar @24,273
+38,72 34.5x14 "Known" 11/14 400 text.tertiary
+38,105 16x16 icon network text.secondary
+64,96.5 40x17 "Router" 13/18 400 text.primary
+64,115.5 48x14 "Here now" 11/14 400 text.secondary
+38,149 16x16 icon device-mobile text.secondary
+64,140.5 85.5x17 "Tanzir’s phone" 13/18 400 text.primary
+64,159.5 48x14 "Here now" 11/14 400 text.secondary
+38,193 16x16 icon monitor text.secondary
+64,184.5 57x17 "studio-pc" 13/18 400 text.primary
+64,203.5 48x14 "Here now" 11/14 400 text.secondary
+38,236 35x14 "Alarms" 11/14 400 text.tertiary
+38,265 16x16 icon plus text.secondary
+64,264 124x17 "Something new joins" 13/18 400 text.primary
+268,270 6x6 r3 state.ok
+28,292 256x34 r6 accent.soft @156,296
+38,301 16x16 icon network text.secondary
+64,300 115x17 "The router changed" 13/18 400 text.primary
+268,306 6x6 r3 state.ok
+38,337 16x16 icon terminal text.secondary
+64,336 142x17 "A program opens a door" 13/18 400 text.primary
+268,342 6x6 r3 state.ok
+38,373 16x16 icon keyboard text.secondary
+64,372 95.5x17 "A new keyboard" 13/18 400 text.primary
+268,378 6x6 r3 line.strong
+38,441 53x16 "Home lab" 12/16 500 text.primary
+38,458 121.5x14 "Yours since 2 December" 11/14 400 text.secondary
+316,78 360.5x26 "Another device answers as your router" 20/26 600 text.primary
+316,106 143.5x17 "Home 5G, today at 17:46" 13/18 400 text.secondary
+316,138 265x108 r12 surface.raised @449,170
+330,151 6.5x14 "1" 11/14 400 mono text.tertiary
+344.5,150 81x16 "What changed" 12/16 500 text.primary
+330,174 36.5x16 "Before" 12/16 400 text.tertiary
+388,174 72x16 "a4:2b:…:19" 12/16 400 mono text.primary
+460,174 47.5x16 ", TP-Link" 12/16 400 text.primary
+330,196 25x16 "Now" 12/16 400 text.tertiary
+388,196 72x16 "5c:e9:…:07" 12/16 400 mono text.primary
+460,196 63x16 ", not known" 12/16 400 text.primary
+330,218 45x16 "Address" 12/16 400 text.tertiary
+388,218 79x16 "192.168.1.1" 12/16 400 mono text.primary
+467,218 56.5x16 ", the same" 12/16 400 text.primary
+591,138 265x108 r12 surface.raised @724,233
+605,151 6.5x14 "2" 11/14 400 mono text.tertiary
+619.5,150 76.5x16 "Could also be" 12/16 500 text.primary
+605,174 196.5x16 "You replaced or restarted the router." 12/16 400 text.secondary
+605,194 236x16 "A second box of a mesh network took over." 12/16 400 text.secondary
+316,260 63x16 "What now?" 12/16 500 text.primary
+316,284 128x28 r6 accent.base @380,298
+328,290 104x16 "Leave this network" 12/16 400 accent.on
+450,284 99x28 r6 surface.raised @500,298
+462,290 75x16 "It is my router" 12/16 400 text.primary
+561.5,290 81x16 "Keep watching" 12/16 400 accent.base
+316,320 475x16 "Leaving stops this computer from sending anything through it. Nothing else is touched." 12/16 400 text.secondary
+
+== X5.3  What you decided  [monsoon]
+   Every answer can be taken back here.
+   picture 900x546, the part that counts 20,20 860x470
+20,20 860x470 r12 surface.window shadow
+20,20 860x36 surface.sidebar @450,38
+34,30 35.5x16 "Watch" 12/16 500 text.primary
+796,32 12x12 icon minus text.secondary
+824,32 12x12 icon square text.secondary
+852,32 12x12 icon x text.secondary
+20,56 272x434 surface.sidebar @24,273
+38,72 34.5x14 "Known" 11/14 400 text.tertiary
+38,105 16x16 icon network text.secondary
+64,96.5 40x17 "Router" 13/18 400 text.primary
+64,115.5 48x14 "Here now" 11/14 400 text.secondary
+38,149 16x16 icon device-mobile text.secondary
+64,140.5 85.5x17 "Tanzir’s phone" 13/18 400 text.primary
+64,159.5 48x14 "Here now" 11/14 400 text.secondary
+38,193 16x16 icon monitor text.secondary
+64,184.5 57x17 "studio-pc" 13/18 400 text.primary
+64,203.5 48x14 "Here now" 11/14 400 text.secondary
+38,236 35x14 "Alarms" 11/14 400 text.tertiary
+38,265 16x16 icon plus text.secondary
+64,264 124x17 "Something new joins" 13/18 400 text.primary
+268,270 6x6 r3 state.ok
+38,301 16x16 icon network text.secondary
+64,300 115x17 "The router changed" 13/18 400 text.primary
+268,306 6x6 r3 state.ok
+38,337 16x16 icon terminal text.secondary
+64,336 142x17 "A program opens a door" 13/18 400 text.primary
+268,342 6x6 r3 state.ok
+38,373 16x16 icon keyboard text.secondary
+64,372 95.5x17 "A new keyboard" 13/18 400 text.primary
+268,378 6x6 r3 line.strong
+38,441 53x16 "Home lab" 12/16 500 text.primary
+38,458 121.5x14 "Yours since 2 December" 11/14 400 text.secondary
+316,78 168x26 "What you decided" 20/26 600 text.primary
+316,106 176.5x17 "Kept for 30 days on this stick." 13/18 400 text.secondary
+316,152 16x16 icon network text.secondary
+344,143.5 115x17 "The router changed" 13/18 400 text.primary
+344,162.5 96.5x14 "You left Cafe Guest" 11/14 400 text.secondary
+797,153 59x14 "Today, 11:20" 11/14 400 text.tertiary
+316,182 540x1 line.hairline
+316,197 16x16 icon terminal text.secondary
+344,188.5 137.5x17 "python3 opened a door" 13/18 400 text.primary
+344,207.5 277.5x14 "You said it was you. It won’t ask about port 8000 again." 11/14 400 text.secondary
+716.5,198 49x14 "Yesterday" 11/14 400 text.tertiary
+778,191 78x28 r6 surface.hover @817,205
+790,197 54x16 "Ask again" 12/16 400 text.primary
+316,227 540x1 line.hairline
+316,242 16x16 icon keyboard text.secondary
+344,233.5 95.5x17 "A new keyboard" 13/18 400 text.primary
+344,252.5 149.5x14 "Kept off until it was pulled out" 11/14 400 text.secondary
+719,243 46x14 "Thursday" 11/14 400 text.tertiary
+777,236 79x28 r6 surface.hover @816,250
+789,242 55x16 "Let it type" 12/16 400 text.primary
+
+== X5.4  The router changed  [monsoon]
+   Stays until answered. Leave is never the first button, because it cuts you off.
+   picture 412x180, the part that counts 52,14 340x98
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon network state.warn
+102,26 239.5x17 "Another device answers as your router" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 226x16 "Home 5G. Same address, other hardware." 12/16 400 text.secondary
+102,72 88x28 r6 surface.hover @146,86
+114,78 64x16 "Look closer" 12/16 400 text.primary
+196,72 105x28 r6 surface.hover @248,86
+208,78 81x16 "Leave network" 12/16 400 text.primary
+
+== X5.5  A program opens a door  [monsoon]
+   Only doors that others can reach. Close it stops the program, if it is yours.
+   picture 412x180, the part that counts 52,14 340x114
+52,14 340x114 r14 surface.menu shadow @72,71
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon terminal state.warn
+102,26 143.5x17 "python3 opened a door" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 236.5x32 "Port 8000. Anyone on Home 5G can knock. Started in Terminal." 12/16 400 text.secondary
+102,88 77x28 r6 surface.hover @140,102
+114,94 53x16 "It was me" 12/16 400 text.primary
+185,88 65x28 r6 surface.hover @218,102
+197,94 41x16 "Close it" 12/16 400 text.primary
+
+== X5.6  A new keyboard  [monsoon]
+   It can’t type until you answer. Some USB sticks pretend to be keyboards.
+   picture 412x180, the part that counts 52,14 340x98
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon keyboard state.warn
+102,26 161.5x17 "A new keyboard is waiting" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 254.5x16 "“USB Keyboard”. It can’t type until you say yes." 12/16 400 text.secondary
+102,72 79.5x28 r6 surface.hover @142,86
+114,78 55.5x16 "Keep it off" 12/16 400 text.primary
+187.5,72 79x28 r6 surface.hover @227,86
+199.5,78 55x16 "Let it type" 12/16 400 text.primary
+
+== X5.7  Your only keyboard  [monsoon]
+   Never held back, or nobody could answer.
+   picture 412x180, the part that counts 52,14 340x114
+52,14 340x114 r14 surface.menu shadow @72,71
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon keyboard text.secondary
+102,26 99.5x17 "A new keyboard" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 270x32 "It is the only one here, so it works. Not yours? Pull it out." 12/16 400 text.secondary
+102,88 73.5x28 r6 surface.hover @139,102
+114,94 49.5x16 "It is mine" 12/16 400 text.primary

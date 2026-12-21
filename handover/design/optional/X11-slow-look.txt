@@ -1,0 +1,116 @@
+X11 A slow look at the desk
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== X11.1  All of it  [monsoon]
+   A picture every second, not a film. Press to click, hold for right-click. Enough to see a result, or to press one button.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 74x22 "The desk" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 163x16 "A picture a second, over Wi-Fi" 12/16 400 text.secondary
+16,304.5 358x224 app the desk
+66,542.5 257.5x16 "A new picture every second. Pinch to see more." 12/16 400 text.secondary
+0,760 390x84 surface.sidebar @195,770
+37,776.5 20x20 icon cursor accent.base
+34,801.5 26x14 "Point" 11/14 400 accent.base
+111,776.5 20x20 icon keyboard text.secondary
+109,801.5 24x14 "Type" 11/14 400 text.secondary
+185,776.5 20x20 icon magnifying-glass text.secondary
+181,801.5 27.5x14 "Zoom" 11/14 400 text.secondary
+259,776.5 20x20 icon monitor text.secondary
+255.5,801.5 27.5x14 "Fit all" 11/14 400 text.secondary
+333,776.5 20x20 icon x text.secondary
+330,801.5 26.5x14 "Done" 11/14 400 text.secondary
+
+== X11.2  Closer  [monsoon]
+   Pinch, or press Zoom. The small picture shows where you are.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 74x22 "The desk" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 94x16 "200%, over Wi-Fi" 12/16 400 text.secondary
+16,146.5 358x570 app the desk
+266,644.5 96x60 r6 #0a0c0f
+266,644.5 96x60 app whole desk
+276,654.5 30x38 r2 #8fc1f0 50% @291,674
+0,760 390x84 surface.sidebar @195,770
+37,776.5 20x20 icon cursor text.secondary
+34,801.5 26x14 "Point" 11/14 400 text.secondary
+111,776.5 20x20 icon keyboard text.secondary
+109,801.5 24x14 "Type" 11/14 400 text.secondary
+185,776.5 20x20 icon magnifying-glass accent.base
+181,801.5 27.5x14 "Zoom" 11/14 400 accent.base
+259,776.5 20x20 icon monitor text.secondary
+255.5,801.5 27.5x14 "Fit all" 11/14 400 text.secondary
+333,776.5 20x20 icon x text.secondary
+330,801.5 26.5x14 "Done" 11/14 400 text.secondary
+
+== X11.3  Over Bluetooth  [monsoon]
+   Says how old the picture is, so nobody presses on something that moved.
+   picture 421x844, the part that counts 0,0 421x844
+0,0 390x844 r40 surface.window
+34,22 31x17 "17:46" 13/18 500 text.primary
+322,23.5 15x15 icon wifi-high text.primary
+343,22.5 17x17 icon battery-high text.primary
+20,64 74x22 "The desk" 17/22 600 text.primary
+20,93.5 7x7 r4 state.ok @23,97
+34,89 112.5x16 "Slow, over Bluetooth" 12/16 400 text.secondary
+16,304.5 358x224 app the desk
+50.5,542.5 289x16 "This picture is 4 seconds old. The next one is coming." 12/16 400 state.warn
+0,760 390x84 surface.sidebar @195,770
+37,776.5 20x20 icon cursor accent.base
+34,801.5 26x14 "Point" 11/14 400 accent.base
+111,776.5 20x20 icon keyboard text.secondary
+109,801.5 24x14 "Type" 11/14 400 text.secondary
+185,776.5 20x20 icon magnifying-glass text.secondary
+181,801.5 27.5x14 "Zoom" 11/14 400 text.secondary
+259,776.5 20x20 icon monitor text.secondary
+255.5,801.5 27.5x14 "Fit all" 11/14 400 text.secondary
+333,776.5 20x20 icon x text.secondary
+330,801.5 26.5x14 "Done" 11/14 400 text.secondary
+
+== X11.4  The desk asks first  [monsoon]
+   Each time, unless Phone says Always: that is for the day no monitor works. No answer is no.
+   picture 412x170, the part that counts 52,14 340x98
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 app phone
+102,26 225.5x17 "Show this screen on Tanzir’s phone?" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 260.5x16 "It can see and press everything until you stop it." 12/16 400 text.secondary
+102,72 70.5x28 r6 surface.hover @137,86
+114,78 46.5x16 "Not now" 12/16 400 text.primary
+178.5,72 65x28 r6 surface.hover @211,86
+190.5,78 41x16 "Show it" 12/16 400 text.primary
+
+== X11.5  While it is shown  [monsoon]
+   Red, like any sharing of the screen. One press stops it.
+   picture 412x130, the part that counts 98,42 300x55
+0,0 412x34 surface.bar @206,17
+294.5,4 66.5x26 r6 surface.hover @298,17
+303.5,13 8x8 r4 state.record @307,17
+317.5,9 34.5x16 "Phone" 12/16 400 text.primary
+369,9 29x16 "17:46" 12/16 500 text.primary
+98,42 300x55 r14 surface.menu shadow @248,49
+112,61.5 16x16 icon device-mobile text.secondary
+138,54 139x16 "Shown on Tanzir’s phone" 12/16 500 text.primary
+138,71 57x14 "Since 17:44" 11/14 400 text.secondary
+336,55.5 50x28 r6 surface.hover @361,70
+348,61.5 26x16 "Stop" 12/16 400 text.primary
+
+== X11.6  It stopped by itself  [monsoon]
+   After 10 minutes without a press on the phone.
+   picture 412x150, the part that counts 52,14 340x98
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 app phone
+102,26 231.5x17 "Your phone no longer shows the desk" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 199.5x16 "Nothing was pressed for 10 minutes." 12/16 400 text.secondary
+102,72 98.5x28 r6 surface.hover @151,86
+114,78 74.5x16 "Show it again" 12/16 400 text.primary

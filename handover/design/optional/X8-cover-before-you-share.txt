@@ -1,0 +1,345 @@
+X8 Cover before you share
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== X8.1  What it found, already covered  [monsoon]
+   Opens from Cover on the notice, and before a picture goes to the phone. Solid blocks, never a blur: a blur can be undone.
+   picture 932x516, the part that counts 16,20 900x470
+16,20 900x470 r12 surface.window shadow
+16,20 900x36 surface.sidebar @466,38
+30,30 129.5x16 "Cover before you share" 12/16 500 text.primary
+832,32 12x12 icon minus text.secondary
+860,32 12x12 icon square text.secondary
+888,32 12x12 icon x text.secondary
+16,56 614x434 surface.terminal @20,273
+43,108 560x330 #232b35 @569,148
+67,131 36x16 "~ cat" 12/22 400 mono code.command
+103,131 86.5x16 "devices.txt" 12/22 400 mono #dbe1e8
+67,153 65x16 "pi-lab" 12/22 400 mono #dbe1e8
+128,151 94x18 r3 #020304 @175,160
+218,153 57.5x16 "up" 12/22 400 mono #dbe1e8
+271.5,151 130x18 r3 #020304 @336,160
+67,175 65x16 "studio" 12/22 400 mono #dbe1e8
+128,173 94x18 r3 #020304 @175,182
+218,175 36x16 "up" 12/22 400 mono #dbe1e8
+67,246 512x168 r8 #f2f4f6 @323,394
+85,267 90x17 "Printer access" 13/20 600 #1b232c
+85,296 21.5x16 "To" 12/20 400 #1b232c
+102.5,294 130x18 r3 #020304 @168,303
+85,332 72x16 "The token is" 12/20 400 #1b232c
+153,330 145x18 r3 #020304 @226,339
+294,332 67.5x16 ", until Friday." 12/20 400 #1b232c
+630,56 286x434 surface.sidebar @634,273
+652,74 122.5x19 "5 places covered" 15/20 600 text.primary
+652,96 192.5x16 "Look once more. It can miss things." 12/16 400 text.secondary
+652,126.5 86.5x16 "192.168.1.44" 12/16 400 mono text.primary
+652,143.5 56.5x14 "An address" 11/14 400 text.secondary
+864,133 30x18 r9 accent.base @872,142
+878,135 14x14 r7 accent.on @885,142
+652,166.5 86.5x16 "192.168.1.60" 12/16 400 mono text.primary
+652,183.5 56.5x14 "An address" 11/14 400 text.secondary
+864,173 30x18 r9 accent.base @872,182
+878,175 14x14 r7 accent.on @885,182
+652,206.5 93.5x16 "a4:2b:…:19:e2" 12/16 400 mono text.primary
+652,223.5 100x14 "A hardware address" 11/14 400 text.secondary
+864,213 30x18 r9 accent.base @872,222
+878,215 14x14 r7 accent.on @885,222
+652,246.5 50.5x16 "nadia@…" 12/16 400 mono text.primary
+652,263.5 86.5x14 "An email address" 11/14 400 text.secondary
+864,253 30x18 r9 accent.base @872,262
+878,255 14x14 r7 accent.on @885,262
+652,286.5 57.5x16 "tk_9fQ2…" 12/16 400 mono text.primary
+652,303.5 87.5x14 "Long and random" 11/14 400 text.secondary
+864,293 30x18 r9 accent.base @872,302
+878,295 14x14 r7 accent.on @885,302
+652,426 136.5x28 r6 accent.base @720,440
+664,432 112.5x16 "Save a covered copy" 12/16 400 accent.on
+652,462 232x14 "The picture you took stays as it is, in Captures." 11/14 400 text.tertiary
+
+== X8.2  You switch one off  [monsoon]
+   The place turns amber, so you still see where it is. The list and the picture do the same thing.
+   picture 932x516, the part that counts 16,20 900x470
+16,20 900x470 r12 surface.window shadow
+16,20 900x36 surface.sidebar @466,38
+30,30 129.5x16 "Cover before you share" 12/16 500 text.primary
+832,32 12x12 icon minus text.secondary
+860,32 12x12 icon square text.secondary
+888,32 12x12 icon x text.secondary
+16,56 614x434 surface.terminal @20,273
+43,108 560x330 #232b35 @569,148
+67,131 36x16 "~ cat" 12/22 400 mono code.command
+103,131 86.5x16 "devices.txt" 12/22 400 mono #dbe1e8
+67,153 65x16 "pi-lab" 12/22 400 mono #dbe1e8
+128,152 94.5x18 r3 #ffc46b 42% @175,161
+132,153 86.5x16 "192.168.1.44" 12/22 400 mono #dbe1e8
+218,153 57.5x16 "up" 12/22 400 mono #dbe1e8
+272,151 130x18 r3 #020304 @337,160
+67,175 65x16 "studio" 12/22 400 mono #dbe1e8
+128,173 94x18 r3 #020304 @175,182
+218,175 36x16 "up" 12/22 400 mono #dbe1e8
+67,246 512x168 r8 #f2f4f6 @323,394
+85,267 90x17 "Printer access" 13/20 600 #1b232c
+85,296 21.5x16 "To" 12/20 400 #1b232c
+102.5,294 130x18 r3 #020304 @168,303
+85,332 72x16 "The token is" 12/20 400 #1b232c
+153,330 145x18 r3 #020304 @226,339
+294,332 67.5x16 ", until Friday." 12/20 400 #1b232c
+630,56 286x434 surface.sidebar @634,273
+652,74 122.5x19 "4 places covered" 15/20 600 text.primary
+652,96 192.5x16 "Look once more. It can miss things." 12/16 400 text.secondary
+644,122 258x40 r6 surface.hover @887,127
+652,126.5 86.5x16 "192.168.1.44" 12/16 400 mono text.primary
+652,143.5 56.5x14 "An address" 11/14 400 text.secondary
+864,133 30x18 r9 line.strong @887,142
+866,135 14x14 r7 text.primary @873,142
+652,166.5 86.5x16 "192.168.1.60" 12/16 400 mono text.primary
+652,183.5 56.5x14 "An address" 11/14 400 text.secondary
+864,173 30x18 r9 accent.base @872,182
+878,175 14x14 r7 accent.on @885,182
+652,206.5 93.5x16 "a4:2b:…:19:e2" 12/16 400 mono text.primary
+652,223.5 100x14 "A hardware address" 11/14 400 text.secondary
+864,213 30x18 r9 accent.base @872,222
+878,215 14x14 r7 accent.on @885,222
+652,246.5 50.5x16 "nadia@…" 12/16 400 mono text.primary
+652,263.5 86.5x14 "An email address" 11/14 400 text.secondary
+864,253 30x18 r9 accent.base @872,262
+878,255 14x14 r7 accent.on @885,262
+652,286.5 57.5x16 "tk_9fQ2…" 12/16 400 mono text.primary
+652,303.5 87.5x14 "Long and random" 11/14 400 text.secondary
+864,293 30x18 r9 accent.base @872,302
+878,295 14x14 r7 accent.on @885,302
+652,426 136.5x28 r6 accent.base @720,440
+664,432 112.5x16 "Save a covered copy" 12/16 400 accent.on
+652,462 232x14 "The picture you took stays as it is, in Captures." 11/14 400 text.tertiary
+
+== X8.3  You add your own  [monsoon]
+   Drag over anything. Press a block to take it away.
+   picture 932x516, the part that counts 16,20 900x470
+16,20 900x470 r12 surface.window shadow
+16,20 900x36 surface.sidebar @466,38
+30,30 129.5x16 "Cover before you share" 12/16 500 text.primary
+832,32 12x12 icon minus text.secondary
+860,32 12x12 icon square text.secondary
+888,32 12x12 icon x text.secondary
+16,56 614x434 surface.terminal @20,273
+43,108 560x330 #232b35 @569,148
+67,131 36x16 "~ cat" 12/22 400 mono code.command
+103,131 86.5x16 "devices.txt" 12/22 400 mono #dbe1e8
+67,153 65x16 "pi-lab" 12/22 400 mono #dbe1e8
+128,151 94x18 r3 #020304 @175,160
+218,153 57.5x16 "up" 12/22 400 mono #dbe1e8
+271.5,151 130x18 r3 #020304 @336,160
+67,175 65x16 "studio" 12/22 400 mono #dbe1e8
+128,173 94x18 r3 #020304 @175,182
+218,175 36x16 "up" 12/22 400 mono #dbe1e8
+67,246 512x168 r8 #f2f4f6 @323,394
+81,266 98x18 r3 #020304 @130,275
+85,296 21.5x16 "To" 12/20 400 #1b232c
+102.5,294 130x18 r3 #020304 @168,303
+85,332 72x16 "The token is" 12/20 400 #1b232c
+153,330 145x18 r3 #020304 @226,339
+294,332 67.5x16 ", until Friday." 12/20 400 #1b232c
+630,56 286x434 surface.sidebar @634,273
+652,74 122x19 "6 places covered" 15/20 600 text.primary
+652,96 192.5x16 "Look once more. It can miss things." 12/16 400 text.secondary
+652,126.5 86.5x16 "192.168.1.44" 12/16 400 mono text.primary
+652,143.5 56.5x14 "An address" 11/14 400 text.secondary
+864,133 30x18 r9 accent.base @872,142
+878,135 14x14 r7 accent.on @885,142
+652,166.5 86.5x16 "192.168.1.60" 12/16 400 mono text.primary
+652,183.5 56.5x14 "An address" 11/14 400 text.secondary
+864,173 30x18 r9 accent.base @872,182
+878,175 14x14 r7 accent.on @885,182
+652,206.5 93.5x16 "a4:2b:…:19:e2" 12/16 400 mono text.primary
+652,223.5 100x14 "A hardware address" 11/14 400 text.secondary
+864,213 30x18 r9 accent.base @872,222
+878,215 14x14 r7 accent.on @885,222
+652,246.5 50.5x16 "nadia@…" 12/16 400 mono text.primary
+652,263.5 86.5x14 "An email address" 11/14 400 text.secondary
+864,253 30x18 r9 accent.base @872,262
+878,255 14x14 r7 accent.on @885,262
+652,286.5 57.5x16 "tk_9fQ2…" 12/16 400 mono text.primary
+652,303.5 87.5x14 "Long and random" 11/14 400 text.secondary
+864,293 30x18 r9 accent.base @872,302
+878,295 14x14 r7 accent.on @885,302
+652,326.5 57.5x16 "Your own" 12/16 400 mono text.primary
+652,343.5 68x14 "Drawn by you" 11/14 400 text.secondary
+864,333 30x18 r9 accent.base @872,342
+878,335 14x14 r7 accent.on @885,342
+652,426 136.5x28 r6 accent.base @720,440
+664,432 112.5x16 "Save a covered copy" 12/16 400 accent.on
+652,462 232x14 "The picture you took stays as it is, in Captures." 11/14 400 text.tertiary
+
+== X8.4  Nothing found  [monsoon]
+   Never says it is safe. The button is off until something is covered.
+   picture 932x516, the part that counts 16,20 900x470
+16,20 900x470 r12 surface.window shadow
+16,20 900x36 surface.sidebar @466,38
+30,30 129.5x16 "Cover before you share" 12/16 500 text.primary
+832,32 12x12 icon minus text.secondary
+860,32 12x12 icon square text.secondary
+888,32 12x12 icon x text.secondary
+16,56 614x434 surface.terminal @20,273
+43,108 560x330 r8 #f2f4f6 @323,273
+73,134 96x19 "What to pack" 15/20 600 #1b232c
+73,168 296.5x16 "Two cables, the small screwdriver, and the spare stick." 12/20 400 #1b232c
+73,196 227.5x16 "Ring the bell twice. Ask for the third floor." 12/20 400 #1b232c
+630,56 286x434 surface.sidebar @634,273
+652,74 102.5x19 "Nothing found" 15/20 600 text.primary
+652,96 228x32 "That does not mean nothing is there. Drag over what others should not see." 12/16 400 text.secondary
+652,426 136.5x28 r6 surface.raised @720,440
+664,432 112.5x16 "Save a covered copy" 12/16 400 text.tertiary
+652,462 232x14 "The picture you took stays as it is, in Captures." 11/14 400 text.tertiary
+
+== X8.5  Still reading  [monsoon]
+   A second or two. You can draw while it reads.
+   picture 932x516, the part that counts 16,20 900x470
+16,20 900x470 r12 surface.window shadow
+16,20 900x36 surface.sidebar @466,38
+30,30 129.5x16 "Cover before you share" 12/16 500 text.primary
+832,32 12x12 icon minus text.secondary
+860,32 12x12 icon square text.secondary
+888,32 12x12 icon x text.secondary
+16,56 614x434 surface.terminal @20,273
+43,108 560x330 #232b35
+67,131 36x16 "~ cat" 12/22 400 mono code.command
+103,131 86.5x16 "devices.txt" 12/22 400 mono #dbe1e8
+67,153 65x16 "pi-lab" 12/22 400 mono #dbe1e8
+132,153 86.5x16 "192.168.1.44" 12/22 400 mono #dbe1e8
+218,153 57.5x16 "up" 12/22 400 mono #dbe1e8
+276,153 122.5x16 "a4:2b:b0:7c:19:e2" 12/22 400 mono #dbe1e8
+67,175 65x16 "studio" 12/22 400 mono #dbe1e8
+132,175 86.5x16 "192.168.1.60" 12/22 400 mono #dbe1e8
+218,175 36x16 "up" 12/22 400 mono #dbe1e8
+67,246 512x168 r8 #f2f4f6
+85,267 90x17 "Printer access" 13/20 600 #1b232c
+85,296 21.5x16 "To" 12/20 400 #1b232c
+106.5,296 122.5x16 "nadia@example.org" 12/20 400 mono #1b232c
+85,332 72x16 "The token is" 12/20 400 #1b232c
+157,332 137x16 "tk_9fQ2hL0vX7cR1sPz" 12/20 400 mono #1b232c
+294,332 67.5x16 ", until Friday." 12/20 400 #1b232c
+43,108 560x330 #0a0c0f 55% @323,273
+630,56 286x434 surface.sidebar @634,273
+652,74 150.5x19 "Reading the picture…" 15/20 600 text.primary
+652,96 234x32 "Addresses, emails, names of this stick, and long random words." 12/16 400 text.secondary
+652,426 136.5x28 r6 surface.raised @720,440
+664,432 112.5x16 "Save a covered copy" 12/16 400 text.tertiary
+652,462 232x14 "The picture you took stays as it is, in Captures." 11/14 400 text.tertiary
+
+== X8.6  Too small to read  [monsoon]
+   It names what it could not check, and marks the place.
+   picture 932x516, the part that counts 16,20 900x470
+16,20 900x470 r12 surface.window shadow
+16,20 900x36 surface.sidebar @466,38
+30,30 129.5x16 "Cover before you share" 12/16 500 text.primary
+832,32 12x12 icon minus text.secondary
+860,32 12x12 icon square text.secondary
+888,32 12x12 icon x text.secondary
+16,56 614x434 surface.terminal @20,273
+43,108 560x330 #232b35 @569,148
+67,131 36x16 "~ cat" 12/22 400 mono code.command
+103,131 86.5x16 "devices.txt" 12/22 400 mono #dbe1e8
+67,153 65x16 "pi-lab" 12/22 400 mono #dbe1e8
+128,151 94x18 r3 #020304 @175,160
+218,153 57.5x16 "up" 12/22 400 mono #dbe1e8
+271.5,151 130x18 r3 #020304 @336,160
+67,175 65x16 "studio" 12/22 400 mono #dbe1e8
+128,173 94x18 r3 #020304 @175,182
+218,175 36x16 "up" 12/22 400 mono #dbe1e8
+67,246 512x168 r8 #f2f4f6
+85,267 90x17 "Printer access" 13/20 600 #1b232c
+85,296 21.5x16 "To" 12/20 400 #1b232c
+106.5,296 122.5x16 "nadia@example.org" 12/20 400 mono #1b232c
+85,332 72x16 "The token is" 12/20 400 #1b232c
+157,332 137x16 "tk_9fQ2hL0vX7cR1sPz" 12/20 400 mono #1b232c
+294,332 67.5x16 ", until Friday." 12/20 400 #1b232c
+67,246 512x168 r8 #ffc46b 30% @323,330
+630,56 286x434 surface.sidebar @634,273
+652,74 122.5x19 "3 places covered" 15/20 600 text.primary
+652,96 146x16 "One part was not checked." 12/16 400 text.secondary
+652,126.5 86.5x16 "192.168.1.44" 12/16 400 mono text.primary
+652,143.5 56.5x14 "An address" 11/14 400 text.secondary
+864,133 30x18 r9 accent.base @872,142
+878,135 14x14 r7 accent.on @885,142
+652,166.5 86.5x16 "192.168.1.60" 12/16 400 mono text.primary
+652,183.5 56.5x14 "An address" 11/14 400 text.secondary
+864,173 30x18 r9 accent.base @872,182
+878,175 14x14 r7 accent.on @885,182
+652,206.5 93.5x16 "a4:2b:…:19:e2" 12/16 400 mono text.primary
+652,223.5 100x14 "A hardware address" 11/14 400 text.secondary
+864,213 30x18 r9 accent.base @872,222
+878,215 14x14 r7 accent.on @885,222
+652,252 14x14 icon warning state.warn
+674,252 206.5x32 "The words in this part are too small to read. Check it yourself." 12/16 400 state.warn
+652,426 136.5x28 r6 accent.base @720,440
+664,432 112.5x16 "Save a covered copy" 12/16 400 accent.on
+652,462 232x14 "The picture you took stays as it is, in Captures." 11/14 400 text.tertiary
+
+== X8.7  Saved  [monsoon]
+   Says how many, and that the first picture is still there.
+   picture 412x150, the part that counts 52,14 340x98
+52,14 340x98 r14 surface.menu shadow @72,63
+66,26 26x26 r7 surface.raised @86,29
+72,32 14x14 icon shield-check state.ok
+102,26 147.5x17 "A covered copy is ready" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 242x16 "5 places are gone from it, and its details too." 12/16 400 text.secondary
+102,72 104x28 r6 surface.hover @154,86
+114,78 80x16 "Send to phone" 12/16 400 text.primary
+212,72 53.5x28 r6 surface.hover @239,86
+224,78 29.5x16 "Open" 12/16 400 text.primary
+271.5,72 98x28 r6 surface.hover @321,86
+283.5,78 74x16 "Keep in notes" 12/16 400 text.primary
+
+== X8.8  Padma  [padma]
+   picture 932x516, the part that counts 16,20 900x470
+16,20 900x470 r12 surface.window shadow
+16,20 900x36 surface.sidebar @466,38
+30,30 129.5x16 "Cover before you share" 12/16 500 text.primary
+832,32 12x12 icon minus text.secondary
+860,32 12x12 icon square text.secondary
+888,32 12x12 icon x text.secondary
+16,56 614x434 surface.terminal @20,273
+43,108 560x330 #232b35 @569,148
+67,131 36x16 "~ cat" 12/22 400 mono #8fc1f0
+103,131 86.5x16 "devices.txt" 12/22 400 mono #dbe1e8
+67,153 65x16 "pi-lab" 12/22 400 mono #dbe1e8
+128,151 94x18 r3 #020304 @175,160
+218,153 57.5x16 "up" 12/22 400 mono #dbe1e8
+271.5,151 130x18 r3 #020304 @336,160
+67,175 65x16 "studio" 12/22 400 mono #dbe1e8
+128,173 94x18 r3 #020304 @175,182
+218,175 36x16 "up" 12/22 400 mono #dbe1e8
+67,246 512x168 r8 #f2f4f6 @323,394
+85,267 90x17 "Printer access" 13/20 600 #1b232c
+85,296 21.5x16 "To" 12/20 400 #1b232c
+102.5,294 130x18 r3 #020304 @168,303
+85,332 72x16 "The token is" 12/20 400 #1b232c
+153,330 145x18 r3 #020304 @226,339
+294,332 67.5x16 ", until Friday." 12/20 400 #1b232c
+630,56 286x434 surface.sidebar @634,273
+652,74 122.5x19 "5 places covered" 15/20 600 text.primary
+652,96 192.5x16 "Look once more. It can miss things." 12/16 400 text.secondary
+652,126.5 86.5x16 "192.168.1.44" 12/16 400 mono text.primary
+652,143.5 56.5x14 "An address" 11/14 400 text.secondary
+864,133 30x18 r9 accent.base @872,142
+878,135 14x14 r7 surface.window @885,142
+652,166.5 86.5x16 "192.168.1.60" 12/16 400 mono text.primary
+652,183.5 56.5x14 "An address" 11/14 400 text.secondary
+864,173 30x18 r9 accent.base @872,182
+878,175 14x14 r7 surface.window @885,182
+652,206.5 93.5x16 "a4:2b:…:19:e2" 12/16 400 mono text.primary
+652,223.5 100x14 "A hardware address" 11/14 400 text.secondary
+864,213 30x18 r9 accent.base @872,222
+878,215 14x14 r7 surface.window @885,222
+652,246.5 50.5x16 "nadia@…" 12/16 400 mono text.primary
+652,263.5 86.5x14 "An email address" 11/14 400 text.secondary
+864,253 30x18 r9 accent.base @872,262
+878,255 14x14 r7 surface.window @885,262
+652,286.5 57.5x16 "tk_9fQ2…" 12/16 400 mono text.primary
+652,303.5 87.5x14 "Long and random" 11/14 400 text.secondary
+864,293 30x18 r9 accent.base @872,302
+878,295 14x14 r7 surface.window @885,302
+652,426 136.5x28 r6 accent.base @720,440
+664,432 112.5x16 "Save a covered copy" 12/16 400 accent.on
+652,462 232x14 "The picture you took stays as it is, in Captures." 11/14 400 text.tertiary

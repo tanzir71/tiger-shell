@@ -52,6 +52,7 @@ The designs in `handover/design/refine/` settle the questions that were left ope
 | Workspaces | KWin's own desktops, named from the island. One to start with, called Home | M11-09 |
 | Questions | In the middle of their own window, the cautious button first and on Escape, at most three buttons. What can be undone is done, with Put back | M10-02 |
 | The phone, once paired | All six switches on, shown once at the end of pairing. As decided under "Stolen phone", above: nothing is held back, and nothing asks again | M12-01 |
+| The phone is an extra | What needs a phone is optional, and is switched from the desk (owner, 20 December). From that follows: one switch turns all of it off, and it then leaves the screen. On a new stick the link is off until Pair a phone is pressed. Anything new that needs a phone gets its own switch, off at first | M12-20 |
 | The phone link in the private modes | Off until Phone is opened. Strangers on the network are a different matter from a paired phone (issue 36) | M12-04 |
 | Lock screen | Ours, in our own look-and-feel package. Never a replaced Plasma file | M12-15 |
 | The Shelf | Built last, from picture 4.1 | M12-19 |

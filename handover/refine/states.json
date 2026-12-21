@@ -10613,7 +10613,7 @@
    "item": "M10-03",
    "title": "Phone in the dock",
    "sheet": "More menus: Menus on the desk",
-   "note": "With no phone paired: Pair a phone, alone.",
+   "note": "With no phone paired: Pair a phone, alone. Until M12-20: then R29.6 and R29.7 take its place.",
    "status": "seen",
    "said": "With pairing simulated the first three actions are Send a file, Open Arrivals and Ring it with the desk icons. Without pairing there is only Pair a phone before the native Plasma rows.",
    "by": "codex",
@@ -14971,6 +14971,370 @@
     528,
     158
    ]
+  },
+  {
+   "id": "R29.1",
+   "item": "M12-20",
+   "title": "Phone settings",
+   "sheet": "Phone switches: One switch for all of it",
+   "note": "The button at the foot of the left column opens this, in place of the tabs. The first switch turns everything about phones off. The six switches on the left stay what one phone may do.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.1.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    1312,
+    706
+   ],
+   "part": [
+    116,
+    22,
+    1080,
+    660
+   ]
+  },
+  {
+   "id": "R29.2",
+   "item": "M12-20",
+   "title": "The link is off",
+   "sheet": "Phone switches: One switch for all of it",
+   "note": "Off means off: the service stops, port 1716 closes, and Bluetooth is not started for phones. The phone stays paired. Arrivals still opens, because those files are here.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.2.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    1312,
+    706
+   ],
+   "part": [
+    116,
+    22,
+    1080,
+    660
+   ]
+  },
+  {
+   "id": "R29.3",
+   "item": "M12-20",
+   "title": "No phone yet",
+   "sheet": "Phone switches: One switch for all of it",
+   "note": "What Phone opens on until one is paired. The link starts with Pair a phone, not before.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.3.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    900,
+    376
+   ],
+   "part": [
+    20,
+    20,
+    860,
+    336
+   ]
+  },
+  {
+   "id": "R29.4",
+   "item": "M12-20",
+   "title": "Control centre, on",
+   "sheet": "Phone switches: Where else it is switched",
+   "note": "A row of its own under the tiles. It is there only after a phone was paired once.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.4.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    412,
+    580
+   ],
+   "part": [
+    20,
+    14,
+    372,
+    541
+   ]
+  },
+  {
+   "id": "R29.5",
+   "item": "M12-20",
+   "title": "Control centre, off",
+   "sheet": "Phone switches: Where else it is switched",
+   "note": "Bluetooth stays on for other things, and no longer names the phone.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.5.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    412,
+    372
+   ],
+   "part": [
+    20,
+    14,
+    372,
+    325
+   ]
+  },
+  {
+   "id": "R29.6",
+   "item": "M12-20",
+   "title": "The dock, with the link on",
+   "sheet": "Phone switches: Where else it is switched",
+   "note": "Takes the place of R22.5: one row more.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.6.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    300,
+    222
+   ],
+   "part": [
+    24,
+    20,
+    216,
+    149
+   ]
+  },
+  {
+   "id": "R29.7",
+   "item": "M12-20",
+   "title": "The dock, with the link off",
+   "sheet": "Phone switches: Where else it is switched",
+   "note": "What cannot work is left out.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.7.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    300,
+    170
+   ],
+   "part": [
+    24,
+    20,
+    216,
+    97
+   ]
+  },
+  {
+   "id": "R29.8",
+   "item": "M12-20",
+   "title": "A file’s menu",
+   "sheet": "Phone switches: What goes away while it is off",
+   "note": "No Send to phone. Not grey: gone.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.8.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    300,
+    292
+   ],
+   "part": [
+    24,
+    20,
+    236,
+    245
+   ]
+  },
+  {
+   "id": "R29.9",
+   "item": "M12-20",
+   "title": "A picture was saved",
+   "sheet": "Phone switches: What goes away while it is off",
+   "note": "Two buttons, not three.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.9.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    412,
+    250
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    204
+   ]
+  },
+  {
+   "id": "R29.10",
+   "item": "M12-20",
+   "title": "Speaking",
+   "sheet": "Phone switches: What goes away while it is off",
+   "note": "The phone is not in the list of microphones.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.10.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    428,
+    176
+   ],
+   "part": [
+    124,
+    48,
+    180,
+    62
+   ]
+  },
+  {
+   "id": "R29.11",
+   "item": "M12-20",
+   "title": "The launcher",
+   "sheet": "Phone switches: What goes away while it is off",
+   "note": "Asked for something that needs it, it offers the switch first, then does what was asked. “@ phone” leaves the foot too.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.11.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    936,
+    262
+   ],
+   "part": [
+    28,
+    22,
+    880,
+    220
+   ]
+  },
+  {
+   "id": "R29.12",
+   "item": "M12-20",
+   "title": "A file is still moving",
+   "sheet": "Phone switches: Turning it off at a bad moment",
+   "note": "Under the switch. It waits by itself if nothing is pressed.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.12.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    808,
+    470
+   ],
+   "part": [
+    0,
+    0,
+    808,
+    470
+   ]
+  },
+  {
+   "id": "R29.13",
+   "item": "M12-20",
+   "title": "The phone is the only keyboard",
+   "sheet": "Phone switches: Turning it off at a bad moment",
+   "note": "Asked only when no other mouse or keyboard is connected, also for Trackpad and keyboard alone.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.13.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    808,
+    470
+   ],
+   "part": [
+    0,
+    0,
+    808,
+    470
+   ]
+  },
+  {
+   "id": "R29.14",
+   "item": "M12-20",
+   "title": "Padma",
+   "sheet": "Phone switches: Turning it off at a bad moment",
+   "note": "",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/refine/R29/R29.14.jpg",
+   "numbers": "handover/design/refine/R29-phone-switches.txt",
+   "size": [
+    808,
+    410
+   ],
+   "part": [
+    0,
+    0,
+    808,
+    410
+   ]
   }
  ],
  "checks": [
@@ -15701,6 +16065,62 @@
    "said": "In Wayland Plasma, a Qt app dropped three files on Home. Reading listed none until All workspaces. Drag all delivered all three original URLs to a second Qt window, then a single drag preserved spaces, # and %. Moved file greyed, removal kept the file. Service restart cleared the Shelf. Repeated in reverse at 150% and opened the file in Kate. Phone handoff tested with a mock.",
    "by": "codex",
    "at": "2026-12-21T04:00Z"
+  },
+  {
+   "id": "F54",
+   "item": "M12-20",
+   "from": "owner, 20 December",
+   "title": "Off means off",
+   "want": "With the link off, KDE Connect does not run, port 1716 is closed, and neither signing in nor another program starts it",
+   "have": "M12-04 holds it back only in the private modes. In the normal mode nothing keeps it off",
+   "where": "desk/phone-start, areas/phone.py",
+   "prove": "link off: pgrep kdeconnectd finds nothing and ss -ltnup shows no 1716, also after Dolphin was opened and after signing in again. The phone is still paired when it is back on",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F55",
+   "item": "M12-20",
+   "from": "follows from the owner’s decision of 20 December",
+   "title": "A desk without a phone",
+   "want": "A new home has the link off, in every start mode, until Pair a phone is pressed",
+   "have": "In the normal mode KDE Connect runs from the first sign-in, phone or no phone",
+   "where": "areas/phone.py, desk/phone-start, first-login",
+   "prove": "a fresh home: no kdeconnectd and no 1716 after signing in and opening every one of our windows. Pair a phone starts it",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F56",
+   "item": "M12-20",
+   "from": "owner, 20 December",
+   "title": "What needs the phone goes with it",
+   "want": "With the link off, every row, button and source that needs a phone is left out",
+   "have": "Send to phone stands in menus and notices without a phone",
+   "where": "one shared answer, State(\"phone\").link, read by capture, arrivals, clips, speech, launcher, xray and the dock",
+   "prove": "desk phone link off, then the file menu, a saved picture, the Speaking list, the launcher, Arrivals, the shelf and the control centre: no word about a phone but the switch itself",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F57",
+   "item": "M12-20",
+   "from": "follows from the owner’s decision of 20 December",
+   "title": "It never locks you out",
+   "want": "If the phone is the only mouse and keyboard, turning it off asks first",
+   "have": "Nothing checks",
+   "where": "areas/phone.py, /proc/bus/input/devices",
+   "prove": "in the container with no other input device the question of R29.13 comes. With one it does not",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
   }
  ]
 }

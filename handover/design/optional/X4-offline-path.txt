@@ -1,0 +1,255 @@
+X4 A learning path that works offline
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== X4.1  More than one path  [monsoon]
+   Learn lists them. Offline says it needs no network. Web apps stays the first one.
+   picture 1312x736, the part that counts 66,22 1180x690
+66,22 1180x690 r12 surface.window shadow
+66,22 1180x36 surface.sidebar @656,40
+80,32 44x16 "Toolbox" 12/16 500 text.primary
+1162,34 12x12 icon minus text.secondary
+1190,34 12x12 icon square text.secondary
+1218,34 12x12 icon x text.secondary
+66,58 216x654 surface.sidebar @70,385
+74,66 200x30 r6 surface.hover @174,81
+84,73 16x16 icon book-open text.primary
+110,72 33.5x17 "Learn" 13/18 400 text.primary
+84,103 16x16 icon magnifying-glass text.secondary
+110,102 62.5x17 "Find a tool" 13/18 400 text.secondary
+84,133 16x16 icon cards-three text.secondary
+110,132 47.5x17 "Recipes" 13/18 400 text.secondary
+251,134 13x14 "24" 11/14 400 text.tertiary
+84,163 16x16 icon flask text.secondary
+110,162 80x17 "Practice sites" 13/18 400 text.secondary
+257,164 7x14 "2" 11/14 400 text.tertiary
+84,200 31.5x14 "By job" 11/14 400 text.tertiary
+84,223 126.5x16 "Look around a network" 12/16 400 text.secondary
+250.5,224 13.5x14 "64" 11/14 400 text.tertiary
+84,249 82.5x16 "Test a web app" 12/16 400 text.secondary
+250.5,250 13.5x14 "82" 11/14 400 text.tertiary
+84,275 145.5x16 "Crack or check passwords" 12/16 400 text.secondary
+250.5,276 13.5x14 "49" 11/14 400 text.tertiary
+84,301 87.5x16 "Work with Wi-Fi" 12/16 400 text.secondary
+250.5,302 13.5x14 "23" 11/14 400 text.tertiary
+84,327 70x16 "Watch traffic" 12/16 400 text.secondary
+252,328 12.5x14 "27" 11/14 400 text.tertiary
+84,353 120x16 "Check for weak spots" 12/16 400 text.secondary
+250.5,354 13.5x14 "42" 11/14 400 text.tertiary
+84,379 136.5x16 "Prove a weak spot is real" 12/16 400 text.secondary
+252.5,380 11.5x14 "10" 11/14 400 text.tertiary
+84,405 105.5x16 "See how far it goes" 12/16 400 text.secondary
+250.5,406 13.5x14 "33" 11/14 400 text.tertiary
+84,431 124x16 "Find what was deleted" 12/16 400 text.secondary
+248.5,432 15.5x14 "101" 11/14 400 text.tertiary
+84,457 112.5x16 "Take programs apart" 12/16 400 text.secondary
+250.5,458 13.5x14 "22" 11/14 400 text.tertiary
+84,483 82.5x16 "Test databases" 12/16 400 text.secondary
+252.5,484 11.5x14 "10" 11/14 400 text.tertiary
+84,509 143x16 "Bluetooth, radio and cards" 12/16 400 text.secondary
+253.5,510 11x14 "19" 11/14 400 text.tertiary
+84,535 108.5x16 "Test phone systems" 12/16 400 text.secondary
+253.5,536 10.5x14 "18" 11/14 400 text.tertiary
+84,561 140x16 "Hide and find hidden data" 12/16 400 text.secondary
+258,562 6x14 "7" 11/14 400 text.tertiary
+84,587 56x16 "Write it up" 12/16 400 text.secondary
+258,588 6x14 "7" 11/14 400 text.tertiary
+84,667 144x16 "Everything is on this stick" 12/16 500 text.primary
+84,684 120.5x14 "396 tools. Works offline." 11/14 400 text.secondary
+306,80 139.5x26 "Learning paths" 20/26 600 text.primary
+306,108 398.5x16 "Each one is a small story with real tools. Files to work on are on the stick." 12/16 400 text.secondary
+306,140 326x118 r12 surface.raised @310,199
+322,154 71x19 "Web apps" 15/20 600 text.primary
+554,157 62x14 "Practice site" 11/14 400 text.secondary
+322,178 195.5x16 "From a first look at a site to a report" 12/16 400 text.secondary
+322,219 294x3 r2 line.strong
+322,219 111.5x3 r2 accent.base
+322,230 59.5x14 "3 of 8 steps" 11/14 400 text.secondary
+642,140 326x118 r12 accent.soft @646,199
+658,154 78.5x19 "Passwords" 15/20 600 text.primary
+918.5,157 33.5x14 "Offline" 11/14 400 state.ok
+658,178 264x16 "Why some take a second, and some never break" 12/16 400 text.secondary
+658,219 294x3 r2 line.strong
+658,219 97x3 r2 accent.base
+658,230 59.5x14 "2 of 6 steps" 11/14 400 text.secondary
+306,268 326x118 r12 surface.raised @310,327
+322,282 45.5x19 "Traffic" 15/20 600 text.primary
+582.5,285 33.5x14 "Offline" 11/14 400 state.ok
+322,306 262x16 "Read a recording and find what does not belong" 12/16 400 text.secondary
+322,358 130.5x14 "6 steps, about 48 minutes" 11/14 400 text.secondary
+642,268 326x118 r12 surface.raised @646,327
+658,282 34x19 "Files" 15/20 600 text.primary
+918.5,285 33.5x14 "Offline" 11/14 400 state.ok
+658,306 215.5x16 "Find out what a file is, and what it hides" 12/16 400 text.secondary
+658,358 130.5x14 "6 steps, about 48 minutes" 11/14 400 text.secondary
+306,402 437x16 "Offline paths need no network and touch nothing but their own copy of the files." 12/16 400 text.tertiary
+994,58 252x654 surface.sidebar @1120,385
+1014,80 78.5x19 "Passwords" 15/20 600 text.primary
+1014,114 209x32 "You have 2 of 6 steps. Next: let a word list try." 12/16 400 text.secondary
+1014,160 91x28 r6 accent.base @1059,174
+1026,166 67x16 "Open step 3" 12/16 400 accent.on
+1014,202 212x1 line.hairline
+1014,217 65.5x16 "You will use" 12/16 500 text.primary
+1014,247 36.5x16 "hashid" 12/16 400 text.secondary
+1014,269 27.5x16 "John" 12/16 400 text.secondary
+1014,291 43.5x16 "hashcat" 12/16 400 text.secondary
+1014,313 62x16 "KeePassXC" 12/16 400 text.secondary
+
+== X4.2  A step with a file and an answer  [monsoon]
+   The file comes with the stick. You run the line yourself, read the result, and write down what you found. The answer can be checked, because the file never changes.
+   picture 1312x806, the part that counts 66,22 1180x760
+66,22 1180x760 r12 surface.window shadow
+66,22 1180x36 surface.sidebar @656,40
+80,32 44x16 "Toolbox" 12/16 500 text.primary
+1162,34 12x12 icon minus text.secondary
+1190,34 12x12 icon square text.secondary
+1218,34 12x12 icon x text.secondary
+66,58 216x724 surface.sidebar @70,420
+74,66 200x30 r6 surface.hover @174,81
+84,73 16x16 icon book-open text.primary
+110,72 33.5x17 "Learn" 13/18 400 text.primary
+84,103 16x16 icon magnifying-glass text.secondary
+110,102 62.5x17 "Find a tool" 13/18 400 text.secondary
+84,133 16x16 icon cards-three text.secondary
+110,132 47.5x17 "Recipes" 13/18 400 text.secondary
+251,134 13x14 "24" 11/14 400 text.tertiary
+84,163 16x16 icon flask text.secondary
+110,162 80x17 "Practice sites" 13/18 400 text.secondary
+257,164 7x14 "2" 11/14 400 text.tertiary
+84,200 31.5x14 "By job" 11/14 400 text.tertiary
+84,223 126.5x16 "Look around a network" 12/16 400 text.secondary
+250.5,224 13.5x14 "64" 11/14 400 text.tertiary
+84,249 82.5x16 "Test a web app" 12/16 400 text.secondary
+250.5,250 13.5x14 "82" 11/14 400 text.tertiary
+84,275 145.5x16 "Crack or check passwords" 12/16 400 text.secondary
+250.5,276 13.5x14 "49" 11/14 400 text.tertiary
+84,301 87.5x16 "Work with Wi-Fi" 12/16 400 text.secondary
+250.5,302 13.5x14 "23" 11/14 400 text.tertiary
+84,327 70x16 "Watch traffic" 12/16 400 text.secondary
+252,328 12.5x14 "27" 11/14 400 text.tertiary
+84,353 120x16 "Check for weak spots" 12/16 400 text.secondary
+250.5,354 13.5x14 "42" 11/14 400 text.tertiary
+84,379 136.5x16 "Prove a weak spot is real" 12/16 400 text.secondary
+252.5,380 11.5x14 "10" 11/14 400 text.tertiary
+84,405 105.5x16 "See how far it goes" 12/16 400 text.secondary
+250.5,406 13.5x14 "33" 11/14 400 text.tertiary
+84,431 124x16 "Find what was deleted" 12/16 400 text.secondary
+248.5,432 15.5x14 "101" 11/14 400 text.tertiary
+84,457 112.5x16 "Take programs apart" 12/16 400 text.secondary
+250.5,458 13.5x14 "22" 11/14 400 text.tertiary
+84,483 82.5x16 "Test databases" 12/16 400 text.secondary
+252.5,484 11.5x14 "10" 11/14 400 text.tertiary
+84,509 143x16 "Bluetooth, radio and cards" 12/16 400 text.secondary
+253.5,510 11x14 "19" 11/14 400 text.tertiary
+84,535 108.5x16 "Test phone systems" 12/16 400 text.secondary
+253.5,536 10.5x14 "18" 11/14 400 text.tertiary
+84,561 140x16 "Hide and find hidden data" 12/16 400 text.secondary
+258,562 6x14 "7" 11/14 400 text.tertiary
+84,587 56x16 "Write it up" 12/16 400 text.secondary
+258,588 6x14 "7" 11/14 400 text.tertiary
+84,737 144x16 "Everything is on this stick" 12/16 500 text.primary
+84,754 120.5x14 "396 tools. Works offline." 11/14 400 text.secondary
+306,80 102.5x26 "Passwords" 20/26 600 text.primary
+938,85 32x16 "2 of 6" 12/16 400 text.secondary
+318,135 7x16 "1" 12/16 400 mono text.tertiary
+346,134 227x17 "See what a stored password looks like" 13/18 400 text.primary
+839.5,136 42.5x14 "Terminal" 11/14 400 text.tertiary
+944,136 14x14 icon check state.ok
+318,179 7x16 "2" 12/16 400 mono text.tertiary
+346,178 116x17 "Name the scramble" 13/18 400 text.primary
+848.5,180 33.5x14 "hashid" 11/14 400 text.tertiary
+944,180 14x14 icon check state.ok
+306,210 664x42 r8 accent.soft @930,231
+318,223 7x16 "3" 12/16 400 mono code.command
+346,222 103.5x17 "Let a word list try" 13/18 400 text.primary
+856.5,224 25.5x14 "John" 11/14 400 text.tertiary
+318,267 7x16 "4" 12/16 400 mono text.tertiary
+346,266 203x17 "Add rules: one word, many shapes" 13/18 400 text.primary
+856.5,268 25.5x14 "John" 11/14 400 text.tertiary
+318,311 7x16 "5" 12/16 400 mono text.tertiary
+346,310 151.5x17 "See why a long one holds" 13/18 400 text.primary
+842,312 40x14 "hashcat" 11/14 400 text.tertiary
+318,355 7x16 "6" 12/16 400 mono text.tertiary
+346,354 177.5x17 "Keep them where they belong" 13/18 400 text.primary
+825.5,356 56.5x14 "KeePassXC" 11/14 400 text.tertiary
+306,400 664x1 line.hairline
+306,417 287.5x17 "Try every word in a list, and see which logins fall." 13/18 400 text.primary
+306,437 339.5x16 "rockyou.txt is a list of real, leaked passwords. It is on the stick." 12/16 400 text.secondary
+306,469 664x51 r10 surface.raised @638,475
+320,486.5 16x16 icon file-text text.secondary
+346,479 87x16 "three-logins.txt" 12/16 500 text.primary
+346,496 219x14 "Made for this path. The people are invented." 11/14 400 text.secondary
+895,480.5 65x28 r6 surface.hover @927,495
+907,486.5 41x16 "Show it" 12/16 400 text.primary
+306,536 551x45 r8 surface.terminal @824,559
+320,550 31x17 "john" 13/20 400 mono code.command
+359,550 86x17 "--wordlist=" 13/20 400 mono code.flag
+445,548 104x20 r4 surface.hover @497,558
+556.5,550 125x17 "three-logins.txt" 13/20 400 mono code.value
+865,544.5 105x28 r6 accent.base @917,559
+877,550.5 81x16 "Put in Terminal" 12/16 400 accent.on
+306,597 141.5x16 "What did it say for nadia?" 12/16 500 text.primary
+306,621 598.5x32 r6 surface.raised @605,649
+316,629 2x16 accent.base
+319,628 103x17 "The word it found" 13/18 400 text.tertiary
+910.5,623 59.5x28 r6 surface.raised @940,637
+922.5,629 35.5x16 "Check" 12/16 400 text.primary
+994,58 252x724 surface.sidebar @1120,420
+1014,80 93x16 "How much help?" 12/16 500 text.primary
+1014,110 212x46 r8 accent.soft @1018,133
+1026,118 68.5x16 "Fill the gaps" 12/16 500 text.primary
+1026,134 105x14 "You add the word list" 11/14 400 text.secondary
+1014,162 212x46 r8 surface.raised @1018,185
+1026,170 62.5x16 "On my own" 12/16 500 text.primary
+1026,186 66.5x14 "Only the goal" 11/14 400 text.secondary
+1014,222 212x1 line.hairline
+1014,237 94.5x16 "Why this matters" 12/16 500 text.primary
+1014,267 204.5x32 "A short common word falls in under a second. You will see which." 12/16 400 text.secondary
+
+== X4.3  Right  [monsoon]
+   Says what it means, then offers the next step.
+   picture 532x162, the part that counts 0,0 532x162
+0,0 532x162 r12 surface.window @4,81
+22,20 141.5x16 "What did it say for nadia?" 12/16 500 text.primary
+22,44 422.5x32 r6 surface.raised @233,72
+32,51 60x17 "monkey12" 13/18 400 text.primary
+450.5,46 59.5x28 r6 surface.raised @480,60
+462.5,52 35.5x16 "Check" 12/16 400 text.primary
+22,85 14x14 icon check state.ok
+42,84 297.5x16 "Yes. A word and two numbers took less than a second." 12/16 400 state.ok
+402.5,114 107.5x28 r6 accent.base @456,128
+414.5,120 83.5x16 "Next: add rules" 12/16 400 accent.on
+
+== X4.4  Not yet  [monsoon]
+   Helps with where to look. Never shows the answer.
+   picture 532x120, the part that counts 0,0 532x120
+0,0 532x120 r12 surface.window @266,14
+22,20 141.5x16 "What did it say for nadia?" 12/16 500 text.primary
+22,44 422.5x32 r6 surface.raised @233,72
+32,51 57x17 "sundar42" 13/18 400 text.primary
+450.5,46 59.5x28 r6 surface.raised @480,60
+462.5,52 35.5x16 "Check" 12/16 400 text.primary
+22,85 14x14 icon warning state.warn
+42,84 319x16 "That is the one for rafi. Look at the line that ends in (nadia)." 12/16 400 state.warn
+
+== X4.5  The file is gone, or changed  [monsoon]
+   Its fingerprint is checked before each step.
+   picture 532x75, the part that counts 0,0 532x75
+0,0 532x75 r12 surface.window @266,9
+22,29.5 16x16 icon warning state.warn
+50,20 178x17 "three-logins.txt was changed" 13/18 500 text.primary
+50,39 196.5x16 "The answers would not fit any more." 12/16 400 text.secondary
+372.5,23.5 137.5x28 r6 accent.base @441,38
+384.5,29.5 113.5x16 "Put back the original" 12/16 400 accent.on
+
+== X4.6  The path is finished  [monsoon]
+   One card. What you can do now, and a way to use it.
+   picture 532x132, the part that counts 0,0 532x132
+0,0 532x132 r12 surface.window @266,16
+22,21 18x18 icon check state.ok
+50,20 169.5x19 "You finished Passwords" 15/20 600 text.primary
+22,54 415x16 "You can name a scramble, try a list, add rules, and say why a long one holds." 12/16 400 text.secondary
+22,84 167x28 r6 surface.raised @106,98
+34,90 143x16 "Check my Wi-Fi password" 12/16 400 text.primary
+195,84 118x28 r6 accent.base @254,98
+207,90 94x16 "Next path: Traffic" 12/16 400 accent.on

@@ -1,0 +1,1264 @@
+{
+ "states": [
+  {
+   "id": "X1.1",
+   "idea": "X1",
+   "title": "Alt is down",
+   "note": "Each tile shows its command in place of its state. Nothing moves, and nothing is pressed. Let go, and the words come back.",
+   "picture": "handover/design/optional/X1/X1.1.jpg",
+   "numbers": "handover/design/optional/X1-hold-alt.txt",
+   "size": [
+    412,
+    420
+   ],
+   "part": [
+    20,
+    14,
+    372,
+    384
+   ]
+  },
+  {
+   "id": "X1.2",
+   "idea": "X1",
+   "title": "Pointing at one",
+   "note": "The whole line at the foot, coloured like everywhere else, with what it does.",
+   "picture": "handover/design/optional/X1/X1.2.jpg",
+   "numbers": "handover/design/optional/X1-hold-alt.txt",
+   "size": [
+    412,
+    420
+   ],
+   "part": [
+    20,
+    14,
+    372,
+    350
+   ]
+  },
+  {
+   "id": "X1.3",
+   "idea": "X1",
+   "title": "Pressed with Alt",
+   "note": "Copies, and does not switch anything. The word changes for 1.6 seconds.",
+   "picture": "handover/design/optional/X1/X1.3.jpg",
+   "numbers": "handover/design/optional/X1-hold-alt.txt",
+   "size": [
+    412,
+    420
+   ],
+   "part": [
+    20,
+    14,
+    372,
+    350
+   ]
+  },
+  {
+   "id": "X1.4",
+   "idea": "X1",
+   "title": "One that needs admin",
+   "note": "sudo is amber, as in recipes.",
+   "picture": "handover/design/optional/X1/X1.4.jpg",
+   "numbers": "handover/design/optional/X1-hold-alt.txt",
+   "size": [
+    412,
+    348
+   ],
+   "part": [
+    20,
+    14,
+    372,
+    288
+   ]
+  },
+  {
+   "id": "X1.5",
+   "idea": "X1",
+   "title": "A menu of ours",
+   "note": "The keys on the right give way to the command. Only in menus that are ours: the tiger, the dock, a clip.",
+   "picture": "handover/design/optional/X1/X1.5.jpg",
+   "numbers": "handover/design/optional/X1-hold-alt.txt",
+   "size": [
+    412,
+    220
+   ],
+   "part": [
+    20,
+    14,
+    300,
+    158
+   ]
+  },
+  {
+   "id": "X1.6",
+   "idea": "X1",
+   "title": "Padma",
+   "note": "",
+   "picture": "handover/design/optional/X1/X1.6.jpg",
+   "numbers": "handover/design/optional/X1-hold-alt.txt",
+   "size": [
+    412,
+    420
+   ],
+   "part": [
+    20,
+    14,
+    372,
+    350
+   ]
+  },
+  {
+   "id": "X2.1",
+   "idea": "X2",
+   "title": "Where the extras are switched on",
+   "note": "In Phone settings, R29.1, under the rest. All off at first, and only the ones that are built are listed. With the phone link off, the whole group is gone.",
+   "picture": "handover/design/optional/X2/X2.1.jpg",
+   "numbers": "handover/design/optional/X2-lock-when-i-walk-away.txt",
+   "size": [
+    428,
+    282
+   ],
+   "part": [
+    0,
+    0,
+    428,
+    282
+   ]
+  },
+  {
+   "id": "X2.2",
+   "idea": "X2",
+   "title": "How long to wait",
+   "note": "The words under the switch open the list.",
+   "picture": "handover/design/optional/X2/X2.2.jpg",
+   "numbers": "handover/design/optional/X2-lock-when-i-walk-away.txt",
+   "size": [
+    428,
+    372
+   ],
+   "part": [
+    0,
+    0,
+    428,
+    372
+   ]
+  },
+  {
+   "id": "X2.3",
+   "idea": "X2",
+   "title": "The phone is gone",
+   "note": "Stay open keeps it open until the phone has been back once.",
+   "picture": "handover/design/optional/X2/X2.3.jpg",
+   "numbers": "handover/design/optional/X2-lock-when-i-walk-away.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    112
+   ]
+  },
+  {
+   "id": "X2.4",
+   "idea": "X2",
+   "title": "It knows when not to",
+   "note": "While you record, share the screen or watch a film in full screen. Said once.",
+   "picture": "handover/design/optional/X2/X2.4.jpg",
+   "numbers": "handover/design/optional/X2-lock-when-i-walk-away.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    114
+   ]
+  },
+  {
+   "id": "X2.5",
+   "idea": "X2",
+   "title": "The battery, not you",
+   "note": "The phone said its battery was at 4% before it went. That is not walking away.",
+   "picture": "handover/design/optional/X2/X2.5.jpg",
+   "numbers": "handover/design/optional/X2-lock-when-i-walk-away.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    114
+   ]
+  },
+  {
+   "id": "X2.6",
+   "idea": "X2",
+   "title": "Locked by it",
+   "note": "Says why it is locked. It never opens by itself when you come back: that is X7.",
+   "picture": "handover/design/optional/X2/X2.6.jpg",
+   "numbers": "handover/design/optional/X2-lock-when-i-walk-away.txt",
+   "size": [
+    644,
+    360
+   ],
+   "part": [
+    192,
+    44,
+    260,
+    278
+   ]
+  },
+  {
+   "id": "X5.1",
+   "idea": "X5",
+   "title": "One alarm, explained before you trust it",
+   "note": "Alarms sit under the devices in Watch. Each says what it looks at, what it can’t know, and what you can do. No numbers of certainty.",
+   "picture": "handover/design/optional/X5/X5.1.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    900,
+    546
+   ],
+   "part": [
+    20,
+    20,
+    860,
+    470
+   ]
+  },
+  {
+   "id": "X5.2",
+   "idea": "X5",
+   "title": "What changed, and what now",
+   "note": "The way 3.2 does it, with only what is known for sure. Opens from the notice.",
+   "picture": "handover/design/optional/X5/X5.2.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    900,
+    546
+   ],
+   "part": [
+    20,
+    20,
+    860,
+    470
+   ]
+  },
+  {
+   "id": "X5.3",
+   "idea": "X5",
+   "title": "What you decided",
+   "note": "Every answer can be taken back here.",
+   "picture": "handover/design/optional/X5/X5.3.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    900,
+    546
+   ],
+   "part": [
+    20,
+    20,
+    860,
+    470
+   ]
+  },
+  {
+   "id": "X5.4",
+   "idea": "X5",
+   "title": "The router changed",
+   "note": "Stays until answered. Leave is never the first button, because it cuts you off.",
+   "picture": "handover/design/optional/X5/X5.4.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X5.5",
+   "idea": "X5",
+   "title": "A program opens a door",
+   "note": "Only doors that others can reach. Close it stops the program, if it is yours.",
+   "picture": "handover/design/optional/X5/X5.5.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    114
+   ]
+  },
+  {
+   "id": "X5.6",
+   "idea": "X5",
+   "title": "A new keyboard",
+   "note": "It can’t type until you answer. Some USB sticks pretend to be keyboards.",
+   "picture": "handover/design/optional/X5/X5.6.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X5.7",
+   "idea": "X5",
+   "title": "Your only keyboard",
+   "note": "Never held back, or nobody could answer.",
+   "picture": "handover/design/optional/X5/X5.7.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    114
+   ]
+  },
+  {
+   "id": "X3.1",
+   "idea": "X3",
+   "title": "Super N after a command",
+   "note": "The last command, its result and the time go into today’s sheet. The island says so, and Undo takes it back for 6 seconds.",
+   "picture": "handover/design/optional/X3/X3.1.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    644,
+    270
+   ],
+   "part": [
+    22,
+    5,
+    600,
+    249
+   ]
+  },
+  {
+   "id": "X3.2",
+   "idea": "X3",
+   "title": "Nothing to keep yet",
+   "note": "Says what would work.",
+   "picture": "handover/design/optional/X3/X3.2.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    644,
+    270
+   ],
+   "part": [
+    22,
+    5,
+    600,
+    249
+   ]
+  },
+  {
+   "id": "X3.3",
+   "idea": "X3",
+   "title": "The sheet it makes",
+   "note": "Plain Markdown in Notes, so it opens anywhere. Your own words go between the kept ones. Nothing arrives that you did not keep.",
+   "picture": "handover/design/optional/X3/X3.3.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    900,
+    600
+   ],
+   "part": [
+    20,
+    20,
+    860,
+    560
+   ]
+  },
+  {
+   "id": "X3.4",
+   "idea": "X3",
+   "title": "A long result",
+   "note": "The first 20 lines, and a link to all of it.",
+   "picture": "handover/design/optional/X3/X3.4.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    532,
+    187
+   ],
+   "part": [
+    0,
+    0,
+    532,
+    187
+   ]
+  },
+  {
+   "id": "X3.5",
+   "idea": "X3",
+   "title": "Where it goes",
+   "note": "Right-click the island. Each workspace remembers its own sheet.",
+   "picture": "handover/design/optional/X3/X3.5.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    300,
+    232
+   ],
+   "part": [
+    20,
+    14,
+    230,
+    182
+   ]
+  },
+  {
+   "id": "X3.6",
+   "idea": "X3",
+   "title": "From Capture",
+   "note": "One more button on the notice that is there already. The same after speaking.",
+   "picture": "handover/design/optional/X3/X3.6.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    412,
+    140
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X3.7",
+   "idea": "X3",
+   "title": "Looks like a secret",
+   "note": "Asked before it is written, not after. The line with the password is named, never shown.",
+   "picture": "handover/design/optional/X3/X3.7.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X3.8",
+   "idea": "X3",
+   "title": "Padma",
+   "note": "",
+   "picture": "handover/design/optional/X3/X3.8.jpg",
+   "numbers": "handover/design/optional/X3-keep-it.txt",
+   "size": [
+    532,
+    167
+   ],
+   "part": [
+    0,
+    0,
+    532,
+    167
+   ]
+  },
+  {
+   "id": "X8.1",
+   "idea": "X8",
+   "title": "What it found, already covered",
+   "note": "Opens from Cover on the notice, and before a picture goes to the phone. Solid blocks, never a blur: a blur can be undone.",
+   "picture": "handover/design/optional/X8/X8.1.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X8.2",
+   "idea": "X8",
+   "title": "You switch one off",
+   "note": "The place turns amber, so you still see where it is. The list and the picture do the same thing.",
+   "picture": "handover/design/optional/X8/X8.2.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X8.3",
+   "idea": "X8",
+   "title": "You add your own",
+   "note": "Drag over anything. Press a block to take it away.",
+   "picture": "handover/design/optional/X8/X8.3.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X8.4",
+   "idea": "X8",
+   "title": "Nothing found",
+   "note": "Never says it is safe. The button is off until something is covered.",
+   "picture": "handover/design/optional/X8/X8.4.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X8.5",
+   "idea": "X8",
+   "title": "Still reading",
+   "note": "A second or two. You can draw while it reads.",
+   "picture": "handover/design/optional/X8/X8.5.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X8.6",
+   "idea": "X8",
+   "title": "Too small to read",
+   "note": "It names what it could not check, and marks the place.",
+   "picture": "handover/design/optional/X8/X8.6.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X8.7",
+   "idea": "X8",
+   "title": "Saved",
+   "note": "Says how many, and that the first picture is still there.",
+   "picture": "handover/design/optional/X8/X8.7.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    412,
+    150
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X8.8",
+   "idea": "X8",
+   "title": "Padma",
+   "note": "",
+   "picture": "handover/design/optional/X8/X8.8.jpg",
+   "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
+   "size": [
+    932,
+    516
+   ],
+   "part": [
+    16,
+    20,
+    900,
+    470
+   ]
+  },
+  {
+   "id": "X4.1",
+   "idea": "X4",
+   "title": "More than one path",
+   "note": "Learn lists them. Offline says it needs no network. Web apps stays the first one.",
+   "picture": "handover/design/optional/X4/X4.1.jpg",
+   "numbers": "handover/design/optional/X4-offline-path.txt",
+   "size": [
+    1312,
+    736
+   ],
+   "part": [
+    66,
+    22,
+    1180,
+    690
+   ]
+  },
+  {
+   "id": "X4.2",
+   "idea": "X4",
+   "title": "A step with a file and an answer",
+   "note": "The file comes with the stick. You run the line yourself, read the result, and write down what you found. The answer can be checked, because the file never changes.",
+   "picture": "handover/design/optional/X4/X4.2.jpg",
+   "numbers": "handover/design/optional/X4-offline-path.txt",
+   "size": [
+    1312,
+    806
+   ],
+   "part": [
+    66,
+    22,
+    1180,
+    760
+   ]
+  },
+  {
+   "id": "X4.3",
+   "idea": "X4",
+   "title": "Right",
+   "note": "Says what it means, then offers the next step.",
+   "picture": "handover/design/optional/X4/X4.3.jpg",
+   "numbers": "handover/design/optional/X4-offline-path.txt",
+   "size": [
+    532,
+    162
+   ],
+   "part": [
+    0,
+    0,
+    532,
+    162
+   ]
+  },
+  {
+   "id": "X4.4",
+   "idea": "X4",
+   "title": "Not yet",
+   "note": "Helps with where to look. Never shows the answer.",
+   "picture": "handover/design/optional/X4/X4.4.jpg",
+   "numbers": "handover/design/optional/X4-offline-path.txt",
+   "size": [
+    532,
+    120
+   ],
+   "part": [
+    0,
+    0,
+    532,
+    120
+   ]
+  },
+  {
+   "id": "X4.5",
+   "idea": "X4",
+   "title": "The file is gone, or changed",
+   "note": "Its fingerprint is checked before each step.",
+   "picture": "handover/design/optional/X4/X4.5.jpg",
+   "numbers": "handover/design/optional/X4-offline-path.txt",
+   "size": [
+    532,
+    75
+   ],
+   "part": [
+    0,
+    0,
+    532,
+    75
+   ]
+  },
+  {
+   "id": "X4.6",
+   "idea": "X4",
+   "title": "The path is finished",
+   "note": "One card. What you can do now, and a way to use it.",
+   "picture": "handover/design/optional/X4/X4.6.jpg",
+   "numbers": "handover/design/optional/X4-offline-path.txt",
+   "size": [
+    532,
+    132
+   ],
+   "part": [
+    0,
+    0,
+    532,
+    132
+   ]
+  },
+  {
+   "id": "X6.1",
+   "idea": "X6",
+   "title": "Run here",
+   "note": "Only on recipes that change nothing and need no admin. Put in Terminal stays, for who wants to see it happen.",
+   "picture": "handover/design/optional/X6/X6.1.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    208
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    208
+   ]
+  },
+  {
+   "id": "X6.2",
+   "idea": "X6",
+   "title": "Running",
+   "note": "Lines appear as they come. Stop is always there. Nothing under it jumps.",
+   "picture": "handover/design/optional/X6/X6.2.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    310
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    310
+   ]
+  },
+  {
+   "id": "X6.3",
+   "idea": "X6",
+   "title": "What it found",
+   "note": "One sentence first, then the lines, in columns. The sentence is written by the recipe, not guessed.",
+   "picture": "handover/design/optional/X6/X6.3.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    362
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    362
+   ]
+  },
+  {
+   "id": "X6.4",
+   "idea": "X6",
+   "title": "A long result",
+   "note": "20 lines, then the rest on demand. The whole result is never thrown away while the window is open.",
+   "picture": "handover/design/optional/X6/X6.4.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    386
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    386
+   ]
+  },
+  {
+   "id": "X6.5",
+   "idea": "X6",
+   "title": "It did not work",
+   "note": "What happened in one sentence. The program’s own words are under it, small.",
+   "picture": "handover/design/optional/X6/X6.5.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    300
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    300
+   ]
+  },
+  {
+   "id": "X6.6",
+   "idea": "X6",
+   "title": "It tried to write",
+   "note": "Run here has no right to save or change files. If a line tries, it stops and says which one.",
+   "picture": "handover/design/optional/X6/X6.6.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    240
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    240
+   ]
+  },
+  {
+   "id": "X6.7",
+   "idea": "X6",
+   "title": "Why there is no Run here",
+   "note": "Said on every recipe that changes something or needs admin, so the missing button is no mystery.",
+   "picture": "handover/design/optional/X6/X6.7.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    240
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    240
+   ]
+  },
+  {
+   "id": "X6.8",
+   "idea": "X6",
+   "title": "Padma",
+   "note": "",
+   "picture": "handover/design/optional/X6/X6.8.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    362
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    362
+   ]
+  },
+  {
+   "id": "X7.1",
+   "idea": "X7",
+   "title": "The desk is locked",
+   "note": "One card on Home, only while the phone is linked to the desk.",
+   "picture": "handover/design/optional/X7/X7.1.jpg",
+   "numbers": "handover/design/optional/X7-open-with-your-finger.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "X7.2",
+   "idea": "X7",
+   "title": "Refused, and why",
+   "note": "After the desk was started, or after 5 wrong fingers, only the passphrase works. The phone never learns it.",
+   "picture": "handover/design/optional/X7/X7.2.jpg",
+   "numbers": "handover/design/optional/X7-open-with-your-finger.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "X7.3",
+   "idea": "X7",
+   "title": "On the desk",
+   "note": "It opens, and says by whom for 4 seconds.",
+   "picture": "handover/design/optional/X7/X7.3.jpg",
+   "numbers": "handover/design/optional/X7-open-with-your-finger.txt",
+   "size": [
+    428,
+    330
+   ],
+   "part": [
+    115,
+    44,
+    199,
+    230
+   ]
+  },
+  {
+   "id": "X7.4",
+   "idea": "X7",
+   "title": "Where it is allowed",
+   "note": "Second under More this phone can do. Off at first, and off again after the phone was forgotten.",
+   "picture": "handover/design/optional/X7/X7.4.jpg",
+   "numbers": "handover/design/optional/X7-open-with-your-finger.txt",
+   "size": [
+    428,
+    282
+   ],
+   "part": [
+    0,
+    0,
+    428,
+    282
+   ]
+  },
+  {
+   "id": "X7.5",
+   "idea": "X7",
+   "title": "Someone tried",
+   "note": "Three wrong fingers in a row. Said on the desk, once it is open.",
+   "picture": "handover/design/optional/X7/X7.5.jpg",
+   "numbers": "handover/design/optional/X7-open-with-your-finger.txt",
+   "size": [
+    412,
+    150
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X9.1",
+   "idea": "X9",
+   "title": "As I write",
+   "note": "Finished words are grey: they are on the desk. The word in accent can still change.",
+   "picture": "handover/design/optional/X9/X9.1.jpg",
+   "numbers": "handover/design/optional/X9-straight-text.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "X9.2",
+   "idea": "X9",
+   "title": "Mending the last word",
+   "note": "Your keyboard changed its mind. The desk takes the word back and puts the new one in.",
+   "picture": "handover/design/optional/X9/X9.2.jpg",
+   "numbers": "handover/design/optional/X9-straight-text.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "X9.3",
+   "idea": "X9",
+   "title": "This app wants it whole",
+   "note": "Some windows take no text this way. It switches by itself, and says so once.",
+   "picture": "handover/design/optional/X9/X9.3.jpg",
+   "numbers": "handover/design/optional/X9-straight-text.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "X9.4",
+   "idea": "X9",
+   "title": "A password field",
+   "note": "The desk says so before the first letter. Nothing is kept, on either side.",
+   "picture": "handover/design/optional/X9/X9.4.jpg",
+   "numbers": "handover/design/optional/X9-straight-text.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "X10.1",
+   "idea": "X10",
+   "title": "The desk’s shared folder",
+   "note": "Only names and sizes come across. A file comes when you press it.",
+   "picture": "handover/design/optional/X10/X10.1.jpg",
+   "numbers": "handover/design/optional/X10-shared-folder.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "X10.2",
+   "idea": "X10",
+   "title": "Getting one, and having it",
+   "note": "",
+   "picture": "handover/design/optional/X10/X10.2.jpg",
+   "numbers": "handover/design/optional/X10-shared-folder.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "X10.3",
+   "idea": "X10",
+   "title": "The desk is away",
+   "note": "The names stay, so you know what is there. Pressing one asks for it when the desk is back.",
+   "picture": "handover/design/optional/X10/X10.3.jpg",
+   "numbers": "handover/design/optional/X10-shared-folder.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "X10.4",
+   "idea": "X10",
+   "title": "On the desk: one row in the menu",
+   "note": "Files gets one more row. The folder itself is Shared with phone, in Home.",
+   "picture": "handover/design/optional/X10/X10.4.jpg",
+   "numbers": "handover/design/optional/X10-shared-folder.txt",
+   "size": [
+    412,
+    214
+   ],
+   "part": [
+    20,
+    14,
+    230,
+    175
+   ]
+  },
+  {
+   "id": "X10.5",
+   "idea": "X10",
+   "title": "Nothing shared yet",
+   "note": "",
+   "picture": "handover/design/optional/X10/X10.5.jpg",
+   "numbers": "handover/design/optional/X10-shared-folder.txt",
+   "size": [
+    412,
+    107
+   ],
+   "part": [
+    0,
+    0,
+    412,
+    107
+   ]
+  },
+  {
+   "id": "X10.6",
+   "idea": "X10",
+   "title": "Too much at once",
+   "note": "The phone asked for a folder over Bluetooth.",
+   "picture": "handover/design/optional/X10/X10.6.jpg",
+   "numbers": "handover/design/optional/X10-shared-folder.txt",
+   "size": [
+    412,
+    150
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X11.1",
+   "idea": "X11",
+   "title": "All of it",
+   "note": "A picture every second, not a film. Press to click, hold for right-click. Enough to see a result, or to press one button.",
+   "picture": "handover/design/optional/X11/X11.1.jpg",
+   "numbers": "handover/design/optional/X11-slow-look.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "X11.2",
+   "idea": "X11",
+   "title": "Closer",
+   "note": "Pinch, or press Zoom. The small picture shows where you are.",
+   "picture": "handover/design/optional/X11/X11.2.jpg",
+   "numbers": "handover/design/optional/X11-slow-look.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "X11.3",
+   "idea": "X11",
+   "title": "Over Bluetooth",
+   "note": "Says how old the picture is, so nobody presses on something that moved.",
+   "picture": "handover/design/optional/X11/X11.3.jpg",
+   "numbers": "handover/design/optional/X11-slow-look.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ]
+  },
+  {
+   "id": "X11.4",
+   "idea": "X11",
+   "title": "The desk asks first",
+   "note": "Each time, unless Phone says Always: that is for the day no monitor works. No answer is no.",
+   "picture": "handover/design/optional/X11/X11.4.jpg",
+   "numbers": "handover/design/optional/X11-slow-look.txt",
+   "size": [
+    412,
+    170
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X11.5",
+   "idea": "X11",
+   "title": "While it is shown",
+   "note": "Red, like any sharing of the screen. One press stops it.",
+   "picture": "handover/design/optional/X11/X11.5.jpg",
+   "numbers": "handover/design/optional/X11-slow-look.txt",
+   "size": [
+    412,
+    130
+   ],
+   "part": [
+    98,
+    42,
+    300,
+    55
+   ]
+  },
+  {
+   "id": "X11.6",
+   "idea": "X11",
+   "title": "It stopped by itself",
+   "note": "After 10 minutes without a press on the phone.",
+   "picture": "handover/design/optional/X11/X11.6.jpg",
+   "numbers": "handover/design/optional/X11-slow-look.txt",
+   "size": [
+    412,
+    150
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  }
+ ]
+}

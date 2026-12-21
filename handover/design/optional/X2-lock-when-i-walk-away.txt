@@ -1,0 +1,126 @@
+X2 Lock when I walk away
+Positions are x,y in the picture, sizes are width x height, r is the corner. @x,y is a point where the fill is bare.
+Names like surface.menu are in desk/themes/tokens.json. Words: size/line height weight colour.
+
+== X2.1  Where the extras are switched on  [monsoon]
+   In Phone settings, R29.1, under the rest. All off at first, and only the ones that are built are listed. With the phone link off, the whole group is gone.
+   picture 428x282, the part that counts 0,0 428x282
+0,0 428x282 r12 surface.window @4,141
+18,16 118x14 "More this phone can do" 11/14 400 text.tertiary
+18,36 392x228 r10 surface.raised @22,150
+32,54 16x16 icon lock-simple accent.base
+60,45.5 137.5x17 "Lock when I walk away" 13/18 400 text.primary
+60,64.5 178x14 "30 seconds after the phone is gone" 11/14 400 text.secondary
+366,53 30x18 r9 accent.base @374,62
+380,55 14x14 r7 accent.on @387,62
+32,98 16x16 icon fingerprint text.tertiary
+60,89.5 175.5x17 "Open the desk with my finger" 13/18 400 text.primary
+60,108.5 222.5x14 "Asks for your finger on the phone, each time" 11/14 400 text.secondary
+366,97 30x18 r9 line.strong @389,106
+368,99 14x14 r7 text.primary @375,106
+32,142 16x16 icon keyboard text.tertiary
+60,133.5 135.5x17 "Type straight into apps" 13/18 400 text.primary
+60,152.5 162x14 "Words appear as you write them" 11/14 400 text.secondary
+366,141 30x18 r9 line.strong @389,150
+368,143 14x14 r7 text.primary @375,150
+32,186 16x16 icon folder text.tertiary
+60,177.5 83.5x17 "Share a folder" 13/18 400 text.primary
+60,196.5 141x14 "Shared with phone, in Home" 11/14 400 text.secondary
+366,185 30x18 r9 line.strong @389,194
+368,187 14x14 r7 text.primary @375,194
+32,230 16x16 icon monitor text.tertiary
+60,221.5 172.5x17 "Show this desk on the phone" 13/18 400 text.primary
+60,240.5 192x14 "A picture every second. Asks here first" 11/14 400 text.secondary
+366,229 30x18 r9 line.strong @389,238
+368,231 14x14 r7 text.primary @375,238
+
+== X2.2  How long to wait  [monsoon]
+   The words under the switch open the list.
+   picture 428x372, the part that counts 0,0 428x372
+0,0 428x372 r12 surface.window @4,186
+18,16 118x14 "More this phone can do" 11/14 400 text.tertiary
+18,36 392x318 r10 surface.raised @22,195
+32,54 16x16 icon lock-simple accent.base
+60,45.5 137.5x17 "Lock when I walk away" 13/18 400 text.primary
+60,64.5 178x14 "30 seconds after the phone is gone" 11/14 400 text.secondary
+366,53 30x18 r9 accent.base @374,62
+380,55 14x14 r7 accent.on @387,62
+60,86 200x88 r10 surface.menu shadow @63,130
+95,96 92x16 "After 10 seconds" 12/16 400 text.primary
+73,123 14x14 icon check accent.base
+95,122 95x16 "After 30 seconds" 12/16 400 text.primary
+95,148 85x16 "After 2 minutes" 12/16 400 text.primary
+32,188 16x16 icon fingerprint text.tertiary
+60,179.5 175.5x17 "Open the desk with my finger" 13/18 400 text.primary
+60,198.5 222.5x14 "Asks for your finger on the phone, each time" 11/14 400 text.secondary
+366,187 30x18 r9 line.strong @389,196
+368,189 14x14 r7 text.primary @375,196
+32,232 16x16 icon keyboard text.tertiary
+60,223.5 135.5x17 "Type straight into apps" 13/18 400 text.primary
+60,242.5 162x14 "Words appear as you write them" 11/14 400 text.secondary
+366,231 30x18 r9 line.strong @389,240
+368,233 14x14 r7 text.primary @375,240
+32,276 16x16 icon folder text.tertiary
+60,267.5 83.5x17 "Share a folder" 13/18 400 text.primary
+60,286.5 141x14 "Shared with phone, in Home" 11/14 400 text.secondary
+366,275 30x18 r9 line.strong @389,284
+368,277 14x14 r7 text.primary @375,284
+32,320 16x16 icon monitor text.tertiary
+60,311.5 172.5x17 "Show this desk on the phone" 13/18 400 text.primary
+60,330.5 192x14 "A picture every second. Asks here first" 11/14 400 text.secondary
+366,319 30x18 r9 line.strong @389,328
+368,321 14x14 r7 text.primary @375,328
+
+== X2.3  The phone is gone  [monsoon]
+   Stay open keeps it open until the phone has been back once.
+   picture 412x180, the part that counts 52,14 340x112
+52,14 340x112 r14 surface.menu shadow @72,70
+66,26 26x26 app phone
+102,26 181.5x17 "Tanzir’s phone is out of reach" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 126x16 "Locking in 20 seconds." 12/16 400 text.secondary
+102,72 276x4 r2 line.strong
+102,72 94x4 r2 accent.base
+102,86 79x28 r6 surface.hover @142,100
+114,92 55x16 "Stay open" 12/16 400 text.primary
+187,86 77x28 r6 surface.hover @226,100
+199,92 53x16 "Lock now" 12/16 400 text.primary
+
+== X2.4  It knows when not to  [monsoon]
+   While you record, share the screen or watch a film in full screen. Said once.
+   picture 412x180, the part that counts 52,14 340x114
+52,14 340x114 r14 surface.menu shadow @72,71
+66,26 26x26 app phone
+102,26 59x17 "Still open" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 267x32 "The screen is being recorded, so the desk did not lock." 12/16 400 text.secondary
+102,88 77x28 r6 surface.hover @141,102
+114,94 53x16 "Lock now" 12/16 400 text.primary
+
+== X2.5  The battery, not you  [monsoon]
+   The phone said its battery was at 4% before it went. That is not walking away.
+   picture 412x180, the part that counts 52,14 340x114
+52,14 340x114 r14 surface.menu shadow @72,71
+66,26 26x26 app phone
+102,26 162.5x17 "Tanzir’s phone has run out" 13/18 600 text.primary
+356.5,28 21.5x14 "now" 11/14 400 text.tertiary
+102,46 248.5x32 "The desk stays open. It locks by itself after 10 minutes, as always." 12/16 400 text.secondary
+102,88 77x28 r6 surface.hover @141,102
+114,94 53x16 "Lock now" 12/16 400 text.primary
+
+== X2.6  Locked by it  [monsoon]
+   Says why it is locked. It never opens by itself when you come back: that is X7.
+   picture 644x360, the part that counts 192,44 260x278
+247,37 149.5x83 "17:46" 64/70 600 #ffffff
+243,114 158x19 "Saturday 19 December" 15/20 500 #ffffff
+287.5,212 24x24 r12 #090e14 70% @300,224
+296.5,217 6.5x14 "T" 11/18 600 text.primary
+319.5,215 37x17 "Tanzir" 13/18 500 #ffffff
+192,246 260x40 r10 #090e14 82% @322,251
+206,258 2x16 accent.base
+209,257 69x17 "Passphrase" 13/18 400 #9aa8b6
+417,251 30x30 r7 line.hairline @443,266
+425,259 14x14 icon arrow-right text.primary
+203,294 238x28 r8 #090e14 82% @217,297
+215,301 14x14 icon device-mobile text.primary
+236,300 193x16 "Locked when your phone left, 17:46" 12/16 400 text.primary
