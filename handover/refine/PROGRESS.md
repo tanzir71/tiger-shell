@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**509 of 569 finished.** 38 to do, 22 built, not checked, 445 checked, 64 left out.
+**510 of 569 finished.** 38 to do, 21 built, not checked, 446 checked, 64 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-12 Put a copy back | 1 of 1 | - | - |
 | M12-13 Practice sites | 6 of 6 | - | - |
 | M12-14 The start menu, starting and leaving | 9 of 9 | - | - |
-| M12-15 Signing in and the lock screen | 9 of 10 | R17.15 | - |
+| M12-15 Signing in and the lock screen | 10 of 10 | - | - |
 | M12-16 The service and its notices | 0 of 1 | - | F48 |
 | M12-17 The website says what waits | 0 of 3 | - | F49, F50, F51 |
 | M12-18 Small screens, and the last look | 0 of 1 | - | R20.1 |
@@ -136,6 +136,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R17.12 Too many tries** (2026-12-21, codex): The 28-second fixture shows the timer and warning in place of the field. Live time and account differ. No account was locked out in the test.
 - **R17.13 More than one person** (2026-12-21, codex): The two sample accounts and Someone else line up above the field. Date and time are live, keyboard outside the comparison box.
 - **R17.14 Notices while locked** (2026-12-21, codex): Two local test notices in the native testing greeter gave the matching count and Watch total without any sender or message text. Account and clock vary. Layout chip outside the measured area.
+- **R17.15 Padma** (2026-12-21, codex): Padma in the native test locker has dark clock, date and name over the light wallpaper and a dark field. Time, name and software wallpaper resampling differ.
 - **R4.9 Safe to pull out** (2026-12-21, codex): The same final frame on black in Plymouth, including the tiger and both lines. The picture frames the full screen over wallpaper. Tiny type-edge differences in the guest.
 - **R17.5 Wrong passphrase** (2026-12-21, codex): The warning, field, cursor and tiger line up in QEMU with small font edge differences. Separate live-boot hook test verified the countdown and three-attempt limit.
 - **R17.16 Saving** (2026-12-21, codex): The tiger, title, black background and delayed wait detail match in QEMU with a synthetic Slate wait. Pango draws the letters a little differently.
@@ -166,4 +167,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R15.5 Connect your phone** (2026-12-21, codex): Three rows with mouse, folder and bell plus Bluetooth and Wi-Fi note match. Pair a phone opened the pairing window. KWin border and required dots differ.
 - **R15.6 Try the launcher** (2026-12-21, codex): Key caps, example, cursor, Finish and Try it match. Opened the launcher with the entire question and no command run. Foot dots as specified, frame shadow varies.
 - **R15.7 Started in Leave no trace** (2026-12-21, codex): Same private-session explanation and restart card, no setup action. Text edges and KWin surround vary, dots at the foot per brief.
-- **R15.8 Installed on a computer** (2026-12-21, codex): Compared the pictured upper part. Computer icon and usage in a single row, without the live bar. Installed example values, only glyph and native frame edges differ.
