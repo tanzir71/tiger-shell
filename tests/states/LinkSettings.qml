@@ -3,6 +3,9 @@ import "../../desk/ui" as Desk
 import "../../desk/ui/kit" as Kit
 Window {
     id: win
+    title: "Phone settings"
+    width: 808
+    height: 470
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
     property var info: ({})

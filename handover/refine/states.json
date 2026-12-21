@@ -14978,13 +14978,16 @@
    "title": "Phone settings",
    "sheet": "Phone switches: One switch for all of it",
    "note": "The button at the foot of the left column opens this, in place of the tabs. The first switch turns everything about phones off. The six switches on the left stay what one phone may do.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the four settings, grouped rows, sidebar, heading and dock button. Aurorae reduces the client by its frame and the kit supplies a gear.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T12:29Z",
+   "compared": "2026-12-21T12:25Z",
+   "points": [
+    24,
+    28
+   ],
+   "ours": "tests/parity/refine/R29/R29.1.jpg",
    "picture": "handover/design/refine/R29/R29.1.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15008,9 +15011,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:25Z",
+   "points": [
+    3,
+    18
+   ],
+   "ours": "tests/parity/refine/R29/R29.2.jpg",
    "picture": "handover/design/refine/R29/R29.2.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15034,9 +15040,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:25Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R29/R29.3.jpg",
    "picture": "handover/design/refine/R29/R29.3.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15060,9 +15069,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:25Z",
+   "points": [
+    15,
+    15
+   ],
+   "ours": "tests/parity/refine/R29/R29.4.jpg",
    "picture": "handover/design/refine/R29/R29.4.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15086,9 +15098,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:25Z",
+   "points": [
+    13,
+    13
+   ],
+   "ours": "tests/parity/refine/R29/R29.5.jpg",
    "picture": "handover/design/refine/R29/R29.5.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15112,9 +15127,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:25Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R29/R29.6.jpg",
    "picture": "handover/design/refine/R29/R29.6.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15138,9 +15156,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:28Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R29/R29.7.jpg",
    "picture": "handover/design/refine/R29/R29.7.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15164,9 +15185,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:25Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R29/R29.8.jpg",
    "picture": "handover/design/refine/R29/R29.8.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15190,9 +15214,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:25Z",
+   "points": [
+    3,
+    5
+   ],
+   "ours": "tests/parity/refine/R29/R29.9.jpg",
    "picture": "handover/design/refine/R29/R29.9.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15216,9 +15243,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:25Z",
+   "points": [
+    1,
+    4
+   ],
+   "ours": "tests/parity/refine/R29/R29.10.jpg",
    "picture": "handover/design/refine/R29/R29.10.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15242,9 +15272,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:25Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R29/R29.11.jpg",
    "picture": "handover/design/refine/R29/R29.11.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15268,9 +15301,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:28Z",
+   "points": [
+    9,
+    14
+   ],
+   "ours": "tests/parity/refine/R29/R29.12.jpg",
    "picture": "handover/design/refine/R29/R29.12.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15294,9 +15330,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:28Z",
+   "points": [
+    9,
+    15
+   ],
+   "ours": "tests/parity/refine/R29/R29.13.jpg",
    "picture": "handover/design/refine/R29/R29.13.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [
@@ -15320,9 +15359,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T12:25Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T12:28Z",
+   "points": [
+    12,
+    12
+   ],
+   "ours": "tests/parity/refine/R29/R29.14.jpg",
    "picture": "handover/design/refine/R29/R29.14.jpg",
    "numbers": "handover/design/refine/R29-phone-switches.txt",
    "size": [

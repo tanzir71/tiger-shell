@@ -10,7 +10,7 @@ for n in 4 5; do
     key Escape
     sleep .5
 done
-for n in 6 7; do
+for n in 7 6; do
     away
     python3 -Es -c "from tigershell.areas.phone import _dock_actions; _dock_actions(True, $n == 7)"
     kbuildsycoca6 --noincremental >/tmp/paired.log 2>&1
@@ -20,7 +20,7 @@ for n in 6 7; do
     DISPLAY=:99 xdotool click 3
     sleep 1
     grab "R29.$n"
-    key Escape
+    click 460 420
     away
     sleep 2
 done
