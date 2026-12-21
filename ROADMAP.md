@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 120 of 125 built
+## The desk: 121 of 125 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -164,7 +164,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-15 Before you leave | Built | Check what is still recording, copying or sending before you leave. You can wait for it to finish or stay at the desk. |
 | M10-16 Admin prompts that name their job | Paused | Nine installed actions checked with pkaction. Four simulated Watch checks shared one approval. Read-only KDE 6.7.4 previews showed its lock icon and failure banner with no Caps Lock warning. A signed-in logind session is needed for live verification including the half-hour approval check. |
 
-### M11 Refine the desk (16 of 17)
+### M11 Refine the desk (17 of 17)
 
 Shortcut presses keys again, and every part of the desk has its quiet states.
 
@@ -173,7 +173,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-01 Shortcut presses the keys | Built | Point below the dock or press Super and / to see shortcuts and use one in the app in front. |
 | M11-02 Shortcut's own window | Built | Make your own shortcut tiles, choose where the panel opens and try the lists for eight more apps. |
 | M11-03 The full sheet, with every command | Built | Shortcut finds 802 offline examples across 191 pages and recognizes all 94 Toolbox starters. |
-| M11-04 The launcher | Building now | Launcher and five prefix modes tested. The loop resolves all 60 configured intents and ten Bangla variants. F36 still lacks the specific hidden-page discovery retargeting. Operational scanner actions, direct clipboard send and earbud checks not claimed. |
+| M11-04 The launcher | Built | Find hidden pages opens an offline project review, with an editable example or a choice of local folder. |
 | M11-05 The window frame | Built | Window edges match the title bar in all four themes, and Close turns red under the pointer. |
 | M11-06 Files and Terminal | Built | Files opens with simpler Places, and Terminal marks finished tabs, shows errors and keeps recipe lines editable. |
 | M11-07 Other apps | Built | Firefox uses the desk title bar and tab colours. Firefox and Kate now share KDE’s file chooser. |
