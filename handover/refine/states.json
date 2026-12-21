@@ -8088,10 +8088,10 @@
    "title": "The keyboard did not change",
    "sheet": "Welcome: When a step cannot be done",
    "note": "Amber under the row it belongs to. Going on is still possible.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Bangla check, sign-in note, old layout and amber retry row match the example. Also tested a conflicting IBus setting, left intact and named. Native frame and footer dots per brief.",
    "by": "codex",
-   "at": "2026-12-21T01:45Z",
+   "at": "2026-12-21T01:46Z",
    "compared": "2026-12-21T01:45Z",
    "points": [
     6,
