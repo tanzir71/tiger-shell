@@ -11736,10 +11736,10 @@
    "title": "Installing",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "Watches the package, not the window. The line runs in Terminal.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The local TestDisk trial showed the install handoff. Its instruction to press Enter and the back action differ from the pictured progress and Show Terminal.",
    "by": "codex",
-   "at": "2026-12-20T15:45Z",
+   "at": "2026-12-21T03:40Z",
    "compared": "2026-12-20T15:46Z",
    "points": [
     1,
