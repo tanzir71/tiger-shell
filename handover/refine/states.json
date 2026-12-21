@@ -11623,10 +11623,10 @@
    "title": "Typing a name",
    "sheet": "Toolbox, the rest: Pages",
    "note": "The typed letters are in accent. The same box finds names, words and sentences.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Typing buster highlights the letters and selects Gobuster with its local index example. Four matching package names in the live data account for the extra row.",
    "by": "codex",
-   "at": "2026-12-21T13:51Z",
+   "at": "2026-12-21T13:56Z",
    "compared": "2026-12-21T13:56Z",
    "points": [
     7,
