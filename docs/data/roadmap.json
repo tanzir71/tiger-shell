@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T11:12Z",
+ "updated": "2026-12-21T11:13Z",
  "milestones": [
   {
    "id": "M0",
@@ -1666,6 +1666,20 @@
      "note": "Review pictures before sending them to your phone and save a covered copy with private details removed.",
      "started": "2026-12-21T10:37Z",
      "finished": "2026-12-21T10:53Z",
+     "by": "codex"
+    },
+    {
+     "id": "M13-05",
+     "title": "Run here and review the result",
+     "summary": "Run read-only recipes inside Toolbox and keep the results.",
+     "effort": "L",
+     "feature": [
+      "reports"
+     ],
+     "status": "doing",
+     "note": "",
+     "started": "2026-12-21T11:13Z",
+     "finished": "",
      "by": "codex"
     }
    ]

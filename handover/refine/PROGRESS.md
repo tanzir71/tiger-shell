@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**600 of 629 finished.** 29 to do, 0 built, not checked, 501 checked, 99 left out.
+**600 of 640 finished.** 29 to do, 11 built, not checked, 501 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -62,6 +62,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
 | M13-04 Cover before you share | 11 of 11 | - | - |
+| M13-05 Run here and review the result | 0 of 11 | X6.1-8, F71, F72, F73 | - |
 
 ## Left out, and why
 

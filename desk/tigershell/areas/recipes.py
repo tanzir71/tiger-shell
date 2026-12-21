@@ -3,7 +3,7 @@ import asyncio
 import shlex
 from uuid import uuid4
 
-from .. import connections as net, recipes, reports
+from .. import connections as net, notebook, recipe_run, recipe_worker, recipes, reports
 from ..cli import Request
 from ..controls import ControlError
 from ..portal import _call, require_unlocked
@@ -16,6 +16,7 @@ _identity = None
 _options = {}
 _selected = ""
 _device = ""
+_job = None
 _scope = {"token": "", "name": "", "interface": "", "mine": False}
 _dirty = asyncio.Event()
 
@@ -110,6 +111,8 @@ async def _refresh():
         _selected = ""
     identity = candidates[0] if len(candidates) == 1 else _options.get(_selected)
     if changed or identity != _identity:
+        if _job and _job.token:
+            await _forget()
         _device = ""
         _identity = identity
         _scope = {"token": uuid4().hex if identity else "", "mine": False,
@@ -140,7 +143,7 @@ def listing(cards, network, practice):
     return {"network": network, "groups": list(recipes.GROUPS), "practice": practice,
             "locked": [{k: c[k] for k in ("id", "title", "group", "asks", "order", "time", "mine_only")}
                        for key, c in cards.items() if key not in allowed],
-            "cards": [{**c, "next": [k for k in c["next"] if k in allowed]}
+            "cards": [{**c, "runHere": recipe_worker.accepts(c), "next": [k for k in c["next"] if k in allowed]}
                       for key, c in cards.items() if key in allowed]}
 
 
@@ -150,9 +153,13 @@ async def state():
         return await _snapshot()
 
 
-def _records():
+def _records(*, require_current=False):
     watch = _host.areas.modules.get("devices")
-    return watch.observations(_scope["token"]) if watch and marked() else []
+    if watch and marked():
+        return watch.observations(_scope["token"], require_current=require_current)
+    if require_current:
+        raise ControlError("Watch history is unavailable for this connection.")
+    return []
 
 
 def _sites():
@@ -172,10 +179,50 @@ def _evidence_args(words):
             "line": shlex.join(["desk", "report", *words])}
 
 
+async def _forget():
+    global _job
+    if _job:
+        job, _job = _job, None
+        await job.close()
+
+
+async def _result(action, args):
+    job = _job
+    if not job or job.id != args.get("job"):
+        raise ControlError("The result closed. Review the recipe again.")
+    if action == "stop":
+        await _forget()
+        return {"ok": True}
+    try:
+        await require_unlocked(_host.bus)
+        if job.token:
+            await _refresh()
+            if not marked() or job.token != _scope["token"]:
+                raise ControlError("The connection changed. Check permission again.")
+        if job.site and job.site not in _sites():
+            raise ControlError("Check permission for this site again.")
+        if action == "poll":
+            return job.snapshot(args.get("phase"))
+        if job.phase != "done":
+            raise ControlError("Run the recipe to completion first.")
+    except ControlError:
+        await _forget()
+        raise
+    if action == "copyResult":
+        result = await asyncio.to_thread(run, ["wl-copy"], stdin=job.output.encode(), forks=True)
+        if not result.ok:
+            raise ControlError("Could not copy the result. Check the clipboard.", 1)
+        return {"ok": True, "message": "Copied"}
+    from . import notes
+    return await notes.keep(notebook.Entry("Terminal", job.output, job.line, round(job.seconds), 0))
+
+
 async def act(action, args):
-    global _selected, _device
+    global _selected, _device, _job
     async with _lock:
-        if action in ("mark", "put", "copy", "select", "preview", "markSite", "choices", "evidence"):
+        if action in ("stop", "poll", "copyResult", "keep"):
+            return await _result(action, args)
+        if action in ("mark", "put", "copy", "select", "preview", "markSite", "choices", "evidence", "run"):
             await require_unlocked(_host.bus)
         await _refresh()
         if action == "markSite":
@@ -186,6 +233,8 @@ async def act(action, args):
                 await networks.mark_site(url, args["mine"])
             except (OSError, ValueError, TypeError) as error:
                 raise ControlError("Could not save this permission.") from error
+            if not args["mine"] and _job and _job.site == url:
+                await _forget()
             _host.Changed("recipes")
             return {"ok": True, "url": url, "sites": _sites()}
         if action == "choices":
@@ -207,6 +256,8 @@ async def act(action, args):
             if not _scope["token"] or args.get("token") != _scope["token"] or type(args.get("mine")) is not bool:
                 raise ControlError("The connection changed. Check its name before marking it.")
             _scope["mine"] = args["mine"]
+            if not _scope["mine"] and _job and _job.token:
+                await _forget()
             _device = ""
             _host.Changed("find")
             _host.Changed("recipes")
@@ -226,7 +277,7 @@ async def act(action, args):
                 _device = args["device"]
             _host.ShowWindow("recipe:" + key)
             return {"ok": True, "message": "Opened in Toolbox"}
-        if action not in ("preview", "put", "copy", "evidence"):
+        if action not in ("preview", "put", "copy", "evidence", "run"):
             raise ControlError("Choose a preview, Copy or Put in Terminal.")
         if card["mine_only"] and args.get("token") != _scope["token"]:
             raise ControlError("The connection changed. Review the network first.")
@@ -235,7 +286,7 @@ async def act(action, args):
             raise ControlError("Install the local practice service before using these cards.", 4)
         value = args.get("value", "")
         device = args.get("device", "")
-        rows = _records() if "network" in needs else []
+        rows = _records(require_current=action in ("run", "evidence")) if "network" in needs else []
         if "device" in needs and not any(row["mac"] == device for row in rows):
             raise ControlError("Choose a device from Watch on this connection.")
         site = recipes.origin(args.get("site")) if "site" in needs else ""
@@ -249,6 +300,11 @@ async def act(action, args):
             if not info["ok"]:
                 return info
             value = info["path"]
+            if action in ("preview", "run") and recipe_worker.accepts(card):
+                try:
+                    info["identity"] = await asyncio.to_thread(recipe_run.stamp, value)
+                except (OSError, ControlError):
+                    info["runReason"] = "Run here needs an ordinary local file or folder."
         line = recipes.prepare(card, value, _scope["interface"], _identity[6] if _identity else "",
                                network=_scope["token"], device=device, site=site,
                                router=_identity[8] if _identity and len(_identity) > 8 else "")
@@ -262,6 +318,17 @@ async def act(action, args):
                 raise ControlError("The connection changed. Review the network first.")
         if action == "evidence":
             return {"ok": True, "rows": rows}
+        if action == "run":
+            if not recipe_worker.accepts(card):
+                raise ControlError("This recipe needs Terminal.")
+            if info.get("runReason") or info.get("identity", "") != args.get("identity", ""):
+                raise ControlError("The file changed. Review the preview again.")
+            if card["mine_only"] and not marked():
+                raise ControlError("Check permission for this connection again.")
+            await _forget()
+            _job = recipe_run.Job(card, line, rows, token=_scope["token"] if card["mine_only"] else "",
+                                  site=site, path=info.get("path", ""), identity=info.get("identity", ""))
+            return _job.snapshot()
         if action == "copy":
             result = await asyncio.to_thread(run, ["wl-copy"], stdin=line.encode(), forks=True)
             if not result.ok:
@@ -272,8 +339,12 @@ async def act(action, args):
 
 async def watch():
     _dirty.set()
-    while True:
-        await _dirty.wait()
+    try:
+        while True:
+            await _dirty.wait()
+            async with _lock:
+                _dirty.clear()
+                await _refresh()
+    finally:
         async with _lock:
-            _dirty.clear()
-            await _refresh()
+            await _forget()

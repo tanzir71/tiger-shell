@@ -1,8 +1,8 @@
 id: what-is-listening
-title: What is listening?
+title: What is listening on this computer?
 group: This computer
 order: 1
-asks: See which local programs are waiting for connections. Addresses starting with 127 and the address ::1 are local to this computer.
+asks: Lists programs waiting for connections and the addresses they use.
 needs: {}
 command: ss -lntup
 parts:

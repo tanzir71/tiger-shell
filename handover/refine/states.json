@@ -16176,6 +16176,214 @@
     900,
     470
    ]
+  },
+  {
+   "id": "X6.1",
+   "item": "M13-05",
+   "title": "Run here",
+   "sheet": "Run here and review the result",
+   "note": "Only on recipes that change nothing and need no admin. Put in Terminal stays, for who wants to see it happen.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T11:29Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X6/X6.1.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    208
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    208
+   ]
+  },
+  {
+   "id": "X6.2",
+   "item": "M13-05",
+   "title": "Running",
+   "sheet": "Run here and review the result",
+   "note": "Lines appear as they come. Stop is always there. Nothing under it jumps.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T11:29Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X6/X6.2.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    310
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    310
+   ]
+  },
+  {
+   "id": "X6.3",
+   "item": "M13-05",
+   "title": "What it found",
+   "sheet": "Run here and review the result",
+   "note": "One sentence first, then the lines, in columns. The sentence is written by the recipe, not guessed.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T11:29Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X6/X6.3.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    362
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    362
+   ]
+  },
+  {
+   "id": "X6.4",
+   "item": "M13-05",
+   "title": "A long result",
+   "sheet": "Run here and review the result",
+   "note": "20 lines, then the rest on demand. The whole result is never thrown away while the window is open.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T11:29Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X6/X6.4.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    386
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    386
+   ]
+  },
+  {
+   "id": "X6.5",
+   "item": "M13-05",
+   "title": "It did not work",
+   "sheet": "Run here and review the result",
+   "note": "What happened in one sentence. The program’s own words are under it, small.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T11:29Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X6/X6.5.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    300
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    300
+   ]
+  },
+  {
+   "id": "X6.6",
+   "item": "M13-05",
+   "title": "It tried to write",
+   "sheet": "Run here and review the result",
+   "note": "Run here has no right to save or change files. If a line tries, it stops and says which one.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T11:29Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X6/X6.6.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    240
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    240
+   ]
+  },
+  {
+   "id": "X6.7",
+   "item": "M13-05",
+   "title": "Why there is no Run here",
+   "sheet": "Run here and review the result",
+   "note": "Said on every recipe that changes something or needs admin, so the missing button is no mystery.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T11:29Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X6/X6.7.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    240
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    240
+   ]
+  },
+  {
+   "id": "X6.8",
+   "item": "M13-05",
+   "title": "Padma",
+   "sheet": "Run here and review the result",
+   "note": "",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T11:29Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X6/X6.8.jpg",
+   "numbers": "handover/design/optional/X6-run-it-here.txt",
+   "size": [
+    644,
+    362
+   ],
+   "part": [
+    0,
+    0,
+    644,
+    362
+   ]
   }
  ],
  "checks": [
@@ -17144,6 +17352,48 @@
    "said": "Exercised Capture, a phone-requested screenshot, and a recording receiver for the final KDE Connect call. Open, Save and Cancel sent nothing. Send delivered the selected copy to the requested phone. Changed pictures, pairing and revoked permission were refused. Verified the notice and Keep in notes.",
    "by": "codex",
    "at": "2026-12-21T10:53Z"
+  },
+  {
+   "id": "F71",
+   "item": "M13-05",
+   "from": "X6",
+   "title": "Read-only execution",
+   "want": "Check the allowlist and run local commands and evidence reports",
+   "have": "Recipe previews and Terminal delivery",
+   "where": "Toolbox recipe cards",
+   "prove": "Check the allowlist and run local commands and evidence reports. Reject a changed preview, administrator tools, interactive prompts and file changes.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T11:29Z"
+  },
+  {
+   "id": "F72",
+   "item": "M13-05",
+   "from": "X6",
+   "title": "Live output and stop",
+   "want": "Test progressive output, stop, closing the window, time and output bounds, write denial and stale permission",
+   "have": "Recipe previews and Terminal delivery",
+   "where": "Toolbox recipe cards",
+   "prove": "Test progressive output, stop, closing the window, time and output bounds, write denial and stale permission.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T11:29Z"
+  },
+  {
+   "id": "F73",
+   "item": "M13-05",
+   "from": "X6",
+   "title": "Results and notes",
+   "want": "Check listener columns and long results",
+   "have": "Recipe previews and Terminal delivery",
+   "where": "Toolbox recipe cards",
+   "prove": "Check listener columns and long results. Copy the full result, keep it through Notes and run again with a fresh review.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T11:29Z"
   }
  ]
 }

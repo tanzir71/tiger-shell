@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQml as Qml
+import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Dialogs
 import QtQuick.Controls.Basic as C
@@ -23,6 +25,16 @@ Item {
     property string message: ""
     property string status: ""
     property string action: ""
+    property string identity: ""
+    property string runReason: ""
+    property var result: ({})
+    readonly property string phase: result.phase || ""
+    readonly property bool reviewing: !!phase
+    readonly property bool runnable: card?.runHere === true && !runReason
+    readonly property string terminalReason: runReason || (card?.admin ?
+        "This needs administrator access. Run it yourself in Terminal." :
+        card?.changes !== "Nothing" ? "This one changes something, so you run it yourself in Terminal." :
+        "This recipe needs your input in Terminal.")
     property int revision: 0
     property real bytes: -1
     readonly property string key: card?.id || ""
@@ -55,9 +67,10 @@ Item {
 
     function reset() {
         ++revision
+        release()
         delay.stop()
         restore.stop()
-        line = suggestion = message = status = ""
+        identity = runReason = line = suggestion = message = status = ""
         bytes = -1
     }
     function change(value) {
@@ -84,6 +97,8 @@ Item {
             if (ticket !== root.revision || !root.visible) return
             if (data.ok) {
                 root.line = data.line
+                root.identity = data.identity || ""
+                root.runReason = data.runReason || ""
                 root.bytes = data.size ?? -1
             } else {
                 root.message = data.message
@@ -92,9 +107,70 @@ Item {
         })
     }
     function parameters() {
-        return {id: key, token: network.token || "", value, site: selector.site, device: selector.device, line}
+        return {id: key, token: network.token || "", value, site: selector.site, device: selector.device, line, identity}
     }
-    function loadChoices() { if (source) selector.load() }
+    function release() {
+        poll.stop()
+        if (result.job) Kit.Theme.act("recipes", "stop", {job: result.job}, () => {})
+        result = {}
+    }
+    function review() {
+        details.contentY = 0
+        check()
+    }
+    function runAction(verb) {
+        const start = verb === "run"
+        if (start && (busy || !runnable || !ready)) return
+        if (start) {
+            ++revision
+            delay.stop()
+            restore.stop()
+            release()
+            status = message = ""
+            action = verb
+            details.contentY = 0
+        }
+        const ticket = revision
+        Kit.Theme.act("recipes", verb, start ? parameters() : {job: result.job, phase}, data => {
+            if (start) root.action = ""
+            if (ticket !== root.revision || !root.visible) {
+                if (start && data.job) Kit.Theme.act("recipes", "stop", {job: data.job}, () => {})
+                return
+            }
+            if (!data.ok) {
+                if (root.scoped && !root.local) {
+                    root.release()
+                    root.result = {phase: "error", summary: "Check the connection and your permission, then try again.",
+                                   lines: [data.message]}
+                    root.refresh()
+                    return
+                }
+                root.review()
+                root.status = "error"
+                root.message = data.message
+                root.refresh()
+                return
+            }
+            if (!data.unchanged) root.result = data
+            poll.restart()
+        })
+    }
+    function saveResult(verb) {
+        if (busy || phase !== "done") return
+        const ticket = revision
+        action = verb
+        Kit.Theme.act("recipes", verb, {job: result.job}, data => {
+            root.action = ""
+            if (ticket !== root.revision || !root.visible) return
+            root.message = data.message || (data.ok ? "Kept in notes" : "Could not keep this result.")
+            root.status = data.ok ? verb : "error"
+            restore.restart()
+        })
+    }
+    function loadChoices() {
+        if (reviewing) review()
+        if (source) Qt.callLater(selector.load)
+    }
     function act(verb, id) {
         const scope = verb === "mark" || verb === "select"
         if (busy || (!scope && !ready)) return
@@ -143,13 +219,21 @@ Item {
         if (visible) Qt.callLater(check)
         else reset()
     }
+    Qml.Connections {
+        target: root.Window.window
+        function onVisibleChanged() {
+            if (!root.Window.window.visible) root.reset()
+            else if (root.visible) Qt.callLater(root.check)
+        }
+    }
+    Timer { id: poll; interval: root.phase === "running" ? 250 : 10000; onTriggered: root.runAction("poll") }
     Timer { id: delay; interval: 230; onTriggered: root.check() }
     Timer { id: restore; interval: root.status === "put" ? 6000 : 1600; onTriggered: root.message = root.status = "" }
     FileDialog { id: picker; onAccepted: root.pick(selectedFile) }
     FolderDialog { id: folder; onAccepted: root.pick(selectedFolder) }
     DropArea {
         anchors.fill: parent
-        enabled: root.local
+        enabled: root.local && !root.reviewing
         onEntered: drag => { drag.accepted = drag.hasUrls && drag.urls.length === 1 }
         onDropped: drop => { if (drop.urls.length === 1) root.pick(drop.urls[0]) }
     }
@@ -200,7 +284,7 @@ Item {
                 Hint { text: root.summary; font.pixelSize: Kit.Theme.body }
             }
             Rectangle {
-                visible: root.scoped && !root.folded
+                visible: !root.reviewing && root.scoped && !root.folded
                 Layout.fillWidth: true
                 radius: 10
                 color: Kit.Theme.surfaceRaised
@@ -288,7 +372,8 @@ Item {
             RecipeScope {
                 id: selector
                 Layout.fillWidth: true
-                visible: !!root.source && !root.locked
+                reviewing: root.reviewing
+                visible: !reviewing && !!root.source && !root.locked
                 field: root.source
                 recipe: root.key
                 onChanged: { root.reset(); delay.restart() }
@@ -296,7 +381,7 @@ Item {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 6
-                visible: !!root.field && !selector.example && !(root.local && root.ready && root.tiny)
+                visible: !root.reviewing && !!root.field && !selector.example && !(root.local && root.ready && root.tiny)
                 Hint { color: Kit.Theme.textPrimary; font.weight: Font.Medium; text: root.card?.needs?.[root.field] || "" }
                 RowLayout {
                     Layout.fillWidth: true
@@ -352,7 +437,7 @@ Item {
                             readonly property bool file: root.local && root.ready && !selector.example &&
                                 (root.card?.command || "").split(" ")[index] === "{" + root.field + "}"
                             readonly property bool device: root.scoped && root.ready && modelData === root.network.interface
-                            readonly property bool interactive: file || (device && root.options.length > 1)
+                            readonly property bool interactive: !root.reviewing && (file || (device && root.options.length > 1))
                             enabled: interactive || token.implicitWidth > width
                             hoverEnabled: true
                             focusPolicy: interactive ? Qt.StrongFocus : Qt.NoFocus
@@ -399,6 +484,7 @@ Item {
                             }
                             Kit.Tip { text: part.modelData; visible: token.implicitWidth > part.width && (part.hovered || part.visualFocus) }
                             onClicked: {
+                                if (!interactive) return
                                 if (file) root.choose()
                                 else if (device) devices.popup(part, 0, height)
                             }
@@ -417,18 +503,29 @@ Item {
                     onChosen: id => root.act("select", id)
                 }
             }
+            RecipeResult {
+                Layout.fillWidth: true
+                visible: root.reviewing
+                result: root.result
+                listeners: root.key === "what-is-listening"
+            }
             Kit.Button {
-                visible: root.folded
+                visible: root.reviewing && root.phase !== "running" && (!!root.source || root.local)
+                text: "Review inputs"
+                onClicked: root.review()
+            }
+            Kit.Button {
+                visible: !root.reviewing && root.folded
                 text: "Review network permission"
                 onClicked: { root.showPermission = true; details.contentY = 0 }
             }
             Hint {
-                visible: root.description.length > root.summary.length
+                visible: !root.reviewing && root.description.length > root.summary.length
                 text: root.description.slice(root.summary.length).trim()
             }
             ColumnLayout {
                 Layout.fillWidth: true
-                visible: !root.locked
+                visible: !root.reviewing && !root.locked
                 spacing: 0
                 Repeater {
                     model: root.card?.parts || []
@@ -438,7 +535,7 @@ Item {
                         required property int index
                         Layout.fillWidth: true
                         spacing: 0
-                        Rectangle { Layout.fillWidth: true; height: 1; visible: explanation.index > 0; color: Kit.Theme.lineHairline }
+                        Rectangle { Layout.fillWidth: true; implicitHeight: 1; visible: explanation.index > 0; color: Kit.Theme.lineHairline }
                         RowLayout {
                             Layout.topMargin: 10
                             Layout.bottomMargin: 10
@@ -473,11 +570,11 @@ Item {
                 }
             }
             Hint {
-                visible: !root.locked && !!root.card?.undo
+                visible: !root.reviewing && !root.locked && !!root.card?.undo
                 text: (root.card?.changes === "Nothing" ? "" : (root.card?.changes || "") + ". ") + (root.card?.undo || "")
             }
             Flow {
-                visible: !!root.card?.next?.length
+                visible: !root.reviewing && !!root.card?.next?.length
                 Layout.fillWidth: true
                 Layout.preferredHeight: implicitHeight
                 spacing: 6
@@ -506,7 +603,8 @@ Item {
         id: foot
         anchors.bottom: parent.bottom
         width: parent.width
-        height: actions.implicitHeight + (root.tight ? 30 : 36)
+        height: actions.implicitHeight + (root.tight ? 30 : 36) +
+                (terminalHint.visible ? terminalHint.implicitHeight + 16 : 0)
         color: Kit.Theme.surfaceWindow
         Rectangle { width: parent.width; height: 1; color: Kit.Theme.lineHairline; visible: details.contentHeight > details.height && !root.tight }
         GridLayout {
@@ -518,26 +616,26 @@ Item {
             rowSpacing: 8
             columnSpacing: 12
             Flow {
-                visible: !root.status && !root.reason
+                visible: !root.reviewing && !root.status && !root.reason
                 Layout.fillWidth: true
                 Layout.minimumWidth: 0
                 Layout.preferredHeight: implicitHeight
                 spacing: 14
                 Fact {
                     readonly property bool readOnly: root.card?.changes === "Nothing"
-                    text: readOnly ? "Only looks" : "Makes changes"
-                    glyph: readOnly ? "shield-check" : "warning"
+                    text: readOnly ? "Only looks" : root.key === "strip-hidden-details" ? "Writes a new file" : "Makes changes"
+                    glyph: readOnly ? "shield-check" : "file-text"
                     ink: readOnly ? Kit.Theme.stateOk : Kit.Theme.stateWarn
                 }
                 Fact { text: root.card?.time || ""; glyph: "clock" }
                 Fact {
-                    visible: !!root.card?.admin || actions.width > Kit.Theme.grow(640)
-                    text: root.card?.admin ? "Asks for admin" : "No admin"
-                    glyph: "lock-simple"
+                    visible: !!root.card?.admin || (root.runnable && actions.width >= Kit.Theme.grow(578))
+                    text: root.card?.admin ? "Asks for admin" : "Nothing to undo"
+                    glyph: root.card?.admin ? "lock-simple" : "arrow-u-up-left"
                 }
             }
             RowLayout {
-                visible: !!root.status || !!root.reason
+                visible: !root.reviewing && (!!root.status || !!root.reason)
                 Layout.fillWidth: true
                 Layout.minimumWidth: 0
                 Kit.Icon {
@@ -555,25 +653,82 @@ Item {
                     HoverHandler { id: over }
                 }
             }
-            RowLayout {
+            Hint {
+                visible: root.reviewing
+                font.pixelSize: root.phase === "done" && !root.status ? Kit.Theme.grow(11) : Kit.Theme.label
+                color: root.status === "error" ? Kit.Theme.stateWarn : root.status ? Kit.Theme.stateOk : Kit.Theme.textTertiary
+                text: root.status ? root.message :
+                    root.phase === "running" ? "You can close this window. It stops." :
+                    root.phase === "denied" ? "Review the line before using Terminal." :
+                    root.phase === "done" ? root.result.when + ", in " + root.result.seconds + " s" : ""
+            }
+            GridLayout {
                 Layout.alignment: Qt.AlignRight
-                spacing: 6
+                columns: actions.width < Kit.Theme.grow(286) ? 2 : 3
+                columnSpacing: 6
                 Kit.Button {
+                    visible: !root.reviewing || root.phase === "denied"
                     enabled: root.ready && !root.busy
                     text: "Copy"
                     Accessible.description: root.reason
                     onClicked: root.act("copy")
                 }
                 Kit.Button {
+                    visible: !root.reviewing || root.phase === "denied"
                     enabled: root.ready && !root.busy
-                    kind: "primary"
+                    kind: root.runnable && !root.reviewing ? "quiet" : "primary"
                     working: root.action === "put"
                     verb: "Opening…"
                     text: root.status === "retry" ? "Try again" : "Put in Terminal"
                     Accessible.description: root.reason
                     onClicked: root.act("put")
                 }
+                Kit.Button {
+                    visible: !root.reviewing && root.runnable
+                    enabled: root.ready && !root.busy
+                    text: "Run here"
+                    kind: "primary"
+                    Accessible.description: root.reason
+                    onClicked: root.runAction("run")
+                }
+                Kit.Button {
+                    visible: root.phase === "running"
+                    text: "Stop"
+                    onClicked: root.review()
+                }
+                Kit.Button {
+                    visible: root.phase === "error" && root.scoped
+                    text: "Open Connections"
+                    onClicked: Kit.Theme.call("Toggle", ["connections"])
+                }
+                Kit.Button {
+                    visible: root.phase === "done"
+                    enabled: !root.busy
+                    text: "Copy result"
+                    onClicked: root.saveResult("copyResult")
+                }
+                Kit.Button {
+                    visible: root.phase === "done"
+                    enabled: !root.busy
+                    text: "Keep in notes"
+                    onClicked: root.saveResult("keep")
+                }
+                Kit.Button {
+                    visible: root.phase === "done" || root.phase === "error"
+                    enabled: !root.busy
+                    text: "Run again"
+                    onClicked: root.runAction("run")
+                }
             }
+        }
+        Hint {
+            id: terminalHint
+            x: root.gap
+            y: actions.y + actions.height + 16
+            width: actions.width
+            visible: !!root.card && !root.reviewing && !root.locked && !root.runnable
+            text: root.terminalReason
+            color: Kit.Theme.textTertiary
         }
     }
 }

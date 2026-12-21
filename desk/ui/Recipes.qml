@@ -280,7 +280,7 @@ Item {
     RecipeDetail {
         id: detail
         anchors.fill: parent
-        visible: !root.choosing && !!root.card
+        visible: root.active && !root.choosing && !!root.card
         compact: root.compact
         card: root.card
         network: root.network

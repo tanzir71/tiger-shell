@@ -92,7 +92,8 @@ def clients(rows, text):
             status = "Not seen in Watch"
         results[mac] = (status, name)
     unseen = sum(status == "Not seen in Watch" for status, _ in results.values())
-    yield f"{len(results)} devices in the router export. {unseen} missing from Watch."
+    noun = "device" if len(results) == 1 else "devices"
+    yield f"{len(results)} {noun} in the router export. {unseen} missing from Watch."
     for mac, (status, name) in sorted(results.items(), key=lambda r: r[1][0] == "In Watch"):
         yield f"{mac}  {status:<18}  {name}"
     if skipped:

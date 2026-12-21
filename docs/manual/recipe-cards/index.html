@@ -47,12 +47,17 @@
           <li>Choose <strong>Is this download genuine?</strong> under Files and evidence. You can also find the card by name in the launcher.</li>
           <li>Paste the full path to the file, starting with <code>/</code>. Leave out quotes. The card adds them where needed.</li>
           <li>Read the preview. <code>sha256sum</code> calculates a fingerprint, <code>--</code> ends the options, and the last part names your file.</li>
-          <li>Choose <strong>Put in Terminal</strong>. Check the line at the prompt. Press Enter in Terminal when you’re ready.</li>
+          <li>Choose <strong>Run here</strong> to see the fingerprint in the card. To run it yourself, choose <strong>Put in Terminal</strong>, check the line and press Enter.</li>
           <li>Compare every character of the fingerprint with the SHA-256 value from the publisher’s official site. A match tells you the contents agree. You still need to trust the publisher.</li>
         </ol>
+        <h2>Read a result in the card</h2>
+        <p><strong>Run here</strong> is available for read-only checks that need no prompts or administrator access. The card shows the latest lines as they arrive. Choose <strong>Stop</strong>, leave the card or close Toolbox to stop a running check.</p>
+        <p>Read the summary and scroll through the first 20 lines. Choose <strong>Show all</strong> for a longer result. <strong>Copy result</strong> copies the full output. <strong>Keep in notes</strong> saves it to the current sheet, with a link to the full text for long results. Review any private lines before saving.</p>
+        <p>Choose <strong>Run again</strong> to repeat a check. If you changed the file or connection, review the preview first. The desk discards the result when you leave the card.</p>
+        <p>Checks stop after 30 seconds or 256 KB of output. If Linux cannot enforce read-only access, the card explains why. Check the command and what it changes before using Terminal. The card’s limits apply only to <strong>Run here</strong>.</p>
         <h2>Read what changes</h2>
         <p>Some commands only show information. Others open a program where you make another choice. Before working on a drive, check the source and destination and keep a separate copy. A card that needs administrator permission says so.</p>
-        <p>Use <strong>Copy</strong> to keep the line on the clipboard. <strong>Try next</strong> opens a related card. If Terminal can’t find a program, <a href="../find-a-tool/">look it up in Toolbox</a> to see whether it’s installed.</p>
+        <p>Use <strong>Copy</strong> to keep the line on the clipboard. <strong>After this</strong> lists related cards. If Terminal can’t find a program, <a href="../find-a-tool/">look it up in Toolbox</a> to see whether it’s installed.</p>
         <h2>Show your network cards</h2>
         <p>Choose <strong>Network permission</strong>. Check the name of the connected network. Turn on “I own this network, or have written permission to test it.” only when that is true. The six network cards then appear in Toolbox and the launcher.</p>
         <p>The desk remembers your choice for this connection. Switching networks, changing Wi-Fi access points or restarting the desk clears it. If the desk can’t identify one active wired or Wi-Fi connection, it keeps the cards hidden.</p>

@@ -1,6 +1,6 @@
 # M13 Optional
 
-The owner selected X4, X5, X3 and X8 for defensive investigation. Build one at a time. Keep the original pictures for comparison and explain changes to the examples.
+The owner selected X4, X5, X3, X8 and X6 for defensive investigation. Build one at a time. Keep the original pictures for comparison and explain changes to the examples.
 
 ### M13-01 Offline learning paths
 
@@ -40,3 +40,11 @@ Pictures X8.1–8. Review likely private details and save a separate covered pic
 - F68. Read a real sample locally with Tesseract. Check addresses, mail, hardware addresses, machine names and long random strings. Mark unreadable regions and explain an empty result.
 - F69. Toggle suggestions, draw and remove a custom rectangle, and inspect exported pixels, size and metadata. Leave the source unchanged. Refuse stale or empty exports.
 - F70. Exercise the Capture notice and phone handoff with a test receiver. No original leaves before review. Check cancellation, changed pictures, the covered-copy notice and Keep in notes.
+
+### M13-05 Run here and review the result
+
+Pictures X6.1–8. Add Run here to non-interactive read-only cards with no administrator access. Keep Put in Terminal. Use the revised defensive Watch reports for the network examples. Show live lines, a Stop action, a summary specific to the recipe, the complete result and a way to keep it in Notes. Close cancels. Report changes in permissions, write attempts and tool errors. Files in desk/tigershell, Toolbox, the recipe manual and package dependencies.
+
+- F71. Check the allowlist and run local commands and evidence reports. Reject a changed preview, administrator tools, interactive prompts and file changes.
+- F72. Test progressive output, stop, closing the window, time and output bounds, write denial and stale permission.
+- F73. Check listener columns and long results. Copy the full result, keep it through Notes and run again with a fresh review.

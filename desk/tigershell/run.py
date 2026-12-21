@@ -94,6 +94,15 @@ async def session(args: Sequence[str]) -> asyncio.subprocess.Process:
                                                 stderr=asyncio.subprocess.DEVNULL, umask=0o077)
 
 
+async def isolated_worker(args: Sequence[str]) -> asyncio.subprocess.Process:
+    """Stream from a private worker with a clean environment and its own process group."""
+    return await asyncio.create_subprocess_exec(
+        *_argv(args), cwd="/", start_new_session=True, umask=0o077,
+        env={"PATH": "/usr/bin:/bin", "HOME": "/nonexistent", "LC_ALL": "C.UTF-8",
+             "SYSTEMD_PAGER": "cat", "SYSTEMD_COLORS": "0", "COLUMNS": "120"},
+        stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT)
+
+
 async def interactive(args: Sequence[str], *, started=None) -> Result:
     """Wait for a user-driven process, including a recording of arbitrary length."""
     argv = _argv(args)

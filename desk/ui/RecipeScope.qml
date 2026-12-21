@@ -14,6 +14,7 @@ ColumnLayout {
     property string errorText: ""
     property int revision: 0
     property bool saving: false
+    property bool reviewing: false
     readonly property string site: field === "site" ? address.text.trim() : ""
     readonly property bool example: !!site && !!practice[site]
     readonly property string reason: errorText || (field === "site" && !choices.includes(site)
@@ -58,7 +59,7 @@ ColumnLayout {
             root.changed()
         })
     }
-    onVisibleChanged: Qt.callLater(load)
+    onVisibleChanged: if (!reviewing && (!visible || !choices.length)) Qt.callLater(load)
     onRecipeChanged: Qt.callLater(load)
     onFieldChanged: Qt.callLater(load)
     Component.onCompleted: Qt.callLater(load)

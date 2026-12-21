@@ -51,6 +51,7 @@ if ! /usr/bin/python3 -c 'import sys; sys.exit(sys.version_info < (3, 13))'; the
 fi
 apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-tomlkit python3-watchdog python3-pyudev \
     file mawk zsh konsole dolphin wl-clipboard xdg-desktop-portal-kde qt6-xdgdesktopportal-platformtheme \
+    libseccomp2 libimage-exiftool-perl openssl \
     qt5-xdgdesktopportal-platformtheme libkf6config-bin systemsettings kdialog \
     appmenu-gtk3-module qml6-module-org-kde-plasma-workspace keepassxc fonts-noto-core kwin-style-aurorae \
     sddm libpam-kwallet5 ksshaskpass kwin-wayland qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtquick-templates \

@@ -276,6 +276,18 @@ Toolbox uses `choices` with field device or site, then passes the site or device
 
 `Act("recipes", "mark", {token, mine})` sets permission for the displayed connection. `open` takes `id` and emits `ShowWindow("recipe:ID")`, also used by the launcher action `card`. `preview` takes `id`, `value` and `token` and returns `line`. Local files also return the checked `path` and `size` in bytes. A missing path may return a `suggestion` for the person to accept. `copy` and `put` take the same fields and `line`, which must match the recalculated preview. Network commands and links to them are filtered before leaving the service.
 
+### Run here
+
+Each unlocked card includes `runHere`. This requires a matching id and command from `recipe_worker.COMMANDS`, no administrator access and no changes. A local preview also returns `identity` for eligible files or a `runReason` if the selection needs Terminal.
+
+Only the window host can call these recipe actions. `run` takes the preview inputs, line and identity. The service rechecks permission, recalculates the line and starts one private job. It returns `job`, `phase` and `lines`. A new run replaces the previous result. No result is published through State or Changed.
+
+- `poll` takes the job and optionally the last phase. Running jobs give the latest lines and elapsed seconds. Final phases `done`, `denied` and `error` give a summary, lines, completion time and duration. Repeating a final phase returns `unchanged`.
+- `stop` takes the job and clears it, including when leaving the card. A running job expires after five seconds without a poll. Results expire after a minute without a poll.
+- `copyResult` and `keep` take a completed job. They use the full text held by the service. Keep uses the usual Notes review and undo.
+
+The Linux worker uses an argument list or the local report reader. It requires Landlock ABI 3 and libseccomp, enforces no new privileges and stops after 30 seconds or 256 KiB. Terminal delivery stays separate.
+
 ## Learning path: `desk/registry/paths/*.yaml`
 
 In Web apps, steps 2–7 use local investigation samples. Their stable IDs retain existing progress. A file step adds `file`, `sha256` and a private `why` map for argument feedback. Its empty `check` list selects exact shell token comparison. `Act("learn", "put" | "restore", {id, line})` rechecks the line and fingerprint. Put builds a command from installed arguments and the private session copy. Restore replaces only that copy. No learner input is executed.

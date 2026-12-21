@@ -301,10 +301,13 @@ async def _sync():
         _host.Changed("devices")
 
 
-def observations(token):
+def observations(token, *, require_current=False):
     """Read already collected records. Never acquire the recipes lock from a recipe."""
     rows = []
-    if _valid(token):
+    current = _valid(token)
+    if require_current and not current:
+        raise ControlError("Watch history is unavailable for this connection.")
+    if current:
         now = time.monotonic()
         for mac, row in _rows().items():
             private = bool(int(mac[:2], 16) & 2)
