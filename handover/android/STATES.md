@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**15 of 22 finished.** 5 to do, 2 built, not checked, 15 checked, 0 left out.
+**16 of 22 finished.** 5 to do, 1 built, not checked, 16 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -11,7 +11,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | A7-03 What the phone must allow | 3 of 3 | - | - |
 | A7-04 Sending, speaking, and Padma | 3 of 3 | - | - |
 | A7-05 An app that installs | 0 of 1 | - | F53 |
-| A8-01 Shared folder from the desk | 3 of 5 | X10.5, FX10 | - |
+| A8-01 Shared folder from the desk | 4 of 5 | FX10 | - |
 | A8-02 Slow look at the desk | 0 of 4 | - | X11.1-3, FX11 |
 
 ## Checked last
@@ -19,6 +19,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X10.1 The desk’s shared folder** (2026-12-21, gemini): Matches X10.1 on Monsoon (6 of 6 colour points agree: Files header, Shared with this phone, download icons, Home lab folder row, Send something and bottom bar); Android status bar and gesture pill are allowed differences.
 - **X10.2 Getting one, and having it** (2026-12-21, gemini): Matches X10.2 on Monsoon (active 0.8 of 1.2 MB progress bar with Stop pill, rack.jpg Same fingerprint on both / On both, Home lab row and Send something); Android status bar, gesture pill and Stop text sampling are allowed differences.
 - **X10.3 The desk is away** (2026-12-21, gemini): Matches X10.3 on Monsoon (5 of 5 colour points agree: Away since 16:10, Shared with this phone at 16:10, Comes later queued row, Look again button); Android status bar and gesture pill are allowed differences.
+- **X10.5 Nothing shared yet** (2026-12-21, gemini): Matches X10.5 empty shared card on Monsoon (1 of 1 colour point agrees: r18 surface.raised card, Nothing is shared yet heading and right-click guidance); Android status bar overlay at 0,0 is allowed in standalone swatch capture.
 - **R21.11 Nothing heard** (2026-12-21, gemini): Matches R21.11 on Monsoon (3 of 3 colour points agree, Bangla transcript kept at top, warn note and orange hold-to-talk mic button); Android status bar and gesture pill are allowed differences.
 - **R21.12 Padma** (2026-12-21, gemini): Matches R21.12 on Padma light theme (crisp #ffffff/#f7f9f9/#0f6e86/#166e4c surfaces, progress bar, On both and Waiting for Wi-Fi); Android status bar and gesture pill are allowed differences.
 - **R21.1 Nothing found** (2026-12-21, gemini): Matches R21.1 on Monsoon (7 of 7 colour points agree); Android status bar and gesture nav inset shift bottom buttons up slightly, which is allowed.
