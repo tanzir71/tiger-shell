@@ -26,6 +26,12 @@ _CALLERS = {
 }
 
 
+def _caller(area, action):
+    if (area, action) == ("clips", "shelf"):
+        return ("org.kde.plasmashell",), "Use the Shelf in the bar."
+    return _CALLERS.get(area)
+
+
 def _error(error):
     return DBusError(f"{BUS}.Error.{_ERRORS.get(error.code, 'Failed')}", str(error))
 
@@ -54,7 +60,7 @@ class Desk(ServiceInterface):
         """dbus-fast exposes the unique sender here, before method dispatch."""
         if (message.message_type != MessageType.METHOD_CALL or message.path != OBJECT
                 or message.interface != INTERFACE or message.member != "Act"
-                or message.signature != "sss" or message.body[0] not in _CALLERS):
+                or message.signature != "sss" or not _caller(*message.body[:2])):
             return None
         task = self.loop.create_task(self._checked_act(message))
         self.pending.add(task)
@@ -62,7 +68,7 @@ class Desk(ServiceInterface):
         return True
 
     async def _checked_act(self, message):
-        names, refusal = _CALLERS[message.body[0]]
+        names, refusal = _caller(*message.body[:2])
         try:
             # Resolve each time. A process can give up a name and stay connected.
             for name in names:
@@ -256,8 +262,8 @@ class Desk(ServiceInterface):
 
     @method()
     async def Act(self, area: "s", action: "s", args: "s") -> "s":
-        if area in _CALLERS:  # Never fall through if a call missed the sender check.
-            raise _error(ControlError(_CALLERS[area][1], 1))
+        if rule := _caller(area, action):  # Never fall through if a call missed the sender check.
+            raise _error(ControlError(rule[1], 1))
         return await self._reply("Act", area, action, args)
 
     @method()

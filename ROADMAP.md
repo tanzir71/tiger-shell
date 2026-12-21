@@ -212,7 +212,7 @@ The less common moments, and the last look at all of them.
 | M12-16 The service and its notices | Built | Only the window host receives desk notices, and only it or Plasma can answer their buttons |
 | M12-17 The website says what waits | Built | See which features are still ideas, how Toolbox counts its tools and when the phone app can be installed |
 | M12-18 Small screens, and the last look | Built | Larger text leaves room for the main buttons and folds sidebars into Menu on small screens |
-| M12-19 The Shelf | Planned |  |
+| M12-19 The Shelf | Building now |  |
 
 ### Later, the desk
 

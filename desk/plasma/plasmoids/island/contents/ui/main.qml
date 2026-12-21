@@ -29,6 +29,10 @@ PlasmoidItem {
     Timer { id: resetCopy; interval: 1500; onTriggered: root.copied = "" }
     property string workspace: ""
     property var entries: []
+    property var shelf: []
+    property bool otherShelves: false
+    property bool preferShelf: false
+    readonly property bool hasShelf: shelf.length > 0 || otherShelves
     property var rows: []
     property string message: ""
     property string query: ""
@@ -117,6 +121,9 @@ PlasmoidItem {
             if (ticket !== root.revision) return
             root.offline = data.ok === false || !!data.offline
             root.entries = data.clips || []
+            root.shelf = data.shelf || []
+            root.otherShelves = !!data.otherShelves
+            if (!root.hasShelf) root.preferShelf = false
             const workspace = data.workspace || root.workspace || "Clipboard"
             const top = root.entries.find(c => c.index === 0 && c.here !== false)
             if (root.workspace !== workspace || data.message) root.copied = ""
@@ -223,7 +230,10 @@ PlasmoidItem {
             phone()
             refresh()
             Qt.callLater(root.focusList)
-        } else refresh()
+        } else {
+            preferShelf = false
+            refresh()
+        }
     }
     function changeWorkspace(action, key, name) {
         if (busy) return
@@ -283,6 +293,25 @@ PlasmoidItem {
         Layout.preferredHeight: desk.grow(24, 30)
         Accessible.name: root.workspace + (countLabel.visible ? ", " + countLabel.text : "")
         onClicked: if (!naming) root.expanded = !root.expanded
+        DropArea {
+            id: landing
+            anchors.fill: parent
+            keys: ["text/uri-list"]
+            onEntered: event => {
+                event.accepted = event.hasUrls && !!(event.supportedActions & Qt.CopyAction)
+            }
+            onDropped: event => {
+                if (!event.hasUrls || !(event.supportedActions & Qt.CopyAction)) return
+                const urls = Array.from(event.urls, url => url.toString())
+                event.accept(Qt.CopyAction)
+                desk.act("clips", "shelf", {action: "add", urls: urls}, result => {
+                    root.preferShelf = !!result.ok
+                    root.expanded = true
+                    root.feedback = result.ok ? "" : result.message
+                    root.refresh()
+                })
+            }
+        }
         Keys.onMenuPressed: places.openList()
         MouseArea {
             anchors.fill: parent
@@ -348,7 +377,8 @@ PlasmoidItem {
             height: desk.grow(24, 30)
             anchors.verticalCenter: parent.verticalCenter
             radius: height / 2
-            color: root.expanded || places.visible ? "#1d2126" : "#060708"
+            color: landing.containsDrag ? Qt.tint(root.black, Qt.alpha(desk.accent, .4))
+                                       : root.expanded || places.visible ? "#1d2126" : "#060708"
             Rectangle {
                 visible: island.activeFocus && !island.naming
                 x: 14
@@ -434,9 +464,15 @@ PlasmoidItem {
     fullRepresentation: Item {
         id: panel
         readonly property real scale: desk.scale
-        readonly property int shown: Math.min(root.rows.length, 6)
-        readonly property int popupWidth: desk.grow(480, Math.min(502, Screen.width - 64))
-        readonly property int popupHeight: Math.round(Math.max(actionsMenu.visible ? 218 : 158, 80 + shown * 46) * scale)
+        readonly property int clipWidth: desk.grow(480, Math.min(502, Screen.width - 64))
+        readonly property bool split: root.hasShelf && scale <= 1.25 && Screen.width >= clipWidth + 444
+        readonly property bool filesOnly: !split && root.hasShelf && root.preferShelf
+        onFilesOnlyChanged: if (!filesOnly && root.expanded) Qt.callLater(root.focusList)
+        readonly property int shown: Math.min(6, Math.max(filesOnly ? 0 : root.rows.length,
+                                                          files.visible ? Math.max(3, files.count) : 0))
+        readonly property int popupWidth: clipWidth + (split ? 380 : 0)
+        readonly property int popupHeight: Math.min(Screen.height - 92,
+            Math.round(Math.max(actionsMenu.visible ? 218 : 158, 80 + shown * 46) * scale))
         Layout.preferredWidth: popupWidth - padLeft - padRight
         Layout.preferredHeight: popupHeight - padTop - padBottom
         Layout.minimumWidth: Layout.preferredWidth
@@ -466,7 +502,8 @@ PlasmoidItem {
             target: root
             function onFocusList() {
                 panel.searching = false
-                list.forceActiveFocus()
+                if (panel.filesOnly) files.focusRows()
+                else list.forceActiveFocus()
             }
         }
         Rectangle {
@@ -483,9 +520,10 @@ PlasmoidItem {
         }
         RowLayout {
             id: header
+            visible: !panel.filesOnly
             x: 20 - panel.padLeft
             y: Math.round(13 * panel.scale) - panel.padTop
-            width: panel.popupWidth - 40
+            width: panel.clipWidth - 40
             height: Math.round(24 * panel.scale)
             spacing: 0
             Text {
@@ -535,6 +573,21 @@ PlasmoidItem {
                     }
                 }
             }
+            C.AbstractButton {
+                id: toShelf
+                visible: root.hasShelf && !panel.split && !panel.searching
+                text: "Shelf"
+                leftPadding: 8
+                rightPadding: 8
+                onClicked: { root.preferShelf = true; files.focusRows() }
+                contentItem: Text {
+                    text: toShelf.text
+                    color: root.ink
+                    font.family: "Geist"
+                    font.pixelSize: desk.grow(12)
+                    font.underline: toShelf.hovered || toShelf.visualFocus
+                }
+            }
             Tool {
                 text: "Search"
                 glyph: "magnifying-glass"
@@ -561,6 +614,7 @@ PlasmoidItem {
             }
         }
         Text {
+            visible: !panel.filesOnly
             x: header.x
             width: header.width
             y: panel.popupHeight - panel.padTop - Math.round(28 * panel.scale)
@@ -602,9 +656,10 @@ PlasmoidItem {
         }
         ListView {
             id: list
+            visible: !panel.filesOnly
             x: 10 - panel.padLeft
             y: Math.round(44 * panel.scale) - panel.padTop
-            width: panel.popupWidth - 20
+            width: panel.clipWidth - 20
             height: panel.popupHeight - panel.padTop - y - Math.round(36 * panel.scale)
             clip: true
             spacing: 2
@@ -614,6 +669,7 @@ PlasmoidItem {
             keyNavigationEnabled: false
             Accessible.name: "Copied on " + root.workspace
             Accessible.description: "Enter pastes. Delete removes. Type to search."
+            KeyNavigation.right: files.visible ? files : null
             Keys.onUpPressed: panel.move(-1)
             Keys.onDownPressed: panel.move(1)
             Keys.onDeletePressed: root.use("remove", panel.current)
@@ -729,8 +785,20 @@ PlasmoidItem {
                 }
             }
         }
+        Shelf {
+            id: files
+            host: root
+            bridge: desk
+            separate: panel.filesOnly
+            visible: root.hasShelf && (panel.split || panel.filesOnly)
+            x: (panel.split ? panel.clipWidth : 0) - panel.padLeft
+            y: -panel.padTop
+            width: panel.split ? 380 : panel.clipWidth
+            height: panel.popupHeight
+            onBack: { root.preferShelf = false; list.forceActiveFocus() }
+        }
         Column {
-            visible: !list.count
+            visible: list.visible && !list.count
             x: header.x
             width: header.width
             y: Math.round(65 * panel.scale) - panel.padTop

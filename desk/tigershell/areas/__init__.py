@@ -73,7 +73,8 @@ class Areas:
                 value = await value
             if action is not None and name not in ("find", "tools", "recipes", "phonefiles", "speech") and (name, action) not in {
                     ("look", "progress"), ("networks", "vpn"), ("panel", "indicators"), ("pairing", "check"), ("xray", "show"), ("cheats", "mine"), ("cheats", "lists"),
-                    ("cheats", "apps"), ("cheats", "press"), ("stick", "usage"), ("clips", "search")}:
+                    ("cheats", "apps"), ("cheats", "press"), ("stick", "usage"), ("clips", "search"),
+                    ("clips", "shelf")}:
                 self.host.Changed(name)
             return value
         except ControlError:

@@ -10,6 +10,19 @@ from . import paths
 from .controls import ControlError
 
 
+def program_name(name):
+    return Path(name).suffix.lower() in (".desktop", ".sh", ".appimage", ".exe", ".lnk", ".bat", ".cmd",
+                                         ".com", ".run", ".msi", ".jar", ".ps1", ".py", ".js", ".deb")
+
+
+def is_program(path):
+    if program_name(path.name) or path.lstat().st_mode & 0o111:
+        return True
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as stream:
+        return stream.read(4).startswith((b"#!", b"MZ", b"\x7fELF"))
+
+
 def download_folder():
     from PySide6.QtCore import QStandardPaths
 

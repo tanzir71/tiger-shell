@@ -15691,10 +15691,10 @@
    "have": "Not built: it was in the picture, not in the brief",
    "where": "island main.qml",
    "prove": "three files dropped, taken out in another workspace",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-21T04:00Z"
   }
  ]
 }

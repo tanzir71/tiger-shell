@@ -100,6 +100,12 @@ def test_only_current_owners_receive_or_answer_on_private_bus(monkeypatch):
             assert (await answer(other, third)).message_type == MessageType.ERROR
             assert received == [(ui, first)]
             assert desk.areas.call.await_count == 2
+            await plasma.request_name("org.kde.plasmashell")
+            assert (await answer(other, first, "clips", "shelf")).message_type == MessageType.ERROR
+            assert (await answer(plasma, first, "clips", "shelf")).message_type == MessageType.METHOD_RETURN
+            await plasma.release_name("org.kde.plasmashell")
+            assert (await answer(plasma, first, "clips", "shelf")).message_type == MessageType.ERROR
+            assert desk.areas.call.await_count == 3
         finally:
             await desk.close()
             for client in clients:

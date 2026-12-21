@@ -125,23 +125,10 @@ def _public(row, main):
         status = "copying"
     return {**{k: row[k] for k in ("id", "name", "size", "kind", "when", "source", "sha256")},
             "status": status, "amount": format_size(row["size"]), "other": other,
-            "program": row.get("program", _program_name(row["name"])), "scan": row.get("scan", ""),
+            "program": row.get("program", files.program_name(row["name"])), "scan": row.get("scan", ""),
             "detail": row.get("detail", ""), "checked": row.get("checked", ""), "missing": row.get("missing", 0),
             "origin": row.get("origin", ""),
             "stick": here, "phone": there, "confirmed": confirmed, "canRemove": confirmed and here}
-
-
-def _program_name(name):
-    return Path(name).suffix.lower() in (".desktop", ".sh", ".appimage", ".exe", ".lnk", ".bat", ".cmd",
-                                         ".com", ".run", ".msi", ".jar", ".ps1", ".py", ".js", ".deb")
-
-
-def _program(path):
-    if _program_name(path.name) or path.lstat().st_mode & 0o111:
-        return True
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-    with os.fdopen(fd, "rb") as stream:
-        return stream.read(4).startswith((b"#!", b"MZ", b"\x7fELF"))
 
 
 def _expire(now):
@@ -331,7 +318,7 @@ async def _action(row, action, main):
             raise ControlError("Leave this file closed.")
         if action == "strip":
             return await asyncio.to_thread(_strip, row, path)
-        if action == "open" and _program(path):
+        if action == "open" and files.is_program(path):
             raise ControlError("Read this program in Kate first. It cannot run from Arrivals.")
         command = ["kate", "--", str(path)] if action == "read" else _command("open", path)
         result = await asyncio.to_thread(launch, command)
@@ -452,7 +439,7 @@ async def _finished(path, peer, stamp, origin=""):
         kind = "screenshot" if origin == "Capture" and path.suffix == ".png" else files.kind(path.name)
         row = _add(path=str(path), stamp=stamp, name=path.name, kind=kind, origin=origin,
                    size=stamp[2], sha256=digest, source="phone" if peer else "stick", peer=peer,
-                   program=_program(path), **prior)
+                   program=files.is_program(path), **prior)
         if peer:
             with suppress(ControlError):
                 await _message(peer, "receipt", row)
