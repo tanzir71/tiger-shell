@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**418 of 569 finished.** 125 to do, 26 built, not checked, 367 checked, 51 left out.
+**419 of 569 finished.** 125 to do, 25 built, not checked, 368 checked, 51 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-03 Arrivals | 19 of 19 | - | - |
 | M12-04 The private start modes keep their word | 5 of 5 | - | - |
 | M12-05 Watch | 7 of 7 | - | - |
-| M12-06 Connections | 1 of 6 | R12.9-13 | - |
+| M12-06 Connections | 2 of 6 | R12.10-13 | - |
 | M12-07 Capture | 0 of 12 | - | R13.1-12 |
 | M12-08 Speaking | 0 of 13 | - | R13.13-24, F44 |
 | M12-09 Look and Loadouts | 0 of 13 | - | R14.1-13 |
@@ -115,6 +115,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 ## Checked last
 
 - **R12.8 Everything in place** (2026-12-21, codex): All four Wi-Fi and four Bluetooth rows, state lines, switches, Compare and shield align. All 16 colour points agree. Software text and lower rows differ by a pixel.
+- **R12.9 First time** (2026-12-21, codex): Same first-use count, three links, headings and footer. One pixel of row rounding. Clicked all three in Plasma with test providers and saw Wi-Fi, Pair a phone and Add with Bluetooth.
 - **R12.2 Nothing is new** (2026-12-21, codex): Shield, grouped list and last observation time agree. The total is four for four simulated entries. Text edges differ in software.
 - **R12.3 Connected, not marked as yours** (2026-12-21, codex): The connection question, ownership switch and written permission line agree. The sampled edge falls on the rounded switch.
 - **R12.4 No network** (2026-12-21, codex): Both the empty side list and the Open Connections action agree. Measured icon and button placement agree, with one pixel of text rounding.
@@ -153,4 +154,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R10.5 Looking** (2026-12-20, codex): Pair a phone, three numbered lines, looking status and editable desk name match. Native frame, live wallpaper and lighter software shadow.
 - **R10.6 Nothing after 30 seconds** (2026-12-20, codex): After the real 30 second timer, three questions, answers, Look again and Open the manual in the same places. Antialiasing and software shadow differ.
 - **R10.8 Bluetooth is off, or missing** (2026-12-20, codex): Turn on and the remaining Wi-Fi row match the off state. Also tested missing Bluetooth separately, which removes the group and shows the plain line per the brief. Names vary with discovery.
-- **R10.12 The phone said no, or did not answer** (2026-12-20, codex): Real timer and simulated expired request. Same no-answer row, icon, help and Ask again. Five colour samples agree. Live desk behind it.

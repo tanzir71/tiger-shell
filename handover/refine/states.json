@@ -6638,10 +6638,10 @@
    "title": "First time",
    "sheet": "Watch and Connections: Connections",
    "note": "Two short lists and a way to start each. No error words.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same first-use count, three links, headings and footer. One pixel of row rounding. Clicked all three in Plasma with test providers and saw Wi-Fi, Pair a phone and Add with Bluetooth.",
    "by": "codex",
-   "at": "2026-12-21T00:27Z",
+   "at": "2026-12-21T00:30Z",
    "compared": "2026-12-21T00:29Z",
    "points": [
     3,
