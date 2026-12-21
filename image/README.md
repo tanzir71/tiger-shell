@@ -9,7 +9,23 @@ Use a regular account on amd64 Linux with Docker, Git, Python 3.11 or later, `gp
 
 The boot menu uses the supplied Kalo wallpaper, tiger and Phosphor glyphs. Run `python image/boot_art.py` with Pillow and PySide6 to regenerate those PNGs after artwork changes. The builder converts Geist to GRUB fonts inside the container. Older BIOS computers use the same choices with one help line for the selected entry.
 
-## Release an approved build
+## Publish an unsigned preview with a GitHub backup
+
+The preview keeps the signed package repository, the pinned Kali snapshot and the version checks. It does not use a release signing key. Run the following commands from the checkout with Python 3.11 or later and GitHub CLI authenticated for this repository. On Linux use `python3` if needed.
+
+```
+python -I image/github_backup.py prepare
+python -I image/github_backup.py check
+python -I image/github_backup.py publish
+```
+
+Preparation keeps the original ISO and its three build records in `image/output/`. Allow space for a second ISO. The `github-VERSION` folder holds numbered parts of at most 1,000,000,000 bytes, checksums, a package list, release notes and self-contained Windows and Linux/macOS join scripts. Each script validates the parts and the final file. A checksum detects damaged files but cannot establish who made the build.
+
+Publishing creates a draft for the source commit. A retry resumes the matching draft and leaves existing assets untouched. An unexpected asset, digest, tag or build revision stops publication. Once GitHub reports matching sizes and SHA-256 digests for the complete set, the draft becomes a public unsigned prerelease. The website listing changes locally only after anonymous downloads verify. Review the listing and commit it separately. No ISO or numbered part belongs in Git.
+
+If a public download fails, run `python -I image/github_backup.py verify` to repeat verification. When you have chosen a permanent public host, upload the unchanged ISO there. Add `--mirror https://HOST/PATH/IMAGE.iso` to the verification command. The new address must return the complete ISO over HTTPS. The GitHub backup remains available.
+
+## Release a signed build with a web seed
 
 Publishing is the final M9 step. Keep the release key offline. The temporary package key cannot sign a release. Keep all remote settings in your local environment and rclone configuration.
 

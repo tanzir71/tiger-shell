@@ -139,7 +139,7 @@ Nothing was tested on the way here. All of it happens now.
 | M9-06 Memory and battery | Built | Measured the desk at rest: the service holds 43 MB and the window host 111 MB after every window has been opened, both inside their limits, and neither does anything while you are idle. A full day on a 4 GB laptop and the start-up time from USB sticks are measured on real hardware; tests/MEMORY.md says how. |
 | M9-07 Security review | Built | Security review done. Commands placed in Terminal can no longer hide what they do behind invisible direction marks, admin prompts always come from the real pkexec, and the desk notices when another program takes its name. Leave no trace no longer swaps onto the computer's disk. The phone's defaults, DVWA's network and the admin prompts are open as issues 32 to 36. |
 | M9-08 Three real computers | Paused | Needs hardware: the built ISO on a USB stick and three computers of different makes, one with Wi-Fi that Kali finds hard. Unblock: run the brief there (start, set up saving, work, Save and eject, start on the next; pull the stick out while working; Secure Boot on and off, then replace the manual's 'may need to be off' in make-the-stick with what was seen). Do issue 36's checks on the same stick: password-free root, ss -ltnup with everything on, swap, read-only probing, LVM and RAID. |
-| M9-09 The first build | Paused | Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor. |
+| M9-09 The first build | Building now | Preparing an unsigned preview with an intact ISO and a split GitHub backup. Tested both join scripts. Hardware checks remain open. The single-file host will be chosen later. |
 
 ### M10 Refine the Toolbox (15 of 16)
 
@@ -242,7 +242,7 @@ Offline investigations, local alarms, notes and screenshot privacy.
 - **X-ray inside every real menu** (L09). Today it opens beside the menu. Inside it means changing other people's apps.
 - **Browse the desk from the phone** (L10). Today files are sent. Looking through folders needs a secure file service on the desk.
 
-## Phone app: 27 of 28 built
+## Phone app: 29 of 30 built
 
 ### A1 Pairing (5 of 5)
 
@@ -321,8 +321,15 @@ The states the first pictures did not show, and a file that installs.
 | A7-04 Sending, speaking, and Padma | Built | File transfer states, Hold-to-talk nothing-heard recovery and Padma light theme match the reference screens |
 | A7-05 An app that installs | Paused | Waiting for the owner's key |
 
+### A8 Optional phone extras (2 of 2)
+
+The shared folder and slow look at the desk, chosen by the owner.
+
+| Item | State | Note |
+|---|---|---|
+| A8-01 Shared folder from the desk | Built | Added X10 shared folder browser over paired tiger-folder channel with SHA-256 verified copies, Stop, Bluetooth wait retry and offline Comes later |
+| A8-02 Slow look at the desk | Built | Added X11 foreground slow-look desk viewer over paired tiger-view channel with zoom overview, single-use clicks and immediate clear |
+
 ### Later, phone app
 
-- **See the desk on the phone** (P01). For emergencies with no monitor near. It depends on the desk doing its part first.
-- **Full screen and pinch to zoom the desk** (P02). Comes with seeing the desk.
 - **Unlock the desk from the phone** (P03). Needs a careful security design before any code.

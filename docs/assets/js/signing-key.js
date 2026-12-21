@@ -3,7 +3,10 @@ import {getData} from "./state.js";
 const target = document.getElementById("release-key");
 try {
   const release = await getData("release");
-  if (release.available && /^([0-9A-F]{40}|[0-9A-F]{64})$/.test(release.fingerprint)) {
+  if (release.available && release.signed === false) {
+    target.textContent = `Tiger Shell ${release.version} is an unsigned preview. If you downloaded the numbered parts, join them first. Compare the complete ISO with SHA256SUMS. A checksum alone cannot verify the publisher.`;
+    document.getElementById("signed-checks").hidden = true;
+  } else if (release.available && /^([0-9A-F]{40}|[0-9A-F]{64})$/.test(release.fingerprint)) {
     const key = document.createElement("a");
     key.className = "link";
     key.href = release.publicKey;

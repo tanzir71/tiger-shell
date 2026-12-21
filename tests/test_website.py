@@ -177,6 +177,30 @@ def test_tool_questions(browser, site):
     page.close()
 
 
+@pytest.mark.parametrize("mirror", ["", "https://example.org/system.iso"])
+def test_unsigned_iso(browser, site, mirror):
+    page = browser.new_page(viewport={"width": 320, "height": 720})
+    release = dict(data("release"), available=True, signed=False, parts=15,
+                   file="tiger-shell-0.1.0-amd64.iso", sha256="a" * 64, bytes=14_650_000_000,
+                   version="0.1.0", date="2026-12-20", url=mirror, size="14.65 GB",
+                   backup="https://example.org/backup", checksums="https://example.org/checksums",
+                   partChecksums="https://example.org/parts", notes="https://example.org/notes",
+                   packages="https://example.org/packages")
+    page.route("**/data/release.json?*", lambda route: route.fulfill(json=release))
+    page.goto(site + "download/", wait_until="networkidle")
+    assert "Unsigned preview" in page.locator("#lead").inner_text()
+    assert page.locator("#actions a").count() == (2 if mirror else 1)
+    assert page.locator("#image a").get_attribute("href") == (mirror or release["backup"])
+    assert page.locator("#checks a").all_text_contents() == ["ISO", "Parts"]
+    assert "15 numbered parts" in page.locator("#check-image").inner_text()
+    assert "gpg" not in page.locator("#check-image").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(site + "manual/security/#check-a-download", wait_until="networkidle")
+    assert "unsigned preview" in page.locator("#release-key").inner_text()
+    assert not page.locator("#signed-checks").is_visible()
+    page.close()
+
+
 @pytest.mark.parametrize("desktop,phone,signed", [
     (False, False, False), (True, False, True), (False, True, True), (True, True, True),
     (False, True, False), (True, True, None), (True, True, "false"),

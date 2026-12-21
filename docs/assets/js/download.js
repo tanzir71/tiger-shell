@@ -16,12 +16,32 @@ function desk(release) {
   $("h1").textContent = `Tiger Shell ${release.version}`;
   $("#lead").textContent = `Released ${release.date}. ${release.size}.`;
   $("#files").textContent = "Downloads";
-  $("#actions").replaceChildren(link("Download the image", release.url, "button main"),
-    link("Torrent", release.torrent, "button quiet"));
-  $("#image .file").replaceChildren(link("Download the image", release.url));
-  $("#checks .file").replaceChildren(link("Checksums", release.checksums), link("Signature", release.signature));
-  $("#release-details").replaceChildren(link("Signing key and fingerprint", "../manual/security/#check-a-download"),
-    link("Package list", release.packages), link("Release notes", release.notes));
+  const details = [link("Package list", release.packages), link("Release notes", release.notes)];
+  if (release.signed === false) {
+    const parts = `Get ${release.parts} parts on GitHub`;
+    $("#lead").textContent = `Unsigned preview · ${release.date} · ${release.size}. The checksum detects download errors. It cannot confirm who published the image.`;
+    const buttons = [link(parts, release.backup, release.url ? "button quiet" : "button main")];
+    if (release.url) buttons.unshift(link("Download the ISO", release.url, "button main"));
+    $("#actions").replaceChildren(...buttons);
+    $("#image .file").replaceChildren(link(release.url ? "Download the ISO" : "Get all parts", release.url || release.backup));
+    $("#checks h3").textContent = "SHA-256 checksums";
+    $("#checks p").textContent = "Use the checksums to check each part and the complete ISO.";
+    $("#checks .file").replaceChildren(link("ISO", release.checksums), link("Parts", release.partChecksums));
+    const heading = document.createElement("h3");
+    heading.textContent = "Join the parts and check the ISO";
+    const join = document.createElement("p");
+    join.textContent = `For the GitHub download, put all ${release.parts} numbered parts in one folder. Allow ${Math.ceil(2 * release.bytes / 1e9)} GB of free space. Use 7-Zip to extract part .001 or use the join script for your system from the release.`;
+    const check = document.createElement("p");
+    check.textContent = "Compare the SHA-256 of the complete ISO with the fingerprint above. Stop if they differ. Never write individual parts to the stick.";
+    $("#check-image").replaceChildren(heading, join, check, link("How to check a download", "../manual/security/#check-a-download"));
+  } else {
+    $("#actions").replaceChildren(link("Download the image", release.url, "button main"),
+      link("Torrent", release.torrent, "button quiet"));
+    $("#image .file").replaceChildren(link("Download the image", release.url));
+    $("#checks .file").replaceChildren(link("Checksums", release.checksums), link("Signature", release.signature));
+    details.unshift(link("Signing key and fingerprint", "../manual/security/#check-a-download"));
+  }
+  $("#release-details").replaceChildren(...details);
   $("#release-details").hidden = false;
   $("#write-image").textContent = release.file;
   const hash = $("#fingerprint code");

@@ -40,7 +40,7 @@
       <div>
         <p class="kicker">Download</p>
         <h1>The first build<br> isn't out yet</h1>
-        <p id="lead" class="muted">The desk is being built in the open. On the day it is ready, the file, its fingerprint and its signature will be on this page.</p>
+        <p id="lead" class="muted">The desk is being built in the open. Download links and checksums will appear here once the files are ready.</p>
       </div>
       <p class="buttons" id="actions">
         <a class="button main" href="../roadmap/">See the roadmap</a>
@@ -90,7 +90,7 @@
         <p>Most of that is waiting for the copy.</p>
       </div>
       <ol class="steps">
-        <li>
+        <li id="check-image">
           <h3>Check the file</h3>
           <p>Check the signing key on the <a class="link" href="../manual/security/">Security page</a>. The first command checks the signature. The second checks the image against the signed list.</p>
           <pre class="command"><span>gpg</span> --verify SHA256SUMS.sig SHA256SUMS

@@ -43,16 +43,18 @@
         <h1>Security</h1>
         <p class="lead">Check the release before you write a stick. If you find a problem that could put someone at risk, send it privately.</p>
         <h2>Check a download</h2>
-        <p id="release-key">The <a class="link" href="../../download/">download page</a> lists signed builds when they are available. Wait for the release key and its full fingerprint here before accepting a download.</p>
-        <p>Keep the image, SHA256SUMS and SHA256SUMS.sig together in one folder. Keep their original names.</p>
+        <p id="release-key">Check the <a class="link" href="../../download/">download page</a> for your version. An unsigned preview has only checksums. They help detect download errors but cannot verify the publisher.</p>
+        <div id="signed-checks">
+        <p>For a signed release, keep the image, SHA256SUMS and SHA256SUMS.sig together in one folder. Keep their original names.</p>
         <ol>
           <li>Import the project's public key into GnuPG. Confirm its full fingerprint through a trusted, independent source. A matching display name alone proves little.</li>
           <li>Open a terminal in the download folder. Check the signature on the list of fingerprints. Look for a good signature from the expected key.</li>
         </ol>
         <pre class="command"><span>gpg</span> --verify SHA256SUMS.sig SHA256SUMS</pre>
-        <p>On Linux, compare the image with the signed list. Look for the exact image name followed by <code>OK</code>.</p>
+        </div>
+        <p>On Linux, compare the complete image with SHA256SUMS. Look for the exact image name followed by <code>OK</code>.</p>
         <pre class="command"><span>sha256sum</span> -c SHA256SUMS</pre>
-        <p>On macOS use <code>shasum -a 256 -c SHA256SUMS</code>. On Windows, use PowerShell's <code>Get-FileHash</code> with the image filename. Compare the full SHA-256 result with the matching signed entry.</p>
+        <p>On macOS use <code>shasum -a 256 -c SHA256SUMS</code>. On Windows, use PowerShell's <code>Get-FileHash</code> with the image filename. Compare the full SHA-256 result with the matching entry in SHA256SUMS.</p>
         <aside class="note"><strong>Stop if a check fails</strong>Keep the stick unplugged. Check the release version, key and filenames before downloading again.</aside>
         <h2>Report a problem privately</h2>
         <p>Sign in to GitHub and <a class="link" href="https://github.com/tanzir71/tiger-shell/security/advisories/new">open a private vulnerability report</a>. Include the version, affected feature and what you observed. Explain who could be affected. Remove passwords, keys and identifying details from any evidence. Keep the discussion in the private report.</p>

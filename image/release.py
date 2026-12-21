@@ -140,7 +140,7 @@ def verify_public(url, size, digest):
     print(f"Verified {url}")
 
 
-def main(stage):
+def build_revision():
     check(re.fullmatch(r"\d+\.\d+\.\d+", VERSION) and PIN["architecture"] == "amd64", "Check image/pin.toml.")
     for path in (ISO, MANIFEST, ISO.with_suffix(".size"), ISO.with_suffix(".commit")):
         check(path.is_file() and not path.is_symlink(), f"Build the image first. Missing regular file: {path.name}")
@@ -149,6 +149,13 @@ def main(stage):
           command("git", "show", revision + ":image/pin.toml") == (HERE / "pin.toml").read_text().strip(),
           "Check the source commit and image pins.")
     versions(MANIFEST.read_text(), PIN["packages"] | PIN["local"])
+    size = ISO.stat().st_size
+    check(size > 0 and str(size) == ISO.with_suffix(".size").read_text().strip(), "The ISO size changed.")
+    return revision
+
+
+def main(stage):
+    revision = build_revision()
     url = public_image()
     size, digest, torrent = image_data(url)
     content = {SUMS: f"{digest}  {ISO.name}\n".encode(), TORRENT: torrent, NOTES: notes(revision, digest).encode()}
@@ -178,6 +185,10 @@ def main(stage):
     data = dict(schema=1, available=True, version=VERSION, date=release["publishedAt"][:10],
                 size=f"{size / 1e9:.2f} GB", bytes=size, file=ISO.name, url=url, sha256=digest,
                 fingerprint=fingerprint, **links)
+    write_listing(data)
+
+
+def write_listing(data):
     with NamedTemporaryFile("w", encoding="utf-8", dir=SITE, delete=False) as output:
         json.dump(data, output, indent=1)
         output.write("\n")

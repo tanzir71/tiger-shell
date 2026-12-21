@@ -442,6 +442,8 @@ The window and `desk stick restore FILE` invoke `restore FILE` locally under `io
 
 `image/build.sh` also writes `tiger-shell-VERSION-amd64.commit` with the source revision. `bash image/release.sh prepare`, `sign DIRECTORY` (offline), `publish` and `verify` use `image/output/release-VERSION/`. See `image/README.md` for the environment. GitHub tag `vVERSION` points to the image source revision. `docs/data/release.json` stays at schema 1. `file`, `bytes`, `publicKey`, `fingerprint` (full primary key), `packages` and `notes` accompany `version`, `date`, `size`, `url`, `torrent`, `sha256`, `checksums`, `signature` and `available`. Only verified public downloads set `available: true`.
 
+The unsigned preview path uses `python -I image/github_backup.py` with `prepare`, `check`, `publish` or `verify`. It preserves the full ISO, creates numbered backup files in `image/output/github-VERSION/` and sets `signed: false` for this desktop release. The website shows `backup` (GitHub URL), `parts` (count) and `partChecksums` in addition to the whole-image SHA-256. The signature, key and torrent fields are empty. `url` stays empty until an optional single-file mirror passes verification. Android follows its own release schedule.
+
 ## Cover before you share
 
 The Capture notice adds `cover` for still pictures and `keep` for pictures or recognized words. Phone file sends can return `{ok:true, review:true, message}` to indicate a pending review. A phone screenshot request requires approval before capture, followed by review and a separate send action. A queued transfer handed to the reviewer uses status `review`.

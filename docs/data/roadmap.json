@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T14:16Z",
+ "updated": "2026-12-21T14:44Z",
  "milestones": [
   {
    "id": "M0",
@@ -940,11 +940,11 @@
      "summary": "Publish the image, the fingerprint and the notes.",
      "effort": "S",
      "feature": [],
-     "status": "blocked",
-     "note": "Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor.",
-     "started": "",
+     "status": "doing",
+     "note": "Preparing an unsigned preview with an intact ISO and a split GitHub backup. Tested both join scripts. Hardware checks remain open. The single-file host will be chosen later.",
+     "started": "2026-12-21T14:42Z",
      "finished": "",
-     "by": ""
+     "by": "codex"
     }
    ]
   },
@@ -1797,6 +1797,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-21T14:44Z",
+   "id": "M9-09",
+   "state": "doing",
+   "text": "Preparing an unsigned preview with an intact ISO and a split GitHub backup. Tested both join scripts. Hardware checks remain open. The single-file host will be chosen later.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-21T14:16Z",
    "id": "M11-04",
    "state": "done",
@@ -2347,13 +2354,6 @@
    "id": "M9-09",
    "state": "blocked",
    "text": "Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor.",
-   "by": ""
-  },
-  {
-   "at": "2026-12-19T23:51Z",
-   "id": "M9-08",
-   "state": "blocked",
-   "text": "Needs hardware: the built ISO on a USB stick and three computers of different makes, one with Wi-Fi that Kali finds hard. Unblock: run the brief there (start, set up saving, work, Save and eject, start on the next; pull the stick out while working; Secure Boot on and off, then replace the manual's 'may need to be off' in make-the-stick with what was seen). Do issue 36's checks on the same stick: password-free root, ss -ltnup with everything on, swap, read-only probing, LVM and RAID.",
    "by": ""
   }
  ]
