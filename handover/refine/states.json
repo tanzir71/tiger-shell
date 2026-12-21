@@ -15239,10 +15239,10 @@
    "title": "Speaking",
    "sheet": "Phone switches: What goes away while it is off",
    "note": "The phone is not in the list of microphones.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The live input picker shows only the laptop and headset. Plasma draws the actual recording timer.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
+   "at": "2026-12-21T12:29Z",
    "compared": "2026-12-21T12:25Z",
    "points": [
     1,
