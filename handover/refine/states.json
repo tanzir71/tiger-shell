@@ -15297,10 +15297,10 @@
    "title": "A file is still moving",
    "sheet": "Phone switches: Turning it off at a bad moment",
    "note": "Under the switch. It waits by itself if nothing is pressed.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the moving filename, progress, pending shutdown and Turn off now button. The network name is optional when the panel is unavailable.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
+   "at": "2026-12-21T12:29Z",
    "compared": "2026-12-21T12:28Z",
    "points": [
     9,
