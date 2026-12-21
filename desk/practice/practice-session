@@ -8,7 +8,7 @@ case $1 in
     *) exit 2 ;;
 esac
 # systemd passes the desk's pipe directly to the unprivileged process. Even if
-# the desktop crashes, EOF ends this unit and BindsTo stops all three dependents.
+# the desktop crashes, EOF ends this unit and BindsTo stops the dependent units.
 exec /usr/bin/systemd-run --quiet --collect --pipe --wait --service-type=exec \
     --unit="tiger-practice-hold-$port.service" \
     --property="Wants=tiger-practice@$port.socket" \

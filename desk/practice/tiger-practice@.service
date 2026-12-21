@@ -7,6 +7,9 @@ JoinsNamespaceOf=tiger-site-%i.service
 [Service]
 ExecStart=/usr/lib/systemd/systemd-socket-proxyd 127.0.0.1:%i
 PrivateNetwork=yes
+ProtectHome=yes
+PrivateTmp=yes
+ExecCondition=!/usr/bin/test ! /proc/self/ns/net -ef /proc/1/ns/net
 DynamicUser=yes
 NoNewPrivileges=yes
 RestrictAddressFamilies=AF_INET AF_UNIX

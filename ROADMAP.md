@@ -206,7 +206,7 @@ The less common moments, and the last look at all of them.
 | M12-10 Welcome | Built | Try a Bangla keyboard, see themes change and check where your files will stay in the five steps of Welcome. |
 | M12-11 The stick | Built | See which folders use the most space, check a passphrase as you type and make a bootable copy on another stick. |
 | M12-12 Put a copy back | Built | Put an encrypted backup on a fresh stick and check every byte before restarting into My desk. |
-| M12-13 Practice sites | Planned |  |
+| M12-13 Practice sites | Building now |  |
 | M12-14 The start menu, starting and leaving | Planned |  |
 | M12-15 Signing in and the lock screen | Planned |  |
 | M12-16 The service and its notices | Planned |  |

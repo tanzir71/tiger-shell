@@ -2,7 +2,8 @@
 import asyncio
 from http.client import HTTPConnection, HTTPException
 from pathlib import Path
-from time import monotonic
+import re
+from time import monotonic, strftime
 
 from .. import paths
 from ..controls import ControlError
@@ -18,6 +19,11 @@ _host = None
 _sessions = {}
 _ready = set()
 _busy = set()
+_starting = {}
+_phase = {}
+_since = {}
+_errors = {}
+_conflicts = {}
 _closing = False
 _tasks = set()
 
@@ -38,7 +44,9 @@ def _url(key):
 
 def state():
     return {"sites": [{"id": key, "name": info[0], "url": _url(key), "installed": _installed(key),
-                       "ready": key in _ready, "busy": key in _busy}
+                       "ready": key in _ready, "busy": key in _busy, "since": _since.get(key, ""),
+                       "phase": _phase.get(key, ""), "error": _errors.get(key, ""),
+                       "owner": _conflicts.get(key, "")}
                       for key, info in _SITES.items()]}
 
 
@@ -56,10 +64,26 @@ def _listening(port):
     return True
 
 
+def _owner(port):
+    # Limit this to the occupied practice port and the process name visible to this login.
+    info = run(["ss", "-H", "-ltnp", "sport", "=", f":{port}"], timeout=3)
+    name = re.search(r'users:\(\("([^"\n]{1,64})"', info.output)
+    if name:
+        return f"{name[1]} is using port {port}. Close it only if you recognise it."
+    return f"Plasma cannot see the program’s name. Ask the administrator about port {port}."
+
+
 def _isolated(port):
-    for name in (f"tiger-site-{port}.service", f"tiger-practice@{port}.service"):
-        result = run(["systemctl", "show", "--value", "--property=PrivateNetwork", name], timeout=3)
-        if not result.ok or result.output != "yes":
+    site = f"tiger-site-{port}.service"
+    services = [site, f"tiger-practice@{port}.service"]
+    if port == 42001:
+        services.append("tiger-practice-php.service")
+    for name in services:
+        result = run(["systemctl", "show", "--property=PrivateNetwork,PrivateTmp,ProtectHome,JoinsNamespaceOf", name],
+                     timeout=3)
+        options = dict(row.split("=", 1) for row in result.output.splitlines() if "=" in row)
+        if (not result.ok or any(options.get(key) != "yes" for key in ("PrivateNetwork", "PrivateTmp", "ProtectHome"))
+                or name != site and site not in options.get("JoinsNamespaceOf", "").split()):
             raise ControlError("The private network is unavailable. Check the practice units.", 4)
     result = run(["systemctl", "show", "--value", "--property=Listen", f"tiger-practice@{port}.socket"],
                  timeout=3)
@@ -73,9 +97,11 @@ def _answers(key):
         return False
     # A different program taking the port after the initial check cannot
     # masquerade as a successfully activated practice socket.
-    result = run(["systemctl", "is-active", f"tiger-practice@{port}.socket", f"tiger-site-{port}.service"],
-                 timeout=3)
-    if result.output.splitlines() != ["active", "active"]:
+    services = [f"tiger-practice@{port}.socket", f"tiger-site-{port}.service"]
+    if key == "dvwa":
+        services.append("tiger-practice-php.service")
+    result = run(["systemctl", "is-active", *services], timeout=3)
+    if not result.ok or result.output.splitlines() != ["active"] * len(services):
         return False
     connection = HTTPConnection("127.0.0.1", port, timeout=1)
     try:
@@ -91,6 +117,7 @@ def _answers(key):
 
 async def _release(key):
     _ready.discard(key)
+    _since.pop(key, None)
     process = _sessions.pop(key, None)
     if not process:
         return
@@ -112,6 +139,7 @@ async def _monitor(key, process):
     if _sessions.get(key) is process:
         _sessions.pop(key)
         _ready.discard(key)
+        _since.pop(key, None)
         _host.Changed("practice")
 
 
@@ -121,10 +149,19 @@ async def _start(key):
     port = _SITES[key][1]
     await asyncio.to_thread(_isolated, port)
     if await asyncio.to_thread(_listening, port):
-        raise ControlError(f"Port {port} is in use. Close the other site first.", 1)
+        _conflicts[key] = await asyncio.to_thread(_owner, port)
+        raise ControlError(f"Another program is using its port, {port}.", 1)
     if _closing:
         raise ControlError("The desk is closing.", 1)
-    process = await session(["/usr/bin/pkexec", "--disable-internal-agent", str(_HELPER), key])
+    _phase[key] = "approval"
+    _host.Changed("practice")
+    # If Stop arrives during spawn, still acquire the pipe so _release can close it.
+    spawning = asyncio.create_task(session(["/usr/bin/pkexec", "--disable-internal-agent", str(_HELPER), key]))
+    try:
+        process = await asyncio.shield(spawning)
+    except asyncio.CancelledError:
+        _sessions[key] = await spawning
+        raise
     _sessions[key] = process
     # Only a successful new unit can echo this desk's input back to it.
     process.stdin.write(b"ready\n")
@@ -134,12 +171,15 @@ async def _start(key):
         if code in (126, 127):
             raise ControlError("Administrator approval was cancelled or refused.", 3)
         raise ControlError("Could not start the private site. Check the installed practice units.", 4)
-    deadline = monotonic() + 60
+    _phase[key] = "starting"
+    _host.Changed("practice")
+    deadline = monotonic() + 20
     while process.returncode is None and monotonic() < deadline and not _closing:
         if await asyncio.to_thread(_answers, key):
             if process.returncode is not None or _closing:
                 break
             _ready.add(key)
+            _since[key] = strftime("%H:%M")
             task = asyncio.create_task(_monitor(key, process))
             _tasks.add(task)
             task.add_done_callback(_tasks.discard)
@@ -152,9 +192,19 @@ async def act(action, args):
     key = args.get("site", "dvwa")
     if not isinstance(key, str) or key not in _SITES or action not in ("start", "open", "stop"):
         raise ControlError("Choose DVWA or Juice Shop and a practice action.")
+    if action == "stop" and key in _starting and _phase.get(key) in ("approval", "starting"):
+        if _starting[key].done():
+            raise ControlError("The start finished. Choose Stop again.", 1)
+        _phase[key] = "stopping"
+        _starting[key].cancel()
+        _host.Changed("practice")
+        return {"ok": True, "message": "Stopping…"}
     if key in _busy or _closing:
         raise ControlError("Wait for the current change to finish.", 1)
     _busy.add(key)
+    _errors.pop(key, None)
+    _conflicts.pop(key, None)
+    _phase[key] = "stopping" if action == "stop" else "checking"
     _host.Changed("practice")
     try:
         if action == "stop":
@@ -165,7 +215,16 @@ async def act(action, args):
             raise ControlError("Start this site in Toolbox first.", 1)
         try:
             if key not in _ready:
-                await _start(key)
+                task = _starting[key] = asyncio.create_task(_start(key))
+                try:
+                    await task
+                except asyncio.CancelledError:
+                    if _phase.get(key) != "stopping":
+                        raise
+                    await _release(key)
+                    return {"ok": True, "message": "Stopped"}
+                finally:
+                    _starting.pop(key, None)
             elif not await asyncio.to_thread(_answers, key):
                 raise ControlError("The private site stopped answering. Start it again.", 1)
             await require_unlocked(_host.bus)
@@ -179,8 +238,13 @@ async def act(action, args):
             await _release(key)
             raise
     except (TimeoutError, OSError) as error:
-        raise ControlError("Check administrator approval and the local practice services.", 1) from error
+        _errors[key] = "Check administrator approval and the local practice services."
+        raise ControlError(_errors[key], 1) from error
+    except ControlError as error:
+        _errors[key] = str(error)
+        raise
     finally:
+        _phase.pop(key, None)
         _busy.discard(key)
         _host.Changed("practice")
 
@@ -191,6 +255,8 @@ async def watch():
         await asyncio.Future()
     finally:
         _closing = True
+        for task in list(_starting.values()):
+            task.cancel()
         await asyncio.gather(*(_release(key) for key in list(_sessions)), return_exceptions=True)
         for task in list(_tasks):
             task.cancel()

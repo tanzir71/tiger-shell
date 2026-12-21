@@ -16,6 +16,7 @@ RowLayout {
     property string adapter: ""
     property string vpn: ""
     property string phone: ""
+    property string practice: ""
     readonly property bool recording: elapsed >= 0
     readonly property bool quiet: Notices.Server.inhibited || quietSettings.notificationsInhibitedUntil > Date.now()
     Notices.Settings { id: quietSettings }
@@ -23,6 +24,9 @@ RowLayout {
     spacing: 0
 
     function refresh(area) {
+        if (area === "practice") bridge.state("practice", d => {
+            strip.practice = (d.sites || []).filter(site => site.ready).map(site => site.name).join(", ")
+        })
         if (area === "panel" || area === "controls") adapterUpdate.restart()
         if (area === "networks") bridge.state("networks", d => {
             strip.vpn = (d.vpns || []).filter(v => v.active).map(v => v.name).join(", ")
@@ -41,6 +45,7 @@ RowLayout {
         })
     }
     Component.onCompleted: {
+        refresh("practice")
         refresh("stick")
         refresh("speech")
         refresh("capture")
@@ -109,6 +114,14 @@ RowLayout {
         ink: desk.accent
         hint: strip.phone
         onClicked: desk.call("Toggle", ["phone"], () => {})
+    }
+    BarIcon {
+        desk: strip.bridge
+        visible: !!strip.practice
+        glyph: "flask"
+        ink: desk.secondary
+        hint: "Practice sites running · " + strip.practice
+        onClicked: desk.call("Toggle", ["toolbox.practice"], () => {})
     }
     BarIcon {
         id: stick

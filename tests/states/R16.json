@@ -288,5 +288,251 @@
     },
     "open": "stick.page = \"targets\"; stick.items = [{name:\"Backup drive\",folder:\"file:///run/media/backup\",amount:\"412 GB free\",size:412000000000,path:\"/dev/sdd\"},{name:\"Kingston, 32 GB\",size:32000000000,path:\"/dev/sdc\"},{name:\"SanDisk Ultra\",size:64000000000,path:\"/dev/sdb\"}]",
     "wait": 0.4
+  },
+  "R16.13": {
+    "window": "toolbox",
+    "reset": "toolbox.practiceOpen = false",
+    "open": "toolbox.practiceOpen = true",
+    "size": [
+      1188,
+      694
+    ],
+    "detailBox": [
+      272,
+      80,
+      644,
+      229
+    ],
+    "answers": {
+      "State practice": {
+        "sites": [
+          {
+            "id": "dvwa",
+            "name": "DVWA",
+            "url": "http://127.0.0.1:42001/login.php",
+            "installed": true,
+            "ready": false,
+            "busy": false,
+            "phase": "",
+            "since": "",
+            "owner": "",
+            "error": ""
+          },
+          {
+            "id": "juice-shop",
+            "name": "Juice Shop",
+            "url": "http://127.0.0.1:42000/",
+            "installed": true,
+            "ready": false,
+            "busy": false,
+            "phase": "",
+            "since": "",
+            "owner": "",
+            "error": ""
+          }
+        ]
+      },
+      "State tools": {
+        "from": "desk"
+      },
+      "State learn": {}
+    }
+  },
+  "R16.14": {
+    "window": "toolbox",
+    "reset": "toolbox.practiceOpen = false",
+    "open": "toolbox.practiceOpen = true",
+    "size": [
+      1188,
+      694
+    ],
+    "detailBox": [
+      272,
+      80,
+      644,
+      229
+    ],
+    "answers": {
+      "State practice": {
+        "sites": [
+          {
+            "id": "dvwa",
+            "name": "DVWA",
+            "url": "http://127.0.0.1:42001/login.php",
+            "installed": true,
+            "ready": false,
+            "busy": true,
+            "phase": "approval",
+            "since": "",
+            "owner": "",
+            "error": ""
+          },
+          {
+            "id": "juice-shop",
+            "name": "Juice Shop",
+            "url": "http://127.0.0.1:42000/",
+            "installed": true,
+            "ready": false,
+            "busy": false,
+            "phase": "",
+            "since": "",
+            "owner": "",
+            "error": ""
+          }
+        ]
+      },
+      "State tools": {
+        "from": "desk"
+      },
+      "State learn": {}
+    }
+  },
+  "R16.15": {
+    "window": "toolbox",
+    "reset": "toolbox.practiceOpen = false",
+    "open": "toolbox.practiceOpen = true",
+    "size": [
+      1188,
+      694
+    ],
+    "detailBox": [
+      272,
+      80,
+      644,
+      214
+    ],
+    "answers": {
+      "State practice": {
+        "sites": [
+          {
+            "id": "dvwa",
+            "name": "DVWA",
+            "url": "http://127.0.0.1:42001/login.php",
+            "installed": true,
+            "ready": true,
+            "busy": false,
+            "phase": "",
+            "since": "17:20",
+            "owner": "",
+            "error": ""
+          },
+          {
+            "id": "juice-shop",
+            "name": "Juice Shop",
+            "url": "http://127.0.0.1:42000/",
+            "installed": true,
+            "ready": false,
+            "busy": false,
+            "phase": "",
+            "since": "",
+            "owner": "",
+            "error": ""
+          }
+        ]
+      },
+      "State tools": {
+        "from": "desk"
+      },
+      "State learn": {}
+    }
+  },
+  "R16.16": {
+    "window": "toolbox",
+    "reset": "toolbox.practiceOpen = false",
+    "open": "toolbox.practiceOpen = true",
+    "size": [
+      1188,
+      694
+    ],
+    "detailBox": [
+      272,
+      80,
+      644,
+      158
+    ],
+    "answers": {
+      "State practice": {
+        "sites": [
+          {
+            "id": "dvwa",
+            "name": "DVWA",
+            "url": "http://127.0.0.1:42001/login.php",
+            "installed": true,
+            "ready": false,
+            "busy": false,
+            "phase": "",
+            "since": "",
+            "owner": "Plasma cannot see the program’s name. Ask the administrator about port 42001.",
+            "error": "Another program is using its port, 42001."
+          },
+          {
+            "id": "juice-shop",
+            "name": "Juice Shop",
+            "url": "http://127.0.0.1:42000/",
+            "installed": true,
+            "ready": false,
+            "busy": false,
+            "phase": "",
+            "since": "",
+            "owner": "",
+            "error": ""
+          }
+        ]
+      },
+      "State tools": {
+        "from": "desk"
+      },
+      "State learn": {}
+    }
+  },
+  "R16.17": {
+    "window": "toolbox",
+    "reset": "toolbox.practiceOpen = false",
+    "open": "toolbox.practiceOpen = true",
+    "size": [
+      1188,
+      694
+    ],
+    "detailBox": [
+      272,
+      80,
+      644,
+      186
+    ],
+    "answers": {
+      "State practice": {
+        "sites": [
+          {
+            "id": "dvwa",
+            "name": "DVWA",
+            "url": "http://127.0.0.1:42001/login.php",
+            "installed": true,
+            "ready": true,
+            "busy": false,
+            "phase": "",
+            "since": "17:20",
+            "owner": "",
+            "error": ""
+          },
+          {
+            "id": "juice-shop",
+            "name": "Juice Shop",
+            "url": "http://127.0.0.1:42000/",
+            "installed": true,
+            "ready": false,
+            "busy": false,
+            "phase": "",
+            "since": "",
+            "owner": "",
+            "error": ""
+          }
+        ]
+      },
+      "State tools": {
+        "from": "desk"
+      },
+      "State learn": {}
+    },
+    "theme": "padma"
   }
 }

@@ -101,6 +101,7 @@ copy_tree plasma/aurorae /usr/share/aurorae/themes
 copy_tree sddm/tiger-shell /usr/share/sddm/themes/tiger-shell
 install -m 0755 sddm/set-login-theme "$lib/set-login-theme"
 install -m 0755 practice/practice-session "$lib/practice-session"
+install -m 0644 practice/practice-php.conf "$lib/practice-php.conf"
 install -m 0755 watch/check-home-network "$lib/check-home-network"
 install -m 0755 polkit/stick-storage "$lib/stick-storage"
 install -Dm0644 polkit/*.policy -t /usr/share/polkit-1/actions/

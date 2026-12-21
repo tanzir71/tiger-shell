@@ -1,0 +1,21 @@
+[Unit]
+Description=Private PHP workers for Tiger Shell practice
+BindsTo=tiger-site-42001.service
+After=tiger-site-42001.service
+JoinsNamespaceOf=tiger-site-42001.service
+ConditionPathExists=/etc/php/8.4/fpm/pool.d/42001.conf
+
+[Service]
+Type=exec
+PrivateNetwork=yes
+RestrictNetworkInterfaces=lo
+PrivateTmp=yes
+ProtectHome=yes
+NoNewPrivileges=yes
+# Use the package's single DVWA pool. Its socket path is private to these two units.
+BindPaths=/run/tiger-dvwa:/run/php
+ExecCondition=/usr/bin/test ! /proc/self/ns/net -ef /proc/1/ns/net
+ExecCondition=/usr/bin/test /run/php -ef /run/tiger-dvwa
+ExecStart=/usr/sbin/php-fpm8.4 -F -O -y /usr/lib/tigershell/practice-php.conf
+KillMode=mixed
+TimeoutStopSec=8s

@@ -76,7 +76,7 @@ and `O_EXCL`; both units set `UMask=0077`. In the session:
 
 New tests in `test_session.py`: a loadout that is a link, a special file or over 64 KiB is refused, saving
 never replaces an existing file or follows a link, and harmful values (paths in names, a shortcut with a
-command after it, `tiger_shell = true`) are refused. Open: the practice units could be sandboxed further, in #33.
+command after it, `tiger_shell = true`) are refused. The practice changes for #33 are in section 9.
 
 ## 4. A paired phone, and a stolen one
 
@@ -103,7 +103,7 @@ network in every mode, so strangers on the same network can ask to pair.
 | The desk service and window host | Nothing | |
 | Practice sites | 127.0.0.1:42000 and 42001 only, while started; the desk refuses another listener on those ports | From the code |
 | MariaDB | 127.0.0.1:3306 from DVWA's start until restart | Now said by the Stop control, the manual and the contract |
-| DVWA's PHP | No port, but runs with full network reach | #33 |
+| DVWA's PHP | Private socket, shares the web server’s isolated loopback | M12-13, section 9 |
 
 The full list with everything on, on a running stick, is #36.
 
@@ -179,3 +179,21 @@ LUKS2 file passed. The helper created partition 3, wrote the locked bytes and co
 reading the new partition back. A second restore was refused because partition 3 existed.
 The original passphrase opened the restored filesystem. The marker and `/persistence.conf` were
 intact. The approval dialog and migration between two published releases were outside this test.
+
+## 9. Private practice workers (M12-13, #33)
+
+Ran Kali’s DVWA 2.5-0kali1, nginx, PHP 8.4 FPM and MariaDB in a disposable
+systemd 262 container on an internal network with a second HTTP container.
+Without permission to create the network namespace, the start condition
+refused to serve the site. With private networking available, nginx and the
+dedicated PHP workers had the same network namespace, different from PID 1.
+Both reported PrivateTmp, PrivateNetwork and ProtectHome enabled.
+
+A temporary test page could read the other container’s static page under
+command-line PHP. The same check through DVWA’s web server and private pool
+could not reach it. The login page returned HTTP 200 with the database on
+its Unix socket. Only 127.0.0.1:42001 listened for DVWA. Repeated through
+the desk’s start, open and stop calls with approval and browser launch
+simulated. Stop closed nginx, the private workers and the socket. MariaDB
+stayed active and system PHP stayed inactive. No login or physical stick
+was used. Juice Shop was not part of this network test.

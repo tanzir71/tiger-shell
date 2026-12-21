@@ -7,6 +7,8 @@ ConditionPathExists=/var/lib/juice-shop/package.json
 [Service]
 Type=exec
 PrivateNetwork=yes
+PrivateTmp=yes
+ProtectHome=yes
 RestrictNetworkInterfaces=lo
 ExecCondition=!/usr/bin/test ! /proc/self/ns/net -ef /proc/1/ns/net
 User=_juice
