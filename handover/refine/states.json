@@ -7392,10 +7392,10 @@
    "title": "Near the 2 minute limit",
    "sheet": "Capture and speaking: Speaking: one strip, one bubble",
    "note": "Amber from 1:45. It stops and writes by itself at 2:00.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "260 by 38. Amber 1:48 and 12 seconds left. Three samples agree. A separate two-minute PipeWire loopback reached the warning then wrote automatically with stub recognition. Wallpaper crop and shadow differ.",
    "by": "codex",
-   "at": "2026-12-21T01:04Z",
+   "at": "2026-12-21T01:11Z",
    "compared": "2026-12-21T01:05Z",
    "points": [
     3,
@@ -7425,7 +7425,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:04Z",
-   "compared": "2026-12-21T01:05Z",
+   "compared": "2026-12-21T01:11Z",
    "points": [
     3,
     3
