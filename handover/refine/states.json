@@ -7537,10 +7537,10 @@
    "title": "Text size",
    "sheet": "Look and Loadouts: The look, as a sheet above the dock",
    "note": "Shows the real sizes. The whole desk changes as you press.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "1120 by 174. Four previews at 13, 14, 16 and 20 pixels, 100 checked. Label AA and the live Kash backdrop differ.",
    "by": "codex",
-   "at": "2026-12-21T01:22Z",
+   "at": "2026-12-21T01:31Z",
    "compared": "2026-12-21T01:31Z",
    "points": [
     6,
