@@ -3747,10 +3747,10 @@
    "title": "A command",
    "sheet": "The launcher: Five shortcuts, typed first",
    "note": "Colours as you type. Names each part it knows, and says if it needs admin.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "A typed local review shows its tokens, facts and editable action. The explanation comes from the same exact reviewed line as Toolbox.",
    "by": "codex",
-   "at": "2026-12-21T14:10Z",
+   "at": "2026-12-21T14:15Z",
    "compared": "2026-12-21T14:15Z",
    "points": [
     2,
