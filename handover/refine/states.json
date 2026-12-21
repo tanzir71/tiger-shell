@@ -15263,10 +15263,10 @@
    "have": "It asks for the passphrase of every encrypted disk in the computer",
    "where": "the persistence options in grub.cfg and live.cfg.in, a live-boot hook in image/",
    "prove": "QEMU with a second encrypted disk: one question, for the right one",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "QEMU with two LUKS2 volumes, both in partition 3 and labeled tiger-persistence, prompted once for /dev/vda3 and started. No prompt for /dev/vdb3 and its whole disk checksum stayed the same. Repeated with a whole second encrypted disk.",
    "by": "codex",
-   "at": "2026-12-20T23:57Z"
+   "at": "2026-12-21T00:01Z"
   },
   {
    "id": "F43",
