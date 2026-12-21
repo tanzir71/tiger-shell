@@ -2,7 +2,7 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 22 of 28 built
+## Phone app: 23 of 28 built
 
 ### A1 Pairing (5 of 5)
 
@@ -58,7 +58,7 @@ The parts that make it feel done.
 | A5-03 Bangla and English | Built | Bangla and English strings in parity, localized digits and units, per-app language persistence, and 1.5x line height |
 | A5-04 A file you can install | Built | Published unsigned shrunk 0.1.0 release APK (5.8 MB) with SHA-256 checksum on GitHub Releases |
 
-### A6 Test and fix (3 of 4)
+### A6 Test and fix (4 of 4)
 
 Nothing was tested on the way here. All of it happens now.
 
@@ -67,7 +67,7 @@ Nothing was tested on the way here. All of it happens now.
 | A6-01 Three phones, two Android versions | Tested | Tested on Android 9 (API 28) and Android 16 (API 36) emulators plus Docker upstream kdeconnectd v8; physical Bluetooth radio and OEM ROMs not in emulator |
 | A6-02 Every keyboard we promise | Tested | Tested live wire parity and Compose IME Bangla/emoji/shell/Terminal suite on Android 9 and Android 16 emulators |
 | A6-03 Large files and lost connections | Tested | Tested 2 GiB TLS streaming SHA-256, 200/200 photo batch on Android 9 and 16, mid-transfer drop cleanup and ENOSPC full-disk cleanup |
-| A6-04 Permissions and privacy | Paused | Added explicit no-backup dataExtractionRules/backup_rules, audited 0 internet URLs and minimal emulator private storage (28 B settings + 1.4 KB identity); needs physical-device permission cycling, stolen-phone desk test and packet-capture check |
+| A6-04 Permissions and privacy | Built | Added CHANGE_NETWORK_STATE, mic FGS permission check, Selected Photos Access, no-backup rules and orphan voice clip cleanup; verified refused-to-granted permissions, clean private storage, 0 external UID sockets and -tcpdump captures |
 
 ### A7 Refine (0 of 5)
 
