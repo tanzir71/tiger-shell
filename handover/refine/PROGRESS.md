@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**590 of 629 finished.** 38 to do, 1 built, not checked, 491 checked, 99 left out.
+**591 of 629 finished.** 38 to do, 0 built, not checked, 492 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
-| M13-04 Cover before you share | 10 of 11 | F70 | - |
+| M13-04 Cover before you share | 11 of 11 | - | - |
 
 ## Left out, and why
 
@@ -177,6 +177,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X8.8 Padma** (2026-12-21, codex): Padma uses the light surface, dark words and teal controls. The example and mask positions follow our synthetic local screenshot.
 - **F68 Read locally** (2026-12-21, codex): Tesseract read a real PNG in the isolated desk container and found an IP address, hardware address, email, local computer name and random token. Checked an empty sample, weak text and full-picture warning if the reader fails.
 - **F69 Review and flatten** (2026-12-21, codex): Qt input turned a suggestion off and back on, dragged a new box, then removed it. Pixel tests verified the full masks, dimensions, unchanged source, no metadata and private output. Empty, stale and out-of-bounds exports were refused.
+- **F70 Check sharing** (2026-12-21, codex): Exercised Capture, a phone-requested screenshot, and a recording receiver for the final KDE Connect call. Open, Save and Cancel sent nothing. Send delivered the selected copy to the requested phone. Changed pictures, pairing and revoked permission were refused. Verified the notice and Keep in notes.
 - **X3.1 Super N after a command** (2026-12-21, codex): The real KWin shortcut shows the check, daily sheet message and Undo in the island. Konsole draws its own title and prompt. The sample prints a local file of fictional devices with no live scan.
 - **X3.2 Nothing to keep yet** (2026-12-21, codex): The empty prompt gives the same short instruction with an info icon. The title and cursor are the installed Konsole profile.
 - **X3.4 A long result** (2026-12-21, codex): Same terminal block, first 20 summary, working full result link, time and status. Sample output comes from a local review log. KWin rounds the edges.
@@ -206,4 +207,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F59 Restore the sample** (2026-12-21, codex): test_restore_only_lesson_copy rejected missing, edited, symlinked and hard-linked samples for preview, Put and grading. Restore left the other file untouched. An altered installed original was refused.
 - **F60 Keep separate progress** (2026-12-21, codex): All 18 findings survived a new state read without saved answers. Loadout import, snapshot and undo passed. Qt reopened a finished path, reviewed it and advanced to Traffic. 111 desktop and 11 website tests passed.
 - **F23 Your line is compared like a command** (2026-12-21, codex): Five different invalid lines gave specific feedback on program, flag, value, file and extra words. None was delivered. All six trusted lines ran against local evidence with no network.
-- **F52 The Shelf** (2026-12-21, codex): In Wayland Plasma, a Qt app dropped three files on Home. Reading listed none until All workspaces. Drag all delivered all three original URLs to a second Qt window, then a single drag preserved spaces, # and %. Moved file greyed, removal kept the file. Service restart cleared the Shelf. Repeated in reverse at 150% and opened the file in Kate. Phone handoff tested with a mock.
