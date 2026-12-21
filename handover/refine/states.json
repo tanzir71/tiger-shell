@@ -15371,10 +15371,10 @@
    "title": "A step with a file and an answer",
    "sheet": "Offline learning paths",
    "note": "The file comes with the stick. You run the line yourself, read the result, and write down what you found. The answer can be checked, because the file never changes.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "KWin 1180x760, 10/14 colours. Six selectable rows, file, command gap, finding and two help modes. Defensive recovery record replaces word list. Standard field and sidebar metrics shift the lower controls.",
    "by": "codex",
-   "at": "2026-12-21T09:54Z",
+   "at": "2026-12-21T09:55Z",
    "compared": "2026-12-21T09:54Z",
    "points": [
     10,
