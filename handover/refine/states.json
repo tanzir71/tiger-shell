@@ -15400,10 +15400,10 @@
    "title": "Right",
    "sheet": "Offline learning paths",
    "note": "Says what it means, then offers the next step.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the answer section, 2/4 colours. Green interpretation and next action. Account recovery and its longer next step replace guessing.",
    "by": "codex",
-   "at": "2026-12-21T09:54Z",
+   "at": "2026-12-21T09:55Z",
    "compared": "2026-12-21T09:54Z",
    "points": [
     2,
