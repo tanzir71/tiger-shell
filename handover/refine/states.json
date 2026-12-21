@@ -15545,10 +15545,10 @@
    "title": "What changed, and what now",
    "sheet": "Three alarms in Watch",
    "note": "The way 3.2 does it, with only what is known for sure. Opens from the notice.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "KWin, 7/7 colours. Compared before, now, gateway, possible causes and three actions. Live name, timestamp and hardware vary. The detail explains what Keep watching does and links back to the alarm.",
    "by": "codex",
-   "at": "2026-12-21T10:07Z",
+   "at": "2026-12-21T10:09Z",
    "compared": "2026-12-21T10:07Z",
    "points": [
     7,
