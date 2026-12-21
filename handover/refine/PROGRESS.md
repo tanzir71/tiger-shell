@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**447 of 569 finished.** 100 to do, 22 built, not checked, 389 checked, 58 left out.
+**448 of 569 finished.** 100 to do, 21 built, not checked, 390 checked, 58 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-05 Watch | 7 of 7 | - | - |
 | M12-06 Connections | 6 of 6 | - | - |
 | M12-07 Capture | 12 of 12 | - | - |
-| M12-08 Speaking | 12 of 13 | F44 | - |
+| M12-08 Speaking | 13 of 13 | - | - |
 | M12-09 Look and Loadouts | 0 of 13 | - | R14.1-13 |
 | M12-10 Welcome | 0 of 10 | - | R15.1-10 |
 | M12-11 The stick | 0 of 13 | - | R16.1-12, F45 |
@@ -121,6 +121,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **F44 Spoken words are not kept** (2026-12-21, codex): tests/type-qa.sh with tiger-qa:typing exited 0. All 52 checks passed across Konsole, Kate, Firefox, VS Code, Slate and Ingle. Read all three Ingle pictures. No private line in 18 live Klipper checks or its data and SQLite journal. The earlier public copy remained.
 - **R13.22 Near the 2 minute limit** (2026-12-21, codex): 260 by 38. Amber 1:48 and 12 seconds left. Three samples agree. A separate two-minute PipeWire loopback reached the warning then wrote automatically with stub recognition. Wallpaper crop and shadow differ.
 - **R13.23 A microphone with a long name** (2026-12-21, codex): 343 by 38, headset icon and Sony name elided after of, caret visible. All three samples agree. Fixture, different wallpaper and text edges.
 - **R13.13 Starting** (2026-12-21, codex): Starting… follows 16 muted dots and the white stop square on record red. All three samples agree. One pixel from rounding and a different wallpaper crop.
@@ -160,4 +161,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R11.6 Waiting for the phone** (2026-12-20, codex): Waiting name, phone and stick indicators and Stop agree. The name is live and the glyph edges vary.
 - **R11.7 Gone from here** (2026-12-20, codex): Moved or deleted time, dim stick, phone and Get it again agree. The clock and text edges vary.
 - **R11.8 Remove from here, when the phone has it** (2026-12-20, codex): Move and Keep sit in the same row with the matching phone explanation below the question. Both missed samples fall on the lettering, with different antialiasing.
-- **R11.11 Nothing found** (2026-12-20, codex): Clear result and fingerprint, Open here and Copy the fingerprint match. Device and button text edges differ in software rendering.

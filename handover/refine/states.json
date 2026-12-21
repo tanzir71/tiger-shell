@@ -15402,10 +15402,10 @@
    "have": "They stay in the clipboard history",
    "where": "desk/tigershell/typing.py, portal.py",
    "prove": "tests/type-qa.sh passes, and the history has none of the words",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "tests/type-qa.sh with tiger-qa:typing exited 0. All 52 checks passed across Konsole, Kate, Firefox, VS Code, Slate and Ingle. Read all three Ingle pictures. No private line in 18 live Klipper checks or its data and SQLite journal. The earlier public copy remained.",
    "by": "codex",
-   "at": "2026-12-21T01:04Z"
+   "at": "2026-12-21T01:13Z"
   },
   {
    "id": "F45",

@@ -61,7 +61,20 @@ The container has no systemd, so the portal cannot tell which app is asking. On 
 that names itself through the portal's registry, then grants it the same permission the installer does
 (`python3 -m tigershell.portal allow io.github.tanzir71.tigershell`).
 
-## Results, 20 December 2026
+## Private paste, 21 December 2026
+
+In the offline `tiger-qa:typing` Plasma session the six apps passed all 52 checks. These included 33
+paste and restore checks, 18 live Klipper history checks and one scan of its saved data including
+the SQLite journal. I read the three Ingle pictures as well. The earlier public copy was present
+and none of the three private lines appeared in history or storage.
+
+In another session a PipeWire loopback fed the real recorder for two minutes. The shortcut event
+and recognition result were simulated. The indicator showed 12 seconds left, stopped on time and
+pasted into Kate. After a window switch the desk offered Copy the words. It served a private
+selection with the hint set to `secret`. A separate D-Bus client could not read the transcript.
+Neither a physical microphone nor phone audio was used.
+
+## Earlier results, 20 December 2026
 
 | App | `desk type` (speech uses this, from the laptop's microphone or the phone's) | Nabbit clip, Paste | Old clipboard back |
 |---|---|---|---|
