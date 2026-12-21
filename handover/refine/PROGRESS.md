@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**602 of 640 finished.** 29 to do, 9 built, not checked, 503 checked, 99 left out.
+**603 of 640 finished.** 29 to do, 8 built, not checked, 504 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
 | M13-04 Cover before you share | 11 of 11 | - | - |
-| M13-05 Run here and review the result | 2 of 11 | X6.3-8, F71, F72, F73 | - |
+| M13-05 Run here and review the result | 3 of 11 | X6.4-8, F71, F72, F73 | - |
 
 ## Left out, and why
 
@@ -170,6 +170,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **X6.1 Run here** (2026-12-21, codex): Compared the command, three facts and three buttons at 644 by 208. The subtitle explains the addresses that ss reports because a local listening socket alone cannot establish reachability. The sampled accent crosses the button text.
 - **X6.2 Running** (2026-12-21, codex): Matched the two incoming lines, elapsed time, thin bar and Stop. The defensive version reads saved Watch addresses and observation times. The bar shows elapsed time against the 30 second limit.
+- **X6.3 What it found** (2026-12-21, codex): Compared the one-line summary, three program rows, timing and result buttons. The last column reports local or network binding without promising a firewall allows traffic. The small colour difference is at the text edge.
 - **F5 Map my network** (2026-12-21, codex): A marked Watch history returned the printer and its last address. Changing the connection token invalidated the previous terminal line.
 - **F6 Review a device in Watch** (2026-12-21, codex): Look closer opened the device card and preselected the Watch record. The report included count and address. A different hardware address was rejected.
 - **F8 Who is using my Wi-Fi** (2026-12-21, codex): A router export matched a known printer, flagged an unseen tablet and counted a malformed row. No contact with either device.
@@ -207,4 +208,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X5.7 Your only keyboard** (2026-12-21, codex): Plasma 340x114, all three colours. Neutral keyboard icon, only-keyboard explanation, unplug advice and acknowledgement. Software rendering differs.
 - **F61 A changed router** (2026-12-21, codex): Replayed two MACs for one IPv4 gateway. Verified persistent notice, comparison, leave via exact NetworkManager object, trust across reload, Keep watching and refusal on changed MAC, token or disabled alarm. No real connection disconnected.
 - **F62 A new listener** (2026-12-21, codex): In a network-disabled container, opened real wildcard and loopback listeners. Ignored baseline and loopback. Remembered approval and reversed it. Rejected wrong process identity, closed ports and unknown owners. Stopped only the verified child via pidfd.
-- **F63 A new keyboard** (2026-12-21, codex): Simulated USB add, approval, refusal, review, unplug, node reuse, missing last keyboard and lease loss. Verified systemd units, udev rule and actual socket handshake in Docker. Physical USB and compositor timing remain untested.

@@ -16241,10 +16241,10 @@
    "title": "What it found",
    "sheet": "Run here and review the result",
    "note": "One sentence first, then the lines, in columns. The sentence is written by the recipe, not guessed.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the one-line summary, three program rows, timing and result buttons. The last column reports local or network binding without promising a firewall allows traffic. The small colour difference is at the text edge.",
    "by": "codex",
-   "at": "2026-12-21T11:29Z",
+   "at": "2026-12-21T11:33Z",
    "compared": "2026-12-21T11:33Z",
    "points": [
     5,
