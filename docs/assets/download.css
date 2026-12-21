@@ -2,7 +2,16 @@
 .row { padding: 18px 20px; }
 .row .mono { width: 140px; }
 #apk .chip { white-space: normal; }
-.file { display: flex; gap: 12px; align-items: center; justify-content: end; min-width: 120px; }
+.file { display: flex; gap: 12px; align-items: center; justify-content: end; min-width: 190px; }
+.file .button { gap: 8px; background: var(--accent); color: var(--card); font-weight: 600; }
+.file .button::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: url("download.svg") center / contain no-repeat;
+}
+.file .button:hover { filter: brightness(.88); }
 #fingerprint { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; margin-top: 24px; }
 #fingerprint h3 { grid-column: 1 / -1; }
 #fingerprint code { white-space: normal; overflow-wrap: anywhere; }
@@ -24,7 +33,7 @@
 }
 @media (max-width: 760px) {
   .row { flex-direction: column; }
-  .file { justify-content: start; }
+  .file { justify-content: start; min-width: 0; }
   .file a { display: flex; align-items: center; min-height: 40px; }
   .steps pre { grid-column: 1 / -1; }
 }

@@ -59,7 +59,7 @@ function phone(release) {
   if (typeof release.signed !== "boolean") return;
   const label = release.signed ? "Download the APK" : "Unsigned APK";
   $("#files").textContent = "Downloads";
-  $("#apk .file").replaceChildren(link(label, release.url));
+  $("#apk .file").replaceChildren(link(label, release.url, "button"));
 }
 
 // The two release schedules are independent.
