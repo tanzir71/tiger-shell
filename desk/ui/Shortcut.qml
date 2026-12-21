@@ -36,7 +36,7 @@ Kit.Panel {
     signal fullSheet()
     signal edit(var sheet, var row)
 
-    readonly property real s: Math.min(Kit.Theme.scale, (screen.width - 24) / (atPointer ? 358 : 528))
+    readonly property real s: Math.min(Kit.Theme.scale, (screen.width - 64) / (atPointer ? 358 : 528))
     readonly property int columns: atPointer ? 2 : 3
     readonly property var entries: (deskTab ? sheet.deskKeys : sheet.keys) || []
     readonly property var regular: entries.filter(row => !row.more)
@@ -55,7 +55,7 @@ Kit.Panel {
     interactive: numbered
     escapeCloses: false
     fill: "transparent"
-    width: Math.round((lineMenu ? places ? 326 : 200 : atPointer ? 358 : 528) * s)
+    width: Kit.Theme.hold(Math.round((lineMenu ? places ? 326 : 200 : atPointer ? 358 : 528) * s), atPointer || lineMenu ? 502 : screen.width - 64)
     height: Math.round((lineMenu ? 123 : 54 + rowCount * 52 + jump) * s) + (atPointer ? 0 : 22)
     edge: atPointer ? LayerShell.Window.AnchorTop | LayerShell.Window.AnchorLeft : anchor
     gap: atPointer ? Math.max(8, Math.min(screen.height - height - 8, pointerY - height - 4)) : 0
@@ -363,7 +363,7 @@ Kit.Panel {
             Kit.Icon {
                 visible: root.warning
                 x: 12 * root.s; anchors.verticalCenter: parent.verticalCenter
-                edge: Math.round(16 * root.s)
+                edge: Kit.Theme.grow(16, 20)
                 name: root.notice === "private" ? "lock-simple" : root.notice === "changed" || root.notice === "error" ? "warning" : "keyboard"
                 tint: root.notice === "allow" ? Kit.Theme.accentBase : name === "warning" ? Kit.Theme.stateWarn : Kit.Theme.textSecondary
             }
@@ -424,7 +424,7 @@ Kit.Panel {
             x: 12 * root.s
             y: (12 + root.jump) * root.s
             columns: root.columns
-            spacing: Math.round(6 * root.s)
+            spacing: Kit.Theme.hold(6)
             Repeater {
                 model: root.shown
                 delegate: Rectangle {
@@ -478,7 +478,7 @@ Kit.Panel {
                     Kit.Icon {
                         visible: tile.sent
                         anchors.right: parent.right; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter
-                        name: "check"; tint: Kit.Theme.stateOk; edge: Math.round(14 * root.s)
+                        name: "check"; tint: Kit.Theme.stateOk; edge: Kit.Theme.grow(14, 20)
                     }
                 }
             }
@@ -486,7 +486,7 @@ Kit.Panel {
         Row {
             id: tabs
             x: 12 * root.s
-            anchors.bottom: parent.bottom; anchors.bottomMargin: 10 * root.s
+            anchors.bottom: parent.bottom; anchors.bottomMargin: Kit.Theme.hold(10)
             spacing: 4
             Repeater {
                 model: [root.appName, "The desk"]
@@ -507,7 +507,7 @@ Kit.Panel {
                     background: Rectangle { radius: 6; color: tab.selected || tab.hovered ? Kit.Theme.surfaceHover : "transparent" }
                     contentItem: Row {
                         id: tabName
-                        spacing: 7 * root.s
+                        spacing: Kit.Theme.hold(7)
                         leftPadding: 6 * root.s
                         Image {
                             anchors.verticalCenter: parent.verticalCenter
@@ -524,7 +524,7 @@ Kit.Panel {
             }
         }
         Row {
-            anchors.right: parent.right; anchors.rightMargin: 12 * root.s
+            anchors.right: parent.right; anchors.rightMargin: Kit.Theme.hold(12)
             anchors.verticalCenter: tabs.verticalCenter
             spacing: 6
             Kit.Button {
@@ -534,7 +534,7 @@ Kit.Panel {
                 rightPadding: 22 * root.s
                 Kit.Icon {
                     anchors.verticalCenter: parent.verticalCenter; anchors.right: parent.right; anchors.rightMargin: 4
-                    edge: Math.round(12 * root.s); tint: Kit.Theme.textTertiary
+                    edge: Kit.Theme.grow(12, 20); tint: Kit.Theme.textTertiary
                     name: "caret-down"
                     rotation: root.expanded ? 0 : 180
                 }

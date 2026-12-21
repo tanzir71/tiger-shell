@@ -72,7 +72,11 @@ Windows.Window {
     }
     Component {
         id: asking
-        Question { anchors.centerIn: parent }
+        Question {
+            anchors.centerIn: parent
+            availableHeight: root.height - 12
+            availableWidth: root.width - 12
+        }
     }
     // The service stopped: one card over the whole panel, as in Window.qml.
     Rectangle {

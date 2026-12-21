@@ -10,7 +10,7 @@ Item {
     id: frame
     required property var bridge
     default property alias contents: column.data
-    property int popupWidth: Math.min(Screen.width - 24, Math.round(372 + 260 * (bridge.scale - 1)))
+    property int popupWidth: bridge.popupWidth
     property int inset: 14
     property alias spacing: column.spacing
     readonly property real innerWidth: popupWidth - 2 * inset

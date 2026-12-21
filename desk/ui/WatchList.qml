@@ -7,6 +7,7 @@ import "kit" as Kit
 Rectangle {
     id: rail
     required property var host
+    signal chosen()
     readonly property var fresh: host.dataSet.devices.filter(d => d.isNew)
     readonly property var known: host.dataSet.devices.filter(d => !d.isNew)
     color: Kit.Theme.surfaceSidebar
@@ -50,7 +51,7 @@ Rectangle {
                 rightPadding: modelData.isNew ? 24 : 10
                 previewed: true
                 surface: rail.host.selected === modelData.mac ? Kit.Theme.accentSoft : "transparent"
-                onClicked: rail.host.pick(modelData.mac)
+                onClicked: { rail.host.pick(modelData.mac); rail.chosen() }
                 onActiveFocusChanged: if (activeFocus) {
                     const top = mapToItem(groups, 0, 0).y
                     scroll.contentY = Math.max(0, Math.min(top, Math.max(scroll.contentY, top + height - scroll.height)))
@@ -103,6 +104,6 @@ Rectangle {
                 "Network settings"
         Accessible.description: detail + ". Network settings"
         hint: lit || marked ? (rail.host.settings ? "Back" : "Settings") : ""
-        onClicked: rail.host.settings = !rail.host.settings
+        onClicked: { rail.host.settings = !rail.host.settings; rail.chosen() }
     }
 }

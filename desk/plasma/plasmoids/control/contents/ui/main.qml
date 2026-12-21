@@ -152,7 +152,7 @@ PlasmoidItem {
         property int pixels: 12
         textFormat: Text.PlainText
         font.family: "Geist"
-        font.pixelSize: Math.round(pixels * desk.scale)
+        font.pixelSize: desk.grow(pixels)
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
         color: root.ink
@@ -234,9 +234,9 @@ PlasmoidItem {
         readonly property real padBottom: popup?.bottomPadding ?? 0
         readonly property real padLeft: popup?.leftPadding ?? 0
         readonly property real padRight: popup?.rightPadding ?? 0
-        readonly property int popupWidth: Math.min(Screen.width - 24, Math.round(372 + 260 * (desk.scale - 1)))
-        readonly property int popupHeight: root.soundPage ? Math.min(Screen.height - 92, 40 + Math.round(34 * desk.scale) + outputs.rows.length * Math.round(42 * desk.scale))
-            : root.confirming ? Math.max(Math.round(134 * desk.scale), question.implicitHeight + 40)
+        readonly property int popupWidth: desk.popupWidth
+        readonly property int popupHeight: root.soundPage ? Math.min(Screen.height - 92, 40 + desk.grow(34) + outputs.rows.length * desk.grow(42))
+            : root.confirming ? Math.max(desk.grow(134), question.implicitHeight + 40)
             : Math.min(Screen.height - (root.large ? 92 : 80),
                        Math.max(110, 14 + groups.implicitHeight + foot.height + (root.large ? 68 : 0)))
         Layout.preferredWidth: popupWidth - padLeft - padRight
@@ -303,17 +303,17 @@ PlasmoidItem {
                     bridge: desk
                     x: 6
                     width: parent.width - 12
-                    height: Math.round(24 * desk.scale)
+                    height: desk.grow(24)
                     Accessible.name: "Back to Control Centre"
                     onClicked: root.soundPage = false
                     contentItem: RowLayout {
                         spacing: 10
-                        Symbol { glyphName: "arrow-left"; Layout.preferredWidth: Math.round(14 * desk.scale) }
+                        Symbol { glyphName: "arrow-left"; Layout.preferredWidth: desk.grow(14) }
                         Label { text: "Sound"; pixels: 15; font.weight: Font.DemiBold; Layout.fillWidth: true }
                     }
                 }
                 Group {
-                    y: Math.round(34 * desk.scale)
+                    y: desk.grow(34)
                     width: parent.width
                     height: parent.height - y
                     ListView {
@@ -328,7 +328,7 @@ PlasmoidItem {
                             required property int index
                             readonly property var item: outputs.rows[index] || {}
                             width: ListView.view.width
-                            height: Math.round(42 * desk.scale)
+                            height: desk.grow(42)
                             horizontalPadding: 8
                             bridge: desk
                             filled: !!item.active
@@ -509,7 +509,7 @@ PlasmoidItem {
                                     required property int index
                                     readonly property var item: root.panel.cards[index] || {}
                                     readonly property bool inlineStatus: root.large && !item.listening
-                                    Layout.preferredHeight: inlineStatus ? 24 : Math.round(31 * desk.scale)
+                                    Layout.preferredHeight: inlineStatus ? 24 : desk.grow(31)
                                     spacing: 10
                                     Symbol {
                                         glyphName: adapter.item.label === "USB adapter" ? "broadcast" : "wifi-high"
@@ -701,7 +701,7 @@ PlasmoidItem {
                                     Tiger.PopupButton {
                                         visible: line.modelData === "sound.volume" && outputs.rows.length > 0
                                         bridge: desk
-                                        implicitWidth: Math.round(16 * desk.scale)
+                                        implicitWidth: desk.grow(16, 20)
                                         implicitHeight: implicitWidth
                                         Accessible.name: "Sound output"
                                         contentItem: Symbol { glyphName: "caret-right" }

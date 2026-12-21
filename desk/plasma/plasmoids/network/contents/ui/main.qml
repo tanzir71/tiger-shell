@@ -106,7 +106,7 @@ PlasmoidItem {
     component Words: Text {
         property int pixels: 12
         font.family: "Geist"
-        font.pixelSize: Math.round(pixels * desk.scale)
+        font.pixelSize: desk.grow(pixels)
         textFormat: Text.PlainText
         color: root.ink
         elide: Text.ElideRight
@@ -117,7 +117,7 @@ PlasmoidItem {
         source: desk.icon(glyph)
         color: root.secondary
         isMask: true
-        Layout.preferredWidth: Math.round(16 * desk.scale)
+        Layout.preferredWidth: desk.grow(16, 20)
         Layout.preferredHeight: Layout.preferredWidth
     }
     component Button: C.AbstractButton {
@@ -146,14 +146,14 @@ PlasmoidItem {
         id: input
         property bool secret: false
         Layout.fillWidth: true
-        implicitHeight: Math.round(32 * desk.scale)
+        implicitHeight: desk.grow(32)
         leftPadding: 10
         property bool canReveal: true
         rightPadding: secret && canReveal ? eye.width + 8 : 10
         color: root.ink
         placeholderTextColor: root.muted
         font.family: "Geist"
-        font.pixelSize: Math.round(13 * desk.scale)
+        font.pixelSize: desk.grow(13)
         selectByMouse: true
         cursorDelegate: Rectangle {
             width: 2
@@ -170,7 +170,7 @@ PlasmoidItem {
         Button {
             id: eye
             visible: input.secret && input.canReveal
-            width: Math.round(28 * desk.scale)
+            width: desk.grow(28)
             height: parent.height
             anchors.right: parent.right
             anchors.rightMargin: 3
@@ -178,7 +178,7 @@ PlasmoidItem {
             contentItem: Item {
                 Icon {
                     anchors.centerIn: parent
-                    width: Math.round(14 * desk.scale)
+                    width: desk.grow(14)
                     height: width
                     glyph: "eye"
                 }
@@ -187,15 +187,15 @@ PlasmoidItem {
         }
     }
     compactRepresentation: Button {
-        Layout.preferredWidth: Math.min(34, Math.round(28 * desk.scale))
+        Layout.preferredWidth: desk.grow(28, 34)
         Layout.minimumWidth: Layout.preferredWidth
-        implicitHeight: Math.min(30, Math.round(24 * desk.scale))
+        implicitHeight: desk.grow(24, 30)
         Accessible.name: root.toolTipMainText + ". " + root.toolTipSubText
         onClicked: root.expanded = !root.expanded
         contentItem: Item {
             Icon {
                 anchors.centerIn: parent
-                width: Math.min(20, Math.round(16 * desk.scale))
+                width: desk.grow(16, 20)
                 height: width
                 glyph: root.joined ? root.signalIcon(root.joined) : wifi.wired ? "network" : wifi.powered ? "wifi-x" : "wifi-slash"
                 color: root.joined && wifi.portal ? root.warn : root.ink
@@ -206,9 +206,9 @@ PlasmoidItem {
         id: view
         bridge: desk
         spacing: 0
-        readonly property int rowSize: Math.round(42 * desk.scale)
-        readonly property int headerSize: Math.round(34 * desk.scale)
-        readonly property int footerSize: Math.round(30 * desk.scale)
+        readonly property int rowSize: desk.grow(42)
+        readonly property int headerSize: desk.grow(34)
+        readonly property int footerSize: desk.grow(30)
         readonly property string warning: root.error || (root.late ? "Still trying. The signal is weak here." : "")
         Connections {
             target: root
@@ -233,13 +233,13 @@ PlasmoidItem {
             RowLayout {
                 x: 6
                 width: parent.width - 12
-                height: Math.round(24 * desk.scale)
+                height: desk.grow(24)
                 spacing: 10
                 Button {
                     visible: root.hiddenForm
                     Accessible.name: "Back to Wi-Fi"
                     enabled: !root.busy
-                    implicitWidth: Math.round(14 * desk.scale)
+                    implicitWidth: desk.grow(14)
                     contentItem: Icon { glyph: "arrow-left" }
                     onClicked: root.reset()
                 }
@@ -252,8 +252,8 @@ PlasmoidItem {
                 Button {
                     visible: !root.hiddenForm && wifi.available
                     enabled: !root.busy
-                    implicitWidth: Math.round(30 * desk.scale)
-                    implicitHeight: Math.round(18 * desk.scale)
+                    implicitWidth: desk.grow(30)
+                    implicitHeight: desk.grow(18)
                     Accessible.name: wifi.powered ? "Turn Wi-Fi off" : "Turn Wi-Fi on"
                     onClicked: {
                         if (wifi.blocked) root.error = "Turn Wi-Fi on with the switch or key on this computer."
@@ -277,7 +277,7 @@ PlasmoidItem {
         Rectangle {
             Layout.fillWidth: true
             visible: !root.hiddenForm && (!wifi.powered || !wifi.rows.length)
-            implicitHeight: Math.round(40 * desk.scale)
+            implicitHeight: desk.grow(40)
             radius: 12
             color: root.raised
             Words {
@@ -315,7 +315,7 @@ PlasmoidItem {
                         Button {
                             id: tap
                             width: parent.width
-                            height: card.showField ? Math.round(34 * desk.scale) : view.rowSize
+                            height: card.showField ? desk.grow(34) : view.rowSize
                             horizontalPadding: card.showField ? 12 : 8
                             Accessible.name: (card.item.name || "") + ". " + card.detail
                             onClicked: root.choose(card.item)
@@ -354,7 +354,7 @@ PlasmoidItem {
                                 Icon {
                                     visible: card.item.secured === true && !card.item.active && !card.item.absent && !(card.editing && root.busy && !root.asking)
                                     glyph: "lock-simple"
-                                    Layout.preferredWidth: Math.round(12 * desk.scale)
+                                    Layout.preferredWidth: desk.grow(12)
                                     Layout.preferredHeight: Layout.preferredWidth
                                     color: root.muted
                                 }
@@ -365,7 +365,7 @@ PlasmoidItem {
                             x: 12
                             y: tap.height
                             width: parent.width - 24
-                            height: Math.round(32 * desk.scale)
+                            height: desk.grow(32)
                             spacing: 6
                             Field {
                                 id: keyText
@@ -389,7 +389,7 @@ PlasmoidItem {
                         Words {
                             visible: card.editing && !!text
                             x: 12
-                            y: card.height - Math.round(26 * desk.scale)
+                            y: card.height - desk.grow(26)
                             width: card.width - 24
                             text: view.warning
                             color: root.error ? root.warn : root.secondary
@@ -413,7 +413,7 @@ PlasmoidItem {
             implicitHeight: view.footerSize
             RowLayout {
                 x: 6
-                y: Math.round(12 * desk.scale)
+                y: desk.grow(12)
                 width: parent.width - 12
                 Button {
                     text: "Connections"
@@ -441,13 +441,13 @@ PlasmoidItem {
                 id: hiddenFields
                 x: 12; y: 12; width: parent.width - 24
                 spacing: 4
-                Words { text: "Name"; color: root.muted; pixels: 11; Layout.preferredHeight: Math.round(14 * desk.scale) }
+                Words { text: "Name"; color: root.muted; pixels: 11; Layout.preferredHeight: desk.grow(14) }
                 Field {
                     id: networkName
                     placeholderText: "Exactly as written"
                     onAccepted: hiddenSecret.forceActiveFocus()
                 }
-                Words { text: "Password"; color: root.muted; pixels: 11; Layout.topMargin: 6; Layout.preferredHeight: Math.round(14 * desk.scale) }
+                Words { text: "Password"; color: root.muted; pixels: 11; Layout.topMargin: 6; Layout.preferredHeight: desk.grow(14) }
                 Field {
                     id: hiddenSecret
                     secret: true

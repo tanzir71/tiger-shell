@@ -7,10 +7,10 @@ import "kit" as Kit
 Kit.Window {
     id: root
     title: "Watch"
-    width: Math.min(852 * Kit.Theme.scale, screen.desktopAvailableWidth - 40)
+    width: Math.min(Kit.Theme.grow(852), screen.desktopAvailableWidth - 64)
     height: Math.min((device && !settings ? 430 : settings ? 360 : dataSet.mine ? 320 : 260) * Kit.Theme.scale,
                      screen.desktopAvailableHeight - 64)
-    minimumWidth: Math.min(580, screen.desktopAvailableWidth - 40)
+    minimumWidth: Math.min(580, screen.desktopAvailableWidth - 64)
     minimumHeight: Math.min(260, screen.desktopAvailableHeight - 64)
     property var dataSet: ({devices: [], network: "", token: "", mine: false, checks: false})
     property string selected: ""
@@ -80,7 +80,10 @@ Kit.Window {
             root.refresh()
         })
     }
-    onVisibleChanged: if (visible) refresh()
+    onVisibleChanged: {
+        if (visible) refresh()
+        else navigation.close()
+    }
     Qml.Connections {
         target: desk
         function onChanged(area) {
@@ -93,11 +96,31 @@ Kit.Window {
         running: root.visible
         onTriggered: root.refresh()
     }
-    WatchList {
+    Kit.SideMenu {
+        id: navigation
+        parent: root.contentItem
+        compact: root.width < Kit.Theme.menuThreshold
+        width: Math.min(parent.width, Kit.Theme.grow(272))
+    }
+    Kit.Button {
+        id: menuButton
+        visible: navigation.compact
+        x: 20
+        y: 10
+        text: "Menu"
+        glyph: "list-bullets"
+        onClicked: navigation.open()
+    }
+    Item {
         id: list
-        host: root
-        width: Math.min(parent.width * .42, 272 * Kit.Theme.scale - 4)
+        width: navigation.compact ? 0 : Math.min(parent.width * .42, Kit.Theme.grow(272) - 4)
         height: parent.height
+        WatchList {
+            parent: navigation.compact ? navigation.contentItem : list
+            anchors.fill: parent
+            host: root
+            onChosen: navigation.close()
+        }
     }
     Item {
         anchors {
@@ -107,7 +130,7 @@ Kit.Window {
             bottom: parent.bottom
             leftMargin: 24
             rightMargin: 20
-            topMargin: 22
+            topMargin: navigation.compact ? menuButton.y + menuButton.height + 8 : 22
             bottomMargin: 18 + (feedback.visible ? feedback.height : 0)
         }
         WatchDevice {

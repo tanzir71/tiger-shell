@@ -4,7 +4,7 @@ import QtQuick.Layouts
 Image {
     property string name
     property color tint: Theme.textPrimary
-    property int edge: Math.max(16, Theme.body + 3)
+    property int edge: Theme.icon
     // Layouts would otherwise take the size of the twice-as-large source picture.
     Layout.preferredWidth: edge
     Layout.preferredHeight: edge

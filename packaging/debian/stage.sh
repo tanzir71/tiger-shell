@@ -59,7 +59,7 @@ install -Dm0644 shell/tiger.zsh "$core/etc/zsh/zshrc.d/tiger.zsh"
 install -Dm0644 plasma/config/tiger-shell.sh "$core/etc/xdg/plasma-workspace/env/tiger-shell.sh"
 install -Dm0644 apps/kglobalaccel/*.desktop -t "$core/usr/share/kglobalaccel"
 tree plasma/tigershell "$core/usr/share/plasma/tigershell"
-install -Dm0644 ui/kit/ActionMenu.qml ui/kit/Notice.qml -t "$core/usr/share/plasma/tigershell"
+install -Dm0644 ui/kit/ActionMenu.qml ui/kit/Notice.qml ui/kit/Sizing.js -t "$core/usr/share/plasma/tigershell"
 for widget in plasma/plasmoids/*; do
     tree "$widget" "$core/usr/share/plasma/plasmoids/$prefix.${widget##*/}"
 done

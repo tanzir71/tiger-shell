@@ -13,6 +13,58 @@ from tigershell.controls import ControlError  # noqa: E402
 app = QGuiApplication.instance() or QGuiApplication([])
 
 
+def test_small_screen_metrics_and_fixed_answers():
+    from types import SimpleNamespace
+    from PySide6.QtCore import QUrl
+    from PySide6.QtQml import QQmlEngine, QQmlComponent
+    from PySide6.QtQuick import QQuickItem, QQuickWindow
+    from tigershell.bus import StatesBus
+
+    engine = QQmlEngine()
+    size = 100
+    desk = StatesBus(SimpleNamespace(entry=lambda: {"text": size}), engine)
+    engine.rootContext().setContextProperty("desk", desk)
+    component = QQmlComponent(engine)
+    component.setData(b'''
+        import QtQuick
+        import "kit" as Kit
+        Kit.Question {
+            availableHeight: 240
+            availableWidth: 600
+            title: "Save a copy?"
+            text: "Choose the drive where the copy will go. ".repeat(25)
+            actions: [{id: "cancel", title: "Not now"}, {id: "save", title: "Save", kind: "main"}]
+            readonly property int heading: Kit.Theme.title
+            readonly property int iconSize: Kit.Theme.icon
+            readonly property int twoLines: Kit.Theme.listHeight
+            readonly property int threshold: Kit.Theme.menuThreshold
+        }
+    ''', QUrl.fromLocalFile(str(paths.UI / "SizingTest.qml")))
+    question = component.create()
+    assert isinstance(question, QQuickItem), component.errorString()
+    window = QQuickWindow()
+    window.resize(600, 240)
+    question.setParentItem(window.contentItem())
+    window.show()
+    app.processEvents()
+    assert (question.width(), question.property("heading"), question.property("iconSize")) == (372, 20, 16)
+    size = 150
+    desk._look()
+    app.processEvents()
+    window.grabWindow()  # Run layout polish at the new text size.
+    assert (question.width(), question.property("heading"), question.property("iconSize")) == (502, 28, 20)
+    assert (question.property("twoLines"), question.property("threshold")) == (58, 1240)
+    assert question.height() == 240 and question.property("radius") == 14
+    body = next(i for i in question.childItems() if i.inherits("QQuickFlickable"))
+    assert body.property("contentHeight") > body.height() > 0
+    footer = question.findChild(QQuickItem, "questionActions")
+    assert footer.y() >= body.y() + body.height()
+    assert footer.y() + footer.height() <= question.height()
+    assert footer.height() == 38  # Both answers fit on a single line.
+    window.close()
+    question.deleteLater()
+
+
 @pytest.mark.parametrize("changed", ["clock", "theme", "none"])
 def test_appearance_undo_is_short_lived_and_preserves_the_picture(monkeypatch, changed):
     saved = dict(theme="monsoon", wallpaper="sundar", textSize=100)

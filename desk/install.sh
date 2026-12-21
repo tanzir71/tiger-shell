@@ -116,7 +116,7 @@ install -D -m 0644 sddm/tiger-shell.conf /etc/sddm.conf.d/tiger-shell.conf
 copy_tree plymouth/tiger-shell /usr/share/plymouth/themes/tiger-shell
 install -m 0644 ../docs/assets/brand/tiger-shell-128.png /usr/share/plymouth/themes/tiger-shell/tiger-shell.png
 copy_tree plasma/tigershell /usr/share/plasma/tigershell
-install -Dm0644 ui/kit/ActionMenu.qml ui/kit/Notice.qml -t /usr/share/plasma/tigershell
+install -Dm0644 ui/kit/ActionMenu.qml ui/kit/Notice.qml ui/kit/Sizing.js -t /usr/share/plasma/tigershell
 for widget in plasma/plasmoids/*; do
     copy_tree "$widget" "/usr/share/plasma/plasmoids/io.github.tanzir71.tigershell.${widget##*/}"
 done

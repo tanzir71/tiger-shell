@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls.Basic as C
 
 // The one question window (R27): 372 wide, corner 14, at most three actions. Window.qml and Panel.qml
 // put it over the middle of their window behind a 62% cover (ask()); QuestionWindow.qml shows it with
@@ -35,11 +36,14 @@ Rectangle {
     readonly property string typed: entry.text
     readonly property bool unlocked: !match || typed === match
     readonly property real s: Theme.scale
-    readonly property int pad: Math.round(20 * s)
+    readonly property int pad: Theme.hold(20)
     signal answered(string id, string value)
     signal closed()
-    width: Math.round(372 + (s - 1) * 312)
-    implicitHeight: column.implicitHeight + pad + Math.round(18 * s)
+    property real availableHeight: Screen.height - 92
+    property real availableWidth: Screen.width - 64
+    width: Math.min(Theme.popupWidth, availableWidth)
+    readonly property int requestedHeight: column.implicitHeight + pad + buttons.height + 34
+    implicitHeight: Math.min(availableHeight, requestedHeight)
     radius: 14
     color: Theme.surfaceMenu
     Accessible.role: Accessible.Dialog
@@ -101,25 +105,35 @@ Rectangle {
         radius: 15
         color: Qt.alpha("black", .16)
     }
-    ColumnLayout {
-        id: column
+    Flickable {
+        id: body
         x: root.pad
         y: root.pad
         width: root.width - 2 * root.pad
+        height: Math.max(0, buttons.y - y - 16)
+        contentHeight: column.implicitHeight
+        clip: contentHeight > height
+        boundsBehavior: Flickable.StopAtBounds
+        C.ScrollBar.vertical: ScrollBar {}
+    }
+    ColumnLayout {
+        id: column
+        parent: body.contentItem
+        width: body.width
         spacing: 0
         RowLayout {
             Layout.fillWidth: true
-            spacing: Math.round(12 * root.s)
+            spacing: Theme.hold(12)
             Rectangle {
                 Layout.alignment: Qt.AlignTop
                 Layout.preferredWidth: Math.round(32 * root.s)
                 Layout.preferredHeight: Math.round(32 * root.s)
-                radius: Math.round(9 * root.s)
+                radius: Theme.hold(9)
                 color: Theme.surfaceHover
                 Icon {
                     anchors.centerIn: parent
                     name: root.glyph
-                    edge: Math.round(18 * root.s)
+                    edge: Theme.grow(18, 20)
                     tint: root.tone === "stop" ? Theme.stateStop : root.tone === "warn" ? Theme.stateWarn : Theme.textSecondary
                 }
             }
@@ -127,7 +141,7 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignTop
                 // The title's line is 20 high, the sentence starts 24 below its top.
-                spacing: Math.round(4 * root.s)
+                spacing: Theme.hold(4)
                 Text {
                     Layout.fillWidth: true
                     text: root.title
@@ -152,7 +166,7 @@ Rectangle {
         }
         // More to read: closed at first, it opens downwards and the answers move with it.
         Button {
-            Layout.topMargin: Math.round(8 * root.s)
+            Layout.topMargin: Theme.hold(8)
             Layout.leftMargin: -6
             visible: root.facts.length > 0 && !root.working
             kind: "link"
@@ -164,7 +178,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 // Down while open, as R27.5; to the right while closed.
                 name: root.factsOpen ? "caret-down" : "caret-right"
-                edge: Math.round(12 * root.s)
+                edge: Theme.grow(12, 20)
                 tint: Theme.accentBase
             }
         }
@@ -192,18 +206,18 @@ Rectangle {
                 required property var modelData
                 required property int index
                 Layout.fillWidth: true
-                Layout.topMargin: Math.round((index === 0 ? 14 : 6) * root.s)
+                Layout.topMargin: Theme.hold(index === 0 ? 14 : 6)
                 Layout.preferredHeight: Math.round(40 * root.s)
                 radius: 8
                 color: Theme.surfaceHover
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: Math.round(10 * root.s)
-                    anchors.rightMargin: Math.round(10 * root.s)
-                    spacing: Math.round(12 * root.s)
+                    anchors.leftMargin: Theme.hold(10)
+                    anchors.rightMargin: Theme.hold(10)
+                    spacing: Theme.hold(12)
                     Icon {
                         name: line.modelData.glyph || ""
-                        edge: Math.round(16 * root.s)
+                        edge: Theme.grow(16, 20)
                         tint: Theme.textSecondary
                     }
                     ColumnLayout {
@@ -234,7 +248,7 @@ Rectangle {
             }
         }
         Text {
-            Layout.topMargin: Math.round(14 * root.s)
+            Layout.topMargin: Theme.hold(14)
             visible: root.field.length > 0
             text: root.field
             textFormat: Text.PlainText
@@ -244,7 +258,11 @@ Rectangle {
         }
         Field {
             id: entry
-            Layout.topMargin: Math.round(6 * root.s)
+            onActiveFocusChanged: if (activeFocus) Qt.callLater(() => {
+                if (entry && entry.activeFocus && body.contentHeight > body.height)
+                    body.contentY = Math.max(0, entry.y + entry.height - body.height)
+            })
+            Layout.topMargin: Theme.hold(6)
             Layout.fillWidth: true
             visible: root.field.length > 0
             enabled: !root.working
@@ -271,7 +289,7 @@ Rectangle {
         Rectangle {
             visible: root.progress >= 0
             Layout.fillWidth: true
-            Layout.topMargin: Math.round(14 * root.s)
+            Layout.topMargin: Theme.hold(14)
             Layout.preferredHeight: Math.round(4 * root.s)
             radius: height / 2
             color: Theme.lineStrong
@@ -282,28 +300,36 @@ Rectangle {
                 color: Theme.accentBase
             }
         }
-        // The actions: one apart on the left, the rest at the right in their order, the main one last.
-        Item {
-            id: buttons
-            Layout.topMargin: Math.round(16 * root.s)
-            Layout.fillWidth: true
-            Layout.preferredHeight: right.implicitHeight
-            Row {
-                id: left
-                spacing: 6
-                Repeater {
-                    model: root.actions.filter(a => a.apart).slice(0, 1)
-                    delegate: answer
-                }
+    }
+    // Keep the answers reachable while the question scrolls.
+    Item {
+        id: buttons
+        objectName: "questionActions"
+        x: root.pad
+        y: root.height - height - 18
+        width: body.width
+        height: right.implicitHeight + (stacked ? left.implicitHeight + 6 : 0)
+        readonly property bool stacked: left.width > 0 && left.width + right.width + 6 > width
+        Row {
+            id: left
+            spacing: 6
+            Repeater {
+                model: root.actions.filter(a => a.apart).slice(0, 1)
+                delegate: answer
             }
-            Row {
-                id: right
-                anchors.right: parent.right
-                spacing: 6
-                Repeater {
-                    model: root.actions.filter(a => !a.apart).slice(0, 3 - Math.min(1, root.actions.filter(a => a.apart).length))
-                    delegate: answer
-                }
+        }
+        Flow {
+            id: right
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            // Flow's implicit width reflects wrapping. Measure the unwrapped row independently.
+            readonly property real naturalWidth: children.reduce((total, item) =>
+                item.implicitWidth ? total + (total ? spacing : 0) + item.implicitWidth : total, 0)
+            width: Math.min(naturalWidth, buttons.width)
+            spacing: 6
+            Repeater {
+                model: root.actions.filter(a => !a.apart).slice(0, 3 - Math.min(1, root.actions.filter(a => a.apart).length))
+                delegate: answer
             }
         }
     }
@@ -312,7 +338,6 @@ Rectangle {
         Button {
             required property var modelData
             readonly property bool isPrimary: modelData.kind === "main"
-            implicitHeight: Math.round(28 * root.s)
             kind: modelData.kind === "main" ? "primary" : modelData.kind === "stop" ? "stop" : "quiet"
             surface: enabled ? Theme.surfaceHover : Theme.surfaceRaised
             text: modelData.title

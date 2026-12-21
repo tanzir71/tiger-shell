@@ -147,7 +147,7 @@ PlasmoidItem {
             textFormat: Text.PlainText
             elide: Text.ElideRight
             font.family: "Geist"
-            font.pixelSize: Math.round(12 * desk.scale)
+            font.pixelSize: desk.grow(12)
             font.weight: Font.DemiBold
         }
         Repeater {
@@ -156,7 +156,7 @@ PlasmoidItem {
                 required property string modelData
                 text: modelData
                 font.family: "Geist"
-                font.pixelSize: Math.round(12 * desk.scale)
+                font.pixelSize: desk.grow(12)
                 leftPadding: 8
                 rightPadding: 8
                 onClicked: {
@@ -185,7 +185,7 @@ PlasmoidItem {
         onPopupChanged: if (popup && popup.margin !== undefined) popup.margin = 8
         // Plasma adds the 14 px dialog inset. Keep five of those pixels around the menu rows.
         readonly property int inset: popup?.leftPadding ?? 14
-        Layout.preferredWidth: Math.round(216 * desk.scale) - 2 * inset
+        Layout.preferredWidth: desk.grow(216) - 2 * inset
         Layout.preferredHeight: rows.implicitHeight + 10 - 2 * inset
         Layout.minimumWidth: Layout.preferredWidth
         Layout.maximumWidth: Layout.preferredWidth
@@ -219,7 +219,7 @@ PlasmoidItem {
                         readonly property bool danger: root.confirmOff === entry.modelData.control
                         readonly property bool lit: hovered || visualFocus || down
                         Layout.fillWidth: true
-                        implicitHeight: Math.round(26 * desk.scale)
+                        implicitHeight: desk.grow(26)
                         leftPadding: 8
                         rightPadding: 8
                         hoverEnabled: true
@@ -238,7 +238,7 @@ PlasmoidItem {
                             text: row.text
                             textFormat: Text.PlainText
                             font.family: "Geist"
-                            font.pixelSize: Math.round(12 * desk.scale)
+                            font.pixelSize: desk.grow(12)
                             color: row.lit ? desk.onAccent : row.danger ? Kirigami.Theme.negativeTextColor : row.enabled ? desk.ink : desk.muted
                             verticalAlignment: Text.AlignVCenter
                             Text {
@@ -246,7 +246,7 @@ PlasmoidItem {
                                 anchors.right: parent.right
                                 text: entry.modelData.key || ""
                                 font.family: "Geist Mono"
-                                font.pixelSize: Math.round(11 * desk.scale)
+                                font.pixelSize: desk.grow(11)
                                 color: row.lit ? desk.onAccent : desk.muted
                             }
                         }
@@ -265,7 +265,7 @@ PlasmoidItem {
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
                 font.family: "Geist"
-                font.pixelSize: Math.round(12 * desk.scale)
+                font.pixelSize: desk.grow(12)
                 color: desk.muted
             }
         }

@@ -16,7 +16,7 @@ C.AbstractButton {
     signal menuRequested(real x, real y)
     readonly property bool heading: !!modelData.heading
     readonly property bool selected: ListView.isCurrentItem
-    readonly property bool tight: width < 510 * Kit.Theme.scale
+    readonly property bool tight: width < Kit.Theme.grow(510)
     readonly property string status: heading ? "" : modelData.installed === false ? "Not installed" :
         starter ? "Start here" : modelData.recipes ? modelData.recipes + (modelData.recipes === 1 ? " recipe" : " recipes") : ""
     height: heading ? Kit.Theme.rowHeight : Math.max(rowHeight, summary.implicitHeight + 14)
@@ -85,7 +85,7 @@ C.AbstractButton {
             Layout.row: 0
             Layout.column: 0
             Layout.columnSpan: row.tight ? 2 : 1
-            Layout.preferredWidth: row.tight ? 0 : Math.round(110 * Kit.Theme.scale)
+            Layout.preferredWidth: row.tight ? 0 : Kit.Theme.grow(110)
             Layout.fillWidth: row.tight
             Layout.minimumWidth: 0
             text: row.highlight(row.modelData.name || "")
@@ -137,7 +137,7 @@ C.AbstractButton {
         Words {
             Layout.row: 0
             Layout.column: 3
-            Layout.preferredWidth: Math.round(82 * Kit.Theme.scale)
+            Layout.preferredWidth: Kit.Theme.grow(82)
             horizontalAlignment: Text.AlignRight
             text: row.status
             color: row.modelData.installed === false ? Kit.Theme.stateWarn :

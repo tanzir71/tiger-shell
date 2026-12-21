@@ -45,7 +45,7 @@ Windows.Window {
     readonly property color muted: "#a9aaaf"
     readonly property real factor: Kit.Theme.scale
     readonly property int rowSize: Math.round(26 * factor)
-    readonly property int maxWidth: Math.min(screen.width - 32, Math.round(600 * factor))
+    readonly property int maxWidth: Math.min(screen.width - 64, Math.round(600 * factor))
 
     function report(action, source = "") {
         if (!clip) return

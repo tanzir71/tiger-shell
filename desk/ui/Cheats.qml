@@ -20,7 +20,7 @@ Kit.Panel {
     LayerShell.Window.exclusionZone: -1
     LayerShell.Window.keyboardInteractivity: pinned ? LayerShell.Window.KeyboardInteractivityOnDemand
                                                   : LayerShell.Window.KeyboardInteractivityExclusive
-    width: Math.min(1000 * s, screen.width - 24)
+    width: Math.min(1000 * s, screen.width - 64)
     height: Math.min(wanted, screen.height - bottom - 12)
     property bool pinned: false
     property bool mine: false
@@ -228,9 +228,9 @@ Kit.Panel {
         }
         Row {
             id: controls
-            anchors.right: parent.right; anchors.rightMargin: 14 * root.s
+            anchors.right: parent.right; anchors.rightMargin: Kit.Theme.hold(14)
             y: (identity.height - height) / 2
-            spacing: 14 * root.s
+            spacing: Kit.Theme.hold(14)
             Kit.Button {
                 glyph: "push-pin"; kind: "icon"; checked: root.pinned
                 Accessible.name: root.pinned ? "Unpin Shortcut" : "Keep open while typing"
@@ -276,7 +276,7 @@ Kit.Panel {
         Column {
             id: body
             width: view.width
-            spacing: 12 * root.s
+            spacing: Kit.Theme.hold(12)
             topPadding: root.empty ? 0 : 14 * root.s
             bottomPadding: root.empty ? 0 : (root.mine && !root.adding ? 14 : 12) * root.s
             Item {
@@ -288,7 +288,7 @@ Kit.Panel {
                     x: 26 * root.s
                     width: parent.width - x * 2
                     anchors.verticalCenter: parent.verticalCenter
-                    spacing: 4 * root.s
+                    spacing: Kit.Theme.hold(4)
                     Words {
                         width: parent.width
                         font.pixelSize: Kit.Theme.section; font.weight: Font.DemiBold
@@ -331,7 +331,7 @@ Kit.Panel {
                 x: 14 * root.s
                 width: parent.width - 2 * x
                 columns: Math.max(1, Math.min(6, Math.floor((width + 8) / (150 * root.s))))
-                spacing: 8 * root.s
+                spacing: Kit.Theme.hold(8)
                 Repeater {
                     model: root.tiles
                     delegate: C.AbstractButton {
@@ -356,12 +356,12 @@ Kit.Panel {
                             Caption {
                                 id: number
                                 visible: tile.index < 9 && !tile.modelData.count
-                                anchors.right: parent.right; anchors.rightMargin: 10 * root.s
+                                anchors.right: parent.right; anchors.rightMargin: Kit.Theme.hold(10)
                                 y: 12 * root.s; text: String(tile.index + 1)
                             }
                             Row {
                                 id: caps
-                                x: 10 * root.s; y: x; spacing: 4 * root.s
+                                x: 10 * root.s; y: x; spacing: Kit.Theme.hold(4)
                                 readonly property real available: parent.width - (number.visible ? 30 : 20) * root.s
                                 transformOrigin: Item.TopLeft
                                 scale: Math.min(1, available / Math.max(1, implicitWidth))
@@ -373,7 +373,7 @@ Kit.Panel {
                             }
                             Words {
                                 x: 10 * root.s; width: parent.width - 2 * x
-                                anchors.bottom: parent.bottom; anchors.bottomMargin: 10 * root.s
+                                anchors.bottom: parent.bottom; anchors.bottomMargin: Kit.Theme.hold(10)
                                 text: tile.modelData.title || ""
                             }
                         }
@@ -389,7 +389,7 @@ Kit.Panel {
                 color: Kit.Theme.surfaceRaised; radius: 10
                 ColumnLayout {
                     id: fields
-                    x: 12 * root.s; y: x; width: parent.width - x * 2; spacing: 10 * root.s
+                    x: 12 * root.s; y: x; width: parent.width - x * 2; spacing: Kit.Theme.hold(10)
                     GridLayout {
                         Layout.fillWidth: true
                         columns: root.narrow ? 1 : 2
@@ -397,7 +397,7 @@ Kit.Panel {
                         ColumnLayout {
                             Layout.preferredWidth: 280 * root.s
                             Layout.fillWidth: root.narrow
-                            spacing: 4 * root.s
+                            spacing: Kit.Theme.hold(4)
                             Caption { text: "What it does" }
                             Kit.Field {
                                 id: nickname
@@ -409,7 +409,7 @@ Kit.Panel {
                         }
                         ColumnLayout {
                             Layout.fillWidth: true
-                            spacing: 4 * root.s
+                            spacing: Kit.Theme.hold(4)
                             Caption { text: "The line" }
                             Kit.Field {
                                 id: command
@@ -443,7 +443,7 @@ Kit.Panel {
                 visible: root.rows.length > 0
                 x: 14 * root.s
                 width: parent.width - 2 * x
-                spacing: (root.mine ? 4 : 2) * root.s
+                spacing: Kit.Theme.hold(root.mine ? 4 : 2)
                 Repeater {
                     id: lines
                     model: root.rows
@@ -465,13 +465,13 @@ Kit.Panel {
                             onClicked: root.use(line.index)
                         }
                         RowLayout {
-                            anchors.fill: parent; anchors.leftMargin: 12 * root.s; anchors.rightMargin: 12 * root.s
+                            anchors.fill: parent; anchors.leftMargin: Kit.Theme.hold(12); anchors.rightMargin: Kit.Theme.hold(12)
                             spacing: 6
                             GridLayout {
                                 Layout.fillWidth: true
                                 visible: !line.confirm && !line.masked
                                 columns: root.narrow ? 1 : 2
-                                columnSpacing: 10 * root.s; rowSpacing: 2
+                                columnSpacing: Kit.Theme.hold(10); rowSpacing: 2
                                 Words {
                                     Layout.preferredWidth: Math.min(330 * root.s, line.width * .37)
                                     Layout.fillWidth: root.narrow
@@ -558,7 +558,7 @@ Kit.Panel {
         visible: height > 0
         Rule {}
         RowLayout {
-            anchors.fill: parent; anchors.leftMargin: 16 * root.s; anchors.rightMargin: 16 * root.s
+            anchors.fill: parent; anchors.leftMargin: Kit.Theme.hold(16); anchors.rightMargin: Kit.Theme.hold(16)
             Caption {
                 Layout.fillWidth: true; color: Kit.Theme.textSecondary
                 text: root.mine ? (root.saved.length ? root.saved.length + " of 200 lines" : "") :

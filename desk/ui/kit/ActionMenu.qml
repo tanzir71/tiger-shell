@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls.Basic as C
+import "Sizing.js" as Sizing
 
 // Installed beside Desk.qml too. The island and the desk supply their own palette.
 C.Menu {
@@ -19,7 +20,7 @@ C.Menu {
     popupType: C.Popup.Item
     padding: 5
     spacing: 0
-    width: Math.round(edge * textScale)
+    width: Sizing.grow(edge, textScale, Math.min(502, Screen.width - 64))
     margins: 5
     background: Item {
         Rectangle {
@@ -41,7 +42,7 @@ C.Menu {
             text: modelData.label
             enabled: !modelData.disabled
             readonly property int gap: modelData.divider ? 9 : 0
-            implicitHeight: Math.round(26 * menu.textScale) + gap
+            implicitHeight: Sizing.grow(24, menu.textScale) + 2 + gap
             width: menu.availableWidth
             topPadding: gap
             bottomPadding: 0

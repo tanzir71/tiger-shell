@@ -11,7 +11,7 @@ Item {
     signal leave()
     signal practice()
     signal network()
-    readonly property bool narrow: width < 700 * Kit.Theme.scale
+    readonly property bool narrow: width < Kit.Theme.grow(700)
     property bool detail: false
     property int position: 0
     property var path: ({title: "", line: "", steps: []})
@@ -174,7 +174,7 @@ Item {
                         id: finishedCard
                         x: 16; y: 16
                         width: parent.width - 32
-                        columns: width > 550 * Kit.Theme.scale ? 2 : 1
+                        columns: width > Kit.Theme.grow(550) ? 2 : 1
                         columnSpacing: 18
                         rowSpacing: 10
                         ColumnLayout {
@@ -217,7 +217,7 @@ Item {
         Rectangle {
             visible: !root.narrow
             Layout.fillHeight: true
-            Layout.preferredWidth: Math.round(252 * Kit.Theme.scale)
+            Layout.preferredWidth: Kit.Theme.grow(252)
             color: Kit.Theme.surfaceSidebar
             ColumnLayout {
                 anchors.fill: parent
@@ -272,7 +272,7 @@ Item {
                     required property var modelData
                     required property int index
                     width: steps.width
-                    height: Math.round(42 * Kit.Theme.scale)
+                    height: Kit.Theme.grow(42)
                     enabled: !root.busy
                     text: String(index + 1) + "     " + modelData.title
                     glyph: modelData.known ? "check" : ""
@@ -290,7 +290,7 @@ Item {
         Rectangle {
             visible: !!root.step && (!root.narrow || root.detail)
             Layout.fillHeight: true
-            Layout.preferredWidth: root.narrow ? root.width : Math.min(root.width * .48, 316 * Kit.Theme.scale)
+            Layout.preferredWidth: root.narrow ? root.width : Math.min(root.width * .48, Kit.Theme.grow(316))
             color: Kit.Theme.surfaceSidebar
             Flickable {
                 id: lesson

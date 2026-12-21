@@ -10,14 +10,14 @@ import "kit" as Kit
 Kit.Window {
     id: root
     title: "Toolbox"
-    width: Math.min(1180 * Kit.Theme.scale, screen.desktopAvailableWidth - 32)
-    height: Math.min(654 * Kit.Theme.scale, screen.desktopAvailableHeight - 64)
-    minimumWidth: Math.min(350, screen.desktopAvailableWidth - 32)
+    width: Kit.Theme.grow(1180, screen.desktopAvailableWidth - 64)
+    height: Math.min(Kit.Theme.grow(654), screen.desktopAvailableHeight - 64)
+    minimumWidth: Math.min(350, screen.desktopAvailableWidth - 64)
     minimumHeight: Math.min(290, screen.desktopAvailableHeight - 64)
     escapeCloses: false
     // Keep the results and details together at large text by folding navigation first.
     readonly property real extraScale: Math.max(0, Kit.Theme.scale - 1)
-    readonly property bool compact: width < 640 + 1200 * extraScale
+    readonly property bool compact: width < Kit.Theme.menuThreshold
     readonly property bool narrow: width < 1000 + 400 * extraScale
     readonly property bool inlineProgress: narrow || compact
     property bool menuOpen: false
@@ -64,7 +64,7 @@ Kit.Window {
     readonly property bool grouped: !!job && !query.text.trim()
     readonly property var selected: displayRows[results.currentIndex]?.id ? displayRows[results.currentIndex] : null
     readonly property var first: matches[0] || null
-    readonly property int rowHeight: Math.round(52 * Kit.Theme.scale)
+    readonly property int rowHeight: Kit.Theme.grow(44) + Kit.Theme.hold(8)
     readonly property bool shortList: height < 415 + 240 * extraScale
     readonly property bool showDetail: !learning && selected !== null && (!narrow || detailOpen)
     readonly property bool showMain: !(narrow && showDetail)
@@ -470,20 +470,12 @@ Kit.Window {
         active: root.visible && root.practiceOpen
         onLeave: root.practiceOpen = false
     }
-    C.Popup {
+    Kit.SideMenu {
         id: navigation
         parent: root.contentItem
-        popupType: C.Popup.Item
-        width: Math.min(parent.width, Math.round(240 * Kit.Theme.scale))
-        height: parent.height
-        padding: 0
-        margins: 0
+        compact: root.compact
+        width: Math.min(parent.width, Kit.Theme.grow(240))
         visible: root.visible && root.compact && root.menuOpen
-        modal: true
-        focus: true
-        closePolicy: C.Popup.CloseOnEscape | C.Popup.CloseOnPressOutside
-        C.Overlay.modal: Rectangle { color: Qt.alpha("#000000", .45) }
-        background: Rectangle { color: Kit.Theme.surfaceSidebar }
         onClosed: root.menuOpen = false
     }
     RowLayout {
@@ -496,7 +488,7 @@ Kit.Window {
             color: Kit.Theme.surfaceSidebar
             visible: !root.compact
             Layout.fillHeight: true
-            Layout.preferredWidth: Math.round(216 * Kit.Theme.scale)
+            Layout.preferredWidth: Kit.Theme.grow(216)
             ColumnLayout {
                 parent: root.compact ? navigation.contentItem : sidebar
                 visible: root.page !== "recipes" || recipes.choosing
@@ -508,7 +500,7 @@ Kit.Window {
                     Layout.fillWidth: true
                     text: "Learn"
                     glyph: "book-open"
-                    implicitHeight: Math.round(30 * Kit.Theme.scale)
+                    implicitHeight: Kit.Theme.grow(30)
                     selected: root.learning
                     onClicked: root.browse("", true)
                 }
@@ -516,7 +508,7 @@ Kit.Window {
                     Layout.fillWidth: true
                     text: "Find a tool"
                     glyph: "magnifying-glass"
-                    implicitHeight: Math.round(30 * Kit.Theme.scale)
+                    implicitHeight: Kit.Theme.grow(30)
                     selected: root.page === "catalogue" && !root.learning && !root.job
                     onClicked: root.browse("", false)
                 }
@@ -526,7 +518,7 @@ Kit.Window {
                     selected: root.page === "recipes"
                     hint: root.recipeCount ? String(root.recipeCount) : ""
                     glyph: "cards-three"
-                    implicitHeight: Math.round(30 * Kit.Theme.scale)
+                    implicitHeight: Kit.Theme.grow(30)
                     onClicked: root.openRecipe("")
                 }
                 Kit.Row {
@@ -534,7 +526,7 @@ Kit.Window {
                     text: "Practice sites"
                     hint: "2"
                     glyph: "flask"
-                    implicitHeight: Math.round(30 * Kit.Theme.scale)
+                    implicitHeight: Kit.Theme.grow(30)
                     onClicked: { root.menuOpen = false; root.practiceOpen = true }
                 }
                 Words {
@@ -556,7 +548,7 @@ Kit.Window {
                         required property var modelData
                         required property int index
                         width: topics.width
-                        height: Math.round(26 * Kit.Theme.scale)
+                        height: Kit.Theme.rowHeight
                         text: modelData.title
                         hint: String(modelData.count)
                         typeSize: Kit.Theme.label
@@ -572,7 +564,7 @@ Kit.Window {
                     Layout.leftMargin: 10
                     Layout.bottomMargin: 10
                     Layout.fillWidth: true
-                    visible: root.index.length > 0 && root.height > 540 * Kit.Theme.scale
+                    visible: root.index.length > 0 && root.height > Kit.Theme.grow(540)
                     color: Kit.Theme.textSecondary
                     text: root.index.length + " tools · Search works offline"
                     font.pixelSize: Kit.Theme.caption
@@ -629,7 +621,7 @@ Kit.Window {
                     Layout.preferredHeight: Math.max(38, Kit.Theme.listHeight - 4)
                     placeholderText: root.topic ? "Find inside " + root.topic.title : "Find a tool"
                     Words {
-                        visible: !query.text && query.width > 380 * Kit.Theme.scale
+                        visible: !query.text && query.width > Kit.Theme.grow(380)
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.right: parent.right
                         anchors.rightMargin: 12
@@ -742,7 +734,7 @@ Kit.Window {
                             anchors.centerIn: parent
                             spacing: 10
                             Words {
-                                Layout.preferredWidth: learnedRow.row ? Math.min(parent.width * .42, 114 * Kit.Theme.scale) : parent.width
+                                Layout.preferredWidth: learnedRow.row ? Math.min(parent.width * .42, Kit.Theme.grow(114)) : parent.width
                                 Layout.minimumWidth: 0
                                 text: learnedRow.row?.name || "Nearly there · " + learnedList.pending.length
                                 font.weight: Font.Medium
@@ -750,7 +742,7 @@ Kit.Window {
                                 maximumLineCount: 2
                             }
                             Words {
-                                visible: !!learnedRow.row && parent.width > 390 * Kit.Theme.scale
+                                visible: !!learnedRow.row && parent.width > Kit.Theme.grow(390)
                                 Layout.fillWidth: true
                                 Layout.minimumWidth: 0
                                 text: learnedRow.complete ? learnedRow.row?.does || "" :
@@ -761,7 +753,7 @@ Kit.Window {
                             Dots { level: learnedRow.row?.level || 0 }
                             Words {
                                 visible: !!learnedRow.row
-                                Layout.preferredWidth: 106 * Kit.Theme.scale
+                                Layout.preferredWidth: Kit.Theme.grow(106)
                                 Layout.minimumWidth: 0
                                 horizontalAlignment: Text.AlignRight
                                 font.pixelSize: Kit.Theme.caption
@@ -803,7 +795,7 @@ Kit.Window {
                             id: intro
                             width: parent.width - 30
                             anchors.centerIn: parent
-                            columns: width > 350 * Kit.Theme.scale ? 2 : 1
+                            columns: width > Kit.Theme.grow(350) ? 2 : 1
                             columnSpacing: 14
                             ColumnLayout {
                                 Layout.fillWidth: true
@@ -838,7 +830,7 @@ Kit.Window {
                             font.pixelSize: Kit.Theme.section
                         }
                         Row {
-                            visible: lessons.width > 525 * Kit.Theme.scale
+                            visible: lessons.width > Kit.Theme.grow(525)
                             spacing: 12
                             Repeater {
                                 model: ["Starting", "Working", "Advanced"]
@@ -855,7 +847,7 @@ Kit.Window {
                     GridLayout {
                         id: featuredGrid
                         Layout.fillWidth: true
-                        columns: width > 585 * Kit.Theme.scale ? 3 : width > 390 * Kit.Theme.scale ? 2 : 1
+                        columns: width > Kit.Theme.grow(585) ? 3 : width > Kit.Theme.grow(390) ? 2 : 1
                         columnSpacing: 10
                         rowSpacing: 10
                         Repeater {
@@ -1097,7 +1089,7 @@ Kit.Window {
         }
         Rectangle {
             Layout.fillHeight: true
-            Layout.preferredWidth: 252 * Kit.Theme.scale
+            Layout.preferredWidth: Kit.Theme.grow(252)
             color: Kit.Theme.surfaceSidebar
             visible: root.page === "catalogue" && root.learning && root.index.length > 0 && !root.inlineProgress
             ColumnLayout {
@@ -1125,7 +1117,7 @@ Kit.Window {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.minimumHeight: 0
-                    Layout.maximumHeight: Math.round(250 * Kit.Theme.scale)
+                    Layout.maximumHeight: Kit.Theme.grow(250)
                     visible: !root.showingKnown && root.started
                     clip: true
                     boundsBehavior: Flickable.StopAtBounds
@@ -1173,13 +1165,13 @@ Kit.Window {
                 Item { Layout.fillHeight: true }
                 Words {
                     Layout.fillWidth: true
-                    visible: !root.showingKnown && root.height > 480 * Kit.Theme.scale
+                    visible: !root.showingKnown && root.height > Kit.Theme.grow(480)
                     text: "Practice sites included"
                     font.weight: Font.Medium
                 }
                 Words {
                     Layout.fillWidth: true
-                    visible: !root.showingKnown && root.height > 480 * Kit.Theme.scale
+                    visible: !root.showingKnown && root.height > Kit.Theme.grow(480)
                     text: "Broken on purpose, and kept on this computer. Learn there first."
                     color: Kit.Theme.textSecondary
                     font.pixelSize: Kit.Theme.label

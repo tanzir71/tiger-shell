@@ -10,7 +10,7 @@ C.AbstractButton {
     horizontalPadding: filled ? 12 : 0
     verticalPadding: 0
     implicitWidth: implicitContentWidth + leftPadding + rightPadding
-    implicitHeight: Math.round(28 * bridge.scale)
+    implicitHeight: bridge.grow(28)
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     contentItem: PopupText {

@@ -12,7 +12,7 @@ Rectangle {
     signal kept()
 
     radius: 10
-    implicitWidth: Math.round(392 * Theme.scale)
+    implicitWidth: Theme.grow(392, Math.min(502, Screen.width - 64))
     implicitHeight: Math.max(48, layout.implicitHeight + 20)
     color: Theme.surfaceRaised
     RowLayout {

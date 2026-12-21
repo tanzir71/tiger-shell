@@ -177,7 +177,7 @@ Item {
                 Keys.onDownPressed: { list.currentIndex = 0; list.forceActiveFocus() }
                 onAccepted: if (root.matches.length) root.openCard(root.matches[0].id)
                 Text {
-                    visible: !search.text && search.width > 380 * Kit.Theme.scale
+                    visible: !search.text && search.width > Kit.Theme.grow(380)
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.right: parent.right
                     anchors.rightMargin: 12
@@ -190,7 +190,7 @@ Item {
         }
         Column {
             Layout.fillWidth: true
-            visible: root.height > 350 * Kit.Theme.scale || !!root.error
+            visible: root.height > Kit.Theme.grow(350) || !!root.error
             spacing: 4
             Text {
                 text: "Recipes"
@@ -253,14 +253,14 @@ Item {
             delegate: Kit.Row {
                 required property var modelData
                 width: list.width
-                height: Math.round(52 * Kit.Theme.scale)
+                height: Kit.Theme.grow(52)
                 selected: ListView.isCurrentItem
                 corner: 10
                 inset: 14
                 text: modelData.title
                 detail: modelData.asks.includes(". ") ?
                         modelData.asks.slice(0, modelData.asks.indexOf(". ") + 1) : modelData.asks
-                hint: width > 510 * Kit.Theme.scale ? modelData.time + "  ›" : ""
+                hint: width > Kit.Theme.grow(510) ? modelData.time + "  ›" : ""
                 glyph: root.icon(modelData)
                 Kit.Tip { text: modelData.asks; visible: parent.hovered || parent.visualFocus }
                 onClicked: root.openCard(modelData.id)

@@ -14,7 +14,7 @@ C.AbstractButton {
     property bool mono: false
     property bool symbolic: false
     implicitWidth: contentItem.implicitWidth + 12
-    implicitHeight: Math.min(30, Math.round(24 * desk.scale))
+    implicitHeight: desk.grow(24, 30)
     leftPadding: 6
     rightPadding: 6
     hoverEnabled: true
@@ -29,7 +29,7 @@ C.AbstractButton {
             source: indicator.symbolic ? indicator.glyph : indicator.desk.icon(indicator.glyph)
             isMask: true
             color: indicator.ink
-            Layout.preferredWidth: Math.min(20, Math.round(15 * indicator.desk.scale))
+            Layout.preferredWidth: indicator.desk.grow(15, 20)
             Layout.preferredHeight: Layout.preferredWidth
         }
         Text {
@@ -38,7 +38,7 @@ C.AbstractButton {
             textFormat: Text.PlainText
             color: indicator.words
             font.family: indicator.mono ? "Geist Mono" : "Geist"
-            font.pixelSize: Math.round(12 * indicator.desk.scale)
+            font.pixelSize: indicator.desk.grow(12)
         }
     }
     BarHint { button: indicator; bridge: indicator.desk; text: indicator.hint }

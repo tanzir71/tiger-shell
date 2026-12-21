@@ -68,7 +68,7 @@ Item {
     // teardown. Keep its geometry intact and disable both drawing and input.
     Binding { target: card.original; property: "opacity"; when: card.styled; value: 0 }
     Binding { target: card.original; property: "enabled"; when: card.styled; value: false }
-    Binding { target: card.parent; property: "implicitWidth"; when: card.styled; value: Math.round(340 * card.factor) - card.popup.leftPadding - card.popup.rightPadding }
+    Binding { target: card.parent; property: "implicitWidth"; when: card.styled; value: card.bridge.grow(340, Math.min(502, Screen.width - 64)) - card.popup.leftPadding - card.popup.rightPadding }
     Binding { target: card.parent; property: "implicitHeight"; when: card.styled; value: card.height }
     Binding { target: card.popup; property: "modelTimeout"; when: card.replying; value: 0 }
     Binding { target: card.popup; property: "takeFocus"; when: card.replying; value: true }

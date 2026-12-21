@@ -45,14 +45,14 @@ PlasmoidItem {
             readonly property color ink: root.missing ? desk.muted : root.showing ? desk.accent : desk.ink
             text: "X-ray"
             font.family: "Geist"
-            font.pixelSize: Math.round(12 * desk.scale)
+            font.pixelSize: desk.grow(12)
             font.weight: Font.Normal
             leftPadding: 8
             rightPadding: 8
-            implicitWidth: desk.showXray ? Math.round(64 * desk.scale) : 34
+            implicitWidth: desk.showXray ? desk.grow(64) : 34
             Layout.minimumWidth: implicitWidth
             Layout.preferredWidth: implicitWidth
-            Layout.preferredHeight: Math.min(30, Math.round(24 * desk.scale))
+            Layout.preferredHeight: desk.grow(24, 30)
             enabled: !root.waiting
             Accessible.name: "X-ray. " + root.hint
             Tiger.BarHint { button: chip; bridge: desk; text: root.hint }
@@ -60,7 +60,7 @@ PlasmoidItem {
             background: Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width
-                height: Math.min(30, Math.round(24 * desk.scale))
+                height: desk.grow(24, 30)
                 radius: 6
                 color: root.missing ? "transparent" : root.showing ? desk.palette.accentSoft || desk.chosen
                      : chip.hovered ? desk.palette.lineStrong || Qt.alpha(desk.ink, .15)
@@ -80,7 +80,7 @@ PlasmoidItem {
                     source: desk.icon("scan")
                     isMask: true
                     color: chip.ink
-                    Layout.preferredWidth: Math.min(18, Math.round(13 * desk.scale))
+                    Layout.preferredWidth: desk.grow(13, 18)
                     Layout.preferredHeight: Layout.preferredWidth
                 }
                 PC.Label {

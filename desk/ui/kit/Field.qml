@@ -7,9 +7,9 @@ C.TextField {
     property bool search: false
     // A list's own filter clears with Escape and needs no button (Choice.qml, R22.10).
     property bool clears: search
-    implicitHeight: Math.max(32, Theme.body + 14)
+    implicitHeight: Theme.grow(28) + Theme.hold(4)
     implicitWidth: 220
-    leftPadding: search ? 32 : 10
+    leftPadding: search ? Theme.grow(14, 20) + 18 : 10
     rightPadding: clears && text.length > 0 ? 30 : 10
     selectByMouse: true
     persistentSelection: edits.visible
@@ -71,7 +71,7 @@ C.TextField {
             x: 10
             anchors.verticalCenter: parent.verticalCenter
             name: "magnifying-glass"
-            edge: 14
+            edge: Theme.grow(14, 20)
             tint: Theme.textSecondary
         }
     }

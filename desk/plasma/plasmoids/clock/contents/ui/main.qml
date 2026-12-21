@@ -77,7 +77,7 @@ PlasmoidItem {
     component Words: Text {
         property int pixels: 12
         font.family: "Geist"
-        font.pixelSize: Math.round(pixels * desk.scale)
+        font.pixelSize: desk.grow(pixels)
         textFormat: Text.PlainText
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
@@ -85,7 +85,7 @@ PlasmoidItem {
     }
     component Action: C.AbstractButton {
         id: action
-        implicitHeight: Math.round(26 * desk.scale)
+        implicitHeight: desk.grow(26)
         implicitWidth: implicitContentWidth + leftPadding + rightPadding
         padding: 0
         hoverEnabled: true
@@ -121,11 +121,11 @@ PlasmoidItem {
         id: view
         bridge: desk
         spacing: 10
-        readonly property int rowSize: Math.round(30 * desk.scale)
+        readonly property int rowSize: desk.grow(30)
         readonly property date month: new Date(root.now.getFullYear(), root.now.getMonth() + root.offset, 1, 12)
         readonly property int lead: (month.getDay() + 6) % 7
         readonly property int weeks: Math.ceil((lead + new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()) / 7)
-        readonly property int noticeHeight: Math.round(48 * desk.scale)
+        readonly property int noticeHeight: desk.grow(48)
         readonly property bool more: history.count > 4
         Connections {
             target: root
@@ -139,7 +139,7 @@ PlasmoidItem {
         }
         Item {
             Layout.fillWidth: true
-            implicitHeight: Math.round(64 * desk.scale) + view.rowSize * view.weeks
+            implicitHeight: desk.grow(64) + view.rowSize * view.weeks
             RowLayout {
                 x: 6
                 width: parent.width - 6
@@ -165,7 +165,7 @@ PlasmoidItem {
                         contentItem: Item {
                             K.Icon {
                                 anchors.centerIn: parent
-                                width: Math.round(14 * desk.scale)
+                                width: desk.grow(14)
                                 height: width
                                 source: desk.icon(arrow.modelData < 0 ? "caret-left" : "caret-right")
                                 isMask: true
@@ -178,7 +178,7 @@ PlasmoidItem {
             Grid {
                 id: calendar
                 x: 18
-                y: Math.round(35 * desk.scale)
+                y: desk.grow(35)
                 width: parent.width - 36
                 columns: 7
                 Repeater {
@@ -186,7 +186,7 @@ PlasmoidItem {
                     delegate: Words {
                         required property string modelData
                         width: calendar.width / 7
-                        height: Math.round(29 * desk.scale)
+                        height: desk.grow(29)
                         horizontalAlignment: Text.AlignHCenter
                         text: modelData
                         pixels: 11
@@ -207,8 +207,8 @@ PlasmoidItem {
                         Accessible.name: Qt.formatDate(dateValue, "dddd d MMMM yyyy")
                         Rectangle {
                             anchors.centerIn: parent
-                            width: Math.round(28 * desk.scale)
-                            height: Math.round(26 * desk.scale)
+                            width: desk.grow(28)
+                            height: desk.grow(26)
                             radius: 6
                             visible: day.today
                             color: root.accent
@@ -237,7 +237,7 @@ PlasmoidItem {
         }
         Rectangle {
             Layout.fillWidth: true
-            implicitHeight: 24 + Math.round(16 * desk.scale) + recent.height + (view.more ? allButton.height : 0)
+            implicitHeight: 24 + desk.grow(16) + recent.height + (view.more ? allButton.height : 0)
             radius: 12
             color: root.surface
             RowLayout {
@@ -245,7 +245,7 @@ PlasmoidItem {
                 x: 12
                 y: 12
                 width: parent.width - 24
-                height: Math.round(16 * desk.scale)
+                height: desk.grow(16)
                 Words {
                     Layout.fillWidth: true
                     text: !history.count ? "Nothing since you signed in."
@@ -314,7 +314,7 @@ PlasmoidItem {
                     contentItem: RowLayout {
                         spacing: 10
                         Item {
-                            Layout.preferredWidth: Math.round(22 * desk.scale)
+                            Layout.preferredWidth: desk.grow(22)
                             Layout.preferredHeight: Layout.preferredWidth
                             Image {
                                 id: tile
@@ -368,7 +368,7 @@ PlasmoidItem {
             Action {
                 id: quietRow
                 width: parent.width
-                height: 24 + Math.round(31 * desk.scale)
+                height: 24 + desk.grow(31)
                 horizontalPadding: 12
                 Accessible.name: "Quiet. " + root.quietText
                 onClicked: root.choosing = !root.choosing
@@ -378,7 +378,7 @@ PlasmoidItem {
                         source: desk.icon(root.quiet ? "bell-slash" : "bell")
                         isMask: true
                         color: root.secondary
-                        Layout.preferredWidth: Math.round(16 * desk.scale)
+                        Layout.preferredWidth: desk.grow(16, 20)
                         Layout.preferredHeight: Layout.preferredWidth
                     }
                     ColumnLayout {
@@ -388,8 +388,8 @@ PlasmoidItem {
                         Words { Layout.fillWidth: true; text: root.quietText; color: root.secondary; pixels: 11 }
                     }
                     Rectangle {
-                        Layout.preferredWidth: Math.round(30 * desk.scale)
-                        Layout.preferredHeight: Math.round(18 * desk.scale)
+                        Layout.preferredWidth: desk.grow(30)
+                        Layout.preferredHeight: desk.grow(18)
                         radius: height / 2
                         color: root.quiet ? root.accent : Qt.tint(root.surface, Qt.alpha(root.ink, .2))
                         Rectangle {

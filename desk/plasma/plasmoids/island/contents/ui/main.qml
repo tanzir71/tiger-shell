@@ -280,7 +280,7 @@ PlasmoidItem {
         Layout.minimumWidth: implicitWidth
         Layout.preferredWidth: implicitWidth
         onImplicitWidthChanged: checkFit.restart()
-        Layout.preferredHeight: Math.min(30, Math.round(24 * desk.scale))
+        Layout.preferredHeight: desk.grow(24, 30)
         Accessible.name: root.workspace + (countLabel.visible ? ", " + countLabel.text : "")
         onClicked: if (!naming) root.expanded = !root.expanded
         Keys.onMenuPressed: places.openList()
@@ -338,14 +338,14 @@ PlasmoidItem {
                         anchors.centerIn: parent
                         text: "Up to 24 letters. Escape leaves it as it was."
                         font.family: "Geist"
-                        font.pixelSize: Math.round(12 * desk.scale)
+                        font.pixelSize: desk.grow(12)
                         color: desk.ink
                     }
                 }
             }
         }
         background: Rectangle {
-            height: Math.min(30, Math.round(24 * desk.scale))
+            height: desk.grow(24, 30)
             anchors.verticalCenter: parent.verticalCenter
             radius: height / 2
             color: root.expanded || places.visible ? "#1d2126" : "#060708"
@@ -371,7 +371,7 @@ PlasmoidItem {
                 clip: true
                 color: root.ink
                 font.family: "Geist"
-                font.pixelSize: Math.round(12 * desk.scale)
+                font.pixelSize: desk.grow(12)
                 selectionColor: desk.accent
                 selectedTextColor: desk.onAccent
                 Accessible.name: "Workspace name"
@@ -392,7 +392,7 @@ PlasmoidItem {
                     text: "Enter"
                     color: root.muted
                     font.family: "Geist Mono"
-                    font.pixelSize: Math.round(11 * desk.scale)
+                    font.pixelSize: desk.grow(11)
                 }
                 onClicked: editor.accepted()
             }
@@ -406,7 +406,7 @@ PlasmoidItem {
                 textFormat: Text.PlainText
                 color: root.ink
                 font.family: "Geist"
-                font.pixelSize: Math.round(12 * desk.scale)
+                font.pixelSize: desk.grow(12)
                 font.weight: Font.Medium
                 elide: Text.ElideRight
             }
@@ -420,7 +420,7 @@ PlasmoidItem {
                 elide: Text.ElideRight
                 color: root.muted
                 font.family: "Geist Mono"
-                font.pixelSize: Math.round(11 * desk.scale)
+                font.pixelSize: desk.grow(11)
             }
             Rectangle {
                 visible: root.linked && !island.flashing && !island.naming
@@ -435,7 +435,7 @@ PlasmoidItem {
         id: panel
         readonly property real scale: desk.scale
         readonly property int shown: Math.min(root.rows.length, 6)
-        readonly property int popupWidth: Math.round(480 * scale)
+        readonly property int popupWidth: desk.grow(480, Math.min(502, Screen.width - 64))
         readonly property int popupHeight: Math.round(Math.max(actionsMenu.visible ? 218 : 158, 80 + shown * 46) * scale)
         Layout.preferredWidth: popupWidth - padLeft - padRight
         Layout.preferredHeight: popupHeight - padTop - padBottom

@@ -8,8 +8,8 @@ import "kit" as Kit
 Kit.Window {
     id: root
     title: "Welcome"
-    width: Math.min(600 * Kit.Theme.scale, screen.desktopAvailableWidth - 32)
-    height: Math.min(404 * Kit.Theme.scale, screen.desktopAvailableHeight - 80)
+    width: Math.min(Kit.Theme.grow(600), screen.desktopAvailableWidth - 64)
+    height: Math.min(Kit.Theme.grow(404), screen.desktopAvailableHeight - 80)
     property int step: 0
     property string language: "en"
     property string keyboard: "us"
@@ -114,7 +114,7 @@ Kit.Window {
                 enabled: !root.busy
                 text: modelData[1]
                 checked: options.selection === modelData[0]
-                implicitHeight: 34 * Kit.Theme.scale
+                implicitHeight: Kit.Theme.grow(34)
                 implicitWidth: caption.implicitWidth + 24 + (checked ? 21 : 0)
                 onClicked: options.chosen(modelData[0])
                 contentItem: Row {
@@ -228,7 +228,7 @@ Kit.Window {
                         visible: !root.message
                         first: "Ctrl"
                         hint: "switches between them"
-                        height: 34 * Kit.Theme.scale
+                        height: Kit.Theme.grow(34)
                     }
                 }
                 Item { visible: !root.message; width: 1; height: 4 }
@@ -269,7 +269,7 @@ Kit.Window {
                         required property var modelData
                         enabled: !root.busy
                         width: (page.width - 16) / 2
-                        height: 108 * Kit.Theme.scale
+                        height: Kit.Theme.grow(108)
                         padding: 6
                         leftPadding: 6
                         rightPadding: 6
@@ -286,7 +286,7 @@ Kit.Window {
                         contentItem: Item {
                             Image {
                                 width: parent.width
-                                height: parent.height - 24 * Kit.Theme.scale
+                                height: parent.height - Kit.Theme.grow(24)
                                 source: tile.modelData.image
                                 sourceSize.width: 500
                                 fillMode: Image.PreserveAspectCrop
@@ -414,7 +414,7 @@ Kit.Window {
                                 ["folder", "Drop a file on one, find it on the other"], ["bell", "See messages on the desk"]]
                         RowLayout {
                             required property var modelData
-                            height: 38 * Kit.Theme.scale
+                            height: Kit.Theme.grow(38)
                             spacing: 12
                             Kit.Icon { name: parent.modelData[0]; tint: Kit.Theme.textSecondary }
                             Words { text: parent.modelData[1] }

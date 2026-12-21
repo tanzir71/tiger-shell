@@ -19,7 +19,7 @@ Kit.Panel {
     LayerShell.Window.exclusionZone: -1
     corner: 14
     fill: page === 3 ? Kit.Theme.surfaceWindow : Kit.Theme.surfaceMenu
-    width: Math.min(1120, screen.width - 32)
+    width: Math.min(1120, screen.width - 64)
     height: Math.min(screen.height - 130, topRow.y + topRow.height + 28 + body.contentHeight)
 
     property int page: 0

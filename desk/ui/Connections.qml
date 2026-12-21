@@ -10,7 +10,7 @@ Kit.Panel {
     id: root
     title: "Connections"
     corner: 14
-    width: Math.min(screen.width - 24, 420 * Kit.Theme.scale, 502)
+    width: Math.min(screen.width - 64, Kit.Theme.grow(420), 502)
     height: Math.min(screen.height - 100, content.implicitHeight + 28)
     property var dataSet: ({wifi: [], devices: [], vpns: [], errors: []})
     property var phones: []
@@ -18,7 +18,7 @@ Kit.Panel {
     readonly property bool temporary: !!dataSet.temporary
     readonly property bool empty: !dataSet.wifi.length && !dataSet.devices.length && !dataSet.vpns.length && !dataSet.wired
     readonly property bool noWifi: dataSet.hasWifi === false && !listening
-    readonly property int line: Math.round(44 * Kit.Theme.scale)
+    readonly property int line: Kit.Theme.grow(44)
     property bool busy: false
     property string message: ""
     property string compare: ""

@@ -39,7 +39,7 @@ Loader {
                         text: tip.text
                         textFormat: Text.PlainText
                         font.family: "Geist"
-                        font.pixelSize: Math.round(12 * tip.bridge.scale)
+                        font.pixelSize: tip.bridge.grow(12)
                         color: tip.bridge.ink
                     }
                 }

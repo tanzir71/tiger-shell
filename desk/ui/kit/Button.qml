@@ -27,7 +27,7 @@ C.Button {
         (plain || kind === "icon") && !checked && !down && !marked && !(kind === "icon" && lit) ? Theme.textSecondary :
         Theme.textPrimary
     focusPolicy: Qt.StrongFocus
-    implicitHeight: Math.max(28, Theme.label + 12)
+    implicitHeight: Theme.grow(20) + Theme.hold(8)
     implicitWidth: contentItem.implicitWidth + leftPadding + rightPadding
     leftPadding: kind === "link" ? 6 : kind === "icon" || text.length === 0 ? 6 : 12
     rightPadding: leftPadding

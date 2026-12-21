@@ -10,8 +10,8 @@ import "kit" as Kit
 Kit.Window {
     id: root
     title: info.live === false ? "This computer" : "This stick"
-    width: Math.min(590 * Kit.Theme.scale, screen.desktopAvailableWidth - 32)
-    height: Math.min(Math.max(content.implicitHeight + 38, question ? question.implicitHeight + 32 : 0, 142),
+    width: Math.min(Kit.Theme.grow(590), screen.desktopAvailableWidth - 64)
+    height: Math.min(Math.max(content.implicitHeight + 38, question ? question.requestedHeight + 32 : 0, 142),
                      screen.desktopAvailableHeight - 96)
     signal sendFiles()
     property string page: "overview"
@@ -362,7 +362,7 @@ Kit.Window {
                         required property var modelData
                         spacing: 10
                         Line {
-                            Layout.preferredWidth: 120 * Kit.Theme.scale
+                            Layout.preferredWidth: Kit.Theme.grow(120)
                             Layout.fillWidth: false
                             text: parent.modelData.name
                             maximumLineCount: 1
@@ -374,7 +374,7 @@ Kit.Window {
                             portion: root.info.used ? parent.modelData.bytes / root.info.used : 0
                         }
                         Line {
-                            Layout.preferredWidth: 60 * Kit.Theme.scale
+                            Layout.preferredWidth: Kit.Theme.grow(60)
                             Layout.fillWidth: false
                             horizontalAlignment: Text.AlignRight
                             font.pixelSize: Kit.Theme.caption
@@ -434,7 +434,7 @@ Kit.Window {
                         RowLayout {
                             required property var modelData
                             width: cleanupRows.width
-                            height: 34 * Kit.Theme.scale
+                            height: Kit.Theme.grow(34)
                             spacing: 10
                             Kit.Tick {
                                 id: box
@@ -593,7 +593,7 @@ Kit.Window {
                         required property int index
                         required property string modelData
                         width: parent.width
-                        height: 32 * Kit.Theme.scale
+                        height: Kit.Theme.grow(32)
                         spacing: 12
                         Item {
                             implicitWidth: 16
@@ -639,7 +639,7 @@ Kit.Window {
                         readonly property string reason: same ? "A copy on the same stick would not help"
                             : modelData.size < (modelData.folder ? root.medium.locked : root.medium.required) ? "Too small" : modelData.reason || ""
                         Layout.fillWidth: true
-                        implicitHeight: 53 * Kit.Theme.scale
+                        implicitHeight: Kit.Theme.grow(53)
                         padding: 10
                         leftPadding: 16
                         rightPadding: 16

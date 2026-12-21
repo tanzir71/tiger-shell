@@ -15,7 +15,7 @@ Rectangle {
     readonly property color ink: bridge.palette.textPrimary || bridge.ink
     readonly property color secondary: bridge.palette.textSecondary || bridge.secondary
     visible: playing || player?.playbackStatus === Mpris.PlaybackStatus.Paused
-    implicitHeight: 24 + Math.round(32 * bridge.scale)
+    implicitHeight: 24 + bridge.grow(32)
     color: bridge.palette.surfaceRaised || bridge.raised
     radius: 12
     RowLayout {
@@ -25,7 +25,7 @@ Rectangle {
         spacing: 12
         K.Icon {
             source: card.browser ? "firefox-esr" : card.player?.iconName || "multimedia-player"
-            Layout.preferredWidth: Math.round(32 * card.bridge.scale)
+            Layout.preferredWidth: card.bridge.grow(32)
             Layout.preferredHeight: Layout.preferredWidth
         }
         ColumnLayout {
@@ -54,7 +54,7 @@ Rectangle {
                     required property string modelData
                     required property int index
                     bridge: card.bridge
-                    width: Math.round(28 * bridge.scale)
+                    width: bridge.grow(28)
                     height: width
                     Accessible.name: index === 1 ? (card.playing ? "Pause" : "Play") : modelData
                     enabled: !!card.player && (index === 0 ? card.player.canGoPrevious : index === 2
@@ -62,7 +62,7 @@ Rectangle {
                     contentItem: Item {
                         K.Icon {
                             anchors.centerIn: parent
-                            width: Math.round(16 * card.bridge.scale)
+                            width: card.bridge.grow(16, 20)
                             height: width
                             color: action.index === 1 ? card.ink : card.secondary
                             isMask: true

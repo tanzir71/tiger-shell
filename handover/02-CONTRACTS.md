@@ -424,6 +424,8 @@ A chip on a page: `<span data-feature="xray"></span>`. Feature words: `xray tool
 
 ## Shared parts: `desk/ui/kit/`
 
+`Kit.Theme.grow(size, ceiling)` rounds the text-scaled size once, capped at the optional ceiling. `Kit.Theme.hold(size, ceiling)` keeps logical pixels fixed, with the same optional cap. Plasma's `Desk` exposes both through the same `Sizing.js`. At 150% the title stops at 28, the standard icon at 20, the bar at 38 and popups at 502. Keep 64 pixels free across the screen for window margins. `Kit.SideMenu` hosts a live sidebar below `menuThreshold` (1240 at 150%). In a short window, the body of a `Question` scrolls above the answers.
+
 Every window builds from these, so the same thing looks and behaves the same everywhere (sheet R19, R22, R27). `tests/states/Parts.qml` shows each one as its picture draws it.
 
 - `Choice {model, value; onPicked(id)}`: a drop-down list. `model` is a list of words or of `{id, title, text, why}`: `text` is said at the right, `why` greys the choice and says why beside it. From 9 choices a field on top filters, and 8 rows show before it scrolls. `emptyText` is the one grey line when there is nothing to choose. `currentIndex` and `currentText` work as in `ComboBox`

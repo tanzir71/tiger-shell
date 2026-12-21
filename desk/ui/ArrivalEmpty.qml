@@ -10,7 +10,7 @@ Item {
     signal proceed()
     ColumnLayout {
         anchors.centerIn: parent
-        width: Math.min(parent.width, 400 * Kit.Theme.scale)
+        width: Math.min(parent.width, Kit.Theme.grow(400))
         spacing: 2
         Kit.Icon {
             Layout.alignment: Qt.AlignHCenter

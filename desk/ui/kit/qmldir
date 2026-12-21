@@ -1,5 +1,6 @@
 singleton Theme 1.0 Theme.qml
 Window 1.0 Window.qml
+SideMenu 1.0 SideMenu.qml
 Panel 1.0 Panel.qml
 Button 1.0 Button.qml
 Switch 1.0 Switch.qml

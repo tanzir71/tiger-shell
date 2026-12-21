@@ -72,7 +72,7 @@ PlasmoidItem {
         RowLayout {
             Layout.leftMargin: 6
             Layout.bottomMargin: 4
-            Layout.preferredHeight: Math.round(26 * desk.scale)
+            Layout.preferredHeight: desk.grow(26)
             spacing: 10
             Words { text: battery.percent + "%"; pixels: 20; font.weight: Font.DemiBold }
             Words { text: root.estimate; color: root.secondary; Layout.fillWidth: true }
@@ -82,7 +82,7 @@ PlasmoidItem {
             Layout.fillWidth: true
             radius: 12
             color: root.raised
-            implicitHeight: Math.round(108 * desk.scale)
+            implicitHeight: desk.grow(108)
             ColumnLayout {
                 x: 12; y: 12; width: parent.width - 24; height: parent.height - 24
                 spacing: 0
@@ -90,7 +90,7 @@ PlasmoidItem {
                 Item { Layout.fillHeight: true }
                 Rectangle {
                     Layout.fillWidth: true
-                    implicitHeight: Math.round(34 * desk.scale)
+                    implicitHeight: desk.grow(34)
                     radius: 8
                     color: Qt.alpha(root.ink, .08)
                     Row {
@@ -131,7 +131,7 @@ PlasmoidItem {
         Tiger.PopupButton {
             bridge: desk
             Layout.fillWidth: true
-            implicitHeight: Math.round(42 * desk.scale)
+            implicitHeight: desk.grow(42)
             horizontalPadding: 12
             Accessible.name: "Keep the screen on. " + (root.info.awake ? "On" : "Off")
             onClicked: root.change("awake", {enabled: !root.info.awake})
@@ -139,8 +139,8 @@ PlasmoidItem {
             contentItem: RowLayout {
                 Words { Layout.fillWidth: true; text: "Keep the screen on" }
                 Rectangle {
-                    Layout.preferredWidth: Math.round(30 * desk.scale)
-                    Layout.preferredHeight: Math.round(18 * desk.scale)
+                    Layout.preferredWidth: desk.grow(30)
+                    Layout.preferredHeight: desk.grow(18)
                     radius: height / 2
                     color: root.info.awake ? desk.palette.accentBase || desk.accent : Qt.alpha(root.ink, .20)
                     Rectangle {

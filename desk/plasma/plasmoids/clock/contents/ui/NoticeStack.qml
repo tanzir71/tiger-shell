@@ -18,7 +18,7 @@ Item {
 
     Binding { target: stack.manager; property: "popupSpacing"; value: 8 }
     Binding { target: stack.manager; property: "popupEdgeDistance"; value: 8 }
-    Binding { target: stack.manager; property: "popupWidth"; value: Math.round(312 * stack.bridge.scale) }
+    Binding { target: stack.manager; property: "popupWidth"; value: stack.bridge.grow(312) }
     Binding { target: stack.manager.popupNotificationsModel; property: "sortMode"; value: Notices.Notifications.SortByDate }
     Binding { target: stack.manager.popupNotificationsModel; property: "sortOrder"; value: Qt.DescendingOrder }
 

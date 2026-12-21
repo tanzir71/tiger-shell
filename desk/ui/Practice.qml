@@ -15,7 +15,7 @@ Flickable {
     property string problem: ""
     property string pending: ""
     readonly property bool changing: pending !== "" || sites.some(site => site.busy)
-    readonly property bool narrow: body.width < 535 * Kit.Theme.scale
+    readonly property bool narrow: body.width < Kit.Theme.grow(535)
     // The built-in hover tint over the raised surface of this row.
     readonly property color onCard: Qt.tint(Kit.Theme.surfaceRaised,
         Kit.Theme.surfaceWindow.r > .5 ? Qt.alpha(Kit.Theme.textPrimary, 16 / 255) : Qt.alpha("white", 18 / 255))
@@ -107,7 +107,7 @@ Flickable {
     }
     ColumnLayout {
         id: body
-        width: Math.min(600 * Kit.Theme.scale, root.width - 44)
+        width: Math.min(Kit.Theme.grow(600), root.width - 44)
         x: (root.width - width) / 2
         y: 64
         spacing: 12
@@ -219,7 +219,7 @@ Flickable {
                             Layout.fillWidth: true
                             columns: root.narrow ? 1 : 2
                             GridLayout {
-                                columns: root.width < 325 * Kit.Theme.scale ? 2 : 3
+                                columns: root.width < Kit.Theme.grow(325) ? 2 : 3
                                 visible: site.dvwa
                                 columnSpacing: 2
                                 Words {

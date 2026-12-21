@@ -156,7 +156,7 @@ Item {
                 }
                 Words {
                     id: oldText
-                    x: Math.min(192 * Kit.Theme.scale, Math.round(parent.width * .32))
+                    x: Math.min(Kit.Theme.grow(192), Math.round(parent.width * .32))
                     width: Math.floor((parent.width - x) / 2) - 10
                     anchors.verticalCenter: parent.verticalCenter
                     color: Kit.Theme.textTertiary

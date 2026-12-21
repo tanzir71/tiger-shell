@@ -13,10 +13,10 @@ Kit.Window {
     readonly property bool pairing: choosing || (!current.paired && !arrivalsOnly)
     title: pairing ? "Pair a phone" : current.name || "Arrivals"
     // Aurorae adds a 36 high title, 4 high bottom and 4 on each side.
-    width: Math.min((pairing ? 852 : 1072) * Kit.Theme.scale, screen.desktopAvailableWidth - (pairing ? 32 : 72))
+    width: Math.min((pairing ? 852 : 1072) * Kit.Theme.scale, screen.desktopAvailableWidth - (pairing ? 64 : 72))
     height: Math.min((pairing ? setup.preferredHeight : 620) * Kit.Theme.scale,
                      screen.desktopAvailableHeight - 48, screen.height - (pairing ? 48 : 132))
-    minimumWidth: Math.min(640, screen.desktopAvailableWidth - 32)
+    minimumWidth: Math.min(640, screen.desktopAvailableWidth - 64)
     minimumHeight: Math.min(pairing ? 226 : 380, screen.desktopAvailableHeight - 48)
     property var info: ({devices: [], desk: "", main: "", picture: ""})
     property string selected: ""
@@ -183,7 +183,7 @@ Kit.Window {
         id: side
         host: root
         visible: !!root.current.paired && !root.pairing && (!root.compact || root.showPermissions)
-        width: !visible ? 0 : root.compact ? root.width : Math.round(268 * Kit.Theme.scale)
+        width: !visible ? 0 : root.compact ? root.width : Kit.Theme.grow(268)
         height: root.height
     }
     Kit.Button {

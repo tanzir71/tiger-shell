@@ -34,7 +34,7 @@ Rectangle {
     component Label: Cell {
         small: true
         color: Kit.Theme.textTertiary
-        Layout.preferredWidth: 64 * Kit.Theme.scale
+        Layout.preferredWidth: Kit.Theme.grow(64)
         Layout.fillWidth: false
     }
     component Address: Cell {

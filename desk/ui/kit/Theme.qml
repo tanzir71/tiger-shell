@@ -1,5 +1,6 @@
 pragma Singleton
 import QtQuick
+import "Sizing.js" as Sizing
 
 QtObject {
     id: theme
@@ -47,13 +48,19 @@ QtObject {
     readonly property real scale: colours.scale
     readonly property string family: "Geist"
     readonly property string mono: "Geist Mono"
-    readonly property int caption: Math.round(11 * scale)
-    readonly property int label: Math.round(12 * scale)
-    readonly property int body: Math.round(13 * scale)
-    readonly property int section: Math.round(15 * scale)
-    readonly property int title: Math.round(20 * scale)
-    readonly property int rowHeight: Math.max(26, label + 10)
-    readonly property int listHeight: Math.max(42, body + caption + 14)
+    // R20.1. Grow type and the room for it. Hold gaps and corners in logical pixels.
+    function grow(size, ceiling) { return Sizing.grow(size, scale, ceiling) }
+    function hold(size, ceiling) { return Sizing.hold(size, ceiling) }
+    readonly property int caption: grow(11)
+    readonly property int label: grow(12)
+    readonly property int body: grow(13)
+    readonly property int section: grow(15)
+    readonly property int title: grow(20, 28)
+    readonly property int icon: grow(16, 20)
+    readonly property int rowHeight: Math.min(grow(28) - 2, grow(14) + hold(18))
+    readonly property int listHeight: grow(18) + grow(14) + hold(10)
+    readonly property int menuThreshold: Math.round(640 + 1200 * (scale - 1))
+    readonly property int popupWidth: hold(Math.round(372 + 260 * (scale - 1)), 502)
 
     // A command as styled text, coloured by part: the program, its flags, and the values.
     function formatCommand(line, program, flag, value) {

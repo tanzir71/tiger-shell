@@ -110,12 +110,12 @@ PlasmoidItem {
         RowLayout {
             Layout.leftMargin: 6
             Layout.rightMargin: 6
-            Layout.preferredHeight: Math.round(24 * desk.scale)
+            Layout.preferredHeight: desk.grow(24)
             spacing: 10
             Button {
                 visible: root.adding || !!root.selected
                 Accessible.name: root.selected ? "Cancel pairing" : "Back to Bluetooth"
-                implicitWidth: Math.round(14 * desk.scale)
+                implicitWidth: desk.grow(14)
                 contentItem: K.Icon { source: desk.icon("arrow-left"); isMask: true; color: root.secondary }
                 onClicked: root.back()
             }
@@ -136,7 +136,7 @@ PlasmoidItem {
             Layout.fillWidth: true
             color: desk.palette.surfaceRaised || desk.raised
             radius: 12
-            implicitHeight: root.selected ? prompt.implicitHeight + 24 : Math.max(list.implicitHeight + 12, Math.round(50 * desk.scale))
+            implicitHeight: root.selected ? prompt.implicitHeight + 24 : Math.max(list.implicitHeight + 12, desk.grow(50))
             Column {
                 id: list
                 visible: !root.selected
@@ -149,14 +149,14 @@ PlasmoidItem {
                         readonly property var item: root.rows[index] || {}
                         width: list.width - 16
                         x: 8
-                        height: Math.round(42 * desk.scale)
+                        height: desk.grow(42)
                         spacing: 12
                         K.Icon {
                             source: desk.icon(({"Headphones": "headphones", "Mouse": "mouse", "Keyboard": "keyboard",
                                                "Phone": "device-mobile"})[line.item.type] || "bluetooth")
                             isMask: true
                             color: root.accent
-                            Layout.preferredWidth: Math.round(16 * desk.scale)
+                            Layout.preferredWidth: desk.grow(16, 20)
                             Layout.preferredHeight: Layout.preferredWidth
                         }
                         ColumnLayout {
@@ -217,7 +217,7 @@ PlasmoidItem {
         Words {
             Layout.fillWidth: true
             Layout.leftMargin: 6
-            Layout.preferredHeight: Math.round(18 * desk.scale)
+            Layout.preferredHeight: desk.grow(18)
             visible: !!text
             color: root.problem || radio.problem ? desk.warning : root.secondary
             text: root.problem || radio.problem || (root.code && !root.question ? "Waiting for the keyboard…"

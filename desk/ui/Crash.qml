@@ -11,7 +11,7 @@ Kit.Panel {
     property bool details: false
     readonly property real factor: Kit.Theme.scale
     title: program + " closed by itself"
-    width: Math.min(screen.width - 24, Math.round(340 * factor))
+    width: Math.min(screen.width - 64, Kit.Theme.grow(340, 502))
     height: actions.y + actions.height + 12
     corner: 14
     gap: 14

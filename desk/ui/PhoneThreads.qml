@@ -18,7 +18,7 @@ Item {
     }
     ListView {
         id: threads
-        width: content.messages ? Math.min(220 * Kit.Theme.scale, content.width * .4) : content.width
+        width: content.messages ? Math.min(Kit.Theme.grow(220), content.width * .4) : content.width
         height: parent.height
         model: content.visible ? content.viewModel.items : []
         spacing: content.messages ? 0 : 6

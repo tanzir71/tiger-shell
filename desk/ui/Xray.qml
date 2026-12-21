@@ -36,8 +36,8 @@ Kit.Panel {
     readonly property bool needsFile: hint || selected?.disabled === "Needs a file"
     readonly property bool canUse: !!selected && !selected.disabled && !hint && !card
     readonly property bool changes: canUse && selected.changes !== "Nothing"
-    readonly property int line: Math.round(26 * Kit.Theme.scale)
-    width: Math.min((card ? 360 : compact ? 356 : 520) * Kit.Theme.scale, screen.width - leftGap - 12)
+    readonly property int line: Kit.Theme.grow(26)
+    width: Math.min((card ? 360 : compact ? 356 : 520) * Kit.Theme.scale, screen.width - Math.max(64, leftGap + 12))
     height: Math.min(screen.height - 96, card ? empty.implicitHeight + 34 :
                      (compact ? 4 * line + 9 : 7 * line + 18) + 11 + footer.implicitHeight + 7)
 
@@ -142,7 +142,7 @@ Kit.Panel {
         font.family: Kit.Theme.family
         font.pixelSize: Kit.Theme.label
         lineHeightMode: Text.FixedHeight
-        lineHeight: Math.round(16 * Kit.Theme.scale)
+        lineHeight: Kit.Theme.grow(16)
         elide: Text.ElideRight
     }
     ColumnLayout {
@@ -156,7 +156,7 @@ Kit.Panel {
             Layout.fillWidth: true
             font.pixelSize: Kit.Theme.body
             font.weight: Font.DemiBold
-            lineHeight: Math.round(18 * Kit.Theme.scale)
+            lineHeight: Kit.Theme.grow(18)
             text: root.down ? "The desk service stopped" : root.menu.why === "no-list" ?
                   "No commands for " + root.menu.name + " yet" : "Open an app first"
         }

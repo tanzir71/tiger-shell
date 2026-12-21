@@ -156,7 +156,7 @@ Rectangle {
     component Hint: Words { color: Kit.Theme.textSecondary }
     component Action: Kit.Button {
         Layout.maximumWidth: content.width
-        onActiveFocusChanged: if (activeFocus) scroll.reveal(this)
+        onActiveFocusChanged: if (activeFocus && !(root.actionsAtFoot && parent === actions)) scroll.reveal(this)
     }
     component Level: Row {
         required property int value
@@ -172,10 +172,22 @@ Rectangle {
             }
         }
     }
+    Item {
+        id: foot
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: root.compact ? 0 : 20
+        height: root.actionsAtFoot ? actions.implicitHeight : 0
+    }
     Flickable {
         id: scroll
-        anchors.fill: parent
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: foot.top
         anchors.margins: root.compact ? 0 : 20
+        anchors.bottomMargin: foot.height ? 10 : 0
         clip: true
         contentWidth: width
         contentHeight: content.implicitHeight
@@ -405,6 +417,9 @@ Rectangle {
             }
             Item { Layout.fillHeight: true; visible: root.actionsAtFoot }
             Flow {
+                id: actions
+                parent: root.actionsAtFoot ? foot : content
+                width: parent.width
                 Layout.fillWidth: true
                 Layout.preferredHeight: implicitHeight
                 spacing: 6

@@ -74,7 +74,7 @@ Flickable {
                 width: details.width
                 height: Math.max(22, Kit.Theme.label + 10)
                 spacing: 0
-                Words { Layout.preferredWidth: 110 * Kit.Theme.scale; color: Kit.Theme.textTertiary; text: pair.modelData[0] }
+                Words { Layout.preferredWidth: Kit.Theme.grow(110); color: Kit.Theme.textTertiary; text: pair.modelData[0] }
                 Words {
                     Layout.fillWidth: true
                     text: pair.modelData[1] || ""

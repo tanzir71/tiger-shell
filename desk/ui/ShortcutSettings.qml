@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQml as Qml
 import QtQuick.Layouts
 import QtQuick.Controls.Basic as C
 import "kit" as Kit
@@ -8,12 +9,12 @@ Kit.Window {
     id: root
     title: "Shortcut"
     escapeCloses: !capture.activeFocus
-    width: Math.min(screen.desktopAvailableWidth, 800 * s)
+    width: Math.min(screen.desktopAvailableWidth - 64, 800 * s)
     height: Math.min(screen.desktopAvailableHeight, 484 * s)
-    minimumWidth: Math.min(screen.desktopAvailableWidth, 620 * s)
+    minimumWidth: Math.min(screen.desktopAvailableWidth - 64, 620 * s)
     minimumHeight: Math.min(screen.desktopAvailableHeight, 420 * s)
     readonly property real s: Kit.Theme.scale
-    readonly property bool compact: width < 735 * s
+    readonly property bool compact: width < Math.max(735 * s, Kit.Theme.menuThreshold)
     property var lists: []
     readonly property var sidebarApps: lists.filter(a => a.pinned || a.app === selected.app)
     property var apps: []
@@ -132,6 +133,10 @@ Kit.Window {
     }
     component Nav: C.AbstractButton {
         id: nav
+        Qml.Connections {
+            target: nav
+            function onClicked() { navigation.close() }
+        }
         property string glyph: ""
         property string app: ""
         property bool current: false
@@ -168,14 +173,20 @@ Kit.Window {
             }
         }
     }
+    Kit.SideMenu {
+        id: navigation
+        parent: root.contentItem
+        compact: root.width < Kit.Theme.menuThreshold
+    }
     Rectangle {
         id: sidebar
-        width: Math.min(200 * root.s - 4, root.width * .263)
+        width: navigation.compact ? 0 : Math.min(200 * root.s - 4, root.width * .263)
         height: root.height
         color: Kit.Theme.surfaceSidebar
         ColumnLayout {
-            anchors.fill: parent; anchors.margins: 8 * root.s
-            anchors.leftMargin: 8 * root.s - 4
+            parent: navigation.compact ? navigation.contentItem : sidebar
+            anchors.fill: parent; anchors.margins: Kit.Theme.hold(8)
+            anchors.leftMargin: Kit.Theme.hold(8) - 4
             spacing: 0
             ListView {
                 id: list
@@ -201,18 +212,24 @@ Kit.Window {
     ColumnLayout {
         anchors.left: sidebar.right
         anchors.top: parent.top; anchors.bottom: parent.bottom; anchors.right: parent.right
-        anchors.margins: 24 * root.s; anchors.topMargin: 18 * root.s
-        anchors.rightMargin: 24 * root.s - 4
+        anchors.margins: Kit.Theme.hold(24); anchors.topMargin: Kit.Theme.hold(18)
+        anchors.rightMargin: Kit.Theme.hold(24) - 4
         anchors.bottomMargin: (root.page === "keys" ? root.editing ? 46 : 36 : 24) * root.s
-        spacing: 14 * root.s
+        spacing: Kit.Theme.hold(14)
         RowLayout {
             Layout.fillWidth: true
+            Kit.Button {
+                visible: navigation.compact
+                text: "Menu"
+                glyph: "list-bullets"
+                onClicked: navigation.open()
+            }
             ColumnLayout {
                 Layout.fillWidth: true
-                spacing: 2 * root.s
+                spacing: Kit.Theme.hold(2)
                 Words {
                     Layout.fillWidth: true
-                    font.pixelSize: 20 * root.s; font.weight: Font.DemiBold
+                    font.pixelSize: Kit.Theme.title; font.weight: Font.DemiBold
                     text: root.page === "apps" ? "Add an app" : root.page === "line" ? "The line" :
                           root.page === "mouse" ? "Mouse buttons" : root.selected.name
                 }
@@ -262,7 +279,7 @@ Kit.Window {
         ListView {
             id: applications
             visible: root.page === "apps"
-            spacing: 2 * root.s
+            spacing: Kit.Theme.hold(2)
             Layout.fillWidth: true; Layout.fillHeight: true; clip: true
             model: root.apps.filter(a => !root.lists.some(b => b.pinned && a.app === b.app) &&
                                     a.name.toLowerCase().includes(search.text.toLowerCase()))
@@ -310,7 +327,7 @@ Kit.Window {
         }
         ColumnLayout {
             visible: root.page === "mouse"
-            Layout.fillHeight: true; Layout.fillWidth: true; spacing: 3 * root.s
+            Layout.fillHeight: true; Layout.fillWidth: true; spacing: Kit.Theme.hold(3)
             Repeater {
                 model: [{key:"back", title:"Back button", note:"Side, nearest you"},
                         {key:"forward", title:"Forward button", note:"Side, furthest away"},
@@ -345,7 +362,7 @@ Kit.Window {
             }
             Rectangle {
                 Layout.fillWidth: true; Layout.preferredHeight: 47 * root.s
-                Layout.topMargin: 10 * root.s
+                Layout.topMargin: Kit.Theme.hold(10)
                 color: Kit.Theme.surfaceRaised; radius: 8
                 Kit.Icon { x: 12 * root.s; anchors.verticalCenter: parent.verticalCenter; name: "info"; tint: Kit.Theme.textSecondary }
                 Column {
@@ -358,8 +375,8 @@ Kit.Window {
         }
         ColumnLayout {
             visible: root.page === "line"
-            Layout.topMargin: 5 * root.s
-            Layout.fillHeight: true; Layout.fillWidth: true; spacing: 12 * root.s
+            Layout.topMargin: Kit.Theme.hold(5)
+            Layout.fillHeight: true; Layout.fillWidth: true; spacing: Kit.Theme.hold(12)
             Repeater {
                 model: [
                     {title:"Where it is", note:"The panel opens from the same place.", key:"place", choices:["Left","Middle","Right"], values:["left","middle","right"], initial:"middle"},
@@ -421,7 +438,7 @@ Kit.Window {
             ColumnLayout {
                 id: editBox
                 x: 14 * root.s; y: x; width: parent.width - 2 * x
-                spacing: 12 * root.s
+                spacing: Kit.Theme.hold(12)
                 RowLayout {
                     Layout.fillWidth: true; spacing: 8
                     ColumnLayout {
@@ -551,7 +568,7 @@ Kit.Window {
                             color: "transparent"
                             Grid {
                                 anchors.centerIn: parent; anchors.horizontalCenterOffset: 3 * root.s
-                                columns: 2; spacing: Math.round(2 * root.s)
+                                columns: 2; spacing: Kit.Theme.hold(2)
                                 Repeater {
                                     model: 6
                                     Rectangle { width: Math.round(2 * root.s); height: width; radius: width / 2; color: Kit.Theme.textTertiary }

@@ -257,12 +257,12 @@ PlasmoidItem {
                         outputOnly: true
                         visible: style.show
                         mainItem: Item {
-                            width: style.showGroup ? Math.round(236 * desk.scale) : Math.min(360, Math.ceil(label.implicitWidth) + 16)
+                            width: style.showGroup ? desk.grow(236) : Math.min(360, Math.ceil(label.implicitWidth) + 16)
                             height: surface.height + 8
                             Rectangle {
                                 id: surface
                                 width: parent.width
-                                height: style.showGroup ? titles.height + 54 : Math.round(24 * desk.scale)
+                                height: style.showGroup ? titles.height + 54 : desk.grow(24)
                                 radius: style.showGroup ? 10 : 6
                                 color: desk.palette.surfaceMenu || desk.raised
                                 K.Icon {
@@ -300,13 +300,13 @@ PlasmoidItem {
                                                 required property int index
                                                 visible: index < 8
                                                 width: titles.width
-                                                height: Math.round(26 * desk.scale)
+                                                height: desk.grow(26)
                                                 Text {
                                                     x: 20
                                                     anchors.verticalCenter: parent.verticalCenter
                                                     width: age.x - x - 8
                                                     font.family: "Geist"
-                                                    font.pixelSize: Math.round(12 * desk.scale)
+                                                    font.pixelSize: desk.grow(12)
                                                     color: desk.ink
                                                     textFormat: Text.PlainText
                                                     text: windowRow.model.display || ""
@@ -318,7 +318,7 @@ PlasmoidItem {
                                                     anchors.rightMargin: 20
                                                     anchors.verticalCenter: parent.verticalCenter
                                                     font.family: "Geist Mono"
-                                                    font.pixelSize: Math.round(11 * desk.scale)
+                                                    font.pixelSize: desk.grow(11)
                                                     color: desk.palette.textTertiary || desk.muted
                                                     text: {
                                                         const stamp = windowRow.model.LastActivated

@@ -13,7 +13,7 @@ C.AbstractButton {
     property color ink: Theme.textPrimary
     // Row glyphs are grey in the pictures; the accent marks only the chosen row.
     property color glyphInk: Theme.textSecondary
-    property int corner: 6
+    property int corner: Theme.hold(6)
     // The glyph on a 26 raised tile, as the launcher's results in 1.3.
     property bool tile: false
     property int tileSize: 26
@@ -33,7 +33,7 @@ C.AbstractButton {
     readonly property bool marked: visualFocus || preview === "focus"
     implicitWidth: 280
     // 42 with two lines, 30 with one.
-    implicitHeight: detail.length > 0 ? Theme.listHeight : Math.max(30, Theme.body + 12)
+    implicitHeight: detail.length > 0 ? Theme.listHeight : Math.max(30, Theme.rowHeight)
     padding: 0
     leftPadding: inset
     rightPadding: inset
@@ -68,7 +68,7 @@ C.AbstractButton {
                 visible: !row.appIcon
                 anchors.centerIn: parent
                 name: row.glyph
-                edge: row.tile ? Math.round(row.tileSize * .54) : Math.max(16, Theme.body + 3)
+                edge: row.tile ? Math.round(row.tileSize * .54) : Theme.icon
                 tint: !row.enabled ? Theme.textTertiary : (row.selected || row.marked) && !row.tile ? Theme.accentBase : row.glyphInk
             }
             Image {

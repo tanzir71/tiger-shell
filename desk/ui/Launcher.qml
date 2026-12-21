@@ -17,12 +17,12 @@ Kit.Panel {
     LayerShell.Window.margins.right: 0
     LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityExclusive
     escapeCloses: false
-    width: Math.min(880 * s, screen.width - (s > 1.25 ? 120 : 32))
+    width: Math.min(880 * s, screen.width - (s > 1.25 ? 120 : 64))
     height: Math.min(Math.round(520 + 80 * (s - 1)), screen.height - gap - 90,
                      Math.ceil(header.height + desired + footer.height + message.height))
     readonly property real s: Kit.Theme.scale
     readonly property int split: Math.min(Math.round(width * .49), Math.round(430 + 150 * (s - 1)))
-    readonly property int rowHeight: Math.round(42 + 36 * (s - 1))
+    readonly property int rowHeight: Kit.Theme.listHeight
     readonly property bool narrow: width < 700
     readonly property bool stopped: Kit.Theme.serviceDown
     readonly property bool home: !sign && !query.text.trim()
@@ -215,7 +215,7 @@ Kit.Panel {
         width: parent.width - 36
         height: Math.round(57 + 20 * (root.s - 1))
         spacing: 12
-        Kit.Icon { name: "magnifying-glass"; tint: Kit.Theme.textSecondary; edge: Math.round(16 * root.s) }
+        Kit.Icon { name: "magnifying-glass"; tint: Kit.Theme.textSecondary; edge: Kit.Theme.grow(16, 20) }
         Words {
             visible: !!root.sign; text: root.sign
             font.pixelSize: Kit.Theme.section; font.family: Kit.Theme.mono; color: Kit.Theme.codeCommand
@@ -430,7 +430,7 @@ Kit.Panel {
             Column {
                 id: details
                 width: pane.width - 4
-                spacing: Math.round(12 * root.s)
+                spacing: Kit.Theme.hold(12)
                 RowLayout {
                     visible: root.sign !== ">"
                     width: parent.width
@@ -512,7 +512,7 @@ Kit.Panel {
                         spacing: 5
                         Kit.Icon {
                             anchors.verticalCenter: parent.verticalCenter
-                            name: parent.glyph; edge: Math.round(14 * root.s); tint: parent.ink
+                            name: parent.glyph; edge: Kit.Theme.grow(14, 20); tint: parent.ink
                         }
                         Words { text: parent.label; color: parent.ink }
                     }

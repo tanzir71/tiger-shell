@@ -202,7 +202,7 @@ Kit.Panel {
             Row {
                 id: labelRow
                 anchors.centerIn: parent
-                spacing: Math.round(7 * root.factor)
+                spacing: Kit.Theme.hold(7)
                 Kit.Icon {
                     anchors.verticalCenter: parent.verticalCenter
                     edge: Math.min(20, Math.round(15 * root.factor))

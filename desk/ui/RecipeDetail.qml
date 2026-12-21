@@ -33,8 +33,8 @@ Item {
     readonly property bool unavailable: card?.group === "Practice" && !practice
     readonly property bool ready: !!line && !locked && !unavailable
     readonly property bool busy: !!action
-    readonly property bool tight: height < 390 * Kit.Theme.scale
-    readonly property bool tiny: height < 245 * Kit.Theme.scale
+    readonly property bool tight: height < Kit.Theme.grow(390)
+    readonly property bool tiny: height < Kit.Theme.grow(245)
     readonly property string description: card?.asks || ""
     readonly property string summary: tight && description.includes(". ") ?
                                       description.slice(0, description.indexOf(". ") + 1) : description
@@ -203,7 +203,7 @@ Item {
                     x: 12; y: 9
                     width: parent.width - 24
                     columnSpacing: 12
-                    columns: width < 430 * Kit.Theme.scale ? 1 : 2
+                    columns: width < Kit.Theme.grow(430) ? 1 : 2
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 10
@@ -320,7 +320,6 @@ Item {
                 radius: 8
                 color: Kit.Theme.surfaceTerminal
                 implicitHeight: Math.max(54, words.implicitHeight + 20)
-                opacity: root.ready ? 1 : .65
                 Accessible.role: Accessible.StaticText
                 Accessible.name: root.preview
                 Flow {
@@ -367,7 +366,8 @@ Item {
                                         textFormat: Text.PlainText
                                         font.family: Kit.Theme.mono
                                         font.pixelSize: Kit.Theme.body
-                                        color: part.index === 0 ? Kit.Theme.codeCommand :
+                                        color: !root.ready ? Kit.Theme.textSecondary :
+                                               part.index === 0 ? Kit.Theme.codeCommand :
                                                part.modelData.startsWith("-") ? Kit.Theme.codeFlag : Kit.Theme.codeValue
                                         anchors.verticalCenter: parent.verticalCenter
                                     }
@@ -432,7 +432,7 @@ Item {
                             Words {
                                 Layout.alignment: Qt.AlignTop
                                 Layout.fillWidth: false
-                                Layout.preferredWidth: Math.min(138 * Kit.Theme.scale, body.width * .32)
+                                Layout.preferredWidth: Math.min(Kit.Theme.grow(138), body.width * .32)
                                 color: explanation.index === 0 ? Kit.Theme.codeCommand :
                                        text.startsWith("-") ? Kit.Theme.codeFlag : Kit.Theme.codeValue
                                 text: explanation.modelData[0].replace(/\{([a-z]+)\}/g, (_, key) =>
@@ -496,7 +496,7 @@ Item {
             x: root.gap
             width: parent.width - x * 2
             y: root.tight ? 8 : 18
-            columns: width < 480 * Kit.Theme.scale ? 1 : 2
+            columns: width < Kit.Theme.grow(480) ? 1 : 2
             rowSpacing: 8
             columnSpacing: 12
             Flow {
@@ -513,7 +513,7 @@ Item {
                 }
                 Fact { text: root.card?.time || ""; glyph: "clock" }
                 Fact {
-                    visible: !!root.card?.admin || actions.width > 640 * Kit.Theme.scale
+                    visible: !!root.card?.admin || actions.width > Kit.Theme.grow(640)
                     text: root.card?.admin ? "Asks for admin" : "No admin"
                     glyph: "lock-simple"
                 }

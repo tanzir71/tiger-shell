@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import "Sizing.js" as Sizing
 import org.kde.plasma.workspace.dbus as DBus
 import org.kde.kirigami as K
 
@@ -24,6 +25,9 @@ Item {
     // A running Plasma shell may keep its original defaultFont until next login.
     property int textSize: 0
     readonly property real scale: textSize ? textSize / 100 : Math.max(1, K.Theme.defaultFont.pointSize / 10)
+    function grow(size, ceiling) { return Sizing.grow(size, scale, ceiling) }
+    function hold(size, ceiling) { return Sizing.hold(size, ceiling) }
+    readonly property int popupWidth: hold(Math.round(372 + 260 * (scale - 1)), Math.min(502, Screen.width - 64))
     readonly property real barSpace: Screen.width / scale
     readonly property bool showSaved: barSpace >= 1210
     readonly property bool showXray: barSpace >= 1080

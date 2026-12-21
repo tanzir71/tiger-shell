@@ -40,7 +40,7 @@ C.ComboBox {
         lit = items.findIndex(item => !item.why && fits(item, filter))
     }
     implicitWidth: 220
-    implicitHeight: 28
+    implicitHeight: Theme.grow(20) + 8
     leftPadding: 8
     rightPadding: 28
     font.family: Theme.family
@@ -87,13 +87,13 @@ C.ComboBox {
     popup: C.Popup {
         x: -5
         y: 0
-        width: control.width + 10
+        width: Math.min(control.width + 10, 502, Screen.width - 64)
         padding: 5
         topPadding: 5
         bottomPadding: 5
-        // Rows are 26; with nothing to show, one grey line as tall as a row.
-        implicitHeight: topPadding + bottomPadding + (control.filters ? 36 : 0) +
-                        Math.max(1, Math.min(control.shown.length, 8)) * 26
+        // With nothing to show, leave one grey line as tall as a row.
+        implicitHeight: topPadding + bottomPadding + (control.filters ? filterField.height + 4 : 0) +
+                        Math.max(1, Math.min(control.shown.length, 8)) * Theme.rowHeight
         modal: false
         focus: true
         closePolicy: C.Popup.CloseOnEscape | C.Popup.CloseOnPressOutside
@@ -125,7 +125,7 @@ C.ComboBox {
                 id: filterField
                 visible: control.filters
                 width: parent.width
-                height: 32
+                height: Theme.grow(28) + 4
                 search: true
                 clears: false
                 font.pixelSize: Theme.body
@@ -153,7 +153,7 @@ C.ComboBox {
                 id: list
                 visible: control.shown.length > 0
                 width: parent.width
-                height: Math.min(contentHeight, 8 * 26)
+                height: Math.min(contentHeight, 8 * Theme.rowHeight)
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 model: control.shown
@@ -170,7 +170,7 @@ C.ComboBox {
                     readonly property var item: control.items[modelData] || ({title: "", text: "", why: ""})
                     readonly property bool on: control.lit === modelData
                     width: list.width
-                    height: 26
+                    height: Theme.rowHeight
                     enabled: !item.why
                     hoverEnabled: true
                     focusPolicy: Qt.NoFocus

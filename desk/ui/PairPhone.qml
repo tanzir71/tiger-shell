@@ -212,7 +212,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: 72 * page.factor
                 height: width
-                radius: 20 * page.factor
+                radius: Kit.Theme.hold(20)
                 color: Kit.Theme.surfaceHover
                 Image {
                     anchors.centerIn: parent
@@ -339,7 +339,7 @@ Item {
             spacing: 8
             Kit.Icon {
                 name: group.wireless ? "wifi-high" : "bluetooth"
-                edge: Math.round(14 * page.factor)
+                edge: Kit.Theme.grow(14, 20)
                 tint: Kit.Theme.textSecondary
             }
             Words { text: group.wireless ? "Wi-Fi" : "Bluetooth"; font.weight: Font.Medium }
@@ -393,7 +393,7 @@ Item {
                     id: tick
                     visible: page.view === "permissions"
                     name: "check"
-                    edge: Math.round(18 * page.factor)
+                    edge: Kit.Theme.grow(18, 20)
                     anchors.verticalCenter: parent.verticalCenter
                     tint: Kit.Theme.stateOk
                 }

@@ -169,7 +169,8 @@ Item {
                 }
             }
             Kit.Button {
-                text: "What it may do"
+                text: view.host.width < Kit.Theme.menuThreshold ? "Menu" : "What it may do"
+                Accessible.description: "What the phone may do"
                 surface: Kit.Theme.surfaceHover
                 onClicked: view.host.showPermissions = true
             }
