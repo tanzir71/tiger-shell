@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**555 of 607 finished.** 49 to do, 3 built, not checked, 459 checked, 96 left out.
+**556 of 607 finished.** 49 to do, 2 built, not checked, 460 checked, 96 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-18 Small screens, and the last look | 1 of 1 | - | - |
 | M12-19 The Shelf | 1 of 1 | - | - |
 | M12-20 Phone switches | 0 of 18 | - | R29.1-14, F54, F55, F56, F57 |
-| M13-01 Offline learning paths | 6 of 9 | F58, F59, F60 | - |
+| M13-01 Offline learning paths | 7 of 9 | F59, F60 | - |
 | M13-02 Three alarms in Watch | 0 of 11 | - | X5.1-7, F61, F62, F63, F64 |
 
 ## Left out, and why
@@ -168,6 +168,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X4.4 Not yet** (2026-12-21, codex): Compared the wrong finding, 2/3 colours. Amber clue points to a column in the local log and withholds the result. Uses a real field.
 - **X4.5 The file is gone, or changed** (2026-12-21, codex): Compared the changed sample warning and restore action, 2/2 colours. It covers missing files too and names factors.log.
 - **X4.6 The path is finished** (2026-12-21, codex): Compared the finish section, 2/3 colours. Outcome, review and Traffic. The first action revisits incident evidence as requested for defensive work.
+- **F58 Check offline findings** (2026-12-21, codex): In a network-disabled Linux container, test_all_findings_offline ran 18 real commands. Each returned the expected finding. All 18 wrong findings got a clue without the answer and extra arguments were refused.
 - **F23 Your line is compared like a command** (2026-12-21, codex): Five different invalid lines gave specific feedback on program, flag, value, file and extra words. None was delivered. All six trusted lines ran against local evidence with no network.
 - **F52 The Shelf** (2026-12-21, codex): In Wayland Plasma, a Qt app dropped three files on Home. Reading listed none until All workspaces. Drag all delivered all three original URLs to a second Qt window, then a single drag preserved spaces, # and %. Moved file greyed, removal kept the file. Service restart cleared the Shelf. Repeated in reverse at 150% and opened the file in Kate. Phone handoff tested with a mock.
 - **R20.1 What grows and what does not** (2026-12-21, codex): The reference is a sizing table. Checked the running Toolbox and Menu at 1280 by 720 with 150% text. Qt measured 28 px titles, 20 px icons, 502 px popups and a fixed question footer. The four-theme matrix gave 456 clean text checks. The separate 72-view rerun caught no missing or clipped lesson buttons.
@@ -201,4 +202,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R16.3 On an installed system** (2026-12-21, codex): This computer, one meter, four rows and no stick actions as drawn. Percentages use each real fraction of bytes used, so the last bar is 53.8 of 72 rather than the longer illustrative fill. KWin surround differs.
 - **R16.4 Leave no trace** (2026-12-21, codex): Same temporary warning, memory meter, Open Files and Send to phone. Real detected media can also offer setup or copying. Frame edges and percent use native drawing and live values.
 - **R16.5 What will happen** (2026-12-21, codex): Three rows show the named stick, allocation and labels above Cancel and Choose a passphrase. The meter reflects actual bytes. Two pixels of Qt rounding and native frame shadows differ.
-- **R16.6 Choosing a passphrase** (2026-12-21, codex): Same masked entries, reveal controls, length feedback, mismatch and disabled action. The dots count the synthetic input. Text edges and KWin frame vary. Tested typed confirmation separately.

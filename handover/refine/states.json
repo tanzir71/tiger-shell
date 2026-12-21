@@ -16487,10 +16487,10 @@
    "have": "See the optional brief",
    "where": "Learn",
    "prove": "With networking off, run the 18 real lines against the packaged examples and check each finding. A wrong answer must not give away the right one.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "In a network-disabled Linux container, test_all_findings_offline ran 18 real commands. Each returned the expected finding. All 18 wrong findings got a clue without the answer and extra arguments were refused.",
    "by": "codex",
-   "at": "2026-12-21T09:54Z"
+   "at": "2026-12-21T09:55Z"
   },
   {
    "id": "F59",
