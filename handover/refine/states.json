@@ -8990,10 +8990,10 @@
    "title": "More than one person",
    "sheet": "Starting, signing in, locking, leaving: Signing in and unlocking look the same",
    "note": "Only on an installed system with more than one account.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The two sample accounts and Someone else line up above the field. Date and time are live, keyboard outside the comparison box.",
    "by": "codex",
-   "at": "2026-12-21T03:13Z",
+   "at": "2026-12-21T03:14Z",
    "compared": "2026-12-21T03:13Z",
    "points": [
     7,
