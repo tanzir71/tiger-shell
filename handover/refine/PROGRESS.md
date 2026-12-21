@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**442 of 569 finished.** 100 to do, 27 built, not checked, 384 checked, 58 left out.
+**443 of 569 finished.** 100 to do, 26 built, not checked, 385 checked, 58 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -45,7 +45,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-05 Watch | 7 of 7 | - | - |
 | M12-06 Connections | 6 of 6 | - | - |
 | M12-07 Capture | 12 of 12 | - | - |
-| M12-08 Speaking | 7 of 13 | R13.20-24, F44 | - |
+| M12-08 Speaking | 8 of 13 | R13.21-24, F44 | - |
 | M12-09 Look and Loadouts | 0 of 13 | - | R14.1-13 |
 | M12-10 Welcome | 0 of 10 | - | R15.1-10 |
 | M12-11 The stick | 0 of 13 | - | R16.1-12, F45 |
@@ -127,6 +127,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R13.17 Writing** (2026-12-21, codex): 80 by 38 Writing… alone. Island shade matches. Font edges and shadow differ.
 - **R13.18 Written** (2026-12-21, codex): 312 by 80, Bangla with the same sentence above In Slate and a green tick. Two island samples agree. Font edges differ. Also timed a synthetic result pasted into real Kate.
 - **R13.19 The window changed** (2026-12-21, codex): The same final words over an amber warning and Copy the words. Both sampled colours agree. Switched real Kate windows, recovered from the button and verified the secret MIME value. Text edges differ.
+- **R13.20 Nothing heard** (2026-12-21, codex): 280 by 38 silent input with crossed mic, source and Change. Island shade agrees, subpixel font and shadow differences.
 - **R13.3 A screen, with two monitors** (2026-12-21, codex): Two 200 by 118 cards, numbers, dark overlay and Screen segment align on two 644 by 360 KWin outputs. Display names were X11-0 and X11-1 and the desktop shows behind the translucent fill. Key 2 changed the active KWin output to X11-1. Image saving used a separate X11 test.
 - **R13.6 Taking the picture in 3 seconds** (2026-12-21, codex): The small dark 64 px timer, corner and white numeral align. Shift with Photo counted down to a saved, copied screenshot. The live Konsole frame and contents differ. Used Spectacle XCB over Xvfb because KWin QPainter cancelled ScreenShot2.
 - **R13.7 Saved** (2026-12-21, codex): All six colour points, preview size and Open, Send to phone and Delete align. The thumbnail shows the actual test screen. Repeated under the debugger after preserving the native layout on dismissal. No more grid warnings or crash.
@@ -160,4 +161,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R11.14 Off** (2026-12-20, codex): The off switch, sentence and all three choices agree. Reopened the real editor and found its saved switch off. Text and arrow edges differ.
 - **R11.15 Two rules for the same thing** (2026-12-20, codex): Save, Cancel, the three fields and the overlap warning agree. Only the edges of the text differ.
 - **R11.16 All your rules** (2026-12-20, codex): All three rule sentences, grips, switches and footer agree apart from glyph edges. Dragged a real saved rule down and read back the new order.
-- **R11.17 A rule needs a phone** (2026-12-20, codex): The unpaired icon, two lines and Pair a phone agree. Software text edges differ.
