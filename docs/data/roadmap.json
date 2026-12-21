@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T01:46Z",
+ "updated": "2026-12-21T02:10Z",
  "milestones": [
   {
    "id": "M0",
@@ -1489,10 +1489,10 @@
      "summary": "Where the space went, and a copy that starts on a second stick.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "See which folders use the most space, check a passphrase as you type and make a bootable copy on another stick.",
      "started": "2026-12-21T01:46Z",
-     "finished": "",
+     "finished": "2026-12-21T02:10Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T02:10Z",
+   "id": "M12-11",
+   "state": "done",
+   "text": "See which folders use the most space, check a passphrase as you type and make a bootable copy on another stick.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T01:46Z",
    "id": "M12-10",
@@ -2228,13 +2235,6 @@
    "id": "M9-02",
    "state": "doing",
    "text": "Fixed the Kali command client, desktop identities, Toolbox dots and uninstall policy. 21 session tests pass. Next: run install, setup and undo under systemd and verify the panels and keys.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:25Z",
-   "id": "M9-01",
-   "state": "tested",
-   "text": "Seven browser tests passed. Orca read the home page, Toolbox and a manual article in Firefox on Kali.",
    "by": "codex"
   }
  ]
