@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**564 of 607 finished.** 38 to do, 5 built, not checked, 468 checked, 96 left out.
+**565 of 607 finished.** 38 to do, 4 built, not checked, 469 checked, 96 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-19 The Shelf | 1 of 1 | - | - |
 | M12-20 Phone switches | 0 of 18 | - | R29.1-14, F54, F55, F56, F57 |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
-| M13-02 Three alarms in Watch | 6 of 11 | X5.7, F61, F62, F63, F64 | - |
+| M13-02 Three alarms in Watch | 7 of 11 | F61, F62, F63, F64 | - |
 
 ## Left out, and why
 
@@ -168,6 +168,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X5.4 The router changed** (2026-12-21, codex): Plasma 340x98, 3/4 colours. Persistent router notice shows Look closer before Leave network. Live listener popup underneath is outside the measured card.
 - **X5.5 A program opens a door** (2026-12-21, codex): Plasma 340x114, 3/4 colours. Same icon, port and two actions. The wording allows for a firewall and avoids claiming an unobserved launch source.
 - **X5.6 A new keyboard** (2026-12-21, codex): Plasma 340x98, all four colours. Held keyboard with refusal first, then approval. Software shadow and text edges differ.
+- **X5.7 Your only keyboard** (2026-12-21, codex): Plasma 340x114, all three colours. Neutral keyboard icon, only-keyboard explanation, unplug advice and acknowledgement. Software rendering differs.
 - **X4.1 More than one path** (2026-12-21, codex): KWin 1180x690, 7/9 colours. Web apps first, three offline cards and progress. Account investigation changes the summary and tools. Added Back to Learn for small screens.
 - **X4.2 A step with a file and an answer** (2026-12-21, codex): KWin 1180x760, 10/14 colours. Six selectable rows, file, command gap, finding and two help modes. Defensive recovery record replaces word list. Standard field and sidebar metrics shift the lower controls.
 - **X4.3 Right** (2026-12-21, codex): Compared the answer section, 2/4 colours. Green interpretation and next action. Account recovery and its longer next step replace guessing.
@@ -201,4 +202,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R17.3 Starting** (2026-12-21, codex): QEMU Plymouth showed only the tiger at one second, then the USB 2 line after five. The type edges differ slightly in Pango on the full black screen.
 - **R17.1 The four choices** (2026-12-21, codex): QEMU BIOS and UEFI showed four 460 by 62 rows, 18 px glyphs, the right help and timer. Kalo fills the real 1440 by 900 screen, so its crop differs. GRUB draws bitmap font edges.
 - **R17.2 More** (2026-12-21, codex): No scaling error in either QEMU boot. Seven 34 px rows on UEFI, no icons or first-page help. End revealed the extra live entry, Esc went back. BIOS omits firmware. Full-screen Kalo crop and GRUB bitmap font edges differ.
-- **R16.13 Both stopped** (2026-12-21, codex): Two 59 px rows, flasks, text and Start actions line up in Toolbox. The crop is inside the window, and software text edges differ at the button samples.
