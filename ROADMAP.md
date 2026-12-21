@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 108 of 120 built
+## The desk: 109 of 120 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -215,14 +215,14 @@ The less common moments, and the last look at all of them.
 | M12-19 The Shelf | Built | Drop files on the island and drag them out in another workspace |
 | M12-20 Phone switches | Planned |  |
 
-### M13 Optional (1 of 2)
+### M13 Optional (2 of 2)
 
 Offline investigations and three local alarms in Watch.
 
 | Item | State | Note |
 |---|---|---|
 | M13-01 Offline learning paths | Built | Investigate account events, recorded traffic and files in 18 offline lessons. |
-| M13-02 Three alarms in Watch | Building now |  |
+| M13-02 Three alarms in Watch | Built | Watch can warn you about router changes, new listening programs and extra USB keyboards. |
 
 ### Later, the desk
 
