@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**634 of 649 finished.** 3 to do, 12 built, not checked, 553 checked, 81 left out.
+**635 of 649 finished.** 3 to do, 11 built, not checked, 554 checked, 81 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 2 of 2 | - | - |
 | M10-08 Find a tool | 9 of 9 | - | - |
-| M10-09 The tool's own column | 9 of 21 | R7.10-12, R24.6-9, R24.11-13, R24.16-17 | - |
+| M10-09 The tool's own column | 10 of 21 | R7.11-12, R24.6-9, R24.11-13, R24.16-17 | - |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 12 of 12 | - | - |
@@ -157,6 +157,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R7.7 Described only** (2026-12-21, codex): The information-only tool has one manual action and a short hint. There is no empty follow-up block.
 - **R7.8 The question** (2026-12-21, codex): The two-choice question has no primary action. The real comparison pair and the local topic change the line breaks.
 - **R7.9 Right** (2026-12-21, codex): The tick and answer feedback appear with Put in Terminal and Next tool. Quiz choices can trade places.
+- **R7.10 Not that one** (2026-12-21, codex): The wrong choice has a red cross and the retry hint names that choice. It uses the real comparison pair.
 - **R7.3 Found, and the first one chosen** (2026-12-21, codex): Five local reviews in the shared order with the first selected and explained. The detail shows a saved project and an example instead of a live site. KWin adds title buttons.
 - **R7.4 Nothing found** (2026-12-21, codex): The empty state echoes the query and offers three usable local suggestions. The two extra examples reflect the revised tasks and sit under the hint.
 - **R24.1 One job, with everything in it** (2026-12-21, codex): Web job with the installed filter, level groups and first level open. Counts reflect the catalogue and the selected starter is its local site component review.
@@ -191,4 +192,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R29.14 Padma** (2026-12-21, codex): Checked Padma surfaces, teal switches, footer and settings order. The name of the network appears only when available.
 - **F54 Off means off** (2026-12-21, codex): Two fresh Wayland logins in an isolated container. Pair opened TCP and UDP 1716. Link off removed both and pgrep found no daemon after Dolphin and forced D-Bus activation. Tests preserve pairing metadata. No physical handset for reconnect.
 - **F55 A desk without a phone** (2026-12-21, codex): The fresh session opened desk windows with no listener until Pair. Tests checked automatic, manual and both private command lines and session marker removal.
-- **F56 What needs the phone goes with it** (2026-12-21, codex): Compared the off file menu, saved capture, mic list, control centre and explicit ring query. Verified the phone gates in Shelf and Arrivals and ran the desktop suite. Local files remain available.

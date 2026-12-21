@@ -4153,10 +4153,10 @@
    "title": "Not that one",
    "sheet": "Toolbox: The right column, state by state",
    "note": "Names what the wrong answer really is. You learn two things.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The wrong choice has a red cross and the retry hint names that choice. It uses the real comparison pair.",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T14:00Z",
    "points": [
     3,
