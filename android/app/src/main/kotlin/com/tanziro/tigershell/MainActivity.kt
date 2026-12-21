@@ -36,6 +36,7 @@ import com.tanziro.tigershell.desk.TrackpadSettings
 import com.tanziro.tigershell.desk.TransportKind
 import com.tanziro.tigershell.desk.TypingHistory
 import com.tanziro.tigershell.files.ReceivedFileStorage
+import com.tanziro.tigershell.files.SharedPeerInfo
 import com.tanziro.tigershell.link.BluetoothHidController
 import com.tanziro.tigershell.link.BluetoothPermissions
 import com.tanziro.tigershell.link.DeskInputSender
@@ -48,12 +49,14 @@ import com.tanziro.tigershell.ui.kit.TigerButton
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
 import com.tanziro.tigershell.ui.refine.RefinePreviewHost
 import com.tanziro.tigershell.ui.refine.previewThemeIsLight
+import com.tanziro.tigershell.ui.screens.DeskViewScreen
 import com.tanziro.tigershell.ui.screens.FindDeskScreen
 import com.tanziro.tigershell.ui.screens.PlainBluetoothScreen
 import com.tanziro.tigershell.ui.screens.SettingsScreen
 import com.tanziro.tigershell.ui.screens.SpeakScreen
 import com.tanziro.tigershell.ui.screens.TigerShellRoot
 import com.tanziro.tigershell.ui.theme.TigerTheme
+import com.tanziro.tigershell.view.ViewPeerInfo
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -136,6 +139,8 @@ class MainActivity : AppCompatActivity() {
         val arrivalsManager = app.arrivalsManager
         val noticeManager = app.deskNoticeManager
         val controlManager = app.deskControlManager
+        val sharedFolderManager = app.sharedFolderManager
+        val deskViewManager = app.deskViewManager
         handleShareIntent(intent)
 
         setContent {
@@ -160,6 +165,8 @@ class MainActivity : AppCompatActivity() {
             val deskTheme by controlManager.deskTheme.collectAsStateWithLifecycle()
             val deskLocked by controlManager.deskLocked.collectAsStateWithLifecycle()
             val isRinging by controlManager.ringer.isRinging.collectAsStateWithLifecycle()
+            val sharedState by sharedFolderManager.state.collectAsStateWithLifecycle()
+            val deskViewState by deskViewManager.state.collectAsStateWithLifecycle()
             var recentSent by remember { mutableStateOf<List<String>>(emptyList()) }
             val desks by deskFinder.desks.collectAsStateWithLifecycle()
 
@@ -222,6 +229,7 @@ class MainActivity : AppCompatActivity() {
             var showPlainBluetooth by rememberSaveable { mutableStateOf(false) }
             var showSpeak by rememberSaveable { mutableStateOf(false) }
             var showSettings by rememberSaveable { mutableStateOf(false) }
+            var showDeskView by rememberSaveable { mutableStateOf(false) }
             var manuallyOpenedFindDesk by rememberSaveable { mutableStateOf(false) }
             var batteryBannerDismissed by rememberSaveable { mutableStateOf(false) }
 
@@ -293,8 +301,58 @@ class MainActivity : AppCompatActivity() {
 
             val activeFeatures = activeDesk?.deviceId?.let { deskFeaturesMap[it] } ?: DeskFeatureFlags()
 
+            LaunchedEffect(desks, deskFeaturesMap, deskLocked) {
+                val pairedIds = desks.filter { it.isPaired }.map { it.deviceId }.toSet()
+                val conn = deskFinder.activeConnection()
+                    ?: anyPairedDesk?.let { deskFinder.connectionFor(it.deviceId) }
+                val features = conn?.deviceId?.let { deskFeaturesMap[it] } ?: DeskFeatureFlags()
+                val sharedPeer = conn?.let {
+                    val st = it.state.value
+                    SharedPeerInfo(
+                        deviceId = it.deviceId,
+                        certFingerprint = it.certificateFingerprint,
+                        transport = if (st.isReachable) st.transport else TransportKind.NONE,
+                        isPaired = st.isPaired,
+                        filesAllowed = features.files,
+                    )
+                }
+                sharedFolderManager.onPeerStateChanged(sharedPeer, pairedIds)
+
+                val viewPeer = conn?.let {
+                    val st = it.state.value
+                    ViewPeerInfo(
+                        deviceId = it.deviceId,
+                        certFingerprint = it.certificateFingerprint,
+                        transport = if (st.isReachable) st.transport else TransportKind.NONE,
+                        isPaired = st.isPaired,
+                        isLocked = deskLocked,
+                        filesAllowed = features.files,
+                        trackpadAllowed = features.trackpadAndTyping,
+                    )
+                }
+                deskViewManager.onPeerStateChanged(viewPeer)
+            }
+
             TigerTheme(spec = themeSpec, textScale = textScale) {
-                if (showSettings) {
+                if (showDeskView) {
+                    DeskViewScreen(
+                        state = deskViewState,
+                        onPress = { button, fx, fy -> deskViewManager.sendPress(button, fx, fy) },
+                        onOpenType = {
+                            deskViewManager.closeSession()
+                            showDeskView = false
+                            openTabOverride = DeskTab.TYPE
+                        },
+                        onReconnect = { deskViewManager.openSession() },
+                        onDone = {
+                            deskViewManager.closeSession()
+                            showDeskView = false
+                        },
+                        onBackgrounded = {
+                            deskViewManager.onBackgrounded()
+                        },
+                    )
+                } else if (showSettings) {
                     PinchTextScaleBox(
                         enabled = true,
                         textScale = textScale,
@@ -494,6 +552,17 @@ class MainActivity : AppCompatActivity() {
                         onLookAgain = { deskFinder.refresh() },
                         onOpenSpeak = { showSpeak = true },
                         onOpenSettings = { showSettings = true },
+                        onOpenDeskView = {
+                            showDeskView = true
+                            deskViewManager.openSession()
+                        },
+                        sharedState = sharedState,
+                        onSharedSelectItem = { item -> sharedFolderManager.selectItem(item) },
+                        onSharedDownloadFolder = { folder -> sharedFolderManager.downloadFolder(folder) },
+                        onSharedStopDownload = { sharedFolderManager.stopDownload() },
+                        onSharedNavigateBreadcrumb = { idx -> sharedFolderManager.navigateToBreadcrumb(idx) },
+                        onSharedConfirmChanged = { item -> sharedFolderManager.confirmChangedItem(item) },
+                        onSharedDismissChanged = { sharedFolderManager.dismissChangedItemPrompt() },
                         activeFeatures = activeFeatures,
                         onSelectTheme = { selection ->
                             scope.launch { themeRepo.setThemeSelection(selection) }

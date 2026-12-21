@@ -347,6 +347,209 @@
     421,
     844
    ]
+  },
+  {
+   "id": "X10.1",
+   "item": "A8-01",
+   "title": "The desk’s shared folder",
+   "sheet": "X10 A folder both can open",
+   "note": "Only names and sizes come across. A file comes when you press it.",
+   "status": "built",
+   "said": "",
+   "by": "gemini",
+   "at": "2026-12-21T14:23Z",
+   "picture": "handover/design/optional/X10/X10.1.jpg",
+   "numbers": "handover/design/optional/X10-shared-folder.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ],
+   "compared": "2026-12-21T14:21Z",
+   "points": [
+    6,
+    6
+   ],
+   "ours": "handover/android/compare/X10/X10.1.jpg"
+  },
+  {
+   "id": "X10.2",
+   "item": "A8-01",
+   "title": "Getting one, and having it",
+   "sheet": "X10 A folder both can open",
+   "note": "",
+   "status": "built",
+   "said": "",
+   "by": "gemini",
+   "at": "2026-12-21T14:23Z",
+   "picture": "handover/design/optional/X10/X10.2.jpg",
+   "numbers": "handover/design/optional/X10-shared-folder.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ],
+   "compared": "2026-12-21T14:21Z",
+   "points": [
+    6,
+    7
+   ],
+   "ours": "handover/android/compare/X10/X10.2.jpg"
+  },
+  {
+   "id": "X10.3",
+   "item": "A8-01",
+   "title": "The desk is away",
+   "sheet": "X10 A folder both can open",
+   "note": "The names stay, so you know what is there. Pressing one asks for it when the desk is back.",
+   "status": "built",
+   "said": "",
+   "by": "gemini",
+   "at": "2026-12-21T14:23Z",
+   "picture": "handover/design/optional/X10/X10.3.jpg",
+   "numbers": "handover/design/optional/X10-shared-folder.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ],
+   "compared": "2026-12-21T14:22Z",
+   "points": [
+    5,
+    5
+   ],
+   "ours": "handover/android/compare/X10/X10.3.jpg"
+  },
+  {
+   "id": "X10.5",
+   "item": "A8-01",
+   "title": "Nothing shared yet",
+   "sheet": "X10 A folder both can open",
+   "note": "",
+   "status": "built",
+   "said": "",
+   "by": "gemini",
+   "at": "2026-12-21T14:23Z",
+   "picture": "handover/design/optional/X10/X10.5.jpg",
+   "numbers": "handover/design/optional/X10-shared-folder.txt",
+   "size": [
+    412,
+    107
+   ],
+   "part": [
+    0,
+    0,
+    412,
+    107
+   ],
+   "compared": "2026-12-21T14:22Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "handover/android/compare/X10/X10.5.jpg"
+  },
+  {
+   "id": "X11.1",
+   "item": "A8-02",
+   "title": "All of it",
+   "sheet": "X11 A slow look at the desk",
+   "note": "A picture every second, not a film. Press to click, hold for right-click.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "picture": "handover/design/optional/X11/X11.1.jpg",
+   "numbers": "handover/design/optional/X11-slow-look.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ],
+   "compared": "2026-12-21T14:22Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "handover/android/compare/X11/X11.1.jpg"
+  },
+  {
+   "id": "X11.2",
+   "item": "A8-02",
+   "title": "Closer",
+   "sheet": "X11 A slow look at the desk",
+   "note": "Pinch, or press Zoom. The small picture shows where you are.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "picture": "handover/design/optional/X11/X11.2.jpg",
+   "numbers": "handover/design/optional/X11-slow-look.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ],
+   "compared": "2026-12-21T14:22Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "handover/android/compare/X11/X11.2.jpg"
+  },
+  {
+   "id": "X11.3",
+   "item": "A8-02",
+   "title": "Over Bluetooth",
+   "sheet": "X11 A slow look at the desk",
+   "note": "Says how old the picture is, so nobody presses on something that moved.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "picture": "handover/design/optional/X11/X11.3.jpg",
+   "numbers": "handover/design/optional/X11-slow-look.txt",
+   "size": [
+    421,
+    844
+   ],
+   "part": [
+    0,
+    0,
+    421,
+    844
+   ],
+   "compared": "2026-12-21T14:22Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "handover/android/compare/X11/X11.3.jpg"
   }
  ],
  "checks": [
@@ -359,6 +562,34 @@
    "have": "Version 0.1.0 is unsigned. Android refuses it",
    "where": ".github/workflows/android-release.yml (ready), the repository's secrets (the owner), docs/data/android-release.json",
    "prove": "apksigner verify passes, and the file installs on an emulator",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "FX10",
+   "item": "A8-01",
+   "from": "M13-06",
+   "title": "Shared folder protocol and safety",
+   "want": "Peer/cert-correlated tiger-folder list/get/read/stop, SHA-256 verified copy, folder traversal safety, wait/retry and offline Comes later",
+   "have": "Not implemented on Android yet",
+   "where": "android/desk PhoneExtrasModels, android/app SharedFolderManager & FilesScreen",
+   "prove": "Unit and manager tests cover two paired desks, re-pairing cert change, zero-byte/multi-chunk SHA-256, stop, refresh, wait/send-now, disk full, path traversal and offline queue",
+   "status": "built",
+   "said": "",
+   "by": "gemini",
+   "at": "2026-12-21T14:23Z"
+  },
+  {
+   "id": "FX11",
+   "item": "A8-02",
+   "from": "M13-07",
+   "title": "Slow look protocol, coordinates and lifecycle",
+   "want": "Peer/cert-correlated tiger-view open/next/press/done, reverse zoom/letterbox coords, single-use frames, FLAG_SECURE and immediate memory clear",
+   "have": "Not implemented on Android yet",
+   "where": "android/desk PhoneExtrasModels, android/app DeskViewManager & DeskViewScreen",
+   "prove": "Unit and manager tests cover denial, timeout, 1s/4s polling, reverse coords, stale/replay rejection, permission loss, Done, background pause and peer change",
    "status": "todo",
    "said": "",
    "by": "",

@@ -38,11 +38,13 @@ import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.DeskTab
 import com.tanziro.tigershell.desk.FileTransferItem
 import com.tanziro.tigershell.desk.LocaleDigits
+import com.tanziro.tigershell.desk.SharedFolderItem
 import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.TigerThemeId
 import com.tanziro.tigershell.desk.TrackpadSettings
 import com.tanziro.tigershell.desk.TransferStatus
 import com.tanziro.tigershell.desk.TransportKind
+import com.tanziro.tigershell.files.SharedFolderUiState
 import com.tanziro.tigershell.link.DeskInputSender
 import com.tanziro.tigershell.ui.kit.DeskKeySink
 import com.tanziro.tigershell.ui.kit.DeskKeyStrip
@@ -116,6 +118,14 @@ fun TigerShellRoot(
     onLookAgain: () -> Unit = onOpenFindDesk,
     onOpenSpeak: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
+    onOpenDeskView: (() -> Unit)? = null,
+    sharedState: SharedFolderUiState = SharedFolderUiState(),
+    onSharedSelectItem: (SharedFolderItem) -> Unit = {},
+    onSharedDownloadFolder: (SharedFolderItem) -> Unit = {},
+    onSharedStopDownload: () -> Unit = {},
+    onSharedNavigateBreadcrumb: (Int) -> Unit = {},
+    onSharedConfirmChanged: (SharedFolderItem) -> Unit = {},
+    onSharedDismissChanged: () -> Unit = {},
     activeFeatures: DeskFeatureFlags = DeskFeatureFlags(),
     onSelectTheme: (ThemeSelection) -> Unit,
     initialTab: DeskTab = DeskTab.TRACKPAD,
@@ -251,6 +261,14 @@ fun TigerShellRoot(
                     onSendOverBluetoothAnyway = onSendOverBluetoothAnyway,
                     onRetryTransfer = onRetryTransfer,
                     onOpenReceivedFile = onOpenReceivedFile,
+                    sharedState = if (activeFeatures.files) sharedState else SharedFolderUiState(),
+                    onSharedSelectItem = onSharedSelectItem,
+                    onSharedDownloadFolder = onSharedDownloadFolder,
+                    onSharedStopDownload = onSharedStopDownload,
+                    onSharedNavigateBreadcrumb = onSharedNavigateBreadcrumb,
+                    onSharedConfirmChanged = onSharedConfirmChanged,
+                    onSharedDismissChanged = onSharedDismissChanged,
+                    onLookAgain = onLookAgain,
                     arrivalsContent = if (arrivals.isNotEmpty() || autoKeepKinds.isNotEmpty()) {
                         {
                             ArrivalsSection(
@@ -288,6 +306,15 @@ fun TigerShellRoot(
                     onSetStartOnBoot = onSetStartOnBoot,
                     onOpenFindDesk = onOpenFindDesk,
                     onOpenSettings = onOpenSettings,
+                    onOpenDeskView = if (deskStatus.isConnected &&
+                        !deskStatus.isLocked &&
+                        activeFeatures.files &&
+                        activeFeatures.trackpadAndTyping
+                    ) {
+                        onOpenDeskView
+                    } else {
+                        null
+                    },
                     onSelectTheme = onSelectTheme,
                     onSelectTab = { currentTab = it },
                     filesTodayCount = transfers.size,
@@ -368,6 +395,7 @@ private fun DeskShell(
     onSetStartOnBoot: (Boolean) -> Unit,
     onOpenFindDesk: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenDeskView: (() -> Unit)? = null,
     onSelectTheme: (ThemeSelection) -> Unit,
     onSelectTab: (DeskTab) -> Unit,
     filesTodayCount: Int,
@@ -483,6 +511,23 @@ private fun DeskShell(
 
             if (compactMode) {
                 return@Column
+            }
+
+            if (onOpenDeskView != null) {
+                TigerActionRow(
+                    title = stringResource(R.string.view_home_row_title),
+                    subtitle = stringResource(R.string.view_home_row_sub),
+                    leadingIcon = R.drawable.ic_monitor,
+                    leadingTint = colours.accentBase,
+                    onClick = onOpenDeskView,
+                    trailing = {
+                        TigerIcon(
+                            resId = R.drawable.ic_caret_right,
+                            size = 16.dp,
+                            tint = colours.textTertiary,
+                        )
+                    },
+                )
             }
 
             if (needsLocalNetworkPermission) {

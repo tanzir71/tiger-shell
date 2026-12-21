@@ -2,7 +2,7 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 27 of 28 built
+## Phone app: 27 of 30 built
 
 ### A1 Pairing (5 of 5)
 
@@ -81,8 +81,15 @@ The states the first pictures did not show, and a file that installs.
 | A7-04 Sending, speaking, and Padma | Built | File transfer states, Hold-to-talk nothing-heard recovery and Padma light theme match the reference screens |
 | A7-05 An app that installs | Paused | Waiting for the owner's key |
 
+### A8 Optional phone extras (0 of 2)
+
+The shared folder and slow look at the desk, chosen by the owner.
+
+| Item | State | Note |
+|---|---|---|
+| A8-01 Shared folder from the desk | Building now |  |
+| A8-02 Slow look at the desk | Planned |  |
+
 ### Later, phone app
 
-- **See the desk on the phone** (P01). For emergencies with no monitor near. It depends on the desk doing its part first.
-- **Full screen and pinch to zoom the desk** (P02). Comes with seeing the desk.
 - **Unlock the desk from the phone** (P03). Needs a careful security design before any code.

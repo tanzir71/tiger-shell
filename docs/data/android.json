@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T12:55Z",
+ "updated": "2026-12-21T14:03Z",
  "milestones": [
   {
    "id": "A1",
@@ -450,25 +450,45 @@
      "by": "gemini"
     }
    ]
+  },
+  {
+   "id": "A8",
+   "title": "Optional phone extras",
+   "summary": "The shared folder and slow look at the desk, chosen by the owner.",
+   "items": [
+    {
+     "id": "A8-01",
+     "title": "Shared folder from the desk",
+     "summary": "Browse Shared with phone, pick files or folders, verify every copy.",
+     "effort": "M",
+     "feature": [
+      "arrivals",
+      "phone"
+     ],
+     "status": "doing",
+     "note": "",
+     "started": "2026-12-21T14:03Z",
+     "finished": "",
+     "by": "gemini"
+    },
+    {
+     "id": "A8-02",
+     "title": "Slow look at the desk",
+     "summary": "A still picture every second, zoom with overview, tap or hold to click.",
+     "effort": "M",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
   }
  ],
  "later": [
-  {
-   "id": "P01",
-   "title": "See the desk on the phone",
-   "why": "For emergencies with no monitor near. It depends on the desk doing its part first.",
-   "feature": [
-    "phone"
-   ]
-  },
-  {
-   "id": "P02",
-   "title": "Full screen and pinch to zoom the desk",
-   "why": "Comes with seeing the desk.",
-   "feature": [
-    "phone"
-   ]
-  },
   {
    "id": "P03",
    "title": "Unlock the desk from the phone",

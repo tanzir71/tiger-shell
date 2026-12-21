@@ -74,7 +74,16 @@ class FileTransferManager(
     var onPhoneReceivedSaved: ((SavedFileResult) -> Unit)? = null
 
     @Volatile
+    var onDeskFolderMessage: ((deviceId: String, certFingerprint: String, bytes: ByteArray) -> Unit)? = null
+
+    @Volatile
+    var onDeskViewMessage: ((deviceId: String, certFingerprint: String, bytes: ByteArray) -> Unit)? = null
+
+    @Volatile
     var filesEnabledProvider: (String) -> Boolean = { true }
+
+    @Volatile
+    var trackpadEnabledProvider: (String) -> Boolean = { true }
 
     init {
         ensureChannels()
@@ -111,7 +120,7 @@ class FileTransferManager(
     private fun handleIncomingSharePacket(conn: DeskConnection, np: NetworkPacket) {
         val filename = np.getStringOrNull("filename")
         if (filename != null && TigerSmallMessages.isTigerControlFile(filename)) {
-            handleTigerControlFile(filename, np)
+            handleTigerControlFile(conn, filename, np)
             return
         }
 
@@ -144,9 +153,8 @@ class FileTransferManager(
         }
     }
 
-    private fun handleTigerControlFile(filename: String, np: NetworkPacket) {
-        val payload = np.payload
-        if (payload == null) return
+    private fun handleTigerControlFile(conn: DeskConnection, filename: String, np: NetworkPacket) {
+        val payload = np.payload ?: return
         val bytes = try {
             val stream = payload.inputStream ?: return
             val out = ByteArrayOutputStream()
@@ -169,7 +177,26 @@ class FileTransferManager(
             payload.close()
         }
 
+        val activeConn = deskFinder.activeConnection()
+        val isSelectedPaired = activeConn != null &&
+            activeConn.deviceId == conn.deviceId &&
+            activeConn.certificateFingerprint == conn.certificateFingerprint &&
+            conn.state.value.isPaired
+
         when {
+            com.tanziro.tigershell.desk.PhoneExtrasProtocol.isFolderControlFile(filename) -> {
+                if (!isSelectedPaired || !filesEnabledProvider(conn.deviceId)) return
+                onDeskFolderMessage?.invoke(conn.deviceId, conn.certificateFingerprint, bytes)
+            }
+            com.tanziro.tigershell.desk.PhoneExtrasProtocol.isViewControlFile(filename) -> {
+                if (!isSelectedPaired ||
+                    !filesEnabledProvider(conn.deviceId) ||
+                    !trackpadEnabledProvider(conn.deviceId)
+                ) {
+                    return
+                }
+                onDeskViewMessage?.invoke(conn.deviceId, conn.certificateFingerprint, bytes)
+            }
             filename.startsWith(TigerSmallMessages.PREFIX_RECEIPT) -> {
                 val receipt = TigerSmallMessages.decodeReceipt(bytes) ?: return
                 if (receipt.kept) {

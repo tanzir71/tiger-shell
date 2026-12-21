@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**12 of 13 finished.** 1 to do, 0 built, not checked, 12 checked, 0 left out.
+**12 of 22 finished.** 5 to do, 5 built, not checked, 12 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -11,6 +11,8 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | A7-03 What the phone must allow | 3 of 3 | - | - |
 | A7-04 Sending, speaking, and Padma | 3 of 3 | - | - |
 | A7-05 An app that installs | 0 of 1 | - | F53 |
+| A8-01 Shared folder from the desk | 0 of 5 | X10.1-3, X10.5, FX10 | - |
+| A8-02 Slow look at the desk | 0 of 4 | - | X11.1-3, FX11 |
 
 ## Checked last
 

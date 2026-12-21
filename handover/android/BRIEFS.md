@@ -113,3 +113,13 @@ Pictures: R21.10-12. Every transfer says one of five things: its size, Waiting, 
 
 ### A7-05 An app that installs
 Feature: F53. The release has an **unsigned** APK, and Android refuses to install those, while the download page offers it. The workflow is ready. Only the owner can make the key: `handover/OWNER.md` says how, in four steps. Until the four secrets exist, do this much: set `signed` to false and `available` to false in `docs/data/android-release.json`, then `block` the item with "Waiting for the owner's key". When they exist: run the workflow on a new tag, check with `apksigner verify --print-certs`, install the file itself on an emulator, fill in the size and SHA-256, and set both to true.
+
+# A8 Optional phone extras
+
+The owner chose two optional phone extensions (`X10` and `X11`) to pair with desktop milestones `M13-06` and `M13-07`. Full contract in `handover/GEMINI-NEON-PHONE.md`.
+
+### A8-01 Shared folder from the desk
+Pictures: X10.1-3, X10.5. Feature: FX10. Read-only `tiger-folder-<digits>.json` catalogue on the paired KDE Connect share channel (v1, bounded 4096/65536 bytes, strict device + certificate + request correlation, requires Files permission). Browse root and nested folders, show breadcrumb, progress, Stop, SHA-256 verified On both copy, Bluetooth >= 10 MiB wait retry, and cached offline listing with Comes later.
+
+### A8-02 Slow look at the desk
+Pictures: X11.1-3. Feature: FX11. Foreground-only `tiger-view-<digits>.json` viewer on the paired share channel (requires Files and Trackpad/typing, `FLAG_SECURE`, in-memory frames only). Deliberate open, pending poll, 1 s Wi-Fi / 4 s Bluetooth picture updates with monotonic age warning, pinch and button zoom with overview, Fit all, single-use frame-bound left/right press with reverse coordinate mapping, existing Type flow, and immediate clear on Done, pause, lock, disconnect or timeout.

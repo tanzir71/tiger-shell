@@ -68,6 +68,8 @@ object TigerSmallMessages {
     const val PREFIX_RECEIPT = "tiger-receipt-"
     const val PREFIX_ARRIVED = "tiger-arrived-"
     const val PREFIX_WANT = "tiger-want-"
+    const val PREFIX_FOLDER = "tiger-folder-"
+    const val PREFIX_VIEW = "tiger-view-"
     const val MAX_JSON_BYTES = 64 * 1024
 
     private val json = Json {

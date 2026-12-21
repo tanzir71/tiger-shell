@@ -384,4 +384,38 @@
     <string name="home_files_today">%1$d today</string>
 
     <string name="speak_nothing_heard">Nothing heard the last time. Hold the button while you speak.</string>
+
+    <!-- X10 Shared folder & X11 Slow look (A8) -->
+    <string name="shared_section_title">Shared with this phone</string>
+    <string name="shared_section_at">Shared with this phone, at %1$s</string>
+    <string name="shared_items_one">1 item</string>
+    <string name="shared_items_many">%1$d items</string>
+    <string name="shared_comes_later">Comes later</string>
+    <string name="shared_empty_title">Nothing is shared yet</string>
+    <string name="shared_empty_body">On the desk, right-click a file and choose Share with phone.</string>
+    <string name="shared_size_today">%1$s, today</string>
+    <string name="shared_changed_title">This file changed on the desk</string>
+    <string name="shared_changed_body">%1$s is newer than the version you asked for. Download the new copy?</string>
+    <string name="shared_download_folder">Get folder</string>
+    <string name="shared_choose_folder">Save destination</string>
+
+    <string name="view_title">The desk</string>
+    <string name="view_home_row_title">See the desk</string>
+    <string name="view_home_row_sub">A picture every second</string>
+    <string name="view_status_wifi">A picture a second, over Wi-Fi</string>
+    <string name="view_status_zoom_wifi">%1$d%%, over Wi-Fi</string>
+    <string name="view_status_zoom_bt">%1$d%%, over Bluetooth</string>
+    <string name="view_status_bt">Slow, over Bluetooth</string>
+    <string name="view_status_pending">Asking the desk…</string>
+    <string name="view_status_stopped">Sharing stopped</string>
+    <string name="view_hint_wifi">A new picture every second. Pinch to see more.</string>
+    <string name="view_age_one">This picture is 1 second old. The next one is coming.</string>
+    <string name="view_age_many">This picture is %1$d seconds old. The next one is coming.</string>
+    <string name="view_pending_body">Accept on the desk to see it here. No answer stops the request after 30 seconds.</string>
+    <string name="view_reconnect">Reconnect</string>
+    <string name="view_bar_point">Point</string>
+    <string name="view_bar_type">Type</string>
+    <string name="view_bar_zoom">Zoom</string>
+    <string name="view_bar_fit_all">Fit all</string>
+    <string name="view_bar_done">Done</string>
 </resources>

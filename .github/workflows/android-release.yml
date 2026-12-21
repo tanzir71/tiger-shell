@@ -127,6 +127,7 @@ jobs:
       - name: Verify download URL and update docs/data/android-release.json
         env:
           GH_TOKEN: ${{ github.token }}
+          REL_SIGNED: ${{ steps.sign.outputs.signed }}
           REL_VERSION: ${{ steps.version.outputs.version }}
           REL_DATE: ${{ steps.version.outputs.date }}
           REL_SIZE: ${{ steps.artifact.outputs.size_label }}
@@ -140,9 +141,11 @@ jobs:
           import json
           import os
           path = "docs/data/android-release.json"
+          is_signed = os.environ["REL_SIGNED"] == "true"
           data = {
               "schema": 1,
-              "available": True,
+              "signed": is_signed,
+              "available": is_signed,
               "version": os.environ["REL_VERSION"],
               "date": os.environ["REL_DATE"],
               "size": os.environ["REL_SIZE"],

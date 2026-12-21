@@ -120,6 +120,11 @@ class DeskConnection(
 
     val deviceId: String get() = info.id
     val currentInfo: DeviceInfo get() = info
+    val certificateFingerprint: String
+        get() = runCatching {
+            val md = MessageDigest.getInstance("SHA-256")
+            md.digest(info.certificate.encoded).joinToString("") { "%02x".format(it) }
+        }.getOrDefault("")
 
     override val protocolVersion: Int get() = info.protocolVersion
     override val certificate: Certificate get() = info.certificate

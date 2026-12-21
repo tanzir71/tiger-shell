@@ -1,6 +1,7 @@
 {
  "schema": 1,
- "available": true,
+ "signed": false,
+ "available": false,
  "version": "0.1.2",
  "date": "2026-12-21",
  "size": "5.8 MB",

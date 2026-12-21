@@ -384,4 +384,38 @@
     <string name="home_files_today">আজ %1$dটি</string>
 
     <string name="speak_nothing_heard">শেষবার কিছু শোনা যায়নি। কথা বলার সময় বোতামটি চেপে ধরে রাখুন।</string>
+
+    <!-- X10 Shared folder & X11 Slow look (A8) -->
+    <string name="shared_section_title">এই ফোনের সঙ্গে শেয়ার করা</string>
+    <string name="shared_section_at">এই ফোনের সঙ্গে শেয়ার করা, %1$s-এ</string>
+    <string name="shared_items_one">১টি আইটেম</string>
+    <string name="shared_items_many">%1$dটি আইটেম</string>
+    <string name="shared_comes_later">পরে আসবে</string>
+    <string name="shared_empty_title">এখনো কিছু শেয়ার করা হয়নি</string>
+    <string name="shared_empty_body">ডেস্কে কোনো ফাইলে রাইট-ক্লিক করে Share with phone বেছে নিন।</string>
+    <string name="shared_size_today">%1$s, আজ</string>
+    <string name="shared_changed_title">ডেস্কে ফাইলটি বদলে গেছে</string>
+    <string name="shared_changed_body">%1$s আপনি যা চেয়েছিলেন তার চেয়ে নতুন। নতুন কপি আনবেন?</string>
+    <string name="shared_download_folder">ফোল্ডার আনুন</string>
+    <string name="shared_choose_folder">রাখার জায়গা</string>
+
+    <string name="view_title">ডেস্ক</string>
+    <string name="view_home_row_title">ডেস্ক দেখুন</string>
+    <string name="view_home_row_sub">প্রতি সেকেন্ডে একটি ছবি</string>
+    <string name="view_status_wifi">প্রতি সেকেন্ডে একটি ছবি, ওয়াই-ফাইয়ে</string>
+    <string name="view_status_zoom_wifi">%1$d%%, ওয়াই-ফাইয়ে</string>
+    <string name="view_status_zoom_bt">%1$d%%, ব্লুটুথে</string>
+    <string name="view_status_bt">ধীর গতি, ব্লুটুথে</string>
+    <string name="view_status_pending">ডেস্কের অনুমতি চাওয়া হচ্ছে…</string>
+    <string name="view_status_stopped">দেখানো বন্ধ হয়েছে</string>
+    <string name="view_hint_wifi">প্রতি সেকেন্ডে নতুন ছবি। আরও দেখতে পিঞ্চ করুন।</string>
+    <string name="view_age_one">এই ছবিটি ১ সেকেন্ড আগের। পরেরটি আসছে।</string>
+    <string name="view_age_many">এই ছবিটি %1$d সেকেন্ড আগের। পরেরটি আসছে।</string>
+    <string name="view_pending_body">এখানে দেখতে ডেস্কে অনুমতি দিন। ৩০ সেকেন্ডে উত্তর না এলে অনুরোধ থেমে যাবে।</string>
+    <string name="view_reconnect">আবার যুক্ত হোন</string>
+    <string name="view_bar_point">পয়েন্ট</string>
+    <string name="view_bar_type">লিখুন</string>
+    <string name="view_bar_zoom">জুম</string>
+    <string name="view_bar_fit_all">পুরোটা</string>
+    <string name="view_bar_done">শেষ</string>
 </resources>
