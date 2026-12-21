@@ -4063,10 +4063,10 @@
    "title": "Described only",
    "sheet": "Toolbox: The right column, state by state",
    "note": "Says so once, and offers the manual. No dead button.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The manual action and no-example hint appear. The catalogue description differs and the empty follow-up block is absent.",
    "by": "codex",
-   "at": "2026-12-20T15:48Z",
+   "at": "2026-12-21T03:39Z",
    "compared": "2026-12-20T15:49Z",
    "points": [
     1,

@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**522 of 569 finished.** 33 to do, 14 built, not checked, 451 checked, 71 left out.
+**523 of 569 finished.** 33 to do, 13 built, not checked, 451 checked, 72 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
 | M10-08 Find a tool | 3 of 9 | R24.1-2, R24.18, R24.21 | R7.3, F3 |
-| M10-09 The tool's own column | 5 of 21 | R7.7-10, R24.6-9, R24.16-17 | R7.5, R7.11-12, R24.11-13 |
+| M10-09 The tool's own column | 6 of 21 | R7.8-10, R24.6-9, R24.16-17 | R7.5, R7.11-12, R24.11-13 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
@@ -76,6 +76,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R6.12 Padma**: Compared the Padma six-result layout using an offline file check. The network mapping action is excluded here too.
 - **R7.4 Nothing found**: The empty results and the three suggestion buttons appeared. Two suggestions differ because the supported set uses local tasks. Their vertical position differs too.
 - **R7.6 A tool with a window**: The app opens from the correct button. The live catalogue labels capture as possibly needing admin. The status dots, facts and follow-up wording differ.
+- **R7.7 Described only**: The manual action and no-example hint appear. The catalogue description differs and the empty follow-up block is absent.
 - **R8.6 Yours, and ready**: The marked network view was exercised with local traffic, but the depicted network mapping recipe is still unavailable under M10-12. Not claiming that command as verified.
 - **R9.1 Terminal, with a command typed**: Compared all six tiles, five rows and footer at 1000 by 378 using Git. The pictured offensive examples are outside this pass.
 - **R9.5 An unknown command**: Compared the same empty-state size and suggestion button. The brief requires hiding unknown text. The button opens the suggested local manual, and the requested offensive examples are absent.
