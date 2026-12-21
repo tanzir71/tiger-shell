@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**562 of 607 finished.** 38 to do, 7 built, not checked, 466 checked, 96 left out.
+**563 of 607 finished.** 38 to do, 6 built, not checked, 467 checked, 96 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-19 The Shelf | 1 of 1 | - | - |
 | M12-20 Phone switches | 0 of 18 | - | R29.1-14, F54, F55, F56, F57 |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
-| M13-02 Three alarms in Watch | 4 of 11 | X5.5-7, F61, F62, F63, F64 | - |
+| M13-02 Three alarms in Watch | 5 of 11 | X5.6-7, F61, F62, F63, F64 | - |
 
 ## Left out, and why
 
@@ -166,6 +166,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X5.2 What changed, and what now** (2026-12-21, codex): KWin, 7/7 colours. Compared before, now, gateway, possible causes and three actions. Live name, timestamp and hardware vary. The detail explains what Keep watching does and links back to the alarm.
 - **X5.3 What you decided** (2026-12-21, codex): KWin, 3/4 colours. Three decisions with dates, Ask again and Let it type. The sidebar highlights history and the keyboard row names the only-keyboard exception.
 - **X5.4 The router changed** (2026-12-21, codex): Plasma 340x98, 3/4 colours. Persistent router notice shows Look closer before Leave network. Live listener popup underneath is outside the measured card.
+- **X5.5 A program opens a door** (2026-12-21, codex): Plasma 340x114, 3/4 colours. Same icon, port and two actions. The wording allows for a firewall and avoids claiming an unobserved launch source.
 - **X4.1 More than one path** (2026-12-21, codex): KWin 1180x690, 7/9 colours. Web apps first, three offline cards and progress. Account investigation changes the summary and tools. Added Back to Learn for small screens.
 - **X4.2 A step with a file and an answer** (2026-12-21, codex): KWin 1180x760, 10/14 colours. Six selectable rows, file, command gap, finding and two help modes. Defensive recovery record replaces word list. Standard field and sidebar metrics shift the lower controls.
 - **X4.3 Right** (2026-12-21, codex): Compared the answer section, 2/4 colours. Green interpretation and next action. Account recovery and its longer next step replace guessing.
@@ -201,4 +202,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R17.2 More** (2026-12-21, codex): No scaling error in either QEMU boot. Seven 34 px rows on UEFI, no icons or first-page help. End revealed the extra live entry, Esc went back. BIOS omits firmware. Full-screen Kalo crop and GRUB bitmap font edges differ.
 - **R16.13 Both stopped** (2026-12-21, codex): Two 59 px rows, flasks, text and Start actions line up in Toolbox. The crop is inside the window, and software text edges differ at the button samples.
 - **R16.14 Starting** (2026-12-21, codex): The passphrase, Stop and the muted second Start match, including all seven colour points. Only text edges and the crop inside Toolbox differ.
-- **R16.16 It did not start** (2026-12-21, codex): Warning, message, Which one and Try again match with all five colour points. Font edges and the crop inside the window differ.
