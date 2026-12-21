@@ -2591,9 +2591,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:54Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:54Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R4/R4.9.jpg",
    "picture": "handover/design/refine/R4/R4.9.jpg",
    "numbers": "handover/design/refine/R4-popups.txt",
    "size": [
@@ -8697,13 +8700,16 @@
    "title": "Starting",
    "sheet": "Starting, signing in, locking, leaving: Between the menu and the desk",
    "note": "The tiger and one line. The line appears only after 5 seconds.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "QEMU Plymouth showed only the tiger at one second, then the USB 2 line after five. The type edges differ slightly in Pango on the full black screen.",
    "by": "codex",
    "at": "2026-12-21T02:54Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:54Z",
+   "points": [
+    0,
+    0
+   ],
+   "ours": "tests/parity/refine/R17/R17.3.jpg",
    "picture": "handover/design/refine/R17/R17.3.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -8727,9 +8733,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:54Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:54Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R17/R17.4.jpg",
    "picture": "handover/design/refine/R17/R17.4.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -8753,9 +8762,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:54Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:54Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R17/R17.5.jpg",
    "picture": "handover/design/refine/R17/R17.5.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -9039,9 +9051,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:54Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:54Z",
+   "points": [
+    0,
+    0
+   ],
+   "ours": "tests/parity/refine/R17/R17.16.jpg",
    "picture": "handover/design/refine/R17/R17.16.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -9065,9 +9080,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:54Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:54Z",
+   "points": [
+    0,
+    0
+   ],
+   "ours": "tests/parity/refine/R17/R17.17.jpg",
    "picture": "handover/design/refine/R17/R17.17.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
