@@ -8204,10 +8204,10 @@
    "title": "On an installed system",
    "sheet": "The stick and practice sites: Storage",
    "note": "Says This computer. No stick words, no saving buttons.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "This computer, one meter, four rows and no stick actions as drawn. Percentages use each real fraction of bytes used, so the last bar is 53.8 of 72 rather than the longer illustrative fill. KWin surround differs.",
    "by": "codex",
-   "at": "2026-12-21T02:07Z",
+   "at": "2026-12-21T02:10Z",
    "compared": "2026-12-21T02:08Z",
    "points": [
     1,
