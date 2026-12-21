@@ -6493,10 +6493,10 @@
    "title": "No network",
    "sheet": "Watch and Connections: Watch",
    "note": "Replaces “No single connection”.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Both the empty side list and the Open Connections action agree. Measured icon and button placement agree, with one pixel of text rounding.",
    "by": "codex",
-   "at": "2026-12-21T00:10Z",
+   "at": "2026-12-21T00:14Z",
    "compared": "2026-12-21T00:14Z",
    "points": [
     3,
