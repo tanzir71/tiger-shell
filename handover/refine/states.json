@@ -17058,10 +17058,10 @@
    "have": "Works only for the same 63",
    "where": "areas/cheats.py act manual",
    "prove": "man nmap opens from the sheet",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The bundled review manual rendered with man -l offline. Verified the review action launches that file, and verified the ordinary man -w lookup and Konsole arguments independently.",
    "by": "codex",
-   "at": "2026-12-21T14:06Z"
+   "at": "2026-12-21T14:09Z"
   },
   {
    "id": "F34",
