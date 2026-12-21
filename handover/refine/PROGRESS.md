@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**498 of 569 finished.** 49 to do, 22 built, not checked, 435 checked, 63 left out.
+**499 of 569 finished.** 49 to do, 21 built, not checked, 436 checked, 63 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-11 The stick | 13 of 13 | - | - |
 | M12-12 Put a copy back | 1 of 1 | - | - |
 | M12-13 Practice sites | 6 of 6 | - | - |
-| M12-14 The start menu, starting and leaving | 7 of 9 | R4.9 | R17.18 |
+| M12-14 The start menu, starting and leaving | 8 of 9 | - | R17.18 |
 | M12-15 Signing in and the lock screen | 0 of 10 | - | R17.6-15 |
 | M12-16 The service and its notices | 0 of 1 | - | F48 |
 | M12-17 The website says what waits | 0 of 3 | - | F49, F50, F51 |
@@ -126,6 +126,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R4.9 Safe to pull out** (2026-12-21, codex): The same final frame on black in Plymouth, including the tiger and both lines. The picture frames the full screen over wallpaper. Tiny type-edge differences in the guest.
 - **R17.5 Wrong passphrase** (2026-12-21, codex): The warning, field, cursor and tiger line up in QEMU with small font edge differences. Separate live-boot hook test verified the countdown and three-attempt limit.
 - **R17.16 Saving** (2026-12-21, codex): The tiger, title, black background and delayed wait detail match in QEMU with a synthetic Slate wait. Pango draws the letters a little differently.
 - **R17.17 Safe to pull out** (2026-12-21, codex): QEMU kept Saving for a writable USB volume. After a read-only remount the hook drew the tiger and both lines in position. Pango edges differ. No physical power-off test.
@@ -165,4 +166,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R14.5 Woven** (2026-12-21, codex): Same 408 by 52 check, pattern and Weave again. Three samples match. Real second pattern differed as expected, and Put it back restored the first.
 - **R14.6 Could not change it** (2026-12-21, codex): The warning card with supplied failure detail is the same size and label as the reference. Antialiasing on Try again differs. Live failures name the parts that could not change.
 - **R14.7 An app needs to be opened again** (2026-12-21, codex): Real Super Shift T with two blank windows carrying app IDs. 340 by 114, all samples agree. Put Monsoon back restored the theme. Wallpaper crop differs.
-- **R14.8 Your desk now** (2026-12-21, codex): 644-wide reference view of the sheet. All five summary rows and both buttons in place. Text edge samples differ. Live 1120-wide view also checked with the session counts.
