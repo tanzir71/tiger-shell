@@ -296,10 +296,10 @@
    "title": "Nothing heard",
    "sheet": "The phone’s side: Sending, speaking, and Padma",
    "note": "The words you have are never lost. A short silence is not an error.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Matches R21.11 on Monsoon (3 of 3 colour points agree, Bangla transcript kept at top, warn note and orange hold-to-talk mic button); Android status bar and gesture pill are allowed differences.",
    "by": "gemini",
-   "at": "2026-12-21T12:54Z",
+   "at": "2026-12-21T12:55Z",
    "compared": "2026-12-21T12:54Z",
    "points": [
     3,
