@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**464 of 569 finished.** 77 to do, 28 built, not checked, 406 checked, 58 left out.
+**465 of 569 finished.** 77 to do, 27 built, not checked, 407 checked, 58 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-07 Capture | 12 of 12 | - | - |
 | M12-08 Speaking | 13 of 13 | - | - |
 | M12-09 Look and Loadouts | 13 of 13 | - | - |
-| M12-10 Welcome | 3 of 10 | R15.4-10 | - |
+| M12-10 Welcome | 4 of 10 | R15.5-10 | - |
 | M12-11 The stick | 0 of 13 | - | R16.1-12, F45 |
 | M12-12 Put a copy back | 0 of 1 | - | F46 |
 | M12-13 Practice sites | 0 of 6 | - | R16.13-17, F47 |
@@ -124,6 +124,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R15.1 Language and keyboard** (2026-12-21, codex): Both language rows, checked options, key caps and live sample match. Typed কি, বাংলা and English through Fcitx in KWin. Footer dots added per brief throughout, native frame edges and text rasterisation vary.
 - **R15.2 Choose a theme** (2026-12-21, codex): Monsoon, Padma, Jonaki and Neel in the same 2 by 2 grid with matching three dots, check and navigation. Press changed the live desk. Footer dots per brief, KWin shadow differs.
 - **R15.3 Save your work: not set up yet** (2026-12-21, codex): Same two-line hint, model, free amount, fill and passphrase reminder using example stick data. Set it up opened This stick. Native KWin edges and required footer dots differ.
+- **R15.4 Save your work: already on** (2026-12-21, codex): Locked badge, amount used and short meter agree for the open encrypted fixture. Native frame, text edges and the brief's foot dots differ.
 - **R14.1 Themes** (2026-12-21, codex): 1120 by 226 frameless above the dock. Four tiles, corrected swatches, active check and Super Shift T. 22/24 samples. Cap text and wallpaper crop differ. Dock shows installed order.
 - **R14.2 Wallpaper** (2026-12-21, codex): 1120 by 246. Eight pictures in order, Kash ticked. Weave and Choose open. 8/9 samples, keycap text differs. Live Kash is also behind the sheet.
 - **R14.3 Text size** (2026-12-21, codex): 1120 by 174. Four previews at 13, 14, 16 and 20 pixels, 100 checked. Label AA and the live Kash backdrop differ.
@@ -160,4 +161,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R12.9 First time** (2026-12-21, codex): Same first-use count, three links, headings and footer. One pixel of row rounding. Clicked all three in Plasma with test providers and saw Wi-Fi, Pair a phone and Add with Bluetooth.
 - **R12.10 Comparing the two routers** (2026-12-21, codex): Same masks, lock and signal columns, warning, primary Leave it and red Join anyway. Two samples land on differently antialiased button letters one pixel lower. Pointing at a router showed all six pairs.
 - **R12.11 Leave no trace** (2026-12-21, codex): Hotel, session hint, forgotten-at-shut-down line and shield with no switches. QML rounds this single group to a panel one pixel shorter.
-- **R12.12 No Wi-Fi in this computer** (2026-12-21, codex): Wired time, Add row and the USB Wi-Fi note align. All three fills agree, with only software font edges and one pixel of row rounding.
