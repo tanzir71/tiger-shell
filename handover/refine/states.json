@@ -15181,10 +15181,10 @@
    "title": "A file’s menu",
    "sheet": "Phone switches: What goes away while it is off",
    "note": "No Send to phone. Not grey: gone.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Right-clicked report.txt in Dolphin. No phone action. Native file associations and menu order differ from the drawing.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
+   "at": "2026-12-21T12:29Z",
    "compared": "2026-12-21T12:25Z",
    "points": [
     1,
