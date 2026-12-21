@@ -193,12 +193,60 @@ The first question with the largest overlap of at least two words supplies the s
 The launcher also keeps exact names and explicit intents ahead of these suggestions.
 The Toolbox applies the selected job and any filters to the results.
 
+For “find hidden pages”, the launcher opens the local project review. The `review` flag takes priority over package availability. `Open("tool:ID", "visit")` opens the selected tool's details so the user can choose a local input. `put` sends the displayed example to an editable prompt. With the `>` prefix, only an exact match to a local example receives that example's explanations.
+
 ```json
-{"id": "tool:nmap", "kind": "Tool", "title": "nmap", "text": "Who is on this network",
- "icon": "tool", "score": 0.92,
- "preview": {"command": "nmap -sn 192.168.1.0/24", "explain": [["-sn", "Only look, don't test doors"]],
-             "reads": "Your network", "changes": "Nothing", "time": "About 3 s", "admin": false},
- "actions": [{"id": "put", "title": "Put in Terminal"}, {"id": "learn", "title": "Learn it"}]}
+{
+  "id": "tool:ffuf",
+  "kind": "Tool",
+  "title": "ffuf",
+  "text": "Local review · Find pages without an incoming link in a local website project.",
+  "icon": "terminal",
+  "score": 1.005,
+  "actions": [
+    {
+      "id": "put",
+      "title": "Put in Terminal"
+    },
+    {
+      "id": "visit",
+      "title": "Open in Toolbox"
+    },
+    {
+      "id": "copy",
+      "title": "Copy command"
+    }
+  ],
+  "installed": false,
+  "switch": false,
+  "needs": "",
+  "review": true,
+  "preview": {
+    "command": "desk review page-links --example",
+    "explain": [
+      [
+        "desk",
+        "Tiger Shell reads local evidence without starting the package."
+      ],
+      [
+        "review",
+        "Summarize a local input without changing it."
+      ],
+      [
+        "page-links",
+        "Find pages without an incoming link in a local website project."
+      ],
+      [
+        "--example",
+        "Use the sample or replace this flag with the path to a local website folder."
+      ]
+    ],
+    "reads": "Built-in example",
+    "changes": "Nothing",
+    "time": "",
+    "admin": false
+  }
+}
 ```
 
 Kinds in tie order are `Recipe`, `Tool`, `App`, `Setting`, `Cheat-sheet`, `Shortcut`, `Sheet`, `File`. Best match first, then groups of at most four. A matching personal line comes first, followed by exact intents. Within a kind, results with all words in their own name or description precede matches through job names. Tools that still tie go easiest first. Supporting tools go last.
