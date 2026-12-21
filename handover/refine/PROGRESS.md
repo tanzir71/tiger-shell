@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**642 of 649 finished.** 3 to do, 4 built, not checked, 561 checked, 81 left out.
+**643 of 649 finished.** 3 to do, 3 built, not checked, 562 checked, 81 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 2 of 2 | - | - |
 | M10-08 Find a tool | 9 of 9 | - | - |
-| M10-09 The tool's own column | 17 of 21 | R24.12-13, R24.16-17 | - |
+| M10-09 The tool's own column | 18 of 21 | R24.13, R24.16-17 | - |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 12 of 12 | - | - |
@@ -165,6 +165,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R24.8 Can’t install: offline** (2026-12-21, codex): Offline state replaces installation with a local alternative and Open Wi-Fi. TestDisk is the fixture.
 - **R24.9 Can’t install: gone after shut down** (2026-12-21, codex): Leave no trace warning precedes the install line and action. A real package alternative fills the foot.
 - **R24.11 It needs a network of yours** (2026-12-21, codex): The scoped inventory check shows the selected local file in the quoted command, permission hint and example reset. No network switch is needed as the input is a file.
+- **R24.12 Many parts** (2026-12-21, codex): The recovery example has a two-column breakdown, four visible parts and a control for two more.
 - **R7.3 Found, and the first one chosen** (2026-12-21, codex): Five local reviews in the shared order with the first selected and explained. The detail shows a saved project and an example instead of a live site. KWin adds title buttons.
 - **R7.4 Nothing found** (2026-12-21, codex): The empty state echoes the query and offers three usable local suggestions. The two extra examples reflect the revised tasks and sit under the hint.
 - **R24.1 One job, with everything in it** (2026-12-21, codex): Web job with the installed filter, level groups and first level open. Counts reflect the catalogue and the selected starter is its local site component review.
@@ -191,4 +192,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R29.6 The dock, with the link on** (2026-12-21, codex): Checked Send, Open Arrivals, Ring and Turn off in the running dock. Plasma supplies its native unpin and panel settings.
 - **R29.7 The dock, with the link off** (2026-12-21, codex): Checked Turn the link on and Open Arrivals in the actual dock with no Send or Ring. Plasma adds its standard management actions.
 - **R29.8 A file’s menu** (2026-12-21, codex): Right-clicked report.txt in Dolphin. No phone action. Native file associations and menu order differ from the drawing.
-- **R29.9 A picture was saved** (2026-12-21, codex): The live saved picture notice has no phone action. It retains Cover and Keep in notes. The fixture has no image thumbnail.
