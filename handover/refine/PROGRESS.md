@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**599 of 629 finished.** 29 to do, 1 built, not checked, 500 checked, 99 left out.
+**600 of 629 finished.** 29 to do, 0 built, not checked, 501 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-09 The tool's own column | 17 of 21 | - | R7.5, R7.11-12, R24.11 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
-| M10-12 Recipes that do what they say | 11 of 12 | F15 | - |
+| M10-12 Recipes that do what they say | 12 of 12 | - | - |
 | M10-13 The recipe page | 19 of 19 | - | - |
 | M10-14 The learning path, with real tools | 9 of 9 | - | - |
 | M10-15 Before you leave | 6 of 6 | - | - |
@@ -175,6 +175,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F12 Review site encryption settings** (2026-12-21, codex): A local configuration reported TLSv1.2 and TLSv1.3. Commented directives were omitted and the example was labelled.
 - **F13 Find unlinked pages** (2026-12-21, codex): Scanned saved HTML and PHP links in a temporary folder. The orphan and the example setup page appeared. Linked files and symlinks stayed out.
 - **F14 Review a saved form** (2026-12-21, codex): The sample identified the search field. A saved POST form showed its field name and type without its private value.
+- **F15 Sites can be marked as yours** (2026-12-21, codex): Checked the live QML example and disabled actions for an unmarked origin. Tests covered marking, revoking, rejecting paths and credentials, and a temporary session without a disk change.
 - **X8.1 What it found, already covered** (2026-12-21, codex): Same two panes, five solid masks and five switches. The fictional source uses documentation addresses. Blocks are square and padded to cover even the edge pixels of each character.
 - **X8.2 You switch one off** (2026-12-21, codex): The first switch is off, the address has an amber mark and four places remain covered. KDE draws the frame and the example uses a different local address.
 - **X8.3 You add your own** (2026-12-21, codex): The added rectangle covers the heading, the sixth switch says Your own and the count updates. Its edges follow the actual drag across this sample.
@@ -206,4 +207,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F63 A new keyboard** (2026-12-21, codex): Simulated USB add, approval, refusal, review, unplug, node reuse, missing last keyboard and lease loss. Verified systemd units, udev rule and actual socket handshake in Docker. Physical USB and compositor timing remain untested.
 - **F64 Review alarm decisions** (2026-12-21, codex): Verified opt-outs, private bus caller checks, notice actions, expired and stale decisions and private storage. Reviewed three KWin screens and four Plasma notices. 414 Linux desktop tests and 11 website tests passed.
 - **X4.1 More than one path** (2026-12-21, codex): KWin 1180x690, 7/9 colours. Web apps first, three offline cards and progress. Account investigation changes the summary and tools. Added Back to Learn for small screens.
-- **X4.2 A step with a file and an answer** (2026-12-21, codex): KWin 1180x760, 10/14 colours. Six selectable rows, file, command gap, finding and two help modes. Defensive recovery record replaces word list. Standard field and sidebar metrics shift the lower controls.

@@ -16384,8 +16384,8 @@
    "have": "Only networks can be marked",
    "where": "desk/tigershell/reports.py, recipe cards and Watch",
    "prove": "An unmarked or revoked origin cannot be used. Temporary sessions leave no mark on disk.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Checked the live QML example and disabled actions for an unmarked origin. Tests covered marking, revoking, rejecting paths and credentials, and a temporary session without a disk change.",
    "by": "codex",
    "at": "2026-12-21T11:12Z"
   },
