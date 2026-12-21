@@ -16564,10 +16564,10 @@
    "have": "See the optional brief",
    "where": "Watch",
    "prove": "Open and close real local listeners. Exclude loopback and existing listeners. Remember approvals, support Ask again, and only offer to stop the same user-owned program after rechecking it.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "In a network-disabled container, opened real wildcard and loopback listeners. Ignored baseline and loopback. Remembered approval and reversed it. Rejected wrong process identity, closed ports and unknown owners. Stopped only the verified child via pidfd.",
    "by": "codex",
-   "at": "2026-12-21T10:07Z"
+   "at": "2026-12-21T10:09Z"
   },
   {
    "id": "F63",

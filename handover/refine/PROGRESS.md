@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**566 of 607 finished.** 38 to do, 3 built, not checked, 470 checked, 96 left out.
+**567 of 607 finished.** 38 to do, 2 built, not checked, 471 checked, 96 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-19 The Shelf | 1 of 1 | - | - |
 | M12-20 Phone switches | 0 of 18 | - | R29.1-14, F54, F55, F56, F57 |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
-| M13-02 Three alarms in Watch | 8 of 11 | F62, F63, F64 | - |
+| M13-02 Three alarms in Watch | 9 of 11 | F63, F64 | - |
 
 ## Left out, and why
 
@@ -170,6 +170,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X5.6 A new keyboard** (2026-12-21, codex): Plasma 340x98, all four colours. Held keyboard with refusal first, then approval. Software shadow and text edges differ.
 - **X5.7 Your only keyboard** (2026-12-21, codex): Plasma 340x114, all three colours. Neutral keyboard icon, only-keyboard explanation, unplug advice and acknowledgement. Software rendering differs.
 - **F61 A changed router** (2026-12-21, codex): Replayed two MACs for one IPv4 gateway. Verified persistent notice, comparison, leave via exact NetworkManager object, trust across reload, Keep watching and refusal on changed MAC, token or disabled alarm. No real connection disconnected.
+- **F62 A new listener** (2026-12-21, codex): In a network-disabled container, opened real wildcard and loopback listeners. Ignored baseline and loopback. Remembered approval and reversed it. Rejected wrong process identity, closed ports and unknown owners. Stopped only the verified child via pidfd.
 - **X4.1 More than one path** (2026-12-21, codex): KWin 1180x690, 7/9 colours. Web apps first, three offline cards and progress. Account investigation changes the summary and tools. Added Back to Learn for small screens.
 - **X4.2 A step with a file and an answer** (2026-12-21, codex): KWin 1180x760, 10/14 colours. Six selectable rows, file, command gap, finding and two help modes. Defensive recovery record replaces word list. Standard field and sidebar metrics shift the lower controls.
 - **X4.3 Right** (2026-12-21, codex): Compared the answer section, 2/4 colours. Green interpretation and next action. Account recovery and its longer next step replace guessing.
@@ -201,4 +202,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R17.16 Saving** (2026-12-21, codex): The tiger, title, black background and delayed wait detail match in QEMU with a synthetic Slate wait. Pango draws the letters a little differently.
 - **R17.17 Safe to pull out** (2026-12-21, codex): QEMU kept Saving for a writable USB volume. After a read-only remount the hook drew the tiger and both lines in position. Pango edges differ. No physical power-off test.
 - **R17.3 Starting** (2026-12-21, codex): QEMU Plymouth showed only the tiger at one second, then the USB 2 line after five. The type edges differ slightly in Pango on the full black screen.
-- **R17.1 The four choices** (2026-12-21, codex): QEMU BIOS and UEFI showed four 460 by 62 rows, 18 px glyphs, the right help and timer. Kalo fills the real 1440 by 900 screen, so its crop differs. GRUB draws bitmap font edges.
