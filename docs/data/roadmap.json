@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T00:30Z",
+ "updated": "2026-12-21T00:54Z",
  "milestones": [
   {
    "id": "M0",
@@ -1441,10 +1441,10 @@
      "summary": "A smaller bar, with a switch between photo and video.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Capture stays dark in every theme, switches between Photo and Video, and lets you delay a shot or copy words from a picture.",
      "started": "2026-12-21T00:30Z",
-     "finished": "",
+     "finished": "2026-12-21T00:54Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T00:54Z",
+   "id": "M12-07",
+   "state": "done",
+   "text": "Capture stays dark in every theme, switches between Photo and Video, and lets you delay a shot or copy words from a picture.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T00:30Z",
    "id": "M12-06",
@@ -2228,13 +2235,6 @@
    "id": "M1-07",
    "state": "tested",
    "text": "Checked all 32 articles and the chapter list with scripts off. Orca read headings and copy buttons.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:25Z",
-   "id": "M1-06",
-   "state": "tested",
-   "text": "Opened 396 entries, all 16 filters and a search by keyboard. Orca read the results in Firefox.",
    "by": "codex"
   }
  ]
