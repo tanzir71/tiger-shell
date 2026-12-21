@@ -12165,10 +12165,10 @@
    "title": "With the keyboard",
    "sheet": "Toolbox, the rest: In the list",
    "note": "Down goes from the box into the list. Enter puts the line in Terminal, Right goes to the buttons, Escape comes back one step.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Keyboard focus is visible on the local search result. The trial did not reproduce the example and lower shortcut hint row.",
    "by": "codex",
-   "at": "2026-12-20T15:32Z",
+   "at": "2026-12-21T03:40Z",
    "compared": "2026-12-20T15:34Z",
    "points": [
     3,

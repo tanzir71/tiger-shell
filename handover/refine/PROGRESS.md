@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**535 of 569 finished.** 33 to do, 1 built, not checked, 451 checked, 84 left out.
+**536 of 569 finished.** 33 to do, 0 built, not checked, 451 checked, 85 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
-| M10-08 Find a tool | 6 of 9 | R24.21 | R7.3, F3 |
+| M10-08 Find a tool | 7 of 9 | - | R7.3, F3 |
 | M10-09 The tool's own column | 15 of 21 | - | R7.5, R7.11-12, R24.11-13 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
@@ -137,6 +137,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R24.16 The question, a third try**: The third-attempt hint appeared with the two recovery tools. The answers and wrapping differ from the reference.
 - **R24.17 Which of the two?**: Compared the two local recovery cards. The tool names, comparison text and final guidance differ from the picture.
 - **R24.18 Right-click on a tool**: The right-click menu opened over the local search results. It lacks Keep in dock and the row actions differ.
+- **R24.21 With the keyboard**: Keyboard focus is visible on the local search result. The trial did not reproduce the example and lower shortcut hint row.
 - **R25.14 Super P, or a screen was plugged in**: KScreen 6.7 osd/osd.cpp loads org.kde.kscreen.osd OsdSelector directly. Super P opens the native six choices in Tiger colours, Escape dismissed them. Package cannot supply the four illustrated options. One virtual display.
 - **R25.15 Keep this?**: KScreen Display Configuration owns the countdown in its KCM. Tested 105% in the disposable session, saw Keep and Revert, Escape restored 100%. The native question has its own wording and dimensions.
 - **R26.17 A drive that is locked**: The isolated test container has no loop block device. The locked-drive question needs a real device path and UDisks. M10-06 allows skipping it.
