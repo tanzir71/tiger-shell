@@ -15123,10 +15123,10 @@
    "title": "The dock, with the link on",
    "sheet": "Phone switches: Where else it is switched",
    "note": "Takes the place of R22.5: one row more.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Checked Send, Open Arrivals, Ring and Turn off in the running dock. Plasma supplies its native unpin and panel settings.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
+   "at": "2026-12-21T12:29Z",
    "compared": "2026-12-21T12:25Z",
    "points": [
     1,
