@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**569 of 629 finished.** 49 to do, 11 built, not checked, 473 checked, 96 left out.
+**570 of 629 finished.** 49 to do, 10 built, not checked, 474 checked, 96 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-20 Phone switches | 0 of 18 | - | R29.1-14, F54, F55, F56, F57 |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
-| M13-03 Keep it in notes | 0 of 11 | X3.1-8, F65, F66, F67 | - |
+| M13-03 Keep it in notes | 1 of 11 | X3.2-8, F65, F66, F67 | - |
 | M13-04 Cover before you share | 0 of 11 | - | X8.1-8, F68, F69, F70 |
 
 ## Left out, and why
@@ -164,6 +164,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **X3.1 Super N after a command** (2026-12-21, codex): The real KWin shortcut shows the check, daily sheet message and Undo in the island. Konsole draws its own title and prompt. The sample prints a local file of fictional devices with no live scan.
 - **X5.1 One alarm, explained before you trust it** (2026-12-21, codex): KWin at 860x470. All five colours agree. The four alarms, On switch, source, limits, actions and actual frequency are visible. Added a history entry and a return control for access without a network.
 - **X5.2 What changed, and what now** (2026-12-21, codex): KWin, 7/7 colours. Compared before, now, gateway, possible causes and three actions. Live name, timestamp and hardware vary. The detail explains what Keep watching does and links back to the alarm.
 - **X5.3 What you decided** (2026-12-21, codex): KWin, 3/4 colours. Three decisions with dates, Ask again and Let it type. The sidebar highlights history and the keyboard row names the only-keyboard exception.
@@ -203,4 +204,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R17.15 Padma** (2026-12-21, codex): Padma in the native test locker has dark clock, date and name over the light wallpaper and a dark field. Time, name and software wallpaper resampling differ.
 - **R4.9 Safe to pull out** (2026-12-21, codex): The same final frame on black in Plymouth, including the tiger and both lines. The picture frames the full screen over wallpaper. Tiny type-edge differences in the guest.
 - **R17.5 Wrong passphrase** (2026-12-21, codex): The warning, field, cursor and tiger line up in QEMU with small font edge differences. Separate live-boot hook test verified the countdown and three-attempt limit.
-- **R17.16 Saving** (2026-12-21, codex): The tiger, title, black background and delayed wait detail match in QEMU with a synthetic Slate wait. Pango draws the letters a little differently.
