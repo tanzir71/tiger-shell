@@ -2,7 +2,7 @@
 
 Written by `handover/state.py --track phone`. Do not edit by hand.
 
-## Phone app: 28 of 30 built
+## Phone app: 29 of 30 built
 
 ### A1 Pairing (5 of 5)
 
@@ -81,14 +81,14 @@ The states the first pictures did not show, and a file that installs.
 | A7-04 Sending, speaking, and Padma | Built | File transfer states, Hold-to-talk nothing-heard recovery and Padma light theme match the reference screens |
 | A7-05 An app that installs | Paused | Waiting for the owner's key |
 
-### A8 Optional phone extras (1 of 2)
+### A8 Optional phone extras (2 of 2)
 
 The shared folder and slow look at the desk, chosen by the owner.
 
 | Item | State | Note |
 |---|---|---|
 | A8-01 Shared folder from the desk | Built | Added X10 shared folder browser over paired tiger-folder channel with SHA-256 verified copies, Stop, Bluetooth wait retry and offline Comes later |
-| A8-02 Slow look at the desk | Building now |  |
+| A8-02 Slow look at the desk | Built | Added X11 foreground slow-look desk viewer over paired tiger-view channel with zoom overview, single-use clicks and immediate clear |
 
 ### Later, phone app
 

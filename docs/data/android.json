@@ -479,10 +479,10 @@
      "feature": [
       "phone"
      ],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Added X11 foreground slow-look desk viewer over paired tiger-view channel with zoom overview, single-use clicks and immediate clear",
      "started": "2026-12-21T14:23Z",
-     "finished": "",
+     "finished": "2026-12-21T14:23Z",
      "by": "gemini"
     }
    ]
@@ -499,6 +499,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T14:23Z",
+   "id": "A8-02",
+   "state": "done",
+   "text": "Added X11 foreground slow-look desk viewer over paired tiger-view channel with zoom overview, single-use clicks and immediate clear",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-21T14:23Z",
    "id": "A8-01",
