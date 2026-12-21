@@ -146,6 +146,10 @@ class StickStorage(QObject):
         self._commit("setup", lambda session: session.setup(name, secret, repeat, self.stage.emit))
 
     @Slot(str)
+    def restore(self, name):
+        self._commit("restore", lambda session: session.restore(name, self.stage.emit))
+
+    @Slot(str)
     def clone(self, name):
         self._commit("clone", lambda session: session.clone(name, self.progress.emit))
 

@@ -45,6 +45,7 @@ Kit.Window {
     readonly property bool editing: page === "secret"
     readonly property bool fileCopy: operation === "copy"
     readonly property bool setup: operation === "setup"
+    readonly property bool restoring: operation === "restore"
     readonly property bool makingCopy: operation === "clone" || fileCopy
     readonly property string overviewTitle: info.missing ? "Stick is out"
         : privateBoot ? "Nothing is kept" : title
@@ -55,19 +56,22 @@ Kit.Window {
             + (info.encrypted ? "Saved and locked." : "Saved on this stick.")
         : info.live ? "This session is temporary. Copy what you need before you restart." : "Reading space…"
     readonly property string heading: ({
-        overview: overviewTitle, room: info.freeLabel || "Make room", plan: "Set up saving",
-        secret: "Choose a passphrase", working: "Setting up", targets: "Where should the copy go?",
+        overview: overviewTitle, room: info.freeLabel || "Make room", plan: restoring ? "Put a copy back" : "Set up saving",
+        secret: "Choose a passphrase", working: restoring ? "Putting the copy back" : "Setting up", targets: "Where should the copy go?",
         copying: fileCopy ? "Copying your locked space" : "Copying and checking the stick",
-        done: setup ? "Saving is ready" : makingCopy ? "Copy ready" : "Space cleared",
+        done: restoring ? "Copy restored and checked" : setup ? "Saving is ready" : makingCopy ? "Copy ready" : "Space cleared",
         failed: changed ? "Check the drive" : "Nothing was changed",
         review: "Review the copy", restart: "Close the locked space first"
     })[page] || ""
     readonly property string description: ({
         overview: overviewText, room: "Saving stops when it reaches 0. Choose what to clear.",
-        plan: "Makes a locked space in the free part of this stick.", secret: "You type it each time the stick starts.",
-        working: "About 2 minutes. Keep the stick in.", copying: copyTo,
+        plan: restoring ? "Adds the locked space from " + copyTo + " to this stick."
+            : "Makes a locked space in the free part of this stick.", secret: "You type it each time the stick starts.",
+        working: restoring ? "Keep both drives connected while the copy is written and checked."
+            : "About 2 minutes. Keep the stick in.", copying: copyTo,
         targets: "It needs " + size(medium.locked || 0) + " on another drive.",
-        done: setup ? "Restart and choose My desk. Type your passphrase once. From then on, everything stays." : note,
+        done: restoring ? "Restart and choose My desk. Use the passphrase from the backup."
+            : setup ? "Restart and choose My desk. Type your passphrase once. From then on, everything stays." : note,
         failed: note, review: plan.text || "",
         restart: "Restart into Leave no trace, then open This stick and choose Make a copy. The saved space must stay locked."
     })[page] || ""
@@ -92,6 +96,7 @@ Kit.Window {
         if (writing) return
         if (question) question.finish()
         destination.close()
+        backup.close()
         stickStorage.dismiss()
         resetSecrets()
         plan = {}
@@ -146,10 +151,10 @@ Kit.Window {
     }
     function confirmPlan() {
         const clone = operation === "clone"
-        ask({title: clone ? "Erase the other stick?" : "Set up saving?",
+        ask({title: clone ? "Erase the other stick?" : restoring ? "Put the copy back?" : "Set up saving?",
              glyph: "usb", tone: clone ? "stop" : "warn",
              text: plan.text, field: "Type " + plan.name + " to continue", match: plan.name,
-             actions: [{id: "back", title: "Cancel"}, {id: "proceed", title: clone ? "Erase and copy" : "Set up", kind: "main"}]},
+             actions: [{id: "back", title: "Cancel"}, {id: "proceed", title: clone ? "Erase and copy" : restoring ? "Put back" : "Set up", kind: "main"}]},
             (id, name) => {
                 if (id !== "proceed") {
                     if (clone) { root.cancel(); root.prepare("targets") }
@@ -162,7 +167,8 @@ Kit.Window {
                     stickStorage.clone(name)
                 } else {
                     root.page = "working"
-                    stickStorage.create(name, secret.text, repeat.text)
+                    if (root.restoring) stickStorage.restore(name)
+                    else stickStorage.create(name, secret.text, repeat.text)
                     root.resetSecrets()
                 }
             })
@@ -188,7 +194,7 @@ Kit.Window {
             root.checking = false
             root.plan = data
             root.note = ""
-            if (data.action === "setup") root.page = "plan"
+            if (data.action === "setup" || data.action === "restore") root.page = "plan"
             else if (data.action === "clone") {
                 root.page = "review"
                 root.confirmPlan()
@@ -221,6 +227,17 @@ Kit.Window {
                 root.page = "done"
             } else if (root.visible && root.operation) root.fail(message)
             else if (root.visible) root.refresh()
+        }
+    }
+    FileDialog {
+        id: backup
+        title: "Choose an encrypted backup"
+        fileMode: FileDialog.OpenFile
+        nameFilters: ["Encrypted partition (*.img)", "All files (*)"]
+        onAccepted: {
+            const path = desk.localPath(selectedFile)
+            root.copyTo = path.split("/").pop()
+            root.prepare("restore", path)
         }
     }
     FileDialog {
@@ -384,6 +401,11 @@ Kit.Window {
                     onClicked: root.prepare("setup")
                 }
                 Kit.Button {
+                    visible: root.allowed && !root.locked && !!root.medium.total
+                    text: "Put a copy back"
+                    onClicked: backup.open()
+                }
+                Kit.Button {
                     visible: root.locked || !!root.info.encrypted
                     text: "Make a copy"
                     kind: "primary"
@@ -498,16 +520,19 @@ Kit.Window {
                     }
                 }
             }
-            Line { visible: root.page === "plan"; text: "Nothing on this computer’s own drives is touched." }
+            Line { visible: root.page === "plan"; text: root.restoring ? "Keeps the backup file and the desktop. Use the original passphrase when you restart." : "Nothing on this computer’s own drives is touched." }
             RowLayout {
                 visible: root.page === "plan"
                 spacing: 6
                 Item { Layout.fillWidth: true }
                 Kit.Button { text: "Cancel"; onClicked: root.cancel() }
                 Kit.Button {
-                    text: "Choose a passphrase"
+                    text: root.restoring ? "Review" : "Choose a passphrase"
                     kind: "primary"
-                    onClicked: { root.page = "secret"; secret.forceActiveFocus() }
+                    onClicked: {
+                        if (root.restoring) root.confirmPlan()
+                        else { root.page = "secret"; secret.forceActiveFocus() }
+                    }
                 }
             }
             ColumnLayout {
@@ -561,7 +586,8 @@ Kit.Window {
                 visible: root.page === "working"
                 Layout.fillWidth: true
                 Repeater {
-                    model: ["Ask for admin", "Make the locked space", "Lock it with your passphrase", "Check that it opens"]
+                    model: root.restoring ? ["Ask for admin", "Make space after the desk", "Write the backup", "Read it back and check it"]
+                                          : ["Ask for admin", "Make the locked space", "Lock it with your passphrase", "Check that it opens"]
                     RowLayout {
                         id: stepRow
                         required property int index
@@ -678,7 +704,7 @@ Kit.Window {
                 visible: root.complete || root.page === "restart"
                 spacing: 6
                 Kit.Button {
-                    visible: root.page === "restart" || (root.page === "done" && root.setup)
+                    visible: root.page === "restart" || (root.page === "done" && (root.setup || root.restoring))
                     kind: "primary"
                     text: "Restart now"
                     onClicked: root.open("restart")
@@ -698,7 +724,7 @@ Kit.Window {
                 Kit.Button { visible: root.page === "failed"; text: "Open the manual"; onClicked: root.open("manual") }
                 Kit.Button {
                     visible: root.page !== "failed"
-                    text: root.page === "restart" || root.setup ? "Later" : "Done"
+                    text: root.page === "restart" || root.setup || root.restoring ? "Later" : "Done"
                     onClicked: root.hide()
                 }
             }

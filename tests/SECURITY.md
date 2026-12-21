@@ -166,3 +166,16 @@ only the copy, with no kernel or initrd passed to QEMU. SeaBIOS started GRUB, wh
 guest from USB. The original passphrase opened the copied filesystem. Both the marker and
 `/persistence.conf` with `/ union` were intact. This checks BIOS boot and storage independently
 of the release image, UEFI firmware and physical flash hardware.
+
+## 8. Restore the locked space (M12-12)
+
+In the same QEMU guest, the copy helper streamed 599,785,472 bytes from the closed partition to a
+new file on a separate 880 MiB virtual USB drive. After shutdown the original virtual disk was
+replaced with the two-partition test ISO and extended to 720 MiB. No saved partition remained.
+The test invoked the installed helper code directly with the guest user id that pkexec would set.
+
+Restore refused a text file, an unreadable root-owned backup and a symlink. The user-readable
+LUKS2 file passed. The helper created partition 3, wrote the locked bytes and compared them by
+reading the new partition back. A second restore was refused because partition 3 existed.
+The original passphrase opened the restored filesystem. The marker and `/persistence.conf` were
+intact. The approval dialog and migration between two published releases were outside this test.

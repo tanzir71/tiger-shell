@@ -136,6 +136,10 @@ def clear_room(files, keys):
 
 
 def describe(p):
+    if p["action"] == "restore":
+        return (f"Put {format_size(p['size'])} of locked space back on {p['confirmation']}.\n"
+                f"Partition 3 starts at sector {p['start']:,}. Existing partitions stay in place.\n"
+                "Keep the original backup. You will need its passphrase at startup.")
     if p["action"] == "clone":
         return (f"Erase everything on {p['confirmation']} ({format_size(p['target']['total'])}).\n"
                 f"Copy the desktop and {format_size(p['size'])} of locked space from {p['name']} ({p['disk']}).\n"
@@ -194,12 +198,16 @@ def targets():
 
 class Storage:
     def __init__(self, action, target=None):
-        if action not in ("setup", "copy", "clone"):
+        if action not in ("setup", "copy", "clone", "restore"):
             raise ControlError("Choose storage setup or a copy.")
         command = ["/usr/bin/pkexec", "--disable-internal-agent", HELPER, action]
         if action == "clone":
             if not isinstance(target, str) or not re.fullmatch(r"/dev/sd[a-z]+", target):
                 raise ControlError("Choose a whole removable USB stick.")
+            command.append(target)
+        if action == "restore":
+            if not isinstance(target, str) or not Path(target).is_absolute():
+                raise ControlError("Choose an encrypted copy on another drive.")
             command.append(target)
         self.process = subprocess.Popen(command,
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
@@ -237,12 +245,32 @@ class Storage:
         if self.plan["action"] != "setup" or name != self.plan["confirmation"]:
             raise ControlError("Type the stick name as shown.")
         self.send(json.dumps({"name": name, "secret": secret}))
+        return self._finish_partition(step)
+
+    def restore(self, name, step):
+        if self.plan["action"] != "restore" or name != self.plan["confirmation"]:
+            raise ControlError("Type the stick name as shown.")
+
+        def write(report):
+            self.send(json.dumps({"name": name}))
+
+            def advance(value):
+                report((value - 1) * 50)
+                step(value)
+
+            return self._finish_partition(advance)
+
+        return self._tracked(write, lambda percent: None)
+
+    def _finish_partition(self, step):
         data = self.receive()
         while "step" in data:
             step(data["step"])
             data = self.receive()
         if not data.get("done") or self.process.wait():
-            raise ControlError("Setup stopped. Check the partition before trying again.", 1)
+            raise ControlError("Writing stopped. Check the partition before trying again.", 1)
+        if self.plan["action"] == "restore":
+            return "Copy restored and checked. Restart into My desk and use the backup’s passphrase."
         return FINISHED
 
     def copy(self, target, progress):
@@ -347,6 +375,14 @@ def terminal(action="setup", target=None):
                 return {"ok": True, "message": "Cancelled. Nothing changed."}
             message = session.clone(name, lambda n: print(f"\rCopy and check: {n}%", end="", file=sys.stderr))
             print(file=sys.stderr)
+            return {"ok": True, "message": message}
+        if action == "restore":
+            print(f"Type {session.plan['confirmation']} to put the copy back: ", end="", file=sys.stderr, flush=True)
+            name = sys.stdin.readline().rstrip("\n")
+            if not name:
+                return {"ok": True, "message": "Cancelled. Nothing changed."}
+            labels = ["", "Making the partition…", "Writing the backup…", "Checking the copy…"]
+            message = session.restore(name, lambda n: print(labels[n], file=sys.stderr))
             return {"ok": True, "message": message}
         print("Use 12 to 256 characters you can type on a US keyboard at startup.", file=sys.stderr)
         secret = getpass.getpass("New passphrase: ")

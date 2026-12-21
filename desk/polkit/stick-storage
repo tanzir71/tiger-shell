@@ -4,7 +4,9 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import pwd
 import re
+import socket
 import secrets
 import signal
 import stat
@@ -27,9 +29,9 @@ def require(ok, reason):
         raise Refused(reason)
 
 
-def run(*cmd, data=b"", codes=(0,)):
+def run(*cmd, data=b"", codes=(0,), pass_fds=()):
     result = subprocess.run(cmd, input=data, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                            check=False)
+                            check=False, pass_fds=pass_fds)
     require(result.returncode in codes, f"{cmd[0]} could not finish. Stop and check the stick.")
     return result.stdout.decode("utf-8", errors="replace").strip()
 
@@ -127,13 +129,13 @@ def destination(path, source, required):
 
 
 def plan(action, target=None):
-    require(action in ("setup", "copy", "clone"), "Choose storage setup or a copy.")
+    require(action in ("setup", "copy", "clone", "restore"), "Choose storage setup or a copy.")
     disk, path, seq = boot()
     parts, end = table(disk, path)
     total = int(read(disk / "size"))
     require(end <= total, "The image extends past the end of this stick.")
     name = disk_name(disk)
-    if action == "setup":
+    if action in ("setup", "restore"):
         end = max(end, image_end(path))
         require(read(disk / "ro") == "0", "This stick is read-only.")
         labels = run("lsblk", "-nro", "LABEL,PARTLABEL", path).lower()
@@ -158,10 +160,13 @@ def plan(action, target=None):
     if action == "clone":
         result["target"] = destination(target, disk, end)
         result["confirmation"] = result["target"]["confirmation"]
+    if action == "restore":
+        result["backup"] = backup_stat(target, disk, result["size"])
+        result["size"] = result["backup"][2]
     return result
 
 
-def create(p, secret, fd):
+def append_partition(p, fd):
     disk, path, seq = boot()
     require(seq == p["sequence"] and path == p["disk"], "The boot stick changed.")
     start, sectors = p["start"], p["size"] // 512
@@ -185,6 +190,13 @@ def create(p, secret, fd):
         # blkid also succeeds for a blank partition with only PART_ENTRY_* metadata.
         require(not run("blkid", "-p", "-s", "TYPE", "-s", "PTTYPE", "-o", "value", part, codes=(0, 2)),
                 "The new partition already contains data. Formatting stopped.")
+    return part
+
+
+def create(p, secret, fd):
+    part = append_partition(p, fd)
+    seq = p["sequence"]
+    with open(part, "rb", buffering=0) as raw:
         mapper = "tiger-" + secrets.token_hex(8)
         reply(step=2)
         check_fd(raw.fileno(), seq)
@@ -214,6 +226,75 @@ def copy(p):
         while chunk := stream.read(1024 * 1024):
             sys.stdout.buffer.write(chunk)
         sys.stdout.buffer.flush()
+
+
+def _backup_fd(file, uid):
+    """Open and inspect the backup as the signed-in person, never as the administrator."""
+    require(uid > 0 and os.path.isabs(file), "Choose an encrypted backup on another drive.")
+    parent, child = socket.socketpair()
+    with parent, child:
+        pid = os.fork()
+        if not pid:
+            try:
+                parent.close()
+                os.setgroups([])
+                os.setgid(pwd.getpwuid(uid).pw_gid)
+                os.setuid(uid)
+                fd = os.open(file, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_NOCTTY)
+                require(stat.S_ISREG(os.fstat(fd).st_mode), "Choose a regular file.")
+                ref = f"/proc/self/fd/{fd}"
+                run("cryptsetup", "isLuks", "--type", "luks2", ref, pass_fds=(fd,))
+                label = run("blkid", "-p", "-s", "LABEL", "-o", "value", ref, pass_fds=(fd,))
+                require(label == LABEL, "Choose a Tiger Shell backup.")
+                socket.send_fds(child, [b"ok"], [fd])
+            except (KeyError, ValueError, OSError, Refused):
+                os._exit(1)
+            os._exit(0)
+        child.close()
+        message, files, _, _ = socket.recv_fds(parent, 8, 1)
+        _, status = os.waitpid(pid, 0)
+    require(message == b"ok" and status == 0 and len(files) == 1,
+            "Choose a readable Tiger Shell LUKS2 backup file on another drive.")
+    return files[0]
+
+
+def backup_stat(fd, disk, capacity):
+    info = os.fstat(fd)
+    require(stat.S_ISREG(info.st_mode) and info.st_size >= 512 * 1024 * 1024
+            and info.st_size % (ALIGN * 512) == 0, "This is not a complete locked partition.")
+    require(info.st_size <= capacity, "The backup needs more space than this stick has free.")
+    node = Path("/sys/dev/block", f"{os.major(info.st_dev)}:{os.minor(info.st_dev)}")
+    require(node.exists(), "Choose a backup on a separate mounted drive.")
+    source = node.resolve(strict=True)
+    if (source / "partition").exists():
+        source = source.parent
+    require(source != disk and "/virtual/" not in str(source) and (source / "device").exists(),
+            "Choose a backup on another physical drive.")
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def restore(p, fd, backup):
+    part = append_partition(p, fd)
+    out = os.open(part, os.O_RDWR | os.O_EXCL | os.O_NOFOLLOW)
+    with os.fdopen(out, "r+b", buffering=0):
+        check_fd(out, p["sequence"])
+        require(os.lseek(out, 0, os.SEEK_END) == p["size"], "The partition size changed.")
+        for step in (2, 3):
+            reply(step=step)
+            offset = 0
+            while offset < p["size"]:
+                count = min(4 * 1024 * 1024, p["size"] - offset)
+                data = os.pread(backup, count, offset)
+                require(len(data) == count, "Could not read the backup. Keep the original copy.")
+                if step == 2:
+                    require(os.pwrite(out, data, offset) == count, "Could not finish writing the backup.")
+                else:
+                    require(os.pread(out, count, offset) == data, "The saved space did not match the backup.")
+                offset += count
+            os.fsync(out)
+            check_fd(out, p["sequence"])
+            require(backup_stat(backup, Path("/sys/class/block", Path(p["disk"]).name).resolve(), p["size"]) == p["backup"],
+                    "The backup changed. Check the stick before restarting.")
 
 
 def clone_boot_sector(data, start, size, end):
@@ -277,14 +358,22 @@ def reply(**values):
 
 
 def main():
+    uid = int(os.environ.get("PKEXEC_UID", "-1"))
     os.environ.clear()
     os.environ.update(PATH="/usr/sbin:/usr/bin:/sbin:/bin", LC_ALL="C")
     os.umask(0o077)
     require(os.geteuid() == 0 and len(sys.argv) in (2, 3), "Use the stick window with administrator approval.")
     signal.alarm(30)
     action = sys.argv[1]
-    require((action == "clone") == (len(sys.argv) == 3), "Choose a whole destination stick.")
-    target = sys.argv[2] if action == "clone" else None
+    require((action in ("clone", "restore")) == (len(sys.argv) == 3), "Choose a stick or a backup file.")
+    if action == "restore":
+        with os.fdopen(_backup_fd(sys.argv[2], uid), "rb", buffering=0) as backup:
+            transact(action, backup.fileno())
+    else:
+        transact(action, sys.argv[2] if action == "clone" else None)
+
+
+def transact(action, target):
     p = plan(action, target)
     reply(plan=p)
     signal.alarm(300)
@@ -302,6 +391,9 @@ def main():
         require(plan(action, target) == p, "The stick changed. Review it again.")
         if action == "copy":
             copy(p)
+        elif action == "restore":
+            restore(p, fd, target)
+            reply(done=True)
         elif action == "clone":
             clone(p, fd)
             reply(done=True)

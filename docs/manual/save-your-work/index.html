@@ -66,6 +66,16 @@
         <p>Use a removable USB stick large enough for both the desktop and the locked space. Unmount its partitions in Files and leave it plugged in. Select it in the list. In Terminal the equivalent is <code>desk stick copy DEVICE</code>, where DEVICE is the whole second disk shown in the list.</p>
         <p>Approve the check, read the names of both sticks and type the exact destination name including the part in brackets. Choose <strong>Erase and copy</strong>. Leave both sticks connected until the desk finishes checking the copy. The partition can fill a larger stick, but the files inside keep their original space limit.</p>
         <p>Shut down, unplug the original and start with the copy alone. Choose <strong>My desk</strong> and use the same passphrase. Open a saved file to check the copy before you rely on it.</p>
+        <h2>Put a copy back on a newer release</h2>
+        <ol>
+          <li>Save a file of the locked space on a separate drive using the steps above. Keep that drive and the old stick safe.</li>
+          <li><a href="../make-the-stick/">Make a new stick</a> with the newer release. Leave enough room after the desktop for the whole backup. Do not set up saving on it.</li>
+          <li>Start the new stick in <strong>Leave no trace</strong>. Connect the backup drive and open it in Files.</li>
+          <li>Open <strong>Storage and copies</strong>, choose <strong>Put a copy back</strong> and select the original <code>.img</code> file. In Terminal, use <code>desk stick restore FILE</code> with the path to your backup.</li>
+          <li>Approve the check and compare the name and size with the new stick. Choose <strong>Review</strong>, type the name shown and choose <strong>Put back</strong>. The desk creates a new partition and checks every byte it writes. Keep both drives connected until that finishes.</li>
+          <li>Restart into <strong>My desk</strong> with the new stick alone. Enter the passphrase you used when you made the backup. Check your files and settings before you put the old stick away.</li>
+        </ol>
+        <p>Restore keeps the desktop on the new stick. It refuses an existing saved space. If the check fails after writing begins, keep the backup and make a fresh stick before trying again.</p>
         <h2>If setup stops</h2>
         <p>Setup accepts the original two-partition USB layout with at least 512 MiB left after the image. It refuses a different disk, an existing storage partition, or a stick with no usable space. It never moves or shrinks an existing partition. Use a larger stick if you need more room.</p>
       </article>

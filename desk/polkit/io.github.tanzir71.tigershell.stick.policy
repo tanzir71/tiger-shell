@@ -38,4 +38,16 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/tigershell/stick-storage</annotate>
     <annotate key="org.freedesktop.policykit.exec.argv1">clone</annotate>
   </action>
+  <action id="io.github.tanzir71.tigershell.stick.restore">
+    <description>Put a copy back on this stick</description>
+    <message>Put a copy back on this stick. Adds the locked space from a backup file to the free part of this stick.</message>
+    <icon_name>drive-removable-media-usb</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/tigershell/stick-storage</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">restore</annotate>
+  </action>
 </policyconfig>

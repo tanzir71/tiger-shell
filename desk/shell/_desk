@@ -63,7 +63,9 @@ case $words[2] in
     fi ;;
   stick)
     if (( CURRENT == 3 )); then
-      _values 'action' setup copy
+      _values 'action' setup copy restore
+    elif [[ $words[3] == restore ]]; then
+      _files
     elif [[ $words[3] == copy ]]; then
       _files -W /dev -g 'sd[a-z]'
     fi ;;

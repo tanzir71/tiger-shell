@@ -227,3 +227,71 @@ def test_usage_combines_hidden_folders_and_ignores_empty_rows(tmp_path, monkeypa
     monkeypatch.setattr(stick.subprocess, "run", Mock(return_value=Mock(stdout=output, returncode=0)))
     result = stick.usage()
     assert [(r["name"], r["bytes"]) for r in result["folders"]] == [("Downloads", 500_000), ("App files", 400_000)]
+
+
+def test_restore_is_local_and_never_takes_a_passphrase(tmp_path, monkeypatch):
+    from tigershell.cli import parse
+    file = tmp_path / "saved.img"
+    request = parse(["stick", "restore", str(file)])
+    assert request.method == "Storage" and request.args == ("restore", str(file))
+    proc = Mock()
+    plan = {"action": "restore", "confirmation": "New (sdb)"}
+    proc.stdout.readline.side_effect = [json.dumps({"plan": plan}).encode(), b'{"step":1}', b'{"step":2}',
+                                        b'{"step":3}', b'{"done":true}']
+    proc.wait.return_value = 0
+    start = Mock(return_value=proc)
+    monkeypatch.setattr(stick.subprocess, "Popen", start)
+    monkeypatch.setattr(stick.paths, "runtime", lambda: tmp_path)
+    client = stick.Storage(*request.args)
+    assert start.call_args.args[0][-2:] == ["restore", str(file)]
+    stages = []
+    with pytest.raises(ControlError):
+        client.restore("Wrong", stages.append)
+    proc.stdin.write.assert_not_called()
+    assert "restored" in client.restore("New (sdb)", stages.append)
+    assert stages == [1, 2, 3]
+    assert json.loads(proc.stdin.write.call_args.args[0]) == {"name": "New (sdb)"}
+    client.close()
+
+
+def test_restore_only_uses_the_required_space_and_refuses_existing_partition(helper, disk):
+    helper.backup_stat = Mock(return_value=(1, 2, 1 << 30, 4, 5))
+    plan = helper.plan("restore", 88)
+    assert plan["start"] == 13 * helper.ALIGN and plan["size"] == 1 << 30
+    helper.table = lambda *_: ([{}, {}, {}], 23000)
+    with pytest.raises(helper.Refused, match="already storage"):
+        helper.plan("restore", 88)
+    helper.backup_stat.assert_called_once()
+
+
+@pytest.mark.parametrize("length", [0, (1 << 29) - 1, (1 << 29) + 1, 1 << 30])
+def test_restore_size_must_be_aligned_and_fit(tmp_path, helper, length):
+    with (tmp_path / "backup").open("wb") as source:
+        source.truncate(length)
+        with pytest.raises(helper.Refused, match="complete|more space"):
+            helper.backup_stat(source.fileno(), tmp_path, 1 << 29)
+
+
+def test_restore_readback_must_match(helper, tmp_path):
+    import os
+
+    size = 1024 * 1024
+    target = tmp_path / "empty"
+    target.write_bytes(bytes(size))
+    backup = tmp_path / "sample"
+    backup.write_bytes(b"t" * size)
+    helper.append_partition = Mock(return_value=str(target))
+    helper.check_fd = Mock()
+    helper.backup_stat = Mock(return_value="stable")
+    helper.reply = Mock()
+    plan = {"disk": "/dev/sda", "sequence": 1, "size": size, "backup": "stable"}
+    with backup.open("rb") as source:
+        helper.restore(plan, -1, source.fileno())
+        assert target.read_bytes() == backup.read_bytes()
+        original = os.pread
+        helper.os = Mock(wraps=os)
+        for name in ("O_RDWR", "O_EXCL", "O_NOFOLLOW", "SEEK_END"):
+            setattr(helper.os, name, getattr(os, name))
+        helper.os.pread.side_effect = lambda fd, n, at: original(fd, n, at) if fd == source.fileno() else b"mismatch"
+        with pytest.raises(helper.Refused, match="did not match"):
+            helper.restore(plan, -1, source.fileno())
