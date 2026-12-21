@@ -15313,10 +15313,10 @@
    "have": "One policy, for the stick. The rest show a generic prompt, and Watch asks every 10 minutes",
    "where": "desk/polkit/, areas/practice.py, areas/devices.py, theme.py",
    "prove": "three prompts with three texts. Watch runs for 30 minutes with one approval",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Nine installed actions checked with pkaction. Disposable Watch simulation made four requests on one approval across 30 simulated minutes. A real half hour with a signed-in Polkit agent was not verified.",
    "by": "codex",
-   "at": "2026-12-20T16:57Z"
+   "at": "2026-12-21T03:39Z"
   },
   {
    "id": "F26",

@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**519 of 569 finished.** 33 to do, 17 built, not checked, 451 checked, 68 left out.
+**520 of 569 finished.** 33 to do, 16 built, not checked, 451 checked, 69 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-13 The recipe page | 19 of 19 | - | - |
 | M10-14 The learning path, with real tools | 1 of 9 | - | R7.13, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 6 of 6 | - | - |
-| M10-16 Admin prompts that name their job | 4 of 7 | F25 | R5.16-17 |
+| M10-16 Admin prompts that name their job | 5 of 7 | - | R5.16-17 |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
@@ -127,6 +127,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R26.17 A drive that is locked**: The isolated test container has no loop block device. The locked-drive question needs a real device path and UDisks. M10-06 allows skipping it.
 - **R26.19 Wi-Fi lost its password**: The isolated session exposes loopback only, no wireless interface and no NetworkManager mock with a wireless device. The device exception in M10-06 applies.
 - **R28.11 Terminal**: The Terminal panel matches the grid and command row with ten colours passing. Exercised the live command slot using ls. The pictured scanner example set is outside this implementation.
+- **F25 Each admin prompt names its job**: Nine installed actions checked with pkaction. Disposable Watch simulation made four requests on one approval across 30 simulated minutes. A real half hour with a signed-in Polkit agent was not verified.
 - **F43 Memory is cleared in the two private modes**: Both menus set init_on_free=1 and the guest command lines confirmed it. Twelve isolated QEMU TCG boots to console login gave median overhead of 8.81% in Leave no trace and 11.56% in Touch nothing. The latter missed the 10% limit. Keep clearing enabled and measure on hardware.
 
 ## Checked last
