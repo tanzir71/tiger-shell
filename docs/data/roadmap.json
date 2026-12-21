@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T00:55Z",
+ "updated": "2026-12-21T01:13Z",
  "milestones": [
   {
    "id": "M0",
@@ -1453,10 +1453,10 @@
      "summary": "The source, the wait, and nothing left in the clipboard.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "SayDraft names your microphone, keeps spoken words out of clipboard history and lets you recover them if you switch windows.",
      "started": "2026-12-21T00:55Z",
-     "finished": "",
+     "finished": "2026-12-21T01:13Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T01:13Z",
+   "id": "M12-08",
+   "state": "done",
+   "text": "SayDraft names your microphone, keeps spoken words out of clipboard history and lets you recover them if you switch windows.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T00:54Z",
    "id": "M12-07",
@@ -2228,13 +2235,6 @@
    "id": "M1-08",
    "state": "tested",
    "text": "Checked 38 pages at 14 widths from 320 to 1920 pixels with no horizontal page overflow.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:25Z",
-   "id": "M1-07",
-   "state": "tested",
-   "text": "Checked all 32 articles and the chapter list with scripts off. Orca read headings and copy buttons.",
    "by": "codex"
   }
  ]

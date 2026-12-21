@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 94 of 117 built
+## The desk: 95 of 117 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -188,7 +188,7 @@ Shortcut presses keys again, and every part of the desk has its quiet states.
 | M11-16 Alt Tab, keys and screens | Built | Switch windows with Alt+Tab, see volume and brightness under the bar, and preview where windows will land |
 | M11-17 Arranging windows | Built | Arrange respects each app’s minimum width and leaves older windows within reach |
 
-### M12 Refine phone and start (7 of 19)
+### M12 Refine phone and start (8 of 19)
 
 The less common moments, and the last look at all of them.
 
@@ -201,7 +201,7 @@ The less common moments, and the last look at all of them.
 | M12-05 Watch | Built | Watch puts new devices first and keeps names and history separate for each connection |
 | M12-06 Connections | Built | Connections shows when devices joined, compares a changed router and opens pairing from the same panel. |
 | M12-07 Capture | Built | Capture stays dark in every theme, switches between Photo and Video, and lets you delay a shot or copy words from a picture. |
-| M12-08 Speaking | Building now |  |
+| M12-08 Speaking | Built | SayDraft names your microphone, keeps spoken words out of clipboard history and lets you recover them if you switch windows. |
 | M12-09 Look and Loadouts | Planned |  |
 | M12-10 Welcome | Planned |  |
 | M12-11 The stick | Planned |  |
