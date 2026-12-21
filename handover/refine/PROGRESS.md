@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**637 of 649 finished.** 7 to do, 5 built, not checked, 543 checked, 94 left out.
+**638 of 649 finished.** 7 to do, 4 built, not checked, 544 checked, 94 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 2 of 2 | - | - |
-| M10-08 Find a tool | 4 of 9 | R24.1-2, R24.18, R24.21, F3 | - |
+| M10-08 Find a tool | 5 of 9 | R24.2, R24.18, R24.21, F3 | - |
 | M10-09 The tool's own column | 17 of 21 | - | R7.5, R7.11-12, R24.11 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
@@ -167,6 +167,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 - **R7.3 Found, and the first one chosen** (2026-12-21, codex): Five local reviews in the shared order with the first selected and explained. The detail shows a saved project and an example instead of a live site. KWin adds title buttons.
 - **R7.4 Nothing found** (2026-12-21, codex): The empty state echoes the query and offers three usable local suggestions. The two extra examples reflect the revised tasks and sit under the hint.
+- **R24.1 One job, with everything in it** (2026-12-21, codex): Web job with the installed filter, level groups and first level open. Counts reflect the catalogue and the selected starter is its local site component review.
 - **F1 A command for every tool that has one** (2026-12-21, codex): Verified all 94 lines and explanations in the offline container. All 47 new Tiger Shell reviews ran their built-in examples. A real local folder and CSV privacy checks passed.
 - **F2 The starting tool of every job has a command** (2026-12-21, codex): Matched exactly one explained starter to each of the 15 jobs. Local reviews work without external packages.
 - **X11.4 The desk asks first** (2026-12-21, codex): Compared both choices, named phone, explanation, icon and time in Plasma. All three sampled colours matched. Native padding follows the running theme.
@@ -204,4 +205,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X6.6 It tried to write** (2026-12-21, codex): Matched the amber lock, command preview and two Terminal choices. The worker reports a restricted operation on the displayed command. The kernel signal does not identify a destination folder, so the warning names none.
 - **X6.7 Why there is no Run here** (2026-12-21, codex): Compared the file, warning, timing, two actions and Terminal explanation. Retained the existing editable file picker and file-size-dependent time. The description covers all supported files.
 - **X6.8 Padma** (2026-12-21, codex): Checked the Padma surface, light command and result panels, listener columns and footer. Same local bind information as Monsoon, with small text raster differences at the sampled button.
-- **F71 Read-only execution** (2026-12-21, codex): All 15 approved cards ran offline in the Linux worker, including a temporary photo, PEM certificate, Watch records and practice examples. Tests rejected changed commands, changed files, administrator, interactive and writing cards.

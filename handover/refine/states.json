@@ -11594,10 +11594,10 @@
    "title": "One job, with everything in it",
    "sheet": "Toolbox, the rest: Pages",
    "note": "82 tools are never one long list. 4 parts by level, and only the first is open. The chips use only facts that tools.json has: installed, a first line, no sudo in it.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Web job with the installed filter, level groups and first level open. Counts reflect the catalogue and the selected starter is its local site component review.",
    "by": "codex",
-   "at": "2026-12-21T13:51Z",
+   "at": "2026-12-21T13:56Z",
    "compared": "2026-12-21T13:56Z",
    "points": [
     9,
