@@ -8903,10 +8903,10 @@
    "title": "Caps Lock, and another keyboard",
    "sheet": "Starting, signing in, locking, leaving: Signing in and unlocking look the same",
    "note": "Shown before the mistake. Press the keyboard chip to change it.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Toggled Caps Lock on the private display. The arrow, warning and four masked characters align, with Probhat as a fixture. Account and date are live.",
    "by": "codex",
-   "at": "2026-12-21T03:13Z",
+   "at": "2026-12-21T03:14Z",
    "compared": "2026-12-21T03:13Z",
    "points": [
     4,

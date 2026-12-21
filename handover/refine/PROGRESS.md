@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**504 of 569 finished.** 38 to do, 27 built, not checked, 440 checked, 64 left out.
+**505 of 569 finished.** 38 to do, 26 built, not checked, 441 checked, 64 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-12 Put a copy back | 1 of 1 | - | - |
 | M12-13 Practice sites | 6 of 6 | - | - |
 | M12-14 The start menu, starting and leaving | 9 of 9 | - | - |
-| M12-15 Signing in and the lock screen | 4 of 10 | R17.10-15 | - |
+| M12-15 Signing in and the lock screen | 5 of 10 | R17.11-15 | - |
 | M12-16 The service and its notices | 0 of 1 | - | F48 |
 | M12-17 The website says what waits | 0 of 3 | - | F49, F50, F51 |
 | M12-18 Small screens, and the last look | 0 of 1 | - | R20.1 |
@@ -131,6 +131,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R17.7 Locked, after a key or a move** (2026-12-21, codex): Space woke the native test locker. Same clock, account row, field and keyboard. Account and time are live. Wallpaper sampling and text edges differ slightly.
 - **R17.8 Locked, at rest** (2026-12-21, codex): Only the clock and date appear first. Press any key appeared after three seconds. Same hint and spacing, with the guest time and date.
 - **R17.9 Wrong passphrase** (2026-12-21, codex): Simulated sign-in refusal shows the same empty field and warning below it. Time and account differ, keyboard stays reachable outside the measured area.
+- **R17.10 Caps Lock, and another keyboard** (2026-12-21, codex): Toggled Caps Lock on the private display. The arrow, warning and four masked characters align, with Probhat as a fixture. Account and date are live.
 - **R4.9 Safe to pull out** (2026-12-21, codex): The same final frame on black in Plymouth, including the tiger and both lines. The picture frames the full screen over wallpaper. Tiny type-edge differences in the guest.
 - **R17.5 Wrong passphrase** (2026-12-21, codex): The warning, field, cursor and tiger line up in QEMU with small font edge differences. Separate live-boot hook test verified the countdown and three-attempt limit.
 - **R17.16 Saving** (2026-12-21, codex): The tiger, title, black background and delayed wait detail match in QEMU with a synthetic Slate wait. Pango draws the letters a little differently.
@@ -166,4 +167,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R15.10 Padma** (2026-12-21, codex): The real Padma switch changed both the wallpaper and window. Same light swatches, check and four previews. KWin surround, text rounding and brief's foot dots differ.
 - **R14.1 Themes** (2026-12-21, codex): 1120 by 226 frameless above the dock. Four tiles, corrected swatches, active check and Super Shift T. 22/24 samples. Cap text and wallpaper crop differ. Dock shows installed order.
 - **R14.2 Wallpaper** (2026-12-21, codex): 1120 by 246. Eight pictures in order, Kash ticked. Weave and Choose open. 8/9 samples, keycap text differs. Live Kash is also behind the sheet.
-- **R14.3 Text size** (2026-12-21, codex): 1120 by 174. Four previews at 13, 14, 16 and 20 pixels, 100 checked. Label AA and the live Kash backdrop differ.
