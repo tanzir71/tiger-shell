@@ -3283,10 +3283,10 @@
    "title": "Set up saving",
    "sheet": "Notices and questions: Admin prompts: each one names its own job",
    "note": "Red only for what can’t be undone.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The storage approval names the stick operation. KDE policykitlistener.cpp ignores the policy icon and QuickAuthDialog shows a lock.",
    "by": "codex",
-   "at": "2026-12-20T16:57Z",
+   "at": "2026-12-21T03:39Z",
    "compared": "2026-12-20T16:57Z",
    "points": [
     2,
