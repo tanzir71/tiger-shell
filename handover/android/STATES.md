@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**18 of 22 finished.** 1 to do, 3 built, not checked, 18 checked, 0 left out.
+**19 of 22 finished.** 1 to do, 2 built, not checked, 19 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | A7-04 Sending, speaking, and Padma | 3 of 3 | - | - |
 | A7-05 An app that installs | 0 of 1 | - | F53 |
 | A8-01 Shared folder from the desk | 5 of 5 | - | - |
-| A8-02 Slow look at the desk | 1 of 4 | X11.2-3, FX11 | - |
+| A8-02 Slow look at the desk | 2 of 4 | X11.3, FX11 | - |
 
 ## Checked last
 
@@ -21,6 +21,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X10.3 The desk is away** (2026-12-21, gemini): Matches X10.3 on Monsoon (5 of 5 colour points agree: Away since 16:10, Shared with this phone at 16:10, Comes later queued row, Look again button); Android status bar and gesture pill are allowed differences.
 - **X10.5 Nothing shared yet** (2026-12-21, gemini): Matches X10.5 empty shared card on Monsoon (1 of 1 colour point agrees: r18 surface.raised card, Nothing is shared yet heading and right-click guidance); Android status bar overlay at 0,0 is allowed in standalone swatch capture.
 - **X11.1 All of it** (2026-12-21, gemini): Matches X11.1 on Monsoon (2 of 2 colour points agree, every measured colour and size agrees: The desk header, A picture a second over Wi-Fi, 358x224 frame, hint caption and 5-item Point/Type/Zoom/Fit all/Done bottom bar); Android status bar, gesture pill and synthetic preview frame content are allowed differences.
+- **X11.2 Closer** (2026-12-21, gemini): Matches X11.2 on Monsoon (3 of 3 colour points agree: 200%, over Wi-Fi header, 358x570 zoomed frame, 96x60 bottom-right overview with 50% accent viewport rect, Zoom active in bottom bar); Android status bar, gesture pill and synthetic preview frame are allowed differences.
 - **FX10 Shared folder protocol and safety** (2026-12-21, gemini): Verified via PhoneExtrasProtocolTest and PhoneExtrasManagersTest: strict peer+cert+request correlation across two desks and cert replacement, leaf name sanitization, zero-byte and multi-chunk SHA-256 copy, folder group download, Stop, Bluetooth wait/retry, ENOSPC disk full cleanup, changed-file prompt without name redirect, and offline Comes later queue.
 - **R21.11 Nothing heard** (2026-12-21, gemini): Matches R21.11 on Monsoon (3 of 3 colour points agree, Bangla transcript kept at top, warn note and orange hold-to-talk mic button); Android status bar and gesture pill are allowed differences.
 - **R21.12 Padma** (2026-12-21, gemini): Matches R21.12 on Padma light theme (crisp #ffffff/#f7f9f9/#0f6e86/#166e4c surfaces, progress bar, On both and Waiting for Wi-Fi); Android status bar and gesture pill are allowed differences.
