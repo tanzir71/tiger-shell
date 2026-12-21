@@ -12084,10 +12084,10 @@
    "title": "Right-click on a tool",
    "sheet": "Toolbox, the rest: In the list",
    "note": "Only what works on it. A tool that is not here says Put install line in Terminal.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Right click offers Put, Copy, Learn, Keep in dock and both links. Verified pin, loadout preservation and removal in real offline Plasma. The menu opens over the local review list.",
    "by": "codex",
-   "at": "2026-12-21T13:51Z",
+   "at": "2026-12-21T13:56Z",
    "compared": "2026-12-21T13:56Z",
    "points": [
     4,
