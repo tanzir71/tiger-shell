@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**630 of 649 finished.** 16 to do, 3 built, not checked, 531 checked, 99 left out.
+**631 of 649 finished.** 16 to do, 2 built, not checked, 532 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-03 Keep it in notes | 11 of 11 | - | - |
 | M13-04 Cover before you share | 11 of 11 | - | - |
 | M13-05 Run here and review the result | 11 of 11 | - | - |
-| M13-06 A folder both can open | 1 of 4 | X10.6, F74, F75 | - |
+| M13-06 A folder both can open | 2 of 4 | F74, F75 | - |
 | M13-07 A slow look at the desk | 0 of 5 | - | X11.4-6, F76, F77 |
 
 ## Left out, and why
@@ -171,6 +171,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 ## Checked last
 
 - **X10.4 On the desk: one row in the menu** (2026-12-21, codex): Compared the real Dolphin menu on report.txt. Send and Share are adjacent. Dolphin puts Show the command before both and paints the highlight only on hover.
+- **X10.6 Too much at once** (2026-12-21, codex): Checked the large folder name, wait explanation and both actions in the Plasma notice. Plasma chooses the button padding and time.
 - **R29.1 Phone settings** (2026-12-21, codex): Compared the four settings, grouped rows, sidebar, heading and dock button. Aurorae reduces the client by its frame and the kit supplies a gear.
 - **R29.2 The link is off** (2026-12-21, codex): The remembered phone, subdued controls and Turn it on match. Only Arrivals remains available because the other tabs require a link.
 - **R29.3 No phone yet** (2026-12-21, codex): Compared the small welcome view, tiger, three uses and two actions. Desk naming is available during pairing when KDE Connect can announce the name.
@@ -209,4 +210,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F13 Find unlinked pages** (2026-12-21, codex): Scanned saved HTML and PHP links in a temporary folder. The orphan and the example setup page appeared. Linked files and symlinks stayed out.
 - **F14 Review a saved form** (2026-12-21, codex): The sample identified the search field. A saved POST form showed its field name and type without its private value.
 - **F15 Sites can be marked as yours** (2026-12-21, codex): Checked the live QML example and disabled actions for an unmarked origin. Tests covered marking, revoking, rejecting paths and credentials, and a temporary session without a disk change.
-- **X8.1 What it found, already covered** (2026-12-21, codex): Same two panes, five solid masks and five switches. The fictional source uses documentation addresses. Blocks are square and padded to cover even the edge pixels of each character.
