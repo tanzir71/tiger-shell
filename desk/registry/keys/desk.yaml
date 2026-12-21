@@ -5,6 +5,7 @@
 - {keys: Print, title: Capture}
 - {keys: Meta+L, title: Lock}
 - {keys: Meta+T, title: Open Terminal}
+- {keys: Meta+Shift+T, title: Next theme}
 - {keys: Meta+E, title: Open Files}
 - {keys: Meta+/, title: Show or hide this sheet}
 - {keys: Meta+P, title: Choose a screen}

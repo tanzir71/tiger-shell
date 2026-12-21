@@ -7479,13 +7479,13 @@
    "title": "Themes",
    "sheet": "Look and Loadouts: The look, as a sheet above the dock",
    "note": "No window frame. 1120 wide, 14 above the dock, as tall as its content. Four themes in one row, changing the desk behind as you press.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "1120 by 226 frameless above the dock. Four tiles, corrected swatches, active check and Super Shift T. 22/24 samples. Cap text and wallpaper crop differ. Dock shows installed order.",
    "by": "codex",
-   "at": "2026-12-21T01:22Z",
-   "compared": "2026-12-21T01:23Z",
+   "at": "2026-12-21T01:31Z",
+   "compared": "2026-12-21T01:31Z",
    "points": [
-    20,
+    22,
     24
    ],
    "ours": "tests/parity/refine/R14/R14.1.jpg",
@@ -7512,7 +7512,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:22Z",
-   "compared": "2026-12-21T01:23Z",
+   "compared": "2026-12-21T01:31Z",
    "points": [
     8,
     9
@@ -7541,7 +7541,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:22Z",
-   "compared": "2026-12-21T01:23Z",
+   "compared": "2026-12-21T01:31Z",
    "points": [
     6,
     8
@@ -7570,9 +7570,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:22Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:25Z",
+   "points": [
+    2,
+    2
+   ],
+   "ours": "tests/parity/refine/R14/R14.4.jpg",
    "picture": "handover/design/refine/R14/R14.4.jpg",
    "numbers": "handover/design/refine/R14-look-and-loadouts.txt",
    "size": [
@@ -7596,9 +7599,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:22Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:25Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R14/R14.5.jpg",
    "picture": "handover/design/refine/R14/R14.5.jpg",
    "numbers": "handover/design/refine/R14-look-and-loadouts.txt",
    "size": [
@@ -7622,9 +7628,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:22Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:25Z",
+   "points": [
+    2,
+    3
+   ],
+   "ours": "tests/parity/refine/R14/R14.6.jpg",
    "picture": "handover/design/refine/R14/R14.6.jpg",
    "numbers": "handover/design/refine/R14-look-and-loadouts.txt",
    "size": [
@@ -7648,9 +7657,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:22Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:31Z",
+   "points": [
+    3,
+    3
+   ],
+   "ours": "tests/parity/refine/R14/R14.7.jpg",
    "picture": "handover/design/refine/R14/R14.7.jpg",
    "numbers": "handover/design/refine/R14-look-and-loadouts.txt",
    "size": [
@@ -7674,9 +7686,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:24Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:25Z",
+   "points": [
+    2,
+    5
+   ],
+   "ours": "tests/parity/refine/R14/R14.8.jpg",
    "picture": "handover/design/refine/R14/R14.8.jpg",
    "numbers": "handover/design/refine/R14-look-and-loadouts.txt",
    "size": [
@@ -7700,9 +7715,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:24Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:25Z",
+   "points": [
+    3,
+    5
+   ],
+   "ours": "tests/parity/refine/R14/R14.9.jpg",
    "picture": "handover/design/refine/R14/R14.9.jpg",
    "numbers": "handover/design/refine/R14-look-and-loadouts.txt",
    "size": [
@@ -7726,9 +7744,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:24Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:25Z",
+   "points": [
+    1,
+    5
+   ],
+   "ours": "tests/parity/refine/R14/R14.10.jpg",
    "picture": "handover/design/refine/R14/R14.10.jpg",
    "numbers": "handover/design/refine/R14-look-and-loadouts.txt",
    "size": [
@@ -7752,9 +7773,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:24Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:25Z",
+   "points": [
+    1,
+    4
+   ],
+   "ours": "tests/parity/refine/R14/R14.11.jpg",
    "picture": "handover/design/refine/R14/R14.11.jpg",
    "numbers": "handover/design/refine/R14-look-and-loadouts.txt",
    "size": [
@@ -7778,9 +7802,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:24Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T01:25Z",
+   "points": [
+    2,
+    4
+   ],
+   "ours": "tests/parity/refine/R14/R14.12.jpg",
    "picture": "handover/design/refine/R14/R14.12.jpg",
    "numbers": "handover/design/refine/R14-look-and-loadouts.txt",
    "size": [
@@ -7804,9 +7831,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T01:22Z",
-   "compared": "2026-12-21T01:23Z",
+   "compared": "2026-12-21T01:31Z",
    "points": [
-    19,
+    22,
     24
    ],
    "ours": "tests/parity/refine/R14/R14.13.jpg",

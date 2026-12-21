@@ -45,6 +45,18 @@ def test_appearance_undo_is_short_lived_and_preserves_the_picture(monkeypatch, c
         theme.change("putBack", request)
 
 
+def test_next_theme_wraps_and_keeps_the_short_undo(monkeypatch):
+    monkeypatch.setenv("DBUS_SESSION_BUS_ADDRESS", "test")
+    monkeypatch.setattr(theme, "_undo", None)
+    monkeypatch.setattr(settings, "read", lambda: {})
+    monkeypatch.setattr(theme, "state", lambda: {"theme": "neel", "wallpaper": "kash",
+                        "themes": [{"id": "monsoon"}, {"id": "neel"}]})
+    monkeypatch.setattr(theme, "_apply", lambda action, choice, login, *args, **kwargs: {"ok": True, "value": choice})
+    result = theme.change("next", {})
+    assert result["value"] == "monsoon" and result["previous"] == "neel"
+    assert theme.change("putBack", {"id": result["putBack"]})["value"] == "neel"
+
+
 def weight(text):
     font = QFont()
     assert font.fromString(text), text

@@ -316,7 +316,6 @@ def _apply(action, choice, login, previous_picture=None, *, variation=None):
                 step("App widgets", _config, "kdeglobals", ["KDE"], "widgetStyle", "kvantum-dark")
                 step("App widgets", appearance.tell_apps, icons=False, fonts=False, style=True)
             # Let the first palette notification load the new widget SVG, including KWin's title menu.
-            # Plasma redraws its bar pictures one change late. The colour change after it redraws them again.
             step("Bar and dock", run, ["plasma-apply-desktoptheme", name])
             step("Plasma colours", run, ["plasma-apply-colorscheme", name])
             previous = before["files"]["plasmarc"].get((("Theme",), "name"))
@@ -359,6 +358,8 @@ def _apply(action, choice, login, previous_picture=None, *, variation=None):
                     look["pattern"] = (path.name[:4] + "-" + path.name[4:8]).upper()
         except (OSError, ValueError, ControlError) as error:
             failures["Wallpaper"] = str(error)
+    if action == "theme" and "Bar and dock" not in failures:
+        step("Bar and dock", appearance.refresh_panels, name)
     step("Restore point", appearance.remember, before)
     step("Settings", settings.write, prefs)
     if failures:

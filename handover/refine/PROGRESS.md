@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**448 of 569 finished.** 87 to do, 34 built, not checked, 390 checked, 58 left out.
+**449 of 569 finished.** 87 to do, 33 built, not checked, 391 checked, 58 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-06 Connections | 6 of 6 | - | - |
 | M12-07 Capture | 12 of 12 | - | - |
 | M12-08 Speaking | 13 of 13 | - | - |
-| M12-09 Look and Loadouts | 0 of 13 | R14.1-13 | - |
+| M12-09 Look and Loadouts | 1 of 13 | R14.2-13 | - |
 | M12-10 Welcome | 0 of 10 | - | R15.1-10 |
 | M12-11 The stick | 0 of 13 | - | R16.1-12, F45 |
 | M12-12 Put a copy back | 0 of 1 | - | F46 |
@@ -121,6 +121,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R14.1 Themes** (2026-12-21, codex): 1120 by 226 frameless above the dock. Four tiles, corrected swatches, active check and Super Shift T. 22/24 samples. Cap text and wallpaper crop differ. Dock shows installed order.
 - **F44 Spoken words are not kept** (2026-12-21, codex): tests/type-qa.sh with tiger-qa:typing exited 0. All 52 checks passed across Konsole, Kate, Firefox, VS Code, Slate and Ingle. Read all three Ingle pictures. No private line in 18 live Klipper checks or its data and SQLite journal. The earlier public copy remained.
 - **R13.22 Near the 2 minute limit** (2026-12-21, codex): 260 by 38. Amber 1:48 and 12 seconds left. Three samples agree. A separate two-minute PipeWire loopback reached the warning then wrote automatically with stub recognition. Wallpaper crop and shadow differ.
 - **R13.23 A microphone with a long name** (2026-12-21, codex): 343 by 38, headset icon and Sony name elided after of, caret visible. All three samples agree. Fixture, different wallpaper and text edges.
@@ -160,4 +161,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R11.5 The copies are different** (2026-12-20, codex): Changed copy warning and Compare match, including the inactive Phone dot. Only text rendering differs.
 - **R11.6 Waiting for the phone** (2026-12-20, codex): Waiting name, phone and stick indicators and Stop agree. The name is live and the glyph edges vary.
 - **R11.7 Gone from here** (2026-12-20, codex): Moved or deleted time, dim stick, phone and Get it again agree. The clock and text edges vary.
-- **R11.8 Remove from here, when the phone has it** (2026-12-20, codex): Move and Keep sit in the same row with the matching phone explanation below the question. Both missed samples fall on the lettering, with different antialiasing.

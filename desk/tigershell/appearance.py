@@ -129,6 +129,19 @@ def size_bar(percent):
         })();""" % height)
 
 
+def refresh_panels(expected):
+    """Invalidate Plasma 6's cached panel SVGs before the next frame, without moving either panel."""
+    if not _plasma("""(function () {
+        const selected = theme;
+        if (selected !== %s) { print("false"); return; }
+        // Assigning the selected name again is a no-op. Both writes run in one shell event.
+        theme = selected === "TigerMonsoon" ? "TigerPadma" : "TigerMonsoon";
+        theme = selected;
+        print(JSON.stringify(theme === selected));
+    })();""" % json.dumps(expected)):
+        raise ControlError("The panel theme changed again. Choose it once more.", 1)
+
+
 def refresh_dock_gap():
     """Resample floating margins after moving from Plasma's theme to ours.
 
@@ -140,7 +153,9 @@ def refresh_dock_gap():
             if (!locked) panels().forEach(function (p) {
                 if (p.location !== "bottom" || !p.floating || p.height !== 58) return;
                 const widgets = p.widgets();
-                if (widgets.length !== 1 || widgets[0].type !== "org.kde.plasma.icontasks") return;
+                if (!widgets.some(w => w.type === "org.kde.plasma.icontasks") ||
+                    !widgets.every(w => ["org.kde.plasma.icontasks",
+                        "io.github.tanzir71.tigershell.dockstyle"].includes(w.type))) return;
                 p.floating = false;
                 p.floating = true;
             });

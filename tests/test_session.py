@@ -924,6 +924,54 @@ def test_loadout_boundaries(engine, bad):
         validate({"tiger_shell": 1, **bad}, engine.controls)
 
 
+def test_loadout_preview_skips_only_unavailable_screen_and_rechecks(tmp_path, engine, monkeypatch):
+    file = tmp_path / "brightness.toml"
+    file.write_text('tiger_shell = 1\n[controls]\n"screen.brightness" = "75"\n'
+                    '[arrivals]\nrules = [{when="a file", lands="phone", do="ask me"}]\n')
+    monkeypatch.setattr(engine.controls, "get", Mock(side_effect=ControlError("No backlight", 4)))
+    preview = engine.check(file)
+    assert len(preview["changes"]) == 1
+    assert preview["rows"][-1] == {"label": "Brightness", "before": "No screen control here",
+                                    "after": "left out", "skipped": True}
+    monkeypatch.setattr(engine.controls, "get", Mock(return_value={"value": "40"}))
+    with pytest.raises(ControlError, match="changed"):
+        engine.use(file, preview["review"])
+    assert not paths.HISTORY.exists()
+    again = engine.check(file)
+    assert len(again["changes"]) == 2
+    assert again["rows"][0] == {"label": "Brightness", "before": "40", "after": "75"}
+
+
+def test_loadout_invalid_theme_points_at_its_line(engine, tmp_path):
+    path = tmp_path / "unknown.toml"
+    for value in ('"purple"', 'purple'):
+        path.write_text('tiger_shell = 1\n\n[look]\ntheme = ' + value + '\n')
+        with pytest.raises(ControlError, match="Line 4: .*theme = purple"):
+            engine.check(path)
+    assert not engine.reviews
+
+
+def test_loadout_local_picture_does_not_travel(engine, tmp_path, monkeypatch):
+    from tigershell import loadout, wallpaper
+    monkeypatch.setattr(wallpaper, "_CACHE", tmp_path / "private")
+    image = paths.WALLPAPERS / "sundar.jpg"
+    key = wallpaper.import_picture(str(image))
+    assert wallpaper.personal(key)
+    assert wallpaper.picture(key, "monsoon").read_bytes() == image.read_bytes()
+    data = {"tiger_shell": 1, "look": {"wallpaper": key}}
+    assert loadout.validate(data, engine.controls, local=True) == data
+    with pytest.raises(ControlError):
+        loadout.validate(data, engine.controls)
+    fake = tmp_path / "test.jpg"
+    fake.write_bytes(b"not a picture")
+    with pytest.raises(ControlError, match="readable"):
+        wallpaper.import_picture(str(fake))
+    link = tmp_path / "link.png"
+    link.symlink_to(image)
+    with pytest.raises(OSError):
+        wallpaper.import_picture(str(link))
+
+
 @pytest.mark.skipif(sys.platform != "linux", reason="Linux file flags")
 def test_loadout_files(tmp_path, engine):
     """A loadout from someone else is read only if it is a small ordinary file, and saving never replaces one."""
