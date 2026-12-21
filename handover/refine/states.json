@@ -16356,8 +16356,8 @@
    "have": "Lists HTML files in a Git folder",
    "where": "desk/tigershell/reports.py, recipe cards and Watch",
    "prove": "Find an unlinked sample page and leave out linked pages and symlinks.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Scanned saved HTML and PHP links in a temporary folder. The orphan and the example setup page appeared. Linked files and symlinks stayed out.",
    "by": "codex",
    "at": "2026-12-21T11:12Z"
   },
