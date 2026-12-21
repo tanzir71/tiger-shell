@@ -15221,10 +15221,10 @@
    "have": "At the first start of every fresh home, the two private modes included",
    "where": "areas/phone.py _first_start",
    "prove": "a fresh home has the Bluetooth link off until Phone was opened",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "A fresh QEMU Leave no trace login reported Bluetooth disabled and LAN enabled before and after State phone. In Touch nothing, opening Phone for the first time enabled the provider. No radio was attached.",
    "by": "codex",
-   "at": "2026-12-20T23:49Z"
+   "at": "2026-12-21T00:01Z"
   },
   {
    "id": "F40",
