@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**541 of 607 finished.** 64 to do, 2 built, not checked, 452 checked, 89 left out.
+**542 of 607 finished.** 64 to do, 1 built, not checked, 452 checked, 90 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
 | M10-13 The recipe page | 19 of 19 | - | - |
-| M10-14 The learning path, with real tools | 1 of 9 | R7.13, F23 | F17, F18, F19, F20, F21, F22 |
+| M10-14 The learning path, with real tools | 2 of 9 | F23 | F17, F18, F19, F20, F21, F22 |
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 7 of 7 | - | - |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
@@ -85,6 +85,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R7.8 The question**: The two-choice question is present. The live catalogue pairs different answers and the rows wrap differently.
 - **R7.9 Right**: The confirmation colour and tick appear. The example has no runnable line. The command and next-tool buttons from the picture are absent.
 - **R7.10 Not that one**: The wrong-answer cross and recovery action appear. The second answer and correction use a different comparison from the reference.
+- **R7.13 One step open**: Live Toolbox showed the three help levels, a specific correction and disabled Put. Defensive examples, button placement and follow-up text differ from the drawing.
 - **R8.6 Yours, and ready**: The marked network view was exercised with local traffic, but the depicted network mapping recipe is still unavailable under M10-12. Not claiming that command as verified.
 - **R9.1 Terminal, with a command typed**: Compared all six tiles, five rows and footer at 1000 by 378 using Git. The pictured offensive examples are outside this pass.
 - **R9.5 An unknown command**: Compared the same empty-state size and suggestion button. The brief requires hiding unknown text. The button opens the suggested local manual, and the requested offensive examples are absent.

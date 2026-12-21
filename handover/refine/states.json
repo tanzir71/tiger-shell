@@ -4240,13 +4240,13 @@
    "title": "One step open",
    "sheet": "Toolbox: The learning path",
    "note": "Each step has its own tool. Your line is compared here, then Put in Terminal wakes up. Open the site starts the practice site if it is stopped.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Live Toolbox showed the three help levels, a specific correction and disabled Put. Defensive examples, button placement and follow-up text differ from the drawing.",
    "by": "codex",
    "at": "2026-12-21T09:40Z",
-   "compared": "2026-12-20T16:31Z",
+   "compared": "2026-12-21T09:40Z",
    "points": [
-    7,
+    8,
     12
    ],
    "ours": "tests/parity/refine/R7/R7.13.jpg",
