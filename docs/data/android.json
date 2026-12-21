@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T12:54Z",
+ "updated": "2026-12-21T12:55Z",
  "milestones": [
   {
    "id": "A1",
@@ -429,10 +429,10 @@
      "feature": [
       "phone"
      ],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "File transfer states, Hold-to-talk nothing-heard recovery and Padma light theme match the reference screens",
      "started": "2026-12-21T12:54Z",
-     "finished": "",
+     "finished": "2026-12-21T12:55Z",
      "by": "gemini"
     },
     {
@@ -479,6 +479,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T12:55Z",
+   "id": "A7-04",
+   "state": "done",
+   "text": "File transfer states, Hold-to-talk nothing-heard recovery and Padma light theme match the reference screens",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-21T12:54Z",
    "id": "A7-03",
