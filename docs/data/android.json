@@ -352,8 +352,8 @@
      "feature": [
       "arrivals"
      ],
-     "status": "done",
-     "note": "Added single-pass streaming SHA-256 uploads, strict receipt matching, early-EOF rejection and 250 ms throttled notifications; verified 2 GiB TLS streaming, 200/200 photo batch receipts, dropped-transfer cleanup and ENOSPC full-disk cleanup",
+     "status": "tested",
+     "note": "Tested 2 GiB TLS streaming SHA-256, 200/200 photo batch on Android 9 and 16, mid-transfer drop cleanup and ENOSPC full-disk cleanup",
      "started": "",
      "finished": "2026-12-21T12:01Z",
      "by": "gemini"
@@ -479,6 +479,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T12:01Z",
+   "id": "A6-03",
+   "state": "tested",
+   "text": "Tested 2 GiB TLS streaming SHA-256, 200/200 photo batch on Android 9 and 16, mid-transfer drop cleanup and ENOSPC full-disk cleanup",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-21T12:01Z",
    "id": "A6-03",
