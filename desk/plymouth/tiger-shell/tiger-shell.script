@@ -1,54 +1,140 @@
-# Monsoon surface.window. No frame callbacks: the screen changes only for a prompt.
-Window.SetBackgroundTopColor(0.063, 0.090, 0.122);
-Window.SetBackgroundBottomColor(0.063, 0.090, 0.122);
-cx = Window.GetX() + Window.GetWidth() / 2;
-cy = Window.GetY() + Window.GetHeight() / 2;
-logo = Image("tiger-shell.png");
-tiger = Sprite(logo);
-tiger.SetPosition(cx - logo.GetWidth() / 2, cy - logo.GetHeight() / 2, 0);
-prompt_label = Sprite();
+# The live image uses this screen before a desktop or user theme exists.
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+cx = Math.Int(Window.GetX() + Window.GetWidth() / 2);
+cy = Math.Int(Window.GetY() + Window.GetHeight() / 2);
+mark = Image("tiger-shell.png");
+large = mark.Scale(40, 40);
+small = mark.Scale(28, 28);
+field = Image("field.png");
+cursor = Image("cursor.png");
+tiger = Sprite();
+heading = Sprite();
+detail = Sprite();
+box = Sprite();
 answer = Sprite();
-message = Sprite();
+caret = Sprite();
+mode = Plymouth.GetMode();
+leaving = mode == "shutdown" || mode == "reboot";
+delayed = 0;
+safe = 0;
+asking = 0;
+waiting = "";
 
-fun line(sprite, text, y) {
-    image = Image.Text(text, 0.933, 0.953, 0.973, 1, "Sans 12");
-    if (image.GetWidth() > Window.GetWidth() - 48) {
-        scale = (Window.GetWidth() - 48) / image.GetWidth();
-        image = image.Scale(image.GetWidth() * scale, image.GetHeight() * scale);
-    }
+fun put(sprite, image, x, y, z) {
     sprite.SetImage(image);
-    sprite.SetPosition(global.cx - image.GetWidth() / 2, global.cy + y, 1);
+    sprite.SetPosition(global.cx + x, global.cy + y, z);
     sprite.SetOpacity(1);
 }
 
+fun centre(sprite, image, y) {
+    if (image.GetWidth() > Window.GetWidth() - 24) {
+        scale = (Window.GetWidth() - 24) / image.GetWidth();
+        image = image.Scale(image.GetWidth() * scale, image.GetHeight() * scale);
+    }
+    put(sprite, image, -Math.Int(image.GetWidth() / 2), y - Math.Int(image.GetHeight() / 2), 2);
+}
+
+fun title(text, y) {
+    centre(global.heading, Image.Text(text, 0.91, 0.922, 0.937, 1, "Geist Semi-Bold 15px"), y);
+}
+
+fun hint(text, y) {
+    centre(global.detail, Image.Text(text, 0.62, 0.639, 0.667, 1, "Geist 12px"), y);
+}
+
 fun normal() {
-    global.prompt_label.SetOpacity(0);
+    global.asking = 0;
+    global.box.SetOpacity(0);
     global.answer.SetOpacity(0);
+    global.caret.SetOpacity(0);
+    global.heading.SetOpacity(0);
+    global.detail.SetOpacity(0);
+    if (global.leaving) {
+        centre(global.tiger, global.small, -30);
+        if (global.safe) {
+            title("You can pull the stick out", 10);
+            hint("This computer is turning itself off.", 36);
+        } else {
+            title("Saving your work", 10);
+            if (global.delayed && global.waiting != "")
+                hint("Keep the stick in. Waiting for " + global.waiting + ".", 36);
+            else
+                hint("Keep the stick in.", 36);
+        }
+    } else {
+        centre(global.tiger, global.large, -17);
+        if (global.delayed) hint("Starting. A USB 2 stick takes about a minute.", 29);
+    }
+}
+
+fun progress(duration, fraction) {
+    if (global.delayed) return;
+    if ((global.leaving && duration >= 3) || (!global.leaving && duration >= 5)) {
+        global.delayed = 1;
+        if (!global.asking) normal();
+    }
+}
+
+fun prompt_line(prompt, text) {
+    global.asking = 1;
+    centre(global.tiger, global.small, -54);
+    title(prompt, -14);
+    put(global.box, global.field, -140, 8, 1);
+    width = 0;
+    global.answer.SetOpacity(0);
+    if (text != "") {
+        image = Image.Text(text, 1, 1, 1, 1, "Geist 13px");
+        if (image.GetWidth() > 250) image = image.Scale(250, image.GetHeight());
+        width = image.GetWidth();
+        put(global.answer, image, -128, 26 - Math.Int(image.GetHeight() / 2), 2);
+    }
+    put(global.caret, global.cursor, -128 + width, 18, 3);
+    global.detail.SetOpacity(0);
 }
 
 fun password(prompt, bullets) {
-    if (!prompt) prompt = "Passphrase";
-    line(global.prompt_label, prompt, 84);
     dots = "";
-    for (i = 0; i < bullets && i < 40; i++) dots += "*";
-    line(global.answer, "[  " + dots + "_  ]", 112);
+    for (i = 0; i < bullets && i < 35; i++) dots += "• ";
+    if (prompt == "Unlock your saved files" || prompt == "Unlock your saved files (2 tries left)" ||
+        prompt == "Unlock your saved files (1 try left)") {
+        prompt_line("Unlock your saved files", dots);
+        if (prompt == "Unlock your saved files") {
+            hint("US keyboard. Ctrl+D starts without them.", 60);
+        } else {
+            tries = "2 tries";
+            if (prompt == "Unlock your saved files (1 try left)") tries = "1 try";
+            message = "That is not it. " + tries + " left, then it starts without them.";
+            centre(global.detail, Image.Text(message, 0.941, 0.761, 0.455, 1, "Geist 12px"), 60);
+        }
+    } else {
+        if (!prompt) prompt = "Passphrase";
+        prompt_line(prompt, dots);
+    }
 }
 
-fun question(prompt, text) {
-    line(global.prompt_label, prompt, 84);
-    line(global.answer, "[  " + text + "_  ]", 112);
-}
-
-fun show_message(text) {
-    line(global.message, text, 150);
+fun message(text) {
+    if (global.asking) return;
+    if (global.mode == "shutdown" && text == "tiger-stick-safe") {
+        global.safe = 1;
+        normal();
+    } else if (global.leaving && !global.safe) {
+        if (text == "tiger-wait-slate") global.waiting = "Slate";
+        if (text == "tiger-wait-storage") global.waiting = "the stick";
+        normal();
+    } else if (!global.leaving && text != "") {
+        hint(text, 57);
+    }
 }
 
 fun hide_message(text) {
-    global.message.SetOpacity(0);
+    if (!global.asking) normal();
 }
 
+normal();
+Plymouth.SetBootProgressFunction(progress);
 Plymouth.SetDisplayNormalFunction(normal);
 Plymouth.SetDisplayPasswordFunction(password);
-Plymouth.SetDisplayQuestionFunction(question);
-Plymouth.SetDisplayMessageFunction(show_message);
+Plymouth.SetDisplayQuestionFunction(prompt_line);
+Plymouth.SetDisplayMessageFunction(message);
 Plymouth.SetHideMessageFunction(hide_message);

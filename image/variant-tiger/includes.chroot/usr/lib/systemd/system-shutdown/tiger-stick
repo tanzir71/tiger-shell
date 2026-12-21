@@ -1,0 +1,28 @@
+#!/bin/sh
+# systemd-shutdown runs these hooks after it has tried to unmount the filesystems.
+# On any uncertainty let shutdown proceed without inviting removal.
+set -eu
+[ "${1:-}" = poweroff ] || exit 0
+case " $(cat /proc/cmdline) " in
+    *" boot=live "*) ;;
+    *) exit 0 ;;
+esac
+case " $(cat /proc/cmdline) " in
+    *" nosplash "*|*" plymouth.enable=0 "*) exit 0 ;;
+esac
+# A read-only bind mount alone says nothing about the underlying volume.
+# Require all remaining writable mounts to be memory or kernel filesystems.
+awk '
+    $3 ~ /^0:/ && $(NF-2) ~ /^(proc|sysfs|tmpfs|devtmpfs|devpts|ramfs|rootfs|cgroup2|securityfs|debugfs|tracefs|configfs|pstore|efivarfs|bpf|mqueue|hugetlbfs|autofs|binfmt_misc|fusectl|nsfs|rpc_pipefs)$/ { next }
+    $NF ~ /(^|,)rw(,|$)/ || $6 ~ /(^|,)rw(,|$)/ { busy=1 }
+    END { exit (busy || !NR) }
+' /proc/self/mountinfo || exit 0
+awk 'END { exit (NR != 1) }' /proc/swaps || exit 0
+sync || exit 0
+awk 'NF < 14 || $12 { busy=1 } END { exit (busy || !NR) }' /proc/diskstats || exit 0
+
+# A static frame left behind by the display helper cannot be updated.
+plymouth --ping || exit 0
+plymouth display-message --text=tiger-stick-safe || exit 0
+sleep 2
+plymouth quit --retain-splash || true

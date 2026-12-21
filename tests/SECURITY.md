@@ -197,3 +197,28 @@ the desk’s start, open and stop calls with approval and browser launch
 simulated. Stop closed nginx, the private workers and the socket. MariaDB
 stayed active and system PHP stayed inactive. No login or physical stick
 was used. Juice Shop was not part of this network test.
+
+## 10. Starting and removing a stick (M12-14)
+
+The QEMU GRUB test used a menu-only CD in BIOS and OVMF. More opened without
+an error. End scrolled to the generated live entry and Esc returned. No
+installer or firmware action was invoked.
+
+The QEMU Plymouth test boots a Kali kernel with a temporary initramfs entry
+point. It types synthetic keys and supplies both password prompts, without
+a user's files or a real account. The live-boot 20250815 hook also ran
+separately with simulated cryptsetup outcomes for success, cancellation
+and three unsuccessful attempts. Original read-only options were preserved.
+
+In the guest, the shutdown hook withheld the removal message with a writable
+ext4 USB volume. After a read-only remount, sync and the outstanding I/O
+check, Plymouth displayed the last frame. Terminating the renderer first
+left an unchangeable frame. The image therefore keeps the power-off renderer
+until this hook. The drop-in passed systemd-analyze verify on Kali systemd
+262.2. This was not a complete live-image shutdown or physical media test.
+
+In a separate run, after dropping guest caches and detaching only the
+emulated USB device, the kernel still responded. Reading live-medium-eject
+from the detached volume failed with an I/O error. The live-tools 20240525
+script runs at shutdown and explicitly ignores USB mass storage. There is
+no dependable early-removal warning (R17.18).

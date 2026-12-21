@@ -26,6 +26,11 @@ def slices(name, colour, compact=False):
 
 
 def build():
+    splash = DESK / "plymouth/tiger-shell"
+    field = Image.new("RGBA", (1120, 144))
+    ImageDraw.Draw(field).rounded_rectangle((0, 0, 1119, 143), 32, fill="#1b1e22")
+    field.resize((280, 36), Image.Resampling.LANCZOS).save(splash / "field.png")
+    Image.new("RGB", (2, 16), "#ffffff").save(splash / "cursor.png")
     (THEME / "icons").mkdir(parents=True, exist_ok=True)
     for name in ("usb", "eye-slash", "fingerprint", "gear-six"):
         glyph(name, "#A8AAAF").resize((18, 18), Image.Resampling.LANCZOS).save(THEME / "icons" / f"{name}.png")

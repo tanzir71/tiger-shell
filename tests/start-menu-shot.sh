@@ -7,6 +7,9 @@
 # Needs grub-pc-bin, grub-common, xorriso, mtools and qemu-system-x86. Writes /out/start-menu.ppm and
 # /out/start-more.ppm (the More submenu).
 set -euo pipefail
+if [[ ${1:-} == --plymouth ]]; then
+    exec bash /src/tests/plymouth-shot.sh "${2:?kernel}" "${3:?Tiger initrd}"
+fi
 src=/src/image/variant-tiger/bootloaders/grub-pc
 work=$(mktemp -d)
 mkdir -p "$work/boot/grub"

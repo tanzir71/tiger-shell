@@ -17,6 +17,17 @@ sed -i '/^[[:space:]]*for dev in $(storage_devices /{n;a\
 }' "$helpers"
 grep -q 'tiger_boot_disk' "$overlay"
 grep -q 'tiger_saved_partition' "$helpers"
+# Keep live-boot's mapping checks, keyboard setup and fallback for other media.
+test "$(grep -c '^[[:space:]]*load_keymap$' "$helpers")" = 1
+sed -i '/^[[:space:]]*load_keymap$/a\
+    if [ "${PERSISTENCE_MEDIA:-}" = tiger-stick ] && plymouth --ping 2>/dev/null; then\
+        tiger_unlock "$dev" "$name" $opts\
+        return $?\
+    fi' "$helpers"
+grep -q 'tiger_unlock ' "$helpers"
+
+font=/usr/share/fonts/truetype/tigershell/Geist-Variable.ttf
+install -Dm0644 "$font" "$DESTDIR$font"
 
 cat > "$boot/9999-tiger-stick.sh" <<'SCRIPT'
 tiger_boot_disk()
@@ -38,6 +49,28 @@ tiger_saved_partition()
     # stick-storage creates partition 3. Never prompt for a different LUKS volume.
     [ "$(cat "/sys/class/block/${1##*/}/partition" 2>/dev/null)" = 3 ] &&
         [ "$(blkid -s LABEL -o value "$1" 2>/dev/null)" = tiger-persistence ]
+}
+
+tiger_unlock()
+{
+    local dev name prompt status
+    dev=$1 name=$2
+    shift 2
+    for prompt in "Unlock your saved files" "Unlock your saved files (2 tries left)" "Unlock your saved files (1 try left)"
+    do
+        # Pass bytes straight through live-boot's pipe. The shell never holds them.
+        if plymouth ask-for-password --prompt="$prompt" |
+            cryptsetup -T 1 luksOpen "$dev" "$name" "$@"
+        then
+            printf '/dev/mapper/%s\n' "$name"
+            return 0
+        else
+            status=$?
+        fi
+        # Wrong passphrase is 2. Ctrl+D gives EOF (1). Don't retry device errors.
+        [ "$status" = 2 ] || break
+    done
+    return 2
 }
 SCRIPT
 sh -n "$boot/9999-tiger-stick.sh"

@@ -333,7 +333,11 @@ The `desk` commands on manual pages follow the command table above. External exa
 
 ## Live image
 
-My desk uses `persistence-media=tiger-stick` in GRUB and Syslinux. The image installs `/etc/initramfs-tools/hooks/tiger-persistence` to restrict live-boot to the disk mounted on `/run/live/medium`, partition 3, label `tiger-persistence`. If the disk cannot be identified, it skips persistence. The additional Kali choices under More keep their own options.
+My desk uses `persistence-media=tiger-stick` in GRUB and Syslinux. The image installs `/etc/initramfs-tools/hooks/tiger-persistence` to restrict live-boot to the disk mounted on `/run/live/medium`, partition 3, label `tiger-persistence`. If the disk cannot be identified, it skips persistence. The additional Kali choices under More keep their own options. The first seven fit on one page, with the generated live and utility entries reachable by scrolling. GRUB loads Geist 12–15 and the installer menu that live-build selects for graphical or text installation.
+
+With Plymouth active, the live-boot hook passes the original options to cryptsetup over the same anonymous input pipe. It allows three prompts for the stick. Ctrl+D leaves the space closed. Other media keep the distribution’s prompt. The image includes Geist, `field.png` and `cursor.png` in the initramfs. The boot line appears after five seconds.
+
+`/etc/systemd/system/plymouth-poweroff.service.d/tiger-stick.conf` keeps the live power-off renderer until the final hook with `SurviveFinalKillSignal=yes`, disables its boot log and selects `tiger-wait-slate` or `tiger-wait-storage`. Plymouth shows the wait detail after three seconds. The image’s `/usr/lib/systemd/system-shutdown/tiger-stick` only requests `tiger-stick-safe` at live power-off after checking mounts and swap, syncing, and checking for outstanding I/O. When a check fails the screen stays on Saving. The prompt is not a substitute for a successful unmount.
 
 Leave no trace and Touch nothing set `systemd.swap=no init_on_free=1`. Touch nothing adds `noswap noautomount`. With `noautomount`, `90-tiger-touch-nothing.rules` sets UDisks system and no-auto hints, and `00-tiger-touch-nothing.rules` asks for fresh administrator authentication on UDisks mount and unlock requests. These cover Files, not writes by an administrator.
 
