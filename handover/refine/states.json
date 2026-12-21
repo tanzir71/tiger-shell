@@ -17074,10 +17074,10 @@
    "have": "See the optional brief",
    "where": "Keep it in notes",
    "prove": "Keep a verified capture and dictated words. Reject expired or changed inputs. Review the sheet and open the Markdown file in Slate.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Saved and reviewed a picture and dictation, rejected changed and expired inputs and verified the exact Markdown path passed to the Slate launcher. The desktop test image has no slate executable to verify the live editor window.",
    "by": "codex",
-   "at": "2026-12-21T10:34Z"
+   "at": "2026-12-21T10:37Z"
   },
   {
    "id": "F68",

@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**579 of 629 finished.** 49 to do, 1 built, not checked, 481 checked, 98 left out.
+**580 of 629 finished.** 49 to do, 0 built, not checked, 481 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-20 Phone switches | 0 of 18 | - | R29.1-14, F54, F55, F56, F57 |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
-| M13-03 Keep it in notes | 10 of 11 | F67 | - |
+| M13-03 Keep it in notes | 11 of 11 | - | - |
 | M13-04 Cover before you share | 0 of 11 | - | X8.1-8, F68, F69, F70 |
 
 ## Left out, and why
@@ -163,6 +163,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F22 Step 7 writes a Nuclei check**: Owner chose defensive exercises. The new awk rule identifies a missing label in a supplied file.
 - **F25 Each admin prompt names its job**: Nine installed actions checked with pkaction. Disposable Watch simulation made four requests on one approval across 30 simulated minutes. A real half hour with a signed-in Polkit agent was not verified.
 - **F43 Memory is cleared in the two private modes**: Both menus set init_on_free=1 and the guest command lines confirmed it. Twelve isolated QEMU TCG boots to console login gave median overhead of 8.81% in Leave no trace and 11.56% in Touch nothing. The latter missed the 10% limit. Keep clearing enabled and measure on hardware.
+- **F67 Pictures and speech**: Saved and reviewed a picture and dictation, rejected changed and expired inputs and verified the exact Markdown path passed to the Slate launcher. The desktop test image has no slate executable to verify the live editor window.
 
 ## Checked last
 
