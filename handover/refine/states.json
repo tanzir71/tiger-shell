@@ -15979,10 +15979,10 @@
    "have": "\"Press Tab and check that focus moves\"",
    "where": "web-apps.yaml, a starting file in desk/registry/paths/",
    "prove": "the finished file finds its page, the unfinished one does not",
-   "status": "todo",
-   "said": "",
-   "by": "",
-   "at": ""
+   "status": "skip",
+   "said": "Owner chose defensive exercises. The new awk rule identifies a missing label in a supplied file.",
+   "by": "codex",
+   "at": "2026-12-21T09:40Z"
   },
   {
    "id": "F23",

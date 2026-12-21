@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**547 of 607 finished.** 59 to do, 1 built, not checked, 452 checked, 95 left out.
+**548 of 607 finished.** 58 to do, 1 built, not checked, 452 checked, 96 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
 | M10-13 The recipe page | 19 of 19 | - | - |
-| M10-14 The learning path, with real tools | 7 of 9 | F23 | F22 |
+| M10-14 The learning path, with real tools | 8 of 9 | F23 | - |
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 7 of 7 | - | - |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
@@ -156,6 +156,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F19 Step 4 uses Burp Suite**: Owner chose defensive exercises. Followed a form edit in the recorded request log.
 - **F20 Step 5 uses sqlmap**: Owner chose defensive exercises. Selected visitor-facing messages from a local error log using sed.
 - **F21 Step 6 uses Nuclei**: Owner chose defensive exercises. Reviewed open findings in a saved report with cut.
+- **F22 Step 7 writes a Nuclei check**: Owner chose defensive exercises. The new awk rule identifies a missing label in a supplied file.
 - **F25 Each admin prompt names its job**: Nine installed actions checked with pkaction. Disposable Watch simulation made four requests on one approval across 30 simulated minutes. A real half hour with a signed-in Polkit agent was not verified.
 - **F43 Memory is cleared in the two private modes**: Both menus set init_on_free=1 and the guest command lines confirmed it. Twelve isolated QEMU TCG boots to console login gave median overhead of 8.81% in Leave no trace and 11.56% in Touch nothing. The latter missed the 10% limit. Keep clearing enabled and measure on hardware.
 
