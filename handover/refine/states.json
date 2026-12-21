@@ -15521,10 +15521,10 @@
    "have": "Only a file of the saved space",
    "where": "desk/polkit/stick-storage, stick.py, Stick.qml",
    "prove": "QEMU starts the copy and opens the saved space",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Kali 7.2.15 QEMU TCG. Set up and seeded 572 MiB locked space. Six unsafe requests refused. Cloned from 660 to 738 MiB removable USB with partition 3 extended to 650 MiB. SeaBIOS and GRUB booted the copy alone with no supplied kernel. Original passphrase opened ext4, marker and /persistence.conf intact. Small QA image, no UEFI or physical stick.",
    "by": "codex",
-   "at": "2026-12-21T02:08Z"
+   "at": "2026-12-21T02:10Z"
   },
   {
    "id": "F46",

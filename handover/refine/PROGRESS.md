@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**483 of 569 finished.** 64 to do, 22 built, not checked, 423 checked, 60 left out.
+**484 of 569 finished.** 64 to do, 21 built, not checked, 424 checked, 60 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-08 Speaking | 13 of 13 | - | - |
 | M12-09 Look and Loadouts | 13 of 13 | - | - |
 | M12-10 Welcome | 10 of 10 | - | - |
-| M12-11 The stick | 12 of 13 | F45 | - |
+| M12-11 The stick | 13 of 13 | - | - |
 | M12-12 Put a copy back | 0 of 1 | - | F46 |
 | M12-13 Practice sites | 0 of 6 | - | R16.13-17, F47 |
 | M12-14 The start menu, starting and leaving | 0 of 9 | - | R4.9, R17.1-5, R17.16-18 |
@@ -133,6 +133,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R16.9 Done** (2026-12-21, codex): Same check, restart guidance and two actions. Software-rendered glyphs and frame surround differ. No real restart was requested.
 - **R16.11 Copying** (2026-12-21, codex): Same file destination, progress, amount, estimate and Stop. Estimates wait for steady progress. Size, time and filename are examples. Native shadow and text edges differ.
 - **R16.12 The other drive is too small, or is the stick itself** (2026-12-21, codex): Same three destinations, disk glyph, free label and two dim refusal rows. KWin frame edges differ. Devices are examples. Tested the wrong and right name in the actual Qt question.
+- **F45 A copy onto a second stick that starts by itself** (2026-12-21, codex): Kali 7.2.15 QEMU TCG. Set up and seeded 572 MiB locked space. Six unsafe requests refused. Cloned from 660 to 738 MiB removable USB with partition 3 extended to 650 MiB. SeaBIOS and GRUB booted the copy alone with no supplied kernel. Original passphrase opened ext4, marker and /persistence.conf intact. Small QA image, no UEFI or physical stick.
 - **R15.1 Language and keyboard** (2026-12-21, codex): Both language rows, checked options, key caps and live sample match. Typed কি, বাংলা and English through Fcitx in KWin. Footer dots added per brief throughout, native frame edges and text rasterisation vary.
 - **R15.2 Choose a theme** (2026-12-21, codex): Monsoon, Padma, Jonaki and Neel in the same 2 by 2 grid with matching three dots, check and navigation. Press changed the live desk. Footer dots per brief, KWin shadow differs.
 - **R15.3 Save your work: not set up yet** (2026-12-21, codex): Same two-line hint, model, free amount, fill and passphrase reminder using example stick data. Set it up opened This stick. Native KWin edges and required footer dots differ.
@@ -162,4 +163,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R13.13 Starting** (2026-12-21, codex): Starting… follows 16 muted dots and the white stop square on record red. All three samples agree. One pixel from rounding and a different wallpaper crop.
 - **R13.14 Listening** (2026-12-21, codex): 274 by 38, real bottom layer, record orange, sixteen bars, 0:06, divider and This laptop with caret. Three samples match. Synthetic levels. Font edges differ.
 - **R13.16 Choosing the source** (2026-12-21, codex): Clicked the source caret. 210 by 88 upwards with the selected tick, three device icons and names. Four colours match. Synthetic devices and different wallpaper crop.
-- **R13.17 Writing** (2026-12-21, codex): 80 by 38 Writing… alone. Island shade matches. Font edges and shadow differ.
