@@ -46,6 +46,8 @@ import com.tanziro.tigershell.service.DeskLinkService
 import com.tanziro.tigershell.ui.kit.PinchTextScaleBox
 import com.tanziro.tigershell.ui.kit.TigerButton
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
+import com.tanziro.tigershell.ui.refine.RefinePreviewHost
+import com.tanziro.tigershell.ui.refine.previewThemeIsLight
 import com.tanziro.tigershell.ui.screens.FindDeskScreen
 import com.tanziro.tigershell.ui.screens.PlainBluetoothScreen
 import com.tanziro.tigershell.ui.screens.SettingsScreen
@@ -59,6 +61,7 @@ class MainActivity : AppCompatActivity() {
     private var volumeClickHandler: ((Boolean) -> Boolean)? = null
 
     private var openTabOverride by mutableStateOf<DeskTab?>(null)
+    private var debugPreviewState by mutableStateOf<String?>(null)
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -68,6 +71,12 @@ class MainActivity : AppCompatActivity() {
 
     @Suppress("DEPRECATION")
     private fun handleShareIntent(intent: Intent?) {
+        if (BuildConfig.DEBUG) {
+            val stateExtra = intent?.getStringExtra(EXTRA_DEBUG_STATE)?.trim()
+            if (!stateExtra.isNullOrEmpty()) {
+                debugPreviewState = stateExtra
+            }
+        }
         val tabExtra = intent?.getStringExtra(EXTRA_OPEN_TAB)
         if (tabExtra != null) {
             DeskTab.entries.firstOrNull { it.name == tabExtra }?.let { openTabOverride = it }
@@ -149,6 +158,7 @@ class MainActivity : AppCompatActivity() {
             val deskCommands by controlManager.commands.collectAsStateWithLifecycle()
             val deskBattery by controlManager.deskBattery.collectAsStateWithLifecycle()
             val deskTheme by controlManager.deskTheme.collectAsStateWithLifecycle()
+            val deskLocked by controlManager.deskLocked.collectAsStateWithLifecycle()
             val isRinging by controlManager.ringer.isRinging.collectAsStateWithLifecycle()
             var recentSent by remember { mutableStateOf<List<String>>(emptyList()) }
             val desks by deskFinder.desks.collectAsStateWithLifecycle()
@@ -202,16 +212,18 @@ class MainActivity : AppCompatActivity() {
             }
 
             val activeDesk = desks.firstOrNull { it.isPaired && it.isReachable }
+            val anyPairedDesk = activeDesk ?: desks.firstOrNull { it.isPaired }
             LaunchedEffect(activeDesk?.deviceId) {
                 if (activeDesk != null) {
                     DeskLinkService.start(this@MainActivity)
                 }
             }
-            var showFindDesk by rememberSaveable { mutableStateOf(activeDesk == null) }
+            var showFindDesk by rememberSaveable { mutableStateOf(anyPairedDesk == null) }
             var showPlainBluetooth by rememberSaveable { mutableStateOf(false) }
             var showSpeak by rememberSaveable { mutableStateOf(false) }
             var showSettings by rememberSaveable { mutableStateOf(false) }
             var manuallyOpenedFindDesk by rememberSaveable { mutableStateOf(false) }
+            var batteryBannerDismissed by rememberSaveable { mutableStateOf(false) }
 
             LaunchedEffect(activeDesk?.deviceId) {
                 if (activeDesk != null) {
@@ -224,23 +236,41 @@ class MainActivity : AppCompatActivity() {
             }
 
             val deskStatus = DeskStatus(
-                deskId = activeDesk?.deviceId,
-                deskName = activeDesk?.name,
+                deskId = anyPairedDesk?.deviceId,
+                deskName = anyPairedDesk?.name,
                 transport = activeDesk?.transport ?: TransportKind.NONE,
                 deskTheme = deskTheme,
                 batteryPercent = deskBattery?.percent,
                 batteryCharging = deskBattery?.isCharging ?: false,
+                isPaired = anyPairedDesk != null,
+                isLocked = deskLocked,
             )
             val resolvedId = themeSelection.resolve(deskStatus.deskTheme)
             val themeSpec = tokens[resolvedId]
 
-            LaunchedEffect(themeSpec.isLight) {
-                val style = if (themeSpec.isLight) {
+            val activePreview = if (BuildConfig.DEBUG) debugPreviewState else null
+            val effectiveIsLight = if (activePreview != null) {
+                previewThemeIsLight(activePreview)
+            } else {
+                themeSpec.isLight
+            }
+
+            LaunchedEffect(effectiveIsLight) {
+                val style = if (effectiveIsLight) {
                     SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
                 } else {
                     SystemBarStyle.dark(AndroidColor.TRANSPARENT)
                 }
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
+
+            if (activePreview != null) {
+                RefinePreviewHost(
+                    stateId = activePreview,
+                    tokens = tokens,
+                    onClose = { debugPreviewState = null },
+                )
+                return@setContent
             }
 
             val needsLocalNet = LocalNetworkPermission.isRequired() && !hasLocalNet
@@ -384,6 +414,7 @@ class MainActivity : AppCompatActivity() {
                         onPickFiles = { filePickerLauncher.launch(arrayOf("*/*")) },
                         onCancelTransfer = { id -> fileManager.cancelTransfer(id) },
                         onSendOverBluetoothAnyway = { id -> fileManager.sendWaitingOverBluetooth(id) },
+                        onRetryTransfer = { id -> fileManager.retryTransfer(id) },
                         onOpenReceivedFile = { item ->
                             val u = item.uriString ?: return@TigerShellRoot
                             ReceivedFileStorage.openFile(
@@ -444,8 +475,13 @@ class MainActivity : AppCompatActivity() {
                         needsBluetoothPermission = needsBluetooth,
                         onRequestBluetoothPermission = requestBluetooth,
                         deskIsWifiOnly = deskIsWifiOnly,
-                        isBackgroundRestricted = BackgroundHelper.isBackgroundRestricted(this@MainActivity),
+                        showBatteryStopBanner = !batteryBannerDismissed &&
+                            BackgroundHelper.shouldShowBatteryStopBanner(this@MainActivity),
                         onOpenBatterySettings = { BackgroundHelper.openBatterySettings(this@MainActivity) },
+                        onDismissBatteryBanner = {
+                            batteryBannerDismissed = true
+                            BackgroundHelper.dismissBatteryStopBanner(this@MainActivity)
+                        },
                         startOnBoot = startOnBoot,
                         onSetStartOnBoot = { enabled ->
                             scope.launch { themeRepo.setStartOnBoot(enabled) }
@@ -455,6 +491,7 @@ class MainActivity : AppCompatActivity() {
                             showFindDesk = true
                             deskFinder.refresh()
                         },
+                        onLookAgain = { deskFinder.refresh() },
                         onOpenSpeak = { showSpeak = true },
                         onOpenSettings = { showSettings = true },
                         activeFeatures = activeFeatures,
@@ -470,5 +507,6 @@ class MainActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_OPEN_TAB = "open_tab"
         const val EXTRA_STOP_RINGING = "stop_ringing"
+        const val EXTRA_DEBUG_STATE = "state"
     }
 }

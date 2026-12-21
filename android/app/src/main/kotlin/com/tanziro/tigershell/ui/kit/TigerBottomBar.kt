@@ -17,15 +17,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,10 +42,10 @@ private data class NavPlace(
 )
 
 private val NavPlaces = listOf(
-    NavPlace(DeskTab.TRACKPAD, R.string.nav_trackpad, R.drawable.ic_scan),
+    NavPlace(DeskTab.DESK, R.string.nav_home, R.drawable.ic_squares_four),
+    NavPlace(DeskTab.TRACKPAD, R.string.nav_trackpad, R.drawable.ic_corners_out),
     NavPlace(DeskTab.TYPE, R.string.nav_type, R.drawable.ic_keyboard),
     NavPlace(DeskTab.FILES, R.string.nav_files, R.drawable.ic_arrows_clockwise),
-    NavPlace(DeskTab.DESK, R.string.nav_desk, R.drawable.ic_squares_four),
 )
 
 @Composable
@@ -54,36 +55,39 @@ fun TigerBottomBar(
     modifier: Modifier = Modifier,
 ) {
     val colours = TigerTheme.colours
+    val density = LocalDensity.current
+    val navBottom = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
+    val barHeight = maxOf(80.dp, 56.dp + navBottom)
+    val contentBottomPad = (barHeight - 55.dp).coerceAtLeast(10.dp)
 
     Row(
         modifier = modifier
             .fillMaxWidth()
             .background(colours.surfaceSidebar)
-            .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+            .height(barHeight)
+            .padding(start = 10.dp, end = 10.dp, top = 14.dp, bottom = contentBottomPad),
         horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
     ) {
         for (place in NavPlaces) {
             val selected = place.tab == current
             val fg by animateColorAsState(
-                targetValue = if (selected) colours.accentBase else colours.textTertiary,
+                targetValue = if (selected) colours.accentBase else colours.textSecondary,
                 animationSpec = tween(durationMillis = 120),
                 label = "navFg",
             )
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .defaultMinSize(minHeight = TigerTheme.spacing.minTouch)
+                    .defaultMinSize(minHeight = 40.dp)
                     .clickable(
                         role = Role.Tab,
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
                         onClick = { onSelect(place.tab) },
-                    )
-                    .padding(vertical = 6.dp),
+                    ),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp),
             ) {
                 TigerIcon(
                     resId = place.iconRes,
@@ -93,7 +97,7 @@ fun TigerBottomBar(
                 )
                 BasicText(
                     text = stringResource(place.labelRes),
-                    style = TigerTheme.type.label.copy(color = fg),
+                    style = TigerTheme.type.caption.copy(color = fg),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

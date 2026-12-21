@@ -45,6 +45,9 @@ class DeskControlManager(
     private val _deskTheme = MutableStateFlow<TigerThemeId?>(null)
     val deskTheme: StateFlow<TigerThemeId?> = _deskTheme.asStateFlow()
 
+    private val _deskLocked = MutableStateFlow(false)
+    val deskLocked: StateFlow<Boolean> = _deskLocked.asStateFlow()
+
     @Volatile
     private var lastClipboardTimestampMs: Long = 0L
 
@@ -62,6 +65,7 @@ class DeskControlManager(
                 if (active == null) {
                     _commands.value = emptyList()
                     _deskBattery.value = null
+                    _deskLocked.value = false
                     return@collectLatest
                 }
                 for (desk in list) {
@@ -119,10 +123,23 @@ class DeskControlManager(
                         }
                     }
                     PACKET_PING -> {
-                        // Optional theme hint carried by Tiger Shell desk ping/status
+                        // Optional theme or lock hint carried by Tiger Shell desk ping/status
                         val msg = np.getStringOrNull("message") ?: ""
-                        if (msg.startsWith("theme:", ignoreCase = true)) {
-                            _deskTheme.value = TigerThemeId.fromId(msg.substringAfter(':').trim())
+                        when {
+                            msg.startsWith("theme:", ignoreCase = true) -> {
+                                _deskTheme.value = TigerThemeId.fromId(msg.substringAfter(':').trim())
+                            }
+                            msg.equals("locked:true", ignoreCase = true) -> {
+                                _deskLocked.value = true
+                            }
+                            msg.equals("locked:false", ignoreCase = true) -> {
+                                _deskLocked.value = false
+                            }
+                        }
+                    }
+                    PACKET_KEYBOARD_STATE -> {
+                        if (np.has("state")) {
+                            _deskLocked.value = !np.getBoolean("state", true)
                         }
                     }
                 }
@@ -182,5 +199,6 @@ class DeskControlManager(
         const val PACKET_CLIPBOARD = "kdeconnect.clipboard"
         const val PACKET_CLIPBOARD_CONNECT = "kdeconnect.clipboard.connect"
         const val PACKET_PING = "kdeconnect.ping"
+        const val PACKET_KEYBOARD_STATE = "kdeconnect.mousepad.keyboardstate"
     }
 }

@@ -43,20 +43,28 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.tanziro.tigershell.R
 import com.tanziro.tigershell.desk.DeskStatus
+import com.tanziro.tigershell.desk.LocaleDigits
 import com.tanziro.tigershell.desk.MotionBatcher
 import com.tanziro.tigershell.desk.PointerAccelerator
 import com.tanziro.tigershell.desk.SpecialKeys
 import com.tanziro.tigershell.desk.TrackpadSettings
+import com.tanziro.tigershell.ui.kit.TigerActionRow
 import com.tanziro.tigershell.ui.kit.TigerButton
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
+import com.tanziro.tigershell.ui.kit.TigerIcon
 import com.tanziro.tigershell.ui.kit.TigerKey
+import com.tanziro.tigershell.ui.kit.TigerLargeCard
+import com.tanziro.tigershell.ui.kit.TigerPageHeader
 import com.tanziro.tigershell.ui.kit.TigerRow
 import com.tanziro.tigershell.ui.kit.TigerSheet
 import com.tanziro.tigershell.ui.kit.TigerSwitch
+import com.tanziro.tigershell.ui.kit.TigerWideButton
 import com.tanziro.tigershell.ui.theme.TigerTheme
+import com.tanziro.tigershell.ui.theme.isBanglaLocale
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -83,8 +91,198 @@ fun TrackpadScreen(
     headerActionLabel: String? = null,
     onHeaderAction: (() -> Unit)? = null,
     enabledOverride: Boolean? = null,
+    waitingFilesCount: Int = 0,
+    onOpenWaitingFiles: (() -> Unit)? = null,
+    noticesCount: Int = 0,
+    onOpenNotices: (() -> Unit)? = null,
+    onLookAgain: (() -> Unit)? = null,
 ) {
     val colours = TigerTheme.colours
+    val bn = isBanglaLocale()
+
+    // R21.4: Out of reach (paired desk currently unreachable; last tab stays)
+    if (deskStatus.isPaired && !deskStatus.isConnected) {
+        val lastSeen = LocaleDigits.localize(deskStatus.lastSeenTime ?: "—", bn)
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(colours.surfaceWindow),
+        ) {
+            TigerPageHeader(
+                title = stringResource(R.string.trackpad_title),
+                statusText = stringResource(R.string.status_away_since, lastSeen),
+                statusDotColour = colours.textTertiary,
+            )
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                TigerLargeCard(
+                    modifier = Modifier.height(330.dp),
+                ) {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.padding(horizontal = 12.dp),
+                        ) {
+                            TigerIcon(
+                                resId = R.drawable.ic_monitor,
+                                size = 26.dp,
+                                tint = colours.textTertiary,
+                            )
+                            Spacer(Modifier.height(16.dp))
+                            BasicText(
+                                text = stringResource(R.string.trackpad_out_of_reach_title),
+                                style = TigerTheme.type.cardTitle.copy(
+                                    color = colours.textPrimary,
+                                    textAlign = TextAlign.Center,
+                                ),
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            BasicText(
+                                text = stringResource(R.string.trackpad_out_of_reach_body, lastSeen),
+                                style = TigerTheme.type.cardBody.copy(
+                                    color = colours.textSecondary,
+                                    textAlign = TextAlign.Center,
+                                ),
+                            )
+                        }
+                    }
+                }
+
+                if (waitingFilesCount > 0) {
+                    val waitingTitle = if (waitingFilesCount == 1) {
+                        stringResource(R.string.trackpad_waiting_files_one)
+                    } else {
+                        LocaleDigits.localize(
+                            stringResource(R.string.trackpad_waiting_files_many, waitingFilesCount),
+                            bn,
+                        )
+                    }
+                    TigerActionRow(
+                        title = waitingTitle,
+                        subtitle = stringResource(R.string.trackpad_waiting_files_sub),
+                        leadingIcon = R.drawable.ic_file_text,
+                        leadingTint = colours.textSecondary,
+                        onClick = onOpenWaitingFiles,
+                        trailing = {
+                            TigerIcon(
+                                resId = R.drawable.ic_caret_right,
+                                size = 14.dp,
+                                tint = colours.textTertiary,
+                            )
+                        },
+                    )
+                }
+            }
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            ) {
+                TigerWideButton(
+                    text = stringResource(R.string.find_desk_refresh),
+                    onClick = { onLookAgain?.invoke() },
+                    primary = false,
+                )
+            }
+        }
+        return
+    }
+
+    // R21.6: The desk is locked (trackpad waits; unlocking from phone is P03 so not offered)
+    if (deskStatus.isConnected && deskStatus.isLocked) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(colours.surfaceWindow),
+        ) {
+            TigerPageHeader(
+                title = stringResource(R.string.trackpad_title),
+                statusText = stringResource(R.string.status_near_locked),
+                statusDotColour = colours.stateWarn,
+            )
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                TigerLargeCard(
+                    modifier = Modifier.height(330.dp),
+                ) {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.padding(horizontal = 14.dp),
+                        ) {
+                            TigerIcon(
+                                resId = R.drawable.ic_lock_simple,
+                                size = 26.dp,
+                                tint = colours.textSecondary,
+                            )
+                            Spacer(Modifier.height(16.dp))
+                            BasicText(
+                                text = stringResource(R.string.trackpad_locked_title),
+                                style = TigerTheme.type.cardTitle.copy(
+                                    color = colours.textPrimary,
+                                    textAlign = TextAlign.Center,
+                                ),
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            BasicText(
+                                text = stringResource(R.string.trackpad_locked_body),
+                                style = TigerTheme.type.cardBody.copy(
+                                    color = colours.textSecondary,
+                                    textAlign = TextAlign.Center,
+                                ),
+                            )
+                        }
+                    }
+                }
+
+                if (noticesCount > 0) {
+                    val noticesTitle = if (noticesCount == 1) {
+                        stringResource(R.string.trackpad_notices_one)
+                    } else {
+                        LocaleDigits.localize(
+                            stringResource(R.string.trackpad_notices_many, noticesCount),
+                            bn,
+                        )
+                    }
+                    TigerActionRow(
+                        title = noticesTitle,
+                        subtitle = stringResource(R.string.trackpad_notices_sub),
+                        leadingIcon = R.drawable.ic_bell,
+                        leadingTint = colours.textSecondary,
+                        onClick = onOpenNotices,
+                        trailing = {
+                            TigerIcon(
+                                resId = R.drawable.ic_caret_right,
+                                size = 14.dp,
+                                tint = colours.textTertiary,
+                            )
+                        },
+                    )
+                }
+            }
+        }
+        return
+    }
+
     val view = LocalView.current
     val scope = rememberCoroutineScope()
     val isActive = enabledOverride ?: deskStatus.isConnected
@@ -436,6 +634,7 @@ fun TrackpadScreen(
                     ctrlLatched = false; altLatched = false; superLatched = false
                 },
                 enabled = isActive,
+                idleBackground = colours.surfaceRaised,
                 modifier = Modifier.weight(1f),
             )
             TigerKey(
@@ -445,6 +644,7 @@ fun TrackpadScreen(
                     ctrlLatched = false; altLatched = false; superLatched = false
                 },
                 enabled = isActive,
+                idleBackground = colours.surfaceRaised,
                 modifier = Modifier.weight(1f),
             )
             TigerKey(
@@ -452,6 +652,7 @@ fun TrackpadScreen(
                 active = ctrlLatched,
                 onClick = { ctrlLatched = !ctrlLatched },
                 enabled = isActive,
+                idleBackground = colours.surfaceRaised,
                 modifier = Modifier.weight(1f),
             )
             TigerKey(
@@ -459,6 +660,7 @@ fun TrackpadScreen(
                 active = altLatched,
                 onClick = { altLatched = !altLatched },
                 enabled = isActive,
+                idleBackground = colours.surfaceRaised,
                 modifier = Modifier.weight(1f),
             )
             TigerKey(
@@ -473,6 +675,7 @@ fun TrackpadScreen(
                     }
                 },
                 enabled = isActive,
+                idleBackground = colours.surfaceRaised,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -518,6 +721,7 @@ fun TrackpadSettingsContent(
                     label = stringResource(labelRes),
                     active = selected,
                     onClick = { onUpdate(settings.copy(speed = value)) },
+                    idleBackground = colours.surfaceRaised,
                     modifier = Modifier.weight(1f),
                 )
             }

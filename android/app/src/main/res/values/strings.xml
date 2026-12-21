@@ -3,6 +3,7 @@
     <string name="app_name">Tiger Shell</string>
 
     <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
     <string name="nav_trackpad">Trackpad</string>
     <string name="nav_type">Type</string>
     <string name="nav_files">Files</string>
@@ -317,4 +318,70 @@
     <string name="licence_kde_body">Protocol v8 networking, TLS pairing, mDNS discovery, and Bluetooth RFCOMM link code adapted from KDE Connect Android (commit 14c24c5, Albert Vaca Cintora and KDE contributors), used under GPL-3.0.</string>
     <string name="licence_other_title">Libraries and assets</string>
     <string name="licence_other_body">BouncyCastle (MIT), Geist and Geist Mono fonts (SIL OFL 1.1), Phosphor UI icons (MIT), Jetpack Compose and AndroidX (Apache-2.0).</string>
+
+    <!-- Refine R21 (A7) -->
+    <string name="find_desk_looked_both">Looked on Bluetooth and Wi-Fi</string>
+    <string name="find_desk_no_desk_yet">No desk yet</string>
+    <string name="find_desk_awake_prompt">Is the desk awake, with Phone open?</string>
+    <string name="find_desk_same_wifi_q">Same Wi-Fi?</string>
+    <string name="find_desk_same_wifi_sub">Hotel and cafe Wi-Fi often keep devices apart</string>
+    <string name="find_desk_hotspot_title">Use this phone\u2019s hotspot</string>
+    <string name="find_desk_hotspot_sub">Join it from the desk</string>
+    <string name="find_desk_bt_title">Use Bluetooth</string>
+    <string name="find_desk_bt_sub">Works with no network at all</string>
+    <string name="find_desk_enter_address">Enter an address</string>
+    <string name="find_desk_asking_to_pair">Asking to pair</string>
+    <string name="find_desk_on_network">On %1$s</string>
+    <string name="find_desk_show_this_too">Does the desk show this too?</string>
+    <string name="find_desk_no">No</string>
+    <string name="find_desk_nothing_paired_title">Nothing was paired</string>
+    <string name="find_desk_nothing_paired_body">Different codes mean another device answered. Move away from other computers, or use a Wi-Fi you trust.</string>
+
+    <string name="status_away_since">Away since %1$s</string>
+    <string name="status_near_locked">Near, locked</string>
+    <string name="status_near_latency">Near, %1$d ms</string>
+    <string name="status_near_wifi">Near, on Wi-Fi</string>
+    <string name="status_wifi_speed">Over Wi-Fi, %1$s</string>
+
+    <string name="trackpad_out_of_reach_title">Your desk is out of reach</string>
+    <string name="trackpad_out_of_reach_body">Last seen at %1$s. It links again by itself.</string>
+    <string name="trackpad_waiting_files_one">1 file is waiting</string>
+    <string name="trackpad_waiting_files_many">%1$d files are waiting</string>
+    <string name="trackpad_waiting_files_sub">They go when the desk is back</string>
+
+    <string name="trackpad_locked_title">The desk is locked</string>
+    <string name="trackpad_locked_body">Unlock it there. The trackpad and typing come back by themselves.</string>
+    <string name="trackpad_notices_one">1 notice</string>
+    <string name="trackpad_notices_many">%1$d notices</string>
+    <string name="trackpad_notices_sub">You can still read these here</string>
+
+    <string name="files_bt_estimate">%1$s, about %2$d seconds over Bluetooth</string>
+    <string name="files_bt_too_large">%1$s. Too large for Bluetooth. Waits for Wi-Fi.</string>
+    <string name="files_action_send">Send</string>
+    <string name="files_status_waiting">Waiting</string>
+    <string name="files_send_something">Send something</string>
+    <string name="files_progress_of">%1$s of %2$s</string>
+    <string name="files_action_stop">Stop</string>
+    <string name="files_same_fingerprint">Same fingerprint on both</string>
+    <string name="files_not_enough_room">Not enough room on the desk</string>
+    <string name="files_action_try_again">Try again</string>
+    <string name="files_link_dropped_resuming">The link dropped. It carries on by itself.</string>
+
+    <string name="perm_photos_header">Photos</string>
+    <string name="perm_photos_ask_title">Let the desk show your photos?</string>
+    <string name="perm_photos_ask_body">You can browse them on the desk. Nothing is copied until you choose it.</string>
+    <string name="perm_continue">Continue</string>
+    <string name="perm_not_now">Not now</string>
+    <string name="perm_photos_off_title">Photos are off for Tiger Shell</string>
+    <string name="perm_photos_off_body">Open settings, choose Permissions, then Photos and videos.</string>
+    <string name="perm_open_settings">Open settings</string>
+    <string name="perm_leave_it_off">Leave it off</string>
+
+    <string name="bg_stopped_title">The link stopped while the screen was off</string>
+    <string name="bg_stopped_body">This phone closes apps to save battery. Let Tiger Shell run, and the link stays.</string>
+    <string name="home_trackpad_ready">Ready</string>
+    <string name="home_type_into">Into %1$s</string>
+    <string name="home_files_today">%1$d today</string>
+
+    <string name="speak_nothing_heard">Nothing heard the last time. Hold the button while you speak.</string>
 </resources>

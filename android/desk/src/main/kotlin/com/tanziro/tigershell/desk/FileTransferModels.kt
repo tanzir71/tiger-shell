@@ -32,6 +32,10 @@ data class FileTransferItem(
     val sha256: String? = null,
     val onPhone: Boolean = false,
     val onDesk: Boolean = false,
+    val transferredBytes: Long = 0L,
+    val failureReason: String? = null,
+    val linkDroppedResuming: Boolean = false,
+    val awaitingBluetoothConfirm: Boolean = false,
 )
 
 @Serializable
@@ -104,6 +108,13 @@ object TigerSmallMessages {
             json.decodeFromString<TigerWantMessage>(bytes.toString(Charsets.UTF_8))
         }.getOrNull() ?: return null
         return if (msg.v == 1) msg else null
+    }
+
+    fun estimatedBluetoothSeconds(sizeBytes: Long): Int {
+        if (sizeBytes <= 0L) return 1
+        // Typical RFCOMM Bluetooth throughput ~160 KB/s (3.1 MB ≈ 20s)
+        val bytesPerSec = 160.0 * 1024.0
+        return kotlin.math.round(sizeBytes / bytesPerSec).toInt().coerceAtLeast(1)
     }
 
     fun formatSize(bytes: Long): String {

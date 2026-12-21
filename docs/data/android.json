@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T12:01Z",
+ "updated": "2026-12-21T12:29Z",
  "milestones": [
   {
    "id": "A1",
@@ -387,11 +387,11 @@
      "feature": [
       "phone"
      ],
-     "status": "todo",
+     "status": "doing",
      "note": "",
-     "started": "",
+     "started": "2026-12-21T12:29Z",
      "finished": "",
-     "by": ""
+     "by": "gemini"
     },
     {
      "id": "A7-02",

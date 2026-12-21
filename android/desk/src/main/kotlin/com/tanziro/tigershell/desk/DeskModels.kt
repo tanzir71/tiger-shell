@@ -25,6 +25,12 @@ data class DeskStatus(
     val deskTheme: TigerThemeId? = null,
     val batteryPercent: Int? = null,
     val batteryCharging: Boolean = false,
+    val isPaired: Boolean = false,
+    val isLocked: Boolean = false,
+    val lastSeenTime: String? = null,
+    val networkName: String? = null,
+    val speedLabel: String? = null,
+    val latencyMs: Int? = null,
 ) {
     val isConnected: Boolean
         get() = transport != TransportKind.NONE && deskId != null

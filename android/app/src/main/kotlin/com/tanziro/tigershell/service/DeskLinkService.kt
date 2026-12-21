@@ -47,6 +47,7 @@ class DeskLinkService : Service() {
     override fun onCreate() {
         super.onCreate()
         ensureChannel()
+        BackgroundHelper.onServiceStarted(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -102,6 +103,7 @@ class DeskLinkService : Service() {
     }
 
     private fun stopSelfCleanly() {
+        BackgroundHelper.onServiceCleanlyStopped(this)
         idleStopJob?.cancel()
         watchJob?.cancel()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)

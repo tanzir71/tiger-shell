@@ -52,6 +52,7 @@ data class TigerColours(
     val codeFlag: Color,
     val codeValue: Color,
     val accentLive: Color,
+    val stateRecord: Color,
     val isLight: Boolean,
 )
 
@@ -78,6 +79,7 @@ fun TigerColourPalette.toComposeColours(isLight: Boolean): TigerColours = TigerC
     codeFlag = Color(codeFlag),
     codeValue = Color(codeValue),
     accentLive = Color(accentLive),
+    stateRecord = Color(stateRecord),
     isLight = isLight,
 )
 
@@ -125,11 +127,19 @@ val GeistMonoFontFamily = FontFamily(
 @Immutable
 data class TigerTypography(
     val title: TextStyle,
+    val pageTitle: TextStyle,
+    val cardTitle: TextStyle,
     val section: TextStyle,
+    val rowTitle: TextStyle,
+    val cardBody: TextStyle,
     val body: TextStyle,
     val bodyMedium: TextStyle,
+    val rowSub: TextStyle,
     val label: TextStyle,
     val caption: TextStyle,
+    val buttonWide: TextStyle,
+    val buttonCompact: TextStyle,
+    val transcript: TextStyle,
     val mono: TextStyle,
     val monoLarge: TextStyle,
     val scale: Float,
@@ -137,8 +147,9 @@ data class TigerTypography(
 
 fun tigerTypography(scale: Float = 1f): TigerTypography {
     val s = scale.coerceIn(0.85f, 1.60f)
-    // Preserve full ascender/descender room (1.5x line height + font padding) so Bangla glyphs never clip.
+    // Preserve full ascender/descender room so Bangla glyphs never clip.
     val platform = PlatformTextStyle(includeFontPadding = true)
+    val tightPlatform = PlatformTextStyle(includeFontPadding = false)
     val lineStyle = LineHeightStyle(
         alignment = LineHeightStyle.Alignment.Center,
         trim = LineHeightStyle.Trim.None,
@@ -152,12 +163,44 @@ fun tigerTypography(scale: Float = 1f): TigerTypography {
             platformStyle = platform,
             lineHeightStyle = lineStyle,
         ),
+        pageTitle = TextStyle(
+            fontFamily = GeistFontFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = (17f * s).sp,
+            lineHeight = (22f * s).sp,
+            platformStyle = tightPlatform,
+            lineHeightStyle = lineStyle,
+        ),
+        cardTitle = TextStyle(
+            fontFamily = GeistFontFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = (17f * s).sp,
+            lineHeight = (23f * s).sp,
+            platformStyle = tightPlatform,
+            lineHeightStyle = lineStyle,
+        ),
         section = TextStyle(
             fontFamily = GeistFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = (15f * s).sp,
             lineHeight = (15f * s * 1.5f).sp,
             platformStyle = platform,
+            lineHeightStyle = lineStyle,
+        ),
+        rowTitle = TextStyle(
+            fontFamily = GeistFontFamily,
+            fontWeight = FontWeight.Medium,
+            fontSize = (14f * s).sp,
+            lineHeight = (19f * s).sp,
+            platformStyle = tightPlatform,
+            lineHeightStyle = lineStyle,
+        ),
+        cardBody = TextStyle(
+            fontFamily = GeistFontFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = (14f * s).sp,
+            lineHeight = (20f * s).sp,
+            platformStyle = tightPlatform,
             lineHeightStyle = lineStyle,
         ),
         body = TextStyle(
@@ -176,6 +219,14 @@ fun tigerTypography(scale: Float = 1f): TigerTypography {
             platformStyle = platform,
             lineHeightStyle = lineStyle,
         ),
+        rowSub = TextStyle(
+            fontFamily = GeistFontFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = (12f * s).sp,
+            lineHeight = (16f * s).sp,
+            platformStyle = tightPlatform,
+            lineHeightStyle = lineStyle,
+        ),
         label = TextStyle(
             fontFamily = GeistFontFamily,
             fontWeight = FontWeight.Medium,
@@ -188,7 +239,31 @@ fun tigerTypography(scale: Float = 1f): TigerTypography {
             fontFamily = GeistFontFamily,
             fontWeight = FontWeight.Normal,
             fontSize = (11f * s).sp,
-            lineHeight = (11f * s * 1.5f).sp,
+            lineHeight = (14f * s).sp,
+            platformStyle = tightPlatform,
+            lineHeightStyle = lineStyle,
+        ),
+        buttonWide = TextStyle(
+            fontFamily = GeistFontFamily,
+            fontWeight = FontWeight.Medium,
+            fontSize = (14f * s).sp,
+            lineHeight = (20f * s).sp,
+            platformStyle = tightPlatform,
+            lineHeightStyle = lineStyle,
+        ),
+        buttonCompact = TextStyle(
+            fontFamily = GeistFontFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = (13f * s).sp,
+            lineHeight = (16f * s).sp,
+            platformStyle = tightPlatform,
+            lineHeightStyle = lineStyle,
+        ),
+        transcript = TextStyle(
+            fontFamily = GeistFontFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = (16f * s).sp,
+            lineHeight = (26f * s).sp,
             platformStyle = platform,
             lineHeightStyle = lineStyle,
         ),
@@ -202,11 +277,11 @@ fun tigerTypography(scale: Float = 1f): TigerTypography {
         ),
         monoLarge = TextStyle(
             fontFamily = GeistMonoFontFamily,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Medium,
             fontSize = (28f * s).sp,
-            lineHeight = (28f * s * 1.5f).sp,
-            letterSpacing = 2.sp,
-            platformStyle = platform,
+            lineHeight = (36f * s).sp,
+            letterSpacing = 1.sp,
+            platformStyle = tightPlatform,
             lineHeightStyle = lineStyle,
         ),
         scale = s,
@@ -216,8 +291,12 @@ fun tigerTypography(scale: Float = 1f): TigerTypography {
 @Immutable
 data class TigerShapes(
     val card: RoundedCornerShape = RoundedCornerShape(12.dp),
+    val cardLarge: RoundedCornerShape = RoundedCornerShape(18.dp),
+    val row: RoundedCornerShape = RoundedCornerShape(14.dp),
     val field: RoundedCornerShape = RoundedCornerShape(10.dp),
     val button: RoundedCornerShape = RoundedCornerShape(8.dp),
+    val buttonWide: RoundedCornerShape = RoundedCornerShape(12.dp),
+    val pill: RoundedCornerShape = RoundedCornerShape(6.dp),
     val key: RoundedCornerShape = RoundedCornerShape(8.dp),
     val sheet: RoundedCornerShape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp),
     val switchTrack: RoundedCornerShape = CircleShape,

@@ -6,22 +6,17 @@ package com.tanziro.tigershell.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -34,7 +29,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -44,14 +38,19 @@ import com.tanziro.tigershell.desk.TransportKind
 import com.tanziro.tigershell.link.DeskConnectionState
 import com.tanziro.tigershell.link.kde.PairingFailureReason
 import com.tanziro.tigershell.link.kde.PairingHandler
+import com.tanziro.tigershell.ui.kit.TigerActionRow
 import com.tanziro.tigershell.ui.kit.TigerButton
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
 import com.tanziro.tigershell.ui.kit.TigerField
 import com.tanziro.tigershell.ui.kit.TigerIcon
+import com.tanziro.tigershell.ui.kit.TigerLargeCard
 import com.tanziro.tigershell.ui.kit.TigerNotice
 import com.tanziro.tigershell.ui.kit.TigerNoticeTone
+import com.tanziro.tigershell.ui.kit.TigerPageHeader
 import com.tanziro.tigershell.ui.kit.TigerRow
-import com.tanziro.tigershell.ui.kit.TigerTile
+import com.tanziro.tigershell.ui.kit.TigerSheet
+import com.tanziro.tigershell.ui.kit.TigerWideButton
+import com.tanziro.tigershell.ui.kit.refineBottomInsetPadding
 import com.tanziro.tigershell.ui.theme.TigerTheme
 import kotlinx.coroutines.delay
 
@@ -68,28 +67,33 @@ fun FindDeskScreen(
     onDismiss: () -> Unit,
     lookingOverBluetoothToo: Boolean = false,
     extraBottomAction: (@Composable () -> Unit)? = null,
+    initialFallbackVisible: Boolean = false,
+    initialCodeMismatch: Boolean = false,
+    networkNameHint: String? = null,
 ) {
     val colours = TigerTheme.colours
     val reachable = desks.filter { it.isReachable }
 
-    var showFallbackHelp by remember { mutableStateOf(false) }
+    var showFallbackHelp by remember { mutableStateOf(initialFallbackVisible) }
+    var searchAttempt by remember { mutableStateOf(0) }
     var selectedDeskId by remember { mutableStateOf<String?>(null) }
     var userConfirmedMatch by remember { mutableStateOf(false) }
+    var codeMismatchActive by remember { mutableStateOf(initialCodeMismatch) }
+    var showAddressSheet by remember { mutableStateOf(false) }
     var addressInput by remember { mutableStateOf("") }
     var sentToAddress by remember { mutableStateOf<String?>(null) }
 
-    // Wait 8 seconds before showing troubleshooting hints and manual address field
-    LaunchedEffect(reachable.isEmpty()) {
-        if (reachable.isEmpty()) {
+    // Wait 30 seconds before showing R21.1 "Nothing found" troubleshooting view
+    LaunchedEffect(reachable.isEmpty(), searchAttempt) {
+        if (reachable.isEmpty() && !initialFallbackVisible) {
             showFallbackHelp = false
-            delay(8_000L)
+            delay(30_000L)
             showFallbackHelp = true
-        } else {
+        } else if (reachable.isNotEmpty()) {
             showFallbackHelp = false
         }
     }
 
-    // Automatically focus a desk that has an active pairing request
     val pairingDesk = reachable.firstOrNull {
         it.pairState == PairingHandler.PairState.Requested ||
             it.pairState == PairingHandler.PairState.RequestedByPeer
@@ -102,55 +106,40 @@ fun FindDeskScreen(
         }
     }
 
+    val isComparingCode = !codeMismatchActive &&
+        activeDesk != null &&
+        activeDesk.verificationCode != null &&
+        (
+            activeDesk.pairState == PairingHandler.PairState.Requested ||
+                activeDesk.pairState == PairingHandler.PairState.RequestedByPeer
+            )
+
+    val isNothingFound = !codeMismatchActive && !isComparingCode && reachable.isEmpty() && showFallbackHelp
+
+    val headerStatusText: String? = when {
+        codeMismatchActive -> null
+        isComparingCode -> stringResource(R.string.find_desk_asking_to_pair)
+        isNothingFound -> stringResource(R.string.find_desk_looked_both)
+        lookingOverBluetoothToo -> stringResource(R.string.find_desk_looking_both)
+        else -> stringResource(R.string.find_desk_looking)
+    }
+    val headerDotColour = when {
+        isComparingCode -> colours.stateOk
+        isNothingFound -> colours.textTertiary
+        else -> colours.stateOk
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(colours.surfaceWindow)
-            .windowInsetsPadding(WindowInsets.statusBars)
-            .windowInsetsPadding(WindowInsets.navigationBars)
             .imePadding(),
     ) {
-        // Header matching 8.11-find-my-desk
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                BasicText(
-                    text = stringResource(R.string.find_desk_title),
-                    style = TigerTheme.type.title.copy(color = colours.textPrimary),
-                )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(7.dp)
-                            .clip(CircleShape)
-                            .background(colours.stateOk),
-                    )
-                    BasicText(
-                        text = stringResource(
-                            if (lookingOverBluetoothToo) {
-                                R.string.find_desk_looking_both
-                            } else {
-                                R.string.find_desk_looking
-                            },
-                        ),
-                        style = TigerTheme.type.body.copy(color = colours.textSecondary),
-                    )
-                }
-            }
-            TigerButton(
-                text = stringResource(R.string.find_desk_refresh),
-                onClick = onRefresh,
-                style = TigerButtonStyle.Quiet,
-            )
-        }
+        TigerPageHeader(
+            title = stringResource(R.string.find_desk_title),
+            statusText = headerStatusText,
+            statusDotColour = headerDotColour,
+        )
 
         Column(
             modifier = Modifier
@@ -158,7 +147,7 @@ fun FindDeskScreen(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             if (needsLocalNetworkPermission) {
                 TigerNotice(
@@ -175,40 +164,96 @@ fun FindDeskScreen(
                 )
             }
 
-            // Hero card when a desk is selected or pairing
-            if (activeDesk != null) {
-                DeskHeroCard(desk = activeDesk)
-
-                val code = activeDesk.verificationCode
-                if (code != null && (
-                        activeDesk.pairState == PairingHandler.PairState.Requested ||
-                            activeDesk.pairState == PairingHandler.PairState.RequestedByPeer
+            when {
+                // R21.3: The codes were different
+                codeMismatchActive -> {
+                    TigerLargeCard {
+                        BasicText(
+                            text = stringResource(R.string.find_desk_nothing_paired_title),
+                            style = TigerTheme.type.cardTitle.copy(color = colours.textPrimary),
                         )
-                ) {
-                    TigerTile(modifier = Modifier.fillMaxWidth()) {
+                        Spacer(Modifier.height(10.dp))
+                        BasicText(
+                            text = stringResource(R.string.find_desk_nothing_paired_body),
+                            style = TigerTheme.type.cardBody.copy(color = colours.textSecondary),
+                        )
+                    }
+                }
+
+                // R21.2: Compare the code
+                isComparingCode && activeDesk != null -> {
+                    val networkSub = when {
+                        !networkNameHint.isNullOrBlank() ->
+                            stringResource(R.string.find_desk_on_network, networkNameHint)
+                        activeDesk.transport == TransportKind.BLUETOOTH ->
+                            stringResource(R.string.status_connected_bluetooth)
+                        activeDesk.transport == TransportKind.BOTH ->
+                            stringResource(R.string.status_connected_both)
+                        else ->
+                            stringResource(R.string.status_connected_wifi)
+                    }
+                    TigerLargeCard(
+                        modifier = Modifier.defaultMinSize(minHeight = 157.dp),
+                        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 26.dp),
+                    ) {
                         Column(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
+                            TigerIcon(
+                                resId = R.drawable.ic_tiger_shell,
+                                contentDescription = stringResource(R.string.app_name),
+                                size = 44.dp,
+                                tint = null,
+                            )
+                            Spacer(Modifier.height(16.dp))
                             BasicText(
-                                text = stringResource(R.string.find_desk_code_prompt),
-                                style = TigerTheme.type.body.copy(
+                                text = activeDesk.name,
+                                style = TigerTheme.type.cardTitle.copy(
+                                    color = colours.textPrimary,
+                                    textAlign = TextAlign.Center,
+                                ),
+                            )
+                            Spacer(Modifier.height(7.dp))
+                            BasicText(
+                                text = networkSub,
+                                style = TigerTheme.type.rowSub.copy(
                                     color = colours.textSecondary,
                                     textAlign = TextAlign.Center,
                                 ),
                             )
+                        }
+                    }
+
+                    TigerLargeCard(
+                        modifier = Modifier.defaultMinSize(minHeight = 98.dp),
+                        containerColour = colours.accentSoft,
+                        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 20.dp),
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
                             BasicText(
-                                text = formatVerificationCode(code),
+                                text = stringResource(R.string.find_desk_show_this_too),
+                                style = TigerTheme.type.rowSub.copy(
+                                    color = colours.textSecondary,
+                                    textAlign = TextAlign.Center,
+                                ),
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            BasicText(
+                                text = formatVerificationCode(activeDesk.verificationCode!!),
                                 style = TigerTheme.type.monoLarge.copy(
                                     color = colours.textPrimary,
                                     textAlign = TextAlign.Center,
                                 ),
                             )
                             if (userConfirmedMatch && activeDesk.pairState == PairingHandler.PairState.Requested) {
+                                Spacer(Modifier.height(6.dp))
                                 BasicText(
                                     text = stringResource(R.string.find_desk_confirmed_waiting),
-                                    style = TigerTheme.type.body.copy(
+                                    style = TigerTheme.type.rowSub.copy(
                                         color = colours.accentBase,
                                         textAlign = TextAlign.Center,
                                     ),
@@ -216,205 +261,239 @@ fun FindDeskScreen(
                             }
                         }
                     }
+                }
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        TigerButton(
-                            text = stringResource(R.string.find_desk_they_dont),
-                            onClick = {
-                                userConfirmedMatch = false
-                                onRejectMatch(activeDesk)
-                            },
-                            style = TigerButtonStyle.Stop,
-                            modifier = Modifier.weight(1f),
+                // R21.1: Nothing found after 30 seconds
+                isNothingFound -> {
+                    TigerLargeCard {
+                        BasicText(
+                            text = stringResource(R.string.find_desk_no_desk_yet),
+                            style = TigerTheme.type.cardTitle.copy(color = colours.textPrimary),
                         )
-                        TigerButton(
-                            text = stringResource(R.string.find_desk_they_match),
-                            onClick = {
-                                userConfirmedMatch = true
-                                onConfirmMatch(activeDesk)
-                            },
-                            style = TigerButtonStyle.Primary,
-                            modifier = Modifier.weight(1f),
+                        Spacer(Modifier.height(10.dp))
+                        BasicText(
+                            text = stringResource(R.string.find_desk_awake_prompt),
+                            style = TigerTheme.type.cardBody.copy(color = colours.textSecondary),
                         )
                     }
-                }
 
-                activeDesk.lastPairingFailure?.let { failure ->
-                    PairingFailureNotice(reason = failure)
-                }
-            }
-
-            // Reachable desks list
-            if (reachable.isNotEmpty()) {
-                BasicText(
-                    text = stringResource(R.string.find_desk_nearby_section),
-                    style = TigerTheme.type.label.copy(color = colours.textTertiary),
-                    modifier = Modifier.padding(top = 4.dp),
-                )
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (desk in reachable) {
-                        val typeLabel = localizedDeviceType(desk.deviceType)
-                        val transportLabel = when (desk.transport) {
-                            TransportKind.WIFI -> stringResource(R.string.status_connected_wifi)
-                            TransportKind.BLUETOOTH -> stringResource(R.string.status_connected_bluetooth)
-                            TransportKind.BOTH -> stringResource(R.string.status_connected_both)
-                            TransportKind.NONE -> ""
-                        }
-                        val sub = if (transportLabel.isNotEmpty()) "$typeLabel · $transportLabel" else typeLabel
-                        TigerRow(
-                            title = desk.name,
-                            subtitle = sub,
-                            leadingIcon = deviceTypeIcon(desk.deviceType),
-                            selected = desk.deviceId == activeDesk?.deviceId,
-                            onClick = {
-                                selectedDeskId = desk.deviceId
-                                userConfirmedMatch = false
-                                onSelectDesk(desk)
-                            },
-                            trailing = {
-                                TigerIcon(
-                                    resId = if (desk.isPaired) R.drawable.ic_check else R.drawable.ic_caret_right,
-                                    size = 18.dp,
-                                    tint = if (desk.isPaired) colours.stateOk else colours.textTertiary,
-                                )
-                            },
-                        )
-                    }
-                }
-            }
-
-            // Troubleshooting + direct address after 8 seconds with nothing found
-            if (reachable.isEmpty() && showFallbackHelp) {
-                BasicText(
-                    text = stringResource(R.string.find_desk_nothing_title),
-                    style = TigerTheme.type.label.copy(color = colours.textTertiary),
-                    modifier = Modifier.padding(top = 4.dp),
-                )
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TigerRow(
-                        title = stringResource(R.string.find_desk_try_wifi_title),
-                        subtitle = stringResource(R.string.find_desk_try_wifi_body),
+                    TigerActionRow(
+                        title = stringResource(R.string.find_desk_same_wifi_q),
+                        subtitle = stringResource(R.string.find_desk_same_wifi_sub),
                         leadingIcon = R.drawable.ic_wifi_high,
                         leadingTint = colours.accentBase,
                     )
-                    TigerRow(
-                        title = stringResource(R.string.find_desk_try_hotspot_title),
-                        subtitle = stringResource(R.string.find_desk_try_hotspot_body),
-                        leadingIcon = R.drawable.ic_broadcast,
+                    TigerActionRow(
+                        title = stringResource(R.string.find_desk_hotspot_title),
+                        subtitle = stringResource(R.string.find_desk_hotspot_sub),
+                        leadingIcon = R.drawable.ic_device_mobile,
                         leadingTint = colours.accentBase,
                     )
-                    TigerRow(
-                        title = stringResource(R.string.find_desk_try_bt_title),
-                        subtitle = stringResource(R.string.find_desk_try_bt_body),
+                    TigerActionRow(
+                        title = stringResource(R.string.find_desk_bt_title),
+                        subtitle = stringResource(R.string.find_desk_bt_sub),
                         leadingIcon = R.drawable.ic_bluetooth,
                         leadingTint = colours.accentBase,
                     )
                 }
 
-                BasicText(
-                    text = stringResource(R.string.find_desk_address_section),
-                    style = TigerTheme.type.label.copy(color = colours.textTertiary),
-                    modifier = Modifier.padding(top = 6.dp),
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    TigerField(
-                        value = addressInput,
-                        onValueChange = { addressInput = it },
-                        placeholder = stringResource(R.string.find_desk_address_hint),
-                        singleLine = true,
-                        mono = true,
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                        keyboardActions = KeyboardActions(
-                            onDone = {
-                                val host = addressInput.trim()
-                                if (host.isNotEmpty()) {
-                                    onConnectAddress(host)
-                                    sentToAddress = host
+                // Active discovery & reachable desks list
+                else -> {
+                    if (activeDesk != null) {
+                        activeDesk.lastPairingFailure?.let { failure ->
+                            PairingFailureNotice(reason = failure)
+                        }
+                    }
+
+                    if (reachable.isNotEmpty()) {
+                        BasicText(
+                            text = stringResource(R.string.find_desk_nearby_section),
+                            style = TigerTheme.type.label.copy(color = colours.textTertiary),
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            for (desk in reachable) {
+                                val typeLabel = localizedDeviceType(desk.deviceType)
+                                val transportLabel = when (desk.transport) {
+                                    TransportKind.WIFI -> stringResource(R.string.status_connected_wifi)
+                                    TransportKind.BLUETOOTH -> stringResource(R.string.status_connected_bluetooth)
+                                    TransportKind.BOTH -> stringResource(R.string.status_connected_both)
+                                    TransportKind.NONE -> ""
                                 }
-                            },
-                        ),
-                        modifier = Modifier.weight(1f),
-                    )
-                    TigerButton(
-                        text = stringResource(R.string.find_desk_connect),
-                        onClick = {
-                            val host = addressInput.trim()
-                            if (host.isNotEmpty()) {
-                                onConnectAddress(host)
-                                sentToAddress = host
+                                val sub = if (transportLabel.isNotEmpty()) "$typeLabel · $transportLabel" else typeLabel
+                                TigerActionRow(
+                                    title = desk.name,
+                                    subtitle = sub,
+                                    leadingIcon = deviceTypeIcon(desk.deviceType),
+                                    leadingTint = if (desk.isPaired) colours.stateOk else colours.accentBase,
+                                    onClick = {
+                                        selectedDeskId = desk.deviceId
+                                        userConfirmedMatch = false
+                                        codeMismatchActive = false
+                                        onSelectDesk(desk)
+                                    },
+                                    trailing = {
+                                        TigerIcon(
+                                            resId = if (desk.isPaired) R.drawable.ic_check else R.drawable.ic_caret_right,
+                                            size = 16.dp,
+                                            tint = if (desk.isPaired) colours.stateOk else colours.textTertiary,
+                                        )
+                                    },
+                                )
                             }
-                        },
-                        enabled = addressInput.isNotBlank(),
-                    )
-                }
-                if (sentToAddress != null) {
-                    BasicText(
-                        text = stringResource(R.string.find_desk_address_sent, sentToAddress!!),
-                        style = TigerTheme.type.body.copy(color = colours.textSecondary),
-                    )
+                        }
+                    } else {
+                        TigerLargeCard {
+                            BasicText(
+                                text = stringResource(R.string.find_desk_no_desk_yet),
+                                style = TigerTheme.type.cardTitle.copy(color = colours.textPrimary),
+                            )
+                            Spacer(Modifier.height(10.dp))
+                            BasicText(
+                                text = stringResource(R.string.find_desk_awake_prompt),
+                                style = TigerTheme.type.cardBody.copy(color = colours.textSecondary),
+                            )
+                        }
+                    }
                 }
             }
 
             Spacer(Modifier.height(8.dp))
         }
 
+        val bottomPad = refineBottomInsetPadding(16.dp)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottomPad),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            if (extraBottomAction != null) {
-                extraBottomAction()
+            when {
+                codeMismatchActive -> {
+                    TigerWideButton(
+                        text = stringResource(R.string.find_desk_refresh),
+                        onClick = {
+                            codeMismatchActive = false
+                            searchAttempt++
+                            onRefresh()
+                        },
+                        primary = true,
+                    )
+                }
+
+                isComparingCode && activeDesk != null -> {
+                    TigerWideButton(
+                        text = stringResource(R.string.find_desk_they_match),
+                        onClick = {
+                            userConfirmedMatch = true
+                            onConfirmMatch(activeDesk)
+                        },
+                        primary = true,
+                    )
+                    TigerWideButton(
+                        text = stringResource(R.string.find_desk_no),
+                        onClick = {
+                            userConfirmedMatch = false
+                            codeMismatchActive = true
+                            onRejectMatch(activeDesk)
+                        },
+                        primary = false,
+                    )
+                }
+
+                isNothingFound -> {
+                    TigerWideButton(
+                        text = stringResource(R.string.find_desk_refresh),
+                        onClick = {
+                            searchAttempt++
+                            onRefresh()
+                        },
+                        primary = true,
+                    )
+                    TigerWideButton(
+                        text = stringResource(R.string.find_desk_enter_address),
+                        onClick = { showAddressSheet = true },
+                        primary = false,
+                    )
+                }
+
+                else -> {
+                    if (extraBottomAction != null) {
+                        extraBottomAction()
+                    }
+                    TigerWideButton(
+                        text = stringResource(R.string.find_desk_refresh),
+                        onClick = {
+                            searchAttempt++
+                            onRefresh()
+                        },
+                        primary = true,
+                    )
+                    TigerWideButton(
+                        text = stringResource(R.string.find_desk_enter_address),
+                        onClick = { showAddressSheet = true },
+                        primary = false,
+                    )
+                }
+            }
+        }
+    }
+
+    TigerSheet(
+        visible = showAddressSheet,
+        title = stringResource(R.string.find_desk_enter_address),
+        onDismiss = { showAddressSheet = false },
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TigerField(
+                    value = addressInput,
+                    onValueChange = { addressInput = it },
+                    placeholder = stringResource(R.string.find_desk_address_hint),
+                    singleLine = true,
+                    mono = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(
+                        onDone = {
+                            val host = addressInput.trim()
+                            if (host.isNotEmpty()) {
+                                onConnectAddress(host)
+                                sentToAddress = host
+                            }
+                        },
+                    ),
+                    modifier = Modifier.weight(1f),
+                )
+                TigerButton(
+                    text = stringResource(R.string.find_desk_connect),
+                    onClick = {
+                        val host = addressInput.trim()
+                        if (host.isNotEmpty()) {
+                            onConnectAddress(host)
+                            sentToAddress = host
+                        }
+                    },
+                    enabled = addressInput.isNotBlank(),
+                )
+            }
+            if (sentToAddress != null) {
+                BasicText(
+                    text = stringResource(R.string.find_desk_address_sent, sentToAddress!!),
+                    style = TigerTheme.type.body.copy(color = colours.textSecondary),
+                )
             }
             TigerButton(
                 text = stringResource(R.string.find_desk_open_app),
-                onClick = onDismiss,
+                onClick = {
+                    showAddressSheet = false
+                    onDismiss()
+                },
                 style = TigerButtonStyle.Quiet,
                 modifier = Modifier.fillMaxWidth(),
-            )
-        }
-    }
-}
-
-@Composable
-private fun DeskHeroCard(desk: DeskConnectionState) {
-    val colours = TigerTheme.colours
-    val statusLine = when (desk.pairState) {
-        PairingHandler.PairState.Paired -> stringResource(R.string.find_desk_paired_reachable)
-        PairingHandler.PairState.Requested -> stringResource(R.string.find_desk_waiting_peer)
-        PairingHandler.PairState.RequestedByPeer -> stringResource(R.string.find_desk_incoming_request)
-        PairingHandler.PairState.NotPaired -> stringResource(R.string.find_desk_nearby_unpaired)
-    }
-
-    TigerTile(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            TigerIcon(
-                resId = R.drawable.ic_tiger_shell,
-                contentDescription = stringResource(R.string.app_name),
-                size = 48.dp,
-                tint = null,
-            )
-            BasicText(
-                text = desk.name,
-                style = TigerTheme.type.title.copy(color = colours.textPrimary),
-            )
-            BasicText(
-                text = "${localizedDeviceType(desk.deviceType)} · $statusLine",
-                style = TigerTheme.type.body.copy(color = colours.textSecondary),
             )
         }
     }
@@ -442,9 +521,9 @@ private fun PairingFailureNotice(reason: PairingFailureReason) {
 }
 
 private fun formatVerificationCode(raw: String): String {
-    val clean = raw.uppercase()
+    val clean = raw.replace(" ", "").uppercase()
     return if (clean.length == 8) {
-        "${clean.substring(0, 4)}  ${clean.substring(4, 8)}"
+        "${clean.substring(0, 4)} ${clean.substring(4, 8)}"
     } else {
         clean
     }

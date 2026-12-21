@@ -75,7 +75,7 @@ The states the first pictures did not show, and a file that installs.
 
 | Item | State | Note |
 |---|---|---|
-| A7-01 Finding and pairing, in the desk's words | Planned |  |
+| A7-01 Finding and pairing, in the desk's words | Building now |  |
 | A7-02 When the link is not all there | Planned |  |
 | A7-03 What the phone must allow | Planned |  |
 | A7-04 Sending, speaking, and Padma | Planned |  |

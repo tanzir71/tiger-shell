@@ -59,6 +59,7 @@ data class TigerColourPalette(
     val codeFlag: Long,
     val codeValue: Long,
     val accentLive: Long,
+    val stateRecord: Long = 0xFFFB5E33L,
 )
 
 data class TigerThemeSpec(
@@ -151,6 +152,7 @@ object ThemeTokenParser {
                     codeFlag = pick("code.flag", fb.codeFlag),
                     codeValue = pick("code.value", fb.codeValue),
                     accentLive = pick("accent.live", fb.accentLive),
+                    stateRecord = pick("state.record", fb.stateRecord),
                 ),
             )
         }

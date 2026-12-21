@@ -3,6 +3,7 @@
     <string name="app_name">টাইগার শেল</string>
 
     <!-- Bottom navigation -->
+    <string name="nav_home">হোম</string>
     <string name="nav_trackpad">ট্র্যাকপ্যাড</string>
     <string name="nav_type">লিখুন</string>
     <string name="nav_files">ফাইল</string>
@@ -317,4 +318,70 @@
     <string name="licence_kde_body">প্রোটোকল ৮ নেটওয়ার্কিং, টিএলএস পেয়ারিং, mDNS ও ব্লুটুথ RFCOMM অংশটি KDE Connect Android (কমিট 14c24c5, অ্যালবার্ট ভাকা সিন্তোরা ও KDE অবদানকারী) থেকে GPL-3.0-এর অধীনে নেওয়া হয়েছে।</string>
     <string name="licence_other_title">লাইব্রেরি ও ফন্ট</string>
     <string name="licence_other_body">BouncyCastle (MIT), Geist ও Geist Mono ফন্ট (SIL OFL 1.1), Phosphor আইকন (MIT), Jetpack Compose ও AndroidX (Apache-2.0)।</string>
+
+    <!-- Refine R21 (A7) -->
+    <string name="find_desk_looked_both">ব্লুটুথ আর ওয়াই-ফাইয়ে খোঁজা হয়েছে</string>
+    <string name="find_desk_no_desk_yet">এখনো কোনো ডেস্ক নেই</string>
+    <string name="find_desk_awake_prompt">ডেস্কটি কি চালু আছে, আর Phone খোলা?</string>
+    <string name="find_desk_same_wifi_q">একই ওয়াই-ফাই?</string>
+    <string name="find_desk_same_wifi_sub">হোটেল আর ক্যাফের ওয়াই-ফাই অনেক সময় ডিভাইস আলাদা রাখে</string>
+    <string name="find_desk_hotspot_title">এই ফোনের হটস্পট ব্যবহার করুন</string>
+    <string name="find_desk_hotspot_sub">ডেস্ক থেকে এটিতে যুক্ত হোন</string>
+    <string name="find_desk_bt_title">ব্লুটুথ ব্যবহার করুন</string>
+    <string name="find_desk_bt_sub">কোনো নেটওয়ার্ক ছাড়াই কাজ করে</string>
+    <string name="find_desk_enter_address">ঠিকানা লিখুন</string>
+    <string name="find_desk_asking_to_pair">যুক্ত হওয়ার অনুরোধ</string>
+    <string name="find_desk_on_network">%1$s নেটওয়ার্কে</string>
+    <string name="find_desk_show_this_too">ডেস্কেও কি এটি দেখাচ্ছে?</string>
+    <string name="find_desk_no">না</string>
+    <string name="find_desk_nothing_paired_title">কিছু যুক্ত হয়নি</string>
+    <string name="find_desk_nothing_paired_body">আলাদা কোড মানে অন্য কোনো ডিভাইস উত্তর দিয়েছে। অন্য কম্পিউটার থেকে সরে যান, অথবা বিশ্বস্ত ওয়াই-ফাই ব্যবহার করুন।</string>
+
+    <string name="status_away_since">%1$s থেকে নাগালের বাইরে</string>
+    <string name="status_near_locked">কাছে আছে, লক করা</string>
+    <string name="status_near_latency">কাছে আছে, %1$d মি.সে.</string>
+    <string name="status_near_wifi">কাছে আছে, ওয়াই-ফাইয়ে</string>
+    <string name="status_wifi_speed">ওয়াই-ফাইয়ে, %1$s</string>
+
+    <string name="trackpad_out_of_reach_title">আপনার ডেস্ক নাগালের বাইরে</string>
+    <string name="trackpad_out_of_reach_body">শেষ দেখা গেছে %1$s-এ। কাছাকাছি এলে নিজেই আবার যুক্ত হবে।</string>
+    <string name="trackpad_waiting_files_one">১টি ফাইল অপেক্ষায় আছে</string>
+    <string name="trackpad_waiting_files_many">%1$dটি ফাইল অপেক্ষায় আছে</string>
+    <string name="trackpad_waiting_files_sub">ডেস্ক ফিরলেই এগুলো চলে যাবে</string>
+
+    <string name="trackpad_locked_title">ডেস্ক লক করা আছে</string>
+    <string name="trackpad_locked_body">ওখানে আনলক করুন। ট্র্যাকপ্যাড আর লেখা নিজেই ফিরে আসবে।</string>
+    <string name="trackpad_notices_one">১টি বার্তা</string>
+    <string name="trackpad_notices_many">%1$dটি বার্তা</string>
+    <string name="trackpad_notices_sub">এগুলো আপনি এখনো এখানে পড়তে পারবেন</string>
+
+    <string name="files_bt_estimate">%1$s, ব্লুটুথে প্রায় %2$d সেকেন্ড লাগবে</string>
+    <string name="files_bt_too_large">%1$s। ব্লুটুথের জন্য অনেক বড়। ওয়াই-ফাইয়ের অপেক্ষায় থাকবে।</string>
+    <string name="files_action_send">পাঠান</string>
+    <string name="files_status_waiting">অপেক্ষায়</string>
+    <string name="files_send_something">কিছু পাঠান</string>
+    <string name="files_progress_of">%2$s-এর মধ্যে %1$s</string>
+    <string name="files_action_stop">থামান</string>
+    <string name="files_same_fingerprint">দুটোতেই একই ফিঙ্গারপ্রিন্ট</string>
+    <string name="files_not_enough_room">ডেস্কে যথেষ্ট জায়গা নেই</string>
+    <string name="files_action_try_again">আবার চেষ্টা করুন</string>
+    <string name="files_link_dropped_resuming">সংযোগ বিচ্ছিন্ন হয়েছে। এটি নিজেই আবার চলবে।</string>
+
+    <string name="perm_photos_header">ছবি</string>
+    <string name="perm_photos_ask_title">ডেস্কে কি আপনার ছবি দেখাতে দেবেন?</string>
+    <string name="perm_photos_ask_body">আপনি ডেস্কে এগুলো দেখতে পারবেন। আপনি বেছে নেওয়ার আগে কিছুই কপি হবে না।</string>
+    <string name="perm_continue">চালিয়ে যান</string>
+    <string name="perm_not_now">এখন নয়</string>
+    <string name="perm_photos_off_title">টাইগার শেলের জন্য ছবি বন্ধ আছে</string>
+    <string name="perm_photos_off_body">সেটিংস খুলুন, Permissions বেছে নিন, তারপর Photos and videos চালু করুন।</string>
+    <string name="perm_open_settings">সেটিংস খুলুন</string>
+    <string name="perm_leave_it_off">বন্ধই থাক</string>
+
+    <string name="bg_stopped_title">স্ক্রিন বন্ধ থাকায় সংযোগ থেমে গিয়েছিল</string>
+    <string name="bg_stopped_body">ব্যাটারি বাঁচাতে এই ফোন অ্যাপ বন্ধ করে দেয়। টাইগার শেল চলতে দিন, তাহলে সংযোগ থাকবে।</string>
+    <string name="home_trackpad_ready">প্রস্তুত</string>
+    <string name="home_type_into">%1$s-এ</string>
+    <string name="home_files_today">আজ %1$dটি</string>
+
+    <string name="speak_nothing_heard">শেষবার কিছু শোনা যায়নি। কথা বলার সময় বোতামটি চেপে ধরে রাখুন।</string>
 </resources>

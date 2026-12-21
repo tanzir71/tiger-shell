@@ -297,6 +297,13 @@ class FileTransferManager(
         sendUris(listOf(uri), allowOverBluetooth = true)
     }
 
+    fun retryTransfer(transferId: String) {
+        val item = _transfers.value.firstOrNull { it.id == transferId } ?: return
+        val uriStr = item.uriString ?: return
+        removeTransfer(transferId)
+        sendUris(listOf(Uri.parse(uriStr)))
+    }
+
     fun sendSharedTextOrUrl(raw: String) {
         val trimmed = raw.trim()
         if (trimmed.isEmpty()) return

@@ -19,18 +19,14 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -50,6 +46,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -60,13 +57,16 @@ import androidx.core.content.ContextCompat
 import com.tanziro.tigershell.R
 import com.tanziro.tigershell.desk.DeskStatus
 import com.tanziro.tigershell.desk.LocaleDigits
+import com.tanziro.tigershell.desk.TransportKind
 import com.tanziro.tigershell.link.DeskConnection
 import com.tanziro.tigershell.ui.kit.TigerButton
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
 import com.tanziro.tigershell.ui.kit.TigerIcon
+import com.tanziro.tigershell.ui.kit.TigerLargeCard
 import com.tanziro.tigershell.ui.kit.TigerNotice
 import com.tanziro.tigershell.ui.kit.TigerNoticeTone
-import com.tanziro.tigershell.ui.kit.TigerTile
+import com.tanziro.tigershell.ui.kit.TigerPageHeader
+import com.tanziro.tigershell.ui.kit.refineBottomInsetPadding
 import com.tanziro.tigershell.ui.theme.TigerTheme
 import com.tanziro.tigershell.ui.theme.isBanglaLocale
 import com.tanziro.tigershell.voice.VoiceRecorder
@@ -85,6 +85,7 @@ private enum class SpeakPhase {
     SENDING,
     WAITING_DESK,
     WRITTEN,
+    NOTHING_HEARD,
     FAILED,
 }
 
@@ -94,6 +95,10 @@ fun SpeakScreen(
     connectionProvider: () -> DeskConnection?,
     micAllowedForDesk: Boolean = true,
     onClose: () -> Unit,
+    targetSubtitle: String? = null,
+    initialTranscript: String = "",
+    initialNothingHeard: Boolean = false,
+    showCloseButton: Boolean = true,
 ) {
     val colours = TigerTheme.colours
     val context = LocalContext.current
@@ -118,9 +123,11 @@ fun SpeakScreen(
         hasMicPermission = granted
     }
 
-    var phase by remember { mutableStateOf(SpeakPhase.IDLE) }
+    var phase by remember {
+        mutableStateOf(if (initialNothingHeard) SpeakPhase.NOTHING_HEARD else SpeakPhase.IDLE)
+    }
     var elapsedSec by remember { mutableLongStateOf(0L) }
-    var writtenPreview by remember { mutableStateOf<String?>(null) }
+    var transcriptText by remember { mutableStateOf(initialTranscript) }
     val bars = remember { mutableStateListOf<Float>().apply { repeat(22) { add(0.15f) } } }
 
     val currentDeskConnected by rememberUpdatedState(deskStatus.isConnected)
@@ -137,16 +144,18 @@ fun SpeakScreen(
                 bars.add(amp)
                 delay(70L)
             }
-        } else if (phase == SpeakPhase.IDLE) {
+        } else {
             elapsedSec = 0L
             for (i in bars.indices) bars[i] = 0.15f
         }
     }
 
-    fun sendClipAndWatchDesk() {
+    fun sendClipAndWatchDesk(heldMs: Long) {
         val clip = recorder.stopAndFinish()
-        if (clip == null) {
-            phase = SpeakPhase.IDLE
+        // Short tap or silent clip: keep existing words untouched and show a quiet hint
+        if (clip == null || heldMs < 350L) {
+            clip?.file?.delete()
+            phase = SpeakPhase.NOTHING_HEARD
             return
         }
         val conn = connectionProvider()
@@ -157,7 +166,6 @@ fun SpeakScreen(
         }
 
         phase = SpeakPhase.SENDING
-        writtenPreview = null
 
         scope.launch {
             val bytes = withContext(Dispatchers.IO) {
@@ -173,7 +181,6 @@ fun SpeakScreen(
                 return@launch
             }
             phase = SpeakPhase.WAITING_DESK
-            // Watch for Tiger Shell / SayDraft notification packet confirming the desk typed it
             val reply = withTimeoutOrNull(25_000L) {
                 conn.packets.firstOrNull { np ->
                     if (np.type != "kdeconnect.notification") return@firstOrNull false
@@ -184,58 +191,77 @@ fun SpeakScreen(
                         appName.contains("SayDraft", ignoreCase = true) ||
                         title.contains("Typed", ignoreCase = true) ||
                         title.contains("Written", ignoreCase = true) ||
+                        title.contains("Nothing heard", ignoreCase = true) ||
                         text.contains("Typed", ignoreCase = true)
                 }
             }
-            if (reply != null) {
-                writtenPreview = reply.getStringOrNull("text")?.takeIf { it.isNotBlank() }
-                phase = SpeakPhase.WRITTEN
+            val replyText = reply?.getStringOrNull("text")?.trim().orEmpty()
+            val replyTitle = reply?.getString("title").orEmpty()
+            if (replyTitle.contains("Nothing heard", ignoreCase = true)) {
+                // Keep existing words; short silence is not an error
+                phase = SpeakPhase.NOTHING_HEARD
             } else {
+                if (replyText.isNotEmpty()) {
+                    transcriptText = if (transcriptText.isBlank()) {
+                        replyText
+                    } else {
+                        "$transcriptText $replyText"
+                    }
+                }
                 phase = SpeakPhase.WRITTEN
             }
         }
     }
 
+    val headerSubtitle = targetSubtitle ?: when (deskStatus.transport) {
+        TransportKind.WIFI -> stringResource(R.string.status_connected_wifi)
+        TransportKind.BLUETOOTH -> stringResource(R.string.status_connected_bluetooth)
+        TransportKind.BOTH -> stringResource(R.string.status_connected_both)
+        TransportKind.NONE -> stringResource(R.string.status_no_desk)
+    }
+    val headerDot = if (deskStatus.isConnected) colours.stateOk else colours.textTertiary
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(colours.surfaceWindow)
-            .windowInsetsPadding(WindowInsets.statusBars)
-            .windowInsetsPadding(WindowInsets.navigationBars),
+            .background(colours.surfaceWindow),
     ) {
-        // Header matching 8.10-speak
-        ScreenHeader(
+        TigerPageHeader(
             title = stringResource(R.string.speak_title),
-            deskStatus = deskStatus,
-            trailing = {
-                Box(
-                    modifier = Modifier
-                        .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                        .clip(TigerTheme.shapes.button)
-                        .background(colours.surfaceRaised)
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null,
-                            onClick = onClose,
-                        ),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    TigerIcon(
-                        resId = R.drawable.ic_x,
-                        contentDescription = stringResource(R.string.action_close),
-                        size = 20.dp,
-                        tint = colours.textPrimary,
-                    )
+            statusText = headerSubtitle,
+            statusDotColour = headerDot,
+            trailing = if (showCloseButton) {
+                {
+                    Box(
+                        modifier = Modifier
+                            .defaultMinSize(minWidth = 40.dp, minHeight = 40.dp)
+                            .clip(TigerTheme.shapes.button)
+                            .background(colours.surfaceRaised)
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                                onClick = onClose,
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        TigerIcon(
+                            resId = R.drawable.ic_x,
+                            contentDescription = stringResource(R.string.action_close),
+                            size = 18.dp,
+                            tint = colours.textPrimary,
+                        )
+                    }
                 }
+            } else {
+                null
             },
         )
 
         Column(
             modifier = Modifier
-                .weight(1f)
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             if (!deskStatus.isConnected) {
                 TigerNotice(
@@ -249,7 +275,7 @@ fun SpeakScreen(
                     body = stringResource(R.string.speak_mic_disabled_body),
                     tone = TigerNoticeTone.Neutral,
                 )
-            } else if (!hasMicPermission) {
+            } else if (!hasMicPermission && !initialNothingHeard) {
                 TigerNotice(
                     title = stringResource(R.string.perm_mic_title),
                     body = stringResource(R.string.perm_mic_reason),
@@ -264,176 +290,186 @@ fun SpeakScreen(
                 )
             }
 
-            // Explanation / transcription result tile matching 8.10-speak
-            TigerTile(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
+            // Transcript card matching R21.11 (height 250dp, words at top never lost, note at bottom)
+            TigerLargeCard(
+                modifier = Modifier.height(250.dp),
+                contentPadding = PaddingValues(horizontal = 18.dp, vertical = 20.dp),
             ) {
                 Column(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.SpaceBetween,
                 ) {
+                    if (transcriptText.isNotEmpty()) {
+                        BasicText(
+                            text = transcriptText,
+                            style = TigerTheme.type.transcript.copy(color = colours.textPrimary),
+                        )
+                    } else {
+                        Spacer(Modifier.height(1.dp))
+                    }
+
                     when (phase) {
-                        SpeakPhase.WRITTEN -> {
-                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                BasicText(
-                                    text = stringResource(R.string.speak_written_on_desk),
-                                    style = TigerTheme.type.section.copy(color = colours.stateOk),
-                                )
-                                if (!writtenPreview.isNullOrBlank()) {
-                                    BasicText(
-                                        text = writtenPreview!!,
-                                        style = TigerTheme.type.title.copy(color = colours.textPrimary),
-                                    )
-                                }
-                            }
+                        SpeakPhase.NOTHING_HEARD -> {
+                            BasicText(
+                                text = stringResource(R.string.speak_nothing_heard),
+                                style = TigerTheme.type.rowSub.copy(color = colours.stateWarn),
+                            )
                         }
                         SpeakPhase.SENDING -> {
                             BasicText(
                                 text = stringResource(R.string.speak_sending),
-                                style = TigerTheme.type.section.copy(color = colours.accentBase),
+                                style = TigerTheme.type.rowSub.copy(color = colours.accentBase),
                             )
                         }
                         SpeakPhase.WAITING_DESK -> {
                             BasicText(
                                 text = stringResource(R.string.speak_waiting_desk),
-                                style = TigerTheme.type.section.copy(color = colours.accentBase),
+                                style = TigerTheme.type.rowSub.copy(color = colours.accentBase),
+                            )
+                        }
+                        SpeakPhase.WRITTEN -> {
+                            BasicText(
+                                text = stringResource(R.string.speak_written_on_desk),
+                                style = TigerTheme.type.rowSub.copy(color = colours.stateOk),
                             )
                         }
                         SpeakPhase.FAILED -> {
                             BasicText(
                                 text = stringResource(R.string.speak_failed),
-                                style = TigerTheme.type.section.copy(color = colours.stateStop),
+                                style = TigerTheme.type.rowSub.copy(color = colours.stateStop),
                             )
                         }
                         else -> {
-                            Spacer(Modifier.height(1.dp))
+                            BasicText(
+                                text = stringResource(R.string.speak_privacy_note),
+                                style = TigerTheme.type.rowSub.copy(color = colours.textSecondary),
+                            )
                         }
                     }
-
-                    BasicText(
-                        text = stringResource(R.string.speak_privacy_note),
-                        style = TigerTheme.type.body.copy(color = colours.textSecondary),
-                    )
                 }
             }
         }
 
-        // Bottom waveform + hold-to-talk button panel matching 8.10-speak
-        val canRecord = deskStatus.isConnected && hasMicPermission && micAllowedForDesk
+        // Bottom hold-to-talk zone (R21.11: 84dp circle at y=545.5, "Hold to talk" 16dp below)
+        val canRecord = deskStatus.isConnected && (hasMicPermission || initialNothingHeard) && micAllowedForDesk
         val buttonBg by animateColorAsState(
             targetValue = when (phase) {
-                SpeakPhase.RECORDING, SpeakPhase.CANCELLING -> colours.stateStop
-                else -> if (canRecord) colours.accentBase else colours.surfaceRaised
+                SpeakPhase.CANCELLING -> colours.stateStop
+                SpeakPhase.RECORDING -> colours.stateRecord
+                else -> if (canRecord) colours.stateRecord else colours.surfaceRaised
             },
             animationSpec = tween(durationMillis = 120),
             label = "micBg",
         )
-        val buttonFg = when {
-            phase == SpeakPhase.RECORDING || phase == SpeakPhase.CANCELLING -> colours.surfaceWindow
-            canRecord -> colours.accentOn
-            else -> colours.textTertiary
+        val buttonFg = if (canRecord || phase == SpeakPhase.RECORDING || phase == SpeakPhase.CANCELLING) {
+            Color.White
+        } else {
+            colours.textTertiary
         }
 
-        Column(
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+                .weight(1f)
+                .fillMaxWidth(),
+            contentAlignment = Alignment.Center,
         ) {
-            val bn = isBanglaLocale()
-            BasicText(
-                text = LocaleDigits.formatTimer(elapsedSec, bn),
-                style = TigerTheme.type.mono.copy(color = colours.textSecondary),
-            )
-
-            // Waveform bars
-            val waveColour = if (phase == SpeakPhase.CANCELLING) colours.stateStop else colours.accentBase
-            Canvas(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
-                    .padding(horizontal = 24.dp),
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                val count = bars.size
-                val gap = 6.dp.toPx()
-                val barW = ((size.width - gap * (count - 1)) / count).coerceAtLeast(3.dp.toPx())
-                val centerY = size.height / 2f
-                for (i in 0 until count) {
-                    val h = (bars[i] * size.height).coerceIn(6.dp.toPx(), size.height)
-                    val x = i * (barW + gap)
-                    drawRoundRect(
-                        color = waveColour,
-                        topLeft = Offset(x, centerY - h / 2f),
-                        size = Size(barW, h),
-                        cornerRadius = CornerRadius(barW / 2f, barW / 2f),
+                if (phase == SpeakPhase.RECORDING || phase == SpeakPhase.CANCELLING) {
+                    val bn = isBanglaLocale()
+                    BasicText(
+                        text = LocaleDigits.formatTimer(elapsedSec, bn),
+                        style = TigerTheme.type.mono.copy(color = colours.textSecondary),
+                    )
+                    // High-contrast waveform on both dark and light (Padma) themes
+                    val waveColour = if (phase == SpeakPhase.CANCELLING) colours.stateStop else colours.accentBase
+                    Canvas(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                            .padding(horizontal = 36.dp),
+                    ) {
+                        val count = bars.size
+                        val gap = 6.dp.toPx()
+                        val barW = ((size.width - gap * (count - 1)) / count).coerceAtLeast(3.dp.toPx())
+                        val centerY = size.height / 2f
+                        for (i in 0 until count) {
+                            val h = (bars[i] * size.height).coerceIn(6.dp.toPx(), size.height)
+                            val x = i * (barW + gap)
+                            drawRoundRect(
+                                color = waveColour,
+                                topLeft = Offset(x, centerY - h / 2f),
+                                size = Size(barW, h),
+                                cornerRadius = CornerRadius(barW / 2f, barW / 2f),
+                            )
+                        }
+                    }
+                }
+
+                Box(
+                    modifier = Modifier
+                        .size(84.dp)
+                        .clip(CircleShape)
+                        .background(buttonBg)
+                        .pointerInput(Unit) {
+                            awaitEachGesture {
+                                val down = awaitFirstDown(requireUnconsumed = false)
+                                if (!currentDeskConnected || !currentHasMic || !currentMicAllowed) {
+                                    return@awaitEachGesture
+                                }
+                                if (!recorder.start()) {
+                                    phase = SpeakPhase.FAILED
+                                    return@awaitEachGesture
+                                }
+                                val downAt = System.currentTimeMillis()
+                                phase = SpeakPhase.RECORDING
+                                val origin = down.position
+                                var slidAway = false
+
+                                while (true) {
+                                    val event = awaitPointerEvent()
+                                    val ch = event.changes.firstOrNull { it.pressed } ?: break
+                                    val dist = hypot(
+                                        (ch.position.x - origin.x).toDouble(),
+                                        (ch.position.y - origin.y).toDouble(),
+                                    ).toFloat()
+                                    slidAway = dist > cancelDragPx
+                                    phase = if (slidAway) SpeakPhase.CANCELLING else SpeakPhase.RECORDING
+                                    ch.consume()
+                                }
+
+                                if (slidAway) {
+                                    recorder.stopAndDiscard()
+                                    phase = SpeakPhase.IDLE
+                                } else {
+                                    sendClipAndWatchDesk(System.currentTimeMillis() - downAt)
+                                }
+                            }
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    TigerIcon(
+                        resId = R.drawable.ic_microphone,
+                        contentDescription = stringResource(R.string.speak_hold_hint),
+                        size = 30.dp,
+                        tint = buttonFg,
                     )
                 }
-            }
 
-            // Hold-to-talk circular button with slide-away to cancel
-            Box(
-                modifier = Modifier
-                    .size(84.dp)
-                    .clip(CircleShape)
-                    .background(buttonBg)
-                    .pointerInput(Unit) {
-                        awaitEachGesture {
-                            val down = awaitFirstDown(requireUnconsumed = false)
-                            if (!currentDeskConnected || !currentHasMic || !currentMicAllowed) {
-                                return@awaitEachGesture
-                            }
-                            if (!recorder.start()) {
-                                phase = SpeakPhase.FAILED
-                                return@awaitEachGesture
-                            }
-                            phase = SpeakPhase.RECORDING
-                            val origin = down.position
-                            var slidAway = false
-
-                            while (true) {
-                                val event = awaitPointerEvent()
-                                val ch = event.changes.firstOrNull { it.pressed } ?: break
-                                val dist = hypot(
-                                    (ch.position.x - origin.x).toDouble(),
-                                    (ch.position.y - origin.y).toDouble(),
-                                ).toFloat()
-                                slidAway = dist > cancelDragPx
-                                phase = if (slidAway) SpeakPhase.CANCELLING else SpeakPhase.RECORDING
-                                ch.consume()
-                            }
-
-                            if (slidAway) {
-                                recorder.stopAndDiscard()
-                                phase = SpeakPhase.IDLE
-                            } else {
-                                sendClipAndWatchDesk()
-                            }
-                        }
+                BasicText(
+                    text = when (phase) {
+                        SpeakPhase.RECORDING -> stringResource(R.string.speak_release_or_slide)
+                        SpeakPhase.CANCELLING -> stringResource(R.string.speak_release_to_cancel)
+                        else -> stringResource(R.string.speak_hold_hint)
                     },
-                contentAlignment = Alignment.Center,
-            ) {
-                TigerIcon(
-                    resId = R.drawable.ic_waveform,
-                    contentDescription = stringResource(R.string.speak_hold_hint),
-                    size = 32.dp,
-                    tint = buttonFg,
+                    style = TigerTheme.type.rowSub.copy(
+                        color = if (phase == SpeakPhase.CANCELLING) colours.stateStop else colours.textSecondary,
+                        textAlign = TextAlign.Center,
+                    ),
                 )
             }
-
-            BasicText(
-                text = when (phase) {
-                    SpeakPhase.RECORDING -> stringResource(R.string.speak_release_or_slide)
-                    SpeakPhase.CANCELLING -> stringResource(R.string.speak_release_to_cancel)
-                    else -> stringResource(R.string.speak_hold_hint)
-                },
-                style = TigerTheme.type.body.copy(
-                    color = if (phase == SpeakPhase.CANCELLING) colours.stateStop else colours.textSecondary,
-                    textAlign = TextAlign.Center,
-                ),
-            )
         }
     }
 }

@@ -4,23 +4,16 @@
  */
 package com.tanziro.tigershell.ui.screens
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -32,8 +25,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.tanziro.tigershell.BuildConfig
@@ -50,19 +41,22 @@ import com.tanziro.tigershell.desk.LocaleDigits
 import com.tanziro.tigershell.desk.ThemeSelection
 import com.tanziro.tigershell.desk.TigerThemeId
 import com.tanziro.tigershell.desk.TrackpadSettings
+import com.tanziro.tigershell.desk.TransferStatus
 import com.tanziro.tigershell.desk.TransportKind
 import com.tanziro.tigershell.link.DeskInputSender
 import com.tanziro.tigershell.ui.kit.DeskKeySink
 import com.tanziro.tigershell.ui.kit.DeskKeyStrip
 import com.tanziro.tigershell.ui.kit.PinchTextScaleBox
+import com.tanziro.tigershell.ui.kit.TigerActionRow
 import com.tanziro.tigershell.ui.kit.TigerBottomBar
 import com.tanziro.tigershell.ui.kit.TigerButton
 import com.tanziro.tigershell.ui.kit.TigerButtonStyle
-import com.tanziro.tigershell.ui.kit.TigerField
+import com.tanziro.tigershell.ui.kit.TigerCompactButton
 import com.tanziro.tigershell.ui.kit.TigerIcon
-import com.tanziro.tigershell.ui.kit.TigerKey
+import com.tanziro.tigershell.ui.kit.TigerLargeCard
 import com.tanziro.tigershell.ui.kit.TigerNotice
 import com.tanziro.tigershell.ui.kit.TigerNoticeTone
+import com.tanziro.tigershell.ui.kit.TigerPageHeader
 import com.tanziro.tigershell.ui.kit.TigerRow
 import com.tanziro.tigershell.ui.kit.TigerSheet
 import com.tanziro.tigershell.ui.kit.TigerSwitch
@@ -82,6 +76,7 @@ fun TigerShellRoot(
     onPickFiles: () -> Unit = {},
     onCancelTransfer: (String) -> Unit = {},
     onSendOverBluetoothAnyway: (String) -> Unit = {},
+    onRetryTransfer: (String) -> Unit = {},
     onOpenReceivedFile: (FileTransferItem) -> Unit = {},
     arrivals: List<ArrivalEntry> = emptyList(),
     autoKeepKinds: Set<ArrivalKind> = emptySet(),
@@ -112,17 +107,22 @@ fun TigerShellRoot(
     needsBluetoothPermission: Boolean = false,
     onRequestBluetoothPermission: () -> Unit = {},
     deskIsWifiOnly: Boolean = false,
-    isBackgroundRestricted: Boolean = false,
+    showBatteryStopBanner: Boolean = false,
     onOpenBatterySettings: () -> Unit = {},
+    onDismissBatteryBanner: () -> Unit = {},
     startOnBoot: Boolean = false,
     onSetStartOnBoot: (Boolean) -> Unit = {},
     onOpenFindDesk: () -> Unit = {},
+    onLookAgain: () -> Unit = onOpenFindDesk,
     onOpenSpeak: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
     activeFeatures: DeskFeatureFlags = DeskFeatureFlags(),
     onSelectTheme: (ThemeSelection) -> Unit,
+    initialTab: DeskTab = DeskTab.TRACKPAD,
+    homeTypeTarget: String? = null,
+    homeCompact: Boolean = false,
 ) {
-    var currentTab by rememberSaveable { mutableStateOf(DeskTab.TRACKPAD) }
+    var currentTab by rememberSaveable { mutableStateOf(initialTab) }
     val colours = TigerTheme.colours
 
     LaunchedEffect(requestedTab) {
@@ -172,11 +172,14 @@ fun TigerShellRoot(
         }
     }
 
+    val waitingFilesCount = transfers.count {
+        it.status == TransferStatus.WAITING_WIFI || it.linkDroppedResuming
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(colours.surfaceWindow)
-            .windowInsetsPadding(WindowInsets.statusBars),
+            .background(colours.surfaceWindow),
     ) {
         PinchTextScaleBox(
             enabled = currentTab != DeskTab.TRACKPAD,
@@ -196,6 +199,11 @@ fun TigerShellRoot(
                     headerActionLabel = lockCommand?.name,
                     onHeaderAction = lockCommand?.let { cmd -> { onRunDeskCommand(cmd.key) } },
                     enabledOverride = deskStatus.isConnected && activeFeatures.trackpadAndTyping,
+                    waitingFilesCount = waitingFilesCount,
+                    onOpenWaitingFiles = { currentTab = DeskTab.FILES },
+                    noticesCount = if (activeFeatures.notices) deskNotices.size else 0,
+                    onOpenNotices = { currentTab = DeskTab.DESK },
+                    onLookAgain = onLookAgain,
                 )
                 DeskTab.TYPE -> TypeScreen(
                     deskStatus = if (activeFeatures.trackpadAndTyping) deskStatus else deskStatus.copy(transport = TransportKind.NONE),
@@ -241,17 +249,22 @@ fun TigerShellRoot(
                     onPickFiles = onPickFiles,
                     onCancelTransfer = onCancelTransfer,
                     onSendOverBluetoothAnyway = onSendOverBluetoothAnyway,
+                    onRetryTransfer = onRetryTransfer,
                     onOpenReceivedFile = onOpenReceivedFile,
-                    arrivalsContent = {
-                        ArrivalsSection(
-                            deskConnected = deskStatus.isConnected && activeFeatures.files,
-                            arrivals = arrivals,
-                            autoKeepKinds = autoKeepKinds,
-                            onKeepOnDesk = onKeepArrivalOnDesk,
-                            onFetchFromDesk = onFetchArrivalFromDesk,
-                            onAlwaysForKind = onAlwaysKeepKind,
-                            onToggleAutoKeepKind = onToggleAutoKeepKind,
-                        )
+                    arrivalsContent = if (arrivals.isNotEmpty() || autoKeepKinds.isNotEmpty()) {
+                        {
+                            ArrivalsSection(
+                                deskConnected = deskStatus.isConnected && activeFeatures.files,
+                                arrivals = arrivals,
+                                autoKeepKinds = autoKeepKinds,
+                                onKeepOnDesk = onKeepArrivalOnDesk,
+                                onFetchFromDesk = onFetchArrivalFromDesk,
+                                onAlwaysForKind = onAlwaysKeepKind,
+                                onToggleAutoKeepKind = onToggleAutoKeepKind,
+                            )
+                        }
+                    } else {
+                        null
                     },
                 )
                 DeskTab.DESK -> DeskShell(
@@ -268,13 +281,18 @@ fun TigerShellRoot(
                     needsBluetoothPermission = needsBluetoothPermission,
                     onRequestBluetoothPermission = onRequestBluetoothPermission,
                     deskIsWifiOnly = deskIsWifiOnly,
-                    isBackgroundRestricted = isBackgroundRestricted,
+                    showBatteryStopBanner = showBatteryStopBanner,
                     onOpenBatterySettings = onOpenBatterySettings,
+                    onDismissBatteryBanner = onDismissBatteryBanner,
                     startOnBoot = startOnBoot,
                     onSetStartOnBoot = onSetStartOnBoot,
                     onOpenFindDesk = onOpenFindDesk,
                     onOpenSettings = onOpenSettings,
                     onSelectTheme = onSelectTheme,
+                    onSelectTab = { currentTab = it },
+                    filesTodayCount = transfers.size,
+                    typeTarget = homeTypeTarget,
+                    compactMode = homeCompact,
                 )
             }
         }
@@ -320,210 +338,12 @@ fun ScreenHeader(
     }
     val dotColour = if (deskStatus.isConnected) colours.stateOk else colours.textTertiary
 
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            BasicText(
-                text = title,
-                style = TigerTheme.type.title.copy(color = colours.textPrimary),
-            )
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(7.dp)
-                        .clip(CircleShape)
-                        .background(dotColour),
-                )
-                BasicText(
-                    text = statusText,
-                    style = TigerTheme.type.body.copy(color = colours.textSecondary),
-                )
-            }
-        }
-        if (trailing != null) {
-            trailing()
-        }
-    }
-}
-
-@Composable
-private fun TrackpadShell(deskStatus: DeskStatus) {
-    val colours = TigerTheme.colours
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(bottom = 12.dp),
-    ) {
-        ScreenHeader(
-            title = deskStatus.deskName ?: stringResource(R.string.trackpad_title),
-            deskStatus = deskStatus,
-        )
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .clip(TigerTheme.shapes.card)
-                .background(colours.surfaceRaised),
-        ) {
-            val dotColour = colours.lineHairline
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                val step = 22.dp.toPx()
-                var x = step
-                while (x < size.width - step / 2f) {
-                    var y = step
-                    while (y < size.height - step / 2f) {
-                        drawCircle(color = dotColour, radius = 1.5.dp.toPx(), center = Offset(x, y))
-                        y += step
-                    }
-                    x += step
-                }
-            }
-            BasicText(
-                text = if (deskStatus.isConnected) {
-                    stringResource(R.string.trackpad_hint)
-                } else {
-                    stringResource(R.string.trackpad_not_connected)
-                },
-                style = TigerTheme.type.body.copy(color = colours.textSecondary),
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(16.dp),
-            )
-        }
-        Spacer(Modifier.height(10.dp))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            TigerButton(
-                text = stringResource(R.string.trackpad_click),
-                onClick = {},
-                style = TigerButtonStyle.Quiet,
-                enabled = deskStatus.isConnected,
-                modifier = Modifier.weight(1f),
-            )
-            TigerButton(
-                text = stringResource(R.string.trackpad_right_click),
-                onClick = {},
-                style = TigerButtonStyle.Quiet,
-                enabled = deskStatus.isConnected,
-                modifier = Modifier.weight(1f),
-            )
-        }
-        Spacer(Modifier.height(8.dp))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            val quickKeys = listOf(
-                R.string.key_esc,
-                R.string.key_tab,
-                R.string.key_ctrl,
-                R.string.key_alt,
-                R.string.key_super,
-            )
-            for (labelRes in quickKeys) {
-                TigerKey(
-                    label = stringResource(labelRes),
-                    onClick = {},
-                    enabled = deskStatus.isConnected,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun TypeShell(deskStatus: DeskStatus) {
-    var draft by remember { mutableStateOf("") }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(bottom = 12.dp),
-    ) {
-        ScreenHeader(
-            title = stringResource(R.string.type_title),
-            deskStatus = deskStatus,
-        )
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            TigerField(
-                value = draft,
-                onValueChange = { draft = it },
-                placeholder = stringResource(R.string.type_placeholder),
-                minLines = 6,
-                modifier = Modifier.weight(1f),
-            )
-            if (!deskStatus.isConnected) {
-                TigerNotice(
-                    title = stringResource(R.string.type_not_connected),
-                    tone = TigerNoticeTone.Neutral,
-                )
-            }
-            TigerButton(
-                text = stringResource(R.string.type_send),
-                onClick = {},
-                enabled = deskStatus.isConnected && draft.isNotEmpty(),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-    }
-}
-
-@Composable
-private fun FilesShell(deskStatus: DeskStatus) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(bottom = 12.dp),
-    ) {
-        ScreenHeader(
-            title = stringResource(R.string.files_title),
-            deskStatus = deskStatus,
-        )
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.SpaceBetween,
-        ) {
-            TigerNotice(
-                title = stringResource(R.string.files_empty_title),
-                body = stringResource(R.string.files_empty_body),
-                tone = TigerNoticeTone.Neutral,
-            )
-            TigerButton(
-                text = stringResource(R.string.files_send_button),
-                onClick = {},
-                leadingIcon = R.drawable.ic_plus,
-                enabled = deskStatus.isConnected,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-    }
+    TigerPageHeader(
+        title = title,
+        statusText = statusText,
+        statusDotColour = dotColour,
+        trailing = trailing,
+    )
 }
 
 @Composable
@@ -541,15 +361,21 @@ private fun DeskShell(
     needsBluetoothPermission: Boolean,
     onRequestBluetoothPermission: () -> Unit,
     deskIsWifiOnly: Boolean,
-    isBackgroundRestricted: Boolean,
+    showBatteryStopBanner: Boolean,
     onOpenBatterySettings: () -> Unit,
+    onDismissBatteryBanner: () -> Unit,
     startOnBoot: Boolean,
     onSetStartOnBoot: (Boolean) -> Unit,
     onOpenFindDesk: () -> Unit,
     onOpenSettings: () -> Unit,
     onSelectTheme: (ThemeSelection) -> Unit,
+    onSelectTab: (DeskTab) -> Unit,
+    filesTodayCount: Int,
+    typeTarget: String?,
+    compactMode: Boolean = false,
 ) {
     val colours = TigerTheme.colours
+    val bn = isBanglaLocale()
     val activeThemeId = TigerTheme.themeId
     val activeThemeLabel = when (activeThemeId) {
         TigerThemeId.MONSOON -> stringResource(R.string.theme_monsoon)
@@ -558,30 +384,107 @@ private fun DeskShell(
         TigerThemeId.NEEL -> stringResource(R.string.theme_neel)
     }
 
+    val homeStatusText = when (deskStatus.transport) {
+        TransportKind.WIFI, TransportKind.BOTH -> stringResource(R.string.status_near_wifi)
+        TransportKind.BLUETOOTH -> stringResource(R.string.status_connected_bluetooth)
+        TransportKind.NONE -> stringResource(R.string.status_no_desk)
+    }
+    val homeDotColour = if (deskStatus.isConnected) colours.stateOk else colours.textTertiary
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(bottom = 16.dp),
     ) {
-        ScreenHeader(
-            title = deskStatus.deskName ?: stringResource(R.string.desk_title),
-            deskStatus = deskStatus,
-            trailing = {
-                TigerButton(
-                    text = stringResource(R.string.settings_title),
-                    onClick = onOpenSettings,
-                    style = TigerButtonStyle.Quiet,
-                    leadingIcon = R.drawable.ic_gear_six,
-                )
+        TigerPageHeader(
+            title = stringResource(R.string.desk_title),
+            statusText = homeStatusText,
+            statusDotColour = homeDotColour,
+            trailing = if (!compactMode) {
+                {
+                    TigerButton(
+                        text = stringResource(R.string.settings_title),
+                        onClick = onOpenSettings,
+                        style = TigerButtonStyle.Quiet,
+                        leadingIcon = R.drawable.ic_gear_six,
+                    )
+                }
+            } else {
+                null
             },
         )
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            // R21.9: Shown after an unexpected background stop has happened once, not before
+            if (showBatteryStopBanner && deskStatus.isConnected) {
+                TigerLargeCard {
+                    BasicText(
+                        text = stringResource(R.string.bg_stopped_title),
+                        style = TigerTheme.type.cardTitle.copy(color = colours.textPrimary),
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    BasicText(
+                        text = stringResource(R.string.bg_stopped_body),
+                        style = TigerTheme.type.cardBody.copy(color = colours.textSecondary),
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TigerCompactButton(
+                            text = stringResource(R.string.bg_open_settings),
+                            onClick = onOpenBatterySettings,
+                            primary = true,
+                        )
+                        TigerCompactButton(
+                            text = stringResource(R.string.perm_not_now),
+                            onClick = onDismissBatteryBanner,
+                            primary = false,
+                        )
+                    }
+                }
+            }
+
+            if (deskStatus.isConnected) {
+                TigerActionRow(
+                    title = stringResource(R.string.nav_trackpad),
+                    subtitle = stringResource(R.string.home_trackpad_ready),
+                    leadingIcon = R.drawable.ic_corners_out,
+                    leadingTint = colours.accentBase,
+                    onClick = { onSelectTab(DeskTab.TRACKPAD) },
+                )
+                val typeSub = if (!typeTarget.isNullOrBlank()) {
+                    stringResource(R.string.home_type_into, typeTarget)
+                } else {
+                    stringResource(R.string.home_trackpad_ready)
+                }
+                TigerActionRow(
+                    title = stringResource(R.string.nav_type),
+                    subtitle = typeSub,
+                    leadingIcon = R.drawable.ic_keyboard,
+                    leadingTint = colours.accentBase,
+                    onClick = { onSelectTab(DeskTab.TYPE) },
+                )
+                val filesSub = LocaleDigits.localize(
+                    stringResource(R.string.home_files_today, filesTodayCount),
+                    bn,
+                )
+                TigerActionRow(
+                    title = stringResource(R.string.nav_files),
+                    subtitle = filesSub,
+                    leadingIcon = R.drawable.ic_arrows_clockwise,
+                    leadingTint = colours.accentBase,
+                    onClick = { onSelectTab(DeskTab.FILES) },
+                )
+            }
+
+            if (compactMode) {
+                return@Column
+            }
+
             if (needsLocalNetworkPermission) {
                 TigerNotice(
                     title = stringResource(R.string.perm_local_network_title),
@@ -616,21 +519,6 @@ private fun DeskShell(
                 TigerNotice(
                     title = stringResource(R.string.desk_wifi_only_notice),
                     tone = TigerNoticeTone.Neutral,
-                )
-            }
-
-            if (isBackgroundRestricted && deskStatus.isConnected) {
-                TigerNotice(
-                    title = stringResource(R.string.bg_restricted_title),
-                    body = stringResource(R.string.bg_restricted_body),
-                    tone = TigerNoticeTone.Warn,
-                    actions = {
-                        TigerButton(
-                            text = stringResource(R.string.bg_open_settings),
-                            onClick = onOpenBatterySettings,
-                            style = TigerButtonStyle.Quiet,
-                        )
-                    },
                 )
             }
 
@@ -716,7 +604,6 @@ private fun DeskShell(
                 modifier = Modifier.padding(top = 4.dp),
             )
             TigerTile(modifier = Modifier.fillMaxWidth()) {
-                val bn = isBanglaLocale()
                 val batteryValue = when {
                     deskStatus.batteryPercent == null -> stringResource(R.string.desk_battery_unknown)
                     deskStatus.batteryCharging -> LocaleDigits.localize(
@@ -755,7 +642,6 @@ private fun DeskShell(
                 )
             }
 
-            // Quick commands offered by the desk, by name only (never shows or sends shell command lines)
             if (deskStatus.isConnected) {
                 Row(
                     modifier = Modifier

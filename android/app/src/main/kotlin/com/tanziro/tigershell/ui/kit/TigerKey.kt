@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -32,22 +33,28 @@ fun TigerKey(
     modifier: Modifier = Modifier,
     active: Boolean = false,
     enabled: Boolean = true,
+    idleBackground: Color? = null,
 ) {
     val colours = TigerTheme.colours
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
 
+    val disabledScale = if (enabled) 1f else 0.45f
+    val baseIdle = idleBackground ?: if (colours.isLight) colours.surfaceWindow else colours.surfaceRaised
     val bgTarget = when {
         active -> colours.accentBase
         pressed && enabled -> colours.surfaceHover
-        else -> colours.surfaceRaised
-    }
+        else -> baseIdle
+    }.let { it.copy(alpha = it.alpha * disabledScale) }
+
     val bg by animateColorAsState(
         targetValue = bgTarget,
         animationSpec = tween(durationMillis = 120),
         label = "keyBg",
     )
-    val fg = if (active) colours.accentOn else colours.textPrimary
+    val fg = (if (active) colours.accentOn else colours.textPrimary).let {
+        it.copy(alpha = it.alpha * disabledScale)
+    }
 
     Box(
         modifier = modifier
