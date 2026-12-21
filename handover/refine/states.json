@@ -6406,11 +6406,11 @@
    "title": "A new device",
    "sheet": "Watch and Connections: Watch",
    "note": "New ones are at the top, with an amber dot. Naming it is how you say you know it.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared the amber dot, new and known rows, naming and forget controls in KWin. Look closer still opens the existing local list. The device-specific active probing recipe from M10-12 remains out of scope.",
    "by": "codex",
-   "at": "2026-12-21T00:10Z",
-   "compared": "2026-12-21T00:12Z",
+   "at": "2026-12-21T00:14Z",
+   "compared": "2026-12-21T00:13Z",
    "points": [
     6,
     7
@@ -6439,7 +6439,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:10Z",
-   "compared": "2026-12-21T00:12Z",
+   "compared": "2026-12-21T00:13Z",
    "points": [
     2,
     2
@@ -6468,7 +6468,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:10Z",
-   "compared": "2026-12-21T00:12Z",
+   "compared": "2026-12-21T00:13Z",
    "points": [
     4,
     5
@@ -6497,7 +6497,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:10Z",
-   "compared": "2026-12-21T00:12Z",
+   "compared": "2026-12-21T00:14Z",
    "points": [
     3,
     3
@@ -6526,7 +6526,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:13Z",
-   "compared": "2026-12-21T00:12Z",
+   "compared": "2026-12-21T00:14Z",
    "points": [
     6,
     6
@@ -6555,7 +6555,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:13Z",
-   "compared": "2026-12-21T00:12Z",
+   "compared": "2026-12-21T00:14Z",
    "points": [
     7,
     7
@@ -6584,7 +6584,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T00:13Z",
-   "compared": "2026-12-21T00:12Z",
+   "compared": "2026-12-21T00:14Z",
    "points": [
     3,
     3
