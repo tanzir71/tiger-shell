@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**539 of 569 finished.** 28 to do, 2 built, not checked, 452 checked, 87 left out.
+**540 of 569 finished.** 28 to do, 1 built, not checked, 452 checked, 88 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
 | M10-08 Find a tool | 7 of 9 | - | R7.3, F3 |
-| M10-09 The tool's own column | 15 of 21 | R24.12-13 | R7.5, R7.11-12, R24.11 |
+| M10-09 The tool's own column | 16 of 21 | R24.13 | R7.5, R7.11-12, R24.11 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
@@ -136,6 +136,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R24.7 Just installed**: The local recovery trial showed the installed status. It includes the administrator and disk warnings and a different example.
 - **R24.8 Can’t install: offline**: The offline warning and Wi-Fi action were present. The recovery trial showed an alternate local tool and an extra follow-up section.
 - **R24.9 Can’t install: gone after shut down**: The temporary-install warning appeared in the local recovery trial. It has extra requirements and follow-up rows.
+- **R24.12 Many parts**: The Foremost layout trial showed four parts, then expanded to six and kept both buttons in the foot. It uses a local recovery example and includes a warning, so the words and spacing differ from the picture.
 - **R24.16 The question, a third try**: The third-attempt hint appeared with the two recovery tools. The answers and wrapping differ from the reference.
 - **R24.17 Which of the two?**: Compared the two local recovery cards. The tool names, comparison text and final guidance differ from the picture.
 - **R24.18 Right-click on a tool**: The right-click menu opened over the local search results. It lacks Keep in dock and the row actions differ.

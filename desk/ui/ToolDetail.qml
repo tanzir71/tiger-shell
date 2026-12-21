@@ -410,11 +410,26 @@ Rectangle {
                 }
             }
             Action {
+                id: partToggle
                 visible: root.explaining && root.parts.length > 4
                 kind: "link"
+                leftPadding: 0
+                rightPadding: arrow.edge + 6
                 text: root.more ? "Show fewer parts" :
                       root.parts.length === 5 ? "1 more part" : (root.parts.length - 4) + " more parts"
-                onClicked: root.more = !root.more
+                onClicked: {
+                    root.more = !root.more
+                    Qt.callLater(() => scroll.reveal(partToggle))
+                }
+                Kit.Icon {
+                    id: arrow
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    name: "caret-down"
+                    rotation: root.more ? 180 : 0
+                    edge: Kit.Theme.grow(12)
+                    tint: partToggle.ink
+                }
             }
             Hint {
                 visible: root.explaining && !root.windowApp && !root.missing && !!root.tool?.limit
@@ -492,7 +507,8 @@ Rectangle {
             }
             Item { Layout.fillHeight: true; visible: !root.actionsAtFoot }
             ColumnLayout {
-                visible: root.normal && !root.choosing && !!root.tool?.first && !root.received && !root.failed && !!root.other && !root.tool?.parent
+                visible: root.normal && !root.choosing && !!root.tool?.first && !root.received && !root.failed &&
+                         !!root.other && !root.tool?.parent && (!partToggle.visible || root.more)
                 Layout.fillWidth: true
                 spacing: 3
                 Hint { text: root.missing ? "For the same job" : "After this"; font.pixelSize: Kit.Theme.caption }

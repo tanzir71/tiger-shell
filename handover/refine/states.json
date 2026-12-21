@@ -11910,13 +11910,13 @@
    "title": "Many parts",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "4 parts, then one row for the rest. The buttons stay in the foot.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The Foremost layout trial showed four parts, then expanded to six and kept both buttons in the foot. It uses a local recovery example and includes a warning, so the words and spacing differ from the picture.",
    "by": "codex",
-   "at": "2026-12-21T04:06Z",
-   "compared": "2026-12-20T15:46Z",
+   "at": "2026-12-21T04:08Z",
+   "compared": "2026-12-21T04:08Z",
    "points": [
-    2,
+    3,
     4
    ],
    "ours": "tests/parity/refine/R24/R24.12.jpg",
@@ -11943,9 +11943,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T04:06Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T04:08Z",
+   "points": [
+    2,
+    4
+   ],
+   "ours": "tests/parity/refine/R24/R24.13.jpg",
    "picture": "handover/design/refine/R24/R24.13.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
