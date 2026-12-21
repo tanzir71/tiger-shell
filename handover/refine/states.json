@@ -6667,10 +6667,10 @@
    "title": "Comparing the two routers",
    "sheet": "Watch and Connections: Connections",
    "note": "Opens in the place of the row. Old on the left, new on the right.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same masks, lock and signal columns, warning, primary Leave it and red Join anyway. Two samples land on differently antialiased button letters one pixel lower. Pointing at a router showed all six pairs.",
    "by": "codex",
-   "at": "2026-12-21T00:27Z",
+   "at": "2026-12-21T00:30Z",
    "compared": "2026-12-21T00:29Z",
    "points": [
     4,
