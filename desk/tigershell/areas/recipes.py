@@ -1,8 +1,9 @@
 """Scope recipe visibility to one active NetworkManager connection."""
 import asyncio
+import shlex
 from uuid import uuid4
 
-from .. import connections as net, recipes
+from .. import connections as net, recipes, reports
 from ..cli import Request
 from ..controls import ControlError
 from ..portal import _call, require_unlocked
@@ -14,6 +15,7 @@ _lock = asyncio.Lock()
 _identity = None
 _options = {}
 _selected = ""
+_device = ""
 _scope = {"token": "", "name": "", "interface": "", "mine": False}
 _dirty = asyncio.Event()
 
@@ -87,15 +89,17 @@ async def _candidates():
         # A lease change also invalidates the previous preview and network permission.
         config = objects.get(active.get("Ip4Config"), {}).get(net.NM + ".IP4Config", {})
         addresses = net.properties(config).get("AddressData", [])
+        gateway = net.properties(config).get("Gateway", "")
         local = net.properties(addresses[0]) if addresses else {}
         prefix = local.get("prefix")
         too_large = type(prefix) is int and 0 <= prefix < 24
-        candidates.append((owner, path, active["Uuid"], router, name, active["Id"], local.get("address", ""), too_large))
+        candidates.append((owner, path, active["Uuid"], router, name, active["Id"], local.get("address", ""),
+                           too_large, gateway))
     return candidates
 
 
 async def _refresh():
-    global _identity, _scope, _options, _selected
+    global _identity, _scope, _options, _selected, _device
     try:
         candidates = await _candidates() or []
     except (ControlError, OSError, TimeoutError, KeyError, TypeError, ValueError):
@@ -106,6 +110,7 @@ async def _refresh():
         _selected = ""
     identity = candidates[0] if len(candidates) == 1 else _options.get(_selected)
     if changed or identity != _identity:
+        _device = ""
         _identity = identity
         _scope = {"token": uuid4().hex if identity else "", "mine": False,
                   "wireless": bool(identity and identity[3]), "tooLarge": bool(identity and identity[7]),
@@ -145,12 +150,52 @@ async def state():
         return await _snapshot()
 
 
+def _records():
+    watch = _host.areas.modules.get("devices")
+    return watch.observations(_scope["token"]) if watch and marked() else []
+
+
+def _sites():
+    try:
+        return list(reports.PRACTICE) + [recipes.origin(s) for s in networks.sites() if s not in reports.PRACTICE]
+    except (OSError, ValueError) as error:
+        raise ControlError("Could not read site permissions.") from error
+
+
+def _evidence_args(words):
+    if (not isinstance(words, list) or len(words) not in (2, 3) or not all(isinstance(s, str) for s in words)
+            or words[0] not in reports.CARDS):
+        raise ControlError("Use the report line from Toolbox.")
+    kind, scope = words[:2]
+    value = words[2] if len(words) == 3 else ""
+    return {"id": reports.CARDS[kind], "token": scope, "site": scope, "device": value, "value": value,
+            "line": shlex.join(["desk", "report", *words])}
+
+
 async def act(action, args):
-    global _selected
+    global _selected, _device
     async with _lock:
-        if action in ("mark", "put", "copy", "select", "preview"):
+        if action in ("mark", "put", "copy", "select", "preview", "markSite", "choices", "evidence"):
             await require_unlocked(_host.bus)
         await _refresh()
+        if action == "markSite":
+            url = recipes.origin(args.get("url"))
+            if type(args.get("mine")) is not bool or url in reports.PRACTICE:
+                raise ControlError("Choose a personal site to change its permission.")
+            try:
+                await networks.mark_site(url, args["mine"])
+            except (OSError, ValueError, TypeError) as error:
+                raise ControlError("Could not save this permission.") from error
+            _host.Changed("recipes")
+            return {"ok": True, "url": url, "sites": _sites()}
+        if action == "choices":
+            if args.get("field") == "site":
+                return {"ok": True, "sites": _sites(), "practice": reports.PRACTICE}
+            rows = _records()
+            return {"ok": True, "device": _device,
+                    "devices": [{k: row[k] for k in ("mac", "address", "title")} for row in rows]}
+        if action == "evidence":
+            args = _evidence_args(args.get("words"))
         if action == "select":
             key = args.get("id")
             if not isinstance(key, str) or key not in _options or len(_options) < 2:
@@ -162,6 +207,7 @@ async def act(action, args):
             if not _scope["token"] or args.get("token") != _scope["token"] or type(args.get("mine")) is not bool:
                 raise ControlError("The connection changed. Check its name before marking it.")
             _scope["mine"] = args["mine"]
+            _device = ""
             _host.Changed("find")
             _host.Changed("recipes")
             _watch_changed()
@@ -174,22 +220,38 @@ async def act(action, args):
         if action == "open":
             if "token" in args and args["token"] != _scope["token"]:
                 raise ControlError("The connection changed. Check the current network first.")
+            if "device" in args:
+                if "device" not in card["needs"] or not any(r["mac"] == args["device"] for r in _records()):
+                    raise ControlError("Choose a device from this connection in Watch.")
+                _device = args["device"]
             _host.ShowWindow("recipe:" + key)
             return {"ok": True, "message": "Opened in Toolbox"}
-        if action not in ("preview", "put", "copy"):
+        if action not in ("preview", "put", "copy", "evidence"):
             raise ControlError("Choose a preview, Copy or Put in Terminal.")
         if card["mine_only"] and args.get("token") != _scope["token"]:
             raise ControlError("The connection changed. Review the network first.")
-        if card["group"] == "Practice" and "practice" not in _host.areas.modules:
+        needs = card["needs"]
+        if card["group"] == "Practice" and "site" not in needs and "practice" not in _host.areas.modules:
             raise ControlError("Install the local practice service before using these cards.", 4)
         value = args.get("value", "")
+        device = args.get("device", "")
+        rows = _records() if "network" in needs else []
+        if "device" in needs and not any(row["mac"] == device for row in rows):
+            raise ControlError("Choose a device from Watch on this connection.")
+        site = recipes.origin(args.get("site")) if "site" in needs else ""
+        if site and site not in _sites():
+            raise ControlError("Check permission for this site first.")
         info = {}
-        if {"file", "folder"}.intersection(card["needs"]):
+        if site in reports.PRACTICE and value == "--example":
+            info = {"example": True}
+        elif {"file", "folder"}.intersection(needs):
             info = await asyncio.to_thread(recipes.file_value, value, "folder" in card["needs"])
             if not info["ok"]:
                 return info
             value = info["path"]
-        line = recipes.prepare(card, value, _scope["interface"], _identity[6] if _identity else "")
+        line = recipes.prepare(card, value, _scope["interface"], _identity[6] if _identity else "",
+                               network=_scope["token"], device=device, site=site,
+                               router=_identity[8] if _identity and len(_identity) > 8 else "")
         if action == "preview":
             return {"ok": True, "line": line, **info}
         if args.get("line") != line:
@@ -198,6 +260,8 @@ async def act(action, args):
             await _refresh()
             if args.get("token") != _scope["token"] or not _scope["mine"]:
                 raise ControlError("The connection changed. Review the network first.")
+        if action == "evidence":
+            return {"ok": True, "rows": rows}
         if action == "copy":
             result = await asyncio.to_thread(run, ["wl-copy"], stdin=line.encode(), forks=True)
             if not result.ok:

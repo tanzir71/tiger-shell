@@ -2,17 +2,21 @@ id: map-my-network
 title: Map my network
 group: On my network
 order: 1
-asks: Read this computer’s routes. Look for the local address range and the default route to the router.
-needs: {interface: Your active network connection}
-command: ip route show dev {interface}
+asks: List the devices Watch has recorded here, with their last known addresses and times.
+needs:
+  network: The connection marked in Watch
+command: desk report inventory {network}
 parts:
-  - [ip, Read the network settings on this computer.]
-  - [route show, List the paths used to reach different addresses.]
-  - ["dev {interface}", Limit the list to the selected connection.]
-touches: Local routing table
+- - desk report inventory
+  - Read the device history from Watch. Older records may belong to devices that have left.
+- - '{network}'
+  - Use only the current marked connection. Changing networks clears this choice.
+touches: Watch history on this network
 changes: Nothing
 undo: Nothing to undo
 time: A moment
 admin: false
 mine_only: true
-next: [who-is-using-my-wifi, see-what-a-device-offers]
+next:
+- who-is-using-my-wifi
+- see-what-a-device-offers

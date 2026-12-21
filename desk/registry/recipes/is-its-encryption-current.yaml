@@ -1,19 +1,24 @@
 id: is-its-encryption-current
-title: Is its encryption current?
+title: Review site encryption settings
 group: Websites
 order: 2
-asks: Check the expiry date of your website’s saved certificate. This tells you when to renew it. Review allowed TLS versions separately in your hosting settings.
-needs: {file: Full path to your PEM certificate}
-command: openssl x509 -in {file} -noout -dates -checkend 2592000
+asks: Read the TLS versions declared in a saved Nginx, Apache or OpenSSL configuration.
+needs:
+  site: Practice or approved site
+  file: Saved server configuration
+command: desk report tls {site} {file}
 parts:
-  - [openssl x509, Read a certificate.]
-  - ["-in {file}", Use the local copy of the site certificate.]
-  - ["-noout -dates", Print the dates without the encoded certificate.]
-  - ["-checkend 2592000", Check whether the certificate expires in the next thirty days.]
-touches: Local certificate file
+- - desk report tls
+  - Read the TLS versions declared in a saved Nginx, Apache or OpenSSL configuration.
+- - '{site}'
+  - Choose a practice example or a site you have permission to review. The address is never contacted.
+- - '{file}'
+  - Read the selected local evidence or a built-in practice example.
+touches: Local project evidence
 changes: Nothing
 undo: Nothing to undo
 time: A moment
 admin: false
 mine_only: false
-next: [what-is-this-site-built-with]
+next:
+- what-is-this-site-built-with

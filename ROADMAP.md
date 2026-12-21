@@ -158,7 +158,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-09 The tool's own column | Paused | Real Konsole kept the half-typed line in F24. Checked the file picker, install states, collapsed and expanded parts, and second-use feedback. Layout trials used local recovery examples. R7.5, R7.11, R7.12 and R24.11 still depend on the unavailable offensive examples. |
 | M10-10 Learn, and what you know | Built | Learn remembers the tools you know, suggests what to try next and carries progress in your loadout. |
 | M10-11 The Toolbox in smaller windows | Built | Toolbox keeps search and navigation within reach in smaller windows and at larger text sizes. |
-| M10-12 Recipes that do what they say | Paused | Own-traffic preview, private strength estimate, card order and all 24 undo notes verified. The remaining nine parts include operational reconnaissance and vulnerability testing, plus external target selection for those workflows. Left them open. |
+| M10-12 Recipes that do what they say | Building now | Own-traffic preview, private strength estimate, card order and all 24 undo notes verified. The remaining nine parts include operational reconnaissance and vulnerability testing, plus external target selection for those workflows. Left them open. |
 | M10-13 The recipe page | Built | Search all 24 recipes, check the file or connection and see why a button is unavailable. |
 | M10-14 The learning path, with real tools | Built | Learn to investigate web app records with six local commands and feedback on each argument |
 | M10-15 Before you leave | Built | Check what is still recording, copying or sending before you leave. You can wait for it to finish or stay at the desk. |

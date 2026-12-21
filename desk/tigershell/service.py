@@ -28,6 +28,8 @@ _CALLERS = {
 
 
 def _caller(area, action):
+    if area == "recipes" and action in ("markSite", "choices"):
+        return (_UI,), "Use the recipe card in Toolbox."
     if area == "notes":
         allowed = {"keep": ("org.kde.KWin",), "open": ("org.kde.KWin", "org.kde.plasmashell", _UI),
                    "read": (_UI,), "undo": ("org.kde.plasmashell",), "choose": ("org.kde.plasmashell",),

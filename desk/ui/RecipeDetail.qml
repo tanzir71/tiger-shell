@@ -26,11 +26,13 @@ Item {
     property int revision: 0
     property real bytes: -1
     readonly property string key: card?.id || ""
-    readonly property string field: Object.keys(card?.needs || {}).find(k => !["me", "interface"].includes(k)) || ""
+    readonly property string field: Object.keys(card?.needs || {}).find(k => ["file", "folder", "card"].includes(k)) || ""
+    readonly property string source: card?.needs?.site ? "site" : card?.needs?.device ? "device" : ""
+    readonly property string value: selector.example ? "--example" : input.text
     readonly property bool local: field === "file" || field === "folder"
     readonly property bool scoped: !!card?.mine_only
     readonly property bool locked: scoped && (!network.mine || !!card?.locked || !!previousNetwork)
-    readonly property bool unavailable: card?.group === "Practice" && !practice
+    readonly property bool unavailable: card?.group === "Practice" && !practice && !source
     readonly property bool ready: !!line && !locked && !unavailable
     readonly property bool busy: !!action
     readonly property bool tight: height < Kit.Theme.grow(390)
@@ -45,7 +47,8 @@ Item {
     readonly property string reason: unavailable ? "The local practice service is not installed." :
         previousNetwork ? "Review the new connection first." :
         locked ? (!network.token ? options.length > 1 ? "Choose one network." : "Connect to a network." : "Check permission first.") :
-        field && !input.text ? (field === "card" ? "Enter the card name." : "Choose a " + field + " first.") :
+        source && selector.reason ? selector.reason :
+        field && !value ? (field === "card" ? "Enter the card name." : "Choose a " + field + " first.") :
         !line ? (message && local ? "Choose a readable " + field + "." : message || "Checking the line…") : ""
     readonly property string preview: locked ? "Waiting for network permission" :
         line || (card?.command || "").replace(/\{([a-z]+)\}/g, "$1")
@@ -76,8 +79,8 @@ Item {
     function check() {
         reset()
         const ticket = revision
-        if (!visible || !card || locked || unavailable || (field && !input.text)) return
-        Kit.Theme.act("recipes", "preview", {id: key, value: input.text, token: network.token || ""}, data => {
+        if (!visible || !card || locked || unavailable || (source && selector.reason) || (field && !value)) return
+        Kit.Theme.act("recipes", "preview", parameters(), data => {
             if (ticket !== root.revision || !root.visible) return
             if (data.ok) {
                 root.line = data.line
@@ -88,12 +91,16 @@ Item {
             }
         })
     }
+    function parameters() {
+        return {id: key, token: network.token || "", value, site: selector.site, device: selector.device, line}
+    }
+    function loadChoices() { if (source) selector.load() }
     function act(verb, id) {
         const scope = verb === "mark" || verb === "select"
         if (busy || (!scope && !ready)) return
         const args = verb === "mark" ? {token: network.token, mine: !network.mine} :
                      verb === "select" ? {id: id} :
-                     {id: key, token: network.token || "", value: input.text, line: line}
+                     parameters()
         action = verb
         restore.stop()
         const ticket = revision
@@ -278,10 +285,18 @@ Item {
                     }
                 }
             }
+            RecipeScope {
+                id: selector
+                Layout.fillWidth: true
+                visible: !!root.source && !root.locked
+                field: root.source
+                recipe: root.key
+                onChanged: { root.reset(); delay.restart() }
+            }
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 6
-                visible: !!root.field && !(root.local && root.ready && root.tiny)
+                visible: !!root.field && !selector.example && !(root.local && root.ready && root.tiny)
                 Hint { color: Kit.Theme.textPrimary; font.weight: Font.Medium; text: root.card?.needs?.[root.field] || "" }
                 RowLayout {
                     Layout.fillWidth: true
@@ -334,7 +349,7 @@ Item {
                             id: part
                             required property int index
                             required property string modelData
-                            readonly property bool file: root.local && root.ready &&
+                            readonly property bool file: root.local && root.ready && !selector.example &&
                                 (root.card?.command || "").split(" ")[index] === "{" + root.field + "}"
                             readonly property bool device: root.scoped && root.ready && modelData === root.network.interface
                             readonly property bool interactive: file || (device && root.options.length > 1)
@@ -437,6 +452,9 @@ Item {
                                        text.startsWith("-") ? Kit.Theme.codeFlag : Kit.Theme.codeValue
                                 text: explanation.modelData[0].replace(/\{([a-z]+)\}/g, (_, key) =>
                                     key === "interface" ? root.network.interface || key :
+                                    key === "site" ? selector.site || key : key === "device" ? selector.device || key :
+                                    key === "network" ? root.network.name || key :
+                                    key === root.field && selector.example ? "Example" :
                                     key === root.field && input.text ? input.text.split("/").pop() : key)
                                 font.family: Kit.Theme.mono
                                 font.pixelSize: Kit.Theme.label

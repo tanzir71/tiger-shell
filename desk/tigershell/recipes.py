@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -40,8 +41,10 @@ def _load(files):
             raise ValueError(path.stem)
         fields = set(card["needs"])
         if (fields != set(_SLOT.findall(card["command"]))
-                or fields not in (set(), {"file"}, {"folder"}, {"card"}, {"interface"}, {"interface", "me"})
-                or ("interface" in fields and not card["mine_only"])):
+                or fields not in (set(), {"file"}, {"folder"}, {"card"}, {"interface"}, {"interface", "me"},
+                                  {"network"}, {"network", "device"}, {"network", "file"}, {"router", "file"},
+                                  {"site", "folder"}, {"site", "file"})
+                or (fields & {"interface", "network", "router"} and not card["mine_only"])):
             raise ValueError(path.stem)
         result[card["id"]] = card
     if not all(item in result for row in result.values() for item in row["next"]):
@@ -91,12 +94,31 @@ def file_value(value, folder=False):
         raise ControlError("Cannot read this path. Choose another one.") from None
 
 
-def prepare(card, value, interface, me=""):
-    supplied = {"interface": interface, "me": me}
+def origin(value):
+    """A site is a single origin. Never keep credentials, paths or query strings."""
+    try:
+        if not _text(value) or len(value) > 300 or not value.isascii():
+            raise ValueError
+        url = urlsplit(value)
+        host = url.hostname or ""
+        if (url.scheme not in ("http", "https") or url.path not in ("", "/")
+                or any(c in value for c in "@?#\\ ") or url.netloc.endswith(":") or url.port == 0
+                or len(host) > 253 or not all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label)
+                                               for label in host.split("."))):
+            raise ValueError
+        default = 443 if url.scheme == "https" else 80
+        port = f":{url.port}" if url.port and url.port != default else ""
+        return f"{url.scheme}://{host}{port}"
+    except ValueError:
+        raise ControlError("Use an HTTP or HTTPS site address without a page, query or sign-in details.") from None
+
+
+def prepare(card, value, interface, me="", *, network="", device="", router="", site=""):
+    supplied = {"interface": interface, "me": me, "network": network, "device": device, "router": router, "site": site}
     words = {}
     for field in card["needs"]:
         word = supplied.get(field, value)
-        if field == "me":
+        if field in ("me", "router"):
             try:
                 if not isinstance(word, str):
                     raise ValueError
@@ -104,13 +126,24 @@ def prepare(card, value, interface, me=""):
                 if address.is_multicast or address.is_unspecified or address.is_reserved:
                     raise ValueError
             except (ValueError, TypeError):
-                raise ControlError("This connection has no usable IPv4 address.") from None
+                raise ControlError("No IPv4 gateway on this connection." if field == "router"
+                                   else "This connection has no usable IPv4 address.") from None
             word = str(address)
         if not _text(word) or len(word) > 4096:
             raise ControlError("Supply one value without line breaks or control characters.")
         if field in ("card", "interface"):
             if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,14}", word):
                 raise ControlError("Check the interface name in Control centre.")
+        elif field == "site":
+            word = origin(word)
+        elif field == "network" and not re.fullmatch(r"[a-f0-9]{32}", word):
+            raise ControlError("Choose the current connection in Watch.")
+        elif field == "device" and not re.fullmatch(r"(?:[a-fA-F0-9]{2}:){5}[a-fA-F0-9]{2}", word):
+            raise ControlError("Choose a device in Watch.")
+        elif field in ("file", "folder") and word == "--example" and "site" in card["needs"]:
+            from .reports import PRACTICE
+            if site not in PRACTICE:
+                raise ControlError("Use a local file for this site.")
         elif field in ("file", "folder") and (not Path(word).is_absolute() or word.startswith("//")):
             raise ControlError("Use a full local path, starting with /.")
         words[field] = shlex.quote(word)

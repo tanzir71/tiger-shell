@@ -2,17 +2,23 @@ id: what-is-this-site-built-with
 title: What is this site built with?
 group: Websites
 order: 1
-asks: Read the package list in your website project. Files such as package.json or requirements.txt list the frameworks and libraries the project uses.
-needs: {file: Full path to the project’s package list}
-command: head -n 80 -- {file}
+asks: Look for language and server configuration files in a local website project.
+needs:
+  site: Practice or approved site
+  folder: Website project folder
+command: desk report stack {site} {folder}
 parts:
-  - [head, Read the beginning of a text file.]
-  - ["-n 80", Show up to eighty lines.]
-  - ["-- {file}", Read the local file you chose.]
-touches: Your local project
+- - desk report stack
+  - Look for language and server configuration files in a local website project.
+- - '{site}'
+  - Choose a practice example or a site you have permission to review. The address is never contacted.
+- - '{folder}'
+  - Read the selected local evidence or a built-in practice example.
+touches: Local project evidence
 changes: Nothing
 undo: Nothing to undo
 time: A moment
 admin: false
 mine_only: false
-next: [find-pages-it-doesnt-link-to]
+next:
+- find-pages-it-doesnt-link-to

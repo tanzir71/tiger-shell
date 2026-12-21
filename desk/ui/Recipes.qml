@@ -67,6 +67,7 @@ Item {
     }
     function openCard(id) {
         dismiss()
+        if (id && id === choice) Qt.callLater(detail.loadChoices)
         choice = id
         error = ""
         if (!id) {

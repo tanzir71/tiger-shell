@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**591 of 629 finished.** 38 to do, 0 built, not checked, 492 checked, 99 left out.
+**591 of 629 finished.** 29 to do, 9 built, not checked, 492 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-09 The tool's own column | 17 of 21 | - | R7.5, R7.11-12, R24.11 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
-| M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
+| M10-12 Recipes that do what they say | 3 of 12 | F5, F6, F8, F9, F11, F12, F13, F14, F15 | - |
 | M10-13 The recipe page | 19 of 19 | - | - |
 | M10-14 The learning path, with real tools | 9 of 9 | - | - |
 | M10-15 Before you leave | 6 of 6 | - | - |

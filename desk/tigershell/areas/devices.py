@@ -301,11 +301,10 @@ async def _sync():
         _host.Changed("devices")
 
 
-async def state():
-    await _sync()
-    allowed = _valid(_scope["token"])
+def observations(token):
+    """Read already collected records. Never acquire the recipes lock from a recipe."""
     rows = []
-    if allowed:
+    if _valid(token):
         now = time.monotonic()
         for mac, row in _rows().items():
             private = bool(int(mac[:2], 16) & 2)
@@ -316,6 +315,13 @@ async def state():
                          "title": row["label"] or row["name"] or row["maker"] or "Device"})
     rows.sort(key=lambda r: r["last"], reverse=True)
     rows.sort(key=lambda r: not r["isNew"])
+    return rows
+
+
+async def state():
+    await _sync()
+    allowed = _valid(_scope["token"])
+    rows = observations(_scope["token"])
     text = "\n".join(f"{r['title']} · {r['address']} · {r['mac']} · {r['last']}" for r in rows)
     return {**(_alarms.state() if _alarms else {}),
             "network": _clean(_scope["name"]), "token": _scope["token"], "mine": allowed,
@@ -366,7 +372,8 @@ async def act(action, args):
     if not isinstance(mac, str) or mac not in _rows():
         raise ControlError("Choose a device on the current network.")
     if action == "look":
-        return await _host.areas.call("recipes", "open", {"id": "who-is-using-my-wifi", "token": token})
+        return await _host.areas.call("recipes", "open", {"id": "see-what-a-device-offers", "token": token,
+                                                         "device": mac})
     if action == "name":
         _host.ShowWindow("watch:" + token + ":" + mac)
         return {"ok": True, "message": "Choose a name"}

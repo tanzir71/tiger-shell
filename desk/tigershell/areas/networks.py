@@ -60,6 +60,27 @@ def _save(data):
         _prefs = data
 
 
+def sites():
+    values = (_prefs if _prefs is not None else _load()).get("sites", [])
+    if not isinstance(values, list) or not all(isinstance(url, str) for url in values):
+        raise ControlError("Check the saved site permissions.")
+    return list(values)
+
+
+async def mark_site(url, mine):
+    async with _lock:
+        data = deepcopy(_prefs if _prefs is not None else _load())
+        values = set(data.get("sites", []))
+        if mine:
+            values.add(url)
+        else:
+            values.discard(url)
+        if len(values) > 128:
+            raise ControlError("Remove a site before adding another.")
+        data["sites"] = sorted(values)
+        _save(data)
+
+
 def vpn():
     result = run(["nmcli", "-t", "-e", "no", "-f", "UUID,TYPE,ACTIVE,NAME", "connection", "show"],
                  env={"LC_ALL": "C"})

@@ -2,16 +2,23 @@ id: who-is-using-my-wifi
 title: Who is using my Wi-Fi?
 group: On my network
 order: 3
-asks: Read the nearby addresses this computer already knows. For a full list of connected devices, check the router’s device list.
-needs: {interface: Your active network connection}
-command: ip neigh show dev {interface}
+asks: Compare a router client list with Watch. Check unfamiliar addresses before deciding who they belong to.
+needs:
+  network: The connection marked in Watch
+  file: Router client export in CSV format
+command: desk report clients {network} {file}
 parts:
-  - [ip neigh show, Read saved address records on this computer. Old records can remain after a device leaves.]
-  - ["dev {interface}", Limit the records to this connection.]
-touches: Local address cache
+- - desk report clients
+  - Compare hardware addresses and show unfamiliar entries first.
+- - '{network}'
+  - Use only the current marked connection. Changing networks clears this choice.
+- - '{file}'
+  - Use a CSV file with a MAC or MAC Address column and an optional Hostname column.
+touches: Your router export and Watch records
 changes: Nothing
 undo: Nothing to undo
 time: A moment
 admin: false
 mine_only: true
-next: [map-my-network]
+next:
+- map-my-network

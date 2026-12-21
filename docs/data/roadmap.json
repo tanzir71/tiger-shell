@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T10:53Z",
+ "updated": "2026-12-21T10:56Z",
  "milestones": [
   {
    "id": "M0",
@@ -1088,10 +1088,10 @@
     {
      "id": "M10-12",
      "title": "Recipes that do what they say",
-     "summary": "Recipes use the real tools, on your own network and your own sites.",
+     "summary": "Review Watch records, router exports, certificates and local website projects.",
      "effort": "M",
      "feature": [],
-     "status": "blocked",
+     "status": "doing",
      "note": "Own-traffic preview, private strength estimate, card order and all 24 undo notes verified. The remaining nine parts include operational reconnaissance and vulnerability testing, plus external target selection for those workflows. Left them open.",
      "started": "2026-12-20T16:06Z",
      "finished": "",

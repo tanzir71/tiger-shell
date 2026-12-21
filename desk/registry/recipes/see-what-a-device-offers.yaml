@@ -1,18 +1,24 @@
 id: see-what-a-device-offers
-title: See what a device offers
+title: Review a device in Watch
 group: On my network
 order: 2
-asks: On the Linux device you administer, list its running services. A running service may be local to the device.
-needs: {}
-command: systemctl list-units --type=service --state=running
+asks: Check when Watch saw this device, its name, hardware address and number of observations.
+needs:
+  network: The connection marked in Watch
+  device: Choose a device from Watch
+command: desk report device {network} {device}
 parts:
-  - [systemctl list-units, List the parts of this system that Linux manages.]
-  - ["--type=service", Show services only.]
-  - ["--state=running", Leave out services that are stopped.]
-touches: Services on this computer
+- - desk report device
+  - Read one device record without contacting it.
+- - '{network}'
+  - Use only the current marked connection. Changing networks clears this choice.
+- - '{device}'
+  - Use the hardware address chosen in Watch.
+touches: One Watch record
 changes: Nothing
 undo: Nothing to undo
 time: A moment
 admin: false
 mine_only: true
-next: [what-is-listening]
+next:
+- what-is-listening

@@ -27,6 +27,7 @@ HELP = """desk — control Tiger Shell from the terminal
   wallpaper [ID | mine]        Show or change the picture
   capture MODE                 Area, window, screen, record or text
   practice start|open|stop SITE  Use dvwa or juice-shop on this computer
+  report KIND SCOPE [INPUT]    Read local evidence using a recipe from Toolbox
   phone list|pair|ring|forget  Manage your phone
   phone send FILE...           Send files to your phone
   arrivals | networks | devices See files, connections or devices
@@ -263,6 +264,15 @@ def main(argv=None) -> int:
         print(encode({"help": HELP}) if as_json else HELP)
         return 0
     try:
+        if words[0] == "report":
+            from . import reports
+            if len(words) not in (3, 4) or as_json:
+                raise ControlError("Use the report line from Toolbox.")
+            evidence = asyncio.run(invoke(Request("Act", ("recipes", "evidence", encode({"words": words[1:]})), 5)))
+            if not evidence.get("ok"):
+                raise ControlError("Review this card in Toolbox first.")
+            reports.terminal(words[1:], evidence)
+            return 0
         if words[0] == "app" and len(words) == 2:
             from .dock import open_app
             data = open_app(words[1])

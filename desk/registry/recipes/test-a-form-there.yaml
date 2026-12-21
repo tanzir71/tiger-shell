@@ -1,17 +1,24 @@
 id: test-a-form-there
-title: Test a form there
+title: Review a saved form
 group: Practice
 order: 2
-asks: Open a form on the practice site. Leave a required field empty and submit. Look for a useful error beside the field. Try again with sample data.
-needs: {}
-command: desk practice open dvwa
+asks: Read form methods, field names and types from saved HTML. No values are displayed or submitted.
+needs:
+  site: Practice or approved site
+  file: Saved HTML page
+command: desk report forms {site} {file}
 parts:
-  - [desk practice open, Check that the local site is ready and open it in your usual browser.]
-  - [dvwa, Choose the practice page on this computer. Use made-up details in the form.]
-touches: The local practice site
-changes: Opens a browser tab
-undo: Close the browser tab when you finish.
-time: A few minutes
+- - desk report forms
+  - Read form methods, field names and types from saved HTML. No values are displayed or submitted.
+- - '{site}'
+  - Choose a practice example or a site you have permission to review. The address is never contacted.
+- - '{file}'
+  - Read the selected local evidence or a built-in practice example.
+touches: Local project evidence
+changes: Nothing
+undo: Nothing to undo
+time: A moment
 admin: false
 mine_only: false
-next: [stop-the-practice-site]
+next:
+- stop-the-practice-site

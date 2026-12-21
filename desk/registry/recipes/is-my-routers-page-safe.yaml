@@ -1,19 +1,26 @@
 id: is-my-routers-page-safe
-title: Is my router’s page safe?
+title: Check my router certificate
 group: On my network
 order: 5
-asks: Review a certificate exported from your router’s page. Check the name and dates. Never ignore a browser warning on the strength of this check alone.
-needs: {file: Full path to the exported PEM certificate}
-command: openssl x509 -in {file} -noout -subject -issuer -dates
+asks: Check whether the saved certificate includes the current gateway address and when it expires.
+needs:
+  router: The current gateway
+  file: Router certificate in PEM format
+command: openssl x509 -in {file} -noout -subject -issuer -dates -checkip {router}
 parts:
-  - [openssl x509, Read a certificate.]
-  - ["-in {file}", Use the local copy from your browser.]
-  - ["-noout", Leave out the encoded certificate.]
-  - ["-subject -issuer -dates", Show the owner and issuer along with the dates of validity.]
-touches: Local certificate file
+- - openssl x509
+  - Read a saved certificate.
+- - -in {file}
+  - Use your local PEM file.
+- - -noout -subject -issuer -dates
+  - Show who issued it and its validity dates.
+- - -checkip {router}
+  - Compare the gateway address with the addresses in the certificate. A match alone does not verify trust.
+touches: Saved certificate and current gateway address
 changes: Nothing
 undo: Nothing to undo
 time: A moment
 admin: false
 mine_only: true
-next: [check-my-wifi-password]
+next:
+- check-my-wifi-password

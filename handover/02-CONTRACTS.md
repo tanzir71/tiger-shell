@@ -245,21 +245,32 @@ The KWin script `io.github.tanzir71.tigershell.front` sends `Act("front", "chang
 id: map-my-network
 title: Map my network
 group: On my network
-order: 1              # unique within its group
-asks: Read this computer’s routes.
-needs: {interface: Your active network connection}
-command: "ip route show dev {interface}"
-parts: [["ip", "Read network settings"], ["route show", "List the routes"], ["dev {interface}", "Use this connection"]]
-touches: Local routing table
+order: 1
+asks: List the devices Watch has recorded here, with their last known addresses and times.
+needs:
+  network: The connection marked in Watch
+command: desk report inventory {network}
+parts:
+- - desk report inventory
+  - Read the device history from Watch. Older records may belong to devices that have left.
+- - '{network}'
+  - Use only the current marked connection. Changing networks clears this choice.
+touches: Watch history on this network
 changes: Nothing
 undo: Nothing to undo
-time: About 3 s
+time: A moment
 admin: false
-mine_only: true        # shown only for networks marked as yours
-next: [see-what-a-device-offers]
+mine_only: true
+next:
+- who-is-using-my-wifi
+- see-what-a-device-offers
 ```
 
-Cards explain and place the line. They have no Run button in this version. Every card has an `undo` sentence and a positive `order` within its group. A card can request a `file` or `folder` (absolute path), a `card` (adapter name), or no input. For a marked connection, `interface` and the optional `me` (the primary local IPv4 address) come from NetworkManager. The service never accepts either value from the caller.
+Every card has a positive order and an undo sentence. Local inputs use file, folder or card. NetworkManager supplies interface, me and the IPv4 gateway (router). A network is an opaque connection token. Only a device selected from that connection’s Watch history is accepted. Look closer opens the device card with that record selected.
+
+`desk report KIND SCOPE [INPUT]` reads local evidence. Inventory uses the current marked connection. Device adds a Watch hardware address, clients adds a router CSV. The stack, tls, pages and forms reports take a site origin and a local folder or file. With a built-in practice origin, `--example` reads a labelled teaching sample. These are local reports. The service rechecks each terminal request with `Act("recipes", "evidence", {words})` before the local reader starts.
+
+Toolbox uses `choices` with field device or site, then passes the site or device with preview, copy and put. `markSite` accepts url and a boolean mine. Personal origins are kept in `sites` in private networks.json, in memory for a temporary session. Only the window host may change them. An HTTP or HTTPS origin has no path, credentials, query or fragment. The two built-in practice origins are always available.
 
 `State("recipes")` gives `network` (`token`, `name`, `interface`, `mine`, `options`), `groups`, `cards` in reading order, `locked` summaries without commands, and `practice`. With several connections, `select` takes the opaque `id` of one current option. It leaves both connections active and grants no permission. Only one active wired or Wi-Fi connection can be marked. Its token expires when the connection set, local IPv4 address, access point or desk session changes.
 
@@ -475,7 +486,7 @@ Names fixed in advance for M10 to M12, so that items can be built in any order. 
 | M10-08 | `asks` in `docs/data/tools.json` | `[{say, job, tools: [id, ...]}]`, best tool first. Used by the Toolbox, the launcher and the website |
 | M10-09 | `Put` with a half-typed line | `{ok: false, message, busy: true}`. The line is left alone |
 | M10-10 | `~/.local/share/tigershell/tools.json` | `{id: {asked: date, used: number, last: date}}`. Known is `asked` and `used` of 2 or more. `Act("tools", "asked", {id})` |
-| M10-12 | Recipe `needs` keys | Adds `network` (range of the marked connection), `device` (from Watch), `router`, `site` (a practice site, or one marked as yours). The service fills and checks all four. `undo` is required in every card |
+| M10-12 | Recipe `needs` keys | Adds `network` (token of the marked connection), `device` (from Watch), `router`, `site` (a practice site, or one marked as yours). The service fills and checks all four. `undo` is required in every card |
 | M10-12 | `Act("recipes", "markSite", {url, mine})` | Kept as `sites` beside the marked networks |
 | M10-14 | Path steps | `why`: `{word: "what to say when it is missing"}`. `check` compares command lines by program, flags and values |
 | M10-15 | Area `leave` | `State("leave")` gives `busy`: `[{id, title, text, glyph, progress?}]`, `temporary`, `mode` and, for a pending question, `pending`, `token` and optional `remaining` seconds. `Act("leave", "eject" \| "off" \| "logout" \| "sleep" \| "lock", {})`. Only the current question accepts `wait`, `show`, `stay` with its token or the same action with `{token, anyway: true}`. `desk ui toggle leave` opens the question. `power.logout`, `power.sleep` and `power.off` require the service. |

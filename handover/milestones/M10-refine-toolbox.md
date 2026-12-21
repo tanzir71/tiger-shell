@@ -134,28 +134,19 @@ Under 1000 wide the right column opens over the list, with Back. Under 640 the s
 ### M10-12 Recipes that do what they say
 Features: F5-F16. Files: `desk/registry/recipes/*.yaml`, `recipes.py`, `areas/recipes.py`, `areas/devices.py`, `02-CONTRACTS.md` Recipe cards.
 
-Ten of the 24 cards have the planned title over a different, smaller command. They go back to what M5-04 asked for:
+The owner requested defensive workflows for the open items. This revision keeps the original IDs and the 24-card order. It uses local evidence and labelled examples. The earlier active probing and automated form testing brief is superseded. Never describe old Watch observations as a live count. No report contacts a website, gateway or other device.
 
-| Card | Line | Needs |
-|---|---|---|
-| map-my-network | `nmap -sn {network}` | `network`: the connection's own range, at most 256 addresses, filled in by us |
-| see-what-a-device-offers | `nmap -sV --top-ports 100 {device}` | `device`: one from Watch's list for this network |
-| watch-my-own-traffic | `sudo tcpdump -n -c 200 -i {interface} host {me}` | `interface`; `me` is filled in |
-| who-is-using-my-wifi | `sudo arp-scan --localnet --interface={interface}` | `interface` |
-| is-my-routers-page-safe | `sslscan {router}` | `router`: the default gateway, filled in |
-| check-my-wifi-password | `systemd-ask-password "Wi-Fi password" \| keepassxc-cli estimate` | nothing. Check that neither program keeps it |
-| what-is-this-site-built-with | `whatweb {site}` | `site` |
-| is-its-encryption-current | `testssl --quiet --protocols {site}` | `site` |
-| find-pages-it-doesnt-link-to | `ffuf -w /usr/share/wordlists/dirb/common.txt -u {site}/FUZZ` | `site` |
-| test-a-form-there | `sqlmap --batch -u "http://127.0.0.1:42000/rest/products/search?q=apple"` | Juice Shop running. The address is fixed |
+- F5. Summarize Watch history on the marked connection, including last observations. A known device and its address appear. An old connection token fails.
+- F6. Open the selected record from Look closer and show first and last observation, name and count. Select an existing record and reject an address absent from Watch.
+- F8. Compare a router client CSV with Watch on the marked connection. An unseen hardware address in a local export is flagged and invalid rows are counted.
+- F9. Check a saved PEM certificate against the active IPv4 gateway with OpenSSL. Use a synthetic local certificate and check the gateway match, dates and changed permission.
+- F11. Read stack indicators in project and server configuration files. Identify PHP and Nginx from the sample and local project, plus Express from the other example.
+- F12. Read explicitly configured TLS versions from saved server settings. Show TLSv1.2 and TLSv1.3 from a local file and leave out comments.
+- F13. Compare saved HTML and PHP pages with links in the same project. Find an unlinked sample page and leave out linked pages and symlinks.
+- F14. Read form methods, names and types in a local HTML document. Show a search field in the labelled example and omit values from a local form.
+- F15. Choose a built-in example or a site marked with explicit permission. An unmarked or revoked origin cannot be used. Temporary sessions leave no mark on disk.
 
-Read each flag in the tool's own manual page in the container before you write its sentence. All but the two about this computer are `mine_only`, and the service fills the target itself: the person never types one, so a wrong address can't slip in.
-
-`site` is new: the two practice sites, plus addresses the person has marked with the sentence networks use: "This is my site, or I have written permission to test it." Stored as `sites` beside the networks. An unmarked site keeps the buttons off.
-
-`undo` is new in every card: the line or sentence that takes it back, or "Nothing to undo". Alphabetical order inside a group goes: use the order people need them in.
-
-To prove them, run the lines in the test container only, against the practice sites and a second container on the same private Docker network. Never against anything else.
+Keep F7 (own traffic in Terminal), F10 (private estimate) and F16 (order and undo) as verified. Each saved site is one HTTP or HTTPS origin. The two practice choices use built-in examples and work offline. Network permission still applies to one active connection. The person can copy a reviewed line or place it in Terminal.
 
 ### M10-13 The recipe page
 Pictures: R8.1-17, R20.6, R24.4. Files: `Recipes.qml`, `Toolbox.qml`, `areas/recipes.py`.
