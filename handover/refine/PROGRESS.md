@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**632 of 649 finished.** 16 to do, 1 built, not checked, 533 checked, 99 left out.
+**633 of 649 finished.** 16 to do, 0 built, not checked, 534 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-03 Keep it in notes | 11 of 11 | - | - |
 | M13-04 Cover before you share | 11 of 11 | - | - |
 | M13-05 Run here and review the result | 11 of 11 | - | - |
-| M13-06 A folder both can open | 3 of 4 | F75 | - |
+| M13-06 A folder both can open | 4 of 4 | - | - |
 | M13-07 A slow look at the desk | 0 of 5 | - | X11.4-6, F76, F77 |
 
 ## Left out, and why
@@ -173,6 +173,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X10.4 On the desk: one row in the menu** (2026-12-21, codex): Compared the real Dolphin menu on report.txt. Send and Share are adjacent. Dolphin puts Show the command before both and paints the highlight only on hover.
 - **X10.6 Too much at once** (2026-12-21, codex): Checked the large folder name, wait explanation and both actions in the Plasma notice. Plasma chooses the button padding and time.
 - **F74 Shared files** (2026-12-21, codex): A temporary folder and recording peer verified duplicate names, nested lists, a 48000-byte two-chunk copy and its SHA-256, wrong offsets, changed contents, symbolic and hard links and no bytes on list.
+- **F75 Only for the selected phone** (2026-12-21, codex): Tested opt-in, identity replacement, lock, loss of Files permission, forgetting, the Bluetooth wait notice, its single-use action, Wi-Fi and explicit send in the desktop harness. APK and radio tests are in the handoff.
 - **R29.1 Phone settings** (2026-12-21, codex): Compared the four settings, grouped rows, sidebar, heading and dock button. Aurorae reduces the client by its frame and the kit supplies a gear.
 - **R29.2 The link is off** (2026-12-21, codex): The remembered phone, subdued controls and Turn it on match. Only Arrivals remains available because the other tabs require a link.
 - **R29.3 No phone yet** (2026-12-21, codex): Compared the small welcome view, tiger, three uses and two actions. Desk naming is available during pairing when KDE Connect can announce the name.
@@ -209,4 +210,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F11 What is this site built with** (2026-12-21, codex): The built-in examples and a temporary project identified PHP, Nginx and Express from project files. No site contacted.
 - **F12 Review site encryption settings** (2026-12-21, codex): A local configuration reported TLSv1.2 and TLSv1.3. Commented directives were omitted and the example was labelled.
 - **F13 Find unlinked pages** (2026-12-21, codex): Scanned saved HTML and PHP links in a temporary folder. The orphan and the example setup page appeared. Linked files and symlinks stayed out.
-- **F14 Review a saved form** (2026-12-21, codex): The sample identified the search field. A saved POST form showed its field name and type without its private value.

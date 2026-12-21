@@ -17620,10 +17620,10 @@
    "have": "Phone link and per-device permissions",
    "where": "Phone settings, desktop service and KDE Connect share plugin",
    "prove": "Check default off, permission and identity changes, lock, a large Bluetooth request, waiting for Wi-Fi and explicit approval.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Tested opt-in, identity replacement, lock, loss of Files permission, forgetting, the Bluetooth wait notice, its single-use action, Wi-Fi and explicit send in the desktop harness. APK and radio tests are in the handoff.",
    "by": "codex",
-   "at": "2026-12-21T12:34Z"
+   "at": "2026-12-21T12:35Z"
   },
   {
    "id": "F76",
