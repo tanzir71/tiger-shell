@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**416 of 569 finished.** 131 to do, 22 built, not checked, 365 checked, 51 left out.
+**417 of 569 finished.** 131 to do, 21 built, not checked, 366 checked, 51 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-02 The phone's window | 18 of 18 | - | - |
 | M12-03 Arrivals | 19 of 19 | - | - |
 | M12-04 The private start modes keep their word | 5 of 5 | - | - |
-| M12-05 Watch | 6 of 7 | R12.7 | - |
+| M12-05 Watch | 7 of 7 | - | - |
 | M12-06 Connections | 0 of 6 | - | R12.8-13 |
 | M12-07 Capture | 0 of 12 | - | R13.1-12 |
 | M12-08 Speaking | 0 of 13 | - | R13.13-24, F44 |
@@ -119,6 +119,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R12.4 No network** (2026-12-21, codex): Both the empty side list and the Open Connections action agree. Measured icon and button placement agree, with one pixel of text rounding.
 - **R12.5 Two networks at once** (2026-12-21, codex): Compared both network rows and Watch this actions. All six sampled colours agree. A live connection change clears ownership so a new choice can say Not marked as yours.
 - **R12.6 Looking every 10 minutes** (2026-12-21, codex): The selected row, waiting line and on switch agree at all seven sampled colours. Also opened separate simulated rejection and over-256 states. Text edges differ.
+- **R12.7 You moved to another network** (2026-12-21, codex): Warning, previous list reminder and ownership button agree. The text differs by one pixel in software rendering.
 - **F39 Bluetooth for the phone starts when asked** (2026-12-21, codex): A fresh QEMU Leave no trace login reported Bluetooth disabled and LAN enabled before and after State phone. In Touch nothing, opening Phone for the first time enabled the provider. No radio was attached.
 - **F40 Touch nothing starts no phone link** (2026-12-21, codex): In QEMU Touch nothing, ss -ltnup found no 1716 after login, State phone or Arrivals. Opening Phone started kdeconnectd on TCP and UDP 1716.
 - **F41 Touch nothing opens no drive** (2026-12-21, codex): QEMU with a writable second ext4 disk showed UDISKS_AUTO=0 and UDISKS_SYSTEM=1. Clicking TestDrive twice in Dolphin brought up the KDE password prompt for mounting /dev/vdb each time. Canceled, no mount, SHA-256 unchanged after power off.
@@ -153,4 +154,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R10.8 Bluetooth is off, or missing** (2026-12-20, codex): Turn on and the remaining Wi-Fi row match the off state. Also tested missing Bluetooth separately, which removes the group and shows the plain line per the brief. Names vary with discovery.
 - **R10.12 The phone said no, or did not answer** (2026-12-20, codex): Real timer and simulated expired request. Same no-answer row, icon, help and Ask again. Five colour samples agree. Live desk behind it.
 - **R18.20 One** (2026-12-20, codex): Padma, single window fills the work area with its title intact. KWin frame 10,46 1420 by 844. Full desktop saved because the 300 by 176 reference is a diagram. Live captions and panel differ.
-- **R18.21 Two** (2026-12-20, codex): Equal Padma halves, both 705 by 844. KWin reports x 10 and 725 with 10 px between. Diagram omits the native titles.

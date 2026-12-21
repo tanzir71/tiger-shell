@@ -6580,10 +6580,10 @@
    "title": "You moved to another network",
    "sheet": "Watch and Connections: Watch",
    "note": "The list is put away, not mixed with the new one.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Warning, previous list reminder and ownership button agree. The text differs by one pixel in software rendering.",
    "by": "codex",
-   "at": "2026-12-21T00:13Z",
+   "at": "2026-12-21T00:14Z",
    "compared": "2026-12-21T00:14Z",
    "points": [
     3,
