@@ -8059,10 +8059,10 @@
    "title": "Installed on a computer",
    "sheet": "Welcome: When a step cannot be done",
    "note": "The step is shown as done, not skipped in silence.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the pictured upper part. Computer icon and usage in a single row, without the live bar. Installed example values, only glyph and native frame edges differ.",
    "by": "codex",
-   "at": "2026-12-21T01:45Z",
+   "at": "2026-12-21T01:46Z",
    "compared": "2026-12-21T01:45Z",
    "points": [
     3,
