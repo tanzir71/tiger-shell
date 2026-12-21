@@ -8874,10 +8874,10 @@
    "title": "Wrong passphrase",
    "sheet": "Starting, signing in, locking, leaving: Signing in and unlocking look the same",
    "note": "One line under the field. The field empties and keeps the cursor.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Simulated sign-in refusal shows the same empty field and warning below it. Time and account differ, keyboard stays reachable outside the measured area.",
    "by": "codex",
-   "at": "2026-12-21T03:13Z",
+   "at": "2026-12-21T03:14Z",
    "compared": "2026-12-21T03:13Z",
    "points": [
     3,
