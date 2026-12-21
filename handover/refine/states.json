@@ -6522,10 +6522,10 @@
    "title": "Two networks at once",
    "sheet": "Watch and Connections: Watch",
    "note": "Watches the one you choose. The bar icon names it.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared both network rows and Watch this actions. All six sampled colours agree. A live connection change clears ownership so a new choice can say Not marked as yours.",
    "by": "codex",
-   "at": "2026-12-21T00:13Z",
+   "at": "2026-12-21T00:14Z",
    "compared": "2026-12-21T00:14Z",
    "points": [
     6,
