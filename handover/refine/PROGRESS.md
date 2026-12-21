@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**542 of 607 finished.** 64 to do, 1 built, not checked, 452 checked, 90 left out.
+**543 of 607 finished.** 63 to do, 1 built, not checked, 452 checked, 91 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
 | M10-12 Recipes that do what they say | 3 of 12 | - | F5, F6, F8, F9, F11, F12, F13, F14, F15 |
 | M10-13 The recipe page | 19 of 19 | - | - |
-| M10-14 The learning path, with real tools | 2 of 9 | F23 | F17, F18, F19, F20, F21, F22 |
+| M10-14 The learning path, with real tools | 3 of 9 | F23 | F18, F19, F20, F21, F22 |
 | M10-15 Before you leave | 6 of 6 | - | - |
 | M10-16 Admin prompts that name their job | 7 of 7 | - | - |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
@@ -151,6 +151,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R26.17 A drive that is locked**: The isolated test container has no loop block device. The locked-drive question needs a real device path and UDisks. M10-06 allows skipping it.
 - **R26.19 Wi-Fi lost its password**: The isolated session exposes loopback only, no wireless interface and no NetworkManager mock with a wireless device. The device exception in M10-06 applies.
 - **R28.11 Terminal**: The Terminal panel matches the grid and command row with ten colours passing. Exercised the live command slot using ls. The pictured scanner example set is outside this implementation.
+- **F17 Step 2 uses WhatWeb**: Owner chose defensive exercises. Read the supplied server deployment record with grep offline.
 - **F25 Each admin prompt names its job**: Nine installed actions checked with pkaction. Disposable Watch simulation made four requests on one approval across 30 simulated minutes. A real half hour with a signed-in Polkit agent was not verified.
 - **F43 Memory is cleared in the two private modes**: Both menus set init_on_free=1 and the guest command lines confirmed it. Twelve isolated QEMU TCG boots to console login gave median overhead of 8.81% in Leave no trace and 11.56% in Touch nothing. The latter missed the 10% limit. Keep clearing enabled and measure on hardware.
 

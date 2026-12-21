@@ -15909,10 +15909,10 @@
    "have": "A sentence with two gaps: \"The server runs ____\"",
    "where": "desk/registry/paths/web-apps.yaml",
    "prove": "the checked line works when put in Terminal",
-   "status": "todo",
-   "said": "",
-   "by": "",
-   "at": ""
+   "status": "skip",
+   "said": "Owner chose defensive exercises. Read the supplied server deployment record with grep offline.",
+   "by": "codex",
+   "at": "2026-12-21T09:40Z"
   },
   {
    "id": "F18",
