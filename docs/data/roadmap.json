@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T00:15Z",
+ "updated": "2026-12-21T00:30Z",
  "milestones": [
   {
    "id": "M0",
@@ -1429,10 +1429,10 @@
      "summary": "Every connection says what happened, and when.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Connections shows when devices joined, compares a changed router and opens pairing from the same panel.",
      "started": "2026-12-21T00:15Z",
-     "finished": "",
+     "finished": "2026-12-21T00:30Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T00:30Z",
+   "id": "M12-06",
+   "state": "done",
+   "text": "Connections shows when devices joined, compares a changed router and opens pairing from the same panel.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T00:14Z",
    "id": "M12-05",
@@ -2228,13 +2235,6 @@
    "id": "M1-06",
    "state": "tested",
    "text": "Opened 396 entries, all 16 filters and a search by keyboard. Orca read the results in Firefox.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:25Z",
-   "id": "M1-05",
-   "state": "tested",
-   "text": "Checked all four desktop and phone release combinations using local sample data.",
    "by": "codex"
   }
  ]
