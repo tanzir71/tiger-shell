@@ -15691,8 +15691,8 @@
    "have": "Not built: it was in the picture, not in the brief",
    "where": "island main.qml",
    "prove": "three files dropped, taken out in another workspace",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "In Wayland Plasma, a Qt app dropped three files on Home. Reading listed none until All workspaces. Drag all delivered all three original URLs to a second Qt window, then a single drag preserved spaces, # and %. Moved file greyed, removal kept the file. Service restart cleared the Shelf. Repeated in reverse at 150% and opened the file in Kate. Phone handoff tested with a mock.",
    "by": "codex",
    "at": "2026-12-21T04:00Z"
   }
