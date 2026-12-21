@@ -6725,10 +6725,10 @@
    "title": "No Wi-Fi in this computer",
    "sheet": "Watch and Connections: ",
    "note": "The group is gone. One line says what does work.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Wired time, Add row and the USB Wi-Fi note align. All three fills agree, with only software font edges and one pixel of row rounding.",
    "by": "codex",
-   "at": "2026-12-21T00:27Z",
+   "at": "2026-12-21T00:30Z",
    "compared": "2026-12-21T00:30Z",
    "points": [
     3,
