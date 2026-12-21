@@ -7682,10 +7682,10 @@
    "title": "Your desk now",
    "sheet": "Look and Loadouts: Loadouts: a desk you can carry in one small file",
    "note": "What a file would hold, in words. Save and open are the only two buttons.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "644-wide reference view of the sheet. All five summary rows and both buttons in place. Text edge samples differ. Live 1120-wide view also checked with the session counts.",
    "by": "codex",
-   "at": "2026-12-21T01:24Z",
+   "at": "2026-12-21T01:31Z",
    "compared": "2026-12-21T01:25Z",
    "points": [
     2,
