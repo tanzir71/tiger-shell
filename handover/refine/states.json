@@ -4904,10 +4904,10 @@
    "title": "An unknown command",
    "sheet": "Shortcut, the full sheet: When there is nothing for this app",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Unknown text stays private. The closest command and manual button appear in the empty sheet without echoing the unrecognized input.",
    "by": "codex",
-   "at": "2026-12-21T14:06Z",
+   "at": "2026-12-21T14:09Z",
    "compared": "2026-12-21T14:08Z",
    "points": [
     2,
