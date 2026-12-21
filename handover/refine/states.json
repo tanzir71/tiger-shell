@@ -4012,9 +4012,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T09:21Z",
+   "compared": "2026-12-21T13:59Z",
    "points": [
-    1,
+    2,
     3
    ],
    "ours": "tests/parity/refine/R7/R7.5.jpg",
@@ -4041,7 +4041,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T15:49Z",
+   "compared": "2026-12-21T13:59Z",
    "points": [
     1,
     3
@@ -4070,9 +4070,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T15:49Z",
+   "compared": "2026-12-21T13:59Z",
    "points": [
-    1,
+    2,
     2
    ],
    "ours": "tests/parity/refine/R7/R7.7.jpg",
@@ -4099,7 +4099,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T15:45Z",
+   "compared": "2026-12-21T13:59Z",
    "points": [
     4,
     4
@@ -4127,8 +4127,8 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T15:49Z",
+   "at": "2026-12-21T14:01Z",
+   "compared": "2026-12-21T14:00Z",
    "points": [
     2,
     5
@@ -4157,7 +4157,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T15:49Z",
+   "compared": "2026-12-21T14:00Z",
    "points": [
     3,
     4
@@ -4185,10 +4185,10 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T09:22Z",
+   "at": "2026-12-21T14:01Z",
+   "compared": "2026-12-21T14:00Z",
    "points": [
-    1,
+    2,
     2
    ],
    "ours": "tests/parity/refine/R7/R7.11.jpg",
@@ -4214,8 +4214,8 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T09:22Z",
+   "at": "2026-12-21T14:01Z",
+   "compared": "2026-12-21T14:00Z",
    "points": [
     1,
     4
@@ -11743,7 +11743,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T15:46Z",
+   "compared": "2026-12-21T14:01Z",
    "points": [
     1,
     2
@@ -11772,7 +11772,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T15:46Z",
+   "compared": "2026-12-21T14:01Z",
    "points": [
     2,
     4
@@ -11801,7 +11801,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T15:46Z",
+   "compared": "2026-12-21T14:01Z",
    "points": [
     2,
     3
@@ -11830,9 +11830,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T15:46Z",
+   "compared": "2026-12-21T14:01Z",
    "points": [
-    2,
+    1,
     3
    ],
    "ours": "tests/parity/refine/R24/R24.9.jpg",
@@ -11887,10 +11887,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T14:01Z",
+   "compared": "2026-12-21T14:01Z",
+   "points": [
+    2,
+    7
+   ],
+   "ours": "tests/parity/refine/R24/R24.11.jpg",
    "picture": "handover/design/refine/R24/R24.11.jpg",
    "numbers": "handover/design/refine/R24-toolbox-the-rest.txt",
    "size": [
@@ -11914,9 +11917,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-21T04:08Z",
+   "compared": "2026-12-21T14:01Z",
    "points": [
-    3,
+    2,
     4
    ],
    "ours": "tests/parity/refine/R24/R24.12.jpg",

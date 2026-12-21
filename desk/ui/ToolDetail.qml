@@ -45,7 +45,7 @@ Rectangle {
     readonly property bool choosing: needsPath && !file && !missing
     readonly property bool ready: !unavailable && (installing || (!!tool?.first && (!needsPath || !!file)))
     readonly property bool normal: !learning && !comparing
-    readonly property bool actionsAtFoot: compact || Kit.Theme.scale >= 1.5 || !normal || parts.length > 4
+    readonly property bool actionsAtFoot: compact || localReview || Kit.Theme.scale >= 1.5 || !normal || parts.length > 4
     readonly property bool failed: phase === "error"
     readonly property bool received: phase === "sent" || phase === "install"
     readonly property bool explaining: normal && !received && !failed && !installing && !choosing && !milestone
@@ -343,7 +343,7 @@ Rectangle {
                 }
             }
             Hint {
-                visible: root.normal && root.localReview && !root.received
+                visible: root.normal && root.localReview && !root.received && !root.failed
                 text: root.file ? "Tiger Shell reads only your selection. Use files you may review." :
                       "Tiger Shell uses sample data. No connection or installation needed."
             }
@@ -517,10 +517,21 @@ Rectangle {
                 }
                 Action {
                     id: studyButton
-                    visible: !root.comparing && (root.learning ||
+                    visible: !root.comparing && (root.learning ? !root.correct || !root.ready || root.installing :
                         (!!root.other && !!root.tool?.first && !root.received && !root.failed && !root.missing && !root.tool?.parent))
                     text: root.learning ? "Back to the tool" : root.known ? "Ask me again" : "Learn it"
                     onClicked: { root.study(); Qt.callLater(root.focusContent) }
+                }
+                Action {
+                    visible: root.learning && root.correct && root.ready && !root.installing
+                    kind: "primary"
+                    text: root.windowApp ? "Open " + root.tool.name : "Put in Terminal"
+                    onClicked: { root.study(); root.primary() }
+                }
+                Action {
+                    visible: root.learning && root.correct && !!root.other
+                    text: "Next tool"
+                    onClicked: root.visit(root.other.id)
                 }
                 Action {
                     visible: root.comparing || root.phase === "install"
@@ -529,6 +540,10 @@ Rectangle {
                 }
             }
             Item { Layout.fillHeight: true; visible: !root.actionsAtFoot }
+            Hint {
+                visible: root.normal && root.phase === "sent"
+                text: "Use Alt Tab to return from Terminal."
+            }
             ColumnLayout {
                 visible: root.normal && !root.choosing && !!root.tool?.first && !root.received && !root.failed &&
                          !!root.other && !root.tool?.parent && (!partToggle.visible || root.more)
