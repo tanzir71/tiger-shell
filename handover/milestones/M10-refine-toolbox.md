@@ -170,6 +170,8 @@ Pictures: R8.1-17, R20.6, R24.4. Files: `Recipes.qml`, `Toolbox.qml`, `areas/rec
 ### M10-14 The learning path, with real tools
 Pictures: R7.13, R24.5. Features: F17-F23. Files: `registry/paths/web-apps.yaml`, `learn.py`, `LearningPath.qml`, the manual page `web-apps-path`.
 
+**Owner direction for M13-01.** Use defensive investigation for the six middle steps. The shipped path reads a deployment record, compares the menu with an inventory, follows a request edit, separates public errors, selects open findings and writes a local check for form labels. Keep the same step IDs, the first browser observation and the final report. The original F17–22 tool requirements below are superseded and recorded as skipped. F23 still applies to the local commands.
+
 Seven of the eight steps never touch a tool: they ask for words in a sentence about a form. M5-05 asked for the real thing, on the practice sites, with help that fades.
 
 | Step | Tool | The full line |

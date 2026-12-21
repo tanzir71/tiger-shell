@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 106 of 118 built
+## The desk: 106 of 120 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -160,7 +160,7 @@ The Toolbox, menus and questions, held against the design, with the thinner part
 | M10-11 The Toolbox in smaller windows | Built | Toolbox keeps search and navigation within reach in smaller windows and at larger text sizes. |
 | M10-12 Recipes that do what they say | Paused | Own-traffic preview, private strength estimate, card order and all 24 undo notes verified. The remaining nine parts include operational reconnaissance and vulnerability testing, plus external target selection for those workflows. Left them open. |
 | M10-13 The recipe page | Built | Search all 24 recipes, check the file or connection and see why a button is unavailable. |
-| M10-14 The learning path, with real tools | Paused | Finished path, review and practice controls, manual and safe step layout are in place. R7.13 was compared but remains open with F17–F23. The operational reconnaissance, vulnerability tests, custom checks and command feedback for those steps are outside this change. |
+| M10-14 The learning path, with real tools | Building now | Finished path, review and practice controls, manual and safe step layout are in place. R7.13 was compared but remains open with F17–F23. The operational reconnaissance, vulnerability tests, custom checks and command feedback for those steps are outside this change. |
 | M10-15 Before you leave | Built | Check what is still recording, copying or sending before you leave. You can wait for it to finish or stay at the desk. |
 | M10-16 Admin prompts that name their job | Paused | Nine installed actions checked with pkaction. Four simulated Watch checks shared one approval. Read-only KDE 6.7.4 previews showed its lock icon and failure banner with no Caps Lock warning. A signed-in logind session is needed for live verification including the half-hour approval check. |
 
@@ -214,6 +214,15 @@ The less common moments, and the last look at all of them.
 | M12-18 Small screens, and the last look | Built | Larger text leaves room for the main buttons and folds sidebars into Menu on small screens |
 | M12-19 The Shelf | Built | Drop files on the island and drag them out in another workspace |
 | M12-20 Phone switches | Planned |  |
+
+### M13 Optional (0 of 2)
+
+Offline investigations and three local alarms in Watch.
+
+| Item | State | Note |
+|---|---|---|
+| M13-01 Offline learning paths | Planned |  |
+| M13-02 Three alarms in Watch | Planned |  |
 
 ### Later, the desk
 

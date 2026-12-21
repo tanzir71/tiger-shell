@@ -68,7 +68,7 @@
   }}}, "Act learn check": {"from": "desk"}},
   "inside": {"LearningPath": "choose(2, true); setMode('gaps')"},
   "field": "LearningPath",
-  "type": "Add a link to ____ in the menu.",
+  "type": "awk navigation.tsv",
   "click": ["Check my line"]
  },
  "R7.14": {"theme": "padma", "open": "toolbox.browse('', true)", "answers": {"State tools": {"from": "desk", "change": {"progress": {

@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T04:08Z",
+ "updated": "2026-12-21T09:35Z",
  "milestones": [
   {
    "id": "M0",
@@ -1115,7 +1115,7 @@
      "summary": "Eight steps with WhatWeb, ffuf, Burp Suite, sqlmap and Nuclei, on a practice site.",
      "effort": "M",
      "feature": [],
-     "status": "blocked",
+     "status": "doing",
      "note": "Finished path, review and practice controls, manual and safe step layout are in place. R7.13 was compared but remains open with F17–F23. The operational reconnaissance, vulnerability tests, custom checks and command feedback for those steps are outside this change.",
      "started": "2026-12-20T16:28Z",
      "finished": "",
@@ -1598,6 +1598,41 @@
      "effort": "M",
      "feature": [
       "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    }
+   ]
+  },
+  {
+   "id": "M13",
+   "title": "Optional",
+   "summary": "Offline investigations and three local alarms in Watch.",
+   "items": [
+    {
+     "id": "M13-01",
+     "title": "Offline learning paths",
+     "summary": "Investigate account records, traffic and files without a network.",
+     "effort": "L",
+     "feature": [
+      "toolbox"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
+    },
+    {
+     "id": "M13-02",
+     "title": "Three alarms in Watch",
+     "summary": "Check a changed router, a new listening program or a new keyboard.",
+     "effort": "L",
+     "feature": [
+      "watch"
      ],
      "status": "todo",
      "note": "",

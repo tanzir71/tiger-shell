@@ -28,10 +28,11 @@ Item {
     property int revision: 0
     property bool busy: false
     property bool passed: false
+    property bool changedFile: false
     readonly property var modes: [
         {id: "guided", title: "Show me", help: "Read a complete example."},
         {id: "gaps", title: "With gaps", help: "Replace each blank with a word."},
-        {id: "alone", title: "On your own", help: "Write a line in your own words."}
+        {id: "alone", title: "On your own", help: step?.file ? "Write the command yourself." : "Write a line in your own words."}
     ]
 
     function refresh() {
@@ -87,6 +88,7 @@ Item {
         if (busy) return
         mode = id
         passed = false
+        changedFile = false
         message = ""
         answer.text = mode === "gaps" ? step.gaps : ""
         if (mode !== "guided" && (!narrow || detail)) {
@@ -97,6 +99,18 @@ Item {
     function selectBlank() {
         const at = answer.text.indexOf("____")
         if (mode === "gaps" && at >= 0) answer.select(at, at + 4)
+    }
+    function put() {
+        if (busy || !passed || !step?.file) return
+        const ticket = ++revision
+        const restore = changedFile
+        busy = true
+        Kit.Theme.act("learn", restore ? "restore" : "put", {id: step.id, line: answer.text}, data => {
+            root.busy = false
+            if (ticket !== root.revision || !root.active) return
+            root.changedFile = data.changed === true
+            root.message = data.ok && !restore ? "In Terminal. You press Enter." : data.message
+        })
     }
     function check() {
         if (!step || busy || mode === "guided" || !answer.text.trim() || passed) return
@@ -201,8 +215,8 @@ Item {
                 Small { visible: !!root.errorText; text: root.errorText; color: Kit.Theme.stateWarn }
                 Small { Layout.topMargin: 4; text: "What you can do now"; color: Kit.Theme.textTertiary }
                 Repeater {
-                    model: ["Read a browser request and its response", "Compare a page with the links in its menu",
-                            "Check form labels and keyboard focus", "Write a report someone can act on"]
+                    model: ["Read a browser request and its response", "Compare a menu with the saved site map",
+                            "Review form changes, errors and labels", "Write a report someone can act on"]
                     delegate: RowLayout {
                         required property string modelData
                         Layout.fillWidth: true
@@ -254,7 +268,7 @@ Item {
                 font.weight: Font.DemiBold
                 text: root.path.title || "Web apps"
             }
-            Small { text: root.errorText || root.path.steps.length + " steps on the practice site. Do a step twice without help and it counts as known." }
+            Small { text: root.errorText || root.path.steps.length + " steps. Do a step twice without help and it counts as known." }
             Kit.Button { visible: !!root.errorText; text: "Try again"; onClicked: root.refresh() }
             ListView {
                 id: steps
@@ -376,7 +390,7 @@ Item {
                             lesson.contentY = Math.max(0, lesson.contentHeight - lesson.height)
                     }
                     Small {
-                        text: root.message || "Toolbox checks words only. Your line stays out of Terminal."
+                        text: root.message || (root.step?.file ? "Check the command first. Put in Terminal uses the supplied file." : "Toolbox checks words only. Your line stays out of Terminal.")
                         color: root.passed ? Kit.Theme.stateOk : root.message ? Kit.Theme.stateWarn : Kit.Theme.textSecondary
                     }
                     Flow {
@@ -393,6 +407,12 @@ Item {
                                 else if (root.passed) root.setMode("alone")
                                 else root.check()
                             }
+                        }
+                        Kit.Button {
+                            visible: !!root.step?.file && root.mode !== "guided"
+                            enabled: root.passed && !root.busy
+                            text: root.changedFile ? "Put back the original" : "Put in Terminal"
+                            onClicked: root.put()
                         }
                         Kit.Button {
                             visible: root.mode === "gaps" && !root.passed && answer.text.includes("____")

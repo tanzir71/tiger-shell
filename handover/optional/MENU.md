@@ -10,8 +10,8 @@ This is the one list of what could come next. It also holds G01 to G09, gaps in 
 
 | Id | From | Idea | What it is | Useful | Time | Needs first |
 |---|---|---|---|---|---|---|
-| X4 | L08 | A learning path that works offline | A second path in Learn. Each step comes with a file on the stick. You run the real line, read the result and write what you found. The answer is checked | 9 | 2 h | M10-14 |
-| X5 | L02 | Three alarms that need no learning | In Watch: the router changed, a program opened a door, a new keyboard appeared. Each says what it looks at and what it can't know | 9 | 2 h | - |
+| X4 [**M13-01**](../milestones/M13-optional.md) | L08 | A learning path that works offline | A second path in Learn. Each step comes with a file on the stick. You run the real line, read the result and write what you found. The answer is checked | 9 | 2 h | M10-14 |
+| X5 [**M13-02**](../milestones/M13-optional.md) | L02 | Three alarms that need no learning | In Watch: the router changed, a program opened a door, a new keyboard appeared. Each says what it looks at and what it can't know | 9 | 2 h | - |
 | X6 | L01 | Run it here, when it only looks | Run here on recipes that change nothing and need no admin. The result stays in the card. Put in Terminal stays too | 9 | 2 h 30 | M10-12, M10-13 |
 | X3 | L06 | Keep it: one key into your notes | Super N puts the last command, its result and the time into today's sheet. Undo for 6 seconds | 8 | 2 h | - |
 | X8 | L07 | Cover before you share | Before a picture is shared or sent, what looks private is covered with solid blocks. Each can be switched off, and you can add your own | 7 | 3 h | - |

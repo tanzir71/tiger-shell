@@ -267,6 +267,8 @@ Cards explain and place the line. They have no Run button in this version. Every
 
 ## Learning path: `desk/registry/paths/*.yaml`
 
+In Web apps, steps 2–7 use local investigation samples. Their stable IDs retain existing progress. A file step adds `file`, `sha256` and a private `why` map for argument feedback. Its empty `check` list selects exact shell token comparison. `Act("learn", "put" | "restore", {id, line})` rechecks the line and fingerprint. Put builds a command from installed arguments and the private session copy. Restore replaces only that copy. No learner input is executed.
+
 `{id, title, line, steps: [{id, title, tool, goal, where, guided, gaps, check, next_hint}]}`. `guided` is the full line. `gaps` is the same line with `____`. `check` is a list of words that must be in the person's own line. Progress is `~/.local/share/tigershell/learned.json`: `{step_id: {times_alone: 2, last: "2027-01-14"}}`. Twice alone counts as known.
 
 `State("learn")` returns the path with `times_alone`, `last`, `known` in place of each step’s `check`. `Act("learn", "check", {id, mode, line})` accepts the short step id and `gaps` or `alone`. It returns `correct` and `message`, plus the updated `path` after a correct independent answer. Gap answers follow the example; independent answers match whole words in any order. These are observations about the local site. No answer is executed or saved. The progress key is `path-id/step-id`.

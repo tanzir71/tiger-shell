@@ -7,7 +7,7 @@ from threading import Lock
 
 import yaml
 
-from . import paths, settings
+from . import evidence, paths, settings
 from .controls import ControlError
 
 PATH = paths.REGISTRY / "paths/web-apps.yaml"
@@ -34,14 +34,17 @@ def _read(stamp):
         raise ValueError("Invalid path.")
     seen = set()
     for step in path["steps"]:
-        if (not isinstance(step, dict) or set(step) != _fields
-                or not all(_text(step[k]) for k in _fields - {"check"})
+        command = isinstance(step, dict) and "file" in step
+        if (not isinstance(step, dict) or set(step) != (_fields | {"why", "sha256", "file"} if command else _fields)
+                or not all(_text(step[k]) for k in set(step) - {"check", "why"})
                 or not re.fullmatch("[a-z0-9-]+", step["id"]) or step["id"] in seen or step["where"] != SITE
-                or not isinstance(step["check"], list) or not step["check"] or "____" not in step["gaps"]
+                or not isinstance(step["check"], list) or bool(step["check"]) == command or "____" not in step["gaps"]
                 or not all(_text(s) and s.casefold() in _words(step["guided"]) for s in step["check"])):
             raise ValueError("Invalid step.")
         seen.add(step["id"])
-        pattern = re.escape(step["gaps"]).replace("____", r"\w+")
+        if command:
+            evidence.validate(step)
+        pattern = re.escape(step["gaps"]).replace("____", r".+?")
         if not re.fullmatch(pattern, step["guided"]):
             raise ValueError("The gaps do not match the example.")
     return path
@@ -79,7 +82,7 @@ def _public(path, saved):
     for step in path["steps"]:
         key = path["id"] + "/" + step["id"]
         record = saved.get(key, {"times_alone": 0, "last": ""})
-        steps.append({**{k: v for k, v in step.items() if k != "check"}, **record,
+        steps.append({**{k: v for k, v in step.items() if k not in ("check", "why", "sha256")}, **record,
                       "known": record["times_alone"] >= 2})
     return {**path, "steps": steps}
 
@@ -102,23 +105,47 @@ def import_progress(counts, dates):
         settings.write_private(PROGRESS, json.dumps(saved, indent=2, sort_keys=True) + "\n")
 
 
-def check(key, mode, line):
+def web_step(key):
     path = course()
     step = next((s for s in path["steps"] if s["id"] == key), None)
-    if not step or mode not in ("gaps", "alone"):
+    if not step:
+        raise ControlError("Choose a step in Web apps.")
+    return step
+
+
+def checked_command(key, line, restore=False):
+    step = web_step(key)
+    if not step.get("file"):
+        raise ControlError("Write this observation in your notes.")
+    message = evidence.feedback(step, line)
+    if message:
+        raise ControlError(message)
+    path = evidence.copy_for(step, restore)
+    return evidence.command(step, path) if path else None
+
+
+def check(key, mode, line):
+    step = web_step(key)
+    if mode not in ("gaps", "alone"):
         raise ControlError("Choose a step and an amount of help.")
     if not _text(line) or len(line) > 600:
         raise ControlError("Write one line of up to 600 characters.")
-    words = _words(line)
-    missing = next((w for w in step["check"] if w.casefold() not in words), None)
-    if missing:
-        return {"ok": True, "correct": False, "message": f"Include “{missing}” in your line."}
-    if "____" in line or (mode == "gaps" and words != _words(step["guided"])):
-        return {"ok": True, "correct": False, "message": "Fill each gap using the words from the example."}
+    if step.get("file"):
+        message = evidence.feedback(step, line)
+        if message:
+            return {"ok": True, "correct": False, "message": message}
+    else:
+        words = _words(line)
+        missing = next((w for w in step["check"] if w.casefold() not in words), None)
+        if missing:
+            return {"ok": True, "correct": False, "message": f"Include “{missing}” in your line."}
+        if "____" in line or (mode == "gaps" and words != _words(step["guided"])):
+            return {"ok": True, "correct": False, "message": "Fill each gap using the words from the example."}
     if mode == "gaps":
         return {"ok": True, "correct": True, "message": "All the gaps are filled. Try it on your own."}
     with _lock:
         saved = progress()
+        path = course()
         name = path["id"] + "/" + key
         count = saved.get(name, {}).get("times_alone", 0) + 1
         saved[name] = {"times_alone": count, "last": date.today().isoformat()}
@@ -127,5 +154,5 @@ def check(key, mode, line):
         except OSError as error:
             raise ControlError("Could not save your progress. Check the space on this desk.", 1) from error
         return {"ok": True, "correct": True, "path": _public(path, saved),
-                "message": "Known. You included all the key words." if count >= 2
-                else "All the key words are there. Try once more on your own."}
+                "message": "Known. You completed this step twice." if count >= 2
+                else "Correct. Try once more on your own."}

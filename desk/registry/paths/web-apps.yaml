@@ -1,76 +1,128 @@
 id: web-apps
 title: Web apps, from a first look to a report
-line: Practise on the site on this stick. Use made-up details and leave passwords out of your notes.
+line: Use the practice site and the supplied records. Leave passwords out of your notes.
 steps:
-  - id: see-what-a-page-sends
-    title: See what a page really sends
-    tool: Browser
-    goal: Open Network in the browser’s developer tools. Reload the sign-in page. Pick the document row. Write down the request method and the kind of document that came back.
-    where: http://127.0.0.1:42001
-    guided: The browser sends a GET request and receives an HTML document.
-    gaps: The browser sends a ____ request and receives an ____ document.
-    check: [GET, HTML]
-    next_hint: Look at Method and the response type for the document, leaving out images and style sheets.
-  - id: name-the-technology
-    title: Name the technology behind the site
-    tool: Browser
-    goal: Read the sign-in page address and the description of the installed DVWA package. Name the language the server uses and what the browser receives.
-    where: http://127.0.0.1:42001
-    guided: The server runs PHP and sends HTML to the browser.
-    gaps: The server runs ____ and sends ____ to the browser.
-    check: [PHP, HTML]
-    next_hint: The package description confirms the language suggested by the file ending in the address.
-  - id: compare-the-navigation
-    title: Find a page missing from a menu
-    tool: Browser
-    goal: Compare the visible menu with the list of pages in your notes. Imagine a Help page on that list with no way to reach it. Write a change that would help a new reader find it.
-    where: http://127.0.0.1:42001
-    guided: Add a link to Help in the menu.
-    gaps: Add a ____ to ____ in the menu.
-    check: [link, Help, menu]
-    next_hint: Name the missing page and say where its link belongs.
-  - id: edit-before-sending
-    title: Change a form before sending it
-    tool: Browser
-    goal: Type a made-up name into the username field. Replace it with another name. Leave the form open. Describe the difference between editing a field and submitting this form.
-    where: http://127.0.0.1:42001
-    guided: I can edit the name before I submit the form.
-    gaps: I can ____ the name before I ____ the form.
-    check: [edit, submit, form]
-    next_hint: Write the two actions in the order a person takes them.
-  - id: keep-errors-private
-    title: Keep database details out of a form
-    tool: Browser
-    goal: Imagine that a form on the practice page shows an internal database error. Describe what a visitor should see instead and where a developer could look for details.
-    where: http://127.0.0.1:42001
-    guided: Show a useful message and keep database details in a private log.
-    gaps: Show a useful ____ and keep database details in a private ____.
-    check: [message, private, log]
-    next_hint: Give the visitor a next step and reserve technical details for the people maintaining the app.
-  - id: review-the-labels
-    title: Check for missing field labels
-    tool: Browser
-    goal: Look at each field on the page. Type a sample name. What should still identify the field after its placeholder disappears?
-    where: http://127.0.0.1:42001
-    guided: Each field needs a visible label that stays when I type.
-    gaps: Each field needs a ____ ____ that stays when I type.
-    check: [field, visible, label]
-    next_hint: A hint inside an empty box can disappear as soon as someone types.
-  - id: write-a-check
-    title: Write your own keyboard check
-    tool: Browser
-    goal: Put the pointer aside. Move through the form with the keyboard. Write a repeatable check that names the key, the change you expect and how to see it.
-    where: http://127.0.0.1:42001
-    guided: Press Tab and check that focus moves to the next field with a visible marker.
-    gaps: Press ____ and check that ____ moves to the next field with a ____ marker.
-    check: [Tab, focus, visible]
-    next_hint: Watch for the marker around the control that would receive the next keystroke.
-  - id: write-a-report
-    title: Explain it so someone can fix it
-    tool: Slate
-    goal: Write a short note about one check on this page. Include the steps, what you expected and what actually happened. Use your real observation, even if the check passed.
-    where: http://127.0.0.1:42001
-    guided: "Steps: press Tab. Expected: focus moves to the next field. Actual: it does."
-    gaps: "____: press Tab. ____: focus moves to the next field. ____: it does."
-    check: [steps, expected, actual]
-    next_hint: Give someone else enough detail to repeat your check and compare the two results.
+- id: see-what-a-page-sends
+  title: See what a page really sends
+  tool: Browser
+  goal: Open Network in the browser’s developer tools. Reload the sign-in page. Pick the document row. Write
+    down the request method and the kind of document that came back.
+  where: http://127.0.0.1:42001
+  guided: The browser sends a GET request and receives an HTML document.
+  gaps: The browser sends a ____ request and receives an ____ document.
+  check:
+  - GET
+  - HTML
+  next_hint: Look at Method and the response type for the document, leaving out images and style sheets.
+- id: name-the-technology
+  title: Read a deployment record
+  tool: grep
+  goal: Inspect the recorded server runtime. Use grep with a fixed string to find runtime= in deployment.txt.
+  where: http://127.0.0.1:42001
+  guided: grep -F runtime= deployment.txt
+  gaps: grep -F ____ deployment.txt
+  check: []
+  next_hint: Find the field that names the runtime.
+  file: deployment.txt
+  sha256: 28a110ad0a98c26feb28a9e8076fa28802deb1710675d443c99e16c2b09c841b
+  why:
+    grep: Start with grep to read this sample.
+    -F: Use a literal search so punctuation has no special meaning.
+    runtime=: Find the field that names the runtime.
+    deployment.txt: Use the supplied file deployment.txt.
+- id: compare-the-navigation
+  title: Compare a menu with the site map
+  tool: awk
+  goal: Use awk on navigation.tsv. Print column one for each published page where column two says absent from
+    the menu.
+  where: http://127.0.0.1:42001
+  guided: awk '$2 == "absent" {print $1}' navigation.tsv
+  gaps: awk '$2 == "____" {print $1}' navigation.tsv
+  check: []
+  next_hint: Only paths listed in this saved inventory are under review.
+  file: navigation.tsv
+  sha256: 588894c09f47ce040d9a33fe9646a0ea14e9a6865cdcdaaea06dff56026b40bf
+  why:
+    awk: Start with awk to read this sample.
+    $2 == "absent" {print $1}: Test column two for the word absent and print column one. Quote the rule.
+    navigation.tsv: Use the supplied file navigation.tsv.
+- id: edit-before-sending
+  title: Trace an edited request
+  tool: grep
+  goal: Find the lines containing request-27 in edits.log and show their line numbers. Read how the form changed
+    before submission.
+  where: http://127.0.0.1:42001
+  guided: grep -n request-27 edits.log
+  gaps: grep ____ request-27 edits.log
+  check: []
+  next_hint: Look for both entries with the same request ID.
+  file: edits.log
+  sha256: ceca86a886f4e95d674a3fcc4c52603789a3628f38e815fa805cb55f8d54a2fa
+  why:
+    grep: Start with grep to read this sample.
+    -n: Include line numbers with -n.
+    request-27: Look for both entries with the same request ID.
+    edits.log: Use the supplied file edits.log.
+- id: keep-errors-private
+  title: Separate public and private errors
+  tool: sed
+  goal: Print only public rows of errors.log with sed. Compare the visible reference with the private log
+    in the sample.
+  where: http://127.0.0.1:42001
+  guided: sed -n '/^public /p' errors.log
+  gaps: sed ____ '/^public /p' errors.log
+  check: []
+  next_hint: Select lines starting with public and print them.
+  file: errors.log
+  sha256: e28ab43e13b036585cd0adce1d4a9117f10a0b4088de4b3d5a2053ba849c84b8
+  why:
+    sed: Start with sed to read this sample.
+    -n: Use -n to suppress automatic printing.
+    /^public /p: Select lines starting with public and print them.
+    errors.log: Use the supplied file errors.log.
+- id: review-the-labels
+  title: Read a saved review
+  tool: cut
+  goal: Select finding IDs and status from review.csv with cut. Keep fields 1 and 3 and use a comma as the
+    separator.
+  where: http://127.0.0.1:42001
+  guided: cut -d, -f1,3 review.csv
+  gaps: cut -d, ____ review.csv
+  check: []
+  next_hint: Look for a row still marked open.
+  file: review.csv
+  sha256: a3b0275078e75a8479a3d5b3c6d9f5c9503ab82cadc3a8c3227a045f3914ac0e
+  why:
+    cut: Start with cut to read this sample.
+    -d,: Set a comma separator, then select fields 1 and 3.
+    -f1,3: Set a comma separator, then select fields 1 and 3.
+    review.csv: Use the supplied file review.csv.
+- id: write-a-check
+  title: Write a local check
+  tool: awk
+  goal: Complete an awk rule for labels.tsv. Print the field name from column one only when column two is
+    missing.
+  where: http://127.0.0.1:42001
+  guided: awk '$2 == "missing" {print $1}' labels.tsv
+  gaps: awk '$2 == "____" {print $1}' labels.tsv
+  check: []
+  next_hint: Use the word missing in the comparison.
+  file: labels.tsv
+  sha256: 6a71dc92a69ec3fc66bf1a468507c3b739e8eacf797a6d9969f6c607006290b9
+  why:
+    awk: Start with awk to read this sample.
+    $2 == "missing" {print $1}: Use the word missing in the comparison.
+    labels.tsv: Use the supplied file labels.tsv.
+- id: write-a-report
+  title: Explain it so someone can fix it
+  tool: Slate
+  goal: Write a short note about one check on this page. Include the steps, what you expected and what actually
+    happened. Use your real observation, even if the check passed.
+  where: http://127.0.0.1:42001
+  guided: 'Steps: press Tab. Expected: focus moves to the next field. Actual: it does.'
+  gaps: '____: press Tab. ____: focus moves to the next field. ____: it does.'
+  check:
+  - steps
+  - expected
+  - actual
+  next_hint: Give someone else enough detail to repeat your check and compare the two results.

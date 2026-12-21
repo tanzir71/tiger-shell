@@ -4240,10 +4240,10 @@
    "title": "One step open",
    "sheet": "Toolbox: The learning path",
    "note": "Each step has its own tool. Your line is compared here, then Put in Terminal wakes up. Open the site starts the practice site if it is stopped.",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": "",
+   "by": "codex",
+   "at": "2026-12-21T09:40Z",
    "compared": "2026-12-20T16:31Z",
    "points": [
     7,
@@ -15335,6 +15335,344 @@
     808,
     410
    ]
+  },
+  {
+   "id": "X4.1",
+   "item": "M13-01",
+   "title": "More than one path",
+   "sheet": "Offline learning paths",
+   "note": "Learn lists them. Offline says it needs no network. Web apps stays the first one.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X4/X4.1.jpg",
+   "numbers": "handover/design/optional/X4-offline-path.txt",
+   "size": [
+    1312,
+    736
+   ],
+   "part": [
+    66,
+    22,
+    1180,
+    690
+   ]
+  },
+  {
+   "id": "X4.2",
+   "item": "M13-01",
+   "title": "A step with a file and an answer",
+   "sheet": "Offline learning paths",
+   "note": "The file comes with the stick. You run the line yourself, read the result, and write down what you found. The answer can be checked, because the file never changes.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X4/X4.2.jpg",
+   "numbers": "handover/design/optional/X4-offline-path.txt",
+   "size": [
+    1312,
+    806
+   ],
+   "part": [
+    66,
+    22,
+    1180,
+    760
+   ]
+  },
+  {
+   "id": "X4.3",
+   "item": "M13-01",
+   "title": "Right",
+   "sheet": "Offline learning paths",
+   "note": "Says what it means, then offers the next step.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X4/X4.3.jpg",
+   "numbers": "handover/design/optional/X4-offline-path.txt",
+   "size": [
+    532,
+    162
+   ],
+   "part": [
+    0,
+    0,
+    532,
+    162
+   ]
+  },
+  {
+   "id": "X4.4",
+   "item": "M13-01",
+   "title": "Not yet",
+   "sheet": "Offline learning paths",
+   "note": "Helps with where to look. Never shows the answer.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X4/X4.4.jpg",
+   "numbers": "handover/design/optional/X4-offline-path.txt",
+   "size": [
+    532,
+    120
+   ],
+   "part": [
+    0,
+    0,
+    532,
+    120
+   ]
+  },
+  {
+   "id": "X4.5",
+   "item": "M13-01",
+   "title": "The file is gone, or changed",
+   "sheet": "Offline learning paths",
+   "note": "Its fingerprint is checked before each step.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X4/X4.5.jpg",
+   "numbers": "handover/design/optional/X4-offline-path.txt",
+   "size": [
+    532,
+    75
+   ],
+   "part": [
+    0,
+    0,
+    532,
+    75
+   ]
+  },
+  {
+   "id": "X4.6",
+   "item": "M13-01",
+   "title": "The path is finished",
+   "sheet": "Offline learning paths",
+   "note": "One card. What you can do now, and a way to use it.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X4/X4.6.jpg",
+   "numbers": "handover/design/optional/X4-offline-path.txt",
+   "size": [
+    532,
+    132
+   ],
+   "part": [
+    0,
+    0,
+    532,
+    132
+   ]
+  },
+  {
+   "id": "X5.1",
+   "item": "M13-02",
+   "title": "One alarm, explained before you trust it",
+   "sheet": "Three alarms in Watch",
+   "note": "Alarms sit under the devices in Watch. Each says what it looks at, what it can’t know, and what you can do. No numbers of certainty.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X5/X5.1.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    900,
+    546
+   ],
+   "part": [
+    20,
+    20,
+    860,
+    470
+   ]
+  },
+  {
+   "id": "X5.2",
+   "item": "M13-02",
+   "title": "What changed, and what now",
+   "sheet": "Three alarms in Watch",
+   "note": "The way 3.2 does it, with only what is known for sure. Opens from the notice.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X5/X5.2.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    900,
+    546
+   ],
+   "part": [
+    20,
+    20,
+    860,
+    470
+   ]
+  },
+  {
+   "id": "X5.3",
+   "item": "M13-02",
+   "title": "What you decided",
+   "sheet": "Three alarms in Watch",
+   "note": "Every answer can be taken back here.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X5/X5.3.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    900,
+    546
+   ],
+   "part": [
+    20,
+    20,
+    860,
+    470
+   ]
+  },
+  {
+   "id": "X5.4",
+   "item": "M13-02",
+   "title": "The router changed",
+   "sheet": "Three alarms in Watch",
+   "note": "Stays until answered. Leave is never the first button, because it cuts you off.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X5/X5.4.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X5.5",
+   "item": "M13-02",
+   "title": "A program opens a door",
+   "sheet": "Three alarms in Watch",
+   "note": "Only doors that others can reach. Close it stops the program, if it is yours.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X5/X5.5.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    114
+   ]
+  },
+  {
+   "id": "X5.6",
+   "item": "M13-02",
+   "title": "A new keyboard",
+   "sheet": "Three alarms in Watch",
+   "note": "It can’t type until you answer. Some USB sticks pretend to be keyboards.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X5/X5.6.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X5.7",
+   "item": "M13-02",
+   "title": "Your only keyboard",
+   "sheet": "Three alarms in Watch",
+   "note": "Never held back, or nobody could answer.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X5/X5.7.jpg",
+   "numbers": "handover/design/optional/X5-three-alarms.txt",
+   "size": [
+    412,
+    180
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    114
+   ]
   }
  ],
  "checks": [
@@ -15655,10 +15993,10 @@
    "have": "Says only: Include \"fuzz\" in your line",
    "where": "desk/tigershell/learn.py check()",
    "prove": "five wrong lines give five useful sentences",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-21T09:40Z"
   },
   {
    "id": "F24",
@@ -16117,6 +16455,104 @@
    "have": "Nothing checks",
    "where": "areas/phone.py, /proc/bus/input/devices",
    "prove": "in the container with no other input device the question of R29.13 comes. With one it does not",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F58",
+   "item": "M13-01",
+   "from": "X4",
+   "title": "Check offline findings",
+   "want": "With networking off, run the 18 real lines against the packaged examples and check each finding",
+   "have": "See the optional brief",
+   "where": "Learn",
+   "prove": "With networking off, run the 18 real lines against the packaged examples and check each finding. A wrong answer must not give away the right one.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F59",
+   "item": "M13-01",
+   "from": "X4",
+   "title": "Restore the sample",
+   "want": "Change a file, remove it and substitute a link",
+   "have": "See the optional brief",
+   "where": "Learn",
+   "prove": "Change a file, remove it and substitute a link. Refuse to place a line or check a finding until the original is restored. Leave other files alone.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F60",
+   "item": "M13-01",
+   "from": "X4",
+   "title": "Keep separate progress",
+   "want": "Reopen Learn after answering, carry progress in a loadout, then review a completed path and move to the next",
+   "have": "See the optional brief",
+   "where": "Learn",
+   "prove": "Reopen Learn after answering, carry progress in a loadout, then review a completed path and move to the next. Keep answers out of saved state.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F61",
+   "item": "M13-02",
+   "from": "X5",
+   "title": "A changed router",
+   "want": "Replay two hardware addresses for the same gateway on one connection",
+   "have": "See the optional brief",
+   "where": "Watch",
+   "prove": "Replay two hardware addresses for the same gateway on one connection. Show a persistent notice, compare the change, and exercise leave, trust and keep watching. A stale notice cannot disconnect another network.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F62",
+   "item": "M13-02",
+   "from": "X5",
+   "title": "A new listener",
+   "want": "Open and close real local listeners",
+   "have": "See the optional brief",
+   "where": "Watch",
+   "prove": "Open and close real local listeners. Exclude loopback and existing listeners. Remember approvals, support Ask again, and only offer to stop the same user-owned program after rechecking it.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F63",
+   "item": "M13-02",
+   "from": "X5",
+   "title": "A new keyboard",
+   "want": "Exercise a new USB keyboard, approval, refusal, unplug and removal of the last working keyboard",
+   "have": "See the optional brief",
+   "where": "Watch",
+   "prove": "Exercise a new USB keyboard, approval, refusal, unplug and removal of the last working keyboard. Hold the extra keyboard until answered. Always let the only keyboard work.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F64",
+   "item": "M13-02",
+   "from": "X5",
+   "title": "Review alarm decisions",
+   "want": "Verify opt-outs, notice actions, stale actions, review and expiry",
+   "have": "See the optional brief",
+   "where": "Watch",
+   "prove": "Verify opt-outs, notice actions, stale actions, review and expiry. Check the explanations, detail, history and four notices in the desktop.",
    "status": "todo",
    "said": "",
    "by": "",
