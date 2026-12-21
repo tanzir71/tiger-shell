@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download | Tiger Shell</title>
-  <meta name="description" content="Find the Tiger Shell image, phone app and signed checksums. Learn how to verify the file and make a bootable USB stick.">
+  <meta name="description" content="Download the Tiger Shell ISO for 64-bit PCs, check its SHA-256 checksum and make a bootable USB stick.">
   <meta property="og:title" content="Download">
-  <meta property="og:description" content="Find the Tiger Shell image, phone app and signed checksums. Learn how to verify the file and make a bootable USB stick.">
+  <meta property="og:description" content="Download the Tiger Shell ISO for 64-bit PCs, check its SHA-256 checksum and make a bootable USB stick.">
   <meta property="og:image" content="https://tanzir71.github.io/tiger-shell/assets/brand/share.png">
   <link rel="canonical" href="https://tanzir71.github.io/tiger-shell/download/">
   <link rel="icon" href="../assets/brand/tiger-shell.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <meta name="theme-color" content="#0a0f14">
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="../assets/download.css?v=2">
+  <link rel="stylesheet" href="../assets/download.css?v=3">
 </head>
 <body>
   <header class="header dark">
@@ -39,33 +39,33 @@
     <div class="wrap headline">
       <div>
         <p class="kicker">Download</p>
-        <h1>The first build<br> isn't out yet</h1>
-        <p id="lead" class="muted">The desk is being built in the open. Download links and checksums will appear here once the files are ready.</p>
+        <h1>Tiger Shell</h1>
+        <p id="lead" class="muted">Find the latest downloads for your computer and phone.</p>
       </div>
       <p class="buttons" id="actions">
-        <a class="button main" href="../roadmap/">See the roadmap</a>
-        <a class="button quiet" href="https://github.com/tanzir71/tiger-shell">Watch on GitHub</a>
+        <a class="button main" href="https://github.com/tanzir71/tiger-shell/releases">GitHub releases</a>
+        <a class="button quiet" href="../roadmap/">See the roadmap</a>
       </p>
     </div>
   </header>
   <main id="main">
     <section class="wrap section">
       <div class="head">
-        <div><p class="kicker">Files</p><h2 id="files">What will be here</h2></div>
-        <p>Each row turns into a download when it is ready. Nothing here asks for an account.</p>
+        <div><p class="kicker">Files</p><h2 id="files">Downloads</h2></div>
+        <p id="download-help">The phone app is optional. You can download the files without an account.</p>
       </div>
       <ul class="rows">
         <li class="row" id="image">
-          <div><h3>Tiger Shell for USB</h3><p>The whole desk, with every Kali tool. 64-bit PCs.</p></div>
-          <span class="mono">12 to 15 GB</span><span class="file"><span class="chip">Planned</span></span>
+          <div><h3>Tiger Shell for USB</h3><p>Live ISO for 64-bit Intel and AMD PCs.</p></div>
+          <span class="mono"></span><span class="file"></span>
         </li>
         <li class="row" id="apk">
           <div><h3>Phone app</h3><p>Trackpad, typing, files and microphone. Android 9 or newer.</p></div>
           <span class="mono">5.9 MB</span><span class="file"><span class="chip">Being signed. Not installable yet</span></span>
         </li>
         <li class="row" id="checks">
-          <div><h3>Fingerprints and signature</h3><p>To check that the file you got is the file we made.</p></div>
-          <span class="mono">A few KB</span><span class="file"><span class="chip">Planned</span></span>
+          <div><h3>Checksums</h3><p>Check the download before writing the USB stick.</p></div>
+          <span class="mono">A few KB</span><span class="file"></span>
         </li>
       </ul>
       <div id="fingerprint" hidden>
@@ -92,8 +92,8 @@
       <ol class="steps">
         <li id="check-image">
           <h3>Check the file</h3>
-          <p>Check the signing key on the <a class="link" href="../manual/security/">Security page</a>. The first command checks the signature. The second checks the image against the signed list.</p>
-          <pre class="command"><span>gpg</span> --verify SHA256SUMS.sig SHA256SUMS
+          <p>Follow the <a class="link" href="../manual/security/#check-a-download">download checks</a> for your release before writing the USB stick.</p>
+          <pre class="command" hidden><span>gpg</span> --verify SHA256SUMS.sig SHA256SUMS
 <span>sha256sum</span> -c SHA256SUMS</pre>
         </li>
         <li>
@@ -128,6 +128,6 @@
   </div></footer>
   <script type="module" src="../assets/js/site.js"></script>
   <!-- /footer -->
-  <script type="module" src="../assets/js/download.js?v=2"></script>
+  <script type="module" src="../assets/js/download.js?v=3"></script>
 </body>
 </html>

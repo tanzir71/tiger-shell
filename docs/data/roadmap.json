@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T15:55Z",
+ "updated": "2026-12-21T17:05Z",
  "milestones": [
   {
    "id": "M0",
@@ -941,7 +941,7 @@
      "effort": "S",
      "feature": [],
      "status": "doing",
-     "note": "All 13 packages passed checks. Building the unsigned image at 932bf0e. Added retry tests for interrupted downloads and documented the Hugging Face CLI upload. GitHub will carry the split backup.",
+     "note": "Handle Kali’s disabled system-wide KDE Connect service without restoring it. Prepared the download page for a full ISO and the GitHub backup. Public downloads are still pending.",
      "started": "2026-12-21T14:42Z",
      "finished": "",
      "by": "codex"
@@ -1797,6 +1797,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-21T17:05Z",
+   "id": "M9-09",
+   "state": "doing",
+   "text": "Handle Kali’s disabled system-wide KDE Connect service without restoring it. Prepared the download page for a full ISO and the GitHub backup. Public downloads are still pending.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-21T15:55Z",
    "id": "M9-09",
    "state": "doing",
@@ -2348,13 +2355,6 @@
    "state": "doing",
    "text": "tests/container/Dockerfile written from docker history (stages desktop, vm, apps with wireshark and qt-style-kvantum, grub, editors; base stages copied from packaging/Dockerfile); its apps build is being checked. Next: the double in desk/tigershell/bus.py (StatesBus, TIGER_STATES, answers keyed 'Method arg0 arg1', then 'Method arg0', then 'Method'), theme-windows.py --states, desk-shots.sh STATE_SHOTS with tests/states/R22.sh, and a small stand-in service for Plasma widgets (Desk.qml can't read the environment).",
    "by": "claude"
-  },
-  {
-   "at": "2026-12-20T00:02Z",
-   "id": "M2-06",
-   "state": "tested",
-   "text": "Bangla, English and mixed lines reached Konsole, Kate, Firefox, VS Code, Slate and Ingle whole, typed and pasted from a clip, with the old clipboard back every time: 33 of 33 again after the desk began taking the window in front only from KWin",
-   "by": "codex"
   }
  ]
 }

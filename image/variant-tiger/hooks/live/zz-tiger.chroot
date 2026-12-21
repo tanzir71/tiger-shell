@@ -10,10 +10,20 @@ test -f /usr/lib/udev/rules.d/90-tiger-touch-nothing.rules
 test -f /usr/share/polkit-1/rules.d/00-tiger-touch-nothing.rules
 chmod 755 /etc/initramfs-tools/hooks/tiger-persistence
 chmod 755 /usr/lib/systemd/system-shutdown/tiger-stick
-for entry in /etc/xdg/autostart/org.kde.kdeconnect.daemon.desktop \
-             /usr/share/dbus-1/services/org.kde.kdeconnect.service; do
+gate_phone() {
+    entry=$1
     sed -i 's|^Exec=/usr/bin/kdeconnectd$|Exec=/usr/lib/tigershell/phone-start|' "$entry"
     grep -qx 'Exec=/usr/lib/tigershell/phone-start' "$entry"
-done
+}
+gate_phone /etc/xdg/autostart/org.kde.kdeconnect.daemon.desktop
+service=/usr/share/dbus-1/services/org.kde.kdeconnect.service
+if test -f "$service"; then
+    gate_phone "$service"
+else
+    # Kali disables system-wide activation. Keep its diversion intact.
+    # Tiger's per-user service starts phone-start for opted-in users.
+    test "$(dpkg-divert --listpackage "$service")" = kali-defaults-desktop
+    test -f "$(dpkg-divert --truename "$service")"
+fi
 plymouth-set-default-theme tiger-shell
 update-initramfs -u -k all

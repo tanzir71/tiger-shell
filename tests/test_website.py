@@ -177,7 +177,8 @@ def test_tool_questions(browser, site):
     page.close()
 
 
-@pytest.mark.parametrize("mirror", ["", "https://example.org/system.iso"])
+@pytest.mark.parametrize("mirror", ["", "https://example.org/system.iso",
+                                    "https://huggingface.co/buckets/example/test/resolve/0.1.0/system.iso"])
 def test_unsigned_iso(browser, site, mirror):
     page = browser.new_page(viewport={"width": 320, "height": 720})
     release = dict(data("release"), available=True, signed=False, parts=15,
@@ -190,6 +191,10 @@ def test_unsigned_iso(browser, site, mirror):
     page.goto(site + "download/", wait_until="networkidle")
     assert "Unsigned preview" in page.locator("#lead").inner_text()
     assert page.locator("#actions a").count() == (2 if mirror else 1)
+    assert page.locator("#actions a").first.get_attribute("href") == (mirror or release["backup"])
+    assert page.locator("#actions a").last.get_attribute("href") == release["backup"]
+    assert ("Hugging Face" in page.locator("#download-help").inner_text()) == ("huggingface.co" in mirror)
+    assert page.locator("#check-image p a").bounding_box()["width"] > 60
     assert page.locator("#image a").get_attribute("href") == (mirror or release["backup"])
     assert page.locator("#checks a").all_text_contents() == ["ISO", "Parts"]
     assert "15 numbered parts" in page.locator("#check-image").inner_text()
@@ -223,6 +228,8 @@ def test_release_states(browser, site, desktop, phone, signed, apk_label):
                        file="tiger-shell-1.2.3-amd64.iso", sha256="a" * 64, fingerprint="B" * 40)
         for key in ("url", "checksums", "signature", "torrent", "publicKey", "packages", "notes"):
             release[key] = f"https://example.org/{key}"
+        if name == "release":
+            release["signed"] = True
         if name == "android-release":
             release["url"] = "https://example.org/phone.apk"
             release.pop("signed", None)
