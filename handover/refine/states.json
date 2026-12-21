@@ -3254,10 +3254,10 @@
    "title": "The sign-in screen",
    "sheet": "Notices and questions: Admin prompts: each one names its own job",
    "note": "",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The sign-in approval explains the colour change. KDE policykitlistener.cpp ignores the policy icon and QuickAuthDialog shows a lock.",
    "by": "codex",
-   "at": "2026-12-20T16:57Z",
+   "at": "2026-12-21T03:39Z",
    "compared": "2026-12-20T16:57Z",
    "points": [
     2,

@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**517 of 569 finished.** 33 to do, 19 built, not checked, 451 checked, 66 left out.
+**518 of 569 finished.** 33 to do, 18 built, not checked, 451 checked, 67 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-13 The recipe page | 19 of 19 | - | - |
 | M10-14 The learning path, with real tools | 1 of 9 | - | R7.13, F17, F18, F19, F20, F21, F22, F23 |
 | M10-15 Before you leave | 6 of 6 | - | - |
-| M10-16 Admin prompts that name their job | 2 of 7 | R5.14-15, F25 | R5.16-17 |
+| M10-16 Admin prompts that name their job | 3 of 7 | R5.15, F25 | R5.16-17 |
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 12 of 14 | - | F32, F33 |
@@ -65,6 +65,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R5.5 It did not work**: The local failure sample matches the two lines and Try again. KDE Connect does not give the desk the remote storage failure reason on a lost reply. Actual retry asks the person to check the phone and choose the file again.
 - **R5.12 A practice site**: The policy names the practice site and its scope. Plasma 6.7.4 QuickAuthDialog shows its own lock instead of the practice icon. policykitlistener.cpp ignores the policy icon.
 - **R5.13 Watch**: The Watch approval names the network and interval. KDE policykitlistener.cpp supplies a lock in place of the Watch icon.
+- **R5.14 The sign-in screen**: The sign-in approval explains the colour change. KDE policykitlistener.cpp ignores the policy icon and QuickAuthDialog shows a lock.
 - **R6.2 Results, and what the chosen one does**: Compared six results, group labels, highlighted row, preview, facts and actions. Used a local file recipe. Mapping commands and related actions excluded.
 - **R6.4 The recipe needs something first**: A file recipe shows its missing download before opening the card. The pictured network action was excluded. The existing network permission stays in Recipes.
 - **R6.5 A tool that is not installed**: Compared the missing-package badge, install preview and two actions with exifprobe. No offensive tool setup was added. The package database did not supply a download size.
