@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**527 of 569 finished.** 33 to do, 9 built, not checked, 451 checked, 76 left out.
+**528 of 569 finished.** 33 to do, 8 built, not checked, 451 checked, 77 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
 | M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
-| M10-08 Find a tool | 4 of 9 | R24.2, R24.18, R24.21 | R7.3, F3 |
+| M10-08 Find a tool | 5 of 9 | R24.18, R24.21 | R7.3, F3 |
 | M10-09 The tool's own column | 9 of 21 | R24.6-9, R24.16-17 | R7.5, R7.11-12, R24.11-13 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
@@ -129,6 +129,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R23.12 Battery**: Plasma with simulated 82% and four hours, all six colours, profiles and switch match. BatteryControlModel has no estimate of the additional time Quiet saves. Used a general savings note instead of claiming one hour.
 - **R23.17 Icons from other apps**: After reloading Plasma the Tiger caret by Wi-Fi opens Ingle and Vault from the test StatusNotifierItems. Plasma systemtray HiddenItemsView.qml uses its own grid, title and system items. hiddenItems and shownItems control membership, not this layout.
 - **R24.1 One job, with everything in it**: The grouped job list and filters appeared. Counts, starter and detail content differ from the reference. The pictured discovery example remains outside this change.
+- **R24.2 Typing a name**: A name search filtered the list, but the trial used a shorter query with one result and no runnable example. The three-row reference remains unverified.
 - **R25.14 Super P, or a screen was plugged in**: KScreen 6.7 osd/osd.cpp loads org.kde.kscreen.osd OsdSelector directly. Super P opens the native six choices in Tiger colours, Escape dismissed them. Package cannot supply the four illustrated options. One virtual display.
 - **R25.15 Keep this?**: KScreen Display Configuration owns the countdown in its KCM. Tested 105% in the disposable session, saw Keep and Revert, Escape restored 100%. The native question has its own wording and dimensions.
 - **R26.17 A drive that is locked**: The isolated test container has no loop block device. The locked-drive question needs a real device path and UDisks. M10-06 allows skipping it.
