@@ -12020,10 +12020,10 @@
    "title": "The question, a third try",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "After two wrong answers it tells you, and moves on. It comes back another day.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The third-attempt hint appeared with the two recovery tools. The answers and wrapping differ from the reference.",
    "by": "codex",
-   "at": "2026-12-20T15:48Z",
+   "at": "2026-12-21T03:40Z",
    "compared": "2026-12-20T15:50Z",
    "points": [
     3,
