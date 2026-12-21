@@ -28,6 +28,8 @@ _CALLERS = {
 
 
 def _caller(area, action):
+    if area == "phoneextras" and action != "share":
+        return (_UI,), "Use Phone settings on the desk."
     if area == "recipes" and action in ("markSite", "choices", "run", "poll", "stop", "copyResult", "keep"):
         return (_UI,), "Use the recipe card in Toolbox."
     if area == "notes":

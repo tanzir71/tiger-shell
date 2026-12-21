@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**629 of 640 finished.** 11 to do, 0 built, not checked, 530 checked, 99 left out.
+**629 of 649 finished.** 16 to do, 4 built, not checked, 530 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -63,6 +63,8 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-03 Keep it in notes | 11 of 11 | - | - |
 | M13-04 Cover before you share | 11 of 11 | - | - |
 | M13-05 Run here and review the result | 11 of 11 | - | - |
+| M13-06 A folder both can open | 0 of 4 | X10.4, X10.6, F74, F75 | - |
+| M13-07 A slow look at the desk | 0 of 5 | - | X11.4-6, F76, F77 |
 
 ## Left out, and why
 

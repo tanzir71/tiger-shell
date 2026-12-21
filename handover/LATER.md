@@ -13,7 +13,7 @@ Good ideas, designed, and **not to be built yet**. Each is hard to do well, and 
 | L07 | Screenshots that hide secrets | Missing one secret is worse than not offering. Needs a tested set | M13-04 reviews pictures locally, marks uncertain areas and writes a separate covered copy. |
 | L08 | Learning paths for every field | Each path is weeks of writing and checking | M5-05 and M10-14 cover Web apps. M13-01 adds Passwords, Traffic and Files with offline investigation records. |
 | L09 | X-ray inside every real menu | Means changing other people's apps | M4-04: a panel beside the menu |
-| L10 | Browse the desk from the phone | Needs a file service on the desk that strangers can't reach | M7-03: files are sent, both ways |
+| L10 | Browse the desk from the phone | Needs a file service on the desk that strangers can't reach | M13-06 provides read-only access to Shared with phone over the paired link. Gemini Neon owns the receiver. |
 
 Want to start one? Don't. Ask the owner to move it into `docs/data/roadmap.json` first.
 

@@ -1681,6 +1681,34 @@
      "started": "2026-12-21T11:13Z",
      "finished": "2026-12-21T11:33Z",
      "by": "codex"
+    },
+    {
+     "id": "M13-06",
+     "title": "A folder both can open",
+     "summary": "Share selected files and folders with a paired phone on demand.",
+     "effort": "L",
+     "feature": [
+      "phone"
+     ],
+     "status": "doing",
+     "note": "",
+     "started": "2026-12-21T12:29Z",
+     "finished": "",
+     "by": "codex"
+    },
+    {
+     "id": "M13-07",
+     "title": "A slow look at the desk",
+     "summary": "Show one screen to a paired phone with a visible Stop control.",
+     "effort": "L",
+     "feature": [
+      "phone"
+     ],
+     "status": "todo",
+     "note": "",
+     "started": "",
+     "finished": "",
+     "by": ""
     }
    ]
   }

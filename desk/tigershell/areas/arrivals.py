@@ -557,6 +557,9 @@ async def watch():
                 peer = _DEVICE.fullmatch(message.path)[1]
                 await phone.authorized(peer, "files")
                 if message.member == "TigerMessage":
+                    extras = _host.areas.modules.get("phoneextras")
+                    if extras and extras.receive(peer, *message.body):
+                        continue
                     await _incoming(peer, files.parse(*message.body))
                 elif message.member == "NotEnoughSpace":
                     await _no_space(*message.body)

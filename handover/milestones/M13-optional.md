@@ -48,3 +48,17 @@ Pictures X6.1–8. Add Run here to non-interactive read-only cards with no admin
 - F71. Check the allowlist and run local commands and evidence reports. Reject a changed preview, administrator tools, interactive prompts and file changes.
 - F72. Test progressive output, stop, closing the window, time and output bounds, write denial and stale permission.
 - F73. Check listener columns and long results. Copy the full result, keep it through Notes and run again with a fresh review.
+
+### M13-06 A folder both can open
+
+Pictures X10.4, X10.6. Add a per-phone switch under More this phone can do in Phone settings, a Dolphin action and a read-only view of Shared with phone in Home. List names and sizes only. Copy on request, wait for Wi-Fi for large Bluetooth requests and check the connection, certificates, lock and permissions again. Use the paired share plugin. Never serve caller paths or follow links. Gemini Neon owns the APK, including X10.1–3 and X10.5. See handover/GEMINI-NEON-PHONE.md.
+
+- F74. Check the Dolphin copy, nested lists, on-demand reads, offsets, changed files, links and collisions. Keep unrelated files private.
+- F75. Check default off, permission and identity changes, lock, a large Bluetooth request, waiting for Wi-Fi and explicit approval.
+
+### M13-07 A slow look at the desk
+
+Pictures X11.4, X11.5, X11.6. Add the per-phone screen and Always switches, a local question, a red indicator and Stop. Use an approved desktop portal session for one screen, send lightweight pictures through the paired plugin, and map recent taps and holds to clicks. Stop on lock, lost permission, disconnect, missing indicator or ten minutes without a press. No unattended bypass of Plasma permissions. Gemini Neon owns the APK including X11.1–3. See handover/GEMINI-NEON-PHONE.md.
+
+- F76. Check initial denial, expiry, consent, Always for one phone, indicator and paired frame delivery. Test the Wi-Fi and Bluetooth intervals.
+- F77. Check left and right clicks, reject stale and invalid points, stop locally, disconnect, lock, permission changes and ten-minute expiry.

@@ -4,7 +4,7 @@ set -euo pipefail
 name=kdeconnect
 source "$(dirname -- "$0")/../package.sh"
 source_version=26.08.3-1
-version=$source_version+tiger1
+version=$source_version+tiger2
 cd "$build"
 apt-get source --only-source "kdeconnect=$source_version"
 sha256sum --check - <<'SUMS'

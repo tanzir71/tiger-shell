@@ -10,7 +10,7 @@ namespace TigerFiles
 {
 inline bool valid(const QString &name)
 {
-    static const QRegularExpression pattern(QStringLiteral("^tiger-(receipt|arrived|want)-[0-9]{1,16}\\.json\\z"));
+    static const QRegularExpression pattern(QStringLiteral("^tiger-(receipt|arrived|want|folder)-[0-9]{1,16}\\.json\\z"));
     return pattern.match(name).hasMatch();
 }
 

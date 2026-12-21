@@ -9,6 +9,7 @@ Window {
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
     property var info: ({})
+    property var current: ({})
     property bool linked: true
     property bool busy: false
     property string note: ""

@@ -8,6 +8,17 @@ Item {
     id: page
     required property var host
     readonly property var info: host.info
+    readonly property var device: host.current || ({})
+    readonly property var extras: device.extras || ({})
+    function setExtra(name, on) {
+        host.busy = true
+        Kit.Theme.act("phoneextras", "set", {id:device.id, name:name, enabled:on}, result => {
+            page.host.busy = false
+            page.host.failed = !result.ok
+            page.host.note = result.message || ""
+            page.host.refresh()
+        })
+    }
     readonly property var question: info.question || ({})
     readonly property bool moving: question.kind === "busy"
     property string network: ""
@@ -40,6 +51,7 @@ Item {
         required property string detail
         required property string icon
         required property string key
+        property bool extra: false
         Layout.fillWidth: true
         Layout.leftMargin: 14
         Layout.rightMargin: 14
@@ -56,9 +68,10 @@ Item {
             Accessible.name: setting.label
             working: page.host.busy
             enabled: !page.host.busy && !(setting.key === "start" && page.info.private)
-            checked: !!page.info[setting.key] && !(setting.key === "start" && page.info.private)
+            checked: setting.extra ? !!page.extras[setting.key] : !!page.info[setting.key] && !(setting.key === "start" && page.info.private)
             onAsked: on => {
-                if (setting.key === "wifi" || setting.key === "bluetooth")
+                if (setting.extra) page.setExtra(setting.key, on)
+                else if (setting.key === "wifi" || setting.key === "bluetooth")
                     page.host.change("way", {name:setting.key, enabled:on})
                 else page.host.change(setting.key, {enabled:on})
             }
@@ -154,6 +167,26 @@ Item {
                     }
                 }
             }
+            Hint {
+                id: more
+                visible: page.host.linked && !!page.device.paired
+                Layout.topMargin: 8
+                text: "More this phone can do"
+            }
+            Group {
+                visible: more.visible
+                implicitHeight: optional.implicitHeight + 6
+                ColumnLayout {
+                    id: optional
+                    anchors.fill: parent
+                    spacing: 0
+                    Setting {
+                        key: "folder"; icon: "folder"; extra: true
+                        label: "Share a folder"
+                        detail: "Shared with phone, in Home. Phones with this switch on can copy its files."
+                    }
+                }
+            }
         }
     }
     RowLayout {
@@ -161,7 +194,10 @@ Item {
         anchors.left: parent.left; anchors.leftMargin: 22
         anchors.right: parent.right; anchors.rightMargin: 18
         anchors.bottom: parent.bottom; anchors.bottomMargin: 18
-        Hint { text: page.host.note && !page.host.failed && !page.question.kind ? page.host.note : "You don’t need a phone to use this desk." }
+        Hint {
+            text: page.host.note && !page.question.kind ? page.host.note : "You don’t need a phone to use this desk."
+            color: page.host.failed ? Kit.Theme.stateWarn : Kit.Theme.textSecondary
+        }
         Kit.Button { text: "Take Phone out of the dock"; onClicked: page.host.change("unpin", {}) }
     }
 }

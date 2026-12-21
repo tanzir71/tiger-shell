@@ -28,8 +28,8 @@ Each is a switch under "More this phone can do" in Phone settings (X2.1), off at
 | X2 | P03 | Lock when I walk away | The desk locks when the paired phone has been gone for a while | 5 | 1 h | M12-20 |
 | X9 | L04 | Text that goes straight in | Words written on the phone appear in the app as you write | 5 | 4 h | M12-20, phone app |
 | X7 | P03 | Open the desk with your finger | Unlock with the phone's fingerprint. After a restart, or 5 wrong fingers, only the passphrase works | 4 | 1 h 45 | M12-20, phone app |
-| X10 | L10 | A folder both can open | The phone sees names and sizes. A file comes across when it is pressed | 3 | 2 h 30 | M12-02, M12-20, phone app |
-| X11 | L03, P01, P02 | A slow look at the desk | A picture of the desk every second on the phone, for when no monitor is near. Press to click | 3 | 4 h | M12-20, phone app |
+| X10 [**M13-06**](../milestones/M13-optional.md) | L10 | A folder both can open | The phone sees names and sizes. A file comes across when it is pressed | 3 | 2 h 30 | M12-02, M12-20, phone app |
+| X11 [**M13-07**](../milestones/M13-optional.md) | L03, P01, P02 | A slow look at the desk | A picture of the desk every second on the phone, for when no monitor is near. Press to click | 3 | 4 h | M12-20, phone app |
 
 ## Gaps in what is built
 
@@ -70,6 +70,8 @@ Useful is out of 10: whether it teaches or does security work (up to 4), how oft
    - `python handover/state.py check` must agree
 3. Show the owner the brief. Build after they say yes, with the usual loop.
 4. Write the new item beside its id on this page, so later sessions can see what was chosen. When it ships, add it to `LATER.md` too, under "What this version does instead".
+
+The [Gemini Neon handoff](../GEMINI-NEON-PHONE.md) covers the APK for X10 and X11. Desktop milestones track only the desktop parts.
 
 ## Where the gaps come from
 

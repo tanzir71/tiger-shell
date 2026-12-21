@@ -31,6 +31,7 @@ HELP = """desk — control Tiger Shell from the terminal
   phone list|pair|ring|forget  Manage your phone
   phone link [on|off]          Read or change the phone link
   phone send FILE...           Send files to your phone
+  phone share FILE             Copy a file into Shared with phone
   arrivals | networks | devices See files, connections or devices
   loadout show                 Read your setup
   loadout save|check|use FILE   Save, review or apply a setup
@@ -88,6 +89,8 @@ def parse(words: list[str]) -> Request:
     if cmd == "practice" and count == 2 and args[0] in ("start", "open", "stop") and args[1] in ("dvwa", "juice-shop"):
         return act("practice", args[0], 5, site=args[1])
     if cmd == "phone" and args:
+        if count == 2 and args[0] == "share":
+            return act("phoneextras", "share", 13, path=str(Path(args[1]).expanduser().absolute()))
         if args == ["link"]:
             return act("phone", "link", 7)
         if count == 2 and args[0] == "link" and args[1] in ("on", "off"):

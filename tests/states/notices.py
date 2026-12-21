@@ -13,6 +13,8 @@ ROUTER = "Cafe Guest has a different router"
 WATCH = ("devices", "A new device joined Home lab", "Calls itself pi-lab. First seen 17:12.", ["I know it", "Look closer"])
 REPLY = ("phone", "Rafi", "Did the router update go through?", ["Reply"])
 CASES = {
+    "X10.6": ("phoneextras", "Home lab is 1.4 GB", "It waits for Wi-Fi, so it doesn’t take hours.",
+              ["Send it now", "Wait for Wi-Fi"], "tiger-phone"),
     "R29.9": ("capture", "Picture saved", "In Captures, and copied",
               ["Cover", "Keep in notes", "Open", "Delete"], "tiger-camera"),
     "X8.7": ("capture", "A covered copy is ready", "5 places are gone from it, and its details too.",

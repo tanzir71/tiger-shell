@@ -14,6 +14,7 @@ MILESTONES = {
     "tools": 5, "cheats": 5, "recipes": 5, "learn": 5, "practice": 5, "loadout": 6, "speech": 6,
     "phone": 7, "arrivals": 7, "commands": 7, "devices": 7, "stick": 8, "welcome": 8,
     "leave": 10, "workspaces": 11, "power": 11, "pairing": 11, "phonefiles": 12, "notes": 13, "cover": 13,
+    "phoneextras": 13,
 }
 
 

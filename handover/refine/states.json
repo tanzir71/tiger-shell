@@ -16450,6 +16450,136 @@
     644,
     362
    ]
+  },
+  {
+   "id": "X10.4",
+   "item": "M13-06",
+   "title": "On the desk: one row in the menu",
+   "sheet": "A folder both can open",
+   "note": "Files gets one more row. The folder itself is Shared with phone, in Home.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T12:34Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X10/X10.4.jpg",
+   "numbers": "handover/design/optional/X10-shared-folder.txt",
+   "size": [
+    412,
+    214
+   ],
+   "part": [
+    20,
+    14,
+    230,
+    175
+   ]
+  },
+  {
+   "id": "X10.6",
+   "item": "M13-06",
+   "title": "Too much at once",
+   "sheet": "A folder both can open",
+   "note": "The phone asked for a folder over Bluetooth.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T12:34Z",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X10/X10.6.jpg",
+   "numbers": "handover/design/optional/X10-shared-folder.txt",
+   "size": [
+    412,
+    150
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X11.4",
+   "item": "M13-07",
+   "title": "The desk asks first",
+   "sheet": "A slow look at the desk",
+   "note": "Each time, unless Phone says Always: that is for the day no monitor works. No answer is no.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X11/X11.4.jpg",
+   "numbers": "handover/design/optional/X11-slow-look.txt",
+   "size": [
+    412,
+    170
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
+  },
+  {
+   "id": "X11.5",
+   "item": "M13-07",
+   "title": "While it is shown",
+   "sheet": "A slow look at the desk",
+   "note": "Red, like any sharing of the screen. One press stops it.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X11/X11.5.jpg",
+   "numbers": "handover/design/optional/X11-slow-look.txt",
+   "size": [
+    412,
+    130
+   ],
+   "part": [
+    98,
+    42,
+    300,
+    55
+   ]
+  },
+  {
+   "id": "X11.6",
+   "item": "M13-07",
+   "title": "It stopped by itself",
+   "sheet": "A slow look at the desk",
+   "note": "After 10 minutes without a press on the phone.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": "",
+   "compared": "",
+   "points": [],
+   "ours": "",
+   "picture": "handover/design/optional/X11/X11.6.jpg",
+   "numbers": "handover/design/optional/X11-slow-look.txt",
+   "size": [
+    412,
+    150
+   ],
+   "part": [
+    52,
+    14,
+    340,
+    98
+   ]
   }
  ],
  "checks": [
@@ -17460,6 +17590,62 @@
    "said": "Checked listener columns, expanded to line 214, collapsed to 20 and ran again. The Wayland clipboard and Notes attachment matched all 3014 bytes. The separate private-line test required review before saving.",
    "by": "codex",
    "at": "2026-12-21T11:33Z"
+  },
+  {
+   "id": "F74",
+   "item": "M13-06",
+   "from": "X10",
+   "title": "Shared files",
+   "want": "Share selected files and folders with a paired phone on demand.",
+   "have": "Phone link and per-device permissions",
+   "where": "Phone settings, desktop service and KDE Connect share plugin",
+   "prove": "Check the Dolphin copy, nested lists, on-demand reads, offsets, changed files, links and collisions. Keep unrelated files private.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T12:34Z"
+  },
+  {
+   "id": "F75",
+   "item": "M13-06",
+   "from": "X10",
+   "title": "Only for the selected phone",
+   "want": "Share selected files and folders with a paired phone on demand.",
+   "have": "Phone link and per-device permissions",
+   "where": "Phone settings, desktop service and KDE Connect share plugin",
+   "prove": "Check default off, permission and identity changes, lock, a large Bluetooth request, waiting for Wi-Fi and explicit approval.",
+   "status": "built",
+   "said": "",
+   "by": "codex",
+   "at": "2026-12-21T12:34Z"
+  },
+  {
+   "id": "F76",
+   "item": "M13-07",
+   "from": "X11",
+   "title": "Consent and pictures",
+   "want": "Show one screen to a paired phone with a visible Stop control.",
+   "have": "Phone link and per-device permissions",
+   "where": "Phone settings, desktop service and KDE Connect share plugin",
+   "prove": "Check initial denial, expiry, consent, Always for one phone, indicator and paired frame delivery. Test the Wi-Fi and Bluetooth intervals.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
+  },
+  {
+   "id": "F77",
+   "item": "M13-07",
+   "from": "X11",
+   "title": "Click and stop",
+   "want": "Show one screen to a paired phone with a visible Stop control.",
+   "have": "Phone link and per-device permissions",
+   "where": "Phone settings, desktop service and KDE Connect share plugin",
+   "prove": "Check left and right clicks, reject stale and invalid points, stop locally, disconnect, lock, permission changes and ten-minute expiry.",
+   "status": "todo",
+   "said": "",
+   "by": "",
+   "at": ""
   }
  ]
 }
