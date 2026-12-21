@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**571 of 629 finished.** 49 to do, 9 built, not checked, 475 checked, 96 left out.
+**572 of 629 finished.** 49 to do, 8 built, not checked, 475 checked, 97 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-20 Phone switches | 0 of 18 | - | R29.1-14, F54, F55, F56, F57 |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
-| M13-03 Keep it in notes | 2 of 11 | X3.3-8, F65, F66, F67 | - |
+| M13-03 Keep it in notes | 3 of 11 | X3.4-8, F65, F66, F67 | - |
 | M13-04 Cover before you share | 0 of 11 | - | X8.1-8, F68, F69, F70 |
 
 ## Left out, and why
@@ -153,6 +153,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R26.17 A drive that is locked**: The isolated test container has no loop block device. The locked-drive question needs a real device path and UDisks. M10-06 allows skipping it.
 - **R26.19 Wi-Fi lost its password**: The isolated session exposes loopback only, no wireless interface and no NetworkManager mock with a wireless device. The device exception in M10-06 applies.
 - **R28.11 Terminal**: The Terminal panel matches the grid and command row with ten colours passing. Exercised the live command slot using ls. The pictured scanner example set is outside this implementation.
+- **X3.3 The sheet it makes**: Compared the working day sheet, note, command, image and speech in both columns. The live desktop thumbnail and counts differ and our review has an extra Open it in Slate button to reach the editor.
 - **F17 Step 2 uses WhatWeb**: Owner chose defensive exercises. Read the supplied server deployment record with grep offline.
 - **F18 Step 3 uses ffuf**: Owner chose defensive exercises. Compared an existing site map with the menu in awk without requesting pages.
 - **F19 Step 4 uses Burp Suite**: Owner chose defensive exercises. Followed a form edit in the recorded request log.
