@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""One approved transaction on the boot USB. Never accept a path from the caller."""
+"""One approved storage transaction. Only clone takes a destination block device."""
 import fcntl
 import json
 import os
@@ -97,13 +97,42 @@ def table(disk, path):
     return parts, end
 
 
-def plan(action):
+def disk_name(disk):
+    name = " ".join((read(disk / "device/vendor") + " " + read(disk / "device/model")).split())
+    return re.sub(r"[^A-Za-z0-9 _+.-]", "", name).strip()[:64] or "USB stick"
+
+
+def destination(path, source, required):
+    require(isinstance(path, str) and re.fullmatch(r"/dev/sd[a-z]+", path),
+            "Choose a whole removable USB stick.")
+    disk = Path("/sys/dev/block", device(path)).resolve(strict=True)
+    require(disk.name == Path(path).name and not (disk / "partition").exists()
+            and re.search(r"/usb\d+/", str(disk)) and read(disk / "removable") == "1",
+            "Choose a whole removable USB stick.")
+    require(source != disk and read(disk / "dev") != read(source / "dev"),
+            "A copy on the same stick would not help.")
+    require(read(disk / "ro") == "0" and read(disk / "queue/logical_block_size") == "512",
+            "Choose a writable stick with 512-byte sectors.")
+    total = int(read(disk / "size"))
+    end = total // ALIGN * ALIGN
+    require(end >= required and total < 2**32, "Choose a larger stick below 2 TiB.")
+    nodes = [disk, *(part.parent for part in disk.glob("*/partition"))]
+    numbers = {read(node / "dev") for node in nodes}
+    mounts = {line.split()[2] for line in read(Path("/proc/self/mountinfo")).splitlines()}
+    require(not numbers & mounts and not any(any((node / "holders").iterdir()) for node in nodes),
+            "The other stick is in use. Unmount its partitions first.")
+    name = disk_name(disk)
+    return dict(disk=path, sequence=int(read(disk / "diskseq")), name=name, total=total * 512,
+                end=end, confirmation=f"{name} ({disk.name})")
+
+
+def plan(action, target=None):
+    require(action in ("setup", "copy", "clone"), "Choose storage setup or a copy.")
     disk, path, seq = boot()
     parts, end = table(disk, path)
     total = int(read(disk / "size"))
     require(end <= total, "The image extends past the end of this stick.")
-    name = " ".join((read(disk / "device/vendor") + " " + read(disk / "device/model")).split())
-    name = re.sub(r"[^A-Za-z0-9 _+.-]", "", name).strip() or "USB stick"
+    name = disk_name(disk)
     if action == "setup":
         end = max(end, image_end(path))
         require(read(disk / "ro") == "0", "This stick is read-only.")
@@ -124,8 +153,12 @@ def plan(action):
                 "Only the encrypted space created by this desk can be copied.")
         require(not any((disk / (disk.name + "3") / "holders").iterdir()),
                 "The saved space is open. Restart into Leave no trace before copying.")
-    return dict(action=action, name=name, disk=path, sequence=seq, total=total * 512, start=start,
-                size=size * 512, parts=parts, confirmation=f"{name} ({disk.name})")
+    result = dict(action=action, name=name, disk=path, sequence=seq, total=total * 512, start=start,
+                  size=size * 512, parts=parts, confirmation=f"{name} ({disk.name})")
+    if action == "clone":
+        result["target"] = destination(target, disk, end)
+        result["confirmation"] = result["target"]["confirmation"]
+    return result
 
 
 def create(p, secret, fd):
@@ -135,6 +168,7 @@ def create(p, secret, fd):
     part = path + "3"
     require(not os.path.lexists(part), "A third partition already exists.")
     check_fd(fd, seq)
+    reply(step=1)
     run("sfdisk", "--append", "--no-reread", "--no-tell-kernel", "--wipe", "never",
         "--wipe-partitions", "never", path, data=f"start={start}, size={sectors}, type=83\n".encode())
     os.fsync(fd)
@@ -148,12 +182,16 @@ def create(p, secret, fd):
             "The new partition differs from the plan. Formatting stopped.")
     with open(part, "rb", buffering=0) as raw:
         check_fd(raw.fileno(), seq)
-        run("blkid", "-p", part, codes=(2,))
+        # blkid also succeeds for a blank partition with only PART_ENTRY_* metadata.
+        require(not run("blkid", "-p", "-s", "TYPE", "-s", "PTTYPE", "-o", "value", part, codes=(0, 2)),
+                "The new partition already contains data. Formatting stopped.")
         mapper = "tiger-" + secrets.token_hex(8)
+        reply(step=2)
         check_fd(raw.fileno(), seq)
         run("cryptsetup", "luksFormat", "--type", "luks2", "--batch-mode", "--label", LABEL,
             "--key-file", "-", part, data=secret)
         check_fd(raw.fileno(), seq)
+        reply(step=3)
         run("cryptsetup", "open", "--type", "luks2", "--key-file", "-", part, mapper, data=secret)
         try:
             # Populate the new filesystem directly. No mount point is exposed to the user.
@@ -178,6 +216,62 @@ def copy(p):
         sys.stdout.buffer.flush()
 
 
+def clone_boot_sector(data, start, size, end):
+    # Keep the actual hybrid boot code, disk id and both ISO partitions intact.
+    entry = 446 + 2 * 16
+    require(len(data) == 512 and data[510:] == b"\x55\xaa" and data[entry + 4] == 0x83
+            and struct.unpack_from("<II", data, entry + 8) == (start, size)
+            and data[entry + 16:510] == bytes(16) and start + size <= end < 2**32,
+            "The boot record does not match the reviewed partitions.")
+    result = bytearray(data)
+    struct.pack_into("<I", result, entry + 12, end - start)
+    return result
+
+
+def clone(p, fd):
+    target = p["target"]
+    boundary = p["start"] * 512
+    length = boundary + p["size"]
+    mbr = clone_boot_sector(os.pread(fd, 512, 0), p["start"], p["size"] // 512, target["end"])
+    # Exclusive opens also catch swap, mounts in other namespaces and newly opened mappings.
+    source = os.open(p["disk"] + "3", os.O_RDONLY | os.O_EXCL | os.O_NOFOLLOW)
+    with os.fdopen(source, "rb", buffering=0):
+        check_fd(source, p["sequence"])
+        require(os.lseek(source, 0, os.SEEK_END) == p["size"], "The saved space changed.")
+        out = os.open(target["disk"], os.O_RDWR | os.O_EXCL | os.O_NOFOLLOW)
+        with os.fdopen(out, "r+b", buffering=0):
+            check_fd(out, target["sequence"])
+            require(os.lseek(out, 0, os.SEEK_END) == target["total"], "The other stick changed.")
+            require(plan("clone", target["disk"]) == p, "Review both sticks again.")
+            # Publish the boot record only after both parts have been read back.
+            require(os.pwrite(out, bytes(512), 0) == 512, "Could not start the copy.")
+            if target["total"] > length:
+                require(os.pwrite(out, bytes(512), target["total"] - 512) == 512,
+                        "Could not clear the previous partition table.")
+            last = -1
+            for verify in (False, True):
+                for handle, base, offset, limit in ((fd, 0, 512, boundary), (source, boundary, 0, p["size"])):
+                    while offset < limit:
+                        count = min(4 * 1024 * 1024, limit - offset)
+                        data = os.pread(handle, count, offset)
+                        require(len(data) == count, "Could not read this stick.")
+                        if verify:
+                            require(os.pread(out, count, base + offset) == data, "The copy did not match.")
+                        else:
+                            require(os.pwrite(out, data, base + offset) == count, "Could not finish the copy.")
+                        offset += count
+                        percent = (base + offset) * 49 // length + (50 if verify else 0)
+                        if last != percent:
+                            reply(percent=percent)
+                            last = percent
+                os.fsync(out)
+            check_fd(out, target["sequence"])
+            require(os.pwrite(out, mbr, 0) == 512, "Could not finish the boot record.")
+            os.fsync(out)
+            require(os.pread(out, 512, 0) == mbr, "The boot record did not match.")
+            fcntl.ioctl(out, 0x125f)  # BLKRRPART
+
+
 def reply(**values):
     print(json.dumps(values), flush=True)
 
@@ -186,17 +280,18 @@ def main():
     os.environ.clear()
     os.environ.update(PATH="/usr/sbin:/usr/bin:/sbin:/bin", LC_ALL="C")
     os.umask(0o077)
-    require(os.geteuid() == 0 and len(sys.argv) == 2, "Use the stick window with administrator approval.")
+    require(os.geteuid() == 0 and len(sys.argv) in (2, 3), "Use the stick window with administrator approval.")
     signal.alarm(30)
     action = sys.argv[1]
-    require(action in ("setup", "copy"), "Choose storage setup or a copy.")
-    p = plan(action)
+    require((action == "clone") == (len(sys.argv) == 3), "Choose a whole destination stick.")
+    target = sys.argv[2] if action == "clone" else None
+    p = plan(action, target)
     reply(plan=p)
     signal.alarm(300)
     answer = json.loads(sys.stdin.buffer.readline(4096))
     require(isinstance(answer, dict) and answer.get("name") == p["confirmation"], "The stick name did not match.")
     secret = answer.get("secret", "")
-    require(isinstance(secret, str) and (action == "copy" or
+    require(isinstance(secret, str) and (action != "setup" or
             12 <= len(secret) <= 256 and all(" " <= c <= "~" for c in secret)),
             "Use a passphrase of 12 to 256 characters.")
     signal.alarm(0)
@@ -204,9 +299,12 @@ def main():
     with os.fdopen(fd, "rb", buffering=0), open("/run/tigershell-storage.lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         check_fd(fd, p["sequence"])
-        require(plan(action) == p, "The stick changed. Review it again.")
+        require(plan(action, target) == p, "The stick changed. Review it again.")
         if action == "copy":
             copy(p)
+        elif action == "clone":
+            clone(p, fd)
+            reply(done=True)
         else:
             create(p, secret.encode(), fd)
             reply(done=True)

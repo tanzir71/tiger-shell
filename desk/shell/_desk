@@ -61,7 +61,12 @@ case $words[2] in
     elif [[ $words[3] != show ]]; then
       _files
     fi ;;
-  stick) _values 'action' setup ;;
+  stick)
+    if (( CURRENT == 3 )); then
+      _values 'action' setup copy
+    elif [[ $words[3] == copy ]]; then
+      _files -W /dev -g 'sd[a-z]'
+    fi ;;
   setup) _values 'option' '--undo' ;;
   type) _values 'option' '--terminal' ;;
   ui)

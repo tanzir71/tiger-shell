@@ -48,16 +48,24 @@
         <ol>
           <li>Choose the tiger in the bar, then <strong>Storage and copies</strong> and <strong>Set up saving</strong>. In Terminal, use <code>desk stick setup</code>.</li>
           <li>Approve the administrator prompt to see the plan. Check the maker, device name, total size and free space. If anything looks wrong, cancel.</li>
-          <li>Choose a long, unique passphrase. Use 12 to 256 characters you can enter on a US keyboard at startup. Enter it twice. Keep a copy somewhere safe away from the stick.</li>
-          <li>Type the exact stick name shown, including the part in brackets. Choose <strong>Create encrypted space</strong>. The desk makes a new partition, locks it with LUKS2 and prepares it for your files.</li>
+          <li>Choose a long, unique passphrase. Use 12 to 256 characters you can enter on a US keyboard at startup. Enter it twice and select <strong>Set up</strong>. Keep a copy somewhere safe away from the stick.</li>
+          <li>Type the exact stick name shown, including the part in brackets. Confirm with <strong>Set up</strong>. The desk makes a new partition, locks it with LUKS2 and prepares it for your files.</li>
         </ol>
         <aside class="note"><strong>There is no passphrase reset.</strong>A backup of the encrypted partition needs the same passphrase. If setup stops partway through, leave the partitions in place and check the stick before another attempt.</aside>
         <h2>Start saving</h2>
         <p>Restart into <strong>My desk</strong>. Enter your passphrase. Check the bar before you work. If it says <strong>Temporary</strong>, your changes will disappear when you shut down. Files you created before the restart stay in that earlier session.</p>
         <p>Open <strong>Storage and copies</strong> or run <code>desk stick</code> to see used space and your largest home folders. The total also includes system changes.</p>
+        <p><strong>Make room</strong> lists picture previews, files in your home Bin and recordings older than 30 days. Only previews start selected. Review the list before you clear anything. Clearing deletes the selected files permanently.</p>
+        <p>To change your passphrase while your saved space is open, choose <strong>Change passphrase</strong>. In Disks, select the encrypted partition, open the gear menu and choose <strong>Change Passphrase</strong>. Use characters you can type at startup. An earlier backup still uses its earlier passphrase.</p>
         <h2>Make a copy</h2>
-        <p>Save your files and restart into <strong>Leave no trace</strong> so the encrypted space stays closed. Connect a second drive and open it in the file manager. It needs room for the whole partition, including unused space, and a filesystem that can hold a file that large.</p>
-        <p>Choose <strong>Storage and copies</strong>, then <strong>Make a copy</strong>. Approve the check, read the size and choose a new file on the other drive. Wait for “Encrypted copy saved” before ejecting it. The file holds your encrypted space. You still need the original live image to start a computer.</p>
+        <p>Save your files and restart into <strong>Leave no trace</strong> so the encrypted space stays closed. Connect a second drive. Choose <strong>Storage and copies</strong>, then <strong>Make a copy</strong>.</p>
+        <h3>Save the locked space to a file</h3>
+        <p>Open the second drive in Files. It needs room for the whole encrypted partition, including unused space, and a filesystem that supports a file that large. Select <strong>Save a file</strong>, approve the check and choose a new name on that drive. Stop removes the unfinished file. Wait for the copy to finish before ejecting the drive.</p>
+        <h3>Make another stick that starts on its own</h3>
+        <aside class="note"><strong>This erases the second stick.</strong>Check the maker, size and device name carefully. Move anything you want to keep off the second stick first.</aside>
+        <p>Use a removable USB stick large enough for both the desktop and the locked space. Unmount its partitions in Files and leave it plugged in. Select it in the list. In Terminal the equivalent is <code>desk stick copy DEVICE</code>, where DEVICE is the whole second disk shown in the list.</p>
+        <p>Approve the check, read the names of both sticks and type the exact destination name including the part in brackets. Choose <strong>Erase and copy</strong>. Leave both sticks connected until the desk finishes checking the copy. The partition can fill a larger stick, but the files inside keep their original space limit.</p>
+        <p>Shut down, unplug the original and start with the copy alone. Choose <strong>My desk</strong> and use the same passphrase. Open a saved file to check the copy before you rely on it.</p>
         <h2>If setup stops</h2>
         <p>Setup accepts the original two-partition USB layout with at least 512 MiB left after the image. It refuses a different disk, an existing storage partition, or a stick with no usable space. It never moves or shrinks an existing partition. Use a larger stick if you need more room.</p>
       </article>

@@ -61,7 +61,7 @@ apt-get install --no-install-recommends python3-dbus-fast python3-yaml python3-t
     qml6-module-org-kde-bluezqt power-profiles-daemon \
     kde-spectacle tesseract-ocr tesseract-ocr-eng tesseract-ocr-ben xdg-utils xdg-user-dirs \
     tealdeer man-db iproute2 kdeconnect libglib2.0-bin sound-theme-freedesktop ieee-data avahi-daemon arp-scan \
-    cryptsetup-bin fdisk util-linux e2fsprogs udev udisks2 fcitx5 fcitx5-m17n m17n-db qt-style-kvantum
+    cryptsetup-bin fdisk util-linux e2fsprogs udev udisks2 gnome-disk-utility fcitx5 fcitx5-m17n m17n-db qt-style-kvantum
 
 install -d "$lib" "$share" "$units"
 /usr/bin/python3 -I fetch_tldr.py "$share/tldr"

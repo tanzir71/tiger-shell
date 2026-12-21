@@ -48,7 +48,10 @@ def _medium_space(device):
         end = max(int((p / "start").read_text()) + int((p / "size").read_text()) for p in parts)
         end = max(end, (shutil.disk_usage("/run/live/medium").total + 511) // 512)
         free = max(0, total // 2048 - (end + 2047) // 2048) * 1048576
+        storage = next((p for p in parts if (p / "partition").read_text().strip() == "3"), None)
+        locked = int((storage / "size").read_text()) * 512 if storage else 0
         return {"name": f"{name}, {format_size(total * 512)}", "total": total * 512, "free": free,
+                "disk": "/dev/" + disk.name, "required": end * 512, "locked": locked,
                 "freeLabel": format_size(free) + " free", "hasStorage": len(parts) > 2}
     except (OSError, ValueError):
         return {}
@@ -100,7 +103,7 @@ def state():
                 "mode": mode, "label": "Stick is out", "usage": "Put the stick back", "text": "Put the stick back"}
     label = mode + (" · Temporary" if mode == "My desk" and not saved else "")
     space = _space(usage)
-    if mode == "My desk" and not saved:
+    if live:
         space["medium"] = _medium_space(_medium)
     return {"live": live, "saved": saved, "encrypted": live and saved and _encrypted(mounts, upper),
             **space, "mode": mode, "label": label, "text": f"{label}. {space['usage']}."}

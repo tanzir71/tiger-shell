@@ -204,7 +204,7 @@ The less common moments, and the last look at all of them.
 | M12-08 Speaking | Built | SayDraft names your microphone, keeps spoken words out of clipboard history and lets you recover them if you switch windows. |
 | M12-09 Look and Loadouts | Built | Appearance now puts themes, wallpaper, text size and loadouts in one sheet with a preview before you apply a loadout. |
 | M12-10 Welcome | Built | Try a Bangla keyboard, see themes change and check where your files will stay in the five steps of Welcome. |
-| M12-11 The stick | Planned |  |
+| M12-11 The stick | Building now |  |
 | M12-12 Put a copy back | Planned |  |
 | M12-13 Practice sites | Planned |  |
 | M12-14 The start menu, starting and leaving | Planned |  |

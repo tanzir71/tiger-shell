@@ -30,7 +30,7 @@ QtObject {
     readonly property Phone phone: Phone {}
     readonly property var arrivals: phone.arrivals
     readonly property Watch watch: Watch {}
-    readonly property Stick stick: Stick {}
+    readonly property Stick stick: Stick { onSendFiles: host.phone.chooseFiles() }
     readonly property Leave leave: Leave {}
     // Questions with no window of ours in front (R27.2).
     readonly property Kit.QuestionWindow asking: Kit.QuestionWindow {}

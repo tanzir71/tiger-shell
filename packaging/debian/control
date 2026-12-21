@@ -39,7 +39,8 @@ Depends: ${misc:Depends}, tiger-shell-look (= ${binary:Version}),
  qml6-module-org-kde-bluezqt, power-profiles-daemon,
  wireplumber, pipewire-bin, brightnessctl, upower, kde-spectacle, wl-clipboard,
  tesseract-ocr, tesseract-ocr-eng, tesseract-ocr-ben, xdg-utils, xdg-user-dirs,
- libglib2.0-bin, appmenu-gtk3-module, iproute2, cryptsetup-bin, fdisk, util-linux, e2fsprogs, udev, udisks2
+ libglib2.0-bin, appmenu-gtk3-module, iproute2, cryptsetup-bin, fdisk, util-linux, e2fsprogs, udev, udisks2,
+ gnome-disk-utility
 Description: Tiger Shell service, windows, Plasma panels and local manual
  Provides the desk command, searchable controls, keyboard shortcuts,
  clipboard, launcher and the local help pages.

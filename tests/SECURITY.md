@@ -151,3 +151,18 @@ Touch nothing exceeded the 10% goal under software emulation. Memory clearing re
 Issue 36 still needs an expendable computer and real USB media. Check live-user administrator privileges,
 listeners with all services running, swap, probing and mount times, LVM and RAID, home and download permissions,
 and starting from a USB SSD that reports itself as fixed. Repeat the drive, phone and boot-time checks there.
+
+## 7. Copy a bootable stick (M12-11)
+
+Ran the storage helper inside a disposable Kali 7.2.15 QEMU guest with no network, physical disks or
+host USB devices. The test medium was a small GRUB hybrid ISO with the two-entry DOS partition
+layout and a test initramfs. The helper created a 572 MiB encrypted space on a 660 MiB removable
+USB disk. Mounted it, wrote a marker, unmounted and closed it before invoking clone.
+
+The helper refused the source itself, a partition, a 256 MiB disk, a non-removable disk,
+a mounted target and a wrong typed name. On the approved 738 MiB target, the first two entries
+were unchanged and partition 3 spanned sectors 180224 through 1511423. The second boot used
+only the copy, with no kernel or initrd passed to QEMU. SeaBIOS started GRUB, which loaded the
+guest from USB. The original passphrase opened the copied filesystem. Both the marker and
+`/persistence.conf` with `/ union` were intact. This checks BIOS boot and storage independently
+of the release image, UEFI firmware and physical flash hardware.

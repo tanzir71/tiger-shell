@@ -387,7 +387,7 @@ def test_admin_action_prompts():
     expected = {"practice": ("practice-session", "tiger-toolbox", {"dvwa", "juice-shop"}),
                 "watch": ("check-home-network", "tiger-watch", {None}),
                 "login": ("set-login-theme", "tiger-shell", {"monsoon", "jonaki", "padma", "neel"}),
-                "stick": ("stick-storage", "drive-removable-media-usb", {"setup", "copy"})}
+                "stick": ("stick-storage", "drive-removable-media-usb", {"setup", "copy", "clone"})}
     ids = set()
     for name, (program, icon, choices) in expected.items():
         prefix = "io.github.tanzir71.tigershell." + name

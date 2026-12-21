@@ -3,10 +3,12 @@ import getpass
 import json
 import os
 from pathlib import Path
+import re
 import stat
 import subprocess
 import sys
 import tempfile
+from time import time
 
 from . import paths
 from .controls import ControlError
@@ -41,22 +43,103 @@ def usage():
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=20)
     except (OSError, subprocess.TimeoutExpired):
         return {"folders": [], "text": "Could not finish counting home folders."}
-    folders = []
+    counts = {}
     for record in result.stdout.split(b"\0"):
         if record:
             count, path = record.split(b"\t", 1)
             folder = Path(path.decode(errors="replace"))
             if folder.parent == Path.home() and int(count):
                 name = "".join(c for c in folder.name if c.isprintable())
-                folders.append({"name": name, "bytes": int(count)})
-    folders = sorted(folders, key=lambda row: row["bytes"], reverse=True)[:6]
+                label = "App files" if name.startswith(".") else name
+                counts[label] = counts.get(label, 0) + int(count)
+    for parent in ("Videos", "Pictures"):
+        folder = Path.home() / parent / "Captures"
+        if parent not in counts or folder.is_symlink() or not folder.is_dir():
+            continue
+        try:
+            count = min(counts[parent], sum(entry.stat().st_blocks * 512 for entry in folder.iterdir()
+                                             if not entry.is_symlink() and entry.is_file()))
+        except OSError:
+            continue
+        if count:
+            counts[parent] -= count
+            counts["Captures"] = counts.get("Captures", 0) + count
+    folders = [{"name": name, "bytes": count, "size": format_size(count)}
+               for name, count in sorted(counts.items(), key=lambda row: -row[1])[:6] if count >= 100_000]
     lines = [f"{row['name']}: {format_size(row['bytes'])}" for row in folders]
     if result.returncode:
         lines.append("Some folders could not be counted.")
     return {"folders": folders, "text": "\n".join(lines) or "No home folders to count yet."}
 
 
+def _file_id(path):
+    info = path.lstat()
+    if stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid() and info.st_nlink == 1:
+        return info.st_dev, info.st_ino, info.st_ctime_ns, info.st_blocks * 512
+
+
+def room():
+    """Review regular files only. Never select a recording or anything in the bin by default."""
+    from .areas.capture import folder
+    home = Path.home().resolve()
+    cache = home / ".cache/thumbnails"
+    trash = paths.STATE.parent / "Trash"
+    files, rows = {}, []
+    for key, label, directories, suffix in (
+            ("cache", "Picture previews", [cache / size for size in ("normal", "large", "x-large", "xx-large")], ".png"),
+            ("bin", "Files in the Bin", [trash / "files"], ""),
+            ("video", "Recordings older than 30 days", [folder(True)], ".webm")):
+        selected = {}
+        for directory in directories:
+            try:
+                if not directory.is_relative_to(home) or directory.resolve() != directory:
+                    continue
+                for entry in directory.iterdir():
+                    if suffix and entry.suffix.lower() != suffix:
+                        continue
+                    identity = _file_id(entry)
+                    if not identity or identity[0] != home.stat().st_dev:
+                        continue
+                    if key == "video" and entry.stat().st_mtime >= time() - 30 * 86400:
+                        continue
+                    if key == "bin":
+                        meta = trash / "info" / (entry.name + ".trashinfo")
+                        if meta.resolve() != meta or not (record := _file_id(meta)):
+                            continue
+                        selected[meta] = record
+                    selected[entry] = identity
+            except (OSError, RuntimeError):
+                continue
+        files[key] = selected
+        size = sum(row[-1] for row in selected.values())
+        rows.append({"id": key, "name": label, "bytes": size, "size": format_size(size)})
+    return rows, files
+
+
+def clear_room(files, keys):
+    selected = {path: stamp for key in keys for path, stamp in files[key].items()}
+    if not selected:
+        raise ControlError("Choose files to clear.")
+    for path, stamp in selected.items():
+        if path.resolve() != path or _file_id(path) != stamp:
+            raise ControlError("The files changed. Review them again.")
+    for path, stamp in selected.items():
+        folder = os.open(path.parent, os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            item = os.stat(path.name, dir_fd=folder, follow_symlinks=False)
+            if (item.st_dev, item.st_ino, item.st_ctime_ns) != stamp[:3]:
+                raise ControlError("A file changed. Check the remaining files.")
+            os.unlink(path.name, dir_fd=folder)
+        finally:
+            os.close(folder)
+    return "Cleared the selected files."
+
+
 def describe(p):
+    if p["action"] == "clone":
+        return (f"Erase everything on {p['confirmation']} ({format_size(p['target']['total'])}).\n"
+                f"Copy the desktop and {format_size(p['size'])} of locked space from {p['name']} ({p['disk']}).\n"
+                "The copy uses the same passphrase and keeps the same filesystem size.")
     verb = "Add encrypted storage" if p["action"] == "setup" else "Copy the locked partition"
     space = "free after the image" if p["action"] == "setup" else "to copy"
     return (f"{verb} on {p['confirmation']}.\n"
@@ -72,15 +155,44 @@ def check_secret(secret, repeat):
         raise ControlError("The passphrases do not match.")
 
 
+def targets():
+    """List USB disks for review only. The privileged helper checks the actual selection."""
+    result = subprocess.run(["lsblk", "--json", "-b", "-o", "PATH,MODEL,VENDOR,RM,RO,SIZE,TRAN,TYPE,MOUNTPOINTS"],
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=8)
+    if result.returncode:
+        raise ControlError("Could not list USB sticks.")
+
+    def busy(node):
+        return any(node.get("mountpoints") or []) or any(busy(child) or child["type"] != "part"
+                                                         for child in node.get("children", []))
+
+    rows = []
+    for device in json.loads(result.stdout)["blockdevices"]:
+        path = device["path"]
+        if device["tran"] != "usb" or device["type"] != "disk" or not re.fullmatch(r"/dev/sd[a-z]+", path):
+            continue
+        name = " ".join((device["vendor"] or "", device["model"] or "")).strip() or "USB stick"
+        size = int(device["size"])
+        blocked = ("Choose a removable stick" if not device["rm"] else "Read-only" if device["ro"]
+                   else "Unmount the drive first" if busy(device) else "")
+        rows.append(dict(path=path, name=f"{name}, {format_size(size)}", size=size, reason=blocked))
+    return rows
+
+
 class Storage:
-    def __init__(self, action):
-        if action not in ("setup", "copy"):
+    def __init__(self, action, target=None):
+        if action not in ("setup", "copy", "clone"):
             raise ControlError("Choose storage setup or a copy.")
-        self.process = subprocess.Popen(["/usr/bin/pkexec", "--disable-internal-agent", HELPER, action],
+        command = ["/usr/bin/pkexec", "--disable-internal-agent", HELPER, action]
+        if action == "clone":
+            if not isinstance(target, str) or not re.fullmatch(r"/dev/sd[a-z]+", target):
+                raise ControlError("Choose a whole removable USB stick.")
+            command.append(target)
+        self.process = subprocess.Popen(command,
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         try:
             self.plan = self.receive()["plan"]
-            if self.plan["action"] != action:
+            if self.plan["action"] != action or action == "clone" and self.plan["target"]["disk"] != target:
                 raise ControlError("The stick returned a different operation.", 1)
         except BaseException:
             self.close()
@@ -107,16 +219,39 @@ class Storage:
         self.process.stdout.close()
         self.process.wait()
 
-    def setup(self, name, secret, repeat):
+    def setup(self, name, secret, repeat, step=lambda value: None):
         check_secret(secret, repeat)
         if self.plan["action"] != "setup" or name != self.plan["confirmation"]:
             raise ControlError("Type the stick name as shown.")
         self.send(json.dumps({"name": name, "secret": secret}))
-        if not self.receive().get("done") or self.process.wait():
+        data = self.receive()
+        while "step" in data:
+            step(data["step"])
+            data = self.receive()
+        if not data.get("done") or self.process.wait():
             raise ControlError("Setup stopped. Check the partition before trying again.", 1)
         return FINISHED
 
     def copy(self, target, progress):
+        return self._tracked(lambda report: self._copy(target, report), progress)
+
+    def clone(self, name, progress):
+        if self.plan["action"] != "clone" or name != self.plan["confirmation"]:
+            raise ControlError("Type the other stick’s name as shown.")
+
+        def write(report):
+            self.send(json.dumps({"name": name}))
+            data = self.receive()
+            while "percent" in data:
+                report(data["percent"])
+                data = self.receive()
+            if not data.get("done") or self.process.wait():
+                raise ControlError("Copy stopped. Check the other stick.", 1)
+            return "The second stick is ready. Start it with the original unplugged."
+
+        return self._tracked(write, progress)
+
+    def _tracked(self, write, progress):
         # Both terminal and window run outside the service. Keep the lock through
         # the last fsync, without writing any file name or personal data to it.
         import fcntl
@@ -127,7 +262,7 @@ class Storage:
                 os.pwrite(flag.fileno(), f"{percent:03d}".encode(), 0)
                 progress(percent)
 
-            return self._copy(target, report)
+            return write(report)
 
     def _copy(self, target, progress):
         # Open the destination as the signed-in user. The helper never sees its name.
@@ -186,12 +321,20 @@ class Storage:
         return f"Encrypted copy saved to {path}."
 
 
-def terminal():
+def terminal(action="setup", target=None):
     if not sys.stdin.isatty() or not sys.stderr.isatty():
         raise ControlError("Review the stick in a terminal or open the stick window.", 3)
-    session = Storage("setup")
+    session = Storage(action, target)
     try:
         print(describe(session.plan), file=sys.stderr)
+        if action == "clone":
+            print(f"Type {session.plan['confirmation']} to erase it: ", end="", file=sys.stderr, flush=True)
+            name = sys.stdin.readline().rstrip("\n")
+            if not name:
+                return {"ok": True, "message": "Cancelled. Nothing changed."}
+            message = session.clone(name, lambda n: print(f"\rCopy and check: {n}%", end="", file=sys.stderr))
+            print(file=sys.stderr)
+            return {"ok": True, "message": message}
         print("Use 12 to 256 characters you can type on a US keyboard at startup.", file=sys.stderr)
         secret = getpass.getpass("New passphrase: ")
         repeat = getpass.getpass("Repeat passphrase: ")

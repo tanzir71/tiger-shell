@@ -140,3 +140,90 @@ def test_open_backup_refused(helper, disk):
     (holders / "open").touch()
     with pytest.raises(helper.Refused, match="open"):
         helper.plan("copy")
+
+
+def test_clone_cli_keeps_the_disk_out_of_the_desk_bus():
+    from tigershell.cli import parse
+    request = parse(["stick", "copy", "/dev/sdz"])
+    assert request.method == "Storage" and request.args == ("clone", "/dev/sdz")
+
+
+@pytest.mark.parametrize("target", [None, "/dev/sda1", "/dev/mapper/base", "/tmp/disk", "/dev/sda/../sdb"])
+def test_clone_accepts_no_file_or_partition(monkeypatch, helper, target):
+    start = Mock()
+    monkeypatch.setattr(stick.subprocess, "Popen", start)
+    with pytest.raises(ControlError):
+        stick.Storage("clone", target)
+    start.assert_not_called()
+    with pytest.raises(helper.Refused, match="whole"):
+        helper.destination(target, None, 500)
+
+
+def test_clone_checks_the_name_before_sending(monkeypatch, tmp_path):
+    proc = Mock()
+    plan = {"action": "clone", "target": {"disk": "/dev/sdb"}, "confirmation": "Test USB (sdb)"}
+    proc.stdout.readline.side_effect = [json.dumps({"plan": plan}).encode(), b'{"percent":48}', b'{"done":true}']
+    proc.wait.return_value = 0
+    start = Mock(return_value=proc)
+    monkeypatch.setattr(stick.subprocess, "Popen", start)
+    monkeypatch.setattr(stick.paths, "runtime", lambda: tmp_path)
+    client = stick.Storage("clone", "/dev/sdb")
+    assert start.call_args.args[0][-2:] == ["clone", "/dev/sdb"]
+    progress = []
+    with pytest.raises(ControlError):
+        client.clone("Test USB (sda)", progress.append)
+    proc.stdin.write.assert_not_called()
+    assert "ready" in client.clone("Test USB (sdb)", progress.append)
+    assert progress == [48]
+    assert json.loads(proc.stdin.write.call_args.args[0]) == {"name": "Test USB (sdb)"}
+    client.close()
+
+
+def test_clone_keeps_code_and_first_two_entries_changes_only_size(helper):
+    sector = bytearray(512)
+    sector[:478] = bytes(i % 256 for i in range(478))
+    sector[482] = 0x83
+    sector[486:494] = (16384).to_bytes(4, "little") + (8192).to_bytes(4, "little")
+    sector[510:] = b"\x55\xaa"
+    changed = helper.clone_boot_sector(sector, 16384, 8192, 32768)
+    assert changed[:490] == sector[:490] and changed[494:] == sector[494:]
+    assert int.from_bytes(changed[490:494], "little") == 16384
+    for start, size, end in ((16384, 8192, 24000), (16384, 8191, 32768), (16383, 8192, 32768)):
+        with pytest.raises(helper.Refused):
+            helper.clone_boot_sector(sector, start, size, end)
+    sector[494] = 1
+    with pytest.raises(helper.Refused):
+        helper.clone_boot_sector(sector, 16384, 8192, 32768)
+
+
+def test_room_only_clears_reviewed_files_of_selected_kind(tmp_path, monkeypatch):
+    from tigershell.areas import capture
+    monkeypatch.setattr(stick.Path, "home", lambda: tmp_path)
+    monkeypatch.setattr(capture, "folder", lambda video: tmp_path / "Recordings")
+    monkeypatch.setattr(stick.paths, "STATE", tmp_path / "tigershell")
+    cache = tmp_path / ".cache/thumbnails/normal"
+    cache.mkdir(parents=True)
+    old = cache / "preview.png"
+    old.write_bytes(b"preview")
+    personal = tmp_path / "photo.png"
+    personal.write_bytes(b"keep")
+    (cache / "link.png").symlink_to(personal)
+    _, files = stick.room()
+    assert set(files["cache"]) == {old}
+    old.write_bytes(b"changed")
+    with pytest.raises(ControlError, match="changed"):
+        stick.clear_room(files, ["cache"])
+    _, files = stick.room()
+    new = cache / "new.png"
+    new.write_bytes(b"another")
+    stick.clear_room(files, ["cache"])
+    assert not old.exists() and new.exists() and personal.read_bytes() == b"keep"
+
+
+def test_usage_combines_hidden_folders_and_ignores_empty_rows(tmp_path, monkeypatch):
+    monkeypatch.setattr(stick.Path, "home", lambda: tmp_path)
+    output = b"".join(f"{n}\t{tmp_path / name}\0".encode() for n, name in
+                      [(200_000, ".cache"), (200_000, ".other"), (500_000, "Downloads"), (4096, "Empty")])
+    monkeypatch.setattr(stick.subprocess, "run", Mock(return_value=Mock(stdout=output, returncode=0)))
+    result = stick.usage()
+    assert [(r["name"], r["bytes"]) for r in result["folders"]] == [("Downloads", 500_000), ("App files", 400_000)]

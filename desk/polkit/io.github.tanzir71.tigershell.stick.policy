@@ -26,4 +26,16 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/tigershell/stick-storage</annotate>
     <annotate key="org.freedesktop.policykit.exec.argv1">copy</annotate>
   </action>
+  <action id="io.github.tanzir71.tigershell.stick.clone">
+    <description>Erase another stick and copy this one</description>
+    <message>Erase another stick and copy this one. Replaces everything on the other stick with the desktop and the locked space.</message>
+    <icon_name>drive-removable-media-usb</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/tigershell/stick-storage</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">clone</annotate>
+  </action>
 </policyconfig>

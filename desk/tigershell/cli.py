@@ -33,6 +33,7 @@ HELP = """desk — control Tiger Shell from the terminal
   loadout show                 Read your setup
   loadout save|check|use FILE   Save, review or apply a setup
   stick [setup]                Check space or set up saving
+  stick copy DEVICE            Erase another USB stick and make a bootable copy
   setup [--undo]               Use Tiger Shell or return to stock Kali
   app NAME                     Open a pinned Tiger Shell app
   ui toggle WINDOW             Open or close a panel
@@ -99,6 +100,8 @@ def parse(words: list[str]) -> Request:
             return act("loadout", args[0], 6, file=str(Path(args[1]).expanduser().absolute()))
     if cmd == "stick" and args == ["setup"]:
         return act("stick", "setup", 8)
+    if cmd == "stick" and count == 2 and args[0] == "copy":
+        return Request("Storage", ("clone", args[1]), 12)
     if cmd == "setup" and (not args or args == ["--undo"]):
         return act("setup", "undo" if args else "apply", 3)
     if cmd == "ui" and count == 2 and args[0] == "toggle":
@@ -218,6 +221,9 @@ def describe(request: Request, data) -> str:
 
 
 async def _confirmed(request):
+    if request.method == "Storage":
+        from .stick import terminal
+        return terminal(*request.args)
     if request.method == "Act" and request.args[:2] == ("stick", "setup"):
         from .stick import terminal
         return terminal()
