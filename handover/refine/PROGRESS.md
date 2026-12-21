@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**480 of 569 finished.** 64 to do, 25 built, not checked, 421 checked, 59 left out.
+**481 of 569 finished.** 64 to do, 24 built, not checked, 421 checked, 60 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-08 Speaking | 13 of 13 | - | - |
 | M12-09 Look and Loadouts | 13 of 13 | - | - |
 | M12-10 Welcome | 10 of 10 | - | - |
-| M12-11 The stick | 9 of 13 | R16.10-12, F45 | - |
+| M12-11 The stick | 10 of 13 | R16.11-12, F45 | - |
 | M12-12 Put a copy back | 0 of 1 | - | F46 |
 | M12-13 Practice sites | 0 of 6 | - | R16.13-17, F47 |
 | M12-14 The start menu, starting and leaving | 0 of 9 | - | R4.9, R17.1-5, R17.16-18 |
@@ -99,6 +99,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R13.11 No room**: The full-storage notice and both actions match. Without a verified media duration a partial WebM gets Check the partial recording in Captures. The desk does not promise four usable minutes.
 - **R13.15 From the phone**: Compared at 574,772. The simulated phone label, waveform and three colours agree, but KDE Connect sends finished Opus only. A live phone waveform and timer need a streaming protocol.
 - **R16.2 Nearly full**: Compared amber meter and cleanup rows. The desk clears reviewed user previews instead of administrator package files. The Bin and old recordings stay unticked. Back returns to usage.
+- **R16.10 It did not work**: Compared unchanged result, warning, two actions and guidance. The helper enforces the contracted minimum of 512 MiB rather than the illustrated 4 GB, so the explanation differs.
 - **R18.10 The list**: Compared 6/7. Plain headers, filled row and no Remote or Recent at a fresh login. Solid exposes the container root with no display name. No physical labeled volumes here, and Dolphin keeps its native header type size.
 - **R18.11 As pictures**: Compared 6/7. All selected files share the fill. Dolphin shows a generic icon in this image despite enabled previews and does not publish the combined size in its title. Full paths remain for X-ray.
 - **R18.13 Tabs, a selection and the scrollbar**: Compared 4/7. A real background completion added a dot and returning cleared it. Another scroll shot measured 6 px. Konsole preserves command colours but computes its own grey selection fill instead of exact accent.soft.

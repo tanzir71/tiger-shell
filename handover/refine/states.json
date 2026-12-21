@@ -8407,10 +8407,10 @@
    "title": "It did not work",
    "sheet": "The stick and practice sites: Setting up saving",
    "note": "Says whether anything changed. Here: nothing.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Compared unchanged result, warning, two actions and guidance. The helper enforces the contracted minimum of 512 MiB rather than the illustrated 4 GB, so the explanation differs.",
    "by": "codex",
-   "at": "2026-12-21T02:08Z",
+   "at": "2026-12-21T02:10Z",
    "compared": "2026-12-21T02:10Z",
    "points": [
     2,
