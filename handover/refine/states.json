@@ -15632,10 +15632,10 @@
    "have": "Any program can answer",
    "where": "desk/tigershell/service.py Notice",
    "prove": "a second client is refused",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "On a private session bus a second subscriber saw no Notice and could not answer it or call the area callback. Current UI and Plasma owners succeeded once each. Repeats and former owners were refused. The Qt window host received one redacted notice. 384 tests passed.",
    "by": "codex",
-   "at": "2026-12-21T03:18Z"
+   "at": "2026-12-21T03:19Z"
   },
   {
    "id": "F49",

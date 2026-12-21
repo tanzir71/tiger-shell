@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**510 of 569 finished.** 37 to do, 22 built, not checked, 446 checked, 64 left out.
+**511 of 569 finished.** 37 to do, 21 built, not checked, 447 checked, 64 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-13 Practice sites | 6 of 6 | - | - |
 | M12-14 The start menu, starting and leaving | 9 of 9 | - | - |
 | M12-15 Signing in and the lock screen | 10 of 10 | - | - |
-| M12-16 The service and its notices | 0 of 1 | F48 | - |
+| M12-16 The service and its notices | 1 of 1 | - | - |
 | M12-17 The website says what waits | 0 of 3 | - | F49, F50, F51 |
 | M12-18 Small screens, and the last look | 0 of 1 | - | R20.1 |
 | M12-19 The Shelf | 0 of 1 | - | F52 |
@@ -127,6 +127,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **F48 Only our window answers our notices** (2026-12-21, codex): On a private session bus a second subscriber saw no Notice and could not answer it or call the area callback. Current UI and Plasma owners succeeded once each. Repeats and former owners were refused. The Qt window host received one redacted notice. 384 tests passed.
 - **R17.6 Signing in** (2026-12-21, codex): SDDM test mode shows one account, field, keyboard and simulated power capability in the pictured places. Time, date and account vary. Test callback selected the absolute plasma.desktop Wayland path with X11 also present.
 - **R17.7 Locked, after a key or a move** (2026-12-21, codex): Space woke the native test locker. Same clock, account row, field and keyboard. Account and time are live. Wallpaper sampling and text edges differ slightly.
 - **R17.8 Locked, at rest** (2026-12-21, codex): Only the clock and date appear first. Press any key appeared after three seconds. Same hint and spacing, with the guest time and date.
@@ -166,4 +167,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R15.4 Save your work: already on** (2026-12-21, codex): Locked badge, amount used and short meter agree for the open encrypted fixture. Native frame, text edges and the brief's foot dots differ.
 - **R15.5 Connect your phone** (2026-12-21, codex): Three rows with mouse, folder and bell plus Bluetooth and Wi-Fi note match. Pair a phone opened the pairing window. KWin border and required dots differ.
 - **R15.6 Try the launcher** (2026-12-21, codex): Key caps, example, cursor, Finish and Try it match. Opened the launcher with the entire question and no command run. Foot dots as specified, frame shadow varies.
-- **R15.7 Started in Leave no trace** (2026-12-21, codex): Same private-session explanation and restart card, no setup action. Text edges and KWin surround vary, dots at the foot per brief.
