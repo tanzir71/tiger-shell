@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**617 of 640 finished.** 11 to do, 12 built, not checked, 518 checked, 99 left out.
+**618 of 640 finished.** 11 to do, 11 built, not checked, 519 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-17 The website says what waits | 3 of 3 | - | - |
 | M12-18 Small screens, and the last look | 1 of 1 | - | - |
 | M12-19 The Shelf | 1 of 1 | - | - |
-| M12-20 Phone switches | 6 of 18 | R29.7-14, F54, F55, F56, F57 | - |
+| M12-20 Phone switches | 7 of 18 | R29.8-14, F54, F55, F56, F57 | - |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
@@ -174,6 +174,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R29.4 Control centre, on** (2026-12-21, codex): Compared the new switch and battery row in the expanded Plasma control centre. The regular brightness and volume controls keep the kit icons.
 - **R29.5 Control centre, off** (2026-12-21, codex): Checked the shorter panel with Off, no paired name in Bluetooth and the usual stick and power actions.
 - **R29.6 The dock, with the link on** (2026-12-21, codex): Checked Send, Open Arrivals, Ring and Turn off in the running dock. Plasma supplies its native unpin and panel settings.
+- **R29.7 The dock, with the link off** (2026-12-21, codex): Checked Turn the link on and Open Arrivals in the actual dock with no Send or Ring. Plasma adds its standard management actions.
 - **X6.1 Run here** (2026-12-21, codex): Compared the command, three facts and three buttons at 644 by 208. The subtitle explains the addresses that ss reports because a local listening socket alone cannot establish reachability. The sampled accent crosses the button text.
 - **X6.2 Running** (2026-12-21, codex): Matched the two incoming lines, elapsed time, thin bar and Stop. The defensive version reads saved Watch addresses and observation times. The bar shows elapsed time against the 30 second limit.
 - **X6.3 What it found** (2026-12-21, codex): Compared the one-line summary, three program rows, timing and result buttons. The last column reports local or network binding without promising a firewall allows traffic. The small colour difference is at the text edge.
@@ -207,4 +208,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F70 Check sharing** (2026-12-21, codex): Exercised Capture, a phone-requested screenshot, and a recording receiver for the final KDE Connect call. Open, Save and Cancel sent nothing. Send delivered the selected copy to the requested phone. Changed pictures, pairing and revoked permission were refused. Verified the notice and Keep in notes.
 - **X3.1 Super N after a command** (2026-12-21, codex): The real KWin shortcut shows the check, daily sheet message and Undo in the island. Konsole draws its own title and prompt. The sample prints a local file of fictional devices with no live scan.
 - **X3.2 Nothing to keep yet** (2026-12-21, codex): The empty prompt gives the same short instruction with an info icon. The title and cursor are the installed Konsole profile.
-- **X3.4 A long result** (2026-12-21, codex): Same terminal block, first 20 summary, working full result link, time and status. Sample output comes from a local review log. KWin rounds the edges.

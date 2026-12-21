@@ -15152,10 +15152,10 @@
    "title": "The dock, with the link off",
    "sheet": "Phone switches: Where else it is switched",
    "note": "What cannot work is left out.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Checked Turn the link on and Open Arrivals in the actual dock with no Send or Ring. Plasma adds its standard management actions.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
+   "at": "2026-12-21T12:29Z",
    "compared": "2026-12-21T12:28Z",
    "points": [
     1,
