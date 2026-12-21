@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T03:19Z",
+ "updated": "2026-12-21T03:23Z",
  "milestones": [
   {
    "id": "M0",
@@ -1561,10 +1561,10 @@
      "summary": "Later ideas are marked as later, everywhere.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "See which features are still ideas, how Toolbox counts its tools and when the phone app can be installed",
      "started": "2026-12-21T03:19Z",
-     "finished": "",
+     "finished": "2026-12-21T03:23Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T03:23Z",
+   "id": "M12-17",
+   "state": "done",
+   "text": "See which features are still ideas, how Toolbox counts its tools and when the phone app can be installed",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T03:19Z",
    "id": "M12-16",
@@ -2228,13 +2235,6 @@
    "id": "M2-02",
    "state": "tested",
    "text": "Every control dispatched with undo; Wi-Fi-free switches toggled and restored in Plasma 6.7.4",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T18:27Z",
-   "id": "M2-01",
-   "state": "tested",
-   "text": "Installed and removed on a systemd Kali guest; system files gone after uninstall",
    "by": "codex"
   }
  ]
