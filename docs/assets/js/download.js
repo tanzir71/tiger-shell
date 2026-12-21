@@ -42,7 +42,9 @@ function desk(release) {
     const check = document.createElement("p");
     check.append("Compare the SHA-256 of the complete ISO with the fingerprint above. Stop if they differ. Never write individual parts to the stick. ",
       link("How to check a download", "../manual/security/#check-a-download"));
-    $("#check-image").replaceChildren(heading, join, check);
+    const boot = document.createElement("p");
+    boot.textContent = "This preview has limited Secure Boot support. Some PCs may refuse to start it.";
+    $("#check-image").replaceChildren(heading, join, check, boot);
   } else {
     $("#check-image pre").hidden = false;
     $("#actions").replaceChildren(link("Download the image", release.url, "button main"),

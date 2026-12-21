@@ -59,7 +59,9 @@ def contents(image, manifest, revision, digest, parts):
 
 This preview is **unsigned**. Checksums detect damaged downloads. They cannot authenticate the publisher.
 Testing on physical computers and phones is still pending.
+UEFI Secure Boot support is limited. The build includes a signed shim, but the Kali snapshot did not supply signed GRUB.
 
+See the [Tiger Shell download page](https://tanzir71.github.io/tiger-shell/download/) for the full ISO and USB instructions.
 The GitHub backup contains **{len(parts)} numbered parts** of one ISO ({image.stat().st_size:,} bytes).
 Allow twice that amount of free space. Use a filesystem that supports large files.
 
