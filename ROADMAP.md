@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 114 of 125 built
+## The desk: 115 of 125 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -215,7 +215,7 @@ The less common moments, and the last look at all of them.
 | M12-19 The Shelf | Built | Drop files on the island and drag them out in another workspace |
 | M12-20 Phone switches | Built | Turn the phone link on or off, choose when it starts and keep local Arrivals available. |
 
-### M13 Optional (5 of 7)
+### M13 Optional (6 of 7)
 
 Offline investigations, local alarms, notes and screenshot privacy.
 
@@ -226,7 +226,7 @@ Offline investigations, local alarms, notes and screenshot privacy.
 | M13-03 Keep it in notes | Built | Keep a terminal result, selected words, a picture or dictation in the notes for your workspace. |
 | M13-04 Cover before you share | Built | Review pictures before sending them to your phone and save a covered copy with private details removed. |
 | M13-05 Run here and review the result | Built | Run read-only recipes in Toolbox, watch results arrive and keep a copy in Notes. |
-| M13-06 A folder both can open | Building now |  |
+| M13-06 A folder both can open | Built | Share a folder in Home with selected phones and let large copies wait for Wi-Fi. |
 | M13-07 A slow look at the desk | Planned |  |
 
 ### Later, the desk
