@@ -11591,10 +11591,10 @@
    "title": "One job, with everything in it",
    "sheet": "Toolbox, the rest: Pages",
    "note": "82 tools are never one long list. 4 parts by level, and only the first is open. The chips use only facts that tools.json has: installed, a first line, no sudo in it.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The grouped job list and filters appeared. Counts, starter and detail content differ from the reference. The pictured discovery example remains outside this change.",
    "by": "codex",
-   "at": "2026-12-20T15:32Z",
+   "at": "2026-12-21T03:40Z",
    "compared": "2026-12-20T15:34Z",
    "points": [
     9,
