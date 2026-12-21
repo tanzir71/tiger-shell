@@ -23,7 +23,21 @@ Preparation keeps the original ISO and its three build records in `image/output/
 
 Publishing creates a draft for the source commit. A retry resumes the matching draft and leaves existing assets untouched. An unexpected asset, digest, tag or build revision stops publication. Once GitHub reports matching sizes and SHA-256 digests for the complete set, the draft becomes a public unsigned prerelease. The website listing changes locally only after anonymous downloads verify. Review the listing and commit it separately. No ISO or numbered part belongs in Git.
 
-If a public download fails, run `python -I image/github_backup.py verify` to repeat verification. When you have chosen a permanent public host, upload the unchanged ISO there. Add `--mirror https://HOST/PATH/IMAGE.iso` to the verification command. The new address must return the complete ISO over HTTPS. The GitHub backup remains available.
+If a public download fails, run `python -I image/github_backup.py verify` to repeat verification. The verifier retries interrupted transfers from the last byte it hashed. It checks the entire file again if the server ignores the range request.
+
+### Upload the full ISO to Hugging Face
+
+Use the Hugging Face CLI with write access to the release account. Check the account with `hf auth whoami`. Keep credentials in the CLI. Create the public storage bucket once with `hf buckets create tanziro/tiger-shell`. Check `hf buckets list tanziro/tiger-shell --recursive` before each release. Use a fresh version directory and keep all previous versions intact.
+
+For the 0.1.0 preview, run these commands from the repository root after preparing the parts.
+
+```
+hf buckets cp image/output/tiger-shell-0.1.0-amd64.iso hf://buckets/tanziro/tiger-shell/0.1.0/tiger-shell-0.1.0-amd64.iso
+hf buckets cp image/output/github-0.1.0/SHA256SUMS hf://buckets/tanziro/tiger-shell/0.1.0/SHA256SUMS
+python -I image/github_backup.py verify --mirror https://huggingface.co/buckets/tanziro/tiger-shell/resolve/0.1.0/tiger-shell-0.1.0-amd64.iso
+```
+
+If GitHub still needs publishing, use `publish` in place of `verify` on the last line. The public link must serve the original bytes without a login. Use the stable bucket address, since the temporary CDN address expires. Once both downloads verify, review the listing before committing it. The website offers the full ISO first and keeps GitHub as the backup.
 
 ## Release a signed build with a web seed
 

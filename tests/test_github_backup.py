@@ -1,6 +1,7 @@
 """Exercise the unsigned path with small local files. No requests or uploads."""
 import hashlib
 import importlib.util
+from io import BytesIO
 import json
 import re
 from pathlib import Path
@@ -118,14 +119,55 @@ def test_draft_and_public_verification(files, monkeypatch):
     backup.publish(REV, assets)
     assert calls == ["upload", "edit"]
     monkeypatch.setattr(rel, "SITE", folder.parent)
-    monkeypatch.setattr(rel, "verify_public", lambda *args: None)
+    downloads = []
+    monkeypatch.setattr(rel, "verify_public", lambda *args: downloads.append(args))
     backup.verify_public(REV, digest, assets, "")
     listing = folder.parent / "release.json"
     data = json.loads(listing.read_text())
     assert data["signed"] is False and data["backup"] == public and data["parts"] == 3
     assert not data["url"] and not data["signature"]
+    mirror = f"https://huggingface.co/buckets/example/test/resolve/0.1.0/{rel.ISO.name}"
+    backup.verify_public(REV, digest, assets, mirror)
+    assert downloads[-1] == (mirror, rel.ISO.stat().st_size, digest)
+    assert json.loads(listing.read_bytes())["url"] == mirror
+    backup.verify_public(REV, digest, assets, "")
+    assert downloads[-1][0] == mirror
     before = listing.read_bytes()
+    with pytest.raises(SystemExit, match="permanent"):
+        backup.verify_public(REV, digest, assets, mirror + "?temporary=1")
+    assert listing.read_bytes() == before
     first["digest"] = "sha256:" + "0" * 64
     with pytest.raises(SystemExit, match="remote asset"):
         backup.verify_public(REV, digest, assets, "")
     assert listing.read_bytes() == before
+
+
+@pytest.mark.parametrize("second", ["partial", "restart", "wrong range", "corrupt"])
+def test_interrupted_public_download(monkeypatch, second):
+    url = "https://example.org/iso"
+    expected = hashlib.sha256(b"abcdef").hexdigest()
+    requests = []
+
+    def fetch(request, timeout):
+        assert request.full_url == url
+        requests.append(request.get_header("Range"))
+        if len(requests) == 1:
+            data, status = b"ab", 200
+        elif second == "restart":
+            data, status = b"abcdef", 200
+        else:
+            data, status = (b"cdef" if second != "corrupt" else b"cdeX"), 206
+        response = BytesIO(data)
+        response.url = "https://cdn.example.org/file"
+        response.status = status
+        response.headers = {"Content-Range": "bytes 1-5/6" if second == "wrong range" else "bytes 2-5/6"}
+        return response
+
+    monkeypatch.setattr(rel, "urlopen", fetch)
+    monkeypatch.setattr(rel.time, "sleep", lambda _: None)
+    if second in ("wrong range", "corrupt"):
+        with pytest.raises(SystemExit, match="Unexpected byte range|Public bytes differ"):
+            rel.verify_public(url, 6, expected)
+    else:
+        rel.verify_public(url, 6, expected)
+    assert requests == [None, "bytes=2-"]

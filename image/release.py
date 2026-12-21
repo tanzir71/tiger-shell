@@ -1,5 +1,6 @@
 """Assemble and publish one version. No credentials, private key or image enter the site."""
 import hashlib
+from http.client import IncompleteRead
 import json
 import os
 from pathlib import Path
@@ -7,6 +8,7 @@ import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory, NamedTemporaryFile
+import time
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -128,14 +130,34 @@ def publish(revision, url, size, digest):
 
 
 def verify_public(url, size, digest):
-    # Use anonymous GETs, following GitHub's redirects. Verify the bytes, including the full ISO.
-    with urlopen(Request(url, headers={"Accept-Encoding": "identity"}), timeout=120) as response:
-        check(response.status == 200 and urlsplit(response.url).scheme == "https", f"Unavailable: {url}")
-        total, actual = 0, hashlib.sha256()
-        while data := response.read(1024 * 1024):
-            total += len(data)
-            check(total <= size, f"Unexpected download length: {url}")
-            actual.update(data)
+    # Retry the stable, anonymous URL so the host can issue a fresh redirect.
+    check(urlsplit(url).scheme == "https", "Expected HTTPS for public downloads.")
+    total, actual = 0, hashlib.sha256()
+    for attempt in range(4):
+        headers = {"Accept-Encoding": "identity"}
+        if total:
+            headers["Range"] = f"bytes={total}-"
+        try:
+            with urlopen(Request(url, headers=headers), timeout=120) as response:
+                check(urlsplit(response.url).scheme == "https", f"Unavailable: {url}")
+                if response.status == 200:
+                    # A host may ignore Range and return the entire file.
+                    total, actual = 0, hashlib.sha256()
+                else:
+                    check(total and response.status == 206 and
+                          response.headers.get("Content-Range") == f"bytes {total}-{size-1}/{size}",
+                          f"Unexpected byte range: {url}")
+                while data := response.read(1024 * 1024):
+                    total += len(data)
+                    check(total <= size, f"Unexpected download length: {url}")
+                    actual.update(data)
+                if total == size:
+                    break
+                raise OSError("Short download")
+        except (OSError, IncompleteRead):
+            check(attempt < 3 and total < size, f"Download interrupted at {total} bytes: {url}")
+            print(f"Retrying {url} after {total} bytes.", flush=True)
+            time.sleep(5 * (attempt + 1))
     check(total == size and actual.hexdigest() == digest, f"Public bytes differ: {url}")
     print(f"Verified {url}")
 

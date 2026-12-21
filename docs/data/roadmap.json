@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T14:44Z",
+ "updated": "2026-12-21T15:55Z",
  "milestones": [
   {
    "id": "M0",
@@ -941,7 +941,7 @@
      "effort": "S",
      "feature": [],
      "status": "doing",
-     "note": "Preparing an unsigned preview with an intact ISO and a split GitHub backup. Tested both join scripts. Hardware checks remain open. The single-file host will be chosen later.",
+     "note": "All 13 packages passed checks. Building the unsigned image at 932bf0e. Added retry tests for interrupted downloads and documented the Hugging Face CLI upload. GitHub will carry the split backup.",
      "started": "2026-12-21T14:42Z",
      "finished": "",
      "by": "codex"
@@ -1797,6 +1797,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-21T15:55Z",
+   "id": "M9-09",
+   "state": "doing",
+   "text": "All 13 packages passed checks. Building the unsigned image at 932bf0e. Added retry tests for interrupted downloads and documented the Hugging Face CLI upload. GitHub will carry the split backup.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-21T14:44Z",
    "id": "M9-09",
    "state": "doing",
@@ -2348,13 +2355,6 @@
    "state": "tested",
    "text": "Bangla, English and mixed lines reached Konsole, Kate, Firefox, VS Code, Slate and Ingle whole, typed and pasted from a clip, with the old clipboard back every time: 33 of 33 again after the desk began taking the window in front only from KWin",
    "by": "codex"
-  },
-  {
-   "at": "2026-12-19T23:51Z",
-   "id": "M9-09",
-   "state": "blocked",
-   "text": "Needs the owner: an amd64 Linux build host with Docker and 120 GB free (image/README.md), the offline release key (TIGER_SIGNER), and an R2 bucket with rclone set up (TIGER_R2_DEST, TIGER_PUBLIC_BASE). It also waits for M9-05 and M9-08, since the brief wants everything above fixed first. Unblock: build with image/build.sh, sign with image/release.sh sign on the offline signer, publish, then check the download page as a visitor.",
-   "by": ""
   }
  ]
 }
