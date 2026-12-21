@@ -1,6 +1,21 @@
 # Gemini Neon handoff for the optional phone features
 
-**Gemini Neon owns all Android implementation, APK builds, signing, installation tests and release work for X10 and X11.** This is a desktop integration handoff. No APK was produced or validated by the desktop agent. Start with [the Android instructions](android/START.md). Keep APK progress in the Android tracker. Do not mark the integration tested on hardware until both ends have been exercised together.
+**Gemini Neon owns Android changes, APK builds and release checks.** The owner selected X10 and X11. Start with [the Android instructions](android/START.md) in the Android clone and keep progress in the phone tracker. Register the two extensions there before implementation. The existing A7 checks cover the base app. The desktop milestones M13-06 and M13-07 cover only the desk.
+
+## Reassessment of Android 0.1.2
+
+Reviewed the [tagged source](https://github.com/tanzir71/tiger-shell/tree/android-v0.1.2/android) at `b8768e4` and the [published release](https://github.com/tanzir71/tiger-shell/releases/tag/android-v0.1.2) on 21 December 2026. Package `com.tanziro.tigershell` targets Android 9 and newer. A7-01 through A7-04 are complete. Preserve the improved pairing, reconnect, Bluetooth cost, locked-desk, permission, transfer and speech screens, English and Bangla, and theme work. **Neither X10 nor X11 has an Android client yet.** The current reader consumes both message types and silently discards them.
+
+| Area | Reuse | Remaining work |
+|---|---|---|
+| Paired channel | [DeskConnection.sendBytes](../android/link/src/main/kotlin/com/tanziro/tigershell/link/DeskConnection.kt) and the existing paired connection listener | Send bounded requests through the selected connection. Correlate replies with that same device, certificate, channel and request. A successful send only acknowledges transport. |
+| Reserved messages | [TigerSmallMessages](../android/desk/src/main/kotlin/com/tanziro/tigershell/desk/FileTransferModels.kt) and [FileTransferManager](../android/app/src/main/kotlin/com/tanziro/tigershell/files/FileTransferManager.kt) | Add folder and view codecs and dispatch. The existing branches cover receipt, arrived and want only. Keep their behaviour intact. |
+| X10 | [FilesScreen](../android/app/src/main/kotlin/com/tanziro/tigershell/ui/screens/FilesScreen.kt), transfer cards, ordinary file sends and Arrivals | Add the read-only catalogue, fetch state, deferred selection and verified copy. A transfer history or Arrivals offer is not a folder listing. |
+| X11 | [TigerShellRoot](../android/app/src/main/kotlin/com/tanziro/tigershell/ui/screens/TigerShellRoot.kt), the Desk tab, Type and the existing connection state | Add a foreground viewer, frame polling, zoom, frame-bound presses and Done. Keep ordinary relative trackpad input separate from viewer presses. |
+
+**First integration change.** In `handleIncomingSharePacket(conn, np)`, the control-file branch runs before `filesEnabledProvider` and calls `handleTigerControlFile(filename, np)` without the connection. Carry `conn` into dispatch. For the two new channels recheck the selected pairing and [per-desk flags](../android/desk/src/main/kotlin/com/tanziro/tigershell/desk/DeskFeatureSettings.kt) before sending and accepting. Require `files` for both and `trackpadAndTyping` for X11. Preserve the bounded reader and close the payload on every path. Drop stale requests on disconnect, device change or revoked permission. Test two paired desks with the same request number and a delayed reply after re-pairing.
+
+**Release follow-up.** [A7-05 / F53](android/BRIEFS.md#a7-05-an-app-that-installs) is paused for the owner's signing key. GitHub published `tiger-shell-0.1.2-unsigned.apk` (6,131,206 bytes, SHA-256 `356e81bb049b24beffca88463e9a004b63d62b98e4918087665148acfe7fc6ed`). This is release metadata, not an installation test. The [workflow](../.github/workflows/android-release.yml) writes `available: true` even for the unsigned branch. Correct the workflow and [download metadata](../docs/data/android-release.json) together as required by A7-05. Keep `signed` and `available` false for unsigned output. Development and emulator checks can proceed before release signing. Only mark the signed release available after verifying the signature and installing the exact published APK. The owner manages signing secrets.
 
 ## Common contract
 
@@ -11,6 +26,8 @@ Use the existing paired KDE Connect share channel with the Tiger desktop plugin 
 - Both extras start off. In Phone on the desk select a paired phone, enable Files and open Phone settings → More this phone can do. Each opt-in is bound to that pairing. M12-20 leaves KDE Connect completely off on first use. Show connection guidance and never try to re-enable the desktop link remotely.
 
 ## X10 • Files
+
+Wire the new section through [MainActivity](../android/app/src/main/kotlin/com/tanziro/tigershell/MainActivity.kt) and `DeskTab.FILES`. Use separate download callbacks. The current `retryTransfer` and `sendWaitingOverBluetooth` resend a phone URI to the desk. The existing 20 MiB outbound policy is independent of the desktop's 10 MiB download policy. Keep [ArrivalsManager](../android/app/src/main/kotlin/com/tanziro/tigershell/files/ArrivalsManager.kt) for advertised files. Never send a folder ID as an Arrivals hash.
 
 Build [X10.1](design/optional/X10/X10.1.jpg), [X10.2](design/optional/X10/X10.2.jpg), [X10.3](design/optional/X10/X10.3.jpg) and [X10.5](design/optional/X10/X10.5.jpg) using the [measurements](design/optional/X10-shared-folder.txt). The desk owns X10.4 and X10.6. Keep Send something. Show a folder breadcrumb, progress, Stop, verified copies, the last listing time and Comes later while away.
 
@@ -33,6 +50,8 @@ Build [X11.1](design/optional/X11/X11.1.jpg), [X11.2](design/optional/X11/X11.2.
 Test denial, timeout, a one-time grant, Always for one named device, permission removal, portrait and landscape, scaling and zoom, a delayed Bluetooth frame, replay, an older session, desktop Stop, phone Done, lost transport, lock, sign-out and expiry. Confirm both local indicators stay visible during sharing. Test a physical monitor with Plasma and an existing virtual display when available. A running, unlocked graphical session with a selectable screen is required.
 
 ## Return to the desktop maintainer
+
+Compare the Android request and response fixtures against the [desktop receiver](../desk/tigershell/areas/phoneextras.py), [screen session](../desk/tigershell/areas/_phone_view.py) and [desktop protocol tests](../tests/test_phone_extras.py). Record X10 and X11 results separately from the A6 and R21 evidence. A timeout on an ordinary KDE Connect desktop should leave existing Files and Trackpad features usable.
 
 Desktop verification used an isolated Plasma session, a recording peer and a synthetic PipeWire video source. The virtual KWin compositor displayed the permission dialog but reported “Unsupported compositing type” when starting the real screen stream. Verify the complete screen path on a GPU-backed Plasma desktop. Do not treat a portal prompt or a successful JPEG test alone as proof of live sharing.
 
