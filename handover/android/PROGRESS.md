@@ -79,7 +79,7 @@ The states the first pictures did not show, and a file that installs.
 | A7-02 When the link is not all there | Built | Out-of-reach, Bluetooth-only file cost and locked-desk states now keep the last tab and explain what waits |
 | A7-03 What the phone must allow | Built | Permission pre-prompts, settings guidance and manufacturer battery recovery banner are in place |
 | A7-04 Sending, speaking, and Padma | Built | File transfer states, Hold-to-talk nothing-heard recovery and Padma light theme match the reference screens |
-| A7-05 An app that installs | Planned |  |
+| A7-05 An app that installs | Paused | Waiting for the owner's key |
 
 ### Later, phone app
 
