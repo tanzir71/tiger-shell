@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**609 of 640 finished.** 29 to do, 2 built, not checked, 510 checked, 99 left out.
+**610 of 640 finished.** 29 to do, 1 built, not checked, 511 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
 | M13-04 Cover before you share | 11 of 11 | - | - |
-| M13-05 Run here and review the result | 9 of 11 | F72, F73 | - |
+| M13-05 Run here and review the result | 10 of 11 | F73 | - |
 
 ## Left out, and why
 
@@ -177,6 +177,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X6.7 Why there is no Run here** (2026-12-21, codex): Compared the file, warning, timing, two actions and Terminal explanation. Retained the existing editable file picker and file-size-dependent time. The description covers all supported files.
 - **X6.8 Padma** (2026-12-21, codex): Checked the Padma surface, light command and result panels, listener columns and footer. Same local bind information as Monsoon, with small text raster differences at the sampled button.
 - **F71 Read-only execution** (2026-12-21, codex): All 15 approved cards ran offline in the Linux worker, including a temporary photo, PEM certificate, Watch records and practice examples. Tests rejected changed commands, changed files, administrator, interactive and writing cards.
+- **F72 Live output and stop** (2026-12-21, codex): Saw the first line before exit. Stop and closing Toolbox each cancelled and cleared the running job. Tests covered lost polls, timeout, oversized output, stale permissions and a real denied write. The file kept its original contents.
 - **F5 Map my network** (2026-12-21, codex): A marked Watch history returned the printer and its last address. Changing the connection token invalidated the previous terminal line.
 - **F6 Review a device in Watch** (2026-12-21, codex): Look closer opened the device card and preselected the Watch record. The report included count and address. A different hardware address was rejected.
 - **F8 Who is using my Wi-Fi** (2026-12-21, codex): A router export matched a known printer, flagged an unseen tablet and counted a malformed row. No contact with either device.
@@ -207,4 +208,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F66 Private notes and undo** (2026-12-21, codex): Temporary homes verified midnight and separate workspace choices, undo expiry and subsequent edits, symlink refusal and a password warning before any file. All three answers and refusal of repeat actions passed.
 - **X5.1 One alarm, explained before you trust it** (2026-12-21, codex): KWin at 860x470. All five colours agree. The four alarms, On switch, source, limits, actions and actual frequency are visible. Added a history entry and a return control for access without a network.
 - **X5.2 What changed, and what now** (2026-12-21, codex): KWin, 7/7 colours. Compared before, now, gateway, possible causes and three actions. Live name, timestamp and hardware vary. The detail explains what Keep watching does and links back to the alarm.
-- **X5.3 What you decided** (2026-12-21, codex): KWin, 3/4 colours. Three decisions with dates, Ask again and Let it type. The sidebar highlights history and the keyboard row names the only-keyboard exception.

@@ -17400,10 +17400,10 @@
    "have": "Recipe previews and Terminal delivery",
    "where": "Toolbox recipe cards",
    "prove": "Test progressive output, stop, closing the window, time and output bounds, write denial and stale permission.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Saw the first line before exit. Stop and closing Toolbox each cancelled and cleared the running job. Tests covered lost polls, timeout, oversized output, stale permissions and a real denied write. The file kept its original contents.",
    "by": "codex",
-   "at": "2026-12-21T11:29Z"
+   "at": "2026-12-21T11:33Z"
   },
   {
    "id": "F73",
