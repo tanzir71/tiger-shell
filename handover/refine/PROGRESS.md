@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**431 of 569 finished.** 113 to do, 25 built, not checked, 375 checked, 56 left out.
+**432 of 569 finished.** 113 to do, 24 built, not checked, 376 checked, 56 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-04 The private start modes keep their word | 5 of 5 | - | - |
 | M12-05 Watch | 7 of 7 | - | - |
 | M12-06 Connections | 6 of 6 | - | - |
-| M12-07 Capture | 8 of 12 | R13.9-12 | - |
+| M12-07 Capture | 9 of 12 | R13.10-12 | - |
 | M12-08 Speaking | 0 of 13 | - | R13.13-24, F44 |
 | M12-09 Look and Loadouts | 0 of 13 | - | R14.1-13 |
 | M12-10 Welcome | 0 of 10 | - | R15.1-10 |
@@ -123,6 +123,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R13.6 Taking the picture in 3 seconds** (2026-12-21, codex): The small dark 64 px timer, corner and white numeral align. Shift with Photo counted down to a saved, copied screenshot. The live Konsole frame and contents differ. Used Spectacle XCB over Xvfb because KWin QPainter cancelled ScreenShot2.
 - **R13.7 Saved** (2026-12-21, codex): All six colour points, preview size and Open, Send to phone and Delete align. The thumbnail shows the actual test screen. Repeated under the debugger after preserving the native layout on dismissal. No more grid warnings or crash.
 - **R13.8 Read text** (2026-12-21, codex): Same count, two lines of quoted text, icon and Open in Slate. One sample on a button letter differs with software font edges. Separately copied text from Konsole with local Tesseract.
+- **R13.9 No words there** (2026-12-21, codex): Amber letters, no words, two lines and Try again align. The button centre lands on a different antialiased letter edge. Empty OCR left the clipboard alone in tests.
 - **R12.8 Everything in place** (2026-12-21, codex): All four Wi-Fi and four Bluetooth rows, state lines, switches, Compare and shield align. All 16 colour points agree. Software text and lower rows differ by a pixel.
 - **R12.9 First time** (2026-12-21, codex): Same first-use count, three links, headings and footer. One pixel of row rounding. Clicked all three in Plasma with test providers and saw Wi-Fi, Pair a phone and Add with Bluetooth.
 - **R12.10 Comparing the two routers** (2026-12-21, codex): Same masks, lock and signal columns, warning, primary Leave it and red Join anyway. Two samples land on differently antialiased button letters one pixel lower. Pointing at a router showed all six pairs.
@@ -158,4 +159,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R10.2 Files** (2026-12-20, codex): Double-clicked Download on a simulated phone and selected the PDF. Same six visible rows, folder counts, sizes, dates, actions and drop strip. Fixture total is six and the live clock and software edges differ.
 - **R10.22 Away** (2026-12-20, codex): Offline fixture matches Away since 16:10, dimmed picture, six disabled switches and disabled Ring it. Live clock, software edges and the neighbouring tab in the panel crop differ.
 - **R10.23 Phone battery low** (2026-12-20, codex): Same gold low dot, 9%, charge reminder, six rows and buttons. Live date and time and antialiasing differ in Plasma.
-- **R10.24 More than one phone** (2026-12-20, codex): Two simulated phones give the same single caret, selected name, battery and Make it the main phone. All 15 sampled colours match, clock and text rasterization vary.
