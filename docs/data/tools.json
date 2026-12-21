@@ -1934,7 +1934,8 @@
 ],
 "does": "Searches a library of known weak spots, offline.",
 "level": 1,
-"first": "searchsploit {name}",
+"first": "desk review patch-evidence --example",
+"review": {"topic": "patch-evidence", "kind": "csv", "field": "verification", "values": ["verified", "pending", "failed"]},
 "start": "exploit",
 "instead": [
 {
@@ -2011,7 +2012,8 @@
 ],
 "does": "Takes a picture of every website in a list, for your report.",
 "level": 1,
-"first": "eyewitness -f {file} --web",
+"first": "desk review report-consent --example",
+"review": {"topic": "report-consent", "kind": "csv", "field": "approval", "values": ["approved", "pending", "redact"]},
 "start": "report",
 "instead": [
 {
@@ -2088,7 +2090,8 @@
 ],
 "does": "Looks for hidden pages, then looks inside every folder it finds.",
 "level": 2,
-"first": "feroxbuster -u {url} -w {list}",
+"first": "desk review page-titles --example",
+"review": {"topic": "page-titles", "kind": "titles"},
 "start": "",
 "instead": [
 {
@@ -2127,7 +2130,8 @@
 ],
 "does": "Finds pages a site doesn't link to, by trying names from a list.",
 "level": 1,
-"first": "ffuf -w {list} -u {url}/FUZZ",
+"first": "desk review page-links --example",
+"review": {"topic": "page-links", "kind": "pages"},
 "start": "",
 "instead": [
 {
@@ -2459,7 +2463,8 @@
 ],
 "does": "Turns a finished program back into something a person can read.",
 "level": 3,
-"first": "ghidra",
+"first": "desk review binary-review --example",
+"review": {"topic": "binary-review", "kind": "csv", "field": "review_state", "values": ["approved", "pending", "quarantined"]},
 "start": "",
 "instead": [
 {
@@ -2482,7 +2487,8 @@
 ],
 "does": "Tries common page names and lists the ones that exist.",
 "level": 1,
-"first": "gobuster dir -u {url} -w {list}",
+"first": "desk review page-index --example",
+"review": {"topic": "page-index", "kind": "extensions"},
 "start": "",
 "instead": [
 {
@@ -2597,7 +2603,8 @@
 ],
 "does": "Scans a network for known weak spots and writes a report.",
 "level": 3,
-"first": "sudo gvm-start",
+"first": "desk review remediation --example",
+"review": {"topic": "remediation", "kind": "csv", "field": "ticket_state", "values": ["closed", "open", "overdue"]},
 "start": "",
 "instead": [
 {
@@ -2694,7 +2701,8 @@
 ],
 "does": "Tests scrambled passwords at great speed, using the graphics card.",
 "level": 2,
-"first": "hashcat -m 0 {file} {list}",
+"first": "desk review reset-progress --example",
+"review": {"topic": "reset-progress", "kind": "csv", "field": "reset_state", "values": ["complete", "scheduled", "overdue"]},
 "start": "",
 "instead": [
 {
@@ -2751,7 +2759,8 @@
 ],
 "does": "Tells you what kind of scrambled password you are looking at.",
 "level": 1,
-"first": "hashid '{hash}'",
+"first": "desk review password-policy --example",
+"review": {"topic": "password-policy", "kind": "csv", "field": "policy", "values": ["current", "exception", "unassigned"]},
 "start": "passwords",
 "instead": [
 {
@@ -2924,7 +2933,8 @@
 ],
 "does": "Tests whether a login page accepts common passwords.",
 "level": 2,
-"first": "hydra -l {name} -P {list} ssh://{target}",
+"first": "desk review sign-in-results --example",
+"review": {"topic": "sign-in-results", "kind": "csv", "field": "outcome", "values": ["success", "failure", "locked"]},
 "start": "",
 "instead": [
 {

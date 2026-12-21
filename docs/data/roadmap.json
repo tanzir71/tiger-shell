@@ -1032,7 +1032,7 @@
      "effort": "M",
      "feature": [],
      "status": "doing",
-     "note": "Reviewed 57 of 94 starting lines, including offline checks with local evidence.",
+     "note": "Reviewed 67 of 94 starting lines, including offline checks with local evidence.",
      "started": "2026-12-20T15:16Z",
      "finished": "",
      "by": "codex"
@@ -1800,6 +1800,13 @@
    "at": "2026-12-21T13:45Z",
    "id": "M10-07",
    "state": "doing",
+   "text": "Reviewed 67 of 94 starting lines, including offline checks with local evidence.",
+   "by": "codex"
+  },
+  {
+   "at": "2026-12-21T13:45Z",
+   "id": "M10-07",
+   "state": "doing",
    "text": "Reviewed 57 of 94 starting lines, including offline checks with local evidence.",
    "by": "codex"
   },
@@ -2347,13 +2354,6 @@
    "id": "M9-04",
    "state": "doing",
    "text": "Typing test written (tests/type-qa.sh, tests/type-clip.py) and passing 24 of 24: Bangla, English and mixed lines into Konsole, Kate, Firefox and VS Code from desk type and from a Nabbit clip, old clipboard back each time. Results and how to run in tests/TYPING.md. Next: Slate and Ingle packages (being built with tools/slate and tools/ingle in tigershell-packages:all), add them to the test, then ship.",
-   "by": "claude"
-  },
-  {
-   "at": "2026-12-19T23:06Z",
-   "id": "M9-03",
-   "state": "done",
-   "text": "Every desk window checked in all four themes at 1280 by 720, 1920 by 1080 and 150% text, and every screen compared with its picture. The launcher now shows its search results, Copy buttons and pasting finished words no longer time out, and the dock, popups, control centre, login and start menu sit closer to the pictures. What is left is listed in issues #24 to #31.",
    "by": "claude"
   }
  ]
