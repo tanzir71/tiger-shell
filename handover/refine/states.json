@@ -7044,10 +7044,10 @@
    "title": "Stopped early",
    "sheet": "Capture and speaking: What it tells you",
    "note": "Nothing is saved, and it says so once.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same camera, one-line explanation and height. Verified Escape during the countdown. Spectacle cancellation without a known key reports no file instead.",
    "by": "codex",
-   "at": "2026-12-21T00:47Z",
+   "at": "2026-12-21T00:54Z",
    "compared": "2026-12-21T00:53Z",
    "points": [
     2,
