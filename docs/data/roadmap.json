@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T01:13Z",
+ "updated": "2026-12-21T01:32Z",
  "milestones": [
   {
    "id": "M0",
@@ -1465,10 +1465,10 @@
      "summary": "One sheet with themes, wallpapers, text size and loadouts.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Appearance now puts themes, wallpaper, text size and loadouts in one sheet with a preview before you apply a loadout.",
      "started": "2026-12-21T01:13Z",
-     "finished": "",
+     "finished": "2026-12-21T01:32Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T01:32Z",
+   "id": "M12-09",
+   "state": "done",
+   "text": "Appearance now puts themes, wallpaper, text size and loadouts in one sheet with a preview before you apply a loadout.",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T01:13Z",
    "id": "M12-08",
@@ -2228,13 +2235,6 @@
    "id": "M1-09",
    "state": "tested",
    "text": "Verified 38 unique titles, one main heading and description per page, the error page and 37 sitemap entries.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:25Z",
-   "id": "M1-08",
-   "state": "tested",
-   "text": "Checked 38 pages at 14 widths from 320 to 1920 pixels with no horizontal page overflow.",
    "by": "codex"
   }
  ]
