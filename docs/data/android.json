@@ -324,8 +324,8 @@
      "feature": [
       "phone"
      ],
-     "status": "done",
-     "note": "Fixed integer targetProtocolVersion, Forget+re-pair listener re-attach and Android 9 TigerButton alpha-clip bug; verified TLS v8 pairing, Doze/background restrictions, reconnect, restart, plain KDE Connect and Docker upstream kdeconnectd on Android 9 and Android 16",
+     "status": "tested",
+     "note": "Tested on Android 9 (API 28) and Android 16 (API 36) emulators plus Docker upstream kdeconnectd v8; physical Bluetooth radio and OEM ROMs not in emulator",
      "started": "",
      "finished": "2026-12-21T12:01Z",
      "by": "gemini"
@@ -479,6 +479,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T12:01Z",
+   "id": "A6-01",
+   "state": "tested",
+   "text": "Tested on Android 9 (API 28) and Android 16 (API 36) emulators plus Docker upstream kdeconnectd v8; physical Bluetooth radio and OEM ROMs not in emulator",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-21T12:01Z",
    "id": "A6-01",
