@@ -3805,10 +3805,10 @@
    "title": "A setting",
    "sheet": "The launcher: Five shortcuts, typed first",
    "note": "Switches work right here. Enter flips the chosen one.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The two inline switches use paired-device settings and Night light. The fixture shows the settings available without earbud hardware.",
    "by": "codex",
-   "at": "2026-12-21T14:10Z",
+   "at": "2026-12-21T14:15Z",
    "compared": "2026-12-21T14:15Z",
    "points": [
     4,
