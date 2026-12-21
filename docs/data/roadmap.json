@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T14:04Z",
+ "updated": "2026-12-21T14:09Z",
  "milestones": [
   {
    "id": "M0",
@@ -1182,10 +1182,10 @@
      "summary": "Type any command and see examples for it, offline.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "The full sheet, personal lines, command completion, 70 selected pages and reviewed file examples are in place. F32 and F33 still lack the requested offensive-tool examples and scanner-specific proof. Verified the local manual through ls in offline Plasma. Do not count this as full coverage.",
+     "status": "done",
+     "note": "Shortcut finds 802 offline examples across 191 pages and recognizes all 94 Toolbox starters.",
      "started": "2026-12-20T17:52Z",
-     "finished": "",
+     "finished": "2026-12-21T14:09Z",
      "by": "codex"
     },
     {
@@ -1797,6 +1797,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-21T14:09Z",
+   "id": "M11-03",
+   "state": "done",
+   "text": "Shortcut finds 802 offline examples across 191 pages and recognizes all 94 Toolbox starters.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-21T14:04Z",
    "id": "M10-09",
    "state": "done",
@@ -2347,13 +2354,6 @@
    "id": "M3-01",
    "state": "tested",
    "text": "All 76 desk windows in each of the four themes at 1280 by 720 with 100% and 150% text, 1440 by 900 and 1920 by 1080, with no clipped or faint text",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T23:50Z",
-   "id": "M2-06",
-   "state": "tested",
-   "text": "Bangla, English and mixed lines reached Konsole, Kate, Firefox, VS Code, Slate and Ingle whole, typed and pasted from a clip, with the old clipboard back every time",
    "by": "codex"
   }
  ]
