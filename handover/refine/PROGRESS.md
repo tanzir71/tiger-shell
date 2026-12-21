@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**499 of 569 finished.** 49 to do, 21 built, not checked, 436 checked, 63 left out.
+**500 of 569 finished.** 48 to do, 21 built, not checked, 436 checked, 64 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -51,7 +51,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-11 The stick | 13 of 13 | - | - |
 | M12-12 Put a copy back | 1 of 1 | - | - |
 | M12-13 Practice sites | 6 of 6 | - | - |
-| M12-14 The start menu, starting and leaving | 8 of 9 | - | R17.18 |
+| M12-14 The start menu, starting and leaving | 9 of 9 | - | - |
 | M12-15 Signing in and the lock screen | 0 of 10 | - | R17.6-15 |
 | M12-16 The service and its notices | 0 of 1 | - | F48 |
 | M12-17 The website says what waits | 0 of 3 | - | F49, F50, F51 |
@@ -103,6 +103,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R16.15 Running**: The row, status, local address, flask and exit note were compared in KWin. Kept the two visible Copy glyphs required for discoverability by the brief. They are absent in the picture. Both sample values reached Klipper separately.
 - **R16.17 Padma**: The Padma controls and value colours line up. Kept the two visible Copy controls from the brief and the logout reminder under the same row across themes. The picture ends before that reminder.
 - **R17.4 The stick’s passphrase**: Eight synthetic keypresses produced eight dots in the right field. The pinned Plymouth toggles console details on Esc. Kept the working Ctrl+D cancel instruction and tested it in QEMU.
+- **R17.18 The stick was pulled out too early**: Time-boxed in QEMU. Detaching the emulated USB caused an I/O error reading live-medium-eject after dropping guest caches, though the RAM kernel still ran. The packaged script only runs at shutdown and ignores USB mass storage. No reliable resident removal renderer.
 - **R18.10 The list**: Compared 6/7. Plain headers, filled row and no Remote or Recent at a fresh login. Solid exposes the container root with no display name. No physical labeled volumes here, and Dolphin keeps its native header type size.
 - **R18.11 As pictures**: Compared 6/7. All selected files share the fill. Dolphin shows a generic icon in this image despite enabled previews and does not publish the combined size in its title. Full paths remain for X-ray.
 - **R18.13 Tabs, a selection and the scrollbar**: Compared 4/7. A real background completion added a dot and returning cleared it. Another scroll shot measured 6 px. Konsole preserves command colours but computes its own grey selection fill instead of exact accent.soft.
