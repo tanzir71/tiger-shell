@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**476 of 569 finished.** 64 to do, 29 built, not checked, 417 checked, 59 left out.
+**477 of 569 finished.** 64 to do, 28 built, not checked, 418 checked, 59 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-08 Speaking | 13 of 13 | - | - |
 | M12-09 Look and Loadouts | 13 of 13 | - | - |
 | M12-10 Welcome | 10 of 10 | - | - |
-| M12-11 The stick | 5 of 13 | R16.6-12, F45 | - |
+| M12-11 The stick | 6 of 13 | R16.7-12, F45 | - |
 | M12-12 Put a copy back | 0 of 1 | - | F46 |
 | M12-13 Practice sites | 0 of 6 | - | R16.13-17, F47 |
 | M12-14 The start menu, starting and leaving | 0 of 9 | - | R4.9, R17.1-5, R17.16-18 |
@@ -126,6 +126,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R16.3 On an installed system** (2026-12-21, codex): This computer, one meter, four rows and no stick actions as drawn. Percentages use each real fraction of bytes used, so the last bar is 53.8 of 72 rather than the longer illustrative fill. KWin surround differs.
 - **R16.4 Leave no trace** (2026-12-21, codex): Same temporary warning, memory meter, Open Files and Send to phone. Real detected media can also offer setup or copying. Frame edges and percent use native drawing and live values.
 - **R16.5 What will happen** (2026-12-21, codex): Three rows show the named stick, allocation and labels above Cancel and Choose a passphrase. The meter reflects actual bytes. Two pixels of Qt rounding and native frame shadows differ.
+- **R16.6 Choosing a passphrase** (2026-12-21, codex): Same masked entries, reveal controls, length feedback, mismatch and disabled action. The dots count the synthetic input. Text edges and KWin frame vary. Tested typed confirmation separately.
 - **R15.1 Language and keyboard** (2026-12-21, codex): Both language rows, checked options, key caps and live sample match. Typed কি, বাংলা and English through Fcitx in KWin. Footer dots added per brief throughout, native frame edges and text rasterisation vary.
 - **R15.2 Choose a theme** (2026-12-21, codex): Monsoon, Padma, Jonaki and Neel in the same 2 by 2 grid with matching three dots, check and navigation. Press changed the live desk. Footer dots per brief, KWin shadow differs.
 - **R15.3 Save your work: not set up yet** (2026-12-21, codex): Same two-line hint, model, free amount, fill and passphrase reminder using example stick data. Set it up opened This stick. Native KWin edges and required footer dots differ.
@@ -161,4 +162,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R13.20 Nothing heard** (2026-12-21, codex): 280 by 38 silent input with crossed mic, source and Change. Island shade agrees, subpixel font and shadow differences.
 - **R13.21 No microphone** (2026-12-21, codex): 258 by 38 No microphone here with crossed mic and Use the phone. Correct surface. Simulated missing mic and reachable phone. Font edges differ.
 - **R13.24 Padma** (2026-12-21, codex): Padma keeps the 274 by 38 black island, record orange, white stop and source in place. All three samples agree. Wallpaper crop differs.
-- **R13.3 A screen, with two monitors** (2026-12-21, codex): Two 200 by 118 cards, numbers, dark overlay and Screen segment align on two 644 by 360 KWin outputs. Display names were X11-0 and X11-1 and the desktop shows behind the translucent fill. Key 2 changed the active KWin output to X11-1. Image saving used a separate X11 test.

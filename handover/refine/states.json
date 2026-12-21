@@ -8291,10 +8291,10 @@
    "title": "Choosing a passphrase",
    "sheet": "The stick and practice sites: Setting up saving",
    "note": "Says what is wrong as you type. The button waits.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Same masked entries, reveal controls, length feedback, mismatch and disabled action. The dots count the synthetic input. Text edges and KWin frame vary. Tested typed confirmation separately.",
    "by": "codex",
-   "at": "2026-12-21T02:07Z",
+   "at": "2026-12-21T02:10Z",
    "compared": "2026-12-21T02:08Z",
    "points": [
     5,
