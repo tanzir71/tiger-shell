@@ -7740,10 +7740,10 @@
    "title": "Some of it does not fit here",
    "sheet": "Look and Loadouts: Loadouts: a desk you can carry in one small file",
    "note": "Grey lines say why they are left out.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "644 by 266. The unavailable brightness row has a grey minus, reason and left out. Two counted. Text samples differ. Tested omission and a fresh review on device change.",
    "by": "codex",
-   "at": "2026-12-21T01:24Z",
+   "at": "2026-12-21T01:31Z",
    "compared": "2026-12-21T01:25Z",
    "points": [
     1,
