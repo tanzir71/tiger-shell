@@ -11765,10 +11765,10 @@
    "title": "Just installed",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "Says it for 6 seconds. Then it is an ordinary tool.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The local recovery trial showed the installed status. It includes the administrator and disk warnings and a different example.",
    "by": "codex",
-   "at": "2026-12-20T15:45Z",
+   "at": "2026-12-21T03:40Z",
    "compared": "2026-12-20T15:46Z",
    "points": [
     2,
