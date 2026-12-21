@@ -60,11 +60,11 @@ async def _plasma(method, script=None, *, timeout=15):
     return reply.body[0]
 
 
-async def dock(apps=None):
-    """The only values written to Plasma are launcher IDs from the fixed map."""
-    launchers = {"applications:" + value + ".desktop": key for key, value in DOCK.items()}
-    new = None if apps is None else ["applications:" + DOCK[key] + ".desktop" for key in apps]
-    script = """(function (next) {
+_TOOL_PREFIX = "applications:io.github.tanzir71.tigershell.tool-"
+
+
+async def _dock_pins(new=None, tool="", keep=False):
+    script = """(function (next, prefix, tool, keep) {
         const docks = [];
         panels().forEach(function (panel) {
             if (panel.location !== "bottom") return;
@@ -75,20 +75,61 @@ async def dock(apps=None):
         if (docks.length !== 1) throw new Error("Expected one dock.");
         const dock = docks[0];
         dock.currentConfigGroup = ["General"];
-        if (next !== null) dock.writeConfig("launchers", next);
-        const pins = dock.readConfig("launchers", []);
-        print(JSON.stringify(typeof pins === "string" ? pins.split(",") : pins));
-    })(""" + json.dumps(new) + ");"
+        function read() {
+            const pins = dock.readConfig("launchers", []);
+            return typeof pins === "string" ? (pins ? pins.split(",") : []) : pins;
+        }
+        const old = read();
+        if (next !== null) {
+            dock.writeConfig("launchers", next.concat(old.filter(p => p.startsWith(prefix))));
+        } else if (tool && old.includes(tool) !== keep) {
+            dock.writeConfig("launchers", keep ? old.concat([tool]) : old.filter(p => p !== tool));
+        }
+        print(JSON.stringify(read()));
+    })(""" + ", ".join(map(json.dumps, (new, _TOOL_PREFIX, tool, keep))) + ");"
     value = await _plasma("evaluateScript", script)
     try:
         pins = json.loads(value)
-        if not isinstance(pins, list) or len(set(pins)) != len(pins):
+        if not isinstance(pins, list) or not all(isinstance(p, str) for p in pins) or len(set(pins)) != len(pins):
             raise ValueError
+        return pins
+    except (TypeError, ValueError) as error:
+        raise ControlError("Could not read the Plasma dock.") from error
+
+
+async def dock(apps=None):
+    """Loadouts manage the fixed launcher list. Tool shortcuts stay personal."""
+    launchers = {"applications:" + value + ".desktop": key for key, value in DOCK.items()}
+    new = None if apps is None else ["applications:" + DOCK[key] + ".desktop" for key in apps]
+    pins = [p for p in await _dock_pins(new) if not p.startswith(_TOOL_PREFIX)]
+    try:
         if new is not None and pins != new:
             raise ControlError("Plasma did not save the dock.", 1)
         return [launchers[pin] for pin in pins]
     except (KeyError, TypeError, ValueError) as error:
         raise ControlError("Use one bottom dock with only the supplied apps before changing dock.apps.") from error
+
+
+async def tool_pins(row=None, keep=False):
+    name = _TOOL_PREFIX + row["id"] + ".desktop" if row else ""
+    if row:
+        entry = paths.STATE.parent / "applications" / name.removeprefix("applications:")
+        content = ("[Desktop Entry]\nType=Application\nNoDisplay=true\nIcon=utilities-terminal\n"
+                   f"Name={row['name']} · Toolbox\nExec=desk app tool-{row['id']}\n")
+        if keep:
+            entry.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                with entry.open("x", encoding="utf-8") as stream:
+                    stream.write(content)
+            except FileExistsError:
+                if entry.is_symlink() or not entry.is_file() or entry.read_text(encoding="utf-8") != content:
+                    raise ControlError("A different shortcut already uses this name.")
+    pins = await _dock_pins(tool=name, keep=keep)
+    if row and (name in pins) != keep:
+        raise ControlError("Plasma did not save the shortcut.")
+    if row and not keep and entry.is_file() and not entry.is_symlink() and entry.read_text(encoding="utf-8") == content:
+        entry.unlink(missing_ok=True)
+    return [pin[len(_TOOL_PREFIX):-8] for pin in pins if pin.startswith(_TOOL_PREFIX) and pin.endswith(".desktop")]
 
 
 async def act(action, args):

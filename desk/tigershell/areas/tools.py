@@ -162,7 +162,13 @@ def _snapshot():
 
 
 async def state():
-    return await asyncio.to_thread(_snapshot)
+    from . import setup
+    data = await asyncio.to_thread(_snapshot)
+    try:
+        data["pinned"] = await setup.tool_pins() if setup._bus else []
+    except (ControlError, TimeoutError, OSError):
+        data["pinned"] = []
+    return data
 
 
 def show(name):
@@ -190,6 +196,21 @@ def show(name):
 
 
 async def act(action, args):
+    if action in ("pin", "visit"):
+        from . import setup
+        name = args.get("name")
+        rows, _ = catalogue()
+        if not isinstance(name, str) or name not in rows:
+            raise ControlError("Choose a tool from the catalogue.")
+        if action == "visit":
+            _host.ShowWindow("tool:" + name)
+            return {"ok": True, "message": "Opened in Toolbox"}
+        if not isinstance(args.get("keep"), bool):
+            raise ControlError("Choose whether to keep this shortcut.")
+        try:
+            return {"ok": True, "pinned": await setup.tool_pins(rows[name], args["keep"])}
+        except (TimeoutError, OSError, UnicodeError) as error:
+            raise ControlError("Could not change the shortcut. Check the Plasma dock.") from error
     if action == "answer":
         name = args.get("name")
         rows, _ = await asyncio.to_thread(catalogue)

@@ -8,7 +8,7 @@
   "answers": {
    "State tools": {"from": "desk", "change": {"tools": {
     "*": {"installed": true, "install": ""},
-    "wfuzz": {"installed": false, "install": "sudo apt install wfuzz"},
+    "exifprobe": {"installed": false, "install": "sudo apt install exifprobe"},
     "voiphopper": {"installed": false, "install": ""}
    }}},
    "State learn": {"from": "desk", "change": {"steps": {
@@ -48,7 +48,7 @@
   "answers": {"State learn": {"from": "desk", "change": {"steps": {"*": {"times_alone": 0, "last": "", "known": false}}}}}
  },
  "R7.3": {"open": "toolbox.browse('', false)", "type": "find pages my site doesn't link to", "then": "toolbox.search('')"},
- "R7.4": {"open": "toolbox.browse('', false)", "type": "zebra wallpaper", "then": "toolbox.search('')"},
+ "R7.4": {"size": [1180, 444], "open": "toolbox.browse('', false)", "type": "zebra wallpaper", "then": "toolbox.search('')"},
  "R7.5": {"open": "toolbox.visit('wfuzz', false)"},
  "R7.6": {"size": [1180, 470], "open": "toolbox.visit('wireshark', false)"},
  "R7.7": {"size": [1180, 470], "open": "toolbox.visit('voiphopper', false)"},

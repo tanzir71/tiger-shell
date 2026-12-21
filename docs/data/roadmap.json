@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T13:49Z",
+ "updated": "2026-12-21T13:50Z",
  "milestones": [
   {
    "id": "M0",
@@ -1043,7 +1043,7 @@
      "summary": "Say what you want to do, and get the tools that do it.",
      "effort": "M",
      "feature": [],
-     "status": "blocked",
+     "status": "doing",
      "note": "Shared stop words and 12 local questions verified in the launcher and on the website. Groups, filters, keyboard navigation, menu and empty results are built. Seven desktop comparisons, no harness warnings. F3 and the full search examples require directed offensive discovery or credential guidance. Leave the other comparisons open for the detail and responsive work. The menu still lacks dock pinning.",
      "started": "2026-12-20T15:23Z",
      "finished": "",

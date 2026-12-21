@@ -28,6 +28,8 @@ Kit.Window {
     property bool review: false
     property string job: ""
     property string pending: ""
+    property bool pendingLesson: true
+    property var pinned: []
     property string message: ""
     property bool loading: false
     // Only the first answer is waited for; a later one replaces the list when it comes.
@@ -88,6 +90,7 @@ Kit.Window {
             root.jobs = data.jobs
             root.stopWords = data.stopWords || []
             root.questions = data.asks || []
+            root.pinned = data.pinned || []
             root.recipeCount = data.recipeCount || 0
             root.manual = data.manual || ""
             root.offline = !!data.offline
@@ -100,7 +103,7 @@ Kit.Window {
             })
             root.byId = lookup
             root.learned(data)
-            if (root.pending) root.visit(root.pending, true)
+            if (root.pending) root.visit(root.pending, root.pendingLesson)
             else root.search(root.selected?.id || "")
         })
     }
@@ -150,7 +153,8 @@ Kit.Window {
         raise()
         requestActivate()
     }
-    function openLesson(id) {
+    function openLesson(id, lesson = true) {
+        pendingLesson = lesson
         practiceOpen = false
         page = "catalogue"
         pending = id
@@ -322,7 +326,8 @@ Kit.Window {
             }
         }
         if (tool.instead.length) options.push({id: "learn", label: known.includes(tool.id) ? "Ask me again" : "Learn it"})
-        if (tool.home?.startsWith("https://")) options.push({id: "web", label: "Open its website", divider: true})
+        options.push({id: "pin", label: pinned.includes(tool.id) ? "Remove from dock" : "Keep in dock", divider: true})
+        if (tool.home?.startsWith("https://")) options.push({id: "web", label: "Open its website"})
         if (manual) options.push({id: "manual", label: "Open the manual", divider: !options.some(o => o.divider)})
         actions.actions = options
         actions.popup(x, y)
@@ -350,6 +355,14 @@ Kit.Window {
             if (action === "put" || action === "open") root.putCurrent()
             else if (action === "copy") desk.copy(root.selected.install || root.selected.first)
             else if (action === "learn") root.choose(results.currentIndex, true)
+            else if (action === "pin") {
+                const id = root.selected.id
+                const keep = !root.pinned.includes(id)
+                Kit.Theme.act("tools", "pin", {name: id, keep: keep}, function(data) {
+                    if (data.ok) root.pinned = data.pinned
+                    root.message = data.ok ? (keep ? "Kept in the dock." : "Removed from the dock.") : data.message
+                })
+            }
             else if (action === "web") Qt.openUrlExternally(root.selected.home)
             else if (action === "manual") Qt.openUrlExternally(root.manual)
         }

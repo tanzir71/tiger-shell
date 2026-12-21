@@ -180,6 +180,10 @@ selected files or destinations are stored. A known tool has an answer and at lea
 Loadouts carry only the named progress records under `[tools]`. Applying one keeps unrelated
 records and supports undo.
 
+### Toolbox pins
+
+`Act("tools", "pin", {"name": ID, "keep": true|false})` returns the list of `pinned` catalogue IDs, also read by `State("tools")`. Each shortcut uses `desk app tool-ID` to call `Act("tools", "visit", {"name": ID})`. The resulting `ShowWindow("tool:ID")` opens details without executing anything. Personal tool shortcuts persist independently of loadout app lists.
+
 ### Search terms
 
 The launcher, Toolbox and website read `stopWords` and `asks` from `docs/data/tools.json`.

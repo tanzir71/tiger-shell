@@ -87,6 +87,7 @@ QtObject {
             else if (name.startsWith("cover:")) host.cover.present(name.slice(6))
             else if (name === "leave") host.leave.present()
             else if (name.startsWith("toolbox:")) host.toolbox.openLesson(name.slice(8))
+            else if (name.startsWith("tool:")) host.toolbox.openLesson(name.slice(5), false)
             else if (name.startsWith("toolbox.")) host.toolbox.openSection(name.slice(8))
             else if (name === "phone.send") host.phone.chooseFiles()
             else if (name.startsWith("recipe:")) host.toolbox.openRecipe(name.slice(7))

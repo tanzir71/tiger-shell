@@ -35,6 +35,8 @@ def _missing(name):
 
 
 def open_app(name):
+    if name.startswith("tool-"):
+        return asyncio.run(invoke(Request("Act", ("tools", "visit", encode({"name": name[5:]})), 5)))
     key = name.removeprefix("missing-")
     try:
         return _missing(key) if key != name else _open(name)

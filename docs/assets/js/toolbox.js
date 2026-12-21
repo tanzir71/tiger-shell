@@ -127,11 +127,13 @@ function catalogue({ tools, jobs, fill, levels, stopWords = [], asks = [] }, exa
     const words = terms(query.value);
     let best = 1;
     let picks = [];
+    let task = "";
     for (const question of asks) {
       const count = terms(question.say).filter((w) => words.includes(w)).length;
       if (count > best) {
         best = count;
         picks = question.tools;
+        task = question.say;
       }
     }
     const rank = (name) => words.reduce((score, word) =>
@@ -142,7 +144,8 @@ function catalogue({ tools, jobs, fill, levels, stopWords = [], asks = [] }, exa
     matches.sort((a, b) => picks.indexOf(a.tool.id) - picks.indexOf(b.tool.id) ||
       rank(b.name) - rank(a.name) || a.level - b.level ||
       (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-    $("title").textContent = `${current.title}, ${matches.length} ${matches.length === 1 ? "tool" : "tools"}`;
+    $("title").textContent = task && matches.length ?
+      `${matches.length} ${matches.length === 1 ? "tool" : "tools"} to ${task}` : `${current.title}, ${matches.length} ${matches.length === 1 ? "tool" : "tools"}`;
     $("order").textContent = words.length ? "Best matches first" : "Easiest first";
     $("notice").hidden = matches.length > 0;
     $("notice").textContent = "No tools found. Try fewer words or another job.";
