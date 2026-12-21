@@ -15210,10 +15210,10 @@
    "title": "A picture was saved",
    "sheet": "Phone switches: What goes away while it is off",
    "note": "Two buttons, not three.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The live saved picture notice has no phone action. It retains Cover and Keep in notes. The fixture has no image thumbnail.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
+   "at": "2026-12-21T12:29Z",
    "compared": "2026-12-21T12:25Z",
    "points": [
     3,
