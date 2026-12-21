@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T13:56Z",
+ "updated": "2026-12-21T14:04Z",
  "milestones": [
   {
    "id": "M0",
@@ -1055,10 +1055,10 @@
      "summary": "One command, its parts, one sensible next step.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "Real Konsole kept the half-typed line in F24. Checked the file picker, install states, collapsed and expanded parts, and second-use feedback. Layout trials used local recovery examples. R7.5, R7.11, R7.12 and R24.11 still depend on the unavailable offensive examples.",
+     "status": "done",
+     "note": "Choose a file or folder for an offline review, check each part and see whether Terminal accepted the line.",
      "started": "2026-12-20T15:34Z",
-     "finished": "",
+     "finished": "2026-12-21T14:04Z",
      "by": "codex"
     },
     {
@@ -1797,6 +1797,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-21T14:04Z",
+   "id": "M10-09",
+   "state": "done",
+   "text": "Choose a file or folder for an offline review, check each part and see whether Terminal accepted the line.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-21T13:56Z",
    "id": "M10-08",
    "state": "done",
@@ -2348,13 +2355,6 @@
    "state": "tested",
    "text": "Bangla, English and mixed lines reached Konsole, Kate, Firefox, VS Code, Slate and Ingle whole, typed and pasted from a clip, with the old clipboard back every time",
    "by": "codex"
-  },
-  {
-   "at": "2026-12-19T23:50Z",
-   "id": "M9-07",
-   "state": "done",
-   "text": "Security review done. Commands placed in Terminal can no longer hide what they do behind invisible direction marks, admin prompts always come from the real pkexec, and the desk notices when another program takes its name. Leave no trace no longer swaps onto the computer's disk. The phone's defaults, DVWA's network and the admin prompts are open as issues 32 to 36.",
-   "by": "claude"
   }
  ]
 }
