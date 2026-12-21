@@ -72,7 +72,7 @@ class Areas:
             if inspect.isawaitable(value):
                 value = await value
             if action is not None and name not in ("find", "tools", "recipes", "phonefiles", "speech") and (name, action) not in {
-                    ("networks", "vpn"), ("panel", "indicators"), ("pairing", "check"), ("xray", "show"), ("cheats", "mine"), ("cheats", "lists"),
+                    ("look", "progress"), ("networks", "vpn"), ("panel", "indicators"), ("pairing", "check"), ("xray", "show"), ("cheats", "mine"), ("cheats", "lists"),
                     ("cheats", "apps"), ("cheats", "press"), ("stick", "usage"), ("clips", "search")}:
                 self.host.Changed(name)
             return value

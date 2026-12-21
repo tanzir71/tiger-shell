@@ -16,6 +16,7 @@ _recent = deque(maxlen=10)
 _activation = asyncio.Event()
 _files = {}
 _host = None
+reopen = []
 _PANELS = {"", "plasmashell", "org.kde.plasmashell", "tiger shell", "io.github.tanzir71.tigershell.ui"}
 
 
@@ -119,12 +120,15 @@ def state():
 
 
 def act(action, args):
+    global reopen
     if action == "point":
         x, y = args.get("x"), args.get("y")
         if any(type(v) is not int or not 0 <= v <= 65535 for v in (x, y)):
             raise ControlError("Expected the pointer position on this screen.")
         _host.ShowWindow(f"shortcut.point:{x},{y}")
         return {"ok": True, "message": "Shown"}
+    if isinstance(args.get("reopen"), list):
+        reopen = [name for name in ("Wireshark", "Burp Suite") if name in args["reopen"]]
     key = args.get("window", "")
     if not isinstance(key, str) or len(key) > 80:
         raise ControlError("Expected a window id.")

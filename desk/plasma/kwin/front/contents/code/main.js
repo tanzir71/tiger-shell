@@ -1,3 +1,14 @@
+function reopenAfterTheme(removed) {
+    // Only these two applications need a restart hint. Never send a window inventory.
+    const apps = [];
+    for (const w of workspace.windowList()) {
+        if (w === removed || !w.normalWindow) continue;
+        const name = (String(w.resourceClass) + " " + String(w.desktopFileName)).toLowerCase();
+        if (name.includes("wireshark")) apps.push("Wireshark");
+        if (name.includes("burpsuite") || name.includes("burp-suite")) apps.push("Burp Suite");
+    }
+    return apps;
+}
 function report(window) {
     const info = window ? {
         window: String(window.internalId),
@@ -11,6 +22,7 @@ function report(window) {
         title: String(window.caption),
         pid: Math.max(0, Number(window.pid) || 0)
     } : {resourceClass: "", title: "", pid: 0};
+    info.reopen = reopenAfterTheme(null);
     callDBus("io.github.tanzir71.TigerShell", "/io/github/tanzir71/TigerShell",
              "io.github.tanzir71.TigerShell.Desk", "Act", "front", "changed",
              JSON.stringify(info));
@@ -44,7 +56,7 @@ workspace.windowRemoved.connect(function (window) {
     if (!window.normalWindow && !window.modal) return;
     callDBus("io.github.tanzir71.TigerShell", "/io/github/tanzir71/TigerShell",
              "io.github.tanzir71.TigerShell.Desk", "Act", "front", "closed",
-             JSON.stringify({window: String(window.internalId)}));
+             JSON.stringify({window: String(window.internalId), reopen: reopenAfterTheme(window)}));
 });
 changed(workspace.activeWindow);
 

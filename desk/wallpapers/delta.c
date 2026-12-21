@@ -27,12 +27,18 @@ static unsigned char *render(int n,char**a,int W,int Hh){
  seed(sd);float*h=malloc(sizeof(float)*W*Hh),*mm=malloc(sizeof(float)*W*Hh);
  if(!h||!mm){free(h);free(mm);return NULL;}
  #pragma omp parallel for schedule(dynamic,8)
- for(int y=0;y<Hh;y++)for(int x=0;x<W;x++){h[y*W+x]=H((x-.5f*W)/Hh+3,(y-.5f*Hh)/Hh+5,&mm[y*W+x]);}
+ for(int y=0;y<Hh;y++){
+  for(int x=0;x<W;x++){h[y*W+x]=H((x-.5f*W)/Hh+3,(y-.5f*Hh)/Hh+5,&mm[y*W+x]);}
+  #ifdef TIGER_WEAVE
+  woven_row(Hh);
+  #endif
+ }
  float lo=1e9,hh=-1e9;for(int i=0;i<W*Hh;i++){if(h[i]<lo)lo=h[i];if(h[i]>hh)hh=h[i];}
  float*fb=calloc(W*Hh*3,sizeof(float));
  if(!fb||hh<=lo){free(h);free(mm);free(fb);return NULL;}
  #pragma omp parallel for schedule(dynamic,8)
- for(int y=0;y<Hh;y++)for(int x=0;x<W;x++){int x0=x>0?x-1:0,x1=x<W-1?x+1:x,y0=y>0?y-1:0,y1=y<Hh-1?y+1:y;
+ for(int y=0;y<Hh;y++){
+  for(int x=0;x<W;x++){int x0=x>0?x-1:0,x1=x<W-1?x+1:x,y0=y>0?y-1:0,y1=y<Hh-1?y+1:y;
   float dx=(h[y*W+x1]-h[y*W+x0])*Hh*.5f*bump,dy=(h[y1*W+x]-h[y0*W+x])*Hh*.5f*bump;
   float l=1/sqrtf(dx*dx+dy*dy+1);v3 N={-dx*l,-dy*l,l};
   float t=(h[y*W+x]-lo)/(hh-lo); t=ss(.1f,.92f,t+.22f*mm[y*W+x]);
@@ -46,6 +52,10 @@ static unsigned char *render(int n,char**a,int W,int Hh){
   float e=spec*(.60f*powf(sb,3.0f)+.55f*st);v3 rim=mix(c[2],c[3],.35f);
   float px=(x-.5f*W)/W,py=(y-.5f*Hh)/Hh;float V=1-vg*ss(.2f,.85f,sqrtf(px*px*1.2f+py*py*1.4f));
   float*o=fb+3*(y*W+x);float q=RIM*fr;v3 sp=mix(mix(c[1],c[2],.92f),hi,ss(.22f,1.0f,e/(spec+1e-4f)));o[0]=(k.x*dif+sp.x*e*1.15f+rim.x*q)*V;o[1]=(k.y*dif+sp.y*e*1.15f+rim.y*q)*V;o[2]=(k.z*dif+sp.z*e*1.15f+rim.z*q)*V;}
+  #ifdef TIGER_WEAVE
+  woven_row(Hh);
+  #endif
+ }
  free(h);free(mm);
  // fireflies
  unsigned s=sd*7919u+17;for(int i=0;i<ff;i++){s=s*1664525u+1013904223u;float fx=(s>>8)%100000/100000.f;s=s*1664525u+1013904223u;float fy=(s>>8)%100000/100000.f;s=s*1664525u+1013904223u;float fr=(s>>8)%1000/1000.f;

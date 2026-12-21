@@ -137,7 +137,7 @@ def state():
                     "image": t.image.as_uri(), "colours": t.palette} for t in available.values()],
         "wallpapers": [{"id": key, "name": key.title(), "image": (paths.WALLPAPERS / f"{key}.jpg").as_uri()}
                        for key in wallpaper.recipes()],
-        "refused": refused,
+        "refused": refused, "pattern": prefs.get("pattern", ""), "weaving": wallpaper.progress(),
     }
 
 
@@ -210,6 +210,13 @@ def _config(file, groups, key, value):
 
 def change(action, args):
     global _undo
+    if action == "next" and not args:
+        action, args = "theme", {"id": "--next"}
+    if action == "wallpaper" and set(args) == {"file"}:
+        args = {"id": wallpaper.import_picture(args["file"])}
+    again = action == "wallpaper" and args == {"id": "mine", "again": True}
+    if again:
+        args = {"id": "mine"}
     if action == "putBack" and set(args) != {"id"}:
         raise ControlError("Choose the last appearance change.")
     if action not in ("theme", "wallpaper", "textSize", "putBack") or set(args) - {"id", "login"}:
@@ -231,11 +238,16 @@ def change(action, args):
             _undo = None
             if settings.read().get("look", {}) != expected:
                 raise ControlError("Appearance has changed again.")
-            return _apply(field, old[field], False, old["wallpaper"])
+            return _apply(field, old[field], False, old["wallpaper"], variation=old["_variation"])
         _undo = None
         old = state()
-        result = _apply(action, args["id"], args.get("login", False))
-        if result["ok"] and not args.get("login") and args["id"] != old[action]:
+        old["_variation"] = settings.read().get("look", {}).get("variation", "")
+        choice = args["id"]
+        if action == "theme" and choice == "--next" and "login" not in args:
+            names = [row["id"] for row in old["themes"]]
+            choice = names[(names.index(old["theme"]) + 1) % len(names)]
+        result = _apply(action, choice, args.get("login", False), variation=uuid4().hex if again else None)
+        if result["ok"] and not args.get("login") and (choice != old[action] or again):
             token = uuid4().hex
             _undo = (token, time.monotonic() + 6, action, old, settings.read().get("look", {}))
             result.update(putBack=token, previous=old[action])
@@ -244,7 +256,7 @@ def change(action, args):
         _LOCK.release()
 
 
-def _apply(action, choice, login, previous_picture=None):
+def _apply(action, choice, login, previous_picture=None, *, variation=None):
     prefs = settings.read()
     look = prefs.setdefault("look", {})
     available, refused = catalogue()
@@ -333,14 +345,18 @@ def _apply(action, choice, login, previous_picture=None):
             theme = available.get(look.get("theme"), available["monsoon"])
             picture = choice
         try:
+            variant = look.get("variation", "") if variation is None else variation
             path = (available[picture].image if picture in available else
-                    wallpaper.picture(picture, theme.id, theme.palette))
+                    wallpaper.picture(picture, theme.id, theme.palette, variation=variant))
             if not path.is_file():
                 raise ControlError("The picture is missing. Choose another.", 4)
             step("Lock screen", _config, "kscreenlockerrc", ["Greeter", "Wallpaper", "org.kde.image", "General"],
                  "Image", path.as_uri())
             if step("Wallpaper", run, ["plasma-apply-wallpaperimage", str(path)]):
                 look["wallpaper"] = picture
+                if picture == "mine":
+                    look["variation"] = variant
+                    look["pattern"] = (path.name[:4] + "-" + path.name[4:8]).upper()
         except (OSError, ValueError, ControlError) as error:
             failures["Wallpaper"] = str(error)
     step("Restore point", appearance.remember, before)

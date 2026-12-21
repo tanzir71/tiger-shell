@@ -7,6 +7,7 @@
   "Meta+P": ["org.kde.kscreen.desktop", "ShowOSD"],
   "Meta+Shift+P": ["io.github.tanzir71.tigershell.phone.desktop", "_launch"],
   "Meta+T": ["org.kde.konsole.desktop", "_launch"],
+  "Meta+Shift+T": ["io.github.tanzir71.tigershell.nexttheme.desktop", "_launch"],
   "Meta+E": ["org.kde.dolphin.desktop", "_launch"],
   "Meta+L": ["ksmserver", "Lock Session"],
   "Ctrl+Alt+Del": ["io.github.tanzir71.tigershell.leave.desktop", "_launch"],

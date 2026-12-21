@@ -35,6 +35,10 @@ SDDM and Plymouth both use the theme name `tiger-shell`. The SDDM `theme.conf` g
 
 `State("look")` returns `theme`, `wallpaper`, `textSize` (100, 110, 125 or 150 percent), `colours`, `themes` (id, name, image URI, colours), `wallpapers` (id, name, image URI) and `refused` (folder to reason). Use `Act("look", "theme" | "wallpaper" | "textSize", {"id": ...})`. Only a supplied theme may take `login: true`, which runs `/usr/lib/tigershell/set-login-theme` with administrator approval. Under the configuration folder, `theme.json` feeds the desk and `slate.css` feeds Slate.
 
+The four tabs in `Look.qml` share one sheet. Super+Shift+T (`io.github.tanzir71.tigershell.nexttheme.desktop`) runs `desk theme --next`, or `Act("look","next",{})`, in catalogue order. KWin’s front reports can include `reopen`, the names of open Wireshark and Burp Suite windows. After a theme change the notice can restore it via the same single-use offer.
+
+`Act("look","wallpaper",{file})` takes an absolute local JPEG or PNG and keeps a private copy under a local id. The path and the copy stay out of portable loadouts. `{id:"mine",again:true}` requests another pattern. The look settings keep its `variation` and `pattern`. The renderer writes one byte per completed percent to a temporary file named by `TIGER_WEAVE_PROGRESS`. `State("look")` includes `pattern` and `weaving` (a percent during rendering, otherwise null). `Act("look","progress",{})` returns just the latter with `ok`.
+
 An appearance change without login can return `previous` and a single-use `putBack` id. For six seconds, `Act("look","putBack",{id})` restores the previous choice, including the wallpaper when changing theme. A newer appearance change cancels the offer. `Kit.RowQuestion` holds a small confirmation or undo in the affected row.
 
 A local theme lives under the state folder in `themes/<id>/theme.json`. Supply the same flat keys and opaque colours as a bundled theme. The first PNG or JPEG by name becomes the wallpaper. JSON and ordinary picture files only. The installed generator builds the system formats from the colours. The desk never loads a program from this folder.
@@ -73,7 +77,7 @@ desk find "plain words"      same answer as the launcher
 desk tool NAME               what it does, first command, what else does the job
 desk put "command line"      place it in the terminal in front, without running it
 desk type "text" [--terminal] put finished text into the app in front
-desk theme [ID [--login]]    show or change, optionally include the login screen
+desk theme [ID [--login] | --next]    show or change, optionally include the login screen
 desk wallpaper [ID | mine]
 desk phone list | pair | send FILE... | ring | forget
 desk arrivals | desk networks | desk devices
@@ -375,6 +379,8 @@ Only these tables. Unknown keys are refused with their name. It never holds a pa
 `tiger_shell = 1` is required. Tables and their fields are optional. The dock list uses the eleven IDs above. `keys` accepts `launcher`, `clips`, `cheats`, `control`, `phone` and `capture`. Use a single free Meta or Ctrl+Alt shortcut, Print, or `off`. `controls` takes quoted registry values for `wifi`, `bluetooth`, `sound.mic`, `sound.mute`, `sound.volume`, `screen.brightness`, `screen.night`, `notifications.quiet` and `xray`. `learned` keys must name installed steps. Counts are whole numbers; zero removes that step's progress.
 
 `loadout.read_rules()` and `write_rules()` share `arrival-rules.json` in the configuration folder with Arrivals. `when` is `a photo or PDF`, `a photo`, `a PDF`, `a screenshot` or `a file`. `lands` is `phone` or `stick`. `do` is `ask me`, `do nothing` or `keep a copy on the stick` (or `phone` for the other direction). `enabled` is optional and defaults to true. The list replaces the old rules. The first enabled match wins, up to ten rules.
+
+The show, save and check replies also include `rows`. Each has `label` and `after`, with `before` for a preview. An unavailable brightness control is marked `skipped` and omitted from the changes. The check still validates the complete file. A local picture id may be stored in the private undo record only.
 
 `Act("loadout", "check", {file})` returns `text`, `changes` and a one-use `review` valid for five minutes. `use` takes `{file, review}` after confirmation, checks the file and affected settings again, then records a single `what: "loadout"` history row. `desk undo` handles it; `Act("loadout", "undo", {})` refuses to undo an unrelated change. `show` returns TOML in `text`. `save` creates a new private file. Loadouts are at most 64 KiB. Appearance uses `qml6-module-qtquick-dialogs`.
 

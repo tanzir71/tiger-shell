@@ -1,17 +1,59 @@
 """Build a wallpaper once per device, palette and native screen size."""
 from hashlib import sha256
+import io
 import json
 import os
 from pathlib import Path
+import re
+import stat
 import tempfile
 import threading
 
-from . import paths
+from . import paths, settings
 from .controls import ControlError
 from .run import run
 
 _CACHE = paths.STATE / "wallpapers"
 _LOCK = threading.Lock()
+_progress = None
+
+
+def progress():
+    path = _progress
+    if path is None:
+        return None
+    try:
+        return min(98, path.stat().st_size)
+    except OSError:
+        return 0
+
+
+def personal(key):
+    return isinstance(key, str) and re.fullmatch(r"local-[a-f0-9]{32}-(png|jpg)", key) is not None
+
+
+def import_picture(file):
+    """Keep an ordinary local PNG or JPEG. The original path never goes into a loadout."""
+    from PIL import Image
+    if not isinstance(file, str) or not file.startswith("/") or file.startswith("//") or not file.isprintable():
+        raise ControlError("Choose a picture from this computer.")
+    limit = 32 * 1024 * 1024
+    with os.fdopen(os.open(file, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_size > limit:
+            raise ControlError("Choose a PNG or JPEG up to 32 MB.")
+        data = stream.read(limit + 1)
+    try:
+        with Image.open(io.BytesIO(data), formats=("JPEG", "PNG")) as image:
+            if len(data) > limit or image.width * image.height > 40000000:
+                raise ControlError("Choose a picture up to 40 megapixels and 32 MB.")
+            suffix = "png" if image.format == "PNG" else "jpg"
+            image.load()
+    except (OSError, ValueError, Image.DecompressionBombError, SyntaxError) as error:
+        raise ControlError("Choose a readable PNG or JPEG.") from error
+    key = f"local-{sha256(data).hexdigest()[:32]}-{suffix}"
+    settings.write_private(_CACHE / f"{key}.{suffix}", data)
+    return key
 
 
 def recipes():
@@ -79,7 +121,10 @@ def _parameters(recipe, digest):
                              r["vignette"], r["rim"])]
 
 
-def picture(choice, theme, palette=None):
+def picture(choice, theme, palette=None, *, variation=""):
+    global _progress
+    if personal(choice):
+        return _CACHE / f"{choice}.{choice[-3:]}"
     available = recipes()
     if choice != "mine":
         if choice not in available:
@@ -92,7 +137,10 @@ def picture(choice, theme, palette=None):
         recipe = dict(available["monsoon"], colours=[palette[k].lstrip("#") for k in (
             "surfaceTerminal", "surfaceWindow", "surfaceRaised", "accentBase", "textPrimary")])
     width, height = screen_size()
-    args = _parameters(recipe, _seed())
+    seed = _seed()
+    if variation:
+        seed = sha256(seed + variation.encode()).digest()
+    args = _parameters(recipe, seed)
     key = sha256(" ".join(args).encode()).hexdigest()[:20]
     output = _CACHE / f"{key}-{width}x{height}.png"
     with _LOCK:
@@ -104,8 +152,13 @@ def picture(choice, theme, palette=None):
             raise ControlError("The wallpaper renderer is missing. Install the Tiger Shell look package.", 4)
         with tempfile.TemporaryDirectory(dir=_CACHE) as directory:
             temp = Path(directory) / "weave.png"
-            result = run(["nice", "-n", "15", str(binary), str(temp), str(width), str(height), *args],
-                         timeout=120, env={"LC_ALL": "C", "OMP_NUM_THREADS": str(min(4, os.cpu_count() or 1))})
+            _progress = Path(directory) / "progress"
+            try:
+                result = run(["nice", "-n", "15", str(binary), str(temp), str(width), str(height), *args],
+                             timeout=120, env={"LC_ALL": "C", "OMP_NUM_THREADS": str(min(4, os.cpu_count() or 1)),
+                                               "TIGER_WEAVE_PROGRESS": str(_progress)})
+            finally:
+                _progress = None
             if not result.ok:
                 raise ControlError(result.message, 1)
             temp.chmod(0o600)

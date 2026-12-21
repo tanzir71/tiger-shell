@@ -102,7 +102,7 @@ def _shortcut(name, value):
         raise ControlError(f"Check keys.{name}. {value} is reserved.")
 
 
-def validate(data, controls):
+def validate(data, controls, *, local=False):
     allowed = {"look": ("theme", "wallpaper"), "dock": ("apps",), "keys": shortcuts.PORTABLE,
                "controls": CONTROLS, "arrivals": ("rules",), "learned": _steps(), "workspaces": ("names",),
                "tools": tools.catalogue()[0] if "tools" in data else ()}
@@ -116,7 +116,7 @@ def validate(data, controls):
         available = theme.catalogue()[0]
         if "theme" in look:
             _choice("look.theme", look["theme"], available)
-        if "wallpaper" in look:
+        if "wallpaper" in look and not (local and wallpaper.personal(look["wallpaper"])):
             _choice("look.wallpaper", look["wallpaper"], {*available, *wallpaper.recipes(), "mine"})
         for name, value in look.items():
             if not re.fullmatch("[a-zA-Z0-9][a-zA-Z0-9 _-]{0,79}", value):
@@ -160,6 +160,8 @@ def validate(data, controls):
 
 
 def _display(table, value):
+    if table == "look" and wallpaper.personal(value):
+        return "Your picture"
     if table == "tools":
         return ("Question answered" if value["asked"] else "Question open") + f", used {value['used']} times"
     if table in ("dock", "workspaces"):
@@ -172,6 +174,36 @@ def _display(table, value):
     return str(value)
 
 
+def _summary(data):
+    defaults = {entry[0].split(".")[-2]: key for key, entry in
+                json.loads(shortcuts._MAP.read_text(encoding="utf-8")).items() if entry[0].endswith(".desktop")}
+    changed = sum(value != defaults.get(key) for key, value in data.get("keys", {}).items())
+    tools_learnt = sum(tool_progress.known(record) for record in data.get("tools", {}).values())
+    dock = data.get("dock", {}).get("apps")
+    return [{"label": "Theme", "after": data.get("look", {}).get("theme", "Unavailable").title()},
+            {"label": "Dock", "after": f"{len(dock)} apps" if dock is not None else "Unavailable"},
+            {"label": "Keys", "after": f"{changed} of your own" if "keys" in data else "Unavailable"},
+            {"label": "Arrival rules", "after": str(len(data["arrivals"]["rules"])) if "arrivals" in data else "Unavailable"},
+            {"label": "Learnt", "after": f"{tools_learnt} tools"}]
+
+
+def _row(table, name, label, old, new):
+    def brief(value):
+        if table == "look" and value in ("monsoon", "padma", "neel", "jonaki"):
+            return value.title()
+        if table == "keys":
+            return value.replace("Meta", "Super").replace("+", " ")
+        if table == "dock" and value and set(old) == set(new) and old[0] != new[0]:
+            if [v for v in old if v != new[0]] == new[1:]:
+                return value[0].title() + " first"
+        return _display(table, value)
+    if table == "keys":
+        label = name.title() + " key"
+    if table == "dock":
+        label = "Dock"
+    return {"label": label, "before": brief(old), "after": brief(new)}
+
+
 class Loadout:
     """Runs in a control worker. Only the existing session loop touches D-Bus."""
     def __init__(self, host):
@@ -182,7 +214,7 @@ class Loadout:
     def bus(self, coroutine):
         return asyncio.run_coroutine_threadsafe(coroutine, self.host.loop).result()
 
-    def snapshot(self, wanted=None):
+    def snapshot(self, wanted=None, *, reviewing=False):
         whole = wanted is None
         wanted = wanted or {}
         data = {"tiger_shell": 1}
@@ -194,9 +226,9 @@ class Loadout:
                 return
             try:
                 value = get()
-                validate({"tiger_shell": 1, table: {name: value}}, self.controls)
+                validate({"tiger_shell": 1, table: {name: value}}, self.controls, local=not whole)
             except (ControlError, TimeoutError, OSError, ValueError) as error:
-                if not whole:
+                if not whole and not (reviewing and table == "controls" and name == "screen.brightness"):
                     raise ControlError(f"Cannot read {table}.{name}. {error}", 4) from error
                 skipped.append(f"{table}.{name}")
             else:
@@ -226,7 +258,7 @@ class Loadout:
             records = tool_progress.progress()
             for key in records if whole else wanted["tools"]:
                 add("tools", key, lambda: records.get(key, tool_progress.empty()))
-        return validate(data, self.controls), dates, skipped
+        return validate(data, self.controls, local=not whole), dates, skipped
 
     def export(self, path=None):
         import tomlkit
@@ -237,20 +269,27 @@ class Loadout:
         validate(tomllib.loads(text), self.controls)
         if path is not None:
             _write(path, text)
-        return {"ok": True, "text": text if path is None else "Saved", "skipped": skipped}
+        return {"ok": True, "text": text if path is None else "Saved", "skipped": skipped, "rows": _summary(data)}
 
-    def preview(self, path):
+    def preview(self, path, rows=None):
         raw = _read(path)
         try:
             desired = validate(tomllib.loads(raw), self.controls)
-        except tomllib.TOMLDecodeError as error:
+        except (tomllib.TOMLDecodeError, ControlError) as error:
+            # Only quote a short theme name, never arbitrary content from an invalid file.
+            for number, line in enumerate(raw.splitlines(), 1):
+                match = re.fullmatch(r"""\s*theme\s*=\s*["']?([a-zA-Z0-9_-]{1,40})["']?\s*""", line)
+                if match and match[1] not in theme.catalogue()[0]:
+                    raise ControlError(f'Line {number}: “theme = {match[1]}”. The themes are monsoon, padma, jonaki and neel.') from error
+            if isinstance(error, ControlError):
+                raise
             raise ControlError(f"Check the TOML in this loadout: {ascii(str(error))[:220]}") from error
         # Applying a theme normally selects its wallpaper. Make that visible and reversible.
         look = desired.get("look", {})
         implied = "theme" in look and "wallpaper" not in look
         if implied:
             look["wallpaper"] = look["theme"]
-        old, dates, _ = self.snapshot(desired)
+        old, dates, skipped = self.snapshot(desired, reviewing=True)
         if "names" in desired.get("workspaces", {}):
             # A shorter portable list renames the first desktops and keeps any others.
             names = desired["workspaces"]["names"]
@@ -276,18 +315,26 @@ class Loadout:
                 label = labels.get(table, {}).get(name, f"Shortcut for {name}")
                 if previous != value:
                     lines.append(f"{label}: {_display(table, previous)} → {_display(table, value)}")
+                    if rows is not None:
+                        rows.append(_row(table, name, label, previous, value))
                 elif value == "mine":
                     lines.append("Weave the picture again in the new colours.")
+                    if rows is not None:
+                        rows.append({"label": "Wallpaper", "before": "Your pattern", "after": "New colours"})
+        if rows is not None and "controls.screen.brightness" in skipped:
+            rows.append({"label": "Brightness", "before": "No screen control here", "after": "left out", "skipped": True})
         return raw, before, after, dates, lines
 
     def check(self, path):
-        plan = self.preview(path)
+        rows = []
+        plan = self.preview(path, rows)
         token = uuid4().hex
         while len(self.reviews) >= 16:
             self.reviews.pop(next(iter(self.reviews)))
         self.reviews[token] = (time.monotonic(), path, plan)
-        return {"ok": True, "review": token, "changes": plan[-1],
-                "text": "\n".join(plan[-1]) or "No settings would change."}
+        lines = plan[-1] + [f"{r['label']} left out. {r['before']}." for r in rows if r.get("skipped")]
+        return {"ok": True, "review": token, "changes": plan[-1], "rows": rows,
+                "text": "\n".join(lines) or "No settings would change."}
 
     def _set(self, table, values, dates, added):
         if table == "look":
@@ -358,7 +405,7 @@ class Loadout:
         return {"ok": True, "message": "Applied. Use desk undo to restore your settings."}
 
     def restore(self, row):
-        before = validate(row.get("from"), self.controls)
+        before = validate(row.get("from"), self.controls, local=True)
         current, dates, _ = self.snapshot(before)
         if "workspaces" in before and current["workspaces"] != row["to"].get("workspaces"):
             raise ControlError("The workspace list changed. Check the names before undoing this loadout.", 1)

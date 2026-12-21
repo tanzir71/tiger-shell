@@ -365,7 +365,7 @@ def test_kglobalaccel_actions():
     """KGlobalAccel 6.7 ignores NoDisplay entries in its private directory."""
     wanted = json.loads((paths.PLASMA / "config/shortcuts.json").read_text())
     files = list((paths.LIB / "apps/kglobalaccel").glob("*.desktop"))
-    assert len(files) == 7
+    assert len(files) == 8
     for entry in files:
         config = ConfigParser()
         config.read(entry, encoding="utf-8")
@@ -375,7 +375,10 @@ def test_kglobalaccel_actions():
         for key in action["X-KDE-Shortcuts"].split(";"):
             assert wanted[key] == [entry.name, "_launch"]
         name = entry.stem.split(".")[-1]
-        assert action["Exec"] == "desk ui toggle " + ("shortcut" if name == "cheats" else name)
+        if name == "nexttheme":
+            assert action["Exec"] == "desk theme --next"
+        else:
+            assert action["Exec"] == "desk ui toggle " + ("shortcut" if name == "cheats" else name)
 
 
 def test_admin_action_prompts():

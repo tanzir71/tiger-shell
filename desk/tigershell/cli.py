@@ -23,7 +23,7 @@ HELP = """desk — control Tiger Shell from the terminal
   find "words" | tool NAME     Search the desk or look up a tool
   put "line"                   Fill the terminal without pressing Enter
   type "text" [--terminal]     Paste text into the active window
-  theme [ID [--login]]         Show or change the theme, optionally at login
+  theme [ID [--login] | --next] Show or change the theme, optionally at login
   wallpaper [ID | mine]        Show or change the picture
   capture MODE                 Area, window, screen, record or text
   practice start|open|stop SITE  Use dvwa or juice-shop on this computer
@@ -73,6 +73,8 @@ def parse(words: list[str]) -> Request:
         return Request("Find", (" ".join(args),), 4)
     if cmd == "type" and (count == 1 or count == 2 and args[1] == "--terminal"):
         return Request("Type", (args[0], count == 2), 2)
+    if cmd == "theme" and args == ["--next"]:
+        return act("look", "next", 3)
     if cmd in ("theme", "wallpaper") and count <= 1:
         return act("look", cmd, 3, **({"id": args[0]} if args else {}))
     if cmd == "theme" and count == 2 and args[1] == "--login":

@@ -23,7 +23,7 @@ def test_appearance_undo_is_short_lived_and_preserves_the_picture(monkeypatch, c
     monkeypatch.setattr(theme, "state", saved.copy)
     monkeypatch.setattr(settings, "read", lambda: {"look": saved.copy()})
 
-    def apply(action, choice, login, previous_picture=None):
+    def apply(action, choice, login, previous_picture=None, *, variation=None):
         saved.update(theme=choice, wallpaper=previous_picture or choice)
         return {"ok": True}
 

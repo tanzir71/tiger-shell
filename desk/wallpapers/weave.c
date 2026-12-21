@@ -1,6 +1,25 @@
 // cc -O3 -ffast-math -fopenmp weave.c -o weave -lpng -lm
 // Reuse the supplied height field and lighting; encode directly to a lossless PNG.
 #define TIGER_WEAVE
+#include <stdio.h>
+#include <stdlib.h>
+
+// One byte per percent completed across the two passes. Reserve the end for PNG encoding.
+static FILE *progress;
+static void woven_row(int height) {
+    static int rows, percent;
+    if (!progress) return;
+    #pragma omp critical
+    {
+        int done = ++rows * 49 / height;
+        while (percent < done) {
+            fputc('.', progress);
+            fflush(progress);
+            percent++;
+        }
+    }
+}
+
 #include "delta.c"
 #include <png.h>
 #include <stdint.h>
@@ -24,7 +43,10 @@ int main(int argc, char **argv) {
             if (strlen(argv[i]) != 6 || strspn(argv[i], "0123456789ABCDEFabcdef") != 6) return 2;
         } else if (i != 18 && !valid_number(argv[i], 10, 1)) return 2;
     }
+    const char *file = getenv("TIGER_WEAVE_PROGRESS");
+    if (file) progress = fopen(file, "wx");
     unsigned char *pixels = render(argc, argv, width, height);
+    if (progress) fclose(progress);
     if (!pixels) {
         fputs("Could not draw the wallpaper. Check available memory.\n", stderr);
         return 1;

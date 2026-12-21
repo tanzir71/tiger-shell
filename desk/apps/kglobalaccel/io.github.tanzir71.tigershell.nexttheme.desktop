@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Next theme
+Exec=desk theme --next
+Icon=preferences-desktop-theme
+X-KDE-Shortcuts=Meta+Shift+T

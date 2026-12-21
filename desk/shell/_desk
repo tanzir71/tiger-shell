@@ -47,7 +47,7 @@ case $words[2] in
       _values 'site' dvwa juice-shop
     fi ;;
   app) _values 'app' toolbox watch ingle slate vault phone ;;
-  theme) _values 'theme' monsoon padma jonaki neel ;;
+  theme) _values 'theme' monsoon padma jonaki neel --next ;;
   wallpaper) _values 'wallpaper' mine monsoon padma jonaki neel sundar kalo kash shimul ;;
   phone)
     if (( CURRENT == 3 )); then
