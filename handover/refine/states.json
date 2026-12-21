@@ -8787,11 +8787,11 @@
    "title": "Signing in",
    "sheet": "Starting, signing in, locking, leaving: Signing in and unlocking look the same",
    "note": "Clock 64, date 15, no year. The field sits 72 below the date, not at the foot of the screen. The session list is gone: only Wayland is offered.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "SDDM test mode shows one account, field, keyboard and simulated power capability in the pictured places. Time, date and account vary. Test callback selected the absolute plasma.desktop Wayland path with X11 also present.",
    "by": "codex",
-   "at": "2026-12-21T03:13Z",
-   "compared": "2026-12-21T03:11Z",
+   "at": "2026-12-21T03:14Z",
+   "compared": "2026-12-21T03:13Z",
    "points": [
     4,
     5
@@ -8820,7 +8820,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:11Z",
-   "compared": "2026-12-21T03:11Z",
+   "compared": "2026-12-21T03:13Z",
    "points": [
     3,
     4
@@ -8849,7 +8849,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:11Z",
-   "compared": "2026-12-21T03:11Z",
+   "compared": "2026-12-21T03:13Z",
    "points": [
     1,
     1
@@ -8878,7 +8878,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:13Z",
-   "compared": "2026-12-21T03:11Z",
+   "compared": "2026-12-21T03:13Z",
    "points": [
     3,
     4
@@ -8907,7 +8907,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:13Z",
-   "compared": "2026-12-21T03:11Z",
+   "compared": "2026-12-21T03:13Z",
    "points": [
     4,
     5
@@ -8936,7 +8936,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:13Z",
-   "compared": "2026-12-21T03:11Z",
+   "compared": "2026-12-21T03:13Z",
    "points": [
     3,
     4
@@ -8965,7 +8965,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:13Z",
-   "compared": "2026-12-21T03:11Z",
+   "compared": "2026-12-21T03:13Z",
    "points": [
     1,
     2
@@ -8994,7 +8994,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:13Z",
-   "compared": "2026-12-21T03:11Z",
+   "compared": "2026-12-21T03:13Z",
    "points": [
     7,
     8
@@ -9023,7 +9023,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:11Z",
-   "compared": "2026-12-21T03:11Z",
+   "compared": "2026-12-21T03:13Z",
    "points": [
     3,
     4
@@ -9052,7 +9052,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:11Z",
-   "compared": "2026-12-21T03:11Z",
+   "compared": "2026-12-21T03:13Z",
    "points": [
     3,
     4
