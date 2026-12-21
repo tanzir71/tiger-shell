@@ -15429,10 +15429,10 @@
    "title": "Not yet",
    "sheet": "Offline learning paths",
    "note": "Helps with where to look. Never shows the answer.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the wrong finding, 2/3 colours. Amber clue points to a column in the local log and withholds the result. Uses a real field.",
    "by": "codex",
-   "at": "2026-12-21T09:54Z",
+   "at": "2026-12-21T09:55Z",
    "compared": "2026-12-21T09:54Z",
    "points": [
     2,
