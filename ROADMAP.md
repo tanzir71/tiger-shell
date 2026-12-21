@@ -4,7 +4,7 @@ Written by `handover/state.py`. Do not edit by hand. The same data drives the ro
 
 Built means the code is in. Tested comes at the end, for everything at once.
 
-## The desk: 110 of 122 built
+## The desk: 111 of 122 built
 
 ### M0 Open the repo (2 of 2)
 
@@ -215,7 +215,7 @@ The less common moments, and the last look at all of them.
 | M12-19 The Shelf | Built | Drop files on the island and drag them out in another workspace |
 | M12-20 Phone switches | Planned |  |
 
-### M13 Optional (3 of 4)
+### M13 Optional (4 of 4)
 
 Offline investigations, local alarms, notes and screenshot privacy.
 
@@ -224,7 +224,7 @@ Offline investigations, local alarms, notes and screenshot privacy.
 | M13-01 Offline learning paths | Built | Investigate account events, recorded traffic and files in 18 offline lessons. |
 | M13-02 Three alarms in Watch | Built | Watch can warn you about router changes, new listening programs and extra USB keyboards. |
 | M13-03 Keep it in notes | Built | Keep a terminal result, selected words, a picture or dictation in the notes for your workspace. |
-| M13-04 Cover before you share | Building now |  |
+| M13-04 Cover before you share | Built | Review pictures before sending them to your phone and save a covered copy with private details removed. |
 
 ### Later, the desk
 
