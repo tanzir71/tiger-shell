@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T00:08Z",
+ "updated": "2026-12-21T00:14Z",
  "milestones": [
   {
    "id": "M0",
@@ -1417,10 +1417,10 @@
      "summary": "Names, makers, and a closer look with the right recipe.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Watch puts new devices first and keeps names and history separate for each connection",
      "started": "2026-12-21T00:08Z",
-     "finished": "",
+     "finished": "2026-12-21T00:14Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T00:14Z",
+   "id": "M12-05",
+   "state": "done",
+   "text": "Watch puts new devices first and keeps names and history separate for each connection",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T00:08Z",
    "id": "M12-04",
@@ -2228,13 +2235,6 @@
    "id": "M1-05",
    "state": "tested",
    "text": "Checked all four desktop and phone release combinations using local sample data.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:25Z",
-   "id": "M1-04",
-   "state": "tested",
-   "text": "All 13 contents links opened their sections and no progress label was clipped at 1100 pixels.",
    "by": "codex"
   }
  ]
