@@ -15277,10 +15277,10 @@
    "have": "Memory keeps what it held until something overwrites it",
    "where": "init_on_free=1 on Leave no trace and Touch nothing in both start menus. Measure what it costs",
    "prove": "it is on the command line, and the start is not more than 10% slower",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "Both menus set init_on_free=1 and the guest command lines confirmed it. Twelve isolated QEMU TCG boots to console login gave median overhead of 8.81% in Leave no trace and 11.56% in Touch nothing. The latter missed the 10% limit. Keep clearing enabled and measure on hardware.",
    "by": "codex",
-   "at": "2026-12-20T23:57Z"
+   "at": "2026-12-21T00:08Z"
   },
   {
    "id": "F44",

@@ -99,7 +99,7 @@ network in every mode, so strangers on the same network can ask to pair.
 
 | Listener | Seen | Where |
 |---|---|---|
-| KDE Connect | TCP and UDP 1716 on every network, in the session | #36, for Touch nothing |
+| KDE Connect | TCP and UDP 1716 in the session. In Touch nothing, waits for Phone | QEMU, M12-04 |
 | The desk service and window host | Nothing | |
 | Practice sites | 127.0.0.1:42000 and 42001 only, while started; the desk refuses another listener on those ports | From the code |
 | MariaDB | 127.0.0.1:3306 from DVWA's start until restart | Now said by the Stop control, the manual and the contract |
@@ -110,12 +110,44 @@ The full list with everything on, on a running stick, is #36.
 ## 6. Leave no trace and Touch nothing
 
 Neither mode opens the encrypted space, and the desk itself never mounts, swaps or writes to the computer's
-disks. Touch nothing passes `noswap noautomount systemd.swap=no`, and the stick helper and windows refuse it.
+disks. Touch nothing passes `noswap noautomount systemd.swap=no init_on_free=1`, and the stick helper and windows refuse it.
 
 | Finding | State |
 |---|---|
 | Leave no trace passed nothing to stop swap on the computer's disk. The pinned live-boot and systemd shouldn't use it anyway, but nothing said so | Fixed: `systemd.swap=no` on Leave no trace in both boot menus and the M8 brief |
-| On Plasma, Kali's `noautomount` does nothing: it only changes a GNOME setting | #36 |
-| My desk asks for the passphrase of any encrypted disk on the computer | #36 |
+| On Plasma, Kali's `noautomount` does nothing: it only changes a GNOME setting | M12-04 adds UDisks hints and a Polkit rule with a fresh administrator challenge |
+| My desk asks for the passphrase of any encrypted disk on the computer | M12-04 limits persistence discovery to the boot disk and its labeled partition 3 |
 | Read-only probing at boot, LVM and RAID, swap, password-free root for the live user | #36, on a running stick |
-| Memory is not cleared at shutdown | #36 |
+| Memory is not cleared at shutdown | M12-04 sets `init_on_free=1` in the two private modes. It covers pages as they are freed, not all RAM on power loss. |
+
+### M12-04 guest observations
+
+The disposable QEMU guest used the Kali 7.2.15 kernel, live-boot 20250815, a live filesystem from the
+QA container, the Tiger KDE Connect packages and the image's initramfs hook. It had no network adapter.
+The guest booted directly with the menu arguments. This was not a full release ISO or a physical USB test.
+
+- In a fresh Leave no trace login, KDE Connect reported LAN enabled and Bluetooth disabled. Starting the
+  desk service and reading Phone left Bluetooth disabled. There was no radio in the guest.
+- With Touch nothing, `ss -ltnup` had no listener on 1716 after XDG startup, the desk's state request or
+  opening Arrivals. Opening Phone enabled the Bluetooth provider and started TCP and UDP 1716.
+- A second writable ext4 disk had `UDISKS_AUTO=0` and `UDISKS_SYSTEM=1`. Clicking TestDrive in Dolphin
+  twice brought up the KDE administrator prompt naming the disk and mount operation both times. After
+  cancellation it remained unmounted. The entire disk matched its pre-boot SHA-256 after shutdown.
+- My desk asked once for the boot disk's third partition. The second disk had its own LUKS2 partition 3
+  with the same label. It was never requested and its whole-disk SHA-256 stayed unchanged. The result
+  was the same with a second disk encrypted as a whole.
+
+The two private menu entries both carried `init_on_free=1`. I timed 12 separate boots, alternating
+the order of each pair. The guest used QEMU TCG, two virtual CPUs, 3 GiB of RAM, no other VMs running
+and the same kernel and initramfs. Times are guest uptime at the first automatic console login, before
+Plasma. Each row shows three measurements in seconds for each setting, then the change in the median.
+
+| Start mode | Without clearing | With clearing | Median change |
+|---|---|---|---|
+| Leave no trace | 37.66, 36.52, 36.99 | 40.75, 40.25, 40.07 | 36.99 to 40.25 (+8.81%) |
+| Touch nothing | 43.12, 36.33, 35.98 | 41.99, 40.52, 40.53 | 36.33 to 40.53 (+11.56%) |
+
+Touch nothing exceeded the 10% goal under software emulation. Memory clearing remains enabled.
+Issue 36 still needs an expendable computer and real USB media. Check live-user administrator privileges,
+listeners with all services running, swap, probing and mount times, LVM and RAID, home and download permissions,
+and starting from a USB SSD that reports itself as fixed. Repeat the drive, phone and boot-time checks there.

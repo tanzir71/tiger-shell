@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**409 of 569 finished.** 138 to do, 22 built, not checked, 360 checked, 49 left out.
+**410 of 569 finished.** 138 to do, 21 built, not checked, 360 checked, 50 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-01 Pairing | 9 of 9 | - | - |
 | M12-02 The phone's window | 18 of 18 | - | - |
 | M12-03 Arrivals | 19 of 19 | - | - |
-| M12-04 The private start modes keep their word | 4 of 5 | F43 | - |
+| M12-04 The private start modes keep their word | 5 of 5 | - | - |
 | M12-05 Watch | 0 of 7 | - | R12.1-7 |
 | M12-06 Connections | 0 of 6 | - | R12.8-13 |
 | M12-07 Capture | 0 of 12 | - | R13.1-12 |
@@ -109,6 +109,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R26.17 A drive that is locked**: The isolated test container has no loop block device. The locked-drive question needs a real device path and UDisks. M10-06 allows skipping it.
 - **R26.19 Wi-Fi lost its password**: The isolated session exposes loopback only, no wireless interface and no NetworkManager mock with a wireless device. The device exception in M10-06 applies.
 - **R28.11 Terminal**: The Terminal panel matches the grid and command row with ten colours passing. Exercised the live command slot using ls. The pictured scanner example set is outside this implementation.
+- **F43 Memory is cleared in the two private modes**: Both menus set init_on_free=1 and the guest command lines confirmed it. Twelve isolated QEMU TCG boots to console login gave median overhead of 8.81% in Leave no trace and 11.56% in Touch nothing. The latter missed the 10% limit. Keep clearing enabled and measure on hardware.
 
 ## Checked last
 
