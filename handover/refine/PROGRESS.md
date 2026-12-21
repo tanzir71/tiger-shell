@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**614 of 640 finished.** 11 to do, 15 built, not checked, 515 checked, 99 left out.
+**615 of 640 finished.** 11 to do, 14 built, not checked, 516 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-17 The website says what waits | 3 of 3 | - | - |
 | M12-18 Small screens, and the last look | 1 of 1 | - | - |
 | M12-19 The Shelf | 1 of 1 | - | - |
-| M12-20 Phone switches | 3 of 18 | R29.4-14, F54, F55, F56, F57 | - |
+| M12-20 Phone switches | 4 of 18 | R29.5-14, F54, F55, F56, F57 | - |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
@@ -171,6 +171,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R29.1 Phone settings** (2026-12-21, codex): Compared the four settings, grouped rows, sidebar, heading and dock button. Aurorae reduces the client by its frame and the kit supplies a gear.
 - **R29.2 The link is off** (2026-12-21, codex): The remembered phone, subdued controls and Turn it on match. Only Arrivals remains available because the other tabs require a link.
 - **R29.3 No phone yet** (2026-12-21, codex): Compared the small welcome view, tiger, three uses and two actions. Desk naming is available during pairing when KDE Connect can announce the name.
+- **R29.4 Control centre, on** (2026-12-21, codex): Compared the new switch and battery row in the expanded Plasma control centre. The regular brightness and volume controls keep the kit icons.
 - **X6.1 Run here** (2026-12-21, codex): Compared the command, three facts and three buttons at 644 by 208. The subtitle explains the addresses that ss reports because a local listening socket alone cannot establish reachability. The sampled accent crosses the button text.
 - **X6.2 Running** (2026-12-21, codex): Matched the two incoming lines, elapsed time, thin bar and Stop. The defensive version reads saved Watch addresses and observation times. The bar shows elapsed time against the 30 second limit.
 - **X6.3 What it found** (2026-12-21, codex): Compared the one-line summary, three program rows, timing and result buttons. The last column reports local or network binding without promising a firewall allows traffic. The small colour difference is at the text edge.
@@ -207,4 +208,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X3.4 A long result** (2026-12-21, codex): Same terminal block, first 20 summary, working full result link, time and status. Sample output comes from a local review log. KWin rounds the edges.
 - **X3.6 From Capture** (2026-12-21, codex): Picture saved, detail and three actions including Keep in notes in the no-phone case. The running desktop and the software shadow differ behind the notice.
 - **X3.7 Looks like a secret** (2026-12-21, codex): Same warning with the line number and three choices. No private text appears. The desktop behind the Plasma shadow is live.
-- **X3.8 Padma** (2026-12-21, codex): Same light result card with a timestamp, three output lines and success mark. Sample is a local file with fictional addresses and an actual command completion label.

@@ -15065,10 +15065,10 @@
    "title": "Control centre, on",
    "sheet": "Phone switches: Where else it is switched",
    "note": "A row of its own under the tiles. It is there only after a phone was paired once.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the new switch and battery row in the expanded Plasma control centre. The regular brightness and volume controls keep the kit icons.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
+   "at": "2026-12-21T12:29Z",
    "compared": "2026-12-21T12:25Z",
    "points": [
     15,
