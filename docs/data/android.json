@@ -3,7 +3,7 @@
  "track": "phone",
  "title": "Phone app",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T14:03Z",
+ "updated": "2026-12-21T14:23Z",
  "milestones": [
   {
    "id": "A1",
@@ -465,10 +465,10 @@
       "arrivals",
       "phone"
      ],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Added X10 shared folder browser over paired tiger-folder channel with SHA-256 verified copies, Stop, Bluetooth wait retry and offline Comes later",
      "started": "2026-12-21T14:03Z",
-     "finished": "",
+     "finished": "2026-12-21T14:23Z",
      "by": "gemini"
     },
     {
@@ -499,6 +499,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T14:23Z",
+   "id": "A8-01",
+   "state": "done",
+   "text": "Added X10 shared folder browser over paired tiger-folder channel with SHA-256 verified copies, Stop, Bluetooth wait retry and offline Comes later",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-21T12:55Z",
    "id": "A7-05",
