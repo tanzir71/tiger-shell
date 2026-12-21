@@ -12058,10 +12058,10 @@
    "title": "Which of the two?",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "Opens from After this. Both sentences are already in tools.json, one in each tool.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Two local recovery cards have individual Use buttons. The bottom control returns to the tool.",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T14:01Z",
    "points": [
     4,
