@@ -3196,10 +3196,10 @@
    "title": "A practice site",
    "sheet": "Notices and questions: Admin prompts: each one names its own job",
    "note": "Plasma draws the window. We own the icon, the two sentences and the colours.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The policy names the practice site and its scope. Plasma 6.7.4 QuickAuthDialog shows its own lock instead of the practice icon. policykitlistener.cpp ignores the policy icon.",
    "by": "codex",
-   "at": "2026-12-20T16:57Z",
+   "at": "2026-12-21T03:39Z",
    "compared": "2026-12-20T16:57Z",
    "points": [
     2,
