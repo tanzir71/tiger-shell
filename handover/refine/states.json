@@ -8816,10 +8816,10 @@
    "title": "Locked, after a key or a move",
    "sheet": "Starting, signing in, locking, leaving: Signing in and unlocking look the same",
    "note": "Same clock, same place. Until then only the clock shows, with “Press any key” after 3 seconds.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Space woke the native test locker. Same clock, account row, field and keyboard. Account and time are live. Wallpaper sampling and text edges differ slightly.",
    "by": "codex",
-   "at": "2026-12-21T03:11Z",
+   "at": "2026-12-21T03:14Z",
    "compared": "2026-12-21T03:13Z",
    "points": [
     3,
