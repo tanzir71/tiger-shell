@@ -4124,10 +4124,10 @@
    "title": "Right",
    "sheet": "Toolbox: The right column, state by state",
    "note": "Says what you now know, then the next thing.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The tick and answer feedback appear with Put in Terminal and Next tool. Quiz choices can trade places.",
    "by": "codex",
-   "at": "2026-12-21T14:01Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T14:04Z",
    "points": [
     4,
