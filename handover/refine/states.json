@@ -3631,10 +3631,10 @@
    "title": "The recipe needs something first",
    "sheet": "The launcher: When the answer is not simply there",
    "note": "The thing it needs is in the preview, not an error after pressing.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The local download check shows a missing file and the action to open its recipe. The needed item reflects the local workflow.",
    "by": "codex",
-   "at": "2026-12-21T14:10Z",
+   "at": "2026-12-21T14:15Z",
    "compared": "2026-12-21T14:14Z",
    "points": [
     4,
