@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**456 of 569 finished.** 87 to do, 26 built, not checked, 398 checked, 58 left out.
+**457 of 569 finished.** 87 to do, 25 built, not checked, 399 checked, 58 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-06 Connections | 6 of 6 | - | - |
 | M12-07 Capture | 12 of 12 | - | - |
 | M12-08 Speaking | 13 of 13 | - | - |
-| M12-09 Look and Loadouts | 8 of 13 | R14.9-13 | - |
+| M12-09 Look and Loadouts | 9 of 13 | R14.10-13 | - |
 | M12-10 Welcome | 0 of 10 | - | R15.1-10 |
 | M12-11 The stick | 0 of 13 | - | R16.1-12, F45 |
 | M12-12 Put a copy back | 0 of 1 | - | F46 |
@@ -129,6 +129,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R14.6 Could not change it** (2026-12-21, codex): The warning card with supplied failure detail is the same size and label as the reference. Antialiasing on Try again differs. Live failures name the parts that could not change.
 - **R14.7 An app needs to be opened again** (2026-12-21, codex): Real Super Shift T with two blank windows carrying app IDs. 340 by 114, all samples agree. Put Monsoon back restored the theme. Wallpaper crop differs.
 - **R14.8 Your desk now** (2026-12-21, codex): 644-wide reference view of the sheet. All five summary rows and both buttons in place. Text edge samples differ. Live 1120-wide view also checked with the session counts.
+- **R14.9 Opening someone else’s** (2026-12-21, codex): The 644 by 266 preview has three rows with old and new values and two actions. Type edges differ. Fixture uses the pictured Alt Space. Import still enforces the portable shortcut list.
 - **F44 Spoken words are not kept** (2026-12-21, codex): tests/type-qa.sh with tiger-qa:typing exited 0. All 52 checks passed across Konsole, Kate, Firefox, VS Code, Slate and Ingle. Read all three Ingle pictures. No private line in 18 live Klipper checks or its data and SQLite journal. The earlier public copy remained.
 - **R13.22 Near the 2 minute limit** (2026-12-21, codex): 260 by 38. Amber 1:48 and 12 seconds left. Three samples agree. A separate two-minute PipeWire loopback reached the warning then wrote automatically with stub recognition. Wallpaper crop and shadow differ.
 - **R13.23 A microphone with a long name** (2026-12-21, codex): 343 by 38, headset icon and Sony name elided after of, caret visible. All three samples agree. Fixture, different wallpaper and text edges.
@@ -160,4 +161,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R12.6 Looking every 10 minutes** (2026-12-21, codex): The selected row, waiting line and on switch agree at all seven sampled colours. Also opened separate simulated rejection and over-256 states. Text edges differ.
 - **R12.7 You moved to another network** (2026-12-21, codex): Warning, previous list reminder and ownership button agree. The text differs by one pixel in software rendering.
 - **F39 Bluetooth for the phone starts when asked** (2026-12-21, codex): A fresh QEMU Leave no trace login reported Bluetooth disabled and LAN enabled before and after State phone. In Touch nothing, opening Phone for the first time enabled the provider. No radio was attached.
-- **F40 Touch nothing starts no phone link** (2026-12-21, codex): In QEMU Touch nothing, ss -ltnup found no 1716 after login, State phone or Arrivals. Opening Phone started kdeconnectd on TCP and UDP 1716.
