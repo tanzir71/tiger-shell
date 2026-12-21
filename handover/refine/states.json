@@ -15748,10 +15748,10 @@
    "title": "Nothing to keep yet",
    "sheet": "Keep it in notes",
    "note": "Says what would work.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The empty prompt gives the same short instruction with an info icon. The title and cursor are the installed Konsole profile.",
    "by": "codex",
-   "at": "2026-12-21T10:34Z",
+   "at": "2026-12-21T10:37Z",
    "compared": "2026-12-21T10:34Z",
    "points": [
     3,
