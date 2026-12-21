@@ -8932,10 +8932,10 @@
    "title": "Checking",
    "sheet": "Starting, signing in, locking, leaving: Signing in and unlocking look the same",
    "note": "The button keeps its colour. The word changes if it takes more than a second.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Synthetic input led to eight dots, accent arrow and Checking in the same places. Live account and clock. Keyboard outside the measured area.",
    "by": "codex",
-   "at": "2026-12-21T03:13Z",
+   "at": "2026-12-21T03:14Z",
    "compared": "2026-12-21T03:13Z",
    "points": [
     3,
