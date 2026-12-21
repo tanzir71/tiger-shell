@@ -4092,10 +4092,10 @@
    "title": "The question",
    "sheet": "Toolbox: The right column, state by state",
    "note": "Two answers, no score. The main button is gone while it is open, so nothing competes.",
-   "status": "built",
-   "said": "",
+   "status": "skip",
+   "said": "The two-choice question is present. The live catalogue pairs different answers and the rows wrap differently.",
    "by": "codex",
-   "at": "2026-12-20T15:45Z",
+   "at": "2026-12-21T03:40Z",
    "compared": "2026-12-20T15:45Z",
    "points": [
     4,
