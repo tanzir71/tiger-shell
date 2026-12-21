@@ -8,7 +8,7 @@
 #   docker run --rm --network none --shm-size=1g -v "${PWD}/desk:/src/desk:ro" -v "${PWD}/docs:/src/docs:ro" \
 #     -v "${PWD}/tests:/src/tests:ro" -v "${PWD}/tests/session-qa.sh:/session.sh:ro" \
 #     -v "${PWD}/tests/desk-shots.sh:/panel.sh:ro" -v "${PWD}/tests/type-qa.sh:/integration.sh:ro" \
-#     tiger-qa:editors bash /panel.sh
+#     -e TYPE_QA=1 tiger-qa:editors bash /panel.sh
 # Add -e TYPE_APPS="kate code" to try some of konsole, kate, firefox, code, slate and ingle.
 set -u
 cd /src/desk
@@ -90,6 +90,26 @@ function report {
     fi
 }
 
+# A public control must be present, so a stopped clipboard manager cannot pass this check.
+function history_check {
+    local menu line
+    checks=$((checks + 1))
+    menu=$(qdbus6 org.kde.klipper /klipper org.kde.klipper.klipper.getClipboardHistoryMenu)
+    if ! grep -Fxq "$OLD" <<<"$menu"; then
+        echo "FAIL  $1: cannot confirm clipboard history is active"
+        failures=$((failures + 1))
+        return
+    fi
+    for line in "${LINES[@]}"; do
+        if grep -Fxq "$line" <<<"$menu"; then
+            echo "FAIL  $1: a private paste reached Klipper"
+            failures=$((failures + 1))
+            return
+        fi
+    done
+    echo "ok    $1: Klipper kept the public copy and no private lines"
+}
+
 # Each way in, then each line, into the app in front. The reader prints everything the app holds so far.
 function feed {
     local app=$1 class=$2 reader=$3 sofar="" how line answer
@@ -101,11 +121,14 @@ function feed {
             if [[ $how == type ]]; then
                 answer=$(desk type "$line" 2>&1)
             else
+                # Nabbit deliberately copies a public clip. Keep its text distinct from Type.
+                   line="·$line"
                 answer=$(python3 -Es /src/tests/type-clip.py "$line" "$OLD" 2>&1)
             fi
             sleep 1.5
             sofar+=$line
             report "$app, $how: ${line:0:28}" "$sofar" "$($reader)" "$(wl-paste -n 2>/dev/null)" "$answer"
+            if [[ $how == type ]]; then history_check "$app"; fi
         done
     done
 }
@@ -209,11 +232,23 @@ elif command -v ingle >/dev/null; then
             report "Ingle, type (read /out/ingle-$n.png): ${line:0:28}" "$OLD" "$OLD" "$(wl-paste -n 2>/dev/null)" \
                 "$answer"
             python3 -Es /src/tests/workspace-shot.py "/out/ingle-$n.png"
+            history_check Ingle
         done
     fi
 else
     echo 'Ingle is not in this image: install its package from tools/ingle'
 fi
 
-echo "M9-04: $checks checks, $failures failed"
+expected=0
+for app in konsole kate firefox code slate ingle; do
+    if wanted "$app"; then
+        if [[ $app == ingle ]]; then expected=$((expected + 6)); else expected=$((expected + 9)); fi
+    fi
+done
+if [[ $checks != "$expected" ]]; then
+    echo "FAIL  expected $expected checks, ran $checks"
+    failures=$((failures + 1))
+fi
+echo "M9-04 / F44: $checks checks, $failures failed"
 grep -iE 'registry|Traceback|Error' /tmp/service.log | cut -c1-220 | head -8
+[[ $failures == 0 && $checks -gt 0 ]]

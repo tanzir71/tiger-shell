@@ -46,9 +46,9 @@ class Desk(ServiceInterface):
         bus.add_message_handler(self._front_gate)
 
     def _front_gate(self, message):
-        """Type, Put and dictation trust the window in front, so only KWin's script may report it."""
+        """Only KWin reports focus. Only the desk UI can request a finished transcript."""
         if (message.message_type != MessageType.METHOD_CALL or message.interface != INTERFACE
-                or message.member != "Act" or message.signature != "sss" or message.body[0] != "front"):
+                or message.member != "Act" or message.signature != "sss" or message.body[0] not in ("front", "speech")):
             return None
         task = self.loop.create_task(self._front(message))
         self.pending.add(task)
@@ -56,13 +56,20 @@ class Desk(ServiceInterface):
         return True
 
     async def _front(self, message):
-        if message.sender != self.kwin:
-            # KWin may have restarted with a new connection; ask the bus who holds its name now.
+        speech = message.body[0] == "speech"
+        expected = self.kwin
+        if speech or message.sender != expected:
+            # A restarted process has a new unique name.
             owner = await self.bus.call(Message(destination=_DBUS, path="/org/freedesktop/DBus", interface=_DBUS,
-                                                member="GetNameOwner", signature="s", body=["org.kde.KWin"]))
-            self.kwin = owner.body[0] if owner.message_type == MessageType.METHOD_RETURN else None
+                                                member="GetNameOwner", signature="s",
+                                                body=[BUS + ".UI" if speech else "org.kde.KWin"]))
+            expected = owner.body[0] if owner.message_type == MessageType.METHOD_RETURN else None
+            if not speech:
+                self.kwin = expected
         try:
-            if message.sender != self.kwin:
+            if speech and message.sender != expected:
+                raise _error(ControlError("Use the SayDraft indicator.", 1))
+            if message.sender != expected:
                 raise _error(ControlError("Only the window manager reports the window in front.", 1))
             reply = Message.new_method_return(message, "s", [await self._reply("Act", *message.body)])
         except DBusError as error:

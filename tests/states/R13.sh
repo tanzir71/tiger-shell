@@ -46,3 +46,24 @@ grab R13.padma
 key Escape
 desk theme monsoon >/dev/null
 sleep 6
+
+# SayDraft is a real layer surface, with synthetic levels and a completed transcript.
+for n in 13 14 15 16 17 18 19 20 21 22 23; do
+    state Speak.$n
+    sleep .55
+    if [[ $n == 16 ]]; then
+        click "$((middle+60))" "$((bottom+6))"
+        away
+        sleep .4
+    fi
+    grab R13.$n
+done
+state Bar.clear
+desk theme padma >/dev/null
+sleep 6
+state Speak.24
+sleep .7
+grab R13.24
+state Bar.clear
+desk theme monsoon >/dev/null
+sleep 6

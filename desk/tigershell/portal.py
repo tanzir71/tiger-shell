@@ -224,10 +224,18 @@ class Keyboard(Requests):
         if not options.get("session_is_owner", Variant("b", False)).value:
             self._selection = {}
 
+    @property
+    def owns_selection(self):
+        return bool(self._selection)
+
     async def restore(self, formats):
         # Wayland requests individual formats later, when the next app pastes.
         self._selection = formats
-        await self.clipboard.call_set_selection(self.session, {"mime_types": Variant("as", list(formats))})
+        try:
+            await self.clipboard.call_set_selection(self.session, {"mime_types": Variant("as", list(formats))})
+        except BaseException:
+            self._selection = {}
+            raise
 
     def _transfer(self, session, mime, serial):
         if session == self.session:

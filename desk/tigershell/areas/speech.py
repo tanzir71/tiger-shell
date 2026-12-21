@@ -2,6 +2,7 @@
 import asyncio
 from contextlib import suppress
 import io
+import json
 from pathlib import Path
 import re
 import signal
@@ -11,16 +12,16 @@ import wave
 
 from dbus_fast import DBusError, MessageType, Variant
 
-from ..cli import Request
 from ..controls import ControlError
 from ..portal import DESKTOP, ROOT, Requests, _call, require_unlocked
-from ..run import session
+from ..run import run, session
 from . import front, phone
 
 _SHORTCUT = "dictate"
 _RATE = 16000
 _host = _current = None
 _bound = False
+_preferred = ""
 _DEVICE = re.compile(phone.ROOT + r"/devices/([A-Za-z0-9_]{1,64})")
 
 
@@ -29,15 +30,58 @@ def bind(host):
     _host = host
 
 
+def _inputs():
+    """Read source names and the default from one PipeWire graph, without changing it."""
+    result = run(["pw-dump"], timeout=2)
+    if not result.ok:
+        return []
+    try:
+        graph = json.loads(result.output)
+    except ValueError:
+        return []
+    default = ""
+    sources = []
+    for node in graph:
+        if node.get("type") == "PipeWire:Interface:Metadata":
+            for entry in node.get("metadata", []):
+                if entry.get("key") == "default.audio.source" and isinstance(entry.get("value"), dict):
+                    default = entry["value"].get("name")
+        props = node.get("info", {}).get("props", {})
+        serial = str(props.get("object.serial", ""))
+        if props.get("media.class") != "Audio/Source" or not serial.isdecimal():
+            continue
+        name = props.get("node.name", "")
+        label = props.get("node.description") or props.get("node.nick") or name or "Microphone"
+        wireless = name.startswith("bluez") or props.get("device.api") == "bluez5"
+        builtin = name.startswith("alsa_input.pci-") and "headset" not in label.casefold()
+        sources.append({"id": serial, "name": "This laptop" if builtin else label[:128],
+                        "icon": "headphones" if wireless or "headset" in label.casefold() else "microphone",
+                        "node": name})
+    return sorted(sources, key=lambda row: row["node"] != default)
+
+
+async def _phones():
+    # State does not start KDE Connect in a private session.
+    try:
+        async with asyncio.timeout(2):
+            devices = (await phone.state())["devices"]
+    except (ControlError, TimeoutError, DBusError):
+        return []
+    return [{"id": "phone:" + row["id"], "name": row["name"], "icon": "device-mobile"}
+            for row in devices if row["paired"] and row["reachable"] and row["permissions"].get("microphone")]
+
+
 def state():
     clip = _current
     if not clip:
         return {"phase": "idle", "bound": _bound}
-    return {"phase": clip.phase, "bound": _bound, "id": clip.id, "phone": bool(clip.peer), "levels": list(clip.levels),
-            "seconds": clip.frames // _RATE}
+    return {"phase": clip.phase, "bound": _bound, "id": clip.id, "phone": bool(clip.peer),
+            "levels": list(clip.levels), "seconds": clip.frames // _RATE,
+            "sources": clip.sources, "source": clip.source, "app": clip.app}
 
 
-def act(action, args):
+async def act(action, args):
+    global _preferred
     clip = _current
     if not clip or args.get("id") != clip.id:
         raise ControlError("That recording has finished.")
@@ -51,6 +95,42 @@ def act(action, args):
     if action == "hidden" and clip.phase == "returning":
         clip.hidden.set()
         return {"ok": True, "message": "Hidden"}
+    if action == "stop" and clip.phase in ("starting", "listening"):
+        clip.released.set()
+        return {"ok": True, "message": "Stopped"}
+    await clip.allowed()
+    if clip is not _current or clip.task.cancelling():
+        raise ControlError("That recording has finished.")
+    if action == "result" and clip.phase in ("written", "changed"):
+        return {"ok": True, "words": clip.words}
+    if action == "copy" and clip.phase == "changed":
+        await _host.typing.copy_private(clip.words)
+        clip.cancel()
+        return {"ok": True, "message": "Copied"}
+    if action == "source" and clip.phase in ("listening", "silent", "missing"):
+        choice = next((item for item in clip.sources if item["id"] == args.get("source")), None)
+        if not choice:
+            raise ControlError("Choose an available microphone.")
+        if choice["id"].startswith("phone:"):
+            await phone.authorized(choice["id"][6:], "microphone")
+            if clip is _current and clip.phase in ("listening", "silent", "missing"):
+                clip.cancel()
+                await _host.notice("speech", "Use the phone", "Record on " + choice["name"] + " and send the words here.")
+        else:
+            _preferred = choice["id"]
+            if clip.phase == "listening":
+                if choice["id"] != clip.source:
+                    clip.source = choice["id"]
+                    clip.switch.set()
+            else:
+                # A new recording always requires the shortcut.
+                clip.cancel()
+                await _host.notice("speech", "Microphone changed", "Hold the shortcut to speak into " + choice["name"] + ".")
+        return {"ok": True, "message": "Source chosen"}
+    if action == "phone" and clip.phase == "missing":
+        clip.cancel()
+        _host.ShowWindow("phone")
+        return {"ok": True, "message": "Opened Phone"}
     raise ControlError("Use the microphone shortcut to start recording.")
 
 
@@ -68,8 +148,15 @@ class Dictation:
         self.recording = recording
         self.id = uuid4().hex
         self.target = front.state()
+        self.app = self.target["bar"]["name"]
+        if not self.target["bar"].get("id", "").startswith("io.github.tanzir71.tigershell"):
+            self.app = self.app.split(".")[-1].removesuffix(".desktop").capitalize()
+        self.sources = []
+        self.source = ""
+        self.words = ""
+        self.switch = asyncio.Event()
         self.phase = "starting"
-        self.levels = [0] * 18
+        self.levels = [0] * 16
         self.frames = 0
         self.last_seen = time.monotonic()
         self.visible = asyncio.Event()
@@ -81,6 +168,7 @@ class Dictation:
     def finished(self, task):
         global _current
         self.recording = None
+        self.words = ""
         if self is _current:
             _current = None
             _host.Changed("speech")
@@ -94,11 +182,10 @@ class Dictation:
         _host.Changed("speech")
 
     async def read_audio(self, process, pcm):
-        published = 0
+        published = self.frames
+        limit = 120 * _RATE * 2
         while chunk := await process.stdout.read(4096):
-            if len(pcm) + len(chunk) > 120 * _RATE * 2:
-                raise ControlError("Two minutes reached. Try a shorter recording.", 1)
-            pcm.extend(chunk)
+            pcm.extend(chunk[:limit - len(pcm)])
             self.frames = len(pcm) // 2
             if self.frames - published >= 1600:
                 samples = memoryview(pcm)[published * 2:self.frames * 2].cast("h")
@@ -106,24 +193,31 @@ class Dictation:
                 del samples
                 published = self.frames
                 _host.Changed("speech")
-        if not self.released.is_set():
+            if len(pcm) == limit:
+                self.released.set()
+        if not self.released.is_set() and not self.switch.is_set():
             raise ControlError("The microphone stopped. Check the input device in Plasma.", 4)
 
-    async def record(self):
-        pcm = bytearray()
-        process = await session(["/usr/bin/pw-record", "--rate=16000", "--channels=1",
-                                 "--format=s16", "--raw", "-"])
+    async def record_source(self, pcm, deadline):
+        self.switch.clear()
+        process = await session(["/usr/bin/pw-record", "--target", self.source,
+                                 "--properties", "{ node.dont-reconnect = true }",
+                                 "--rate=16000", "--channels=1", "--format=s16", "--raw", "-"])
         reader = asyncio.create_task(self.read_audio(process, pcm))
         release = asyncio.create_task(self.released.wait())
+        switch = asyncio.create_task(self.switch.wait())
         try:
             self.update("listening")
-            async with asyncio.timeout(120):
-                while not release.done() and not reader.done():
-                    await asyncio.wait((reader, release), timeout=1, return_when=asyncio.FIRST_COMPLETED)
-                    if time.monotonic() - self.last_seen > 3:
-                        raise ControlError("The recording indicator closed. The audio was discarded.", 1)
-                    if not release.done():
-                        await require_unlocked(_host.bus)
+            while not release.done() and not switch.done() and not reader.done():
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    self.released.set()
+                    break
+                await asyncio.wait((reader, release, switch), timeout=min(1, remaining),
+                                   return_when=asyncio.FIRST_COMPLETED)
+                if time.monotonic() - self.last_seen > 3:
+                    raise ControlError("The recording indicator closed. The audio was discarded.", 1)
+                await require_unlocked(_host.bus)
             if reader.done():
                 await reader
             if process.returncode is None:
@@ -134,12 +228,18 @@ class Dictation:
                 if await process.wait() not in (0, -signal.SIGINT):
                     raise ControlError("Check the microphone and try again.", 1)
         finally:
-            for task in (reader, release):
+            for task in (reader, release, switch):
                 task.cancel()
-            await asyncio.gather(reader, release, return_exceptions=True)
+            await asyncio.gather(reader, release, switch, return_exceptions=True)
             await _stop(process)
+
+    async def record(self):
+        pcm = bytearray()
+        deadline = time.monotonic() + 120
+        while not self.released.is_set():
+            await self.record_source(pcm, deadline)
         if self.frames < _RATE // 5:
-            raise ControlError("Hold the shortcut while you speak.", 1)
+            return None
         data = io.BytesIO()
         with wave.open(data, "wb") as audio:
             audio.setparams((1, 2, _RATE, 0, "NONE", ""))
@@ -157,10 +257,7 @@ class Dictation:
                 if self.peer:
                     raise ControlError("Use a mono Opus clip up to five minutes. Check the local SayDraft model.", 4)
                 raise ControlError("Could not read the recording. Check SayDraft and its local model.", 4)
-            text = words.decode().strip()
-            if not text:
-                raise ControlError("No speech heard. Check the microphone and try again.", 1)
-            return text
+            return words.decode().strip()
         finally:
             if process.returncode is None:
                 await _stop(process)
@@ -172,10 +269,35 @@ class Dictation:
             await phone.authorized(self.peer, "microphone")
         await require_unlocked(_host.bus)
 
+    async def result(self, phase):
+        await self.allowed()
+        self.update(phase)
+        await asyncio.sleep(4 if phase == "written" else 15)
+
+    async def write(self):
+        self.update("returning")
+        await asyncio.wait_for(self.hidden.wait(), 3)
+        await self.allowed()
+        try:
+            await front.return_to(self.target["pid"])
+        except ControlError:
+            return await self.result("changed")
+        current = front.state()
+        if any(current.get(key) != self.target.get(key) for key in ("window", "pid", "resourceClass", "title")):
+            return await self.result("changed")
+        self.phase = "pasting"
+        try:
+            await _host.typing.send(self.words, expected=self.target.get("window"))
+        except ControlError:
+            if front.state().get("window") != self.target.get("window"):
+                return await self.result("changed")
+            raise
+        await self.result("written")
+
     async def run(self):
         problem = ""
         try:
-            if not self.target["pid"] or not self.target["resourceClass"]:
+            if not self.target["pid"] or not self.target.get("window") or not self.target["resourceClass"]:
                 raise ControlError("Click where you want the words to go first.", 1)
             await self.allowed()
             if self.released.is_set() or self.target != front.state():
@@ -185,21 +307,29 @@ class Dictation:
             if self.released.is_set():
                 return
             if self.peer:
+                # The phone sends a completed Opus file. Never simulate a live stream.
+                self.sources = await _phones()
+                self.source = "phone:" + self.peer
                 audio, self.recording = self.recording, None
             else:
+                local, remote = await asyncio.gather(asyncio.to_thread(_inputs), _phones())
+                self.sources = local + remote
+                if self.released.is_set():
+                    return
+                if not local:
+                    return await self.result("missing")
+                self.source = next((row["id"] for row in local if row["id"] == _preferred), local[0]["id"])
+                await self.allowed()
                 audio = await self.record()
+                if not audio:
+                    return await self.result("silent")
             self.update("writing")
             await self.allowed()
-            words = await self.recognize(audio)
+            self.words = await self.recognize(audio)
             del audio
-            self.update("returning")
-            await asyncio.wait_for(self.hidden.wait(), 3)
-            await front.return_to(self.target["pid"])
-            await self.allowed()
-            if any(front.state()[key] != self.target[key] for key in ("pid", "resourceClass", "title")):
-                raise ControlError("The window changed. The words were discarded.", 1)
-            self.phase = "pasting"
-            await _host.dispatch(Request("Type", (words, False), 6))
+            if not self.words:
+                return await self.result("silent")
+            await self.write()
         except TimeoutError:
             problem = "Recording timed out. Try again with a shorter sentence."
         except ControlError as error:
@@ -223,8 +353,12 @@ class Shortcuts(Requests):
 
     def pressed(self, handle, name, timestamp, options):
         global _current
-        if _bound and handle == self.handle and name == _SHORTCUT and _current is None:
-            _current = Dictation()
+        if _bound and handle == self.handle and name == _SHORTCUT:
+            if _current and _current.phase in ("written", "changed", "silent", "missing"):
+                _current.cancel()
+                _current = None
+            if _current is None:
+                _current = Dictation()
 
     def released(self, handle, name, timestamp, options):
         if handle == self.handle and name == _SHORTCUT and _current and not _current.peer:

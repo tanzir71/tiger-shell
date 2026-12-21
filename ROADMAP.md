@@ -201,7 +201,7 @@ The less common moments, and the last look at all of them.
 | M12-05 Watch | Built | Watch puts new devices first and keeps names and history separate for each connection |
 | M12-06 Connections | Built | Connections shows when devices joined, compares a changed router and opens pairing from the same panel. |
 | M12-07 Capture | Built | Capture stays dark in every theme, switches between Photo and Video, and lets you delay a shot or copy words from a picture. |
-| M12-08 Speaking | Planned |  |
+| M12-08 Speaking | Building now |  |
 | M12-09 Look and Loadouts | Planned |  |
 | M12-10 Welcome | Planned |  |
 | M12-11 The stick | Planned |  |

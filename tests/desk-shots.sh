@@ -114,7 +114,9 @@ states_env=''
 if [[ ${STATE_SHOTS:-} ]]; then
     # The service answers what tests/states/*.json answers once a step chooses a picture (state R22.2).
     states_env='TIGER_STATES=/src/tests/states '
-    # Welcome opens itself at the first login. Pictures of it open it on purpose.
+fi
+if [[ ${STATE_SHOTS:-}${TYPE_QA:-} ]]; then
+    # Pictures open Welcome on purpose. A first-run panel steals the editor's keyboard focus.
     mkdir -p ~/.local/share/tigershell
     touch ~/.local/share/tigershell/welcome-shown
 fi

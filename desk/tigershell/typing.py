@@ -20,6 +20,13 @@ _PRIVATE = {"x-kde-passwordmanagerhint", "application/x-kde-passwordmanagerhint"
 _LIMIT = 16 * 1024 * 1024
 
 
+def _private_offer(text):
+    # Offer both types together. A later hint cannot undo a Klipper history entry.
+    content = text.encode("utf-8")
+    return {"text/plain;charset=utf-8": content, "text/plain": content,
+            "x-kde-passwordManagerHint": b"secret"}
+
+
 async def public_types():
     """Check the offer before reading data, including hints from non-KDE password managers."""
     types = (await _clipboard("wl-paste", "--list-types")).splitlines()
@@ -86,6 +93,18 @@ class Typing:
             except (DBusError, OSError, TimeoutError) as error:
                 raise ControlError("Paste failed. Check the Plasma session and clipboard permissions.", 4) from error
 
+    async def copy_private(self, text):
+        """An explicit recovery copy. Leave the selection in place for a manual paste."""
+        async with self.lock:
+            try:
+                await require_unlocked(self.keyboard.bus)
+                await self.keyboard.start()
+                await public_types()
+                await require_unlocked(self.keyboard.bus)
+                await self.keyboard.restore(_private_offer(text))
+            except (DBusError, OSError, TimeoutError) as error:
+                raise ControlError("Could not copy the words. Check clipboard permissions.", 4) from error
+
     async def _paste(self, text, terminal, expected=None):
         keyboard = self.keyboard
         await require_unlocked(keyboard.bus)
@@ -105,19 +124,18 @@ class Typing:
         keyboard.changed.clear()
         revision = keyboard.revision
         try:
-            # Inside the try: a copy that fails halfway still gets the old clipboard back.
-            await _clipboard("wl-copy", "--type", "text/plain;charset=utf-8", data=text.encode("utf-8"))
+            await keyboard.restore(_private_offer(text))
             await asyncio.wait_for(keyboard.changed.wait(), 2)
-            if keyboard.revision != revision + 1:
+            if keyboard.revision != revision + 1 or not keyboard.owns_selection:
                 raise ControlError("The clipboard changed. The text was not pasted.", 1)
             await require_unlocked(keyboard.bus)
-            if target != front.state():
+            if target != front.state() or keyboard.revision != revision + 1:
                 raise ControlError("The active window changed. The text was not pasted.", 1)
             await keyboard.paste(terminal)
             await asyncio.sleep(1)
         finally:
             # Respect a fresh user copy even if it happened during the one-second delay.
-            if keyboard.revision <= revision + 1 and keyboard.session:
+            if keyboard.owns_selection and keyboard.revision == revision + 1 and keyboard.session:
                 if saved:
                     await keyboard.restore(saved)
                 else:

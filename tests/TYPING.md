@@ -9,7 +9,7 @@ back (`desk/tigershell/typing.py`). `tests/type-qa.sh` checks that path in a dis
 From `tiger-shell`, with Docker (the `tiger-qa:editors` image has Konsole, Kate, Firefox and VS Code):
 
 ```
-docker run --rm --network none --shm-size=1g -v "${PWD}/desk:/src/desk:ro" -v "${PWD}/docs:/src/docs:ro" \
+docker run --rm --network none --shm-size=1g -e TYPE_QA=1 -v "${PWD}/desk:/src/desk:ro" -v "${PWD}/docs:/src/docs:ro" \
   -v "${PWD}/tests:/src/tests:ro" -v "${PWD}/tests/session-qa.sh:/session.sh:ro" \
   -v "${PWD}/tests/desk-shots.sh:/panel.sh:ro" -v "${PWD}/tests/type-qa.sh:/integration.sh:ro" \
   tiger-qa:editors bash /panel.sh
@@ -39,7 +39,10 @@ display.
 The three lines: a Bangla sentence with conjuncts ("আমি আজ বাড়ি থেকে কাজ করছি, সন্ধ্যায় ফিরব।"), an English
 one, and one with both ("Meeting at 3pm, ঠিক আছে? ফাইলটা পাঠাও।"). Before each paste the clipboard holds
 "Copied earlier: ক্ষমা 42", and it must hold exactly that afterwards. Each app's text is read back and
-compared byte for byte:
+compared byte for byte. Public Nabbit samples start with a middle dot so the private lines stay distinct.
+After each Type paste the test reads Klipper’s history. It requires the earlier public copy and rejects
+any of the three private entries. Missing apps fail the check. The six-app run includes the visual
+read-back in Ingle.
 
 | App | How the test reads it back |
 |---|---|
