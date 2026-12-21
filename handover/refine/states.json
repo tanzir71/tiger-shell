@@ -6841,10 +6841,10 @@
    "title": "A screen, with two monitors",
    "sheet": "Capture and speaking: Choosing what to take",
    "note": "Press the one you want, or 1 and 2 on the keyboard.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Two 200 by 118 cards, numbers, dark overlay and Screen segment align on two 644 by 360 KWin outputs. Display names were X11-0 and X11-1 and the desktop shows behind the translucent fill. Key 2 changed the active KWin output to X11-1. Image saving used a separate X11 test.",
    "by": "codex",
-   "at": "2026-12-21T00:47Z",
+   "at": "2026-12-21T00:54Z",
    "compared": "2026-12-21T00:47Z",
    "points": [
     5,

@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**425 of 569 finished.** 113 to do, 31 built, not checked, 371 checked, 54 left out.
+**426 of 569 finished.** 113 to do, 30 built, not checked, 372 checked, 54 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-04 The private start modes keep their word | 5 of 5 | - | - |
 | M12-05 Watch | 7 of 7 | - | - |
 | M12-06 Connections | 6 of 6 | - | - |
-| M12-07 Capture | 2 of 12 | R13.3-12 | - |
+| M12-07 Capture | 3 of 12 | R13.4-12 | - |
 | M12-08 Speaking | 0 of 13 | - | R13.13-24, F44 |
 | M12-09 Look and Loadouts | 0 of 13 | - | R14.1-13 |
 | M12-10 Welcome | 0 of 10 | - | R15.1-10 |
@@ -117,6 +117,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **R13.3 A screen, with two monitors** (2026-12-21, codex): Two 200 by 118 cards, numbers, dark overlay and Screen segment align on two 644 by 360 KWin outputs. Display names were X11-0 and X11-1 and the desktop shows behind the translucent fill. Key 2 changed the active KWin output to X11-1. Image saving used a separate X11 test.
 - **R12.8 Everything in place** (2026-12-21, codex): All four Wi-Fi and four Bluetooth rows, state lines, switches, Compare and shield align. All 16 colour points agree. Software text and lower rows differ by a pixel.
 - **R12.9 First time** (2026-12-21, codex): Same first-use count, three links, headings and footer. One pixel of row rounding. Clicked all three in Plasma with test providers and saw Wi-Fi, Pair a phone and Add with Bluetooth.
 - **R12.10 Comparing the two routers** (2026-12-21, codex): Same masks, lock and signal columns, warning, primary Leave it and red Join anyway. Two samples land on differently antialiased button letters one pixel lower. Pointing at a router showed all six pairs.
@@ -156,4 +157,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R10.25 Forgetting it** (2026-12-20, codex): Same in-place Forget and Keep, warning wrap, six switches and status. Escape kept the phone. Time, software text edges and the adjoining pane differ.
 - **R10.26 Padma** (2026-12-20, codex): Padma with the same undimmed picture and shadowed clock, dark labels, teal controls and actions. Time and the surrounding real window differ from the isolated panel.
 - **R10.11 The codes were different** (2026-12-20, codex): Chose the mismatch action for an incoming request. Nothing was paired, explanatory copy and Look again match. Native title controls and lighter software shadow.
-- **R10.13 Paired: choose what it may do** (2026-12-20, codex): All six supported choices start on, each with its explanation. Opting out turns the microphone switch off. Done applies supported choices in a backend test. Window controls and shadow are native.
