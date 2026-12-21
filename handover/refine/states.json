@@ -15954,10 +15954,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:50Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:53Z",
+   "compared": "2026-12-21T10:50Z",
+   "points": [
+    20,
+    21
+   ],
+   "ours": "tests/parity/refine/X8/X8.1.jpg",
    "picture": "handover/design/optional/X8/X8.1.jpg",
    "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
    "size": [
@@ -15980,10 +15983,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:50Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:53Z",
+   "compared": "2026-12-21T10:50Z",
+   "points": [
+    18,
+    22
+   ],
+   "ours": "tests/parity/refine/X8/X8.2.jpg",
    "picture": "handover/design/optional/X8/X8.2.jpg",
    "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
    "size": [
@@ -16006,10 +16012,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:50Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:53Z",
+   "compared": "2026-12-21T10:50Z",
+   "points": [
+    23,
+    24
+   ],
+   "ours": "tests/parity/refine/X8/X8.3.jpg",
    "picture": "handover/design/optional/X8/X8.3.jpg",
    "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
    "size": [
@@ -16032,10 +16041,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:50Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:53Z",
+   "compared": "2026-12-21T10:50Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/X8/X8.4.jpg",
    "picture": "handover/design/optional/X8/X8.4.jpg",
    "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
    "size": [
@@ -16058,10 +16070,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:50Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:53Z",
+   "compared": "2026-12-21T10:50Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/X8/X8.5.jpg",
    "picture": "handover/design/optional/X8/X8.5.jpg",
    "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
    "size": [
@@ -16084,10 +16099,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:50Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:53Z",
+   "compared": "2026-12-21T10:50Z",
+   "points": [
+    14,
+    15
+   ],
+   "ours": "tests/parity/refine/X8/X8.6.jpg",
    "picture": "handover/design/optional/X8/X8.6.jpg",
    "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
    "size": [
@@ -16110,10 +16128,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:50Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:53Z",
+   "compared": "2026-12-21T10:50Z",
+   "points": [
+    5,
+    5
+   ],
+   "ours": "tests/parity/refine/X8/X8.7.jpg",
    "picture": "handover/design/optional/X8/X8.7.jpg",
    "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
    "size": [
@@ -16136,10 +16157,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:50Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T10:53Z",
+   "compared": "2026-12-21T10:50Z",
+   "points": [
+    20,
+    21
+   ],
+   "ours": "tests/parity/refine/X8/X8.8.jpg",
    "picture": "handover/design/optional/X8/X8.8.jpg",
    "numbers": "handover/design/optional/X8-cover-before-you-share.txt",
    "size": [
@@ -17091,7 +17115,7 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:50Z"
+   "at": "2026-12-21T10:53Z"
   },
   {
    "id": "F69",
@@ -17105,7 +17129,7 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:50Z"
+   "at": "2026-12-21T10:53Z"
   },
   {
    "id": "F70",
@@ -17119,7 +17143,7 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T10:50Z"
+   "at": "2026-12-21T10:53Z"
   }
  ]
 }

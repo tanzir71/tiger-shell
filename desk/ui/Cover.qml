@@ -205,12 +205,12 @@ Kit.Window {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.right: parent.right
-        width: Math.min(root.width * .52, Kit.Theme.grow(286))
+        width: Math.min(root.width * .52, Kit.Theme.grow(282))
         color: Kit.Theme.surfaceSidebar
         ColumnLayout {
             anchors.fill: parent
-            anchors.leftMargin: root.narrow ? 10 : 21
-            anchors.rightMargin: anchors.leftMargin
+            anchors.leftMargin: root.narrow ? 10 : 22
+            anchors.rightMargin: root.narrow ? 10 : 18
             anchors.topMargin: 16
             anchors.bottomMargin: 13
             spacing: 6
@@ -236,29 +236,43 @@ Kit.Window {
                     Words { text: root.detail; Layout.bottomMargin: 8 }
                     Repeater {
                         model: root.places
-                        RowLayout {
+                        Item {
                             id: row
                             required property var modelData
                             required property int index
                             Layout.fillWidth: true
                             Layout.minimumHeight: Kit.Theme.grow(37)
-                            spacing: 5
-                            enabled: !root.saving
-                            ColumnLayout {
-                                Layout.fillWidth: true
-                                Layout.minimumWidth: 0
-                                spacing: 1
-                                Words {
-                                    text: row.modelData.label
-                                    color: Kit.Theme.textPrimary
-                                    font.family: Kit.Theme.mono
-                                }
-                                Words { text: row.modelData.reason; font.pixelSize: Kit.Theme.caption }
+                            implicitHeight: line.implicitHeight
+                            HoverHandler { id: hover }
+                            Rectangle {
+                                anchors.fill: parent
+                                anchors.leftMargin: -8; anchors.rightMargin: -8
+                                anchors.topMargin: -1; anchors.bottomMargin: -2
+                                radius: 6
+                                visible: hover.hovered
+                                color: Kit.Theme.surfaceHover
                             }
-                            Kit.Switch {
-                                checked: row.modelData.on !== false
-                                Accessible.name: "Cover " + row.modelData.label
-                                onAsked: root.switchPlace(row.index)
+                            enabled: !root.saving
+                            RowLayout {
+                                id: line
+                                anchors.fill: parent
+                                spacing: 5
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    Layout.minimumWidth: 0
+                                    spacing: 1
+                                    Words {
+                                        text: row.modelData.label
+                                        color: Kit.Theme.textPrimary
+                                        font.family: Kit.Theme.mono
+                                    }
+                                    Words { text: row.modelData.reason; font.pixelSize: Kit.Theme.caption }
+                                }
+                                Kit.Switch {
+                                    checked: row.modelData.on !== false
+                                    Accessible.name: "Cover " + row.modelData.label
+                                    onAsked: root.switchPlace(row.index)
+                                }
                             }
                         }
                     }

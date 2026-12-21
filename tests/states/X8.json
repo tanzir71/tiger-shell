@@ -8,9 +8,7 @@
   "theme": "monsoon",
   "text": 100,
   "reset": "cover.hide()",
-  "open": "cover.present('sample')"
- },
- "X8.1": {
+  "open": "cover.present('sample')",
   "answers": {
    "Act cover read": {
     "ok": true,
@@ -67,121 +65,16 @@
    }
   }
  },
+ "X8.1": {},
  "X8.2": {
   "then": "cover.switchPlace(0)",
-  "answers": {
-   "Act cover read": {
-    "ok": true,
-    "width": 560,
-    "height": 330,
-    "url": "file:///tmp/printer.png",
-    "reading": false,
-    "boxes": [
-     {
-      "x": 85,
-      "y": 43,
-      "w": 94,
-      "h": 18,
-      "label": "192.0.2.44",
-      "reason": "An address"
-     },
-     {
-      "x": 85,
-      "y": 65,
-      "w": 94,
-      "h": 18,
-      "label": "192.0.2.60",
-      "reason": "An address"
-     },
-     {
-      "x": 232,
-      "y": 43,
-      "w": 139,
-      "h": 18,
-      "label": "02:00:…:19:e2",
-      "reason": "A hardware address"
-     },
-     {
-      "x": 59,
-      "y": 186,
-      "w": 130,
-      "h": 18,
-      "label": "nadia@…",
-      "reason": "An email address"
-     },
-     {
-      "x": 117,
-      "y": 222,
-      "w": 145,
-      "h": 18,
-      "label": "tk_9fQ2…",
-      "reason": "Long and random"
-     }
-    ],
-    "warnings": []
-   },
-   "Act cover cancel": {
-    "ok": true
-   }
-  }
+  "hoverAt": [
+   855,
+   122
+  ]
  },
  "X8.3": {
-  "then": "cover.draw(0.067,0.48,0.27,0.54)",
-  "answers": {
-   "Act cover read": {
-    "ok": true,
-    "width": 560,
-    "height": 330,
-    "url": "file:///tmp/printer.png",
-    "reading": false,
-    "boxes": [
-     {
-      "x": 85,
-      "y": 43,
-      "w": 94,
-      "h": 18,
-      "label": "192.0.2.44",
-      "reason": "An address"
-     },
-     {
-      "x": 85,
-      "y": 65,
-      "w": 94,
-      "h": 18,
-      "label": "192.0.2.60",
-      "reason": "An address"
-     },
-     {
-      "x": 232,
-      "y": 43,
-      "w": 139,
-      "h": 18,
-      "label": "02:00:…:19:e2",
-      "reason": "A hardware address"
-     },
-     {
-      "x": 59,
-      "y": 186,
-      "w": 130,
-      "h": 18,
-      "label": "nadia@…",
-      "reason": "An email address"
-     },
-     {
-      "x": 117,
-      "y": 222,
-      "w": 145,
-      "h": 18,
-      "label": "tk_9fQ2…",
-      "reason": "Long and random"
-     }
-    ],
-    "warnings": []
-   },
-   "Act cover cancel": {
-    "ok": true
-   }
-  }
+  "then": "cover.draw(0.067,0.48,0.27,0.54)"
  },
  "X8.4": {
   "answers": {
@@ -193,9 +86,6 @@
     "reading": false,
     "boxes": [],
     "warnings": []
-   },
-   "Act cover cancel": {
-    "ok": true
    }
   }
  },
@@ -209,9 +99,6 @@
     "reading": true,
     "boxes": [],
     "warnings": []
-   },
-   "Act cover cancel": {
-    "ok": true
    }
   }
  },
@@ -257,68 +144,10 @@
       "h": 168
      }
     ]
-   },
-   "Act cover cancel": {
-    "ok": true
    }
   }
  },
  "X8.8": {
-  "theme": "padma",
-  "answers": {
-   "Act cover read": {
-    "ok": true,
-    "width": 560,
-    "height": 330,
-    "url": "file:///tmp/printer.png",
-    "reading": false,
-    "boxes": [
-     {
-      "x": 85,
-      "y": 43,
-      "w": 94,
-      "h": 18,
-      "label": "192.0.2.44",
-      "reason": "An address"
-     },
-     {
-      "x": 85,
-      "y": 65,
-      "w": 94,
-      "h": 18,
-      "label": "192.0.2.60",
-      "reason": "An address"
-     },
-     {
-      "x": 232,
-      "y": 43,
-      "w": 139,
-      "h": 18,
-      "label": "02:00:…:19:e2",
-      "reason": "A hardware address"
-     },
-     {
-      "x": 59,
-      "y": 186,
-      "w": 130,
-      "h": 18,
-      "label": "nadia@…",
-      "reason": "An email address"
-     },
-     {
-      "x": 117,
-      "y": 222,
-      "w": 145,
-      "h": 18,
-      "label": "tk_9fQ2…",
-      "reason": "Long and random"
-     }
-    ],
-    "warnings": []
-   },
-   "Act cover cancel": {
-    "ok": true
-   }
-  }
+  "theme": "padma"
  }
 }
