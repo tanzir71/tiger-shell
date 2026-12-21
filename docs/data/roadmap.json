@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T03:47Z",
+ "updated": "2026-12-21T04:00Z",
  "milestones": [
   {
    "id": "M0",
@@ -1585,10 +1585,10 @@
      "summary": "Drop files on the island, and take them out somewhere else.",
      "effort": "S",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "Drop files on the island and drag them out in another workspace",
      "started": "2026-12-21T03:47Z",
-     "finished": "",
+     "finished": "2026-12-21T04:00Z",
      "by": "codex"
     }
    ]
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T04:00Z",
+   "id": "M12-19",
+   "state": "done",
+   "text": "Drop files on the island and drag them out in another workspace",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T03:47Z",
    "id": "M12-18",
@@ -2228,13 +2235,6 @@
    "id": "M2-04",
    "state": "tested",
    "text": "Service and windows ran under systemd user units through setup, undo and theme changes",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T18:27Z",
-   "id": "M2-03",
-   "state": "tested",
-   "text": "desk list, why, get, set, undo, setup and theme in a Kali Plasma session",
    "by": "codex"
   }
  ]
