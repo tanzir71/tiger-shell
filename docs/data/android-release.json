@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "available": true,
- "version": "0.1.0",
- "date": "2026-12-19",
+ "version": "0.1.1",
+ "date": "2026-12-21",
  "size": "5.8 MB",
- "url": "https://github.com/tanzir71/tiger-shell/releases/download/android-v0.1.0/tiger-shell-0.1.0-unsigned.apk",
- "sha256": "8b2e7a4d771694c60b1430ea3d2eeefff2d777b8e76ea95494b621965f97eaac",
+ "url": "https://github.com/tanzir71/tiger-shell/releases/download/android-v0.1.1/tiger-shell-0.1.1-unsigned.apk",
+ "sha256": "46642c0b9b64c21f4ed0ade473b0934d342f6c2dfd3351fc85e5d8195c8a87bb",
  "notes": "Unsigned, shrunk Android release APK (Android 9 or newer). Sign with apksigner before installing on a device."
 }
