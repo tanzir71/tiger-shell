@@ -12171,10 +12171,10 @@
    "title": "With the keyboard",
    "sheet": "Toolbox, the rest: In the list",
    "note": "Down goes from the box into the list. Enter puts the line in Terminal, Right goes to the buttons, Escape comes back one step.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The focused first match has the blue keyboard outline. Enter, Right and Esc hints appear below the shorter list in this narrow window.",
    "by": "codex",
-   "at": "2026-12-21T13:51Z",
+   "at": "2026-12-21T13:56Z",
    "compared": "2026-12-21T13:56Z",
    "points": [
     4,
