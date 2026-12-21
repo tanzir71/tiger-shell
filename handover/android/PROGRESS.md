@@ -65,7 +65,7 @@ Nothing was tested on the way here. All of it happens now.
 | Item | State | Note |
 |---|---|---|
 | A6-01 Three phones, two Android versions | Tested | Tested on Android 9 (API 28) and Android 16 (API 36) emulators plus Docker upstream kdeconnectd v8; physical Bluetooth radio and OEM ROMs not in emulator |
-| A6-02 Every keyboard we promise | Built | Verified live finished-text clipboard-to-Ctrl+V wire parity (121 ms gap) on Android 9 and Android 16 plus instrumented Compose IME test for Bangla conjuncts, ZWJ emoji, shell text and Terminal Ctrl+Shift+V |
+| A6-02 Every keyboard we promise | Tested | Tested live wire parity and Compose IME Bangla/emoji/shell/Terminal suite on Android 9 and Android 16 emulators |
 | A6-03 Large files and lost connections | Paused | Verified tiger-* wire protocol parity with desk tigerfiles.h/tigervoice.cpp, SHA-256 receipt rules and :desk unit tests; needs live 2 GB video, 200-photo batch, Wi-Fi-drop and full-storage tests with a paired desk |
 | A6-04 Permissions and privacy | Paused | Added explicit no-backup dataExtractionRules/backup_rules, audited 0 internet URLs and minimal emulator private storage (28 B settings + 1.4 KB identity); needs physical-device permission cycling, stolen-phone desk test and packet-capture check |
 

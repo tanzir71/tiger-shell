@@ -338,8 +338,8 @@
      "feature": [
       "phone"
      ],
-     "status": "done",
-     "note": "Verified live finished-text clipboard-to-Ctrl+V wire parity (121 ms gap) on Android 9 and Android 16 plus instrumented Compose IME test for Bangla conjuncts, ZWJ emoji, shell text and Terminal Ctrl+Shift+V",
+     "status": "tested",
+     "note": "Tested live wire parity and Compose IME Bangla/emoji/shell/Terminal suite on Android 9 and Android 16 emulators",
      "started": "",
      "finished": "2026-12-21T12:01Z",
      "by": "gemini"
@@ -479,6 +479,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T12:01Z",
+   "id": "A6-02",
+   "state": "tested",
+   "text": "Tested live wire parity and Compose IME Bangla/emoji/shell/Terminal suite on Android 9 and Android 16 emulators",
+   "by": "gemini"
+  },
   {
    "at": "2026-12-21T12:01Z",
    "id": "A6-02",
