@@ -17046,10 +17046,10 @@
    "have": "See the optional brief",
    "where": "Keep it in notes",
    "prove": "Run a real terminal command, press Keep and check the time, result and status. Verify selection, empty and long results with a full local attachment.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Ran cat devices.txt in Konsole and used Super N. The Markdown had the command, three rows, time and Done in 0 s. Undo removed it. Tests also cover a blank result, a selection and an 812-line selection with a linked attachment.",
    "by": "codex",
-   "at": "2026-12-21T10:34Z"
+   "at": "2026-12-21T10:37Z"
   },
   {
    "id": "F66",

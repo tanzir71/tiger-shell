@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**577 of 629 finished.** 49 to do, 3 built, not checked, 479 checked, 98 left out.
+**578 of 629 finished.** 49 to do, 2 built, not checked, 480 checked, 98 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-20 Phone switches | 0 of 18 | - | R29.1-14, F54, F55, F56, F57 |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
-| M13-03 Keep it in notes | 8 of 11 | F65, F66, F67 | - |
+| M13-03 Keep it in notes | 9 of 11 | F66, F67 | - |
 | M13-04 Cover before you share | 0 of 11 | - | X8.1-8, F68, F69, F70 |
 
 ## Left out, and why
@@ -172,6 +172,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X3.6 From Capture** (2026-12-21, codex): Picture saved, detail and three actions including Keep in notes in the no-phone case. The running desktop and the software shadow differ behind the notice.
 - **X3.7 Looks like a secret** (2026-12-21, codex): Same warning with the line number and three choices. No private text appears. The desktop behind the Plasma shadow is live.
 - **X3.8 Padma** (2026-12-21, codex): Same light result card with a timestamp, three output lines and success mark. Sample is a local file with fictional addresses and an actual command completion label.
+- **F65 Keep only on request** (2026-12-21, codex): Ran cat devices.txt in Konsole and used Super N. The Markdown had the command, three rows, time and Done in 0 s. Undo removed it. Tests also cover a blank result, a selection and an 812-line selection with a linked attachment.
 - **X5.1 One alarm, explained before you trust it** (2026-12-21, codex): KWin at 860x470. All five colours agree. The four alarms, On switch, source, limits, actions and actual frequency are visible. Added a history entry and a return control for access without a network.
 - **X5.2 What changed, and what now** (2026-12-21, codex): KWin, 7/7 colours. Compared before, now, gateway, possible causes and three actions. Live name, timestamp and hardware vary. The detail explains what Keep watching does and links back to the alarm.
 - **X5.3 What you decided** (2026-12-21, codex): KWin, 3/4 colours. Three decisions with dates, Ask again and Let it type. The sidebar highlights history and the keyboard row names the only-keyboard exception.
@@ -205,4 +206,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R17.9 Wrong passphrase** (2026-12-21, codex): Simulated sign-in refusal shows the same empty field and warning below it. Time and account differ, keyboard stays reachable outside the measured area.
 - **R17.10 Caps Lock, and another keyboard** (2026-12-21, codex): Toggled Caps Lock on the private display. The arrow, warning and four masked characters align, with Probhat as a fixture. Account and date are live.
 - **R17.11 Checking** (2026-12-21, codex): Synthetic input led to eight dots, accent arrow and Checking in the same places. Live account and clock. Keyboard outside the measured area.
-- **R17.12 Too many tries** (2026-12-21, codex): The 28-second fixture shows the timer and warning in place of the field. Live time and account differ. No account was locked out in the test.
