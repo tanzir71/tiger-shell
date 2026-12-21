@@ -11942,10 +11942,10 @@
    "title": "You know it now",
    "sheet": "Toolbox, the rest: The right column, the rest of its states",
    "note": "Once, the second time it is used. Then Learn it becomes Ask me again.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Second use shows a tick, a knowledge total and Ask me again. The count comes from the small TestDisk fixture.",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T14:01Z",
    "points": [
     2,
