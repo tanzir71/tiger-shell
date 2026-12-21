@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T13:45Z",
+ "updated": "2026-12-21T13:49Z",
  "milestones": [
   {
    "id": "M0",
@@ -1031,10 +1031,10 @@
      "summary": "nmap, ffuf, Burp Suite and 49 more show a first line with every part explained.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "Reviewed 94 of 94 starting lines, including offline checks with local evidence.",
+     "status": "done",
+     "note": "All 94 starting lines are explained, with offline reviews for local files and a starter for every job.",
      "started": "2026-12-20T15:16Z",
-     "finished": "",
+     "finished": "2026-12-21T13:49Z",
      "by": "codex"
     },
     {
@@ -1797,6 +1797,13 @@
  ],
  "log": [
   {
+   "at": "2026-12-21T13:49Z",
+   "id": "M10-07",
+   "state": "done",
+   "text": "All 94 starting lines are explained, with offline reviews for local files and a starter for every job.",
+   "by": "codex"
+  },
+  {
    "at": "2026-12-21T13:45Z",
    "id": "M10-07",
    "state": "doing",
@@ -2347,13 +2354,6 @@
    "id": "M9-07",
    "state": "doing",
    "text": "Security review started: only KDE Connect listens (TCP and UDP 1716) and no Tiger Shell file is readable by others in a test session. Code review of Type, Put, Set, the admin helpers, the phone and the two private start modes in progress. Also in this save, an M9-04 follow-up: Slate and Ingle now pass the typing test (tests/TYPING.md, tests/type-qa.sh, tests/workspace-shot.py). Next: write tests/SECURITY.md from the review.",
-   "by": "claude"
-  },
-  {
-   "at": "2026-12-19T23:23Z",
-   "id": "M9-06",
-   "state": "done",
-   "text": "Measured the desk at rest: the service holds 43 MB and the window host 111 MB after every window has been opened, both inside their limits, and neither does anything while you are idle. A full day on a 4 GB laptop and the start-up time from USB sticks are measured on real hardware; tests/MEMORY.md says how.",
    "by": "claude"
   }
  ]
