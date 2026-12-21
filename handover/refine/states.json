@@ -15007,10 +15007,10 @@
    "title": "The link is off",
    "sheet": "Phone switches: One switch for all of it",
    "note": "Off means off: the service stops, port 1716 closes, and Bluetooth is not started for phones. The phone stays paired. Arrivals still opens, because those files are here.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The remembered phone, subdued controls and Turn it on match. Only Arrivals remains available because the other tabs require a link.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
+   "at": "2026-12-21T12:29Z",
    "compared": "2026-12-21T12:25Z",
    "points": [
     3,
