@@ -16300,8 +16300,8 @@
    "have": "Wants a certificate file the person must export first",
    "where": "desk/tigershell/reports.py, recipe cards and Watch",
    "prove": "Use a synthetic local certificate and check the gateway match, dates and changed permission.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "OpenSSL read the generated local PEM, showed both dates and matched the saved gateway. Changing permission prevented delivery to Terminal.",
    "by": "codex",
    "at": "2026-12-21T11:12Z"
   },
