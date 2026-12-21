@@ -16607,10 +16607,10 @@
    "have": "42 do. The other 52 say \"description and comparison only\", among them nmap, ffuf, Gobuster, sqlmap, WhatWeb, Nuclei, Burp Suite, tcpdump, Hydra, hashcat and John",
    "where": "docs/data/tool-examples.json, desk/tigershell/areas/tools.py _WORDS and _example()",
    "prove": "desk tool ffuf --json has first and parts. A count prints 94 of 94",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Verified all 94 lines and explanations in the offline container. All 47 new Tiger Shell reviews ran their built-in examples. A real local folder and CSV privacy checks passed.",
    "by": "codex",
-   "at": "2026-12-21T13:48Z"
+   "at": "2026-12-21T13:49Z"
   },
   {
    "id": "F2",
