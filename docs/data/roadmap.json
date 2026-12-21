@@ -3,7 +3,7 @@
  "track": "desk",
  "title": "The desk",
  "repo": "tanzir71/tiger-shell",
- "updated": "2026-12-21T02:33Z",
+ "updated": "2026-12-21T02:55Z",
  "milestones": [
   {
    "id": "M0",
@@ -1525,10 +1525,10 @@
      "summary": "From the first menu to Safe to pull out.",
      "effort": "M",
      "feature": [],
-     "status": "doing",
-     "note": "",
+     "status": "done",
+     "note": "More opens without an error, the stick counts down unlock tries and shutdown checks for writes before showing when to unplug",
      "started": "2026-12-21T02:33Z",
-     "finished": "",
+     "finished": "2026-12-21T02:55Z",
      "by": "codex"
     },
     {
@@ -1677,6 +1677,13 @@
   }
  ],
  "log": [
+  {
+   "at": "2026-12-21T02:55Z",
+   "id": "M12-14",
+   "state": "done",
+   "text": "More opens without an error, the stick counts down unlock tries and shutdown checks for writes before showing when to unplug",
+   "by": "codex"
+  },
   {
    "at": "2026-12-21T02:33Z",
    "id": "M12-13",
@@ -2228,13 +2235,6 @@
    "id": "M9-02",
    "state": "doing",
    "text": "desk setup --undo now restores colours, frames, terminal profile, lock screen, wallpaper and GTK imports from appearance.json, keeping later edits. 118 tests pass. Next: KWin crash after setup in the QEMU guest (#19), then GTK and code-oss menus with tiger-qa:editors.",
-   "by": "codex"
-  },
-  {
-   "at": "2026-12-19T17:44Z",
-   "id": "M9-02",
-   "state": "doing",
-   "text": "Dolphin is now required, widget warnings are gone and setup waits longer for a busy Plasma. 109 tests pass, including every control's undo. Next: theme restore on uninstall (#20) and the VM undo failure (#19).",
    "by": "codex"
   }
  ]
