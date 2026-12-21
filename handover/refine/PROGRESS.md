@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**625 of 640 finished.** 11 to do, 4 built, not checked, 526 checked, 99 left out.
+**626 of 640 finished.** 11 to do, 3 built, not checked, 527 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-17 The website says what waits | 3 of 3 | - | - |
 | M12-18 Small screens, and the last look | 1 of 1 | - | - |
 | M12-19 The Shelf | 1 of 1 | - | - |
-| M12-20 Phone switches | 14 of 18 | F54, F55, F56, F57 | - |
+| M12-20 Phone switches | 15 of 18 | F55, F56, F57 | - |
 | M13-01 Offline learning paths | 9 of 9 | - | - |
 | M13-02 Three alarms in Watch | 11 of 11 | - | - |
 | M13-03 Keep it in notes | 11 of 11 | - | - |
@@ -182,6 +182,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R29.12 A file is still moving** (2026-12-21, codex): Compared the moving filename, progress, pending shutdown and Turn off now button. The network name is optional when the panel is unavailable.
 - **R29.13 The phone is the only keyboard** (2026-12-21, codex): Checked the keyboard warning, Keep it on and Turn off above connection controls. The heading and warning use the shared kit.
 - **R29.14 Padma** (2026-12-21, codex): Checked Padma surfaces, teal switches, footer and settings order. The name of the network appears only when available.
+- **F54 Off means off** (2026-12-21, codex): Two fresh Wayland logins in an isolated container. Pair opened TCP and UDP 1716. Link off removed both and pgrep found no daemon after Dolphin and forced D-Bus activation. Tests preserve pairing metadata. No physical handset for reconnect.
 - **X6.1 Run here** (2026-12-21, codex): Compared the command, three facts and three buttons at 644 by 208. The subtitle explains the addresses that ss reports because a local listening socket alone cannot establish reachability. The sampled accent crosses the button text.
 - **X6.2 Running** (2026-12-21, codex): Matched the two incoming lines, elapsed time, thin bar and Stop. The defensive version reads saved Watch addresses and observation times. The bar shows elapsed time against the 30 second limit.
 - **X6.3 What it found** (2026-12-21, codex): Compared the one-line summary, three program rows, timing and result buttons. The last column reports local or network binding without promising a firewall allows traffic. The small colour difference is at the text edge.
@@ -207,4 +208,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X8.3 You add your own** (2026-12-21, codex): The added rectangle covers the heading, the sixth switch says Your own and the count updates. Its edges follow the actual drag across this sample.
 - **X8.4 Nothing found** (2026-12-21, codex): Same Nothing found message, reminder and disabled save. Our sample has square corners so all source pixels remain visible.
 - **X8.5 Still reading** (2026-12-21, codex): Reading dims the preview and disables Save without blocking drawing. The source is a synthetic local picture and KWin draws the frame.
-- **X8.6 Too small to read** (2026-12-21, codex): Three places covered and the lower area marked amber. The warning mentions unclear text too because the reader reports low confidence as well as small type.

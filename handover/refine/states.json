@@ -17190,10 +17190,10 @@
    "have": "M12-04 holds it back only in the private modes. In the normal mode nothing keeps it off",
    "where": "desk/phone-start, areas/phone.py",
    "prove": "link off: pgrep kdeconnectd finds nothing and ss -ltnup shows no 1716, also after Dolphin was opened and after signing in again. The phone is still paired when it is back on",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Two fresh Wayland logins in an isolated container. Pair opened TCP and UDP 1716. Link off removed both and pgrep found no daemon after Dolphin and forced D-Bus activation. Tests preserve pairing metadata. No physical handset for reconnect.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z"
+   "at": "2026-12-21T12:29Z"
   },
   {
    "id": "F55",
