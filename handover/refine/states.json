@@ -6551,10 +6551,10 @@
    "title": "Looking every 10 minutes",
    "sheet": "Watch and Connections: Watch",
    "note": "Asks for admin once. While it waits, the switch is on and the line says so.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "The selected row, waiting line and on switch agree at all seven sampled colours. Also opened separate simulated rejection and over-256 states. Text edges differ.",
    "by": "codex",
-   "at": "2026-12-21T00:13Z",
+   "at": "2026-12-21T00:14Z",
    "compared": "2026-12-21T00:14Z",
    "points": [
     7,
