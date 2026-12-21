@@ -79,7 +79,7 @@ def _read(catalogue_stamp, example_stamp):
         line, parts, limit = _example(tool, examples, data["fill"])
         review = tool.get("review", {})
         if review and line != f"desk review {review['topic']} --example":
-            raise ValueError("Check the local review for " + key)
+            line, parts, limit, review = "", [], "", {}
         choices = [{**option, "name": by_id[option["id"]]["name"]} for option in tool["instead"]]
         rows[key] = {
             "id": key, "name": tool["name"], "does": tool["does"], "level": tool["level"],

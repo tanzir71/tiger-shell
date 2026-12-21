@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**638 of 649 finished.** 11 to do, 0 built, not checked, 539 checked, 99 left out.
+**638 of 649 finished.** 9 to do, 2 built, not checked, 539 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -11,7 +11,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-04 The X-ray panel | 7 of 7 | - | - |
 | M10-05 One widget theme for every program's windows | 6 of 6 | - | - |
 | M10-06 What Files, Plasma and other programs ask | 17 of 17 | - | - |
-| M10-07 Commands for every tool | 0 of 2 | - | F1, F2 |
+| M10-07 Commands for every tool | 0 of 2 | F1, F2 | - |
 | M10-08 Find a tool | 7 of 9 | - | R7.3, F3 |
 | M10-09 The tool's own column | 17 of 21 | - | R7.5, R7.11-12, R24.11 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |

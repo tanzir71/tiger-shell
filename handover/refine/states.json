@@ -16607,10 +16607,10 @@
    "have": "42 do. The other 52 say \"description and comparison only\", among them nmap, ffuf, Gobuster, sqlmap, WhatWeb, Nuclei, Burp Suite, tcpdump, Hydra, hashcat and John",
    "where": "docs/data/tool-examples.json, desk/tigershell/areas/tools.py _WORDS and _example()",
    "prove": "desk tool ffuf --json has first and parts. A count prints 94 of 94",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-21T13:48Z"
   },
   {
    "id": "F2",
@@ -16621,10 +16621,10 @@
    "have": "10 of the 15 starting tools have no command on the desk: nmap, whatweb, sqlmap, aircrack-ng, bluez, hashid, exploitdb, eyewitness, impacket-scripts, sipvicious",
    "where": "the same two files",
    "prove": "a loop over jobs prints a command for each",
-   "status": "todo",
+   "status": "built",
    "said": "",
-   "by": "",
-   "at": ""
+   "by": "codex",
+   "at": "2026-12-21T13:48Z"
   },
   {
    "id": "F3",

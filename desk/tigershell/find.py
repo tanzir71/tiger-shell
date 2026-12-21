@@ -147,7 +147,8 @@ def _catalogue():
         missing = available["installed"] is False and not tool.get("review")
         line = available["install"] if missing else tool["first"]
         words = " ".join(topics.get(j, "") for j in tool["jobs"])
-        yield Entry("tool:" + key, "Tool", tool["name"], tool["does"], "terminal", words, line,
+        summary = "Local review · " + tool["parts"][2][1] if tool.get("review") else tool["does"]
+        yield Entry("tool:" + key, "Tool", tool["name"], summary, "terminal", words, line,
                     [] if missing else tool["parts"],
                     "Selected files" if "FILE" in line or "FOLDER" in line else "",
                     "Installs a package" if missing else
