@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**470 of 569 finished.** 77 to do, 22 built, not checked, 412 checked, 58 left out.
+**471 of 569 finished.** 77 to do, 21 built, not checked, 413 checked, 58 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-07 Capture | 12 of 12 | - | - |
 | M12-08 Speaking | 13 of 13 | - | - |
 | M12-09 Look and Loadouts | 13 of 13 | - | - |
-| M12-10 Welcome | 9 of 10 | R15.10 | - |
+| M12-10 Welcome | 10 of 10 | - | - |
 | M12-11 The stick | 0 of 13 | - | R16.1-12, F45 |
 | M12-12 Put a copy back | 0 of 1 | - | F46 |
 | M12-13 Practice sites | 0 of 6 | - | R16.13-17, F47 |
@@ -130,6 +130,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R15.7 Started in Leave no trace** (2026-12-21, codex): Same private-session explanation and restart card, no setup action. Text edges and KWin surround vary, dots at the foot per brief.
 - **R15.8 Installed on a computer** (2026-12-21, codex): Compared the pictured upper part. Computer icon and usage in a single row, without the live bar. Installed example values, only glyph and native frame edges differ.
 - **R15.9 The keyboard did not change** (2026-12-21, codex): Bangla check, sign-in note, old layout and amber retry row match the example. Also tested a conflicting IBus setting, left intact and named. Native frame and footer dots per brief.
+- **R15.10 Padma** (2026-12-21, codex): The real Padma switch changed both the wallpaper and window. Same light swatches, check and four previews. KWin surround, text rounding and brief's foot dots differ.
 - **R14.1 Themes** (2026-12-21, codex): 1120 by 226 frameless above the dock. Four tiles, corrected swatches, active check and Super Shift T. 22/24 samples. Cap text and wallpaper crop differ. Dock shows installed order.
 - **R14.2 Wallpaper** (2026-12-21, codex): 1120 by 246. Eight pictures in order, Kash ticked. Weave and Choose open. 8/9 samples, keycap text differs. Live Kash is also behind the sheet.
 - **R14.3 Text size** (2026-12-21, codex): 1120 by 174. Four previews at 13, 14, 16 and 20 pixels, 100 checked. Label AA and the live Kash backdrop differ.
@@ -160,4 +161,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **R13.7 Saved** (2026-12-21, codex): All six colour points, preview size and Open, Send to phone and Delete align. The thumbnail shows the actual test screen. Repeated under the debugger after preserving the native layout on dismissal. No more grid warnings or crash.
 - **R13.8 Read text** (2026-12-21, codex): Same count, two lines of quoted text, icon and Open in Slate. One sample on a button letter differs with software font edges. Separately copied text from Konsole with local Tesseract.
 - **R13.9 No words there** (2026-12-21, codex): Amber letters, no words, two lines and Try again align. The button centre lands on a different antialiased letter edge. Empty OCR left the clipboard alone in tests.
-- **R13.10 Stopped early** (2026-12-21, codex): Same camera, one-line explanation and height. Verified Escape during the countdown. Spectacle cancellation without a known key reports no file instead.
