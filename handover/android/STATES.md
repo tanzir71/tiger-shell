@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**20 of 22 finished.** 1 to do, 1 built, not checked, 20 checked, 0 left out.
+**21 of 22 finished.** 1 to do, 0 built, not checked, 21 checked, 0 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | A7-04 Sending, speaking, and Padma | 3 of 3 | - | - |
 | A7-05 An app that installs | 0 of 1 | - | F53 |
 | A8-01 Shared folder from the desk | 5 of 5 | - | - |
-| A8-02 Slow look at the desk | 3 of 4 | FX11 | - |
+| A8-02 Slow look at the desk | 4 of 4 | - | - |
 
 ## Checked last
 
@@ -24,6 +24,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **X11.2 Closer** (2026-12-21, gemini): Matches X11.2 on Monsoon (3 of 3 colour points agree: 200%, over Wi-Fi header, 358x570 zoomed frame, 96x60 bottom-right overview with 50% accent viewport rect, Zoom active in bottom bar); Android status bar, gesture pill and synthetic preview frame are allowed differences.
 - **X11.3 Over Bluetooth** (2026-12-21, gemini): Matches X11.3 on Monsoon (2 of 2 colour points agree, every measured colour and size agrees: Slow, over Bluetooth header, 358x224 frame, state.warn 4 seconds old caption and 5-item bottom bar); Android status bar, gesture pill and synthetic preview frame are allowed differences.
 - **FX10 Shared folder protocol and safety** (2026-12-21, gemini): Verified via PhoneExtrasProtocolTest and PhoneExtrasManagersTest: strict peer+cert+request correlation across two desks and cert replacement, leaf name sanitization, zero-byte and multi-chunk SHA-256 copy, folder group download, Stop, Bluetooth wait/retry, ENOSPC disk full cleanup, changed-file prompt without name redirect, and offline Comes later queue.
+- **FX11 Slow look protocol, coordinates and lifecycle** (2026-12-21, gemini): Verified via PhoneExtrasProtocolTest and PhoneExtrasManagersTest: deliberate open, denial without auto-reopen, 1s/4s polling with monotonic age, reverse letterbox/zoom/pan coordinate mapping, single-use frame press with stale/expiry rejection, FLAG_SECURE and immediate RAM frame clear on Done, background pause, lock, disconnect or permission loss.
 - **R21.11 Nothing heard** (2026-12-21, gemini): Matches R21.11 on Monsoon (3 of 3 colour points agree, Bangla transcript kept at top, warn note and orange hold-to-talk mic button); Android status bar and gesture pill are allowed differences.
 - **R21.12 Padma** (2026-12-21, gemini): Matches R21.12 on Padma light theme (crisp #ffffff/#f7f9f9/#0f6e86/#166e4c surfaces, progress bar, On both and Waiting for Wi-Fi); Android status bar and gesture pill are allowed differences.
 - **R21.1 Nothing found** (2026-12-21, gemini): Matches R21.1 on Monsoon (7 of 7 colour points agree); Android status bar and gesture nav inset shift bottom buttons up slightly, which is allowed.

@@ -590,8 +590,8 @@
    "have": "Not implemented on Android yet",
    "where": "android/desk PhoneExtrasModels, android/app DeskViewManager & DeskViewScreen",
    "prove": "Unit and manager tests cover denial, timeout, 1s/4s polling, reverse coords, stale/replay rejection, permission loss, Done, background pause and peer change",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Verified via PhoneExtrasProtocolTest and PhoneExtrasManagersTest: deliberate open, denial without auto-reopen, 1s/4s polling with monotonic age, reverse letterbox/zoom/pan coordinate mapping, single-use frame press with stale/expiry rejection, FLAG_SECURE and immediate RAM frame clear on Done, background pause, lock, disconnect or permission loss.",
    "by": "gemini",
    "at": "2026-12-21T14:23Z"
   }
