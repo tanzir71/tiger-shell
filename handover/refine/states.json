@@ -8790,10 +8790,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T03:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T03:13Z",
+   "compared": "2026-12-21T03:11Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R17/R17.6.jpg",
    "picture": "handover/design/refine/R17/R17.6.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -8817,9 +8820,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T03:11Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R17/R17.7.jpg",
    "picture": "handover/design/refine/R17/R17.7.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -8843,9 +8849,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T03:11Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R17/R17.8.jpg",
    "picture": "handover/design/refine/R17/R17.8.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -8868,10 +8877,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T03:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T03:13Z",
+   "compared": "2026-12-21T03:11Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R17/R17.9.jpg",
    "picture": "handover/design/refine/R17/R17.9.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -8894,10 +8906,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T03:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T03:13Z",
+   "compared": "2026-12-21T03:11Z",
+   "points": [
+    4,
+    5
+   ],
+   "ours": "tests/parity/refine/R17/R17.10.jpg",
    "picture": "handover/design/refine/R17/R17.10.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -8920,10 +8935,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T03:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T03:13Z",
+   "compared": "2026-12-21T03:11Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R17/R17.11.jpg",
    "picture": "handover/design/refine/R17/R17.11.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -8946,10 +8964,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T03:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T03:13Z",
+   "compared": "2026-12-21T03:11Z",
+   "points": [
+    1,
+    2
+   ],
+   "ours": "tests/parity/refine/R17/R17.12.jpg",
    "picture": "handover/design/refine/R17/R17.12.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -8972,10 +8993,13 @@
    "status": "built",
    "said": "",
    "by": "codex",
-   "at": "2026-12-21T03:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "at": "2026-12-21T03:13Z",
+   "compared": "2026-12-21T03:11Z",
+   "points": [
+    7,
+    8
+   ],
+   "ours": "tests/parity/refine/R17/R17.13.jpg",
    "picture": "handover/design/refine/R17/R17.13.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -8999,9 +9023,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T03:11Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R17/R17.14.jpg",
    "picture": "handover/design/refine/R17/R17.14.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [
@@ -9025,9 +9052,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T03:11Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T03:11Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R17/R17.15.jpg",
    "picture": "handover/design/refine/R17/R17.15.jpg",
    "numbers": "handover/design/refine/R17-start-sign-in-lock-leave.txt",
    "size": [

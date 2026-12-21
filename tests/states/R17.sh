@@ -23,7 +23,7 @@
         esac
         sed -e "/^    Component.onCompleted: {/a\\        $fixture" \
             -e '/^    Connections {/i\\    Timer { id: typing; interval: 1400; onTriggered: screen.pending = true }' \
-            -e 's/sddm.login(user, response, index)/throw new Error("No login during picture tests")/' \
+            -e 's/sddm.login(user, response, index)/console.warn("Selected", sessions.valueAt(index))/' \
             /src/desk/sddm/tiger-shell/Main.qml >"$login/Main.qml"
         DISPLAY=:97 QT_QPA_PLATFORM=xcb sddm-greeter-qt6 --test-mode --theme "$login" >"/tmp/greeter-$n.log" 2>&1 &
         pid=$!
@@ -32,6 +32,11 @@
         if [[ $n == 11 ]]; then DISPLAY=:97 xdotool type xxxxxxxx; fi
         sleep 1
         shot R17.$n
+        if [[ $n == 6 ]]; then
+            DISPLAY=:97 xdotool key Return
+            sleep .4
+            grep -F 'Selected /usr/share/wayland-sessions/plasma.desktop' "/tmp/greeter-$n.log"
+        fi
         if [[ $n == 10 ]]; then DISPLAY=:97 xdotool key Caps_Lock; fi
         kill "$pid"
         wait "$pid" || true

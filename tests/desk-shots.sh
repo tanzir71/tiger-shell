@@ -42,6 +42,8 @@ if (( EUID == 0 )); then
     install -Dm0644 plasma/lock/metadata.json "$shell_theme/metadata.json"
     install -Dm0644 plasma/look-and-feel/contents/lockscreen/LockScreen.qml sddm/tiger-shell/Greeter.qml \
         -t "$shell_theme/contents/lockscreen"
+    # The SDDM session model only enumerates Wayland when this directory exists.
+    if [[ " ${STATE_SHOTS:-} " == *" R17 "* ]]; then mkdir -p /dev/dri; fi
     for script in plasma/kwin/*; do
         cp -r "$script" "/usr/share/kwin/scripts/io.github.tanzir71.tigershell.${script##*/}"
     done

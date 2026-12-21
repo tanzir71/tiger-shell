@@ -61,7 +61,7 @@ Rectangle {
         onSwitchLayout: keyboard.currentLayout = (keyboard.currentLayout + 1) % layouts.count
         onEdited: problem = ""
         onSend: (user, response) => {
-            const index = sessions.indexOfValue(config.Session)
+            const index = sessions.indexOfValue("/usr/share/wayland-sessions/" + config.Session)
             if (index < 0) {
                 problem = "Plasma Wayland is unavailable. Check the desktop installation."
                 return
