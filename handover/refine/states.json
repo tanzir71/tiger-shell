@@ -4008,10 +4008,10 @@
    "title": "Not installed",
    "sheet": "Toolbox: The right column, state by state",
    "note": "The install line is a command like any other, coloured the same way.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Exifprobe shows its missing state, install preview, requirements and alternative. No unverified download size is displayed.",
    "by": "codex",
-   "at": "2026-12-21T13:56Z",
+   "at": "2026-12-21T14:04Z",
    "compared": "2026-12-21T13:59Z",
    "points": [
     2,
@@ -4128,9 +4128,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T14:01Z",
-   "compared": "2026-12-21T14:00Z",
+   "compared": "2026-12-21T14:04Z",
    "points": [
-    2,
+    4,
     5
    ],
    "ours": "tests/parity/refine/R7/R7.9.jpg",
@@ -4186,7 +4186,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T14:01Z",
-   "compared": "2026-12-21T14:00Z",
+   "compared": "2026-12-21T14:04Z",
    "points": [
     2,
     2
@@ -4215,9 +4215,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T14:01Z",
-   "compared": "2026-12-21T14:00Z",
+   "compared": "2026-12-21T14:04Z",
    "points": [
-    1,
+    2,
     4
    ],
    "ours": "tests/parity/refine/R7/R7.12.jpg",
@@ -11888,7 +11888,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T14:01Z",
-   "compared": "2026-12-21T14:01Z",
+   "compared": "2026-12-21T14:04Z",
    "points": [
     2,
     7
@@ -11946,7 +11946,7 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-21T04:08Z",
+   "compared": "2026-12-21T14:01Z",
    "points": [
     2,
     4
@@ -12033,9 +12033,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T15:50Z",
+   "compared": "2026-12-21T14:01Z",
    "points": [
-    3,
+    4,
     4
    ],
    "ours": "tests/parity/refine/R24/R24.16.jpg",
@@ -12062,9 +12062,9 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T13:56Z",
-   "compared": "2026-12-20T15:46Z",
+   "compared": "2026-12-21T14:01Z",
    "points": [
-    3,
+    4,
     5
    ],
    "ours": "tests/parity/refine/R24/R24.17.jpg",
