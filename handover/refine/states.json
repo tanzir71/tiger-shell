@@ -15036,10 +15036,10 @@
    "title": "No phone yet",
    "sheet": "Phone switches: One switch for all of it",
    "note": "What Phone opens on until one is paired. The link starts with Pair a phone, not before.",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "Compared the small welcome view, tiger, three uses and two actions. Desk naming is available during pairing when KDE Connect can announce the name.",
    "by": "codex",
-   "at": "2026-12-21T12:25Z",
+   "at": "2026-12-21T12:29Z",
    "compared": "2026-12-21T12:25Z",
    "points": [
     3,
