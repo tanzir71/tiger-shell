@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**471 of 569 finished.** 70 to do, 28 built, not checked, 413 checked, 58 left out.
+**471 of 569 finished.** 67 to do, 31 built, not checked, 413 checked, 58 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M12-08 Speaking | 13 of 13 | - | - |
 | M12-09 Look and Loadouts | 13 of 13 | - | - |
 | M12-10 Welcome | 10 of 10 | - | - |
-| M12-11 The stick | 0 of 13 | R16.1-7 | R16.8-12, F45 |
+| M12-11 The stick | 0 of 13 | R16.1-10 | R16.11-12, F45 |
 | M12-12 Put a copy back | 0 of 1 | - | F46 |
 | M12-13 Practice sites | 0 of 6 | - | R16.13-17, F47 |
 | M12-14 The start menu, starting and leaving | 0 of 9 | - | R4.9, R17.1-5, R17.16-18 |

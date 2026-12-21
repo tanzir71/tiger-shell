@@ -8150,9 +8150,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:08Z",
+   "points": [
+    3,
+    4
+   ],
+   "ours": "tests/parity/refine/R16/R16.1.jpg",
    "picture": "handover/design/refine/R16/R16.1.jpg",
    "numbers": "handover/design/refine/R16-stick-and-practice.txt",
    "size": [
@@ -8176,9 +8179,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:08Z",
+   "points": [
+    3,
+    5
+   ],
+   "ours": "tests/parity/refine/R16/R16.2.jpg",
    "picture": "handover/design/refine/R16/R16.2.jpg",
    "numbers": "handover/design/refine/R16-stick-and-practice.txt",
    "size": [
@@ -8202,9 +8208,12 @@
    "said": "",
    "by": "codex",
    "at": "2026-12-21T02:07Z",
-   "compared": "",
-   "points": [],
-   "ours": "",
+   "compared": "2026-12-21T02:08Z",
+   "points": [
+    1,
+    1
+   ],
+   "ours": "tests/parity/refine/R16/R16.3.jpg",
    "picture": "handover/design/refine/R16/R16.3.jpg",
    "numbers": "handover/design/refine/R16-stick-and-practice.txt",
    "size": [
@@ -15583,10 +15592,4 @@
    "have": "Not built: it was in the picture, not in the brief",
    "where": "island main.qml",
    "prove": "three files dropped, taken out in another workspace",
-   "status": "todo",
-   "said": "",
-   "by": "",
-   "at": ""
-  }
- ]
-}
+   
