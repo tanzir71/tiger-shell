@@ -6988,7 +6988,8 @@
 ],
 "does": "Gathers names and addresses a company has made public.",
 "level": 2,
-"first": "theHarvester -d {domain} -b duckduckgo",
+"first": "desk review contact-consent --example",
+"review": {"topic": "contact-consent", "kind": "csv", "field": "consent", "values": ["granted", "withdrawn", "unknown"]},
 "start": "",
 "instead": [
 {
@@ -7086,7 +7087,8 @@
 ],
 "does": "Reads network traffic in the terminal, and filters it.",
 "level": 2,
-"first": "tshark -i any",
+"first": "desk review capture-lengths --example",
+"review": {"topic": "capture-lengths", "kind": "lengths"},
 "start": "",
 "instead": [
 {
@@ -7379,7 +7381,8 @@
 ],
 "does": "Tells you whether a firewall is guarding a website.",
 "level": 1,
-"first": "wafw00f {url}",
+"first": "desk review firewall-actions --example",
+"review": {"topic": "firewall-actions", "kind": "csv", "field": "action", "values": ["allow", "deny", "review"]},
 "start": "",
 "instead": [
 {
@@ -7515,7 +7518,8 @@
 ],
 "does": "Tries many values in any part of a request.",
 "level": 3,
-"first": "wfuzz -w {list} {url}/FUZZ",
+"first": "desk review page-forms --example",
+"review": {"topic": "page-forms", "kind": "pageforms"},
 "start": "",
 "instead": [
 {
@@ -7534,7 +7538,8 @@
 ],
 "does": "Tells you what a website is built with.",
 "level": 1,
-"first": "whatweb {url}",
+"first": "desk review site-components --example",
+"review": {"topic": "site-components", "kind": "stack"},
 "start": "web",
 "instead": [
 {
@@ -7573,7 +7578,8 @@
 ],
 "does": "Tests your own Wi-Fi with the usual steps, one after another.",
 "level": 2,
-"first": "sudo wifite",
+"first": "desk review wifi-maintenance --example",
+"review": {"topic": "wifi-maintenance", "kind": "csv", "field": "update_state", "values": ["current", "pending", "unknown"]},
 "start": "",
 "instead": [
 {
@@ -7787,7 +7793,8 @@
 ],
 "does": "Sits between your browser and the site, and notes weak spots as you click.",
 "level": 1,
-"first": "zaproxy",
+"first": "desk review page-images --example",
+"review": {"topic": "page-images", "kind": "images"},
 "start": "",
 "instead": [
 {

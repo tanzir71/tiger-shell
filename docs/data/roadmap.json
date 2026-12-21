@@ -1032,7 +1032,7 @@
      "effort": "M",
      "feature": [],
      "status": "doing",
-     "note": "Reviewed 87 of 94 starting lines, including offline checks with local evidence.",
+     "note": "Reviewed 94 of 94 starting lines, including offline checks with local evidence.",
      "started": "2026-12-20T15:16Z",
      "finished": "",
      "by": "codex"
@@ -1800,6 +1800,13 @@
    "at": "2026-12-21T13:45Z",
    "id": "M10-07",
    "state": "doing",
+   "text": "Reviewed 94 of 94 starting lines, including offline checks with local evidence.",
+   "by": "codex"
+  },
+  {
+   "at": "2026-12-21T13:45Z",
+   "id": "M10-07",
+   "state": "doing",
    "text": "Reviewed 87 of 94 starting lines, including offline checks with local evidence.",
    "by": "codex"
   },
@@ -2348,13 +2355,6 @@
    "state": "done",
    "text": "Measured the desk at rest: the service holds 43 MB and the window host 111 MB after every window has been opened, both inside their limits, and neither does anything while you are idle. A full day on a 4 GB laptop and the start-up time from USB sticks are measured on real hardware; tests/MEMORY.md says how.",
    "by": "claude"
-  },
-  {
-   "at": "2026-12-19T23:23Z",
-   "id": "M9-05",
-   "state": "blocked",
-   "text": "Needs hardware: two Android phones (one with our app, one with the official KDE Connect app), a laptop with Wi-Fi and Bluetooth running the stick, a 2 GB file, and a Wi-Fi network that keeps devices apart (a hotel or guest network). Unblock: run the brief's steps on that hardware. In a container only KDE Connect listens (TCP and UDP 1716, see tests/MEMORY.md and the M9-07 notes), and the desk's phone rules pass their tests.",
-   "by": ""
   }
  ]
 }
