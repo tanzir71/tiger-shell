@@ -32,11 +32,26 @@ async def _config(command, file, group, key, *args):
     return result.output
 
 
+def _input_name(current):
+    # KWin stores a desktop id or a path. Only read names in the system catalogue.
+    name = Path(current).name
+    fallback = name.removesuffix(".desktop").split(".")[-1] or "Another keyboard"
+    if name.endswith(".desktop"):
+        try:
+            with (Path(_DESKTOP).parent / name).open(encoding="utf-8") as desktop:
+                for line in desktop:
+                    if line.startswith("Name="):
+                        return line[5:].strip()[:60] or fallback[:60]
+        except (OSError, UnicodeError):
+            pass
+    return " ".join(fallback.split())[:60]
+
+
 async def _keyboard(method):
     current = await _config("kreadconfig6", "kwinrc", "Wayland", "InputMethod", "--default", "")
     if current and current not in (_DESKTOP, "org.fcitx.Fcitx5.desktop",
-                                  "/usr/share/applications/fcitx5-wayland-launcher.desktop"):
-        raise ControlError("Another input method is active. Choose Fcitx 5 in Plasma’s virtual keyboard settings first.", 4)
+                                  "fcitx5-wayland-launcher.desktop", "/usr/share/applications/fcitx5-wayland-launcher.desktop"):
+        raise ControlError(f"{_input_name(current)} is active. Choose Fcitx 5 in Virtual Keyboard.", 4)
     if not current:
         if not Path(_DESKTOP).is_file():
             raise ControlError("Install Fcitx 5 and its m17n layouts before choosing a keyboard.", 4)
@@ -63,17 +78,25 @@ async def _keyboard(method):
         if not {row[0] for row in entries + additions} <= {row[0] for row in saved}:
             raise ControlError("Check your layouts in Fcitx 5. The group did not save.", 1)
     await _call(_bus, *_FCITX, "SetCurrentIM", "s", [method])
+    selected, = await _call(_bus, *_FCITX, "CurrentInputMethod")
+    if selected and selected != method:
+        raise ControlError("Fcitx 5 kept the previous keyboard. Try again.", 4)
 
 
 async def act(action, args):
-    if (action != "language" or set(args) != {"language", "keyboard"}
-            or not all(isinstance(value, str) for value in args.values())
-            or args["language"] not in _LANGUAGES or args["keyboard"] not in _METHODS):
+    if (not all(isinstance(value, str) for value in args.values())
+            or not (action == "keyboard" and set(args) == {"keyboard"}
+                    or action == "language" and set(args) in ({"language"}, {"language", "keyboard"}))
+            or "language" in args and args["language"] not in _LANGUAGES
+            or "keyboard" in args and args["keyboard"] not in _METHODS):
         raise ControlError("Choose English or Bangla and a keyboard from Welcome.")
     async with _lock:
         try:
             await require_unlocked(_bus)
-            await _keyboard(_METHODS[args["keyboard"]])
+            if "keyboard" in args:
+                await _keyboard(_METHODS[args["keyboard"]])
+            if action == "keyboard":
+                return {"ok": True, "keyboard": args["keyboard"]}
             await _config("kwriteconfig6", "plasma-localerc", "Translations", "LANGUAGE",
                           _LANGUAGES[args["language"]])
         except (OSError, TimeoutError, DBusError, EOFError, ValueError) as error:

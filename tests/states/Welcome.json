@@ -1,0 +1,15 @@
+{
+  "Welcome.3": {"answers": {"State stick": {
+    "live": true, "saved": false, "mode": "My desk",
+    "medium": {"name": "SanDisk Ultra, 64 GB", "total": 64000000000, "free": 47360000000, "freeLabel": "47 GB free"}
+  }}},
+  "Welcome.4": {"answers": {"State stick": {
+    "live": true, "saved": true, "mode": "My desk", "encrypted": true, "used": 19000000000, "total": 60000000000,
+    "usage": "19 of 60 GB used"
+  }}},
+  "Welcome.7": {"answers": {"State stick": {"live": true, "saved": false, "mode": "Leave no trace"}}},
+  "Welcome.8": {"answers": {"State stick": {
+    "live": false, "saved": true, "mode": "Installed system", "usage": "72 GB of 1.1 TB used"
+  }}},
+  "Welcome.9": {"answers": {"Act welcome keyboard": {"ok": false, "message": "Probhat could not start. English (US) is still on."}}}
+}

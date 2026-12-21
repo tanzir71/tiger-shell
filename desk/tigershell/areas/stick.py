@@ -34,6 +34,26 @@ def _media_status(mounts):
     return bool(mount or _medium), bool(_medium and not _medium.exists())
 
 
+def _medium_space(device):
+    """Estimate unallocated space for Welcome. Only the storage helper can approve a plan."""
+    if not device:
+        return {}
+    try:
+        part = device.resolve(strict=True)
+        disk = part.parent if (part / "partition").exists() else part
+        total = int((disk / "size").read_text())
+        model = " ".join(" ".join((disk / "device" / key).read_text().split()) for key in ("vendor", "model"))
+        name = re.sub(r"[^A-Za-z0-9 _+.-]", "", model).strip()[:60] or "USB stick"
+        parts = [p.parent for p in disk.glob("*/partition")]
+        end = max(int((p / "start").read_text()) + int((p / "size").read_text()) for p in parts)
+        end = max(end, (shutil.disk_usage("/run/live/medium").total + 511) // 512)
+        free = max(0, total // 2048 - (end + 2047) // 2048) * 1048576
+        return {"name": f"{name}, {format_size(total * 512)}", "total": total * 512, "free": free,
+                "freeLabel": format_size(free) + " free", "hasStorage": len(parts) > 2}
+    except (OSError, ValueError):
+        return {}
+
+
 def _encrypted(mounts, upper):
     for line in mounts:
         fields = line.split()
@@ -80,6 +100,8 @@ def state():
                 "mode": mode, "label": "Stick is out", "usage": "Put the stick back", "text": "Put the stick back"}
     label = mode + (" · Temporary" if mode == "My desk" and not saved else "")
     space = _space(usage)
+    if mode == "My desk" and not saved:
+        space["medium"] = _medium_space(_medium)
     return {"live": live, "saved": saved, "encrypted": live and saved and _encrypted(mounts, upper),
             **space, "mode": mode, "label": label, "text": f"{label}. {space['usage']}."}
 
