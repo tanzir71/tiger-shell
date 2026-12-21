@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**591 of 629 finished.** 29 to do, 9 built, not checked, 492 checked, 99 left out.
+**592 of 629 finished.** 29 to do, 8 built, not checked, 493 checked, 99 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M10-09 The tool's own column | 17 of 21 | - | R7.5, R7.11-12, R24.11 |
 | M10-10 Learn, and what you know | 5 of 5 | - | - |
 | M10-11 The Toolbox in smaller windows | 6 of 6 | - | - |
-| M10-12 Recipes that do what they say | 3 of 12 | F5, F6, F8, F9, F11, F12, F13, F14, F15 | - |
+| M10-12 Recipes that do what they say | 4 of 12 | F6, F8, F9, F11, F12, F13, F14, F15 | - |
 | M10-13 The recipe page | 19 of 19 | - | - |
 | M10-14 The learning path, with real tools | 9 of 9 | - | - |
 | M10-15 Before you leave | 6 of 6 | - | - |
@@ -167,6 +167,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **F5 Map my network** (2026-12-21, codex): A marked Watch history returned the printer and its last address. Changing the connection token invalidated the previous terminal line.
 - **X8.1 What it found, already covered** (2026-12-21, codex): Same two panes, five solid masks and five switches. The fictional source uses documentation addresses. Blocks are square and padded to cover even the edge pixels of each character.
 - **X8.2 You switch one off** (2026-12-21, codex): The first switch is off, the address has an amber mark and four places remain covered. KDE draws the frame and the example uses a different local address.
 - **X8.3 You add your own** (2026-12-21, codex): The added rectangle covers the heading, the sixth switch says Your own and the count updates. Its edges follow the actual drag across this sample.
@@ -206,4 +207,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F58 Check offline findings** (2026-12-21, codex): In a network-disabled Linux container, test_all_findings_offline ran 18 real commands. Each returned the expected finding. All 18 wrong findings got a clue without the answer and extra arguments were refused.
 - **F59 Restore the sample** (2026-12-21, codex): test_restore_only_lesson_copy rejected missing, edited, symlinked and hard-linked samples for preview, Put and grading. Restore left the other file untouched. An altered installed original was refused.
 - **F60 Keep separate progress** (2026-12-21, codex): All 18 findings survived a new state read without saved answers. Loadout import, snapshot and undo passed. Qt reopened a finished path, reviewed it and advanced to Traffic. 111 desktop and 11 website tests passed.
-- **F23 Your line is compared like a command** (2026-12-21, codex): Five different invalid lines gave specific feedback on program, flag, value, file and extra words. None was delivered. All six trusted lines ran against local evidence with no network.
