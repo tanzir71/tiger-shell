@@ -15923,10 +15923,10 @@
    "have": "\"Add a link to Help in the menu\"",
    "where": "web-apps.yaml",
    "prove": "the same",
-   "status": "todo",
-   "said": "",
-   "by": "",
-   "at": ""
+   "status": "skip",
+   "said": "Owner chose defensive exercises. Compared an existing site map with the menu in awk without requesting pages.",
+   "by": "codex",
+   "at": "2026-12-21T09:40Z"
   },
   {
    "id": "F19",
