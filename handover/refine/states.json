@@ -17100,10 +17100,10 @@
    "have": "50. \"find hidden pages\" falls back to the Files app",
    "where": "desk/registry/intents.yaml",
    "prove": "a loop resolves all 60",
-   "status": "built",
-   "said": "",
+   "status": "seen",
+   "said": "All 60 configured phrases and 10 Bangla variants resolve. The hidden-pages question selects the offline project review. Verified explanation, direct detail opening and no package requirement.",
    "by": "codex",
-   "at": "2026-12-21T14:10Z"
+   "at": "2026-12-21T14:16Z"
   },
   {
    "id": "F37",

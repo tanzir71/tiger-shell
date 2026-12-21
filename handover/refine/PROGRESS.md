@@ -2,7 +2,7 @@
 
 Written by `handover/state.py`. Do not edit by hand. Pictures are R, features are F. To see pictures beside ours: `python handover/state.py look`.
 
-**648 of 649 finished.** 0 to do, 1 built, not checked, 577 checked, 71 left out.
+**649 of 649 finished.** 0 to do, 0 built, not checked, 578 checked, 71 left out.
 
 | Item | Checked | Built, not checked | To do |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 | M11-01 Shortcut presses the keys | 23 of 23 | - | - |
 | M11-02 Shortcut's own window | 11 of 11 | - | - |
 | M11-03 The full sheet, with every command | 14 of 14 | - | - |
-| M11-04 The launcher | 15 of 16 | F36 | - |
+| M11-04 The launcher | 16 of 16 | - | - |
 | M11-05 The window frame | 9 of 9 | - | - |
 | M11-06 Files and Terminal | 7 of 7 | - | - |
 | M11-07 Other apps | 2 of 2 | - | - |
@@ -142,6 +142,7 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 
 ## Checked last
 
+- **F36 60 everyday phrases** (2026-12-21, codex): All 60 configured phrases and 10 Bangla variants resolve. The hidden-pages question selects the offline project review. Verified explanation, direct detail opening and no package requirement.
 - **R6.2 Results, and what the chosen one does** (2026-12-21, codex): The exact page question returns six real results with the local link review selected. The preview explains the editable command and the offline input in place of network operations.
 - **R6.4 The recipe needs something first** (2026-12-21, codex): The local download check shows a missing file and the action to open its recipe. The needed item reflects the local workflow.
 - **R6.5 A tool that is not installed** (2026-12-21, codex): An absent Exifprobe shows the package warning, install line and Toolbox action. The package list does not give a reliable size, so the preview omits it.
@@ -181,4 +182,3 @@ Written by `handover/state.py`. Do not edit by hand. Pictures are R, features ar
 - **F1 A command for every tool that has one** (2026-12-21, codex): Verified all 94 lines and explanations in the offline container. All 47 new Tiger Shell reviews ran their built-in examples. A real local folder and CSV privacy checks passed.
 - **F2 The starting tool of every job has a command** (2026-12-21, codex): Matched exactly one explained starter to each of the 15 jobs. Local reviews work without external packages.
 - **X11.4 The desk asks first** (2026-12-21, codex): Compared both choices, named phone, explanation, icon and time in Plasma. All three sampled colours matched. Native padding follows the running theme.
-- **X11.5 While it is shown** (2026-12-21, codex): Compared the red Phone indicator and persistent top-right 300 by 55 Stop panel. The panel also uses a red dot so the warning stays visible without the bar. The real clock and nearby indicators vary.
